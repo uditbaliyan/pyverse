@@ -1,0 +1,24 @@
+{# One Parsons puzzle. The solved program is server-rendered in <details>, so it is in the HTML. #}
+<article id="{{ row.anchor }}"
+         class="pv-parsons"
+         data-parsons
+         data-payload="{{ row.payload_id }}">
+  <header class="pv-parsons__head">
+    <span class="pv-parsons__num">{{ row.number }}</span>
+    <h3 class="pv-parsons__title">{{ row.p.title }}</h3>
+    <span class="pv-parsons__meta">{{ row.p.get_difficulty_display }}{% if row.p.concept %} · {{ row.p.concept }}{% endif %}</span>
+  </header>
+  <p class="pv-parsons__desc">{{ row.p.description }}</p>
+  {% if row.p.expected_output %}
+    <p class="pv-parsons__label">Expected output</p>
+    <pre class="pv-parsons__out">{{ row.p.expected_output }}</pre>
+  {% endif %}
+  <div class="pv-parsons__mount">
+    <noscript>Arranging the lines needs JavaScript. The solved program is under "Show solution".</noscript>
+  </div>
+  <details class="mt-3">
+    <summary class="cursor-pointer font-bold">Show solution</summary>
+    <pre class="pv-parsons__out"><code>{{ row.solution }}</code></pre>
+  </details>
+  {{ row.p.payload|json_script:row.payload_id }}
+</article>

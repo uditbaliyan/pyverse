@@ -25,7 +25,7 @@ test: vendor
 # migrated but never wiped or seeded, because load_content replaces the page tree.
 DB ?= build.sqlite3
 ifeq ($(DB),build.sqlite3)
-PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && uv run python manage.py load_content && uv run python manage.py seed_drills
+PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index
 else
 PREPARE_DB = uv run python manage.py migrate
 endif

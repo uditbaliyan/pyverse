@@ -194,6 +194,20 @@ def test_non_html_pages_are_exported_but_not_parsed():
     assert "never/" not in result.pages
 
 
+def test_prev_and_next_links_are_followed_as_pages_not_resources():
+    result = run(
+        {
+            "/": '<link rel="next" href="/p/2/">',
+            "/p/2/": '<link rel="prev" href="/"><link rel="next" href="/p/3/">',
+            "/p/3/": "",
+        },
+    )
+    assert {"p/2/", "p/3/"} <= set(result.pages)
+    assert result.errors == []
+    missing = run({"/": '<link rel="next" href="/p/2/">'})
+    assert missing.errors  # a dead neighbour page is still a broken reference
+
+
 def test_missing_static_file_is_reported_once_with_a_fix(settings):
     page = '<link rel="stylesheet" href="/static/css/dist/nope.css">'
     result = run({"/": page + '<a href="/a/">a</a>', "/a/": page})

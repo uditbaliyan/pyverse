@@ -58,8 +58,9 @@ _REF_ATTRS = {
 }
 # <link rel=...> values that are metadata about the page, not something to fetch.
 _NON_FETCHED_RELS = {"canonical", "preconnect", "dns-prefetch", "prefetch"}
-# <link rel="alternate"> is a feed or a translation: a real URL to export.
-_DOCUMENT_RELS = {"alternate"}
+# <link rel="alternate"> is a feed or a translation, and rel="prev"/"next" are the
+# neighbouring pages of a paginated list: real URLs to export (and to validate).
+_DOCUMENT_RELS = {"alternate", "prev", "next"}
 
 # Areas of the project that exist at runtime but are deliberately not exported.
 _NOT_EXPORTED = ("cms/", "accounts/", "users/", "documents/")

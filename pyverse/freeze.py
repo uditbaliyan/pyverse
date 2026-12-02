@@ -74,6 +74,11 @@ def seed_paths():
         yield page_key(problem.get_absolute_url())
     for quiz in live_quizzes():
         yield page_key(quiz.get_absolute_url())
+    # Question Bank: the hub and every subject tab page, from the content index.
+    from pyverse.catalog.directory import sitemap_entries  # noqa: PLC0415
+
+    for path, _lastmod in sitemap_entries():
+        yield page_key(path)
 
 
 @lru_cache(maxsize=1)

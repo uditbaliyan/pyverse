@@ -126,6 +126,11 @@ order = 100
 
 # ------------------------------------------------ Practice topics (PracticeTopicPage)
 [practice_topic]
+# Added in phase 3 (confirm): content/site.json nests warm-up under a "syntax"
+# container topic, which this file did not list. The warm-up line repeats the
+# existing decision; the container line is a placeholder choice.
+"practice/syntax" = "python-basics/language-basics"
+"practice/syntax/warm-up" = "python-basics/warm-up"
 "practice/warm-up" = "python-basics/warm-up"
 "practice/number-play" = "python-basics/numbers"
 "practice/string-play" = "python-basics/strings"

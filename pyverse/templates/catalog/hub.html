@@ -1,0 +1,74 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/question-bank/`: subjects with counts per kind, all read from the content index.
+Two views of the same data (by subject, by kind); without JavaScript both show.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/drills.css' %}" />
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">Question Bank</h1>
+    <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">
+      Questions, puzzles and problems, grouped by subject.
+    </p>
+    <div class="mt-6 flex gap-2" data-qb-toggle hidden>
+      <button type="button" class="pv-pager__btn" data-view="subject" aria-pressed="true">By subject</button>
+      <button type="button" class="pv-pager__btn" data-view="kind" aria-pressed="false">By kind</button>
+    </div>
+    <section data-qb-view="subject" aria-label="By subject">
+      {% for area in areas %}
+        <article class="pv-q">
+          <h2 class="font-black text-2xl">
+            <a href="{{ area.node.url }}">{{ area.node.subject.title }}</a>
+          </h2>
+          {% if area.node.subject.description %}<p class="mt-2 text-body-txt">{{ area.node.subject.description }}</p>{% endif %}
+          <p class="mt-2 font-mono text-[12px] text-muted">
+            {{ area.node.total }} item{{ area.node.total|pluralize }}
+          </p>
+          <ul class="mt-3 grid gap-2">
+            {% for row in area.rows %}
+              <li>
+                <a href="{{ row.url }}" class="font-bold underline underline-offset-4">{{ row.subject.title }}</a>
+                <span class="font-mono text-[12px] text-muted">
+                  {% for k in row.kind_rows %}{{ k.n }} {{ k.label|lower }}{% if not forloop.last %} · {% endif %}{% endfor %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% empty %}
+        <p class="mt-9 font-mono text-[12px] text-muted">Nothing here yet.</p>
+      {% endfor %}
+    </section>
+    <section data-qb-view="kind" aria-label="By kind">
+      {% for group in by_kind %}
+        <article class="pv-q">
+          <h2 class="font-black text-2xl">{{ group.label }}</h2>
+          <p class="mt-2 font-mono text-[12px] text-muted">{{ group.total }} total</p>
+          <ul class="mt-3 grid gap-2">
+            {% for row in group.rows %}
+              <li>
+                <a href="{{ row.node.url }}" class="font-bold underline underline-offset-4">{{ row.node.subject.title }}</a>
+                <span class="font-mono text-[12px] text-muted">{{ row.n }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </section>
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/question-bank-hub.js' %}" defer></script>
+{% endblock extra_js %}

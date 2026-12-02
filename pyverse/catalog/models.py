@@ -153,3 +153,59 @@ class ItemIdentity(models.Model):
                 # ``loaddata`` can save a child before its parent exists. Park a
                 # unique placeholder; ``resolve_pending_uids`` fixes it afterwards.
                 self.uid = f"{PENDING}{self._meta.label_lower}:{self.pk}"
+
+
+class ContentItem(models.Model):
+    """One row per listable item: the index every directory and count reads.
+
+    Rebuilt by ``manage.py rebuild_content_index`` (upsert by ``uid``, never
+    deletes). ``updated_at`` is copied from the source row, not ``auto_now``, so
+    a rebuild with unchanged sources changes nothing. The generic reference
+    (``content_type`` + ``object_id``) is internal only: it never appears in a
+    URL, a DOM id or a storage key.
+    """
+
+    uid = models.CharField(max_length=200, unique=True)
+    kind = models.CharField(max_length=20, choices=ItemKind.choices, db_index=True)
+    subject = models.ForeignKey(
+        Subject,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="content_items",
+    )
+    difficulty = models.CharField(max_length=10, blank=True)
+    title = models.CharField(max_length=255)
+    url_path = models.CharField(max_length=500, blank=True)
+    status = models.CharField(
+        max_length=20,
+        choices=ItemStatus.choices,
+        default=ItemStatus.PUBLISHED,
+    )
+    updated_at = models.DateTimeField(null=True, blank=True)
+    position = models.PositiveIntegerField(
+        default=0,
+        help_text="1-based rank inside (subject, tab). 0 for retired items.",
+    )
+    meta = models.JSONField(default=dict, blank=True)
+    content_type = models.ForeignKey(
+        "contenttypes.ContentType",
+        on_delete=models.CASCADE,
+        related_name="+",
+    )
+    object_id = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ["subject_id", "position", "uid"]
+        indexes = [
+            models.Index(fields=["subject", "status", "kind", "position"]),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["content_type", "object_id"],
+                name="catalog_contentitem_one_row_per_source",
+            ),
+        ]
+
+    def __str__(self):
+        return self.uid

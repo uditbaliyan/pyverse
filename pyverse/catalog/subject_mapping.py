@@ -61,8 +61,26 @@ class Mapping:
 
 
 def page_key(page) -> str:
-    """``practice/stack``: the page's url path below the site root page."""
-    return "/".join(page.url_path.strip("/").split("/")[1:])
+    """``practice/stack``: the page's url path below the site's root page.
+
+    Relative to the default Wagtail site's root page, so it does not depend on
+    how deep the root sits in the tree (``/home/`` or ``/home/pyverse/``). With
+    no site it falls back to dropping the first path segment.
+    """
+    from wagtail.models import Site  # noqa: PLC0415
+
+    site = (
+        Site.objects.filter(is_default_site=True)
+        .select_related(
+            "root_page",
+        )
+        .first()
+        or Site.objects.select_related("root_page").first()
+    )
+    path = page.url_path
+    if site is not None and path.startswith(site.root_page.url_path):
+        return path[len(site.root_page.url_path) :].strip("/")
+    return "/".join(path.strip("/").split("/")[1:])
 
 
 def load_mapping(path: Path) -> Mapping:  # noqa: C901 - one linear validation pass

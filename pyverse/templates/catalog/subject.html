@@ -1,0 +1,65 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/question-bank/<area>/<subject>/[puzzles|problems/][page/<n>/]`.
+Canonical is the request path (page N is its own page); the title carries "Page N".
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/drills.css' %}" />
+  {% if prev_url %}<link rel="prev" href="{{ prev_url }}" />{% endif %}
+  {% if next_url %}<link rel="next" href="{{ next_url }}" />{% endif %}
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ subject.title }}</h1>
+    {% if subject.description and page_number == 1 %}<p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ subject.description }}</p>{% endif %}
+    <nav class="pv-pager" aria-label="Sections">
+      {% for t in tabs %}
+        <a href="{{ t.url }}"
+           {% if t.current %}aria-current="page" class="is-current"{% endif %}>{{ t.label }} ({{ t.n }})</a>
+      {% endfor %}
+    </nav>
+    <p class="mt-4 font-mono text-[12px] text-muted">
+      {{ total }} {{ kind_label|lower }}{% if pages > 1 %} · page {{ page_number }} of {{ pages }}{% endif %}
+    </p>
+    {% for row in rows %}
+      {% if tab == "questions" %}
+        {% include "catalog/_question.html" %}
+      {% elif tab == "puzzles" %}
+        {% include "catalog/_puzzle.html" %}
+      {% else %}
+        <article id="{{ row.item.uid|slugify }}" class="pv-q">
+          <h3 class="pv-q__text">
+            <span class="pv-parsons__num">{{ row.number }}</span>
+            <a href="{{ row.item.url_path }}" class="underline underline-offset-4">{{ row.item.title }}</a>
+          </h3>
+          <p class="font-mono text-[12px] text-muted">{{ row.item.difficulty|capfirst }}</p>
+        </article>
+      {% endif %}
+    {% empty %}
+      <p class="mt-9 font-mono text-[12px] text-muted">No questions in this subject yet.</p>
+    {% endfor %}
+    {% if pages > 1 %}
+      <nav class="pv-pager" aria-label="Pages">
+        {% if prev_url %}<a href="{{ prev_url }}" rel="prev">← Previous</a>{% endif %}
+        {% for link in page_links %}
+          <a href="{{ link.url }}"
+             {% if link.current %}aria-current="page" class="is-current"{% endif %}>{{ link.number }}</a>
+        {% endfor %}
+        {% if next_url %}<a href="{{ next_url }}" rel="next">Next →</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  {% if tab == "puzzles" %}<script src="{% static 'js/parsons.js' %}" defer></script>{% endif %}
+{% endblock extra_js %}

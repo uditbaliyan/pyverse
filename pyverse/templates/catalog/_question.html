@@ -1,0 +1,14 @@
+{# One question: h3, ordered options, answer and explanation in <details>. No JS needed. #}
+<article id="{{ row.anchor }}" class="pv-q">
+  <h3 class="pv-q__text"><span class="pv-parsons__num">{{ row.number }}</span> {{ row.q.text }}</h3>
+  <p class="font-mono text-[12px] text-muted">{{ row.q.quiz.title }}</p>
+  {% if row.q.code_snippet %}<pre class="pv-parsons__out"><code>{{ row.q.code_snippet }}</code></pre>{% endif %}
+  <ol class="mt-3 list-[upper-alpha] pl-6 grid gap-1">
+    {% for option in row.options %}<li>{{ option.text }}</li>{% endfor %}
+  </ol>
+  <details class="mt-3">
+    <summary class="cursor-pointer font-bold">Show answer</summary>
+    <p class="mt-2"><strong>Answer:</strong> {{ row.answers|join:", " }}</p>
+    {% if row.q.explanation %}<p class="pv-q__why">{{ row.q.explanation }}</p>{% endif %}
+  </details>
+</article>

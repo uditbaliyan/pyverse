@@ -487,9 +487,25 @@ class QuizSitemap(_CanonicalOrigin, Sitemap):
         return obj.get_absolute_url()
 
 
+class QuestionBankSitemap(_CanonicalOrigin, Sitemap):
+    """The Question Bank hub and every subject tab page (and page/<n>/)."""
+
+    def items(self):
+        from pyverse.catalog.directory import sitemap_entries  # noqa: PLC0415
+
+        return sitemap_entries()
+
+    def lastmod(self, obj):
+        return obj[1]
+
+    def location(self, obj):
+        return obj[0]
+
+
 # What `/sitemap.xml` serves, and the same set the static export walks.
 SITEMAPS = {
     "pages": LivePageSitemap,
     "problems": CodingProblemSitemap,
     "quizzes": QuizSitemap,
+    "question_bank": QuestionBankSitemap,
 }
