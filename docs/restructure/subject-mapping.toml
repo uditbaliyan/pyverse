@@ -1,0 +1,167 @@
+# Decisions taken (owner delegated them); edit and re-apply to change any. Apply is idempotent.
+#
+# Single reviewed source for the subject tree and for which subject every old
+# topic maps to. Built from the committed seed content (seed_problems, seed_drills,
+# seed_python_basics), NOT from the production database. Before approving, run
+#     manage.py apply_subject_mapping --dry-run
+# against a copy of the real database: it lists every topic this file misses.
+#
+# Items inherit the subject of their topic. Lines marked "Decided" record a call.
+# Subject slugs become URL segments: /question-bank/<area>/<subject>/.
+# Reserved slugs (cannot be used): page, puzzles, problems.
+
+# ---------------------------------------------------------------- areas
+[[subject]]
+path = "python-basics"
+title = "Python Basics"
+description = "Core language skills: numbers, strings, lists, loops, patterns."
+icon = "code"
+order = 10
+
+[[subject]]
+path = "dsa"
+title = "Data Structures & Algorithms"
+description = "Interview-style problems grouped by technique and structure."
+icon = "network"
+order = 20
+
+# ------------------------------------------------- python-basics subjects
+[[subject]]
+path = "python-basics/warm-up"
+title = "Warm-up"
+order = 10
+
+[[subject]]
+path = "python-basics/language-basics"
+title = "Language Basics"
+description = "Quick checks on syntax and built-in behaviour."
+order = 20
+
+[[subject]]
+path = "python-basics/control-flow"
+title = "Control Flow & Loops"
+order = 30
+
+[[subject]]
+path = "python-basics/numbers"
+title = "Numbers"
+order = 40
+
+[[subject]]
+path = "python-basics/strings"
+title = "Strings"
+order = 50
+
+[[subject]]
+path = "python-basics/lists"
+title = "Lists & Arrays"
+order = 60
+
+[[subject]]
+path = "python-basics/comprehensions"
+title = "Comprehensions"
+order = 70
+
+[[subject]]
+path = "python-basics/pattern-printing"
+title = "Pattern Printing"
+order = 80
+
+[[subject]]
+path = "python-basics/matrices"
+title = "Grids & Matrices"
+description = "Nested loops over tables, triangles and matrices."
+order = 90
+
+# ------------------------------------------------------- dsa subjects
+[[subject]]
+path = "dsa/arrays-and-hashing"
+title = "Arrays & Hashing"
+order = 10
+
+[[subject]]
+path = "dsa/two-pointers"
+title = "Two Pointers"
+order = 20
+
+[[subject]]
+path = "dsa/sliding-window"
+title = "Sliding Window"
+order = 30
+
+[[subject]]
+path = "dsa/stack"
+title = "Stack"
+order = 40
+
+[[subject]]
+path = "dsa/binary-search"
+title = "Binary Search"
+order = 50
+
+[[subject]]
+path = "dsa/sorting"
+title = "Sorting"
+order = 60
+
+[[subject]]
+path = "dsa/linked-lists"
+title = "Linked Lists"
+order = 70
+
+[[subject]]
+path = "dsa/recursion"
+title = "Recursion"
+order = 80
+
+[[subject]]
+path = "dsa/backtracking"
+title = "Backtracking"
+order = 90
+
+[[subject]]
+path = "dsa/bit-manipulation"
+title = "Bit Manipulation"
+order = 100
+
+# ------------------------------------------------ Practice topics (PracticeTopicPage)
+[practice_topic]
+"practice/warm-up" = "python-basics/warm-up"
+"practice/number-play" = "python-basics/numbers"
+"practice/string-play" = "python-basics/strings"
+# Decided: array-play stays beginner list work (not merged into DSA arrays).
+"practice/array-play" = "python-basics/lists"
+"practice/pattern-printing" = "python-basics/pattern-printing"
+# Decided: grid-play and matrix-patterns merge (tables, triangles, matrices).
+"practice/grid-play" = "python-basics/matrices"
+"practice/matrix-patterns" = "python-basics/matrices"
+# Decided: linked-list-play stays in DSA (cycle, merge, middle, remove-Nth are pointer work).
+"practice/linked-list-play" = "dsa/linked-lists"
+"practice/arrays-and-hashing" = "dsa/arrays-and-hashing"
+"practice/two-pointers" = "dsa/two-pointers"
+"practice/sliding-window" = "dsa/sliding-window"
+"practice/stack" = "dsa/stack"
+"practice/binary-search" = "dsa/binary-search"
+"practice/sorting" = "dsa/sorting"
+"practice/recursion" = "dsa/recursion"
+"practice/backtracking" = "dsa/backtracking"
+"practice/bit-manipulation" = "dsa/bit-manipulation"
+
+# ------------------------------------------------ Drill topics (DrillTopicPage)
+# The drill type (parsons / quiz) is not part of the subject: a Parsons puzzle and
+# a quiz about the same subject share one subject and are told apart by kind.
+[drill_topic]
+"drills/parsons/control-flow-and-loops" = "python-basics/control-flow"
+"drills/parsons/comprehensions" = "python-basics/comprehensions"
+# Decided: the mixed "Python Basics" quiz is a catch-all; split by topic later.
+"drills/quiz/python-basics" = "python-basics/language-basics"
+
+# ------------------------------------------------ LMS topics (lms.TopicPage)
+# Decided: optional. Left empty, TopicPages keep subject = NULL (courses are not items).
+# If you fill this table, it must cover every TopicPage.
+[lms_topic]
+
+# ------------------------------------------------ Quiz overrides
+# Only needed when a quiz's practice topic and drill topic map to different subjects;
+# apply fails and names the quiz. Key = quiz uid. None needed for the seed content.
+[quiz]

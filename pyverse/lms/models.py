@@ -313,6 +313,14 @@ class TopicPage(Page):
         ],
         help_text='Hex color, e.g. "#C62828"',
     )
+    subject = models.ForeignKey(
+        "catalog.Subject",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="lms_topics",
+        help_text="Subject this topic maps to. Set by apply_subject_mapping.",
+    )
     description = models.TextField(blank=True)
     display_order = models.IntegerField(default=0)
 

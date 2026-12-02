@@ -93,6 +93,14 @@ class DrillTopicPage(RoutablePageMixin, SEOFields, Page):
 
     PER_PAGE = 10
 
+    subject = models.ForeignKey(
+        "catalog.Subject",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="drill_topics",
+        help_text="Subject this topic maps to. Set by apply_subject_mapping.",
+    )
     intro = models.TextField(blank=True)
 
     content_panels = [*Page.content_panels, FieldPanel("intro")]

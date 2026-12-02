@@ -265,6 +265,15 @@ class PracticeTopicPage(RoutablePageMixin, Page):
         ),
     )
 
+    subject = models.ForeignKey(
+        "catalog.Subject",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="practice_topics",
+        help_text="Subject this topic maps to. Set by apply_subject_mapping.",
+    )
+
     content_panels = [
         *Page.content_panels,
         FieldPanel("theory_content"),
