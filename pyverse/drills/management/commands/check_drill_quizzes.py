@@ -15,12 +15,15 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         failing = 0
-        questions = Question.objects.filter(quiz__drill_topic__isnull=False)
+        questions = Question.objects.filter(
+            quiz__drill_topic__isnull=False,
+            status="published",
+        )
         for question in questions.select_related("quiz").prefetch_related("choices"):
             problems = quizitems.errors(question)
             if problems:
                 failing += 1
-                self.stdout.write(f"[FAIL] {question.quiz.slug} #{question.pk}")
+                self.stdout.write(f"[FAIL] {question.quiz.slug} {question.uid}")
                 for problem in problems:
                     self.stdout.write(f"         ! {problem}")
         self.stdout.write(f"{questions.count()} questions, {failing} failing.")

@@ -9,6 +9,7 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.admin.panels import InlinePanel
 from wagtail.models import Orderable
 
+from pyverse.catalog.models import ItemIdentity
 from pyverse.taxonomy import Difficulty
 
 
@@ -27,7 +28,7 @@ class QuestionType(models.TextChoices):
     MCQ = "mcq", "Multiple Choice"
 
 
-class Quiz(ClusterableModel):
+class Quiz(ItemIdentity, ClusterableModel):
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
     instructions = models.TextField(blank=True)
@@ -93,8 +94,13 @@ class Quiz(ClusterableModel):
         InlinePanel("questions", label="Questions"),
     ]
 
+    item_kind = "quiz"
+
     class Meta:
         verbose_name_plural = "quizzes"
+
+    def build_uid(self):
+        return f"quiz:{self.slug}"
 
     def __str__(self):
         return self.title
@@ -111,11 +117,15 @@ class Quiz(ClusterableModel):
         annotated = getattr(self, "_question_count", None)
         if annotated is not None:
             return annotated
-        return self.questions.count()
+        return self.questions.filter(status="published").count()
 
     @property
     def total_points(self):
-        return sum(question.points for question in self.questions.all())
+        return sum(
+            question.points
+            for question in self.questions.all()
+            if question.status == "published"
+        )
 
     def to_json_dict(self):
         return {
@@ -124,11 +134,15 @@ class Quiz(ClusterableModel):
             "instructions": self.instructions,
             "pass_percentage": self.pass_percentage,
             "randomize_questions": self.randomize_questions,
-            "questions": [q.to_json_dict() for q in self.questions.all()],
+            "questions": [
+                q.to_json_dict()
+                for q in self.questions.all()
+                if q.status == "published"
+            ],
         }
 
 
-class Question(Orderable, ClusterableModel):
+class Question(Orderable, ItemIdentity, ClusterableModel):
     quiz = ParentalKey(Quiz, related_name="questions", on_delete=models.CASCADE)
     question_type = models.CharField(
         max_length=20,
@@ -140,6 +154,20 @@ class Question(Orderable, ClusterableModel):
     explanation = models.TextField(blank=True)
     points = models.PositiveSmallIntegerField(default=1)
     correct_bool = models.BooleanField(null=True, blank=True)
+
+    @property
+    def item_kind(self):
+        return "tf" if self.question_type == QuestionType.TRUE_FALSE else "mcq"
+
+    def build_uid(self):
+        from pyverse.catalog.uids import question_uid  # noqa: PLC0415
+
+        taken = set(
+            Question.objects.filter(quiz=self.quiz_id, uid__isnull=False)
+            .exclude(pk=self.pk)
+            .values_list("uid", flat=True),
+        )
+        return question_uid(self.quiz.slug, self.text, taken)
 
     panels = [
         FieldPanel("question_type"),
@@ -153,7 +181,7 @@ class Question(Orderable, ClusterableModel):
 
     def to_json_dict(self):
         return {
-            "id": self.id,
+            "id": self.uid,
             "type": self.question_type,
             "text": self.text,
             "code_snippet": self.code_snippet,

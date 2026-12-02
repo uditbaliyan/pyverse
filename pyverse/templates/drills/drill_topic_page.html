@@ -21,7 +21,7 @@ Puzzle text is placed with textContent in the script, never as markup.
       {{ total }} {% if kind == "quiz" %}question{% else %}puzzle{% endif %}{{ total|pluralize }} · page {{ current }} of {{ page_links|length }}
       · <span data-page-progress
        data-store="{{ store }}"
-       data-slugs="{% if kind == "quiz" %}{% for q in items %}q{{ q.pk }}{% if not forloop.last %},{% endif %}{% endfor %}{% else %}{% for p in items %}{{ p.slug }}{% if not forloop.last %},{% endif %}{% endfor %}{% endif %}">0 solved on this page</span>
+       data-slugs="{% if kind == "quiz" %}{% for q in items %}{{ q.uid }}{% if not forloop.last %},{% endif %}{% endfor %}{% else %}{% for p in items %}{{ p.slug }}{% if not forloop.last %},{% endif %}{% endfor %}{% endif %}">0 solved on this page</span>
     </p>
     {% for item in items %}
       {% if kind == "quiz" %}
@@ -46,6 +46,7 @@ Puzzle text is placed with textContent in the script, never as markup.
 {% endblock content %}
 {% block extra_js %}
   {% if kind == "quiz" %}
+    <script src="{% static 'js/progress-shim.js' %}" data-map="{% static 'data/legacy-progress-map.json' %}" defer></script>
     <script src="{% static 'js/drill-quiz.js' %}" defer></script>
   {% else %}
     <script src="{% static 'js/parsons.js' %}" defer></script>

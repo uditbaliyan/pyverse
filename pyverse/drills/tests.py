@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -203,7 +205,8 @@ def test_quiz_topic_lists_the_questions_of_its_quizzes(quiz_topic, client):
     assert "drill-quiz.js" in body
     assert "parsons.js" not in body
     assert body.count('data-correct="1"') == 5  # one right answer per question
-    assert 'data-slugs="q' in body
+    assert 'data-slugs="mcq:' in body  # uids, never q<pk>
+    assert not re.search(r'data-slug="q\\d+"', body)
 
 
 def test_quiz_questions_paginate_like_puzzles(quiz_topic, client):

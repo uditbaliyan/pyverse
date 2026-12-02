@@ -24,6 +24,7 @@ from wagtail.contrib.routable_page.models import route
 from wagtail.fields import StreamField
 from wagtail.models import Page
 
+from pyverse.catalog.models import ItemIdentity
 from pyverse.drills import parsons
 from pyverse.home.models import SEOFields
 from pyverse.taxonomy import DIFFICULTY_RANK
@@ -117,21 +118,25 @@ class DrillTopicPage(RoutablePageMixin, SEOFields, Page):
             from pyverse.quiz.models import Question  # noqa: PLC0415
 
             return (
-                Question.objects.filter(quiz__drill_topic=self)
+                Question.objects.filter(quiz__drill_topic=self, status="published")
                 .select_related("quiz")
                 .prefetch_related("choices")
                 .order_by("quiz__id", "sort_order", "id")
             )
-        return self.parsons_problems.order_by("position", DIFFICULTY_RANK, "id")
+        return self.parsons_problems.filter(status="published").order_by(
+            "position",
+            DIFFICULTY_RANK,
+            "id",
+        )
 
     def item_count(self) -> int:
         return self.items().count()
 
     def item_slugs(self) -> list[str]:
         """Stable per-item ids in display order; the browser matches them against
-        saved progress (``p<slug>`` for puzzles' slugs, ``q<pk>`` for questions)."""
+        saved progress (puzzles' slugs, questions' uids)."""
         if self.kind == DrillTypePage.Kind.QUIZ:
-            return [f"q{q.pk}" for q in self.items()]
+            return [q.uid for q in self.items()]
         return [p.slug for p in self.items()]
 
     def num_pages(self) -> int:
@@ -212,7 +217,7 @@ class LineBlock(blocks.StructBlock):
         label = "Line"
 
 
-class ParsonsProblem(models.Model):
+class ParsonsProblem(ItemIdentity, models.Model):
     """One arrange-the-lines puzzle. The correct program is the non-distractor
     lines, in the order they are listed here."""
 
@@ -254,8 +259,13 @@ class ParsonsProblem(models.Model):
         FieldPanel("lines"),
     ]
 
+    item_kind = "puzzle"
+
     class Meta:
         ordering = ["position", "id"]
+
+    def build_uid(self) -> str:
+        return f"puzzle:{self.slug}"
 
     def __str__(self) -> str:
         return self.title

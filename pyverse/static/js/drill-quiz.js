@@ -58,6 +58,7 @@
     retry.addEventListener("click", reset);
   };
 
+  document.addEventListener("pv:progress-migrated", () => progress());
   const start = () => {
     document.querySelectorAll("[data-qitem]").forEach(mount);
     progress();

@@ -26,5 +26,6 @@
   </div>
 {% endblock content %}
 {% block extra_js %}
+  <script src="{% static 'js/progress-shim.js' %}" data-map="{% static 'data/legacy-progress-map.json' %}" defer></script>
   <script src="{% static 'js/drill-progress.js' %}" defer></script>
 {% endblock extra_js %}

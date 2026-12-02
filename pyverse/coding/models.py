@@ -11,6 +11,7 @@ from wagtail.fields import RichTextField
 from wagtail.fields import StreamField
 from wagtail_ai.panels import AITitleFieldPanel
 
+from pyverse.catalog.models import ItemIdentity
 from pyverse.common.blocks import EditorialApproachBlock
 from pyverse.taxonomy import Difficulty
 
@@ -167,7 +168,7 @@ class TracePredictionBlock(blocks.StructBlock):
         label = "Prediction"
 
 
-class CodingProblem(ClusterableModel):
+class CodingProblem(ItemIdentity, ClusterableModel):
     """
     A single free-practice coding problem, addressable independently of the
     guided LMS. Belongs to exactly one PracticeTopicPage so it can be
@@ -393,9 +394,14 @@ class CodingProblem(ClusterableModel):
         FieldPanel("techniques"),
     ]
 
+    item_kind = "problem"
+
     class Meta:
         verbose_name = "Coding Problem"
         verbose_name_plural = "Coding Problems"
+
+    def build_uid(self):
+        return f"problem:{self.slug}"
 
     def __str__(self):
         return self.title

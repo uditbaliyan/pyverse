@@ -1,10 +1,10 @@
 {% load drills_tags %}
 
 {# One quiz question. The answer is baked in as data-correct, like the Practice quiz page. #}
-<article id="q{{ question.pk }}"
+<article id="{{ question.uid|slugify }}"
          class="pv-q"
          data-qitem
-         data-slug="q{{ question.pk }}">
+         data-slug="{{ question.uid }}">
   <header class="pv-parsons__head">
     <span class="pv-parsons__num">{{ number }}</span>
     <span class="pv-parsons__meta">{{ question.quiz.title }}</span>

@@ -23,6 +23,7 @@ of the topic's puzzles this browser has solved. A deleted topic renders nothing.
         </div>
       </div>
     </div>
+    <script src="{% static 'js/progress-shim.js' %}" data-map="{% static 'data/legacy-progress-map.json' %}" defer></script>
     <script src="{% static 'js/drill-progress.js' %}" defer></script>
   {% endif %}
 {% endwith %}

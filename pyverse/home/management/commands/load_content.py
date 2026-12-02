@@ -21,6 +21,8 @@ from wagtail.models import Page
 from wagtail.models import Site
 from wagtail.models import get_page_models
 
+from pyverse.catalog.backfill import resolve_pending_uids
+
 DEFAULT_PATH = Path("content/site.json")
 
 
@@ -83,6 +85,7 @@ class Command(BaseCommand):
         Page.objects.filter(depth__gt=1)._raw_delete(db)  # noqa: SLF001
         delete_orphaned_page_rows(db)
         call_command("loaddata", str(src), verbosity=0)
+        resolve_pending_uids()
 
         Page.fix_tree()
         if not Site.objects.exists():

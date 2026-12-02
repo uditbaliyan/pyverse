@@ -18,6 +18,7 @@
         : `${slugs.length} item${slugs.length === 1 ? "" : "s"}`;
     });
   };
+  document.addEventListener("pv:progress-migrated", run);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();

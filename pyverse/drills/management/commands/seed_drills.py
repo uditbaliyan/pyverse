@@ -12,6 +12,8 @@ from django.core.management.base import CommandError
 from django.utils.text import slugify
 from wagtail.models import Site
 
+from pyverse.catalog.models import ItemStatus
+from pyverse.catalog.uids import question_uid
 from pyverse.drills.models import DrillsHubPage
 from pyverse.drills.models import DrillTopicPage
 from pyverse.drills.models import DrillTypePage
@@ -87,7 +89,12 @@ class Command(BaseCommand):
                 )
                 for text, indent, distractor, feedback in item["lines"]
             ]
+            problem.status = ItemStatus.PUBLISHED
             problem.save()
+        seeded = {item["slug"] or slugify(item["title"]) for item in PUZZLES}
+        ParsonsProblem.objects.filter(topic__in=topics.values()).exclude(
+            slug__in=seeded,
+        ).update(status=ItemStatus.RETIRED)
         self._seed_quizzes(hub)
         self.stdout.write(
             self.style.SUCCESS(
@@ -117,25 +124,46 @@ class Command(BaseCommand):
             quiz.title = item["title"]
             quiz.drill_topic = topics[item["topic"]]
             quiz.save()
-            quiz.questions.all().delete()  # the seed owns these questions
-            for order, (kind, text, code, why, answer) in enumerate(item["questions"]):
-                is_tf = kind == "tf"
-                question = Question.objects.create(
-                    quiz=quiz,
-                    sort_order=order,
-                    question_type=QuestionType.TRUE_FALSE
-                    if is_tf
-                    else QuestionType.MCQ,
-                    text=text,
-                    code_snippet=code,
-                    explanation=why,
-                    correct_bool=answer if is_tf else None,
-                )
-                if not is_tf:
-                    for position, (choice, correct) in enumerate(answer):
-                        Choice.objects.create(
-                            question=question,
-                            sort_order=position,
-                            text=choice,
-                            is_correct=correct,
-                        )
+            self._upsert_questions(quiz, item["questions"])
+
+    def _upsert_questions(self, quiz, questions):
+        """Upsert by uid; never delete. Questions the seed no longer lists are
+        retired, so primary keys (and learners' progress) survive a reseed."""
+        taken: set[str] = set()
+        seen: set[int] = set()
+        for order, (kind, text, code, why, answer) in enumerate(questions):
+            is_tf = kind == "tf"
+            uid = question_uid(quiz.slug, text, taken)
+            question = Question.objects.filter(uid=uid).first() or Question(uid=uid)
+            question.quiz = quiz
+            question.sort_order = order
+            question.question_type = (
+                QuestionType.TRUE_FALSE if is_tf else QuestionType.MCQ
+            )
+            question.kind = "tf" if is_tf else "mcq"
+            question.text = text
+            question.code_snippet = code
+            question.explanation = why
+            question.correct_bool = answer if is_tf else None
+            question.status = ItemStatus.PUBLISHED
+            question.save()
+            seen.add(question.pk)
+            if not is_tf:
+                self._upsert_choices(question, answer)
+        quiz.questions.exclude(pk__in=seen).update(status=ItemStatus.RETIRED)
+
+    @staticmethod
+    def _upsert_choices(question, answer):
+        existing = list(question.choices.order_by("sort_order", "pk"))
+        for position, (text, correct) in enumerate(answer):
+            if position < len(existing):
+                choice = existing[position]
+            else:
+                choice = Choice(question=question)
+            choice.sort_order = position
+            choice.text = text
+            choice.is_correct = correct
+            choice.save()
+        # Choices are not items and carry no progress; drop any surplus.
+        for extra in existing[len(answer) :]:
+            extra.delete()
