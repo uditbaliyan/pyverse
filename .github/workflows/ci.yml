@@ -131,6 +131,8 @@ jobs:
           uv run python manage.py migrate
           uv run python manage.py load_content
           uv run python manage.py seed_drills
+          uv run python manage.py apply_subject_mapping
+          uv run python manage.py rebuild_content_index
           uv run python manage.py distill-local _site --collectstatic --force
           uv run python -m pyverse.relativize _site
 
@@ -189,6 +191,8 @@ jobs:
           uv run python manage.py migrate
           uv run python manage.py load_content
           uv run python manage.py seed_drills
+          uv run python manage.py apply_subject_mapping
+          uv run python manage.py rebuild_content_index
           nohup uv run python manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf "$PYVERSE_E2E_URL/practice/problem/two-sum/" -o /dev/null && break; sleep 2; done
 
