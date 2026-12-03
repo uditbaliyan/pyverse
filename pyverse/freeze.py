@@ -72,12 +72,19 @@ def seed_paths():
         yield page_key(page.url or "")
     for problem in live_problems():
         yield page_key(problem.get_absolute_url())
+        yield page_key(problem.canonical_url)
     for quiz in live_quizzes():
         yield page_key(quiz.get_absolute_url())
     # Question Bank: the hub and every subject tab page, from the content index.
     from pyverse.catalog.directory import sitemap_entries  # noqa: PLC0415
 
     for path, _lastmod in sitemap_entries():
+        yield page_key(path)
+    # Problems directory: the page, its landing pages and the JSON index the
+    # directory's script fetches (nothing links to it, so the crawl cannot find it).
+    from pyverse.catalog.problems import landing_paths  # noqa: PLC0415
+
+    for path in landing_paths():
         yield page_key(path)
 
 

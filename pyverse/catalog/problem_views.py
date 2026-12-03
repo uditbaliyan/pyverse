@@ -1,0 +1,154 @@
+"""``/problems/``: the flat directory, one canonical page per problem, landing pages."""
+
+from __future__ import annotations
+
+from django.http import Http404
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import render
+from django.template.response import TemplateResponse
+
+from pyverse.catalog import problems as pb
+from pyverse.catalog.views import _breadcrumbs
+from pyverse.coding.models import CodingProblem
+from pyverse.taxonomy import Difficulty
+
+
+def problem_detail(request, slug):
+    """The existing problem template at the canonical URL."""
+    from pyverse.topics.models import PracticeHubPage  # noqa: PLC0415
+
+    problem = get_object_or_404(CodingProblem, slug=slug, status="published")
+    hub = PracticeHubPage.objects.live().first()
+    if hub is None:
+        raise Http404
+    return TemplateResponse(
+        request,
+        "coding/problem_page.html",
+        {
+            "page": hub,
+            "problem": problem,
+            "topic": problem.topic,
+            "payload": problem.grading_payload(),
+        },
+    )
+
+
+def index_json(request):
+    return HttpResponse(
+        pb.build_index(pb.load()),
+        content_type="application/json",
+    )
+
+
+def _crumbs(request, trail, current):
+    full = [("Home", "/"), ("Problems", "/problems/"), *trail, (current, request.path)]
+    return {
+        "trail": full[:-1],
+        "current": current,
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+
+
+def directory(request):
+    d = pb.load()
+    ctx = {
+        "difficulties": [
+            (diff, Difficulty(diff).label)
+            for diff in pb.DIFFICULTIES
+            if any(r.difficulty == diff for r in d.rows)
+        ],
+        "total": len(d.rows),
+        "seo_title": "Problems: every Python practice problem",
+        "seo_description": (
+            "Filter every PyVerse coding problem by difficulty, subject, pattern, "
+            "technique, company and sheet."
+        ),
+        "trail": [("Home", "/")],
+        "current": "Problems",
+        "breadcrumb_ld": _breadcrumbs(
+            request,
+            [("Home", "/"), ("Problems", "/problems/")],
+        ),
+    }
+    return render(request, "catalog/problems_directory.html", ctx)
+
+
+def _landing(request, rows, heading, intro, current):
+    if not rows:
+        raise Http404
+    ctx = {
+        "rows": rows,
+        "heading": heading,
+        "intro": intro,
+        "seo_title": f"{heading} | Problems",
+        "seo_description": intro,
+        **_crumbs(request, [], current),
+    }
+    return render(request, "catalog/problems_landing.html", ctx)
+
+
+def by_difficulty(request, difficulty):
+    if difficulty not in pb.DIFFICULTIES:
+        raise Http404
+    d = pb.load()
+    label = Difficulty(difficulty).label
+    rows = [r for r in d.rows if r.difficulty == difficulty]
+    return _landing(
+        request,
+        rows,
+        f"{label} problems",
+        f"{len(rows)} {label.lower()} Python practice problems.",
+        label,
+    )
+
+
+def by_subject(request, slug_path):
+    d = pb.load()
+    title = dict(d.subjects).get(slug_path)
+    if title is None:
+        raise Http404
+    rows = [
+        r
+        for r in d.rows
+        if r.subject_path == slug_path or r.subject_path.startswith(slug_path + "/")
+    ]
+    return _landing(
+        request,
+        rows,
+        f"{title} problems",
+        f"{len(rows)} Python practice problems in {title}.",
+        title,
+    )
+
+
+def by_pattern(request, slug):
+    d = pb.load()
+    name = dict(d.patterns).get(slug)
+    if name is None:
+        raise Http404
+    rows = [r for r in d.rows if any(s == slug for s, _ in r.patterns)]
+    return _landing(
+        request,
+        rows,
+        f"{name} problems",
+        f"{len(rows)} Python practice problems that use the {name} pattern.",
+        name,
+    )
+
+
+def by_sheet(request, slug):
+    d = pb.load()
+    sheet = next((s for s in d.sheets if s.slug == slug), None)
+    if sheet is None:
+        raise Http404
+    by_uid = {r.uid: r for r in d.rows}
+    rows = [by_uid[u] for u in sheet.uids]  # the sheet's own order
+    blurb = sheet.description or f"A curated list of {len(rows)} problems."
+    return _landing(
+        request,
+        rows,
+        sheet.title,
+        f"{blurb} Solve these in order.",
+        sheet.title,
+    )

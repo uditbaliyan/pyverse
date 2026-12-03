@@ -426,6 +426,15 @@ class CodingProblem(ItemIdentity, ClusterableModel):
         return f"/practice/problem/{self.slug}/"
 
     @property
+    def canonical_url(self):
+        """The one canonical URL (`/problems/<slug>/`).
+
+        `get_absolute_url` still returns the older `/practice/problem/<slug>/`,
+        which keeps working and carries a canonical tag pointing here.
+        """
+        return f"/problems/{self.slug}/"
+
+    @property
     def visible_test_cases(self):
         return [case for case in self.test_case_payload() if not case["hidden"]]
 

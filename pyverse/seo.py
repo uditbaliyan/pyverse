@@ -331,7 +331,10 @@ def meta_for(request, page=None, problem=None, quiz=None, overrides=None):
 
     # Routed sub-pages (challenges, quizzes) are canonical at their own path,
     # not at the hub page that owns the route — check them first.
-    if request is not None and (problem is not None or quiz is not None):
+    if request is not None and problem is not None:
+        # One canonical URL per problem, whichever of its URLs was requested.
+        canonical = canonical_for(request, routed_path=problem.canonical_url)
+    elif request is not None and quiz is not None:
         canonical = canonical_for(request, routed_path=request.path)
     elif page is not None:
         canonical = canonical_for(request, page=page)
@@ -473,7 +476,22 @@ class CodingProblemSitemap(_CanonicalOrigin, Sitemap):
         return obj.topic.last_published_at
 
     def location(self, obj):
-        return obj.get_absolute_url()
+        return obj.canonical_url
+
+
+class ProblemDirectorySitemap(_CanonicalOrigin, Sitemap):
+    """`/problems/` and its subject, pattern, difficulty and sheet landing pages."""
+
+    def items(self):
+        from pyverse.catalog.problems import sitemap_entries  # noqa: PLC0415
+
+        return sitemap_entries()
+
+    def lastmod(self, obj):
+        return obj[1]
+
+    def location(self, obj):
+        return obj[0]
 
 
 class QuizSitemap(_CanonicalOrigin, Sitemap):
@@ -508,4 +526,5 @@ SITEMAPS = {
     "problems": CodingProblemSitemap,
     "quizzes": QuizSitemap,
     "question_bank": QuestionBankSitemap,
+    "problem_directory": ProblemDirectorySitemap,
 }

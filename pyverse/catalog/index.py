@@ -94,7 +94,11 @@ def _sources():
             "meta": {"concept": p.concept},
         }
     problems = sorted(
-        CodingProblem.objects.all(),
+        CodingProblem.objects.prefetch_related(
+            "companies",
+            "patterns",
+            "techniques",
+        ),
         key=lambda p: (_RANK.get(p.difficulty, 9), p.slug),
     )
     for p in problems:
@@ -106,8 +110,13 @@ def _sources():
             "live": p.status == PUBLISHED,
             "title": p.title,
             "difficulty": p.difficulty,
-            "meta": {"slug": p.slug},
-            "url": p.get_absolute_url(),
+            "meta": {
+                "slug": p.slug,
+                "companies": sorted(t.name for t in p.companies.all()),
+                "patterns": sorted(t.name for t in p.patterns.all()),
+                "techniques": sorted(t.name for t in p.techniques.all()),
+            },
+            "url": p.canonical_url,
         }
 
 
