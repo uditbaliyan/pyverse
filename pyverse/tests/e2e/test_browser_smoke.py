@@ -56,7 +56,7 @@ def page(browser):
 
 
 def _open_problem(page):
-    page.goto(f"{BASE}/practice/problem/{PROBLEM}/")
+    page.goto(f"{BASE}/problems/{PROBLEM}/")
     page.wait_for_selector(
         "body[data-pyverse-ready='1']",
         timeout=BOOT_MS,

@@ -1,0 +1,56 @@
+From 6fa81320b3b6813838eaff6351752722302b3a76 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 07:58:21 +0000
+Subject: [PATCH 4/6] problems: own breadcrumb and JSON-LD on /problems/<slug>/
+
+---
+ pyverse/catalog/problem_views.py           | 3 +++
+ pyverse/templates/coding/problem_page.html | 7 ++++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pyverse/catalog/problem_views.py b/pyverse/catalog/problem_views.py
+index 00fc4b3..11db1ed 100644
+--- a/pyverse/catalog/problem_views.py
++++ b/pyverse/catalog/problem_views.py
+@@ -26,10 +26,13 @@ def problem_detail(request, slug):
+         request,
+         "coding/problem_page.html",
+         {
++            # `page` still feeds the SEO title/description and the page chrome;
++            # the breadcrumb is the problem's own, not the Practice hub's tree.
+             "page": hub,
+             "problem": problem,
+             "topic": problem.topic,
+             "payload": problem.grading_payload(),
++            **_crumbs(request, [], problem.title),
+         },
+     )
+ 
+diff --git a/pyverse/templates/coding/problem_page.html b/pyverse/templates/coding/problem_page.html
+index e36fbaa..4dfa2d9 100644
+--- a/pyverse/templates/coding/problem_page.html
++++ b/pyverse/templates/coding/problem_page.html
+@@ -17,6 +17,7 @@ Problem data is baked into this page at build time (spec §5.2 approach A) — n
+ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
+ {% endcomment %}
+ {% block extra_head %}
++  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+   {# CodeMirror 5, same build the reference engine uses. #}
+   <link rel="stylesheet"
+         href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
+@@ -951,7 +952,11 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
+ {% block content %}
+   <div class="page-container pt-7 pb-[90px]">
+     {# ── breadcrumb + title ──────────────────────────────────────── #}
+-    {% include "components/breadcrumb.html" with page=page current=problem.title %}
++    {% if trail %}{# /problems/<slug>/: Home › Problems › Title #}
++      {% include "catalog/_crumbs.html" %}
++    {% else %}
++      {% include "components/breadcrumb.html" with page=page current=problem.title %}
++    {% endif %}
+     <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">{{ problem.title }}</h1>
+     {# ── problem metadata ────────────────────────────────────────── #}
+     <div class="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
+-- 
+2.43.0
+

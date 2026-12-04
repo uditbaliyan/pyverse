@@ -1,0 +1,188 @@
+From 23e25eb68d7078a105dadfc822aa18c5ceea88d6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 07:58:21 +0000
+Subject: [PATCH 2/6] Serve old problem URLs as 301s; export stubs and
+ _redirects from the table; get_absolute_url is canonical
+
+---
+ pyverse/catalog/tests/test_problems.py  | 18 ++++++++++---
+ pyverse/catalog/urls.py                 | 14 ++++++++++
+ pyverse/coding/models.py                | 15 ++++-------
+ pyverse/freeze.py                       | 36 +++++++++++++++++--------
+ pyverse/tests/e2e/test_browser_smoke.py |  2 +-
+ 5 files changed, 60 insertions(+), 25 deletions(-)
+
+diff --git a/pyverse/catalog/tests/test_problems.py b/pyverse/catalog/tests/test_problems.py
+index 3b883c5..77f9228 100644
+--- a/pyverse/catalog/tests/test_problems.py
++++ b/pyverse/catalog/tests/test_problems.py
+@@ -71,12 +71,24 @@ def sheet_dir(tmp_path, monkeypatch):
+     return tmp_path
+ 
+ 
+-def test_one_canonical_url_for_both_routes(world, client):
++def test_old_problem_route_redirects_to_the_one_canonical_url(world, client):
+     new = client.get("/problems/two-sum/")
+     old = client.get("/practice/problem/two-sum/")
+-    assert new.status_code == old.status_code == HTTPStatus.OK
++    assert new.status_code == HTTPStatus.OK
+     assert canon(new.content.decode()) == "/problems/two-sum/"
+-    assert canon(old.content.decode()) == "/problems/two-sum/"
++    assert old.status_code == HTTPStatus.MOVED_PERMANENTLY
++    assert old["Location"] == "/problems/two-sum/"
++
++
++def test_problem_page_has_its_own_breadcrumb(world, client):
++    html = client.get("/problems/two-sum/").content.decode()
++    nav = html[html.index('aria-label="Breadcrumb"') :]
++    nav = nav[: nav.index("</nav>")]
++    assert 'href="/"' in nav
++    assert 'href="/problems/"' in nav
++    assert "Practice" not in nav
++    assert 'aria-current="page"' in nav
++    assert '"BreadcrumbList"' in html
+ 
+ 
+ def test_new_route_404s_unknown_and_retired(world, client):
+diff --git a/pyverse/catalog/urls.py b/pyverse/catalog/urls.py
+index c514f84..028244f 100644
+--- a/pyverse/catalog/urls.py
++++ b/pyverse/catalog/urls.py
+@@ -1,10 +1,24 @@
+ from django.urls import path
++from django.views.generic import RedirectView
+ 
+ from pyverse.catalog import problem_views as pv
++from pyverse.catalog import redirects
+ from pyverse.catalog import views
+ 
+ app_name = "catalog"
++
++# One 301 per row of catalog/redirects.toml, ahead of the Wagtail catch-all, so
++# the old URL answers the same way while authoring as the export's stub does.
++redirect_patterns = [
++    path(
++        source.lstrip("/"),
++        RedirectView.as_view(url=target, permanent=True),
++    )
++    for source, target in redirects.table().items()
++]
++
+ urlpatterns = [
++    *redirect_patterns,
+     path("problems/", pv.directory, name="problems"),
+     path("problems/index.json", pv.index_json, name="problems-index"),
+     path(
+diff --git a/pyverse/coding/models.py b/pyverse/coding/models.py
+index 787c6e2..ef0160b 100644
+--- a/pyverse/coding/models.py
++++ b/pyverse/coding/models.py
+@@ -417,21 +417,16 @@ class CodingProblem(ItemIdentity, ClusterableModel):
+         super().save(*args, **kwargs)
+ 
+     def get_absolute_url(self):
+-        """Canonical URL: flat, under the Practice hub.
++        """The one URL: `/problems/<slug>/`.
+ 
+-        Was `/practice/<topic>/<slug>/`; every published nested URL is kept
+-        alive by a permanent redirect (see the `coding` data migration), so the
+-        move costs no inbound links.
++        Was `/practice/<topic>/<slug>/`, then `/practice/problem/<slug>/`; both
++        old shapes now 301 here (see `catalog/redirects.toml`).
+         """
+-        return f"/practice/problem/{self.slug}/"
++        return self.canonical_url
+ 
+     @property
+     def canonical_url(self):
+-        """The one canonical URL (`/problems/<slug>/`).
+-
+-        `get_absolute_url` still returns the older `/practice/problem/<slug>/`,
+-        which keeps working and carries a canonical tag pointing here.
+-        """
++        """`/problems/<slug>/` (kept as a name of its own for the SEO code)."""
+         return f"/problems/{self.slug}/"
+ 
+     @property
+diff --git a/pyverse/freeze.py b/pyverse/freeze.py
+index 3a4f905..2efb5a5 100644
+--- a/pyverse/freeze.py
++++ b/pyverse/freeze.py
+@@ -150,27 +150,41 @@ def _live_redirects():
+     return [row for row in Redirect.objects.all().order_by("old_path") if row.link]
+ 
+ 
++def redirect_rules() -> dict[str, str]:
++    """``{"/old/": target}``: the committed table plus Wagtail's own rows.
++
++    The table wins when both name the same old path, and a Wagtail row whose
++    target the table moves is pointed at the final URL, so no stub ever
++    points at another stub (one hop at most).
++    """
++    from pyverse.catalog import redirects  # noqa: PLC0415
++
++    rules = {
++        redirects.normalise(row.old_path): redirects.final_target(row.link)
++        for row in _live_redirects()
++    }
++    rules.update(redirects.table())
++    return dict(sorted(rules.items()))
++
++
+ def legacy_redirect_paths():
+     """Old paths that must not collide with a real page in the export."""
+     taken = set(discovered().pages)
+-    for row in _live_redirects():
+-        path = row.old_path.lstrip("/") + "/"
++    for old in redirect_rules():
++        path = old.lstrip("/")
+         if path not in taken:
+             yield {"path": path}
+ 
+ 
+ def render_redirect_stub(request, path=""):
+     """A redirect page for hosts that can't issue a 301 of their own."""
+-    from wagtail.contrib.redirects.models import Redirect  # noqa: PLC0415
++    from pyverse.catalog import redirects  # noqa: PLC0415
+ 
+-    # Stored paths keep their leading slash and drop the trailing one
+-    # (`Redirect.normalise_path`), while the route kwarg has neither.
+-    old_path = Redirect.normalise_path("/" + path.lstrip("/"))
+-    row = Redirect.objects.filter(old_path=old_path).first()
+-    if row is None or not row.link:
++    link = redirect_rules().get(redirects.normalise(path))
++    if link is None:
+         return page_not_found(request, Exception("Not found"))
+ 
+-    target = escape(row.link, quote=True)
++    target = escape(link, quote=True)
+     body = (
+         "<!DOCTYPE html>\n"
+         '<html lang="en">\n<head>\n<meta charset="utf-8" />\n'
+@@ -185,8 +199,8 @@ def render_redirect_stub(request, path=""):
+ 
+ 
+ def render_redirects_file(request):
+-    """Netlify / Cloudflare Pages redirect rules, one `301` per row."""
+-    lines = [f"/{row.old_path.lstrip('/')} {row.link} 301" for row in _live_redirects()]
++    """Netlify / Cloudflare Pages redirect rules, one `301` per rule."""
++    lines = [f"{old} {target} 301" for old, target in redirect_rules().items()]
+     return HttpResponse(
+         "\n".join(lines) + "\n",
+         content_type="text/plain; charset=utf-8",
+diff --git a/pyverse/tests/e2e/test_browser_smoke.py b/pyverse/tests/e2e/test_browser_smoke.py
+index 18d7bae..cbc2ab7 100644
+--- a/pyverse/tests/e2e/test_browser_smoke.py
++++ b/pyverse/tests/e2e/test_browser_smoke.py
+@@ -56,7 +56,7 @@ def page(browser):
+ 
+ 
+ def _open_problem(page):
+-    page.goto(f"{BASE}/practice/problem/{PROBLEM}/")
++    page.goto(f"{BASE}/problems/{PROBLEM}/")
+     page.wait_for_selector(
+         "body[data-pyverse-ready='1']",
+         timeout=BOOT_MS,
+-- 
+2.43.0
+

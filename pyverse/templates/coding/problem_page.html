@@ -17,6 +17,7 @@ Problem data is baked into this page at build time (spec §5.2 approach A) — n
 runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 {% endcomment %}
 {% block extra_head %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {# CodeMirror 5, same build the reference engine uses. #}
   <link rel="stylesheet"
         href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
@@ -951,7 +952,11 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {# ── breadcrumb + title ──────────────────────────────────────── #}
-    {% include "components/breadcrumb.html" with page=page current=problem.title %}
+    {% if trail %}{# /problems/<slug>/: Home › Problems › Title #}
+      {% include "catalog/_crumbs.html" %}
+    {% else %}
+      {% include "components/breadcrumb.html" with page=page current=problem.title %}
+    {% endif %}
     <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">{{ problem.title }}</h1>
     {# ── problem metadata ────────────────────────────────────────── #}
     <div class="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-[11px]">

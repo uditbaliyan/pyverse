@@ -26,10 +26,13 @@ def problem_detail(request, slug):
         request,
         "coding/problem_page.html",
         {
+            # `page` still feeds the SEO title/description and the page chrome;
+            # the breadcrumb is the problem's own, not the Practice hub's tree.
             "page": hub,
             "problem": problem,
             "topic": problem.topic,
             "payload": problem.grading_payload(),
+            **_crumbs(request, [], problem.title),
         },
     )
 

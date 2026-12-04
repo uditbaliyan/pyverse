@@ -1,0 +1,267 @@
+From 7bbd1e4f5628fddbab345c5bc910492e8c2b2d9c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 07:58:21 +0000
+Subject: [PATCH 5/6] nav: apply_navigation command and config; section tones
+ for new areas
+
+---
+ docs/restructure/navigation.toml              | 29 +++++++++
+ .../management/commands/apply_navigation.py   | 61 +++++++++++++++++++
+ pyverse/catalog/navigation.py                 | 58 ++++++++++++++++++
+ pyverse/catalog/tests/test_navigation.py      | 60 ++++++++++++++++++
+ pyverse/home/context_processors.py            |  3 +
+ 5 files changed, 211 insertions(+)
+ create mode 100644 docs/restructure/navigation.toml
+ create mode 100644 pyverse/catalog/management/commands/apply_navigation.py
+ create mode 100644 pyverse/catalog/navigation.py
+ create mode 100644 pyverse/catalog/tests/test_navigation.py
+
+diff --git a/docs/restructure/navigation.toml b/docs/restructure/navigation.toml
+new file mode 100644
+index 0000000..f063f34
+--- /dev/null
++++ b/docs/restructure/navigation.toml
+@@ -0,0 +1,29 @@
++# Primary navigation, in order. Applied by `manage.py apply_navigation`.
++# An item is either a new link (label + url) or `keep = "<label>"`: the
++# existing CMS row with that label stays as it is, in this position.
++#
++# confirm: the agreed list also names Roadmaps, but no Roadmaps page exists in
++# the code or the CMS tree, and a link to it would fail the export crawl. Add
++# `[[item]]\nkeep = "Roadmaps"` (or a label + url) once the page exists.
++# confirm: About, Labs and Sheets leave the bar with this list; they stay
++# reachable by URL. Re-add them here if you want them in the nav.
++
++[[item]]
++label = "Courses"
++url = "/learn/"
++
++[[item]]
++label = "Question Bank"
++url = "/question-bank/"
++
++[[item]]
++label = "Problems"
++url = "/problems/"
++
++[[item]]
++label = "Playground"
++url = "/playground/python/"
++
++[[item]]
++label = "Blog"
++url = "/python/"
+diff --git a/pyverse/catalog/management/commands/apply_navigation.py b/pyverse/catalog/management/commands/apply_navigation.py
+new file mode 100644
+index 0000000..927c27b
+--- /dev/null
++++ b/pyverse/catalog/management/commands/apply_navigation.py
+@@ -0,0 +1,61 @@
++"""Set the primary navigation from ``docs/restructure/navigation.toml``.
++
++    manage.py apply_navigation [--dry-run] [--file other.toml]
++
++Idempotent: when the nav already matches, nothing is written. Replaces only the
++nav rows of the default site's settings; footer links and every other setting
++stay as they are. Run it after `load_content` (which restores the CMS nav).
++"""
++
++from pathlib import Path
++
++from django.conf import settings
++from django.core.management.base import BaseCommand
++from django.core.management.base import CommandError
++from django.db import transaction
++from wagtail.models import Site
++
++from pyverse.catalog import navigation as nav
++from pyverse.home.models import NavItem
++from pyverse.home.models import SiteSettings
++
++DEFAULT_FILE = Path(settings.BASE_DIR) / "docs" / "restructure" / "navigation.toml"
++
++
++class Command(BaseCommand):
++    help = "Apply the new primary navigation (Courses, Question Bank, ...)."
++
++    def add_arguments(self, parser):
++        parser.add_argument("--file", type=Path, default=DEFAULT_FILE)
++        parser.add_argument("--dry-run", action="store_true")
++
++    def handle(self, *args, **opts):
++        site = Site.objects.filter(is_default_site=True).first()
++        if site is None:
++            msg = "no default site"
++            raise CommandError(msg)
++        site_settings = SiteSettings.for_site(site)
++        rows = list(site_settings.nav_items.all())
++        try:
++            target = nav.plan(nav.load(opts["file"]), {r.label: r.url for r in rows})
++        except nav.NavigationError as exc:
++            raise CommandError("\n  ".join(["navigation:", *exc.errors])) from exc
++
++        if [(r.label, r.url) for r in rows] == target:
++            self.stdout.write("navigation already up to date")
++            return
++        for label, url in target:
++            self.stdout.write(f"  {label} -> {url}")
++        if opts["dry_run"]:
++            self.stdout.write("dry run: nothing written")
++            return
++        with transaction.atomic():
++            NavItem.objects.filter(settings=site_settings).delete()
++            for order, (label, url) in enumerate(target):
++                NavItem.objects.create(
++                    settings=site_settings,
++                    label=label,
++                    link_external=url,
++                    sort_order=order,
++                )
++        self.stdout.write(f"navigation set ({len(target)} items)")
+diff --git a/pyverse/catalog/navigation.py b/pyverse/catalog/navigation.py
+new file mode 100644
+index 0000000..ce9e604
+--- /dev/null
++++ b/pyverse/catalog/navigation.py
+@@ -0,0 +1,58 @@
++"""Plan and apply the primary navigation from ``docs/restructure/navigation.toml``."""
++
++from __future__ import annotations
++
++import tomllib
++from typing import TYPE_CHECKING
++
++if TYPE_CHECKING:
++    from pathlib import Path
++
++_FIELDS = {"label", "url", "keep"}
++
++
++class NavigationError(Exception):
++    def __init__(self, errors: list[str]):
++        self.errors = errors
++        super().__init__("; ".join(errors))
++
++
++def parse(text: str) -> list[dict]:
++    data = tomllib.loads(text)
++    errors = [f"unknown top-level key {k!r}" for k in sorted(set(data) - {"item"})]
++    items = data.get("item", [])
++    for i, item in enumerate(items, 1):
++        name = f"item #{i}"
++        errors += [f"{name}: unknown field {k!r}" for k in sorted(set(item) - _FIELDS)]
++        if "keep" in item:
++            if set(item) != {"keep"}:
++                errors.append(f"{name}: `keep` takes no other field")
++        elif not (item.get("label") and str(item.get("url", "")).startswith("/")):
++            errors.append(f"{name}: needs a label and a url starting with '/'")
++    labels = [i.get("label") or i.get("keep") for i in items]
++    errors += [
++        f"duplicate item {x!r}"
++        for x in sorted({x for x in labels if labels.count(x) > 1})
++    ]
++    if not items:
++        errors.append("no items")
++    if errors:
++        raise NavigationError(errors)
++    return items
++
++
++def load(path: Path) -> list[dict]:
++    return parse(path.read_text(encoding="utf-8"))
++
++
++def plan(items: list[dict], current: dict[str, str]) -> list[tuple[str, str]]:
++    """Final ``[(label, url)]``. ``current`` maps today's labels to urls."""
++    missing = [i["keep"] for i in items if "keep" in i and i["keep"] not in current]
++    if missing:
++        raise NavigationError(
++            [f"keep {m!r}: no such nav item in the CMS" for m in missing],
++        )
++    return [
++        (i["keep"], current[i["keep"]]) if "keep" in i else (i["label"], i["url"])
++        for i in items
++    ]
+diff --git a/pyverse/catalog/tests/test_navigation.py b/pyverse/catalog/tests/test_navigation.py
+new file mode 100644
+index 0000000..e2f758e
+--- /dev/null
++++ b/pyverse/catalog/tests/test_navigation.py
+@@ -0,0 +1,60 @@
++"""Navigation: strict config, plan, idempotent apply."""
++
++from pathlib import Path
++
++import pytest
++from django.core.management import call_command
++
++from pyverse.catalog import navigation as nav
++
++NAV_FILE = Path(__file__).parents[3] / "docs" / "restructure" / "navigation.toml"
++
++
++def test_navigation_file_has_the_agreed_labels_in_order():
++    items = nav.load(NAV_FILE)
++    labels = [i.get("label") or i["keep"] for i in items]
++    assert labels == [
++        "Courses",
++        "Question Bank",
++        "Problems",
++        "Playground",
++        "Blog",
++    ]
++
++
++@pytest.mark.parametrize(
++    "text",
++    ['[[item]]\nlabel="A"\nurl="a"\n', '[[item]]\nkeep="A"\nurl="/a/"\n', "x=1\n"],
++)
++def test_navigation_is_strict(text):
++    with pytest.raises(nav.NavigationError):
++        nav.parse(text)
++
++
++def test_navigation_plan_keeps_cms_rows_and_fails_on_a_missing_one():
++    items = nav.parse(
++        '[[item]]\nkeep = "Roadmaps"\n[[item]]\nlabel = "B"\nurl = "/b/"\n',
++    )
++    assert nav.plan(items, {"Roadmaps": "/r/"}) == [("Roadmaps", "/r/"), ("B", "/b/")]
++    with pytest.raises(nav.NavigationError):
++        nav.plan(items, {})
++
++
++@pytest.mark.django_db
++def test_apply_navigation_is_idempotent(tmp_path):
++    from wagtail.models import Site  # noqa: PLC0415
++
++    from pyverse.home.models import NavItem  # noqa: PLC0415
++    from pyverse.home.models import SiteSettings  # noqa: PLC0415
++
++    site_settings = SiteSettings.for_site(Site.objects.get(is_default_site=True))
++    NavItem.objects.create(settings=site_settings, label="Old", link_external="/old/")
++    call_command("apply_navigation", "--dry-run")
++    assert NavItem.objects.filter(label="Old").exists()
++    call_command("apply_navigation")
++    rows = [(r.label, r.url) for r in site_settings.nav_items.all()]
++    assert [r[0] for r in rows][:3] == ["Courses", "Question Bank", "Problems"]
++    assert rows[-1] == ("Blog", "/python/")
++    assert not NavItem.objects.filter(label="Old").exists()
++    call_command("apply_navigation")
++    assert [(r.label, r.url) for r in site_settings.nav_items.all()] == rows
+diff --git a/pyverse/home/context_processors.py b/pyverse/home/context_processors.py
+index c5876aa..306aafa 100644
+--- a/pyverse/home/context_processors.py
++++ b/pyverse/home/context_processors.py
+@@ -16,6 +16,9 @@ from pyverse.home.models import SiteSettings
+ _SECTION_TONES = (
+     ("/learn", 1),
+     ("/practice", 2),
++    ("/question-bank", 2),
++    ("/problems", 2),
++    ("/playground", 3),
+     ("/labs", 3),
+     ("/python", 4),
+     ("/blog", 4),
+-- 
+2.43.0
+

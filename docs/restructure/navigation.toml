@@ -1,0 +1,29 @@
+# Primary navigation, in order. Applied by `manage.py apply_navigation`.
+# An item is either a new link (label + url) or `keep = "<label>"`: the
+# existing CMS row with that label stays as it is, in this position.
+#
+# confirm: the agreed list also names Roadmaps, but no Roadmaps page exists in
+# the code or the CMS tree, and a link to it would fail the export crawl. Add
+# `[[item]]\nkeep = "Roadmaps"` (or a label + url) once the page exists.
+# confirm: About, Labs and Sheets leave the bar with this list; they stay
+# reachable by URL. Re-add them here if you want them in the nav.
+
+[[item]]
+label = "Courses"
+url = "/learn/"
+
+[[item]]
+label = "Question Bank"
+url = "/question-bank/"
+
+[[item]]
+label = "Problems"
+url = "/problems/"
+
+[[item]]
+label = "Playground"
+url = "/playground/python/"
+
+[[item]]
+label = "Blog"
+url = "/python/"

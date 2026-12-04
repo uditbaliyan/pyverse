@@ -417,21 +417,16 @@ class CodingProblem(ItemIdentity, ClusterableModel):
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
-        """Canonical URL: flat, under the Practice hub.
+        """The one URL: `/problems/<slug>/`.
 
-        Was `/practice/<topic>/<slug>/`; every published nested URL is kept
-        alive by a permanent redirect (see the `coding` data migration), so the
-        move costs no inbound links.
+        Was `/practice/<topic>/<slug>/`, then `/practice/problem/<slug>/`; both
+        old shapes now 301 here (see `catalog/redirects.toml`).
         """
-        return f"/practice/problem/{self.slug}/"
+        return self.canonical_url
 
     @property
     def canonical_url(self):
-        """The one canonical URL (`/problems/<slug>/`).
-
-        `get_absolute_url` still returns the older `/practice/problem/<slug>/`,
-        which keeps working and carries a canonical tag pointing here.
-        """
+        """`/problems/<slug>/` (kept as a name of its own for the SEO code)."""
         return f"/problems/{self.slug}/"
 
     @property

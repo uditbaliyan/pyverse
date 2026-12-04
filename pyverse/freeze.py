@@ -150,27 +150,41 @@ def _live_redirects():
     return [row for row in Redirect.objects.all().order_by("old_path") if row.link]
 
 
+def redirect_rules() -> dict[str, str]:
+    """``{"/old/": target}``: the committed table plus Wagtail's own rows.
+
+    The table wins when both name the same old path, and a Wagtail row whose
+    target the table moves is pointed at the final URL, so no stub ever
+    points at another stub (one hop at most).
+    """
+    from pyverse.catalog import redirects  # noqa: PLC0415
+
+    rules = {
+        redirects.normalise(row.old_path): redirects.final_target(row.link)
+        for row in _live_redirects()
+    }
+    rules.update(redirects.table())
+    return dict(sorted(rules.items()))
+
+
 def legacy_redirect_paths():
     """Old paths that must not collide with a real page in the export."""
     taken = set(discovered().pages)
-    for row in _live_redirects():
-        path = row.old_path.lstrip("/") + "/"
+    for old in redirect_rules():
+        path = old.lstrip("/")
         if path not in taken:
             yield {"path": path}
 
 
 def render_redirect_stub(request, path=""):
     """A redirect page for hosts that can't issue a 301 of their own."""
-    from wagtail.contrib.redirects.models import Redirect  # noqa: PLC0415
+    from pyverse.catalog import redirects  # noqa: PLC0415
 
-    # Stored paths keep their leading slash and drop the trailing one
-    # (`Redirect.normalise_path`), while the route kwarg has neither.
-    old_path = Redirect.normalise_path("/" + path.lstrip("/"))
-    row = Redirect.objects.filter(old_path=old_path).first()
-    if row is None or not row.link:
+    link = redirect_rules().get(redirects.normalise(path))
+    if link is None:
         return page_not_found(request, Exception("Not found"))
 
-    target = escape(row.link, quote=True)
+    target = escape(link, quote=True)
     body = (
         "<!DOCTYPE html>\n"
         '<html lang="en">\n<head>\n<meta charset="utf-8" />\n'
@@ -185,8 +199,8 @@ def render_redirect_stub(request, path=""):
 
 
 def render_redirects_file(request):
-    """Netlify / Cloudflare Pages redirect rules, one `301` per row."""
-    lines = [f"/{row.old_path.lstrip('/')} {row.link} 301" for row in _live_redirects()]
+    """Netlify / Cloudflare Pages redirect rules, one `301` per rule."""
+    lines = [f"{old} {target} 301" for old, target in redirect_rules().items()]
     return HttpResponse(
         "\n".join(lines) + "\n",
         content_type="text/plain; charset=utf-8",

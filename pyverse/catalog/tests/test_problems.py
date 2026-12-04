@@ -71,12 +71,24 @@ def sheet_dir(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_one_canonical_url_for_both_routes(world, client):
+def test_old_problem_route_redirects_to_the_one_canonical_url(world, client):
     new = client.get("/problems/two-sum/")
     old = client.get("/practice/problem/two-sum/")
-    assert new.status_code == old.status_code == HTTPStatus.OK
+    assert new.status_code == HTTPStatus.OK
     assert canon(new.content.decode()) == "/problems/two-sum/"
-    assert canon(old.content.decode()) == "/problems/two-sum/"
+    assert old.status_code == HTTPStatus.MOVED_PERMANENTLY
+    assert old["Location"] == "/problems/two-sum/"
+
+
+def test_problem_page_has_its_own_breadcrumb(world, client):
+    html = client.get("/problems/two-sum/").content.decode()
+    nav = html[html.index('aria-label="Breadcrumb"') :]
+    nav = nav[: nav.index("</nav>")]
+    assert 'href="/"' in nav
+    assert 'href="/problems/"' in nav
+    assert "Practice" not in nav
+    assert 'aria-current="page"' in nav
+    assert '"BreadcrumbList"' in html
 
 
 def test_new_route_404s_unknown_and_retired(world, client):

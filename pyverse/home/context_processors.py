@@ -16,6 +16,9 @@ from pyverse.home.models import SiteSettings
 _SECTION_TONES = (
     ("/learn", 1),
     ("/practice", 2),
+    ("/question-bank", 2),
+    ("/problems", 2),
+    ("/playground", 3),
     ("/labs", 3),
     ("/python", 4),
     ("/blog", 4),
