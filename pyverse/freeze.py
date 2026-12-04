@@ -86,6 +86,11 @@ def seed_paths():
 
     for path in landing_paths():
         yield page_key(path)
+    # Playground: one page per configured library (a bad config fails the build).
+    from pyverse.playground.libraries import sitemap_entries as playground_entries  # noqa: PLC0415
+
+    for path, _lastmod in playground_entries():
+        yield page_key(path)
 
 
 @lru_cache(maxsize=1)

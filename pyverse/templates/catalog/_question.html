@@ -3,6 +3,7 @@
   <h3 class="pv-q__text"><span class="pv-parsons__num">{{ row.number }}</span> {{ row.q.text }}</h3>
   <p class="font-mono text-[12px] text-muted">{{ row.q.quiz.title }}</p>
   {% if row.q.code_snippet %}<pre class="pv-parsons__out"><code>{{ row.q.code_snippet }}</code></pre>{% endif %}
+  {% if row.q.code_snippet %}<p class="mt-1">{% include "playground/open_in_playground.html" with code=row.q.code_snippet %}</p>{% endif %}
   <ol class="mt-3 list-[upper-alpha] pl-6 grid gap-1">
     {% for option in row.options %}<li>{{ option.text }}</li>{% endfor %}
   </ol>

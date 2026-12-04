@@ -19,6 +19,7 @@
   <details class="mt-3">
     <summary class="cursor-pointer font-bold">Show solution</summary>
     <pre class="pv-parsons__out"><code>{{ row.solution }}</code></pre>
+    <p class="mt-2">{% include "playground/open_in_playground.html" with code=row.solution %}</p>
   </details>
   {{ row.p.payload|json_script:row.payload_id }}
 </article>

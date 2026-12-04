@@ -1,0 +1,2 @@
+{# {% include "playground/open_in_playground.html" with code=some_code %}: a plain link whose #code= is already in the HTML. Optional: link_class. #}
+{% load playground_tags %}{% playground_url code as pg_href %}{% if pg_href %}<a class="{{ link_class|default:'pv-pg-link font-mono text-[12px] underline underline-offset-4' }}" href="{{ pg_href }}">Open in Playground</a>{% endif %}

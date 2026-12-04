@@ -520,6 +520,21 @@ class QuestionBankSitemap(_CanonicalOrigin, Sitemap):
         return obj[0]
 
 
+class PlaygroundSitemap(_CanonicalOrigin, Sitemap):
+    """`/playground/<library>/` for every configured library."""
+
+    def items(self):
+        from pyverse.playground.libraries import sitemap_entries  # noqa: PLC0415
+
+        return sitemap_entries()
+
+    def lastmod(self, obj):
+        return obj[1]
+
+    def location(self, obj):
+        return obj[0]
+
+
 # What `/sitemap.xml` serves, and the same set the static export walks.
 SITEMAPS = {
     "pages": LivePageSitemap,
@@ -527,4 +542,5 @@ SITEMAPS = {
     "quizzes": QuizSitemap,
     "question_bank": QuestionBankSitemap,
     "problem_directory": ProblemDirectorySitemap,
+    "playground": PlaygroundSitemap,
 }

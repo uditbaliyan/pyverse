@@ -88,6 +88,7 @@ pyverse/
 ├── coding/            CodingProblem snippet: tests, hints, editorial, reference solution
 ├── quiz/              Quiz pages + client-side scoring
 ├── labs/              Labs: free-run playgrounds (LabPage); the tracer runtime is shared with problem pages
+├── playground/        /playground/<library>/: editor + output on the shared Pyodide worker protocol; config in library_configs/*.toml
 ├── puput/             Vendored blog for /python/notes/
 ├── ai_content/        Optional LLM-assisted drafting + out-of-process answer-key verifier
 ├── users/ theme/ common/   Auth scaffolding (authoring only), Tailwind, shared blocks
@@ -143,7 +144,7 @@ uv run pytest                     # unit + page + command tests
 uv run ruff check .               # lint
 uv run mypy pyverse               # types
 uv run python manage.py makemigrations --check --dry-run \
-    home lms quiz coding topics puput labs users
+    home lms quiz coding topics puput labs users catalog drills playground
 ```
 
 ---

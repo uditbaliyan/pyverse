@@ -33,6 +33,7 @@ urlpatterns = [
     #
     # Question Bank: before the Wagtail catch-all below.
     path("", include("pyverse.catalog.urls")),
+    path("", include("pyverse.playground.urls")),
     path("", include("pyverse.puput.urls")),
     path("cms/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),

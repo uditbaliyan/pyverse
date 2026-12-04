@@ -1085,6 +1085,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
             <div class="editor-header">
               <div class="lang-tag"><span class="ldot"></span> Python · {{ problem.comparator }}</div>
               <div class="eactions">
+                {% include "playground/open_in_playground.html" with code=problem.starter_code link_class="btn btn-ghost" %}
                 <button class="btn btn-ghost" id="reset-btn" type="button">Reset</button>
                 <button class="btn btn-ghost"
                         id="trace-btn"
