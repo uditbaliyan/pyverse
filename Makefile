@@ -25,9 +25,9 @@ test: vendor
 # migrated but never wiped or seeded, because load_content replaces the page tree.
 DB ?= build.sqlite3
 ifeq ($(DB),build.sqlite3)
-PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index
+PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index && uv run python manage.py apply_navigation
 else
-PREPARE_DB = uv run python manage.py migrate
+PREPARE_DB = uv run python manage.py migrate && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index
 endif
 
 build-site: vendor tailwind
@@ -37,3 +37,4 @@ build-site: vendor tailwind
 	sh -c '$(PREPARE_DB) && uv run python manage.py distill-local _site --collectstatic --force'
 	uv run python -m pyverse.relativize _site
 	python3 utility/check_export.py _site --min-pages 38
+	python3 utility/check_redirects.py _site --baseline docs/restructure/baseline/urls.txt

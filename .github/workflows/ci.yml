@@ -133,6 +133,7 @@ jobs:
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
           uv run python manage.py rebuild_content_index
+          uv run python manage.py apply_navigation
           uv run python manage.py distill-local _site --collectstatic --force
           uv run python -m pyverse.relativize _site
 
@@ -145,6 +146,9 @@ jobs:
 
       - name: Check export (placeholders, dead refs, duplicate ids, page floor)
         run: python3 utility/check_export.py _site --min-pages 38
+
+      - name: Check redirects (baseline URLs, stubs, _redirects, no chains)
+        run: python3 utility/check_redirects.py _site --baseline docs/restructure/baseline/urls.txt
 
   e2e:
     # Headless-browser smoke test of the learner loop (pyverse/tests/e2e).
@@ -193,8 +197,9 @@ jobs:
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
           uv run python manage.py rebuild_content_index
+          uv run python manage.py apply_navigation
           nohup uv run python manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1 &
-          for i in $(seq 1 30); do curl -sf "$PYVERSE_E2E_URL/practice/problem/two-sum/" -o /dev/null && break; sleep 2; done
+          for i in $(seq 1 30); do curl -sf "$PYVERSE_E2E_URL/problems/two-sum/" -o /dev/null && break; sleep 2; done
 
       - name: Browser smoke test
         run: uv run --with playwright pytest -m e2e pyverse/tests/e2e
