@@ -1,0 +1,106 @@
+uid = "problem:combination-sum-iii"
+slug = "combination-sum-iii"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Combination Sum III"
+difficulty = "medium"
+function_name = "combination_sum_iii"
+function_signature = "(k: int, n: int) -> list[list[int]]"
+comparator = "sorted_list"
+trace_case = 3
+patterns = ["Recursion"]
+techniques = ["Backtracking", "Pruning"]
+constraints = ["2 <= k <= 9", "1 <= n <= 60"]
+description = "<p>Choose exactly <code>k</code> different digits from <code>1</code> to <code>9</code> so that they add up to <code>n</code>. Return every such combination, each in increasing order.</p><p>No digit may be used twice. The combinations may be returned in any order.</p>"
+starter_code = '''
+def combination_sum_iii(k: int, n: int) -> list[list[int]]:
+    # Pick digits in increasing order; stop when you hold k digits and check whether the sum is n.
+    pass
+'''
+solution_code = '''
+def combination_sum_iii(k: int, n: int) -> list[list[int]]:
+    result = []
+    def search(start: int, remaining: int, path: list[int]) -> None:
+        if len(path) == k:
+            if remaining == 0:
+                result.append(path[:])
+            return
+        for digit in range(start, 10):
+            if digit > remaining:
+                break
+            path.append(digit)
+            search(digit + 1, remaining - digit, path)
+            path.pop()
+    search(1, n, [])
+    return result
+'''
+
+[[examples]]
+input = "k = 3, n = 7"
+output = "[[1, 2, 4]]"
+note = "Only 1 + 2 + 4 works"
+
+[[examples]]
+input = "k = 3, n = 9"
+output = "[[1, 2, 6], [1, 3, 5], [2, 3, 4]]"
+note = "1 + 2 + 6, 1 + 3 + 5 and 2 + 3 + 4"
+
+[[hints]]
+text = "<p>Only nine digits exist, so the search space is small. How do you stop yourself from picking the same digit twice or listing a set in two orders?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Pass the next allowed digit down the recursion; picking digit d means the next pick must be at least d + 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A combination is only complete when it holds exactly k digits; at that point check whether the leftover sum is 0.</p>"
+
+[[approaches]]
+name = "Check every k-subset"
+description = "<p>Use combinations of 1..9 and keep the ones that sum to n.</p>"
+time_complexity = "O(C(9, k) * k)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Backtracking with pruning"
+description = "<p>Stop a branch as soon as the next digit exceeds what is left.</p>"
+time_complexity = "O(C(9, k) * k)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "Digits are tried in increasing order, so once one is too big every later digit is too big as well."
+
+[[trace_predictions]]
+line = 6
+question = "For k = 2, n = 4, what is <code>path</code> the first time <code>result.append(path[:])</code> is reached?"
+answer = "[1, 3], the first valid combination."
+
+[[test_cases]]
+input = "3, 7"
+expected_output = "[[1, 2, 4]]"
+
+[[test_cases]]
+input = "3, 9"
+expected_output = "[[1, 2, 6], [1, 3, 5], [2, 3, 4]]"
+
+[[test_cases]]
+input = "2, 4"
+expected_output = "[[1, 3]]"
+
+[[test_cases]]
+input = "4, 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 18"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "9, 45"
+expected_output = "[[1, 2, 3, 4, 5, 6, 7, 8, 9]]"
+is_hidden = true

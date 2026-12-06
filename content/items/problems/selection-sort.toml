@@ -1,0 +1,105 @@
+uid = "problem:selection-sort"
+slug = "selection-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Selection Sort"
+function_name = "selection_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Sorting"]
+techniques = ["Nested Loops", "Swap", "Tuple Unpacking"]
+constraints = ["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order, using <strong>selection sort</strong>: on each pass, find the smallest value in the unsorted part and swap it into the next free slot at the front.</p><p>Do not call <code>sorted()</code> or <code>list.sort()</code>. The input list may be empty.</p>"
+starter_code = '''
+def selection_sort(nums: list[int]) -> list[int]:
+    # For each position i, find the index of the smallest value in nums[i:] and swap it into place.
+    pass
+'''
+solution_code = '''
+def selection_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    n = len(arr)
+    for i in range(n - 1):
+        smallest = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[smallest]:
+                smallest = j
+        arr[i], arr[smallest] = arr[smallest], arr[i]
+    return arr
+'''
+
+[[examples]]
+input = "nums = [5, 2, 9, 1, 3]"
+output = "[1, 2, 3, 5, 9]"
+note = "each pass fixes one more value at the front"
+
+[[examples]]
+input = "nums = [3, 3, 1, 3]"
+output = "[1, 3, 3, 3]"
+note = "duplicates are kept"
+
+[[hints]]
+text = "<p>After the first pass, which value must sit at index 0?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Track the index of the smallest value seen so far in the unsorted part, then swap once at the end of the pass.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The outer loop only needs <code>n - 1</code> passes: when one value is left, it is already in place.</p>"
+
+[[approaches]]
+name = "Selection sort"
+description = "<p>Repeatedly pick the minimum of the unsorted part and swap it to the front.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1) extra"
+
+[[approaches]]
+name = "Built-in sort"
+description = "<code>sorted(nums)</code> uses Timsort."
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "One swap per pass: selection sort does at most n - 1 swaps, fewer than bubble or insertion sort."
+
+[[trace_predictions]]
+line = 9
+question = "For [5, 2, 9, 1, 3], what is <code>smallest</code> the first time this line is reached?"
+answer = "3, the index where the value 1 sits."
+
+[[test_cases]]
+input = "[5, 2, 9, 1, 3]"
+expected_output = "[1, 2, 3, 5, 9]"
+
+[[test_cases]]
+input = "[4, 3, 2, 1]"
+expected_output = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 1, 3]"
+expected_output = "[1, 3, 3, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 5, -9, 0]"
+expected_output = "[-9, -2, 0, 5]"
+is_hidden = true

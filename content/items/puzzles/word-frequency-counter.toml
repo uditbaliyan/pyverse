@@ -1,0 +1,61 @@
+uid = "puzzle:word-frequency-counter"
+slug = "word-frequency-counter"
+subject = "python-basics/control-flow"
+topic = "drills/parsons/control-flow-and-loops"
+title = "Word Frequency Counter"
+difficulty = "medium"
+concept = "Dictionary Iteration"
+description = "Build a function that counts word frequencies in a sentence and prints each word with its count in `word: count` format, sorted alphabetically. Use a dict and a loop."
+expected_output = '''
+apple: 2
+banana: 1
+cherry: 3'''
+
+[[lines]]
+text = "def count_words(sentence):"
+feedback = "This must be the first line — it defines the function."
+
+[[lines]]
+text = "freq = {}"
+indent = 1
+feedback = "Initialize the frequency dict at indent level 1 (inside the function)."
+
+[[lines]]
+text = "for word in sentence.split():"
+indent = 1
+feedback = "Iterate over words — one indent level inside the function body."
+
+[[lines]]
+text = "freq[word] = freq.get(word, 0) + 1"
+indent = 2
+feedback = "This is the body of the for-loop, so it needs 2 levels of indentation."
+
+[[lines]]
+text = "for word in sorted(freq):"
+indent = 1
+feedback = "Second loop to print results — back to 1 level of indent."
+
+[[lines]]
+text = "print(f\"{word}: {freq[word]}\")"
+indent = 2
+feedback = "Inside the print loop — 2 levels of indent."
+
+[[lines]]
+text = "sentence = \"apple banana cherry apple cherry cherry\""
+feedback = "Top-level call — no indentation."
+
+[[lines]]
+text = "count_words(sentence)"
+feedback = "Call the function at top level — no indentation."
+
+[[lines]]
+text = "freq[word] += 1"
+indent = 2
+is_distractor = true
+feedback = "This crashes if the key doesn't exist yet. Use freq.get() instead."
+
+[[lines]]
+text = "return freq"
+indent = 1
+is_distractor = true
+feedback = "We're printing, not returning. Remove this block."

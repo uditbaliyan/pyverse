@@ -1,0 +1,96 @@
+uid = "problem:largest-prime-factor"
+slug = "largest-prime-factor"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Largest Prime Factor"
+difficulty = "medium"
+function_name = "largest_prime_factor"
+function_signature = "(n: int) -> int"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Early Stop At Sqrt", "Trial Division"]
+constraints = ["2 <= n <= 10^12"]
+description = "<p>Return the largest prime number that divides <code>n</code> exactly. If <code>n</code> is itself prime, the answer is <code>n</code>.</p>"
+starter_code = '''
+def largest_prime_factor(n: int) -> int:
+    # Divide out small factors one at a time; whatever is left at the end may be a bigger prime.
+    pass
+'''
+solution_code = '''
+def largest_prime_factor(n: int) -> int:
+    factor = 2
+    largest = 1
+    while factor * factor <= n:
+        if n % factor == 0:
+            n //= factor
+            largest = factor
+        else:
+            factor += 1
+    return max(largest, n)
+'''
+
+[[examples]]
+input = "n = 28"
+output = "7"
+note = "28 = 2 * 2 * 7, so the largest prime factor is 7"
+
+[[hints]]
+text = "<p>Every composite number is a product of primes. What happens if you keep dividing by the smallest factor?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Try factors from 2 upwards; when one divides n, divide it out and keep the same factor. Stop when factor * factor > n.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The leftover n after the loop (if above 1) is prime, so return <code>max(largest, n)</code>.</p>"
+
+[[approaches]]
+name = "Test every number up to n"
+description = "<p>Check each candidate for being a prime divisor.</p>"
+time_complexity = "O(n sqrt n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Trial division with shrinking n"
+description = "<p>Divide factors out as found and stop at sqrt of the remaining n.</p>"
+time_complexity = "O(sqrt n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "If n is still above 1 here it is a prime larger than every factor tried, hence max(largest, n)."
+
+[[trace_predictions]]
+line = 10
+question = "For n = 45, what are largest and n when <code>return</code> is reached?"
+answer = "largest = 3 and n = 5; the leftover 5 is the answer."
+
+[[test_cases]]
+input = "28"
+expected_output = "7"
+
+[[test_cases]]
+input = "45"
+expected_output = "5"
+
+[[test_cases]]
+input = "2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "97"
+expected_output = "97"
+is_hidden = true
+
+[[test_cases]]
+input = "1024"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "999983"
+expected_output = "999983"
+is_hidden = true

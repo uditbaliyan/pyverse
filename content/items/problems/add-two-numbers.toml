@@ -1,0 +1,100 @@
+uid = "problem:add-two-numbers"
+slug = "add-two-numbers"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Add Two Numbers"
+difficulty = "medium"
+function_name = "add_two_numbers"
+function_signature = "(a: list[int], b: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Accumulator", "Integer Division"]
+constraints = ["1 <= len(a), len(b) <= 100", "0 <= digit <= 9", "No leading zeros except the number 0 itself"]
+description = "<p>Two non-negative integers are stored as lists of digits with the <em>least</em> significant digit first (as if each were a linked list). Return their sum in the same format.</p>"
+starter_code = '''
+def add_two_numbers(a: list[int], b: list[int]) -> list[int]:
+    # Walk both lists together, adding digits and a carry; keep going while a digit or a carry remains.
+    pass
+'''
+solution_code = '''
+def add_two_numbers(a: list[int], b: list[int]) -> list[int]:
+    result = []
+    carry = 0
+    i = 0
+    while i < len(a) or i < len(b) or carry:
+        total = carry
+        if i < len(a):
+            total += a[i]
+        if i < len(b):
+            total += b[i]
+        result.append(total % 10)
+        carry = total // 10
+        i += 1
+    return result
+'''
+
+[[examples]]
+input = "a = [2, 4, 3], b = [5, 6, 4]"
+output = "[7, 0, 8]"
+note = "342 + 465 = 807, stored as [7, 0, 8]"
+
+[[examples]]
+input = "a = [9, 9, 9, 9], b = [1]"
+output = "[0, 0, 0, 0, 1]"
+note = "9999 + 1 = 10000"
+
+[[hints]]
+text = "<p>Add the way you do on paper, starting from the units digit. What do you carry to the next column?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The two lists can have different lengths; treat a missing digit as 0.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After both lists end there may still be a carry left over, so the loop condition has three parts.</p>"
+
+[[approaches]]
+name = "Convert to integers"
+description = "<p>Rebuild both numbers, add, and split the result back into digits.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Column addition with carry"
+description = "<p>Add digit by digit in one pass.</p>"
+time_complexity = "O(max(len(a), len(b)))"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 12
+note = "total // 10 is 0 or 1 here, since two digits plus a carry never exceed 19."
+
+[[trace_predictions]]
+line = 11
+question = "For a = [2, 4, 3], b = [5, 6, 4], what is <code>total</code> the second time <code>result.append(total % 10)</code> is reached?"
+answer = "total = 10, so 0 is stored and a carry of 1 moves on."
+
+[[test_cases]]
+input = "[2, 4, 3], [5, 6, 4]"
+expected_output = "[7, 0, 8]"
+
+[[test_cases]]
+input = "[9, 9, 9, 9], [1]"
+expected_output = "[0, 0, 0, 0, 1]"
+
+[[test_cases]]
+input = "[0], [0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], [5]"
+expected_output = "[0, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 8], [0]"
+expected_output = "[1, 8]"
+is_hidden = true

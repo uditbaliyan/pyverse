@@ -12,6 +12,7 @@ from django.core.management.base import CommandError
 from django.utils.text import slugify
 from wagtail.models import Site
 
+from pyverse.catalog.models import ItemSource
 from pyverse.catalog.models import ItemStatus
 from pyverse.catalog.uids import question_uid
 from pyverse.drills.models import DrillsHubPage
@@ -90,9 +91,13 @@ class Command(BaseCommand):
                 for text, indent, distractor, feedback in item["lines"]
             ]
             problem.status = ItemStatus.PUBLISHED
+            problem.source = ItemSource.REPO
             problem.save()
         seeded = {item["slug"] or slugify(item["title"]) for item in PUZZLES}
-        ParsonsProblem.objects.filter(topic__in=topics.values()).exclude(
+        ParsonsProblem.objects.filter(
+            topic__in=topics.values(),
+            source=ItemSource.REPO,
+        ).exclude(
             slug__in=seeded,
         ).update(status=ItemStatus.RETIRED)
         self._seed_quizzes(hub)
@@ -123,6 +128,7 @@ class Command(BaseCommand):
             )
             quiz.title = item["title"]
             quiz.drill_topic = topics[item["topic"]]
+            quiz.source = ItemSource.REPO
             quiz.save()
             self._upsert_questions(quiz, item["questions"])
 
@@ -146,11 +152,14 @@ class Command(BaseCommand):
             question.explanation = why
             question.correct_bool = answer if is_tf else None
             question.status = ItemStatus.PUBLISHED
+            question.source = ItemSource.REPO
             question.save()
             seen.add(question.pk)
             if not is_tf:
                 self._upsert_choices(question, answer)
-        quiz.questions.exclude(pk__in=seen).update(status=ItemStatus.RETIRED)
+        quiz.questions.filter(source=ItemSource.REPO).exclude(pk__in=seen).update(
+            status=ItemStatus.RETIRED,
+        )
 
     @staticmethod
     def _upsert_choices(question, answer):

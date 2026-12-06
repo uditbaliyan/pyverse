@@ -1,0 +1,93 @@
+uid = "problem:hollow-star-square"
+slug = "hollow-star-square"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Hollow Square of Stars"
+function_name = "hollow_square"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["String Repetition"]
+constraints = ["1 <= n <= 40"]
+description = '''
+<p>Build an <code>n</code> by <code>n</code> square whose border is made of stars and whose inside is empty (spaces).</p><pre>*****
+*   *
+*   *
+*   *
+*****</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row. For <code>n = 1</code> the answer is a single star, and for <code>n = 2</code> the square is full.</p>'''
+starter_code = '''
+def hollow_square(n: int) -> list[str]:
+    # Decide per row: solid border row, or star + spaces + star.
+    pass
+'''
+solution_code = '''
+def hollow_square(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        if row == 0 or row == n - 1:
+            rows.append("*" * n)
+        else:
+            rows.append("*" + " " * (n - 2) + "*")
+    return rows
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[\"*****\", \"*   *\", \"*   *\", \"*   *\", \"*****\"]"
+note = "Top and bottom rows are solid; the middle rows have a star at each end."
+
+[[hints]]
+text = "<p>Which rows are completely filled, and which are not?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The first and last rows are solid. Every other row is a star, some spaces, a star.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Interior rows have <code>n - 2</code> spaces: <code>\"*\" + \" \" * (n - 2) + \"*\"</code>.</p>"
+
+[[approaches]]
+name = "Test every cell"
+description = "<p>Nested loops decide star or space cell by cell.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Row types"
+description = "<p>Two kinds of row; build each with string repetition.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Interior rows are a star, n - 2 spaces and a star. Only the first and last rows are fully solid."
+
+[[trace_predictions]]
+line = 7
+question = "For n = 5, how many times does this interior-row line run?"
+answer = "3 times, for rows 1, 2 and 3."
+
+[[test_cases]]
+input = "5"
+expected_output = "['*****', '*   *', '*   *', '*   *', '*****']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['***', '* *', '***']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['**', '**']"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "['*******', '*     *', '*     *', '*     *', '*     *', '*     *', '*******']"
+is_hidden = true

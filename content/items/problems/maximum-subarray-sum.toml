@@ -1,0 +1,93 @@
+uid = "problem:maximum-subarray-sum"
+slug = "maximum-subarray-sum"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Maximum Subarray Sum"
+difficulty = "medium"
+function_name = "max_subarray_sum"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["Builtins", "Running Maximum"]
+constraints = ["1 <= len(nums) <= 10^5", "-10^4 <= nums[i] <= 10^4"]
+description = "<p>Return the largest sum of any non-empty contiguous slice of <code>nums</code>. The list always has at least one element and may contain negatives.</p>"
+starter_code = '''
+def max_subarray_sum(nums: list[int]) -> int:
+    # Track the best sum of a slice ending at the current element, and the best seen overall.
+    pass
+'''
+solution_code = '''
+def max_subarray_sum(nums: list[int]) -> int:
+    best = nums[0]
+    current = nums[0]
+    for x in nums[1:]:
+        current = max(x, current + x)
+        best = max(best, current)
+    return best
+'''
+
+[[examples]]
+input = "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+output = "6"
+note = "The slice [4, -1, 2, 1] sums to 6"
+
+[[hints]]
+text = "<p>Consider the best slice that ends exactly at position i. How does it relate to the one ending at i - 1?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Either extend the previous slice or start fresh at x, whichever is larger.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>current = max(x, current + x)</code>, then <code>best = max(best, current)</code>."
+
+[[approaches]]
+name = "Try every slice"
+description = "<p>Sum all pairs of start and end.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Extend or restart (Kadane)"
+description = "<p>One pass; drop a running sum once it hurts.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Either extend the slice ending at the previous element or restart at x; if current + x < x the old run was a burden and is dropped."
+
+[[trace_predictions]]
+line = 5
+question = "For [-2, 1, -3, 4, -1, 2, 1, -5, 4], what is current before <code>current = max(x, current + x)</code> runs with x = 4 (the first 4)?"
+answer = "-2, so current + x = 2 is smaller than 4 and the run restarts at 4."
+
+[[test_cases]]
+input = "[-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[5, -9, 6]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[-3]"
+expected_output = "-3"
+is_hidden = true
+
+[[test_cases]]
+input = "[-4, -2, -7]"
+expected_output = "-2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[8, -19, 5, -4, 20]"
+expected_output = "21"
+is_hidden = true

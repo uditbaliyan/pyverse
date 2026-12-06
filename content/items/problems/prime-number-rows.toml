@@ -1,0 +1,89 @@
+uid = "problem:prime-number-rows"
+slug = "prime-number-rows"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Prime Number Rows"
+difficulty = "medium"
+function_name = "prime_rows"
+function_signature = "(rows: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["List Comprehension", "Slicing"]
+constraints = ["1 <= rows <= 50"]
+description = "<p>Return a triangle with <code>rows</code> rows: row <code>k</code> (counting from 1) holds the first <code>k</code> prime numbers in increasing order.</p>"
+starter_code = '''
+def prime_rows(rows: int) -> list[list[int]]:
+    # Find the first `rows` primes once, then slice a prefix of them for each row.
+    pass
+'''
+solution_code = '''
+def prime_rows(rows: int) -> list[list[int]]:
+    primes = []
+    candidate = 2
+    while len(primes) < rows:
+        if all(candidate % p != 0 for p in primes):
+            primes.append(candidate)
+        candidate += 1
+    return [primes[:size] for size in range(1, rows + 1)]
+'''
+
+[[examples]]
+input = "rows = 3"
+output = "[[2], [2, 3], [2, 3, 5]]"
+note = "Rows are [2], [2, 3], [2, 3, 5]"
+
+[[hints]]
+text = "<p>Row k is a prefix of row k + 1. What does that suggest?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Find the first <code>rows</code> primes once and reuse them.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>[primes[:size] for size in range(1, rows + 1)]</code> builds every row from the same list."
+
+[[approaches]]
+name = "Recompute primes per row"
+description = "<p>Find the first k primes again for each row.</p>"
+time_complexity = "O(rows^2 * p)"
+space_complexity = "O(rows^2)"
+
+[[approaches]]
+name = "Find once, slice per row"
+description = "<p>One prime search, then prefixes.</p>"
+time_complexity = "O(rows * p + rows^2)"
+space_complexity = "O(rows^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Row k is just the first k primes, so find the primes once and slice a prefix for each row."
+
+[[trace_predictions]]
+line = 8
+question = "For rows = 3, what is primes when the final <code>return</code> is reached?"
+answer = "[2, 3, 5]."
+
+[[test_cases]]
+input = "3"
+expected_output = "[[2], [2, 3], [2, 3, 5]]"
+
+[[test_cases]]
+input = "5"
+expected_output = "[[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 5, 7, 11]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[[2], [2, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "[[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 5, 7, 11], [2, 3, 5, 7, 11, 13]]"
+is_hidden = true

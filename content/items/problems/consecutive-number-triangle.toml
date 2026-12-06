@@ -1,0 +1,94 @@
+uid = "problem:consecutive-number-triangle"
+slug = "consecutive-number-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Triangle of Consecutive Numbers"
+function_name = "counting_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Accumulator", "Type Conversion"]
+constraints = ["1 <= n <= 20"]
+description = '''
+<p>Fill a right-angled triangle with the numbers 1, 2, 3, ... in order. Row <code>k</code> holds <code>k</code> numbers, and the numbers are written directly next to each other (no spaces), so a row such as 7, 8, 9, 10 becomes <code>"78910"</code>. Numbering does not restart on a new row.</p><pre>1
+23
+456
+78910</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def counting_triangle(n: int) -> list[str]:
+    # Keep one running counter that is never reset between rows.
+    pass
+'''
+solution_code = '''
+def counting_triangle(n: int) -> list[str]:
+    rows = []
+    number = 1
+    for size in range(1, n + 1):
+        line = ""
+        for _ in range(size):
+            line += str(number)
+            number += 1
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"1\", \"23\", \"456\", \"78910\"]"
+note = "Rows hold 1, 2, 3 and 4 numbers: 1 | 2 3 | 4 5 6 | 7 8 9 10."
+
+[[hints]]
+text = "<p>The counter belongs outside the row loop. Why?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Row k writes k numbers, taking each from one shared counter.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Inner loop: <code>line += str(number)</code> then <code>number += 1</code>. Reset only <code>line</code> per row.</p>"
+
+[[approaches]]
+name = "Shared counter"
+description = "<p>One counter outside both loops hands out the numbers.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Triangular formula"
+description = "<p>Row k starts at <code>k * (k - 1) // 2 + 1</code>; use <code>range</code> per row.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 8
+note = "number is defined before both loops and never reset, so each row continues where the last one stopped."
+
+[[trace_predictions]]
+line = 9
+question = "When size is 4 and this line is reached, what is number?"
+answer = "11: the row just used 7, 8, 9 and 10."
+
+[[test_cases]]
+input = "4"
+expected_output = "['1', '23', '456', '78910']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['1', '23', '456']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['1', '23']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['1', '23', '456', '78910', '1112131415', '161718192021']"
+is_hidden = true

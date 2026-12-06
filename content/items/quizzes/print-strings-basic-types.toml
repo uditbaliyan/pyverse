@@ -1,0 +1,50 @@
+uid = "quiz:print-strings-basic-types"
+slug = "print-strings-basic-types"
+subject = "python-basics/warm-up"
+title = "Print, Strings and Basic Types"
+topic = "practice/syntax/warm-up"
+randomize_questions = true
+instructions = "Three quick checks on the first things everyone gets wrong. Retry whenever you like."
+
+[[questions]]
+uid = "mcq:print-strings-basic-types-3ba392d9"
+text = "What does a function hand back to its caller?"
+explanation = "Whatever `return` is given. `print` only writes to the console, so a graded test sees None."
+
+[[questions.choices]]
+text = "The value after `return`"
+is_correct = true
+
+[[questions.choices]]
+text = "Whatever it printed"
+
+[[questions.choices]]
+text = "Nothing — functions only run code"
+
+[[questions.choices]]
+text = "The name of the function"
+
+[[questions]]
+uid = "mcq:print-strings-basic-types-760aeb7b"
+text = "Which literal is a string?"
+explanation = "Quotes make a string; 42 is an int, 4.2 a float and True a bool."
+
+[[questions.choices]]
+text = "\"42\""
+is_correct = true
+
+[[questions.choices]]
+text = "42"
+
+[[questions.choices]]
+text = "4.2"
+
+[[questions.choices]]
+text = "True"
+
+[[questions]]
+uid = "mcq:print-strings-basic-types-745d56a4"
+type = "true_false"
+text = "`print(1 + 1)` and `return 1 + 1` have the same effect inside a function."
+explanation = "False: print shows 2 on the console, return hands 2 back to the caller — only the second can be graded."
+correct_bool = false

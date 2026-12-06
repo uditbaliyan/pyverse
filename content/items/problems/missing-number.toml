@@ -1,0 +1,91 @@
+uid = "problem:missing-number"
+slug = "missing-number"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Missing Number"
+function_name = "missing_number"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Accumulator"]
+constraints = ["n == nums.length", "1 <= n <= 10^4", "All values are distinct."]
+description = "<p>Given an array <code>nums</code> holding <code>n</code> distinct numbers from the range <code>[0, n]</code>, return the one number in that range that is missing from the array.</p>"
+starter_code = '''
+def missing_number(nums: list[int]) -> int:
+    # Return the number from 0..n that does not appear.
+    pass
+'''
+solution_code = '''
+def missing_number(nums: list[int]) -> int:
+    n = len(nums)
+    expected = n * (n + 1) // 2
+    actual = 0
+    for value in nums:
+        actual += value
+    return expected - actual
+'''
+
+[[examples]]
+input = "nums = [3,0,1]"
+output = "2"
+note = "n = 3, so the range is 0..3 and 2 is absent."
+
+[[examples]]
+input = "nums = [9,6,4,2,3,5,7,0,1]"
+output = "8"
+
+[[hints]]
+text = "<p>If nothing were missing, you would know exactly what the numbers add up to.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The numbers 0..n add up to <code>n * (n + 1) // 2</code>. Compare that with the actual sum.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The missing number is <code>expected - actual</code>.</p>"
+
+[[approaches]]
+name = "Set of numbers"
+description = "<p>Put <code>nums</code> in a set and find the number in 0..n that is not in it.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Gauss sum"
+description = "<p>The gap between the expected and actual sum is the missing number.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 3
+note = "The numbers 0..n always add up to n(n+1)/2. The missing number is the gap between that and what we actually hold."
+
+[[trace_predictions]]
+line = 7
+question = "For [3, 0, 1], what are expected and actual?"
+answer = "expected = 6 (0+1+2+3), actual = 4, so the answer is 2."
+
+[[test_cases]]
+input = "[3, 0, 1]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[9, 6, 4, 2, 3, 5, 7, 0, 1]"
+expected_output = "8"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1]"
+expected_output = "2"
+is_hidden = true

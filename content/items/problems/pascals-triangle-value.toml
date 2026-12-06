@@ -1,0 +1,103 @@
+uid = "problem:pascals-triangle-value"
+slug = "pascals-triangle-value"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Pascal's Triangle: Value at a Position"
+difficulty = "medium"
+function_name = "pascal_value"
+function_signature = "(row: int, col: int) -> int"
+trace_case = 1
+patterns = ["Combinatorics", "Math"]
+techniques = ["Accumulator", "Integer Division"]
+constraints = ["1 <= col <= row <= 30"]
+description = "<p>Pascal's triangle starts with a single <code>1</code>; each later number is the sum of the two above it. Return the number at 1-indexed position <code>(row, col)</code>.</p><p>Do not build the triangle. The value equals the binomial coefficient C(row - 1, col - 1), which you can compute in <code>col - 1</code> steps.</p>"
+starter_code = '''
+def pascal_value(row: int, col: int) -> int:
+    # Compute C(row - 1, col - 1) iteratively: multiply by (n - i) and divide by (i + 1) for i = 0 .. r - 1.
+    pass
+'''
+solution_code = '''
+def pascal_value(row: int, col: int) -> int:
+    n = row - 1
+    r = col - 1
+    result = 1
+    for i in range(r):
+        result = result * (n - i) // (i + 1)
+    return result
+'''
+
+[[examples]]
+input = "row = 5, col = 3"
+output = "6"
+note = "row 5 is 1 4 6 4 1"
+
+[[examples]]
+input = "row = 1, col = 1"
+output = "1"
+note = "the apex"
+
+[[hints]]
+text = "<p>Row n of the triangle lists the binomial coefficients C(n - 1, 0), C(n - 1, 1), ...</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>C(n, r) = n * (n - 1) * ... * (n - r + 1) / r!. Build it one factor at a time.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Multiply first, then use <code>//</code>; after each step the running value is itself a binomial coefficient, so the division is exact.</p>"
+
+[[approaches]]
+name = "Build the triangle"
+description = "<p>Compute rows 1..row by adding neighbours.</p>"
+time_complexity = "O(row^2)"
+space_complexity = "O(row)"
+
+[[approaches]]
+name = "Multiplicative formula"
+description = "<p>Compute C(n, r) in r steps.</p>"
+time_complexity = "O(col)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Multiplying before dividing keeps every intermediate value an integer, because result is always C(n, i + 1) after step i."
+
+[[trace_predictions]]
+line = 6
+question = "For row = 10, col = 5, what is <code>result</code> the third time this line is reached (before it updates)?"
+answer = "36: after two steps result is C(9, 2) = 36."
+
+[[test_cases]]
+input = "10, 5"
+expected_output = "126"
+
+[[test_cases]]
+input = "5, 3"
+expected_output = "6"
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "6, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "6, 6"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "20, 10"
+expected_output = "92378"
+is_hidden = true
+
+[[test_cases]]
+input = "30, 15"
+expected_output = "77558760"
+is_hidden = true

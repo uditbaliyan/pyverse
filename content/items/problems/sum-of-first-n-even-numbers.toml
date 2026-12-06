@@ -1,0 +1,87 @@
+uid = "problem:sum-of-first-n-even-numbers"
+slug = "sum-of-first-n-even-numbers"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Sum of the First N Even Numbers"
+function_name = "sum_first_evens"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Accumulator"]
+constraints = ["0 <= n <= 10^5"]
+description = "<p>Return the sum of the first <code>n</code> positive even numbers: <code>2 + 4 + 6 + ...</code>. For <code>n = 0</code> return 0.</p>"
+starter_code = '''
+def sum_first_evens(n: int) -> int:
+    # Keep the next even number in a variable; add it, then step it up by 2.
+    pass
+'''
+solution_code = '''
+def sum_first_evens(n: int) -> int:
+    total = 0
+    even = 2
+    for _ in range(n):
+        total += even
+        even += 2
+    return total
+'''
+
+[[examples]]
+input = "n = 4"
+output = "20"
+note = "2 + 4 + 6 + 8"
+
+[[hints]]
+text = "<p>What is the gap between two consecutive even numbers?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Loop n times, adding the current even number and then moving to the next.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>total += even</code> then <code>even += 2</code>."
+
+[[approaches]]
+name = "Add term by term (this solution)"
+description = "<p>One pass that adds each even number.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Closed form"
+description = "<p>The first n even numbers sum to <code>n * (n + 1)</code>.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Even numbers are 2 apart, so stepping by 2 visits each one in turn without any divisibility test."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 4, what are even and total the third time <code>total += even</code> is reached?"
+answer = "even = 6 and total = 6 (2 + 4)."
+
+[[test_cases]]
+input = "4"
+expected_output = "20"
+
+[[test_cases]]
+input = "1"
+expected_output = "2"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "110"
+is_hidden = true
+
+[[test_cases]]
+input = "50"
+expected_output = "2550"
+is_hidden = true

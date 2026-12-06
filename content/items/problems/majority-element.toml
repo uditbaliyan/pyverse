@@ -1,0 +1,95 @@
+uid = "problem:majority-element"
+slug = "majority-element"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Majority Element"
+function_name = "majority_element"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 2
+patterns = ["Voting"]
+techniques = ["Accumulator"]
+constraints = ["1 <= nums.length <= 5 * 10^4", "A majority element always exists."]
+description = "<p>Given an array <code>nums</code> of size <code>n</code>, return the majority element: the value that appears <strong>more than</strong> <code>n / 2</code> times.</p><p>You may assume a majority element always exists.</p>"
+starter_code = '''
+def majority_element(nums: list[int]) -> int:
+    # Return the value that appears more than n / 2 times.
+    pass
+'''
+solution_code = '''
+def majority_element(nums: list[int]) -> int:
+    candidate = 0
+    votes = 0
+    for value in nums:
+        if votes == 0:
+            candidate = value
+        if value == candidate:
+            votes += 1
+        else:
+            votes -= 1
+    return candidate
+'''
+
+[[examples]]
+input = "nums = [3,2,3]"
+output = "3"
+
+[[examples]]
+input = "nums = [2,2,1,1,1,2,2]"
+output = "2"
+
+[[hints]]
+text = "<p>Counting every value in a dict works. Can you do it with O(1) memory?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Think of votes: the majority element out-votes everything else combined.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep one <code>candidate</code> and a <code>votes</code> tally. A matching value adds one, a different value removes one, and at zero the next value becomes the candidate.</p>"
+
+[[approaches]]
+name = "Count with a dict"
+description = "<p>Tally every value and return the one above n / 2.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Boyer–Moore voting"
+description = "<p>Pairs of different values cancel out. The majority element is the one left standing.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "When the tally hits zero, the old candidate has been fully cancelled out, so the next value takes over."
+every_visit = true
+
+[[trace_predictions]]
+line = 6
+question = "How many times does this line run for [2, 2, 1, 1, 1, 2, 2]?"
+answer = "3 times: at the first 2, at the third 1 and at the last 2."
+
+[[test_cases]]
+input = "[3, 2, 3]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[2, 2, 1, 1, 1, 2, 2]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[6, 6, 6, 7, 7]"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, -1, 2, 3]"
+expected_output = "-1"
+is_hidden = true

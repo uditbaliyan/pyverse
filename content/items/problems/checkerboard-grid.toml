@@ -1,0 +1,96 @@
+uid = "problem:checkerboard-grid"
+slug = "checkerboard-grid"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Checkerboard Pattern"
+difficulty = "medium"
+function_name = "checkerboard"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["Modulo", "Nested Loops"]
+constraints = ["1 <= n <= 30"]
+description = '''
+<p>Build an <code>n</code> by <code>n</code> checkerboard from the letters <code>X</code> and <code>O</code>. The top-left square is <code>X</code> and no two squares that share an edge have the same letter.</p><pre>XOXO
+OXOX
+XOXO
+OXOX</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def checkerboard(n: int) -> list[str]:
+    # Pick X or O for every square from its row and column.
+    pass
+'''
+solution_code = '''
+def checkerboard(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        line = ""
+        for col in range(n):
+            if (row + col) % 2 == 0:
+                line += "X"
+            else:
+                line += "O"
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"XOXO\", \"OXOX\", \"XOXO\", \"OXOX\"]"
+note = "Rows alternate between XOXO and OXOX."
+
+[[hints]]
+text = "<p>Which squares share a letter with the top-left corner?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Squares of the same colour have the same parity of row + col.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If <code>(row + col) % 2 == 0</code> add \"X\", otherwise \"O\".</p>"
+
+[[approaches]]
+name = "Parity test"
+description = "<p>Even row + col is X, odd is O.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Two row templates"
+description = "<p>Build \"XOXO...\" and \"OXOX...\" once and alternate them.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 6
+note = "Squares of one colour all have the same parity of row + col, so one test picks the letter."
+
+[[trace_predictions]]
+line = 9
+question = "For n = 4, how many times is this line reached?"
+answer = "8: half of the 16 squares."
+
+[[test_cases]]
+input = "4"
+expected_output = "['XOXO', 'OXOX', 'XOXO', 'OXOX']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['XOX', 'OXO', 'XOX']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['X']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['XO', 'OX']"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "['XOXOXOX', 'OXOXOXO', 'XOXOXOX', 'OXOXOXO', 'XOXOXOX', 'OXOXOXO', 'XOXOXOX']"
+is_hidden = true

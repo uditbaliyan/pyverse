@@ -1,0 +1,104 @@
+uid = "problem:minimum-window-substring"
+slug = "minimum-window-substring"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Minimum Window Substring"
+difficulty = "hard"
+function_name = "min_window"
+function_signature = "(s: str, t: str) -> str"
+trace_case = 2
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dictionary Counting", "Shrinking Window", "Tuple Unpacking"]
+constraints = ["1 <= len(s), len(t) <= 10^5", "s and t consist of letters"]
+description = "<p>Return the shortest substring of <code>s</code> that contains every character of <code>t</code>, counting duplicates (if <code>t</code> has two As, the window needs two As).</p><p>If no such substring exists return the empty string. The tests are built so that the shortest answer is unique.</p>"
+starter_code = '''
+def min_window(s: str, t: str) -> str:
+    # Expand right until the window covers t, then shrink from the left while it still does.
+    pass
+'''
+solution_code = '''
+def min_window(s: str, t: str) -> str:
+    need = {}
+    for ch in t:
+        need[ch] = need.get(ch, 0) + 1
+    missing = len(t)
+    left = 0
+    best_start, best_len = 0, len(s) + 1
+    for right, ch in enumerate(s):
+        if need.get(ch, 0) > 0:
+            missing -= 1
+        need[ch] = need.get(ch, 0) - 1
+        while missing == 0:
+            if right - left + 1 < best_len:
+                best_start, best_len = left, right - left + 1
+            need[s[left]] += 1
+            if need[s[left]] > 0:
+                missing += 1
+            left += 1
+    return "" if best_len > len(s) else s[best_start:best_start + best_len]
+'''
+
+[[examples]]
+input = "s = \"AXBYCAB\", t = \"ABC\""
+output = "\"CAB\""
+note = "The window \"CAB\" holds A, B and C; no window of length 2 does"
+
+[[hints]]
+text = "<p>Store how many of each character you still need. What does a negative need mean?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count how many required characters are still missing; when it reaches 0 the window is valid, so record it and start shrinking.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shrink from the left while valid. When removing a character makes its need positive again, the window is invalid and one more character is missing.</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Test each substring against the character counts of t.</p>"
+time_complexity = "O(n^2 * m)"
+space_complexity = "O(m)"
+
+[[approaches]]
+name = "Expand then contract"
+description = "<p>Maintain a need-count table plus a single 'missing' counter so each step is O(1).</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(m)"
+is_optimal = true
+
+[[trace_notes]]
+line = 17
+note = "A need above 0 after restoring means the window just lost a required character, so the window is no longer valid."
+
+[[trace_predictions]]
+line = 15
+question = "For s = \"XABXC\" and t = \"ABC\", what is best_len the first time this line is reached?"
+answer = "best_len = 5: the whole string \"XABXC\" is the first window that covers A, B and C."
+
+[[test_cases]]
+input = "\"AXBYCAB\", \"ABC\""
+expected_output = "\"CAB\""
+
+[[test_cases]]
+input = "\"XABXC\", \"ABC\""
+expected_output = "\"ABXC\""
+
+[[test_cases]]
+input = "\"a\", \"aa\""
+expected_output = "\"\""
+
+[[test_cases]]
+input = "\"ADOBECODEBANC\", \"ABC\""
+expected_output = "\"BANC\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"aa\", \"aa\""
+expected_output = "\"aa\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"ab\", \"b\""
+expected_output = "\"b\""
+is_hidden = true

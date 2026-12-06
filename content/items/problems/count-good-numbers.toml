@@ -1,0 +1,98 @@
+uid = "problem:count-good-numbers"
+slug = "count-good-numbers"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Count Good Numbers"
+difficulty = "medium"
+function_name = "count_good_numbers"
+function_signature = "(n: int) -> int"
+trace_case = 2
+patterns = ["Math", "Recursion"]
+techniques = ["Exponentiation By Squaring", "Modular Arithmetic"]
+constraints = ["1 <= n <= 10^15"]
+description = "<p>A digit string is <em>good</em> if the digits at even positions (0, 2, 4, ...) are even and the digits at odd positions (1, 3, 5, ...) are prime (2, 3, 5 or 7). Leading zeros are allowed.</p><p>Return how many good digit strings of length <code>n</code> exist, modulo <code>10^9 + 7</code>.</p>"
+starter_code = '''
+def count_good_numbers(n: int) -> int:
+    # Each even position has 5 choices and each odd position has 4, so compute 5^a * 4^b with fast modular powers.
+    pass
+'''
+solution_code = '''
+def count_good_numbers(n: int) -> int:
+    mod = 10**9 + 7
+    def power(base: int, exp: int) -> int:
+        result = 1
+        base %= mod
+        while exp > 0:
+            if exp % 2 == 1:
+                result = result * base % mod
+            base = base * base % mod
+            exp //= 2
+        return result
+    return power(5, (n + 1) // 2) * power(4, n // 2) % mod
+'''
+
+[[examples]]
+input = "n = 1"
+output = "5"
+note = "Position 0 must be one of 0, 2, 4, 6, 8: five strings"
+
+[[examples]]
+input = "n = 4"
+output = "400"
+note = "5 * 4 * 5 * 4 = 400"
+
+[[hints]]
+text = "<p>How many choices does each position have on its own? Do the choices at different positions affect each other?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>There are ceil(n / 2) even positions and floor(n / 2) odd positions, so the answer is a product of two powers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>n can be 10^15, so a loop of n multiplications is far too slow. Use repeated squaring and reduce modulo 10^9 + 7 as you go.</p>"
+
+[[approaches]]
+name = "Multiply position by position"
+description = "<p>Multiply 5 or 4 into the answer once per position.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Fast modular power"
+description = "<p>Compute 5^ceil(n/2) and 4^floor(n/2) by repeated squaring.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 11
+note = "(n + 1) // 2 counts the even positions (0, 2, ...) and n // 2 counts the odd ones, for odd and even n alike."
+
+[[trace_predictions]]
+line = 8
+question = "For n = 4, what are <code>base</code> and <code>exp</code> the first time <code>result = result * base % mod</code> is reached?"
+answer = "base = 25 and exp = 1; 5 was squared once to reach 25 before the first odd exponent."
+
+[[test_cases]]
+input = "1"
+expected_output = "5"
+
+[[test_cases]]
+input = "4"
+expected_output = "400"
+
+[[test_cases]]
+input = "2"
+expected_output = "20"
+is_hidden = true
+
+[[test_cases]]
+input = "50"
+expected_output = "564908303"
+is_hidden = true
+
+[[test_cases]]
+input = "806166225460393"
+expected_output = "643535977"
+is_hidden = true

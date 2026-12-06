@@ -1,0 +1,91 @@
+uid = "problem:sum-of-even-squares"
+slug = "sum-of-even-squares"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Sum of Even Squares"
+difficulty = "medium"
+function_name = "sum_even_squares"
+function_signature = "(n: int) -> int"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Accumulator", "Range With Step"]
+constraints = ["0 <= n <= 10^5"]
+description = "<p>Return the sum of the squares of all even numbers from 2 up to <code>n</code> inclusive. If <code>n < 2</code> the sum is 0.</p>"
+starter_code = '''
+def sum_even_squares(n: int) -> int:
+    # Step through 2, 4, 6, ... up to n and add each square.
+    pass
+'''
+solution_code = '''
+def sum_even_squares(n: int) -> int:
+    total = 0
+    for k in range(2, n + 1, 2):
+        total += k * k
+    return total
+'''
+
+[[examples]]
+input = "n = 4"
+output = "20"
+note = "2 * 2 + 4 * 4 = 20"
+
+[[hints]]
+text = "<p>Which numbers between 1 and n do you actually need?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>range accepts a step, so you can visit only the even numbers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>for k in range(2, n + 1, 2): total += k * k</code>."
+
+[[approaches]]
+name = "Add term by term (this solution)"
+description = "<p>Visit every even k and add its square.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Closed form"
+description = "<p>With m = n // 2 the sum is <code>2 * m * (m + 1) * (2 * m + 1) // 3</code>.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 3
+note = "The step of 2 visits only even numbers, so no k % 2 == 0 test is needed inside the loop."
+
+[[trace_predictions]]
+line = 4
+question = "For n = 8, what is total the third time <code>total += k * k</code> is reached (k = 6)?"
+answer = "20 (4 + 16)."
+
+[[test_cases]]
+input = "4"
+expected_output = "20"
+
+[[test_cases]]
+input = "8"
+expected_output = "120"
+
+[[test_cases]]
+input = "1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "220"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "171700"
+is_hidden = true

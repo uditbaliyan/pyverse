@@ -1,0 +1,99 @@
+uid = "problem:intersection-of-two-sorted-arrays"
+slug = "intersection-of-two-sorted-arrays"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Intersection of Two Sorted Arrays"
+difficulty = "medium"
+function_name = "intersection_sorted"
+function_signature = "(a: list[int], b: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Merge", "Two Pointers"]
+techniques = ["Two Pointers"]
+constraints = ["0 <= len(a), len(b) <= 10^5", "both lists are sorted"]
+description = "<p>Both lists are sorted in non-decreasing order. Return the values they have in common as a sorted list. A value that appears <code>x</code> times in <code>a</code> and <code>y</code> times in <code>b</code> must appear <code>min(x, y)</code> times in the result.</p><p>Use two pointers; do not use <code>set</code> or <code>Counter</code>.</p>"
+starter_code = '''
+def intersection_sorted(a: list[int], b: list[int]) -> list[int]:
+    # Advance the pointer at the smaller value; when the values match, record it and advance both.
+    pass
+'''
+solution_code = '''
+def intersection_sorted(a: list[int], b: list[int]) -> list[int]:
+    i = j = 0
+    result = []
+    while i < len(a) and j < len(b):
+        if a[i] < b[j]:
+            i += 1
+        elif a[i] > b[j]:
+            j += 1
+        else:
+            result.append(a[i])
+            i += 1
+            j += 1
+    return result
+'''
+
+[[examples]]
+input = "a = [1, 2, 2, 3, 3, 4, 5, 6], b = [2, 3, 3, 5, 6, 6, 7]"
+output = "[2, 3, 3, 5, 6]"
+note = "2 once, 3 twice, 5 once, 6 once"
+
+[[hints]]
+text = "<p>If a[i] is smaller than b[j], can a[i] match anything later in b?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>On a match, both pointers move forward so each copy is paired only once.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop as soon as either list is exhausted.</p>"
+
+[[approaches]]
+name = "Counter intersection"
+description = "<p>Count both lists and take min counts.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(n + m)"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>Walk both sorted lists together.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(1) beyond the output"
+is_optimal = true
+
+[[trace_notes]]
+line = 11
+note = "Advancing both pointers pairs each element with exactly one partner, which gives the min-count behaviour."
+
+[[trace_predictions]]
+line = 10
+question = "For the first example, what is appended the first time this line is reached?"
+answer = "2: both lists hold a 2 at that point."
+
+[[test_cases]]
+input = "[1, 2, 2, 3, 3, 4, 5, 6], [2, 3, 3, 5, 6, 6, 7]"
+expected_output = "[2, 3, 3, 5, 6]"
+
+[[test_cases]]
+input = "[1, 2, 3], [4, 5, 6]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[], [1]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], [2, 2]"
+expected_output = "[2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 2], [1, 2, 2]"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, 0, 5], [-3, 0, 5]"
+expected_output = "[-3, 0, 5]"
+is_hidden = true

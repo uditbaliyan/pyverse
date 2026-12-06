@@ -1,0 +1,93 @@
+uid = "problem:alternating-bits-grid"
+slug = "alternating-bits-grid"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Alternating 0 and 1 Grid"
+difficulty = "medium"
+function_name = "bit_grid"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["Modulo", "Nested Loops"]
+constraints = ["1 <= n <= 30"]
+description = '''
+<p>Build an <code>n</code> by <code>n</code> grid of <code>0</code>s and <code>1</code>s that alternates along both rows and columns, with <code>0</code> in the top-left corner. Each row is one string of digits.</p><pre>0101
+1010
+0101
+1010</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def bit_grid(n: int) -> list[str]:
+    # Decide each cell's digit from its row and column.
+    pass
+'''
+solution_code = '''
+def bit_grid(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        line = ""
+        for col in range(n):
+            line += str((row + col) % 2)
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"0101\", \"1010\", \"0101\", \"1010\"]"
+note = "Every neighbour (left, right, up, down) differs."
+
+[[hints]]
+text = "<p>Look at a cell's row number plus its column number. What do neighbouring cells have in common?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Moving one step right or down changes <code>row + col</code> by 1, so its parity flips.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The digit for a cell is <code>(row + col) % 2</code>.</p>"
+
+[[approaches]]
+name = "Flip a flag"
+description = "<p>Toggle a variable after every cell (needs care at the start of each row when n is even).</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Parity of row + col"
+description = "<p>One formula per cell, no state to track.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Any step right or down changes row + col by exactly 1, so its parity (the remainder mod 2) flips. That is the whole alternation rule."
+
+[[trace_predictions]]
+line = 7
+question = "For n = 4, when row is 1 and this line is reached, what is line?"
+answer = "\"1010\""
+
+[[test_cases]]
+input = "4"
+expected_output = "['0101', '1010', '0101', '1010']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['010', '101', '010']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['0']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['01', '10']"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "['0101010', '1010101', '0101010', '1010101', '0101010', '1010101', '0101010']"
+is_hidden = true

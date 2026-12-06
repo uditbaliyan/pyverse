@@ -1,0 +1,77 @@
+uid = "problem:multiplication-matrix"
+slug = "multiplication-matrix"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Multiplication Matrix"
+function_name = "multiplication_matrix"
+function_signature = "(size: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Nested Loops"]
+constraints = ["1 <= size <= 20"]
+description = "<p>Return a <code>size x size</code> matrix whose cell in row <code>i</code> and column <code>j</code> (both counted from 1) is <code>i * j</code>.</p>"
+starter_code = '''
+def multiplication_matrix(size: int) -> list[list[int]]:
+    # Build each row with an inner loop, then append the row to the matrix.
+    pass
+'''
+solution_code = '''
+def multiplication_matrix(size: int) -> list[list[int]]:
+    matrix = []
+    for i in range(1, size + 1):
+        row = []
+        for j in range(1, size + 1):
+            row.append(i * j)
+        matrix.append(row)
+    return matrix
+'''
+
+[[examples]]
+input = "size = 3"
+output = "[[1, 2, 3], [2, 4, 6], [3, 6, 9]]"
+note = "Row 2 is [2, 4, 6]"
+
+[[hints]]
+text = "<p>What are the row and column numbers of a cell, and how do they combine?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use one loop for rows and one nested loop for columns, both starting at 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Inside the inner loop append <code>i * j</code> to <code>row</code>; append <code>row</code> after it.</p>"
+
+[[approaches]]
+name = "Nested loops"
+description = "<p>One pass over every cell.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Each row needs its own new list; appending the same list repeatedly would make all rows alias each other."
+
+[[trace_predictions]]
+line = 7
+question = "For size = 3, what is row the second time <code>matrix.append(row)</code> is reached?"
+answer = "[2, 4, 6]."
+
+[[test_cases]]
+input = "3"
+expected_output = "[[1, 2, 3], [2, 4, 6], [3, 6, 9]]"
+
+[[test_cases]]
+input = "4"
+expected_output = "[[1, 2, 3, 4], [2, 4, 6, 8], [3, 6, 9, 12], [4, 8, 12, 16]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[[1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [3, 6, 9, 12, 15], [4, 8, 12, 16, 20], [5, 10, 15, 20, 25]]"
+is_hidden = true

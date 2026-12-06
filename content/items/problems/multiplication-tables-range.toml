@@ -1,0 +1,77 @@
+uid = "problem:multiplication-tables-range"
+slug = "multiplication-tables-range"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Multiplication Tables for a Range"
+function_name = "multiplication_tables"
+function_signature = "(start: int, end: int, upto: int) -> list[list[str]]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["F-strings", "Nested Loops"]
+constraints = ["1 <= start <= end <= 20", "1 <= upto <= 12"]
+description = "<p>Build a table of multiplication facts for every number from <code>start</code> to <code>end</code> (inclusive).</p><p>Return one row per multiplier <code>k = 1..upto</code>. Each row is a list of strings <code>\"n x k = product\"</code>, one for each <code>n</code> from <code>start</code> to <code>end</code>, in increasing order of <code>n</code>.</p>"
+starter_code = '''
+def multiplication_tables(start: int, end: int, upto: int) -> list[list[str]]:
+    # Loop over k for the rows and over n for the columns, building one string per fact.
+    pass
+'''
+solution_code = '''
+def multiplication_tables(start: int, end: int, upto: int) -> list[list[str]]:
+    rows = []
+    for k in range(1, upto + 1):
+        row = []
+        for n in range(start, end + 1):
+            row.append(f"{n} x {k} = {n * k}")
+        rows.append(row)
+    return rows
+'''
+
+[[examples]]
+input = "start = 2, end = 4, upto = 2"
+output = "[[\"2 x 1 = 2\", \"3 x 1 = 3\", \"4 x 1 = 4\"], [\"2 x 2 = 4\", \"3 x 2 = 6\", \"4 x 2 = 8\"]]"
+note = "Row 1 holds the facts for k = 1, row 2 for k = 2"
+
+[[hints]]
+text = "<p>Each output row is a list of strings; what changes along a row, and what changes between rows?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The outer loop picks the multiplier k, the inner loop picks the number n.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Create a fresh <code>row = []</code> inside the outer loop, fill it, then append it to <code>rows</code>.</p>"
+
+[[approaches]]
+name = "Nested loops"
+description = "<p>Outer loop over multipliers, inner loop over numbers.</p>"
+time_complexity = "O(upto * (end - start + 1))"
+space_complexity = "O(upto * (end - start + 1))"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "A fresh row for each k. Creating it outside the outer loop would reuse one list and every row would end up identical."
+
+[[trace_predictions]]
+line = 7
+question = "For (2, 4, 4), what is row the first time <code>rows.append(row)</code> is reached?"
+answer = "['2 x 1 = 2', '3 x 1 = 3', '4 x 1 = 4']"
+
+[[test_cases]]
+input = "2, 4, 4"
+expected_output = "[[\"2 x 1 = 2\", \"3 x 1 = 3\", \"4 x 1 = 4\"], [\"2 x 2 = 4\", \"3 x 2 = 6\", \"4 x 2 = 8\"], [\"2 x 3 = 6\", \"3 x 3 = 9\", \"4 x 3 = 12\"], [\"2 x 4 = 8\", \"3 x 4 = 12\", \"4 x 4 = 16\"]]"
+
+[[test_cases]]
+input = "3, 5, 2"
+expected_output = "[[\"3 x 1 = 3\", \"4 x 1 = 4\", \"5 x 1 = 5\"], [\"3 x 2 = 6\", \"4 x 2 = 8\", \"5 x 2 = 10\"]]"
+
+[[test_cases]]
+input = "5, 5, 3"
+expected_output = "[[\"5 x 1 = 5\"], [\"5 x 2 = 10\"], [\"5 x 3 = 15\"]]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 3, 1"
+expected_output = "[[\"1 x 1 = 1\", \"2 x 1 = 2\", \"3 x 1 = 3\"]]"
+is_hidden = true

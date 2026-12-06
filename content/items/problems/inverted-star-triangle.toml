@@ -1,0 +1,85 @@
+uid = "problem:inverted-star-triangle"
+slug = "inverted-star-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Inverted Triangle of Stars"
+function_name = "inverted_star_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["String Repetition"]
+constraints = ["1 <= n <= 50"]
+description = '''
+<p>Build an upside-down right-angled triangle of stars, aligned to the <strong>right</strong>. The first row has <code>n</code> stars; each following row has one star fewer and one more leading space.</p><pre>*****
+ ****
+  ***
+   **
+    *</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def inverted_star_triangle(n: int) -> list[str]:
+    # Each row is some leading spaces followed by some stars.
+    pass
+'''
+solution_code = '''
+def inverted_star_triangle(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        rows.append(" " * row + "*" * (n - row))
+    return rows
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[\"*****\", \" ****\", \"  ***\", \"   **\", \"    *\"]"
+note = "Stars 5, 4, 3, 2, 1 with indents 0, 1, 2, 3, 4."
+
+[[hints]]
+text = "<p>As the stars shrink by one, something else grows by one. What?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Row <code>r</code> (starting at 0) has <code>r</code> spaces and <code>n - r</code> stars.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append <code>\" \" * row + \"*\" * (n - row)</code>.</p>"
+
+[[approaches]]
+name = "Spaces then stars"
+description = "<p>Compute both counts from the row index.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Right-justify"
+description = "<p>Build the stars and use <code>str.rjust(n)</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 4
+note = "Spaces plus stars always add up to n, which is what keeps every row right-aligned."
+
+[[trace_predictions]]
+line = 4
+question = "For n = 5, on the third pass (row = 2), how many stars does this row get?"
+answer = "3 stars: n - row = 5 - 2."
+
+[[test_cases]]
+input = "5"
+expected_output = "['*****', ' ****', '  ***', '   **', '    *']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['***', ' **', '  *']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "['********', ' *******', '  ******', '   *****', '    ****', '     ***', '      **', '       *']"
+is_hidden = true

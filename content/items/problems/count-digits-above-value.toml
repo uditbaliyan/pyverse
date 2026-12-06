@@ -1,0 +1,92 @@
+uid = "problem:count-digits-above-value"
+slug = "count-digits-above-value"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Count Digits Above a Value"
+function_name = "count_digits_above"
+function_signature = "(number: int, value: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Accumulator", "Integer Division"]
+constraints = ["0 <= number <= 10^9", "0 <= value <= 8"]
+description = "<p>Count how many decimal digits of <code>number</code> are strictly greater than <code>value</code>.</p>"
+starter_code = '''
+def count_digits_above(number: int, value: int) -> int:
+    # Peel digits off with % 10 and // 10, counting the ones above value.
+    pass
+'''
+solution_code = '''
+def count_digits_above(number: int, value: int) -> int:
+    count = 0
+    while number > 0:
+        if number % 10 > value:
+            count += 1
+        number //= 10
+    return count
+'''
+
+[[examples]]
+input = "number = 54321, value = 3"
+output = "2"
+note = "Only the digits 5 and 4 are greater than 3"
+
+[[hints]]
+text = "<p>How do you read the last digit of an integer?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<code>number % 10</code> is the last digit and <code>number // 10</code> drops it."
+
+[[hints]]
+tier = "solution"
+text = "<p>Inside <code>while number > 0</code> add 1 to count when the last digit is above value.</p>"
+
+[[approaches]]
+name = "Via a string"
+description = "<p>Loop over <code>str(number)</code> and compare each digit.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "Peel digits"
+description = "<p>Use % and // without building a string.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Dropping the last digit each pass moves the next digit into the units place, so every digit is checked exactly once."
+
+[[trace_predictions]]
+line = 5
+question = "For (54321, 3), what is number the first time <code>count += 1</code> is reached?"
+answer = "54 (the digits 1, 2 and 3 were removed first)."
+
+[[test_cases]]
+input = "54321, 3"
+expected_output = "2"
+
+[[test_cases]]
+input = "9090, 4"
+expected_output = "2"
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "777, 6"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 8"
+expected_output = "0"
+is_hidden = true

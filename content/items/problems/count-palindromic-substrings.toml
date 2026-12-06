@@ -1,0 +1,96 @@
+uid = "problem:count-palindromic-substrings"
+slug = "count-palindromic-substrings"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Count Palindromic Substrings"
+difficulty = "medium"
+function_name = "count_palindromic_substrings"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Expand Around Center", "Two Pointers"]
+techniques = ["Accumulator", "String Indexing"]
+constraints = ["0 <= len(s) <= 1000"]
+description = "<p>Count the substrings of <code>s</code> that read the same forwards and backwards. Substrings at different positions count separately even if their letters match.</p><p>In <code>\"aaa\"</code> the answer is 6: three single letters, two copies of <code>\"aa\"</code> and one <code>\"aaa\"</code>.</p>"
+starter_code = '''
+def count_palindromic_substrings(s: str) -> int:
+    # Treat every letter and every gap between letters as a centre and grow outwards while the ends match.
+    pass
+'''
+solution_code = '''
+def count_palindromic_substrings(s: str) -> int:
+    count = 0
+    for center in range(2 * len(s) - 1):
+        left = center // 2
+        right = left + center % 2
+        while left >= 0 and right < len(s) and s[left] == s[right]:
+            count += 1
+            left -= 1
+            right += 1
+    return count
+'''
+
+[[examples]]
+input = "s = \"aaa\""
+output = "6"
+note = "a, a, a, aa, aa, aaa"
+
+[[hints]]
+text = "<p>A palindrome mirrors around its middle. Where can a middle sit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>There are 2n - 1 centres: n letters and n - 1 gaps. Expand left and right while the characters match.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Each successful expansion is one more palindrome, so add 1 to count inside the while loop.</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Slice all substrings and compare with the reverse.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Expand around centres"
+description = "<p>Grow outwards from each of the 2n - 1 centres.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Even-numbered centres start with left == right (a single letter); odd-numbered centres start between two neighbouring letters."
+
+[[trace_predictions]]
+line = 10
+question = "For \"aaa\", what is count when <code>return count</code> is reached?"
+answer = "6."
+
+[[test_cases]]
+input = "\"aaa\""
+expected_output = "6"
+
+[[test_cases]]
+input = "\"abc\""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"a\""
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abba\""
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "\"racecar\""
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true

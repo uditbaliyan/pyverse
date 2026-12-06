@@ -1,0 +1,95 @@
+uid = "problem:segregate-odd-and-even-positions"
+slug = "segregate-odd-and-even-positions"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Segregate Odd and Even Positions"
+difficulty = "medium"
+function_name = "segregate_odd_even_positions"
+function_signature = "(values: list[int]) -> list[int]"
+trace_case = 2
+patterns = ["Iteration"]
+techniques = ["Two Buckets", "enumerate"]
+constraints = ["1 <= len(values) <= 1000", "-10^9 <= values[i] <= 10^9"]
+description = "<p>Number the items of <code>values</code> starting from 1. Return a list with all the items at odd positions (1st, 3rd, 5th, ...) first, then all the items at even positions, each group keeping its original order. This is about positions, not about whether the values are odd.</p>"
+starter_code = '''
+def segregate_odd_even_positions(values: list[int]) -> list[int]:
+    # Send items at even indices to one list and the rest to another, then join them.
+    pass
+'''
+solution_code = '''
+def segregate_odd_even_positions(values: list[int]) -> list[int]:
+    odd = []
+    even = []
+    for i, v in enumerate(values):
+        if i % 2 == 0:
+            odd.append(v)
+        else:
+            even.append(v)
+    return odd + even
+'''
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5]"
+output = "[1, 3, 5, 2, 4]"
+note = "Positions 1, 3, 5 then 2, 4"
+
+[[examples]]
+input = "values = [2, 1, 3, 5, 6, 4, 7]"
+output = "[2, 3, 6, 7, 1, 5, 4]"
+note = "2, 3, 6, 7 then 1, 5, 4"
+
+[[hints]]
+text = "<p>Careful with the numbering: the first item is position 1, which is index 0 in Python.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Each item goes to exactly one of two groups depending on its index.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Collect both groups in one pass, then place the first group before the second.</p>"
+
+[[approaches]]
+name = "Two passes"
+description = "<p>One pass for odd positions, another for even positions.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "One pass, two buckets"
+description = "<p>Append each item to the correct bucket as you go.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Index 0 is position 1, so even indices belong to the 'odd positions' group."
+
+[[trace_predictions]]
+line = 8
+question = "For values = [2, 1, 3, 5, 6, 4, 7], what is <code>even</code> the second time <code>even.append(v)</code> is reached?"
+answer = "even = [1]; only the first even-position item has been stored so far."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "[1, 3, 5, 2, 4]"
+
+[[test_cases]]
+input = "[2, 1, 3, 5, 6, 4, 7]"
+expected_output = "[2, 3, 6, 7, 1, 5, 4]"
+
+[[test_cases]]
+input = "[8]"
+expected_output = "[8]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 6, 7, 8]"
+expected_output = "[5, 7, 6, 8]"
+is_hidden = true

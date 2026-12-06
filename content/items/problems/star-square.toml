@@ -1,0 +1,90 @@
+uid = "problem:star-square"
+slug = "star-square"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Square of Stars"
+function_name = "star_square"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "String Repetition"]
+constraints = ["1 <= n <= 50"]
+description = '''
+<p>Build a solid square of <code>*</code> characters: <code>n</code> rows, each with <code>n</code> stars.</p><pre>*****
+*****
+*****
+*****
+*****</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def star_square(n: int) -> list[str]:
+    # Create n identical rows of n stars.
+    pass
+'''
+solution_code = '''
+def star_square(n: int) -> list[str]:
+    rows = []
+    for _ in range(n):
+        rows.append("*" * n)
+    return rows
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[\"*****\", \"*****\", \"*****\", \"*****\", \"*****\"]"
+note = "Five rows of five stars."
+
+[[hints]]
+text = "<p>Every row is identical. What decides how many rows there are?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Repeat the same loop body <code>n</code> times.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append <code>\"*\" * n</code> once per pass of <code>for _ in range(n)</code>.</p>"
+
+[[approaches]]
+name = "Loop and append"
+description = "<p>One pass per row, each row is <code>\"*\" * n</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "List multiplication"
+description = "<code>[\"*\" * n] * n</code> repeats one row n times (safe because strings are immutable)."
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 4
+note = "The loop variable is never used: only the count of passes matters, which is why it is named _."
+
+[[trace_predictions]]
+line = 5
+question = "When the return line is reached, how many strings does rows hold?"
+answer = "5: one per pass of the loop."
+
+[[test_cases]]
+input = "5"
+expected_output = "['*****', '*****', '*****', '*****', '*****']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['***', '***', '***']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['**', '**']"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "['********', '********', '********', '********', '********', '********', '********', '********']"
+is_hidden = true

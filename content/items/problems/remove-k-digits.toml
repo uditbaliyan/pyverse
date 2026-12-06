@@ -1,0 +1,100 @@
+uid = "problem:remove-k-digits"
+slug = "remove-k-digits"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Remove K Digits"
+difficulty = "medium"
+function_name = "remove_k_digits"
+function_signature = "(num: str, k: int) -> str"
+trace_case = 1
+patterns = ["Greedy", "Monotonic Stack"]
+techniques = ["Increasing Stack", "String Join"]
+constraints = ["1 <= k <= len(num) <= 10^5", "num has digits only"]
+description = "<code>num</code> is a non-negative integer written as a string. Delete exactly <code>k</code> of its digits so that the number that remains is as small as possible.<p>Return it without leading zeros; if nothing is left, return <code>\"0\"</code>.</p>"
+starter_code = '''
+def remove_k_digits(num: str, k: int) -> str:
+    # Keep a stack of digits; while the top is bigger than the incoming digit and removals remain, pop it.
+    pass
+'''
+solution_code = '''
+def remove_k_digits(num: str, k: int) -> str:
+    stack = []
+    for digit in num:
+        while k > 0 and stack and stack[-1] > digit:
+            stack.pop()
+            k -= 1
+        stack.append(digit)
+    if k > 0:
+        stack = stack[:-k]
+    return "".join(stack).lstrip("0") or "0"
+'''
+
+[[examples]]
+input = "num = \"1432219\", k = 3"
+output = "\"1219\""
+note = "Removing 4, 3 and one 2 gives the smallest result"
+
+[[hints]]
+text = "<p>Compare two digits that are next to each other: when does removing the left one make the number smaller?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Whenever a digit is greater than the one after it, deleting it helps. A stack lets you look back at earlier digits as well.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If removals are left over after the loop the digits are non-decreasing, so drop them from the end. Finally strip leading zeros.</p>"
+
+[[approaches]]
+name = "Try every choice"
+description = "<p>Generate all ways to delete k digits and take the minimum.</p>"
+time_complexity = "O(C(n, k) * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Greedy with a stack"
+description = "<p>Remove a peak digit as soon as a smaller digit follows.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "A non-decreasing stack with removals left over means the largest digits are at the end, so cutting the tail is optimal."
+
+[[trace_predictions]]
+line = 7
+question = "For num = \"1432219\" and k = 3, what is k the fifth time this line is reached (digit \"2\", the second one)?"
+answer = "1: the digits 4 and 3 were already removed."
+
+[[test_cases]]
+input = "\"1432219\", 3"
+expected_output = "\"1219\""
+
+[[test_cases]]
+input = "\"10200\", 1"
+expected_output = "\"200\""
+
+[[test_cases]]
+input = "\"10\", 2"
+expected_output = "\"0\""
+
+[[test_cases]]
+input = "\"112\", 1"
+expected_output = "\"11\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"9\", 1"
+expected_output = "\"0\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"100\", 1"
+expected_output = "\"0\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"1234567890\", 9"
+expected_output = "\"0\""
+is_hidden = true

@@ -1,0 +1,108 @@
+uid = "problem:two-sum"
+slug = "two-sum"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Two Sum"
+function_name = "two_sum"
+function_signature = "(nums: list[int], target: int) -> list[int]"
+comparator = "sorted_list"
+trace_case = 2
+companies = ["Amazon", "Google"]
+patterns = ["Hash Map"]
+techniques = ["Enumeration"]
+constraints = ["2 <= nums.length <= 10^4", "-10^9 <= nums[i] <= 10^9", "Exactly one valid answer exists."]
+description = "<p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return the indices of the two numbers that add up to <code>target</code>.</p><p>Each input has <strong>exactly one solution</strong>, and you may not use the same element twice. The answer may be returned in any order.</p>"
+starter_code = '''
+def two_sum(nums: list[int], target: int) -> list[int]:
+    # Return the two indices whose values add up to target.
+    pass
+'''
+solution_code = '''
+def two_sum(nums: list[int], target: int) -> list[int]:
+    seen: dict[int, int] = {}
+    for index, value in enumerate(nums):
+        needed = target - value
+        if needed in seen:
+            return [seen[needed], index]
+        seen[value] = index
+    return []
+'''
+
+[[examples]]
+input = "nums = [2,7,11,15], target = 9"
+output = "[0,1]"
+note = "nums[0] + nums[1] == 9"
+
+[[examples]]
+input = "nums = [3,2,4], target = 6"
+output = "[1,2]"
+note = "nums[1] + nums[2] == 6"
+
+[[hints]]
+text = "<p>Checking every pair works, but it costs O(n²). Is there something you could remember as you scan once?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk the list once, keeping a <code>dict</code> from value → index. For each number, ask whether <code>target - number</code> is already in it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Before storing the current value, look up its complement and return early: <code>[seen[target - value], index]</code>.</p>"
+
+[[approaches]]
+name = "Brute force"
+description = "<p>Try every pair and return the first that sums to the target.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Hash map, one pass"
+description = "<p>Trade memory for speed: store each value's index as you go, and check for the complement before storing.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 2
+note = "seen remembers every number we have passed and where it was. That memory replaces a second loop."
+
+[[trace_notes]]
+line = 4
+note = "Instead of searching for a pair, work out the one partner that would finish the sum."
+every_visit = true
+
+[[trace_notes]]
+line = 5
+note = "A dict lookup is a single step, so one pass over the list is enough."
+
+[[trace_notes]]
+line = 7
+note = "The value is stored only after the check, so a number is never paired with itself."
+
+[[trace_predictions]]
+line = 5
+question = "On the first pass, is needed already in seen?"
+answer = "No. seen is still empty, so the loop keeps going."
+
+[[trace_predictions]]
+line = 7
+question = "What will seen hold after this line runs the first time?"
+answer = "{3: 0}"
+
+[[test_cases]]
+input = "[2, 7, 11, 15], 9"
+expected_output = "[0, 1]"
+
+[[test_cases]]
+input = "[3, 2, 4], 6"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[3, 3], 6"
+expected_output = "[0, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 5, 5, 11], 10"
+expected_output = "[1, 2]"
+is_hidden = true

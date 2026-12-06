@@ -1,0 +1,98 @@
+uid = "problem:rearrange-array-elements-by-sign"
+slug = "rearrange-array-elements-by-sign"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Rearrange Array Elements by Sign"
+difficulty = "medium"
+function_name = "rearrange_by_sign"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Two Pointers"]
+techniques = ["Stable Partition", "Write Pointers"]
+constraints = ["0 <= len(nums) <= 10^5", "nums has as many positives as negatives", "nums[i] != 0"]
+description = "<code>nums</code> has an equal number of positive and negative integers and no zeros. Return a new list in which signs alternate, starting with a positive value.<p>Positives must keep their original relative order, and so must negatives.</p>"
+starter_code = '''
+def rearrange_by_sign(nums: list[int]) -> list[int]:
+    # Keep two write positions: positives fill indices 0, 2, 4, ... and negatives fill 1, 3, 5, ...
+    pass
+'''
+solution_code = '''
+def rearrange_by_sign(nums: list[int]) -> list[int]:
+    result = [0] * len(nums)
+    pos = 0
+    neg = 1
+    for x in nums:
+        if x > 0:
+            result[pos] = x
+            pos += 2
+        else:
+            result[neg] = x
+            neg += 2
+    return result
+'''
+
+[[examples]]
+input = "nums = [3, 1, -2, -5, 2, -4]"
+output = "[3, -2, 1, -5, 2, -4]"
+note = "positives 3, 1, 2 go to even slots; negatives -2, -5, -4 to odd slots"
+
+[[hints]]
+text = "<p>Where must the k-th positive value end up in the answer?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Positives go to even indices and negatives to odd indices, so each needs its own write position.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Advance each write position by 2 after using it.</p>"
+
+[[approaches]]
+name = "Separate lists then interleave"
+description = "<p>Split into positives and negatives, then zip them back together.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two write pointers"
+description = "<p>Write each value directly to its final slot in one pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n) for the output"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "pos only ever visits even indices, so positives can never overwrite a negative slot."
+
+[[trace_predictions]]
+line = 12
+question = "For [3, 1, -2, -5, 2, -4], what are <code>pos</code> and <code>neg</code> when this line is reached?"
+answer = "pos = 6 and neg = 7: three values were written to each side."
+
+[[test_cases]]
+input = "[3, 1, -2, -5, 2, -4]"
+expected_output = "[3, -2, 1, -5, 2, -4]"
+
+[[test_cases]]
+input = "[-1, 1]"
+expected_output = "[1, -1]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -1]"
+expected_output = "[1, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -2, 5, 6]"
+expected_output = "[5, -3, 6, -2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 4, -1, -3]"
+expected_output = "[2, -1, 4, -3]"
+is_hidden = true

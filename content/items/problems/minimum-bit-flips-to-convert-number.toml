@@ -1,0 +1,92 @@
+uid = "problem:minimum-bit-flips-to-convert-number"
+slug = "minimum-bit-flips-to-convert-number"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Minimum Bit Flips to Convert Number"
+function_name = "min_bit_flips"
+function_signature = "(start: int, goal: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Accumulator", "Bitwise XOR"]
+constraints = ["0 <= start, goal <= 10^9"]
+description = "<p>Return the minimum number of single-bit flips needed to turn the binary form of <code>start</code> into the binary form of <code>goal</code>.</p>"
+starter_code = '''
+def min_bit_flips(start: int, goal: int) -> int:
+    # XOR the two numbers, then count the 1 bits of the result.
+    pass
+'''
+solution_code = '''
+def min_bit_flips(start: int, goal: int) -> int:
+    diff = start ^ goal
+    flips = 0
+    while diff > 0:
+        flips += diff & 1
+        diff >>= 1
+    return flips
+'''
+
+[[examples]]
+input = "start = 10, goal = 7"
+output = "3"
+note = "1010 and 0111 differ in three positions"
+
+[[examples]]
+input = "start = 3, goal = 4"
+output = "3"
+note = "011 and 100 differ in all three bits"
+
+[[hints]]
+text = "<p>A flip is needed exactly where the two numbers disagree. How can you find all disagreeing bit positions at once?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>XOR gives a 1 exactly where two bits differ.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Now the problem is to count the 1 bits of that XOR value.</p>"
+
+[[approaches]]
+name = "Compare bit by bit"
+description = "<p>Shift both numbers and compare the lowest bits each time.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "XOR then count set bits"
+description = "<p>XOR marks every differing bit; counting them gives the answer.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "diff &amp; 1 is 1 when the lowest remaining bit is a difference, so flips counts the differing positions."
+
+[[trace_predictions]]
+line = 5
+question = "For start = 10, goal = 7, what are <code>diff</code> and <code>flips</code> the third time <code>flips += diff &amp; 1</code> is reached?"
+answer = "diff = 3 and flips = 1."
+
+[[test_cases]]
+input = "10, 7"
+expected_output = "3"
+
+[[test_cases]]
+input = "3, 4"
+expected_output = "3"
+
+[[test_cases]]
+input = "5, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 1073741823"
+expected_output = "30"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 2"
+expected_output = "2"
+is_hidden = true

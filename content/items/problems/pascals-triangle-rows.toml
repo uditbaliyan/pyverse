@@ -1,0 +1,94 @@
+uid = "problem:pascals-triangle-rows"
+slug = "pascals-triangle-rows"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Pascal's Triangle Rows"
+difficulty = "medium"
+function_name = "pascal_triangle"
+function_signature = "(n: int) -> list[list[int]]"
+trace_case = 2
+patterns = ["Dynamic Programming", "Matrix"]
+techniques = ["List Multiplication", "Nested Loops"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Return the first <code>n</code> rows of Pascal's triangle as a list of lists. Every row starts and ends with 1, and each other number is the sum of the two numbers above it. For <code>n = 0</code> return an empty list.</p>"
+starter_code = '''
+def pascal_triangle(n: int) -> list[list[int]]:
+    # Start each row filled with 1s, then overwrite the inner cells using the previous row.
+    pass
+'''
+solution_code = '''
+def pascal_triangle(n: int) -> list[list[int]]:
+    rows = []
+    for i in range(n):
+        row = [1] * (i + 1)
+        for j in range(1, i):
+            row[j] = rows[i - 1][j - 1] + rows[i - 1][j]
+        rows.append(row)
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[[1], [1, 1], [1, 2, 1]]"
+note = "Rows are [1], [1, 1], [1, 2, 1]"
+
+[[hints]]
+text = "<p>Row i has i + 1 numbers. Which of them are always 1?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Fill the row with 1s first; only the inner cells (columns 1 to i - 1) need a formula.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>row[j] = rows[i - 1][j - 1] + rows[i - 1][j]</code>."
+
+[[approaches]]
+name = "Binomial coefficients"
+description = "<p>Cell (i, j) is C(i, j); compute each directly.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Build from the previous row"
+description = "<p>Each cell sums two cells above it.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Each inner cell is the sum of the two cells above it; the edge cells keep the 1 from the initial fill."
+
+[[trace_predictions]]
+line = 7
+question = "For n = 5, what is row the fourth time <code>rows.append(row)</code> is reached?"
+answer = "[1, 3, 3, 1]."
+
+[[test_cases]]
+input = "3"
+expected_output = "[[1], [1, 1], [1, 2, 1]]"
+
+[[test_cases]]
+input = "5"
+expected_output = "[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[[1], [1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1], [1, 6, 15, 20, 15, 6, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true

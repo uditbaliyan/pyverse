@@ -1,0 +1,92 @@
+uid = "puzzle:grade-classifier"
+slug = "grade-classifier"
+subject = "python-basics/control-flow"
+topic = "drills/parsons/control-flow-and-loops"
+title = "Grade Classifier"
+position = 1
+concept = "Nested Conditionals"
+description = "Write a program that reads a score (0–100) and prints a grade: `A` for ≥90, `B` for ≥80, `C` for ≥70, `D` for ≥60, otherwise `F`. Then print `Pass` or `Fail` based on whether the grade is D or above."
+expected_output = '''
+Grade: B
+Pass'''
+
+[[lines]]
+text = "score = 85"
+feedback = "Set the score at top level — no indentation."
+
+[[lines]]
+text = "if score >= 90:"
+feedback = "First condition, top-level — no indentation."
+
+[[lines]]
+text = "grade = \"A\""
+indent = 1
+feedback = "Inside the if block — 1 level of indent."
+
+[[lines]]
+text = "elif score >= 80:"
+feedback = "elif must align with if — no indentation."
+
+[[lines]]
+text = "grade = \"B\""
+indent = 1
+feedback = "Inside elif — 1 level of indent."
+
+[[lines]]
+text = "elif score >= 70:"
+feedback = "Another elif at top level — no indentation."
+
+[[lines]]
+text = "grade = \"C\""
+indent = 1
+feedback = "Inside elif — 1 level of indent."
+
+[[lines]]
+text = "elif score >= 60:"
+feedback = "Another elif at top level — no indentation."
+
+[[lines]]
+text = "grade = \"D\""
+indent = 1
+feedback = "Inside elif — 1 level of indent."
+
+[[lines]]
+text = "else:"
+feedback = "else aligns with if — no indentation."
+
+[[lines]]
+text = "grade = \"F\""
+indent = 1
+feedback = "Inside else — 1 level of indent."
+
+[[lines]]
+text = "print(f\"Grade: {grade}\")"
+feedback = "Print at top level after all branches — no indent."
+
+[[lines]]
+text = "if grade in (\"A\",\"B\",\"C\",\"D\"):"
+feedback = "Second if-block at top level — no indent."
+
+[[lines]]
+text = "print(\"Pass\")"
+indent = 1
+feedback = "Inside the pass check — 1 level of indent."
+
+[[lines]]
+text = "else:"
+feedback = "else for pass/fail — top level, no indent."
+
+[[lines]]
+text = "print(\"Fail\")"
+indent = 1
+feedback = "Inside the else — 1 level of indent."
+
+[[lines]]
+text = "score = int(input())"
+is_distractor = true
+feedback = "We're hardcoding score = 85, not reading from input."
+
+[[lines]]
+text = "print(grade)"
+is_distractor = true
+feedback = "Use the f-string version: print(f'Grade: {grade}')"

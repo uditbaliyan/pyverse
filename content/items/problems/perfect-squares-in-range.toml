@@ -1,0 +1,93 @@
+uid = "problem:perfect-squares-in-range"
+slug = "perfect-squares-in-range"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Perfect Squares in a Range"
+function_name = "perfect_squares_in_range"
+function_signature = "(start: int, end: int) -> list[int]"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Accumulator", "Iteration"]
+constraints = ["1 <= start <= end <= 10^9"]
+description = "<p>Return, in increasing order, every perfect square (1, 4, 9, 16, ...) that lies between <code>start</code> and <code>end</code> inclusive. Return an empty list if there are none.</p>"
+starter_code = '''
+def perfect_squares_in_range(start: int, end: int) -> list[int]:
+    # Walk over the roots 1, 2, 3, ... and keep each square that falls in the range.
+    pass
+'''
+solution_code = '''
+def perfect_squares_in_range(start: int, end: int) -> list[int]:
+    squares = []
+    root = 1
+    while root * root <= end:
+        if root * root >= start:
+            squares.append(root * root)
+        root += 1
+    return squares
+'''
+
+[[examples]]
+input = "start = 1, end = 10"
+output = "[1, 4, 9]"
+note = "1, 4 and 9 are the squares of 1, 2, 3"
+
+[[hints]]
+text = "<p>A perfect square is root * root. Which roots can land in the range?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Instead of testing every number, step the root upwards and square it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop when <code>root * root > end</code>; append the square only if it is at least <code>start</code>.</p>"
+
+[[approaches]]
+name = "Test every number"
+description = "<p>Check each n in the range for an integer square root.</p>"
+time_complexity = "O(end - start)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Step the root"
+description = "<p>Only about sqrt(end) squares are ever examined.</p>"
+time_complexity = "O(sqrt(end))"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Stepping the root checks about sqrt(end) candidates; this guard skips squares that are still below start."
+
+[[trace_predictions]]
+line = 6
+question = "For (10, 50), what is root the first time <code>squares.append(...)</code> is reached?"
+answer = "4, because 4 * 4 = 16 is the first square that is at least 10."
+
+[[test_cases]]
+input = "1, 10"
+expected_output = "[1, 4, 9]"
+
+[[test_cases]]
+input = "10, 50"
+expected_output = "[16, 25, 36, 49]"
+
+[[test_cases]]
+input = "5, 8"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "16, 16"
+expected_output = "[16]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 100"
+expected_output = "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]"
+is_hidden = true

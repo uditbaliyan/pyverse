@@ -1,0 +1,99 @@
+uid = "problem:max-consecutive-ones-iii"
+slug = "max-consecutive-ones-iii"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Max Consecutive Ones III"
+difficulty = "medium"
+function_name = "longest_ones"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window"]
+techniques = ["Counter Variable", "Shrinking Window"]
+constraints = ["1 <= len(nums) <= 10^5", "nums[i] is 0 or 1", "0 <= k <= len(nums)"]
+description = "<code>nums</code> holds only 0s and 1s. You may turn at most <code>k</code> of the zeros into ones.<p>Return the length of the longest run of consecutive ones you can end up with.</p>"
+starter_code = '''
+def longest_ones(nums: list[int], k: int) -> int:
+    # Grow a window to the right; shrink it from the left whenever it holds more than k zeros.
+    pass
+'''
+solution_code = '''
+def longest_ones(nums: list[int], k: int) -> int:
+    left = 0
+    zeros = 0
+    best = 0
+    for right in range(len(nums)):
+        if nums[right] == 0:
+            zeros += 1
+        while zeros > k:
+            if nums[left] == 0:
+                zeros -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "nums = [1, 0, 1, 1, 0, 1], k = 1"
+output = "4"
+note = "Flip the zero at index 1 (or index 4) to get four ones in a row"
+
+[[hints]]
+text = "<p>Flipping at most k zeros is the same as finding the longest stretch that contains at most k zeros.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Slide a window: extend the right edge each step and count the zeros inside it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the zero count goes above k, move the left edge forward until it is back to k, then compare the window size with the best so far.</p>"
+
+[[approaches]]
+name = "Check every window"
+description = "<p>Count the zeros in every pair (start, end).</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Variable-size window"
+description = "<p>Each element enters and leaves the window at most once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "This loop restores the invariant: the window never holds more than k zeros when the size is measured."
+
+[[trace_predictions]]
+line = 11
+question = "For [1, 0, 1, 1, 0, 1] and k = 1, what are left and zeros the second time this line is reached?"
+answer = "left = 1 and zeros = 1: the zero at index 1 was just dropped from the window."
+
+[[test_cases]]
+input = "[1, 0, 1, 1, 0, 1], 1"
+expected_output = "4"
+
+[[test_cases]]
+input = "[1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2"
+expected_output = "6"
+
+[[test_cases]]
+input = "[0, 0, 0], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], 0"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 1, 1, 1, 0, 0], 0"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0, 1], 4"
+expected_output = "4"
+is_hidden = true

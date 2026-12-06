@@ -1,0 +1,85 @@
+uid = "problem:main-diagonal-sum"
+slug = "main-diagonal-sum"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Main Diagonal Sum"
+function_name = "diagonal_sum"
+function_signature = "(matrix: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Accumulator", "Indexing"]
+constraints = ["1 <= len(matrix) <= 100", "The matrix is square"]
+description = "<p>Given a square matrix, return the sum of the cells on its main diagonal: the cells where the row index equals the column index (top-left to bottom-right).</p>"
+starter_code = '''
+def diagonal_sum(matrix: list[list[int]]) -> int:
+    # Add up matrix[i][i] for every i.
+    pass
+'''
+solution_code = '''
+def diagonal_sum(matrix: list[list[int]]) -> int:
+    total = 0
+    for i in range(len(matrix)):
+        total += matrix[i][i]
+    return total
+'''
+
+[[examples]]
+input = "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+output = "15"
+note = "1 + 5 + 9"
+
+[[hints]]
+text = "<p>Which cells have the same row number and column number?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>One loop over i is enough; you do not need to visit every cell.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>total += matrix[i][i]</code> inside <code>for i in range(len(matrix))</code>."
+
+[[approaches]]
+name = "Scan every cell"
+description = "<p>Two loops, add the cell when row == column.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Index the diagonal"
+description = "<p>Read matrix[i][i] directly.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Row i contributes its cell in column i; those are exactly the cells where row index equals column index."
+
+[[trace_predictions]]
+line = 4
+question = "For the 3 x 3 example, what is total the third time <code>total += matrix[i][i]</code> is reached (i = 2)?"
+answer = "6 (1 + 5)."
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+expected_output = "15"
+
+[[test_cases]]
+input = "[[2, 0, 1, 4], [3, 5, 0, 1], [1, 1, 7, 2], [6, 2, 3, 9]]"
+expected_output = "23"
+
+[[test_cases]]
+input = "[[7]]"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 2], [3, -4]]"
+expected_output = "-5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "0"
+is_hidden = true

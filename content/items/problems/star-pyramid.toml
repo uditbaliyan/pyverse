@@ -1,0 +1,90 @@
+uid = "problem:star-pyramid"
+slug = "star-pyramid"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Pyramid of Stars"
+function_name = "star_pyramid"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["String Repetition"]
+constraints = ["1 <= n <= 40"]
+description = '''
+<p>Build a centred pyramid of <code>*</code> characters with <code>n</code> rows. Row 1 has a single star; each row below it has two more stars than the one above, and every row is indented so that the pyramid is centred.</p><pre>  *
+ ***
+*****</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def star_pyramid(n: int) -> list[str]:
+    # For each row, add the indent and then the stars.
+    pass
+'''
+solution_code = '''
+def star_pyramid(n: int) -> list[str]:
+    rows = []
+    for row in range(1, n + 1):
+        spaces = " " * (n - row)
+        stars = "*" * (2 * row - 1)
+        rows.append(spaces + stars)
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"  *\", \" ***\", \"*****\"]"
+note = "Rows hold 1, 3 and 5 stars, indented by 2, 1 and 0 spaces."
+
+[[hints]]
+text = "<p>Write down, for rows 1, 2, 3, how many spaces and how many stars you need.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Spaces shrink by one per row (<code>n - row</code>); stars grow by two (<code>2 * row - 1</code>).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append <code>\" \" * (n - row) + \"*\" * (2 * row - 1)</code> for each row from 1 to n.</p>"
+
+[[approaches]]
+name = "Indent plus stars"
+description = "<p>Compute the indent and the star count from the row number.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Centre a star string"
+description = "<p>Build the stars and use <code>str.center(2 * n - 1)</code>, then strip trailing spaces.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 5
+note = "Each row adds one star on the left and one on the right, so the width grows by 2: 1, 3, 5, ..."
+
+[[trace_predictions]]
+line = 5
+question = "On the second pass (row = 2) when this line is reached, how long is spaces?"
+answer = "1: n - row = 3 - 2."
+
+[[test_cases]]
+input = "3"
+expected_output = "['  *', ' ***', '*****']"
+
+[[test_cases]]
+input = "5"
+expected_output = "['    *', '   ***', '  *****', ' *******', '*********']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' *', '***']"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "['       *', '      ***', '     *****', '    *******', '   *********', '  ***********', ' *************', '***************']"
+is_hidden = true

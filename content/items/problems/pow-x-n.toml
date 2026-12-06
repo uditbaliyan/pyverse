@@ -1,0 +1,107 @@
+uid = "problem:pow-x-n"
+slug = "pow-x-n"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Pow(x, n)"
+difficulty = "medium"
+function_name = "my_pow"
+function_signature = "(x: float, n: int) -> float"
+comparator = "float_tolerance"
+trace_case = 1
+patterns = ["Math", "Recursion"]
+techniques = ["Accumulator", "Exponentiation By Squaring"]
+constraints = ["-100.0 < x < 100.0", "-2^31 <= n <= 2^31 - 1", "x is not 0 when n is negative"]
+description = "<p>Return <code>x</code> raised to the integer power <code>n</code> without using <code>**</code> or <code>pow</code>.</p><code>n</code> may be negative, in which case the answer is <code>1 / x<sup>|n|</sup></code>. Answers are compared with a small tolerance."
+starter_code = '''
+def my_pow(x: float, n: int) -> float:
+    # Flip x when n is negative, then repeatedly square x and halve n, collecting x whenever n is odd.
+    pass
+'''
+solution_code = '''
+def my_pow(x: float, n: int) -> float:
+    if n < 0:
+        x = 1 / x
+        n = -n
+    result = 1.0
+    while n > 0:
+        if n % 2 == 1:
+            result *= x
+        x *= x
+        n //= 2
+    return result
+'''
+
+[[examples]]
+input = "x = 2.0, n = 10"
+output = "1024.0"
+note = "2 multiplied by itself ten times is 1024"
+
+[[examples]]
+input = "x = 2.0, n = -2"
+output = "0.25"
+note = "2 to the minus 2 is 1 / 4"
+
+[[hints]]
+text = "<p>Multiplying x by itself n times is far too slow when n can be about two billion. Which identity halves the work?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>x^n equals (x * x)^(n / 2) when n is even; when n is odd there is one extra factor of x left over.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Look at the binary digits of n: each 1 digit means one of the repeated squares of x belongs in the answer.</p>"
+
+[[approaches]]
+name = "Multiply n times"
+description = "<p>Loop |n| times, multiplying by x each pass.</p>"
+time_complexity = "O(|n|)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Exponentiation by squaring"
+description = "<p>Square the base and halve the exponent, folding the base into the result on every odd step.</p>"
+time_complexity = "O(log |n|)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "An odd exponent leaves one copy of x behind; result collects it before x is squared."
+
+[[trace_predictions]]
+line = 8
+question = "For x = 2.0, n = 10, what are <code>x</code> and <code>result</code> the first time <code>result *= x</code> is reached?"
+answer = "x = 4.0 and result = 1.0."
+
+[[test_cases]]
+input = "2.0, 10"
+expected_output = "1024.0"
+
+[[test_cases]]
+input = "2.0, -2"
+expected_output = "0.25"
+
+[[test_cases]]
+input = "2.1, 3"
+expected_output = "9.261000000000001"
+
+[[test_cases]]
+input = "1.0, 2147483647"
+expected_output = "1.0"
+is_hidden = true
+
+[[test_cases]]
+input = "0.0, 5"
+expected_output = "0.0"
+is_hidden = true
+
+[[test_cases]]
+input = "-2.0, 3"
+expected_output = "-8.0"
+is_hidden = true
+
+[[test_cases]]
+input = "5.0, 0"
+expected_output = "1.0"
+is_hidden = true

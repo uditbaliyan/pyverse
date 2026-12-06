@@ -1,0 +1,101 @@
+uid = "problem:sort-an-array-of-0s-1s-and-2s"
+slug = "sort-an-array-of-0s-1s-and-2s"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Sort an Array of 0s, 1s and 2s"
+difficulty = "medium"
+function_name = "sort_colors"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Sorting", "Two Pointers"]
+techniques = ["Partitioning", "Swap", "Three Pointers"]
+constraints = ["0 <= len(nums) <= 10^5", "nums[i] is 0, 1 or 2"]
+description = "<code>nums</code> contains only the values <code>0</code>, <code>1</code> and <code>2</code>. Return a new list with the values in ascending order.<p>Do it in a single pass with three pointers (the Dutch national flag method); do not use any sort function.</p>"
+starter_code = '''
+def sort_colors(nums: list[int]) -> list[int]:
+    # Keep low, mid and high pointers: 0s are swapped to low, 2s are swapped to high, 1s are left in the middle.
+    pass
+'''
+solution_code = '''
+def sort_colors(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    low = mid = 0
+    high = len(arr) - 1
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+'''
+
+[[examples]]
+input = "nums = [2, 0, 2, 1, 1, 0]"
+output = "[0, 0, 1, 1, 2, 2]"
+note = "all 0s first, then 1s, then 2s"
+
+[[hints]]
+text = "<p>Counting 0s, 1s and 2s and rewriting the list works but needs two passes. Can you place values as you meet them?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Maintain three regions: 0s on the left, 1s in the middle, 2s on the right, with an unknown region between mid and high.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After swapping a 2 to the right, do not advance mid: the value that arrived there has not been looked at yet.</p>"
+
+[[approaches]]
+name = "Counting sort"
+description = "<p>Count each value, then rewrite the list.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Dutch national flag"
+description = "<p>One pass with low, mid and high pointers.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) beyond the copy"
+is_optimal = true
+
+[[trace_notes]]
+line = 14
+note = "mid is not advanced here: the element swapped in from high is still unclassified."
+
+[[trace_predictions]]
+line = 13
+question = "For [2, 0, 2, 1, 1, 0], what is <code>arr[high]</code> the first time this line is reached?"
+answer = "0: the last element will be swapped to the front."
+
+[[test_cases]]
+input = "[2, 0, 2, 1, 1, 0]"
+expected_output = "[0, 0, 1, 1, 2, 2]"
+
+[[test_cases]]
+input = "[2, 0, 1]"
+expected_output = "[0, 1, 2]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1]"
+expected_output = "[1, 1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 0, 0]"
+expected_output = "[0, 0, 2, 2]"
+is_hidden = true

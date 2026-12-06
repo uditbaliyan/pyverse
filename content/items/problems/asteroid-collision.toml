@@ -1,0 +1,100 @@
+uid = "problem:asteroid-collision"
+slug = "asteroid-collision"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Asteroid Collision"
+difficulty = "medium"
+function_name = "asteroid_collision"
+function_signature = "(asteroids: list[int]) -> list[int]"
+trace_case = 3
+patterns = ["Simulation", "Stack"]
+techniques = ["Collision Loop", "Flag Variable"]
+constraints = ["2 <= len(asteroids) <= 10^4", "asteroids[i] != 0", "-1000 <= asteroids[i] <= 1000"]
+description = "<p>Asteroids move along a line. The absolute value of <code>asteroids[i]</code> is its size, a positive sign means it moves right and a negative sign means it moves left. All move at the same speed.</p><p>When two meet, the smaller one explodes; if they have the same size, both explode. Asteroids moving in the same direction never meet. Return the asteroids that remain, in their original order.</p>"
+starter_code = '''
+def asteroid_collision(asteroids: list[int]) -> list[int]:
+    # Keep a stack of survivors; a left-moving asteroid fights the right-moving ones on top of the stack.
+    pass
+'''
+solution_code = '''
+def asteroid_collision(asteroids: list[int]) -> list[int]:
+    stack = []
+    for a in asteroids:
+        alive = True
+        while alive and a < 0 and stack and stack[-1] > 0:
+            if stack[-1] < -a:
+                stack.pop()
+            elif stack[-1] == -a:
+                stack.pop()
+                alive = False
+            else:
+                alive = False
+        if alive:
+            stack.append(a)
+    return stack
+'''
+
+[[examples]]
+input = "asteroids = [10, 2, -5]"
+output = "[10]"
+note = "-5 destroys the 2, then loses to the 10"
+
+[[hints]]
+text = "<p>When can a collision happen at all? Think about the signs of two neighbouring survivors.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A stack of survivors works: only a left-moving newcomer facing a right-moving top can collide.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare sizes in a loop: pop smaller tops, destroy both on a tie, and push the newcomer only if it survives.</p>"
+
+[[approaches]]
+name = "Repeat collisions until stable"
+description = "<p>Rescan the list and remove colliding pairs until nothing changes.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Stack of survivors"
+description = "<p>Each asteroid is pushed once and popped at most once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "A tie removes both asteroids, so the newcomer is marked dead and the top is popped."
+
+[[trace_predictions]]
+line = 6
+question = "For [10, 2, -5], what is stack the second time this line is reached?"
+answer = "[10], because the 2 was destroyed by the -5."
+
+[[test_cases]]
+input = "[5, 10, -5]"
+expected_output = "[5, 10]"
+
+[[test_cases]]
+input = "[8, -8]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[10, 2, -5]"
+expected_output = "[10]"
+
+[[test_cases]]
+input = "[-2, -1, 1, 2]"
+expected_output = "[-2, -1, 1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -2, -2, -2]"
+expected_output = "[-2, -2, -2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, -5, 4, -1, -2]"
+expected_output = "[-5, 4]"
+is_hidden = true

@@ -1,0 +1,85 @@
+uid = "problem:letter-triangle"
+slug = "letter-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Letter Triangle"
+difficulty = "medium"
+function_name = "letter_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Character Codes", "String Repetition"]
+constraints = ["1 <= n <= 26"]
+description = '''
+<p>Build a right-angled triangle of letters. Row 1 is <code>A</code>, row 2 is <code>BB</code>, row 3 is <code>CCC</code>, and so on: row <code>k</code> is the k-th capital letter repeated <code>k</code> times.</p><pre>A
+BB
+CCC</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def letter_triangle(n: int) -> list[str]:
+    # Turn the row index into a letter and repeat it.
+    pass
+'''
+solution_code = '''
+def letter_triangle(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        letter = chr(ord("A") + row)
+        rows.append(letter * (row + 1))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"A\", \"BB\", \"CCC\"]"
+note = "A once, B twice, C three times."
+
+[[hints]]
+text = "<p>Letters have number codes. Which built-in turns a letter into its code and back?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<code>ord(\"A\")</code> is the code of A; adding the row index and calling <code>chr</code> gives the next letters."
+
+[[hints]]
+tier = "solution"
+text = "<code>letter = chr(ord(\"A\") + row)</code>, then append <code>letter * (row + 1)</code>."
+
+[[approaches]]
+name = "Alphabet string"
+description = "<p>Index into <code>\"ABC...Z\"</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "chr and ord"
+description = "<p>Compute the letter from the row index with character codes.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Capital letters have consecutive codes, so adding row to the code of A steps through the alphabet."
+
+[[trace_predictions]]
+line = 5
+question = "When row is 2 and this line is reached, what is letter?"
+answer = "\"C\""
+
+[[test_cases]]
+input = "3"
+expected_output = "['A', 'BB', 'CCC']"
+
+[[test_cases]]
+input = "5"
+expected_output = "['A', 'BB', 'CCC', 'DDDD', 'EEEEE']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "12"
+expected_output = "['A', 'BB', 'CCC', 'DDDD', 'EEEEE', 'FFFFFF', 'GGGGGGG', 'HHHHHHHH', 'IIIIIIIII', 'JJJJJJJJJJ', 'KKKKKKKKKKK', 'LLLLLLLLLLLL']"
+is_hidden = true

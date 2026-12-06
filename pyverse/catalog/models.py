@@ -91,6 +91,11 @@ class ItemStatus(models.TextChoices):
     RETIRED = "retired", "Retired"
 
 
+class ItemSource(models.TextChoices):
+    REPO = "repo", "Repository files"
+    ADMIN = "admin", "Created in the admin"
+
+
 class ItemIdentity(models.Model):
     """Stable identity for anything a learner can solve or a directory can list.
 
@@ -117,6 +122,13 @@ class ItemIdentity(models.Model):
         default=ItemStatus.PUBLISHED,
         db_index=True,
         help_text="Seeds never delete: items missing from seed data become retired.",
+    )
+    source = models.CharField(
+        max_length=10,
+        choices=ItemSource.choices,
+        default=ItemSource.ADMIN,
+        editable=False,
+        help_text="repo: owned by content/ files and seeds. admin: never overwritten.",
     )
     subject = models.ForeignKey(
         "catalog.Subject",

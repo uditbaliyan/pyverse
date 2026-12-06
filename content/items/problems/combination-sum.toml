@@ -1,0 +1,105 @@
+uid = "problem:combination-sum"
+slug = "combination-sum"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Combination Sum"
+difficulty = "medium"
+function_name = "combination_sum"
+function_signature = "(candidates: list[int], target: int) -> list[list[int]]"
+comparator = "sorted_list"
+trace_case = 3
+patterns = ["Recursion"]
+techniques = ["Backtracking", "Start Index"]
+constraints = ["1 <= len(candidates) <= 30", "2 <= candidates[i] <= 40, all distinct", "1 <= target <= 40"]
+description = "<code>candidates</code> holds distinct positive integers. Return every unique combination of them that adds up to <code>target</code>. A number may be used any number of times.<p>Inside each combination keep the numbers in the same order as they appear in <code>candidates</code>. The combinations may be returned in any order.</p>"
+starter_code = '''
+def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
+    # Choose a candidate, recurse with the reduced target starting from the same index, then undo the choice.
+    pass
+'''
+solution_code = '''
+def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
+    result = []
+    def search(start: int, remaining: int, path: list[int]) -> None:
+        if remaining == 0:
+            result.append(path[:])
+            return
+        for i in range(start, len(candidates)):
+            if candidates[i] > remaining:
+                continue
+            path.append(candidates[i])
+            search(i, remaining - candidates[i], path)
+            path.pop()
+    search(0, target, [])
+    return result
+'''
+
+[[examples]]
+input = "candidates = [2, 3, 6, 7], target = 7"
+output = "[[2, 2, 3], [7]]"
+note = "2 + 2 + 3 and 7 are the only ways"
+
+[[examples]]
+input = "candidates = [2, 3, 5], target = 8"
+output = "[[2, 2, 2, 2], [2, 3, 3], [3, 5]]"
+note = "Three combinations reach 8"
+
+[[hints]]
+text = "<p>The same number can repeat, but [2, 3] and [3, 2] must count once. How can you avoid listing both?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only ever pick candidates at or after the index you last used; staying on the same index allows repeats.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After exploring a choice, remove it from the path again so the next candidate sees the same state.</p>"
+
+[[approaches]]
+name = "Try every multiset"
+description = "<p>Enumerate multisets of candidates up to the target and filter by sum.</p>"
+time_complexity = "O(too large)"
+space_complexity = "O(target)"
+
+[[approaches]]
+name = "Backtracking with a start index"
+description = "<p>Never move backwards in the list, so each combination is built in one order only.</p>"
+time_complexity = "O(2^target)"
+space_complexity = "O(target)"
+is_optimal = true
+
+[[trace_notes]]
+line = 12
+note = "pop undoes the append on line 10, so the next candidate in the loop starts from the same path."
+
+[[trace_predictions]]
+line = 5
+question = "For candidates = [2, 3], target = 6, what is <code>path</code> the first time <code>result.append(path[:])</code> is reached?"
+answer = "[2, 2, 2], the first combination found."
+
+[[test_cases]]
+input = "[2, 3, 6, 7], 7"
+expected_output = "[[2, 2, 3], [7]]"
+
+[[test_cases]]
+input = "[2, 3, 5], 8"
+expected_output = "[[2, 2, 2, 2], [2, 3, 3], [3, 5]]"
+
+[[test_cases]]
+input = "[2, 3], 6"
+expected_output = "[[2, 2, 2], [3, 3]]"
+
+[[test_cases]]
+input = "[2], 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 5, 8], 11"
+expected_output = "[[3, 3, 5], [3, 8]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 4], 6"
+expected_output = "[[2, 2, 2], [2, 4]]"
+is_hidden = true

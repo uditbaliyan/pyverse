@@ -1,0 +1,88 @@
+uid = "problem:next-greater-element"
+slug = "next-greater-element"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Next Greater Element"
+function_name = "next_greater_element"
+function_signature = "(nums1: list[int], nums2: list[int]) -> list[int]"
+trace_case = 2
+patterns = ["Hash Map", "Monotonic Stack"]
+techniques = ["Decreasing Stack", "List Comprehension"]
+constraints = ["1 <= len(nums1) <= len(nums2) <= 1000", "0 <= nums1[i], nums2[i] <= 10^4", "Values of nums2 are distinct"]
+description = "<p>Every value of <code>nums1</code> also appears in <code>nums2</code>, and all values in <code>nums2</code> are distinct.</p><p>For each <code>x</code> in <code>nums1</code>, find <code>x</code> inside <code>nums2</code> and return the first larger value to its right there, or <code>-1</code> if there is none. Return the answers in the order of <code>nums1</code>.</p>"
+starter_code = '''
+def next_greater_element(nums1: list[int], nums2: list[int]) -> list[int]:
+    # Walk nums2 with a stack of values still waiting for a larger one; record each answer in a dictionary.
+    pass
+'''
+solution_code = '''
+def next_greater_element(nums1: list[int], nums2: list[int]) -> list[int]:
+    greater = {}
+    stack = []
+    for x in nums2:
+        while stack and stack[-1] < x:
+            greater[stack.pop()] = x
+        stack.append(x)
+    return [greater.get(x, -1) for x in nums1]
+'''
+
+[[examples]]
+input = "nums1 = [4, 1, 2], nums2 = [1, 3, 4, 2]"
+output = "[-1, 3, -1]"
+note = "Nothing larger follows 4; 3 follows 1; nothing larger follows 2"
+
+[[hints]]
+text = "<p>Looking right from every element costs too much. Think about when an element's answer is decided.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a stack of values that have not yet met a larger value; a new value x resolves every smaller value on top of the stack.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Store each resolved pair in a dictionary, then answer nums1 with a lookup (default -1).</p>"
+
+[[approaches]]
+name = "Scan right for each query"
+description = "<p>Find x in nums2, then scan to its right.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Monotonic stack plus map"
+description = "<p>Each value of nums2 is pushed and popped at most once.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(m)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Anything popped here has just met the first larger value to its right, which is exactly its answer."
+
+[[trace_predictions]]
+line = 6
+question = "For nums2 = [1, 2, 3, 4], what are stack and x the first time this line is reached?"
+answer = "stack = [1] and x = 2, so greater[1] becomes 2."
+
+[[test_cases]]
+input = "[4, 1, 2], [1, 3, 4, 2]"
+expected_output = "[-1, 3, -1]"
+
+[[test_cases]]
+input = "[2, 4], [1, 2, 3, 4]"
+expected_output = "[3, -1]"
+
+[[test_cases]]
+input = "[1], [1]"
+expected_output = "[-1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 3], [5, 4, 3, 2, 1]"
+expected_output = "[-1, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 2, 4], [6, 5, 4, 3, 2, 1, 7]"
+expected_output = "[7, 7, 7, 7, 7]"
+is_hidden = true

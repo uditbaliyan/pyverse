@@ -1,0 +1,96 @@
+uid = "problem:star-hourglass"
+slug = "star-hourglass"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Star Hourglass"
+difficulty = "medium"
+function_name = "star_hourglass"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Slicing", "String Methods"]
+constraints = ["1 <= n <= 30"]
+description = '''
+<p>Build an hourglass of stars that are separated by single spaces. The top row has <code>n</code> stars, and each row below it has one star fewer and is indented one more space, until a single star is left. The bottom half mirrors the top, so there are <code>2 * n - 1</code> rows.</p><pre>* * * * *
+ * * * *
+  * * *
+   * *
+    *
+   * *
+  * * *
+ * * * *
+* * * * *</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def star_hourglass(n: int) -> list[str]:
+    # Build the top half (n rows), then mirror it without repeating the single star.
+    pass
+'''
+solution_code = '''
+def star_hourglass(n: int) -> list[str]:
+    top = []
+    for row in range(n):
+        stars = " ".join("*" * (n - row))
+        top.append(" " * row + stars)
+    return top + top[-2::-1]
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[\"* * * * *\", \" * * * *\", \"  * * *\", \"   * *\", \"    *\", \"   * *\", \"  * * *\", \" * * * *\", \"* * * * *\"]"
+note = "5, 4, 3, 2, 1, 2, 3, 4, 5 stars."
+
+[[hints]]
+text = "<p>The bottom half is the top half read backwards.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A row is an indent plus stars separated by spaces. How can you put a space between characters?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>\" \".join(\"***\")</code> gives <code>\"* * *\"</code>. Mirror with <code>top[-2::-1]</code>."
+
+[[approaches]]
+name = "Two loops"
+description = "<p>One loop shrinking, one growing.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Mirror the top half"
+description = "<p>Build the top once; append it reversed without the middle row.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "join treats the string as a sequence of characters and puts one space between each pair: \"***\" becomes \"* * *\"."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 5, when row is 1 and this line is reached, what is stars?"
+answer = "\"* * * *\""
+
+[[test_cases]]
+input = "5"
+expected_output = "['* * * * *', ' * * * *', '  * * *', '   * *', '    *', '   * *', '  * * *', ' * * * *', '* * * * *']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['* * *', ' * *', '  *', ' * *', '* * *']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['* *', ' *', '* *']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['* * * * * *', ' * * * * *', '  * * * *', '   * * *', '    * *', '     *', '    * *', '   * * *', '  * * * *', ' * * * * *', '* * * * * *']"
+is_hidden = true

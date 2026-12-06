@@ -1,0 +1,100 @@
+uid = "problem:maximal-rectangle"
+slug = "maximal-rectangle"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Maximal Rectangle"
+difficulty = "hard"
+function_name = "maximal_rectangle"
+function_signature = "(matrix: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Monotonic Stack"]
+techniques = ["Histogram Reduction", "Sentinel Value"]
+constraints = ["1 <= rows, cols <= 200", "matrix[i][j] is 0 or 1"]
+description = "<code>matrix</code> is a grid of 0s and 1s. Return the area of the largest rectangle that contains only 1s."
+starter_code = '''
+def maximal_rectangle(matrix: list[list[int]]) -> int:
+    # Turn each row into a histogram of consecutive ones above it, and solve largest-rectangle on that histogram.
+    pass
+'''
+solution_code = '''
+def maximal_rectangle(matrix: list[list[int]]) -> int:
+    heights = [0] * len(matrix[0])
+    best = 0
+    for row in matrix:
+        for j, cell in enumerate(row):
+            heights[j] = heights[j] + 1 if cell == 1 else 0
+        stack = []
+        for i in range(len(heights) + 1):
+            current = heights[i] if i < len(heights) else 0
+            while stack and heights[stack[-1]] >= current:
+                height = heights[stack.pop()]
+                left = stack[-1] if stack else -1
+                best = max(best, height * (i - left - 1))
+            stack.append(i)
+    return best
+'''
+
+[[examples]]
+input = "matrix = [[1, 0, 1], [1, 1, 1], [1, 1, 1]]"
+output = "6"
+note = "The bottom two rows form a 2 x 3 block of ones"
+
+[[hints]]
+text = "<p>Fix the bottom row of the rectangle. What does the grid above it look like as bars?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For every column, count how many consecutive ones end at the current row; that is a histogram.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Update the heights row by row (reset to 0 on a zero cell) and run the largest-rectangle stack scan on each histogram.</p>"
+
+[[approaches]]
+name = "Check every rectangle"
+description = "<p>Try all pairs of corners and verify they hold only ones.</p>"
+time_complexity = "O(rows^2 * cols^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Histogram per row"
+description = "<p>Reuse the largest-rectangle stack scan for each row's heights.</p>"
+time_complexity = "O(rows * cols)"
+space_complexity = "O(cols)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "A 1 extends the column of ones by one; a 0 breaks it, so the height resets to zero."
+
+[[trace_predictions]]
+line = 7
+question = "For [[1, 1], [1, 1]], what is heights the second time this line is reached?"
+answer = "[2, 2]: both columns now have two consecutive ones."
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[[1, 0, 1], [1, 1, 1], [1, 1, 1]]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[[1, 0, 1, 0, 0], [1, 0, 1, 1, 1], [1, 1, 1, 1, 1], [1, 0, 0, 1, 0]]"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1]]"
+expected_output = "4"
+is_hidden = true

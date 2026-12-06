@@ -1,0 +1,91 @@
+uid = "problem:xor-of-numbers-in-a-given-range"
+slug = "xor-of-numbers-in-a-given-range"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "XOR of Numbers in a Range"
+difficulty = "medium"
+function_name = "xor_in_range"
+function_signature = "(left: int, right: int) -> int"
+trace_case = 2
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Accumulator", "Bitwise XOR"]
+constraints = ["0 <= left <= right <= 10^6"]
+description = "<p>Return the XOR of every integer from <code>left</code> to <code>right</code> inclusive.</p>"
+starter_code = '''
+def xor_in_range(left: int, right: int) -> int:
+    # XOR every number from left to right into a running result.
+    pass
+'''
+solution_code = '''
+def xor_in_range(left: int, right: int) -> int:
+    result = 0
+    for x in range(left, right + 1):
+        result ^= x
+    return result
+'''
+
+[[examples]]
+input = "left = 3, right = 5"
+output = "2"
+note = "3 ^ 4 ^ 5 = 2"
+
+[[examples]]
+input = "left = 4, right = 8"
+output = "8"
+note = "4 ^ 5 ^ 6 ^ 7 ^ 8 = 8"
+
+[[hints]]
+text = "<p>XOR is associative and commutative, so the order does not matter. Can you do better than one XOR per number?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Let f(n) be the XOR of 0..n. Then the XOR of left..right is f(right) ^ f(left - 1).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Write f(n) for n = 0 to 8 and look at the pattern every four numbers.</p>"
+
+[[approaches]]
+name = "XOR them all"
+description = "<p>Loop from left to right.</p>"
+time_complexity = "O(right - left)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Prefix XOR formula"
+description = "<p>f(n) cycles with n % 4: n, 1, n + 1, 0; the answer is f(right) ^ f(left - 1).</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "XOR is its own inverse, so the order of numbers does not change the result."
+
+[[trace_predictions]]
+line = 4
+question = "For left = 4, right = 8, what are <code>x</code> and <code>result</code> the third time <code>result ^= x</code> is reached?"
+answer = "x = 6 and result = 1 (4 ^ 5)."
+
+[[test_cases]]
+input = "3, 5"
+expected_output = "2"
+
+[[test_cases]]
+input = "4, 8"
+expected_output = "8"
+
+[[test_cases]]
+input = "7, 7"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 100000"
+expected_output = "100000"
+is_hidden = true

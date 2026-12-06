@@ -1,0 +1,98 @@
+uid = "problem:sliding-window-maximum"
+slug = "sliding-window-maximum"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Sliding Window Maximum"
+difficulty = "hard"
+function_name = "max_sliding_window"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+trace_case = 1
+patterns = ["Monotonic Stack", "Sliding Window"]
+techniques = ["Index Stack", "Monotonic Deque"]
+constraints = ["1 <= k <= len(nums) <= 10^5", "-10^4 <= nums[i] <= 10^4"]
+description = "<p>A window of size <code>k</code> starts at the left end of <code>nums</code> and moves one position right each step until it reaches the right end.</p><p>Return the maximum value inside the window for every position it takes.</p>"
+starter_code = '''
+def max_sliding_window(nums: list[int], k: int) -> list[int]:
+    # Keep a list of indices whose values decrease from front to back; the front index is always the window maximum.
+    pass
+'''
+solution_code = '''
+def max_sliding_window(nums: list[int], k: int) -> list[int]:
+    window = []
+    head = 0
+    result = []
+    for i, x in enumerate(nums):
+        if head < len(window) and window[head] <= i - k:
+            head += 1
+        while head < len(window) and nums[window[-1]] <= x:
+            window.pop()
+        window.append(i)
+        if i >= k - 1:
+            result.append(nums[window[head]])
+    return result
+'''
+
+[[examples]]
+input = "nums = [4, 2, 12, 3, 8, 1], k = 3"
+output = "[12, 12, 12, 8]"
+note = "Windows: [4,2,12], [2,12,3], [12,3,8], [3,8,1]"
+
+[[hints]]
+text = "<p>Recomputing the maximum of every window costs O(k) each time. What information could you keep between windows?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep candidate indices in decreasing order of value. A new value makes every smaller earlier value useless, and an index that slid out of the window must be dropped from the front.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Here the front is tracked by <code>head</code> (a list does not pop from the front cheaply): advance it when the front index leaves the window, pop from the back while values are not larger than the new one.</p>"
+
+[[approaches]]
+name = "Max of every window"
+description = "<p>Call max on each slice.</p>"
+time_complexity = "O(n * k)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Monotonic deque of indices"
+description = "<p>Each index is added and removed at most once; the front is the answer.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "Values not larger than x can never be the maximum while x is in the window, and x leaves later than they do, so they are discarded."
+
+[[trace_predictions]]
+line = 12
+question = "For [4, 2, 12, 3, 8, 1] and k = 3, what is window the first time this line is reached?"
+answer = "[2]: the 12 removed both earlier, smaller values."
+
+[[test_cases]]
+input = "[4, 2, 12, 3, 8, 1], 3"
+expected_output = "[12, 12, 12, 8]"
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[9, 11], 2"
+expected_output = "[11]"
+
+[[test_cases]]
+input = "[1, -1], 1"
+expected_output = "[1, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 4, 3, 2, 1], 2"
+expected_output = "[5, 4, 3, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 3"
+expected_output = "[3, 4, 5]"
+is_hidden = true

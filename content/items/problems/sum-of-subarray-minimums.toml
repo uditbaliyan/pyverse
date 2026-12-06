@@ -1,0 +1,96 @@
+uid = "problem:sum-of-subarray-minimums"
+slug = "sum-of-subarray-minimums"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Sum of Subarray Minimums"
+difficulty = "medium"
+function_name = "sum_subarray_mins"
+function_signature = "(arr: list[int]) -> int"
+trace_case = 1
+patterns = ["Math", "Monotonic Stack"]
+techniques = ["Contribution Technique", "Sentinel Value"]
+constraints = ["1 <= len(arr) <= 3 * 10^4", "1 <= arr[i] <= 3 * 10^4"]
+description = "<p>For every contiguous subarray of <code>arr</code> take its minimum value, then add all those minimums together.</p><p>Return the sum modulo <code>10^9 + 7</code>.</p>"
+starter_code = '''
+def sum_subarray_mins(arr: list[int]) -> int:
+    # For each element count the subarrays where it is the minimum: (distance to the previous smaller) times (distance to the next smaller or equal).
+    pass
+'''
+solution_code = '''
+def sum_subarray_mins(arr: list[int]) -> int:
+    stack = []
+    total = 0
+    for i in range(len(arr) + 1):
+        current = arr[i] if i < len(arr) else -1
+        while stack and arr[stack[-1]] >= current:
+            mid = stack.pop()
+            prev = stack[-1] if stack else -1
+            total += arr[mid] * (mid - prev) * (i - mid)
+        stack.append(i)
+    return total % (10**9 + 7)
+'''
+
+[[examples]]
+input = "arr = [4, 2, 3, 1]"
+output = "19"
+note = "Minimums: 4, 2, 3, 1, 2, 2, 1, 2, 1, 1"
+
+[[hints]]
+text = "<p>Instead of listing subarrays, ask for each element: in how many subarrays is it the smallest?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If the previous smaller element is at index p and the next one at index q, the element at m is the minimum of (m - p) * (q - m) subarrays.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A monotonic stack finds p and q in one pass. Break ties by letting the left side use strictly smaller and the right side smaller-or-equal, so no subarray is counted twice.</p>"
+
+[[approaches]]
+name = "Enumerate subarrays"
+description = "<p>Track the running minimum for every start.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Contribution of each element"
+description = "<p>A stack gives the left and right reach of every element.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "arr[mid] is the minimum of exactly (mid - prev) * (i - mid) subarrays: any start after prev and any end before i."
+
+[[trace_predictions]]
+line = 9
+question = "For [4, 2, 3, 1], what is total the third time this line is reached?"
+answer = "7 (4 from the element 4, then 3 from the element 3)."
+
+[[test_cases]]
+input = "[4, 2, 3, 1]"
+expected_output = "19"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "10"
+
+[[test_cases]]
+input = "[11, 81, 94, 43, 3]"
+expected_output = "444"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "12"
+is_hidden = true
+
+[[test_cases]]
+input = "[30000] * 1000"
+expected_output = "14999895"
+is_hidden = true

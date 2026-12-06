@@ -1,0 +1,93 @@
+uid = "problem:maximum-sum-subarray-of-size-k"
+slug = "maximum-sum-subarray-of-size-k"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Maximum Sum Subarray of Size K"
+function_name = "max_sum_subarray"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window"]
+techniques = ["Builtins", "Slicing"]
+constraints = ["1 <= k <= nums.length <= 10^5", "-10^4 <= nums[i] <= 10^4"]
+description = "<p>Given an array <code>nums</code> and a window size <code>k</code>, return the largest sum of any <code>k</code> consecutive elements.</p>"
+starter_code = '''
+def max_sum_subarray(nums: list[int], k: int) -> int:
+    # Return the largest sum of k consecutive elements.
+    pass
+'''
+solution_code = '''
+def max_sum_subarray(nums: list[int], k: int) -> int:
+    window = sum(nums[:k])
+    best = window
+    for end in range(k, len(nums)):
+        window += nums[end] - nums[end - k]
+        best = max(best, window)
+    return best
+'''
+
+[[examples]]
+input = "nums = [2,1,5,1,3,2], k = 3"
+output = "9"
+note = "5 + 1 + 3"
+
+[[examples]]
+input = "nums = [1,4,2,10,2,3,1,0,20], k = 4"
+output = "24"
+note = "3 + 1 + 0 + 20"
+
+[[hints]]
+text = "<p>Adding up k numbers for every start position repeats a lot of work.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When the window slides one step, only two numbers change: one enters on the right, one leaves on the left.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start with <code>sum(nums[:k])</code>, then for each new <code>end</code> add <code>nums[end]</code> and subtract <code>nums[end - k]</code>.</p>"
+
+[[approaches]]
+name = "Re-sum every window"
+description = "<p>Add up k numbers for every start index.</p>"
+time_complexity = "O(n · k)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Sliding window"
+description = "<p>Update the running sum by adding the new element and removing the oldest.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Slide by one: add the number entering on the right, drop the one leaving on the left. No need to re-add all k numbers."
+every_visit = true
+
+[[trace_predictions]]
+line = 3
+question = "For [2, 1, 5, 1, 3, 2] with k = 3, what is window before the loop starts?"
+answer = "8: 2 + 1 + 5."
+
+[[test_cases]]
+input = "[2, 1, 5, 1, 3, 2], 3"
+expected_output = "9"
+
+[[test_cases]]
+input = "[1, 4, 2, 10, 2, 3, 1, 0, 20], 4"
+expected_output = "24"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -3, -4], 2"
+expected_output = "-3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "6"
+is_hidden = true

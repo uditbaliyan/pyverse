@@ -1,0 +1,98 @@
+uid = "problem:recursive-insertion-sort"
+slug = "recursive-insertion-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Recursive Insertion Sort"
+difficulty = "medium"
+function_name = "recursive_insertion_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Recursion", "Sorting"]
+techniques = ["Recursion", "Shifting", "Slicing"]
+constraints = ["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order using insertion sort <strong>written recursively</strong>: sort everything except the last element, then insert the last element into its place in the sorted result.</p><p>Do not use <code>sorted()</code> or <code>list.sort()</code>.</p>"
+starter_code = '''
+def recursive_insertion_sort(nums: list[int]) -> list[int]:
+    # Base case: length 0 or 1. Otherwise recurse on nums[:-1], then slide nums[-1] left into position.
+    pass
+'''
+solution_code = '''
+def recursive_insertion_sort(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return list(nums)
+    arr = recursive_insertion_sort(nums[:-1])
+    key = nums[-1]
+    j = len(arr) - 1
+    arr.append(key)
+    while j >= 0 and arr[j] > key:
+        arr[j + 1] = arr[j]
+        j -= 1
+    arr[j + 1] = key
+    return arr
+'''
+
+[[examples]]
+input = "nums = [4, 2, 5, 1]"
+output = "[1, 2, 4, 5]"
+note = "sort [4, 2, 5] to [2, 4, 5], then insert 1 at the front"
+
+[[hints]]
+text = "<p>If the first n - 1 values were already sorted, what would be left to do?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The recursive call returns a sorted list; append the last value and shift larger values to the right.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use the same while loop as iterative insertion sort, with <code>j</code> starting at the old last index.</p>"
+
+[[approaches]]
+name = "Recursive insertion sort"
+description = "<p>Sort the prefix by recursion, then insert the last value.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n) stack"
+
+[[approaches]]
+name = "Iterative insertion sort"
+description = "<p>Same insertions driven by a for loop.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 11
+note = "After append, the list has one extra slot at the end; shifting larger values right fills the gap that key then takes."
+
+[[trace_predictions]]
+line = 5
+question = "For [4, 2, 5, 1], what is <code>arr</code> the first time this line is reached?"
+answer = "[4]: the base case returned the one-element prefix."
+
+[[test_cases]]
+input = "[4, 2, 5, 1]"
+expected_output = "[1, 2, 4, 5]"
+
+[[test_cases]]
+input = "[3, 1, 2]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[6]"
+expected_output = "[6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 1, 5]"
+expected_output = "[1, 5, 5, 5]"
+is_hidden = true

@@ -1,0 +1,89 @@
+uid = "problem:gcd-of-a-list"
+slug = "gcd-of-a-list"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "GCD of a List"
+difficulty = "medium"
+function_name = "gcd_of_list"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Fold / Reduce", "Tuple Unpacking"]
+constraints = ["1 <= len(nums) <= 1000", "1 <= nums[i] <= 10^9"]
+description = "<p>Return the greatest common divisor of every number in <code>nums</code>: the largest integer that divides all of them exactly.</p>"
+starter_code = '''
+def gcd_of_list(nums: list[int]) -> int:
+    # Fold the list: combine the running gcd with each next number using Euclid's algorithm.
+    pass
+'''
+solution_code = '''
+def gcd_of_list(nums: list[int]) -> int:
+    result = nums[0]
+    for x in nums[1:]:
+        a, b = result, x
+        while b != 0:
+            a, b = b, a % b
+        result = a
+    return result
+'''
+
+[[examples]]
+input = "nums = [12, 24, 36]"
+output = "12"
+note = "12 divides all three and nothing larger does"
+
+[[hints]]
+text = "<p>gcd(a, b) equals gcd(b, a % b). What happens when the second number reaches 0?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compute the gcd of two numbers with a while loop, then reuse it across the list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep <code>result</code> as the gcd so far; for each x replace it with gcd(result, x).</p>"
+
+[[approaches]]
+name = "Try every divisor"
+description = "<p>Count down from min(nums) until one divides everything.</p>"
+time_complexity = "O(n * min(nums))"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Euclid, folded"
+description = "<p>gcd(a, b, c) = gcd(gcd(a, b), c); Euclid is logarithmic per step.</p>"
+time_complexity = "O(n log m)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "a % b shrinks every round and gcd(a, b) == gcd(b, a % b), so the loop ends at b == 0 with the answer in a."
+
+[[trace_predictions]]
+line = 7
+question = "For [48, 18, 30], what is a the first time <code>result = a</code> is reached?"
+answer = "6, which is gcd(48, 18)."
+
+[[test_cases]]
+input = "[12, 24, 36]"
+expected_output = "12"
+
+[[test_cases]]
+input = "[48, 18, 30]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[7]"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "[17, 5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[100, 75, 25, 50]"
+expected_output = "25"
+is_hidden = true

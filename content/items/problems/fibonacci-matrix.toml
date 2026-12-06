@@ -1,0 +1,80 @@
+uid = "problem:fibonacci-matrix"
+slug = "fibonacci-matrix"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Fibonacci Matrix"
+difficulty = "medium"
+function_name = "fibonacci_matrix"
+function_signature = "(size: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Math", "Matrix"]
+techniques = ["Nested Loops", "Tuple Unpacking"]
+constraints = ["1 <= size <= 10"]
+description = "<p>Fill a <code>size x size</code> matrix with the Fibonacci numbers <code>1, 1, 2, 3, 5, ...</code> in row-major order (left to right, top to bottom) and return it.</p>"
+starter_code = '''
+def fibonacci_matrix(size: int) -> list[list[int]]:
+    # Keep two running Fibonacci values and take the next one for every cell.
+    pass
+'''
+solution_code = '''
+def fibonacci_matrix(size: int) -> list[list[int]]:
+    prev, curr = 0, 1
+    matrix = []
+    for _ in range(size):
+        row = []
+        for _ in range(size):
+            row.append(curr)
+            prev, curr = curr, prev + curr
+        matrix.append(row)
+    return matrix
+'''
+
+[[examples]]
+input = "size = 3"
+output = "[[1, 1, 2], [3, 5, 8], [13, 21, 34]]"
+note = "Row 1 = [1, 1, 2], row 2 = [3, 5, 8], row 3 = [13, 21, 34]"
+
+[[hints]]
+text = "<p>The matrix is just the Fibonacci sequence cut into rows. How do you produce the next term?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Track <code>prev</code> and <code>curr</code>; after using curr, move both forward.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>prev, curr = curr, prev + curr</code> after appending <code>curr</code> to the row."
+
+[[approaches]]
+name = "Two running values"
+description = "<p>Generate terms on the fly while filling cells.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Both right-hand values use the old prev and curr before either name changes, so no temporary variable is needed."
+
+[[trace_predictions]]
+line = 9
+question = "For size = 3, what is row the second time <code>matrix.append(row)</code> is reached?"
+answer = "[3, 5, 8]."
+
+[[test_cases]]
+input = "3"
+expected_output = "[[1, 1, 2], [3, 5, 8], [13, 21, 34]]"
+
+[[test_cases]]
+input = "2"
+expected_output = "[[1, 1], [2, 3]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "[[1, 1, 2, 3], [5, 8, 13, 21], [34, 55, 89, 144], [233, 377, 610, 987]]"
+is_hidden = true

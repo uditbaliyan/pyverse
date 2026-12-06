@@ -1,0 +1,98 @@
+uid = "problem:container-with-most-water"
+slug = "container-with-most-water"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Container With Most Water"
+difficulty = "medium"
+function_name = "max_area"
+function_signature = "(height: list[int]) -> int"
+trace_case = 1
+patterns = ["Greedy", "Two Pointers"]
+techniques = ["Builtins"]
+constraints = ["2 <= height.length <= 10^5", "0 <= height[i] <= 10^4"]
+description = "<p>You are given an array <code>height</code>. The <code>i</code>-th vertical line stands at position <code>i</code> and is <code>height[i]</code> tall.</p><p>Pick two lines. Together with the x-axis they form a container; its water level is limited by the <em>shorter</em> line. Return the largest area of water any container can hold.</p>"
+starter_code = '''
+def max_area(height: list[int]) -> int:
+    # Return the largest area formed by any two lines.
+    pass
+'''
+solution_code = '''
+def max_area(height: list[int]) -> int:
+    left, right = 0, len(height) - 1
+    best = 0
+    while left < right:
+        width = right - left
+        area = width * min(height[left], height[right])
+        best = max(best, area)
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
+'''
+
+[[examples]]
+input = "height = [1,8,6,2,5,4,8,3,7]"
+output = "49"
+note = "Lines of height 8 and 7, seven apart: 7 × 7."
+
+[[examples]]
+input = "height = [1,1]"
+output = "1"
+
+[[hints]]
+text = "<p>Trying every pair of lines is O(n²). Start from the widest container instead.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Begin with the two outermost lines. Which one would you move inwards, and why?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Always move the pointer at the <em>shorter</em> line: keeping it can only give a smaller width with the same or lower height.</p>"
+
+[[approaches]]
+name = "Try every pair"
+description = "<p>Two nested loops over every pair of lines.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Shrink from the outside"
+description = "<p>Start at the widest pair and move whichever side is shorter.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "The water level is capped by the shorter wall, so moving the taller wall can never help. Always move the shorter one."
+every_visit = true
+
+[[trace_predictions]]
+line = 12
+question = "For [1, 8, 6, 2, 5, 4, 8, 3, 7], what is best when the loop ends?"
+answer = "49: the walls of height 8 and 7, seven apart."
+
+[[test_cases]]
+input = "[1, 8, 6, 2, 5, 4, 8, 3, 7]"
+expected_output = "49"
+
+[[test_cases]]
+input = "[1, 1]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[4, 3, 2, 1, 4]"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 1]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 3, 4, 5, 18, 17, 6]"
+expected_output = "17"
+is_hidden = true

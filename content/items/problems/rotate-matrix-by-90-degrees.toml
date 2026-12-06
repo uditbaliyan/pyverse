@@ -1,0 +1,85 @@
+uid = "problem:rotate-matrix-by-90-degrees"
+slug = "rotate-matrix-by-90-degrees"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Rotate Matrix by 90 Degrees"
+difficulty = "medium"
+function_name = "rotate_matrix"
+function_signature = "(matrix: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Arrays", "Matrix"]
+techniques = ["Nested Loops", "Reversal", "Transpose"]
+constraints = ["1 <= n <= 200", "matrix is n x n"]
+description = "<p>Given a square <code>n x n</code> matrix, return a new matrix that is the original rotated <strong>90 degrees clockwise</strong>.</p><p>A neat way: transpose the matrix, then reverse every row. Do not modify the input.</p>"
+starter_code = '''
+def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:
+    # Copy the matrix, swap matrix[i][j] with matrix[j][i] above the diagonal, then reverse each row.
+    pass
+'''
+solution_code = '''
+def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:
+    n = len(matrix)
+    rotated = [row[:] for row in matrix]
+    for i in range(n):
+        for j in range(i + 1, n):
+            rotated[i][j], rotated[j][i] = rotated[j][i], rotated[i][j]
+    for row in rotated:
+        row.reverse()
+    return rotated
+'''
+
+[[examples]]
+input = "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+output = "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]"
+note = "the first column, read bottom to top, becomes the first row"
+
+[[hints]]
+text = "<p>Where does the element in row 0, column j end up after a clockwise rotation?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Transposing (swapping across the main diagonal) gets every element to the right row; the columns are then mirrored.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Only swap pairs with j > i, otherwise you swap each pair twice and undo the transpose.</p>"
+
+[[approaches]]
+name = "New matrix by index formula"
+description = "<code>new[j][n - 1 - i] = old[i][j]</code>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Transpose then reverse rows"
+description = "<p>Two simple passes; the in-place variant needs no copy.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2) here, O(1) in place"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Each pair above the diagonal is visited exactly once, so the matrix is transposed rather than restored."
+
+[[trace_predictions]]
+line = 7
+question = "For the 3 x 3 example, what is <code>rotated</code> the first time this line is reached?"
+answer = "[[1, 4, 7], [2, 5, 8], [3, 6, 9]]: the transpose."
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+expected_output = "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "[[3, 1], [4, 2]]"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "[[5]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]"
+expected_output = "[[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]"
+is_hidden = true

@@ -1,0 +1,102 @@
+uid = "problem:sort-0s-1s-and-2s"
+slug = "sort-0s-1s-and-2s"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Sort 0s, 1s and 2s"
+difficulty = "medium"
+function_name = "sort_zeros_ones_twos"
+function_signature = "(values: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Three Pointers", "Tuple Unpacking"]
+constraints = ["1 <= len(values) <= 10^4", "values[i] is 0, 1 or 2"]
+description = "<code>values</code> contains only the numbers 0, 1 and 2. Return it sorted in increasing order, in a single pass and without calling a sorting function."
+starter_code = '''
+def sort_zeros_ones_twos(values: list[int]) -> list[int]:
+    # Keep three regions with pointers low, mid and high; swap each unknown item into the right region.
+    pass
+'''
+solution_code = '''
+def sort_zeros_ones_twos(values: list[int]) -> list[int]:
+    result = values[:]
+    low = 0
+    mid = 0
+    high = len(result) - 1
+    while mid <= high:
+        if result[mid] == 0:
+            result[low], result[mid] = result[mid], result[low]
+            low += 1
+            mid += 1
+        elif result[mid] == 1:
+            mid += 1
+        else:
+            result[mid], result[high] = result[high], result[mid]
+            high -= 1
+    return result
+'''
+
+[[examples]]
+input = "values = [1, 0, 2, 1, 0]"
+output = "[0, 0, 1, 1, 2]"
+note = "Zeros first, then ones, then twos"
+
+[[examples]]
+input = "values = [2, 0, 2, 1, 1, 0]"
+output = "[0, 0, 1, 1, 2, 2]"
+note = "0, 0, 1, 1, 2, 2"
+
+[[hints]]
+text = "<p>Counting the 0s, 1s and 2s works with two passes. Can you do it in one by keeping the three groups in place?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Maintain: everything before low is 0, everything from low to mid is 1, everything after high is 2.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Look at result[mid]: a 0 swaps to the front, a 1 stays, a 2 swaps to the back. One of those cases must not advance mid.</p>"
+
+[[approaches]]
+name = "Count and rebuild"
+description = "<p>Count each value, then write out the zeros, ones and twos.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Dutch national flag"
+description = "<p>Three pointers partition the list in a single pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 14
+note = "The item swapped in from high has not been looked at yet, so mid must stay where it is."
+
+[[trace_predictions]]
+line = 14
+question = "For values = [1, 0, 2, 1, 0], what are <code>mid</code> and <code>high</code> the first time <code>result[mid], result[high] = result[high], result[mid]</code> is reached?"
+answer = "mid = 2 and high = 4."
+
+[[test_cases]]
+input = "[1, 0, 2, 1, 0]"
+expected_output = "[0, 0, 1, 1, 2]"
+
+[[test_cases]]
+input = "[2, 0, 2, 1, 1, 0]"
+expected_output = "[0, 0, 1, 1, 2, 2]"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 1, 1, 0, 0]"
+expected_output = "[0, 0, 1, 1, 2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1]"
+expected_output = "[1, 1, 1]"
+is_hidden = true

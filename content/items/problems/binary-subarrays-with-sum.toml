@@ -1,0 +1,102 @@
+uid = "problem:binary-subarrays-with-sum"
+slug = "binary-subarrays-with-sum"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Binary Subarrays With Sum"
+difficulty = "medium"
+function_name = "num_subarrays_with_sum"
+function_signature = "(nums: list[int], goal: int) -> int"
+trace_case = 1
+patterns = ["Counting", "Sliding Window"]
+techniques = ["Accumulator", "Two Windows"]
+constraints = ["1 <= len(nums) <= 3 * 10^4", "nums[i] is 0 or 1", "0 <= goal <= len(nums)"]
+description = "<code>nums</code> contains only 0s and 1s. Return the number of non-empty contiguous subarrays whose elements add up to exactly <code>goal</code>."
+starter_code = '''
+def num_subarrays_with_sum(nums: list[int], goal: int) -> int:
+    # Maintain two windows per right end: one for sums <= goal and one for sums < goal; their left edges bracket the matches.
+    pass
+'''
+solution_code = '''
+def num_subarrays_with_sum(nums: list[int], goal: int) -> int:
+    count = 0
+    lo = 0
+    hi = 0
+    sum_lo = 0
+    sum_hi = 0
+    for right, x in enumerate(nums):
+        sum_lo += x
+        sum_hi += x
+        while lo <= right and sum_lo > goal:
+            sum_lo -= nums[lo]
+            lo += 1
+        while hi <= right and sum_hi >= goal:
+            sum_hi -= nums[hi]
+            hi += 1
+        count += hi - lo
+    return count
+'''
+
+[[examples]]
+input = "nums = [1, 0, 1, 0, 1], goal = 2"
+output = "4"
+note = "[1,0,1], [1,0,1,0], [0,1,0,1] and [1,0,1] (the last three elements)"
+
+[[hints]]
+text = "<p>Because all values are non-negative, sliding the left edge right never increases the sum. What does that tell you about the starts that give an exact sum?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For a fixed right end, the starts with sum exactly goal form one contiguous block: from the first start whose sum is at most goal up to (but not including) the first start whose sum is below goal.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep two left edges with their own running sums, and add the size of that block for every right end.</p>"
+
+[[approaches]]
+name = "Check every subarray"
+description = "<p>Sum each pair (start, end) using a running sum.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Two left edges"
+description = "<p>Equivalent to counting subarrays with sum at most goal minus those at most goal - 1, in a single pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 13
+note = "hi stops at the first start whose sum is below goal, so hi - lo counts the starts whose sum is exactly goal."
+
+[[trace_predictions]]
+line = 16
+question = "For [1, 0, 1, 0, 1] and goal = 2, what are lo and hi the third time this line is reached?"
+answer = "lo = 0 and hi = 1: the starts in [0, 1) give a sum of exactly 2."
+
+[[test_cases]]
+input = "[1, 0, 1, 0, 1], 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "[0, 0, 0, 0, 0], 0"
+expected_output = "15"
+
+[[test_cases]]
+input = "[1, 1, 1], 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "[0, 1, 0], 0"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0, 0, 1], 1"
+expected_output = "6"
+is_hidden = true

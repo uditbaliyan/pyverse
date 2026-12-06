@@ -1,0 +1,98 @@
+uid = "problem:reverse-in-groups-of-k"
+slug = "reverse-in-groups-of-k"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Reverse in Groups of K"
+difficulty = "hard"
+function_name = "reverse_in_groups"
+function_signature = "(values: list[int], k: int) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Nested Loops", "Tuple Unpacking"]
+constraints = ["1 <= len(values) <= 1000", "1 <= k <= 1000"]
+description = "<p>Cut <code>values</code> into consecutive groups of <code>k</code> items and reverse each complete group. A final group with fewer than <code>k</code> items is left as it is.</p>"
+starter_code = '''
+def reverse_in_groups(values: list[int], k: int) -> list[int]:
+    # For each full group, swap items from both ends towards the middle.
+    pass
+'''
+solution_code = '''
+def reverse_in_groups(values: list[int], k: int) -> list[int]:
+    result = values[:]
+    start = 0
+    while start + k <= len(result):
+        left = start
+        right = start + k - 1
+        while left < right:
+            result[left], result[right] = result[right], result[left]
+            left += 1
+            right -= 1
+        start += k
+    return result
+'''
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5], k = 2"
+output = "[2, 1, 4, 3, 5]"
+note = "[2, 1, 4, 3, 5]; the lone 5 stays"
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5, 6, 7, 8], k = 3"
+output = "[3, 2, 1, 6, 5, 4, 7, 8]"
+note = "Two groups reversed, 7 and 8 untouched"
+
+[[hints]]
+text = "<p>Reversing one block is a familiar two-ended swap. How do you decide where each block starts?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Blocks start at 0, k, 2k, ... and only count if all k items exist.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Inside a block, swap the outermost pair, then the next pair in, until the two ends meet.</p>"
+
+[[approaches]]
+name = "Slice and reverse"
+description = "<p>Take each slice, reverse it with [::-1] and join.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "In-place swaps per block"
+description = "<p>Swap towards the middle inside each full block.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "start + k <= len(result) is true only for complete groups, so a short tail is never touched."
+
+[[trace_predictions]]
+line = 8
+question = "For values = [1, 2, 3, 4, 5], k = 2, what are <code>left</code>, <code>right</code> and <code>result</code> the second time <code>result[left], result[right] = result[right], result[left]</code> is reached?"
+answer = "left = 2, right = 3 and result = [2, 1, 3, 4, 5]."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 2"
+expected_output = "[2, 1, 4, 3, 5]"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 7, 8], 3"
+expected_output = "[3, 2, 1, 6, 5, 4, 7, 8]"
+
+[[test_cases]]
+input = "[1, 2, 3], 1"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "[3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 5"
+expected_output = "[1, 2]"
+is_hidden = true

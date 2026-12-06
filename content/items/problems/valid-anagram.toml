@@ -1,0 +1,100 @@
+uid = "problem:valid-anagram"
+slug = "valid-anagram"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Valid Anagram"
+function_name = "is_anagram"
+function_signature = "(s: str, t: str) -> bool"
+trace_case = 1
+patterns = ["Hash Map"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= s.length, t.length <= 5 * 10^4", "Lower-case English letters only."]
+description = "<p>Given two strings <code>s</code> and <code>t</code>, return <code>True</code> if <code>t</code> is an anagram of <code>s</code>: the same letters, the same number of times, in any order.</p>"
+starter_code = '''
+def is_anagram(s: str, t: str) -> bool:
+    # Return True if t uses exactly the letters of s.
+    pass
+'''
+solution_code = '''
+def is_anagram(s: str, t: str) -> bool:
+    if len(s) != len(t):
+        return False
+    counts = {}
+    for char in s:
+        counts[char] = counts.get(char, 0) + 1
+    for char in t:
+        if counts.get(char, 0) == 0:
+            return False
+        counts[char] -= 1
+    return True
+'''
+
+[[examples]]
+input = "s = \"anagram\", t = \"nagaram\""
+output = "True"
+
+[[examples]]
+input = "s = \"rat\", t = \"car\""
+output = "False"
+note = "Different letters."
+
+[[hints]]
+text = "<p>Two strings are anagrams exactly when every letter occurs the same number of times.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count the letters of <code>s</code> in a dict, then use up those counts with <code>t</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>While walking <code>t</code>, a letter whose count is already 0 means <code>t</code> has too many of it.</p>"
+
+[[approaches]]
+name = "Sort both"
+description = "<code>sorted(s) == sorted(t)</code>. Very short; the sort costs time."
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Count letters"
+description = "<p>Tally <code>s</code>, then cancel the tally with <code>t</code>.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "counts.get(char, 0) gives 0 for a letter not seen yet, so there is no special first-time case."
+
+[[trace_notes]]
+line = 10
+note = "Each letter of t cancels one letter of s. A letter with no tally left means t has too many of it."
+every_visit = true
+
+[[trace_predictions]]
+line = 7
+question = "What does counts['a'] hold when this line is first reached, for 'anagram'?"
+answer = "3: 'a' appears three times in 'anagram'."
+
+[[test_cases]]
+input = "\"anagram\", \"nagaram\""
+expected_output = "True"
+
+[[test_cases]]
+input = "\"rat\", \"car\""
+expected_output = "False"
+
+[[test_cases]]
+input = "\"a\", \"a\""
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "\"ab\", \"a\""
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "\"aacc\", \"ccac\""
+expected_output = "False"
+is_hidden = true

@@ -1,0 +1,94 @@
+uid = "problem:count-number-of-nice-subarrays"
+slug = "count-number-of-nice-subarrays"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Count Number of Nice Subarrays"
+difficulty = "medium"
+function_name = "number_of_nice_subarrays"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Hash Map", "Prefix Sum"]
+techniques = ["Accumulator", "Dictionary Counting"]
+constraints = ["1 <= len(nums) <= 5 * 10^4", "1 <= nums[i] <= 10^5", "1 <= k <= len(nums)"]
+description = "<p>A subarray is nice if it contains exactly <code>k</code> odd numbers.</p><p>Return how many nice subarrays <code>nums</code> has.</p>"
+starter_code = '''
+def number_of_nice_subarrays(nums: list[int], k: int) -> int:
+    # Track how many odd numbers you have seen so far, and how often each running odd-count has occurred.
+    pass
+'''
+solution_code = '''
+def number_of_nice_subarrays(nums: list[int], k: int) -> int:
+    seen = {0: 1}
+    odds = 0
+    count = 0
+    for x in nums:
+        odds += x % 2
+        count += seen.get(odds - k, 0)
+        seen[odds] = seen.get(odds, 0) + 1
+    return count
+'''
+
+[[examples]]
+input = "nums = [1, 2, 1, 2, 1], k = 2"
+output = "4"
+note = "[1,2,1], [1,2,1,2], [2,1,2,1] and [1,2,1]"
+
+[[hints]]
+text = "<p>Replace every number by x % 2. The task becomes counting subarrays with sum exactly k.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A subarray from i to j has k odd numbers when (odds up to j) - (odds before i) equals k.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a dictionary of how many times each odd-count has appeared as a prefix; for each element look up the count of <code>odds - k</code>.</p>"
+
+[[approaches]]
+name = "Check every subarray"
+description = "<p>Count the odd numbers in each pair (start, end).</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Prefix odd-counts"
+description = "<p>Look up how many earlier prefixes have exactly k fewer odd numbers.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Every earlier prefix with odd-count (odds - k) starts exactly one nice subarray ending here."
+
+[[trace_predictions]]
+line = 7
+question = "For [1, 1, 2, 1, 1] and k = 3, what are odds and seen the fourth time this line is reached?"
+answer = "odds = 3 and seen = {0: 1, 1: 1, 2: 2}, so the lookup of 0 adds 1."
+
+[[test_cases]]
+input = "[1, 1, 2, 1, 1], 3"
+expected_output = "2"
+
+[[test_cases]]
+input = "[2, 4, 6], 1"
+expected_output = "0"
+
+[[test_cases]]
+input = "[1, 2, 1, 2, 1], 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "[2, 2, 2, 1, 2, 2, 1, 2, 2, 2], 2"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 1], 1"
+expected_output = "3"
+is_hidden = true

@@ -1,0 +1,91 @@
+uid = "problem:move-zeroes"
+slug = "move-zeroes"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Move Zeroes"
+function_name = "move_zeroes"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Slicing", "Tuple Unpacking"]
+constraints = ["1 <= nums.length <= 10^4", "-2^31 <= nums[i] <= 2^31 - 1"]
+description = "<p>Given an integer array <code>nums</code>, return a <strong>new</strong> list in which every <code>0</code> has been moved to the end and the non-zero values keep their original relative order.</p><p>Do not change <code>nums</code> itself.</p>"
+starter_code = '''
+def move_zeroes(nums: list[int]) -> list[int]:
+    # Return a copy with all zeros moved to the end, order of the rest kept.
+    pass
+'''
+solution_code = '''
+def move_zeroes(nums: list[int]) -> list[int]:
+    result = nums[:]
+    write = 0
+    for read in range(len(result)):
+        if result[read] != 0:
+            result[write], result[read] = result[read], result[write]
+            write += 1
+    return result
+'''
+
+[[examples]]
+input = "nums = [0,1,0,3,12]"
+output = "[1,3,12,0,0]"
+
+[[examples]]
+input = "nums = [0,0,1]"
+output = "[1,0,0]"
+
+[[hints]]
+text = "<p>You could collect the non-zeros and pad with zeros. Can you do it in one pass over a single list?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use two indices: <code>read</code> scans every item, <code>write</code> marks the next slot for a non-zero value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When <code>result[read]</code> is not zero, swap it into <code>write</code> and advance <code>write</code>.</p>"
+
+[[approaches]]
+name = "Filter and pad"
+description = "<p>Keep the non-zeros, then append the right number of zeros.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Read / write pointers"
+description = "<p>One pass; each non-zero is swapped into the next free slot.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Swapping drops each non-zero into the next free slot at write. Zeros get pushed behind it without a second list."
+
+[[trace_predictions]]
+line = 8
+question = "For [0, 1, 0, 3, 12], what is write at the end?"
+answer = "3: one step for each non-zero value."
+
+[[test_cases]]
+input = "[0, 1, 0, 3, 12]"
+expected_output = "[1, 3, 12, 0, 0]"
+
+[[test_cases]]
+input = "[0, 0, 1]"
+expected_output = "[1, 0, 0]"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 0, 5, 0, 0, 6]"
+expected_output = "[4, 5, 6, 0, 0, 0]"
+is_hidden = true

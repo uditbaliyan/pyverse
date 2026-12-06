@@ -1,0 +1,94 @@
+uid = "problem:anagram-pairs"
+slug = "anagram-pairs"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Anagram Pairs"
+difficulty = "medium"
+function_name = "anagram_pairs"
+function_signature = "(words: list[str]) -> list[list[str]]"
+trace_case = 2
+patterns = ["Hash Map", "Sorting"]
+techniques = ["Nested Loops", "Precomputed Keys"]
+constraints = ["0 <= len(words) <= 500", "Words are lowercase letters"]
+description = "<p>Two words are anagrams if they use exactly the same letters the same number of times. Return every pair <code>[words[i], words[j]]</code> with <code>i < j</code> whose words are anagrams, ordered by <code>i</code> and then <code>j</code>.</p><p>Identical words at different positions count as an anagram pair.</p>"
+starter_code = '''
+def anagram_pairs(words: list[str]) -> list[list[str]]:
+    # Give each word a key (its sorted letters) and compare keys for every pair i < j.
+    pass
+'''
+solution_code = '''
+def anagram_pairs(words: list[str]) -> list[list[str]]:
+    keys = [sorted(w) for w in words]
+    pairs = []
+    for i in range(len(words)):
+        for j in range(i + 1, len(words)):
+            if keys[i] == keys[j]:
+                pairs.append([words[i], words[j]])
+    return pairs
+'''
+
+[[examples]]
+input = "words = [\"listen\", \"silent\", \"hello\", \"world\"]"
+output = "[[\"listen\", \"silent\"]]"
+note = "Only 'listen' and 'silent' share the same letters"
+
+[[hints]]
+text = "<p>What do two anagrams have in common once their letters are sorted?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Precompute each word's sorted letters, then compare those keys.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Loop i over words and j from i + 1 so every unordered pair is seen once.</p>"
+
+[[approaches]]
+name = "Sort inside the pair loop"
+description = "<p>Sort both words for every pair.</p>"
+time_complexity = "O(n^2 * k log k)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Precompute keys"
+description = "<p>Sort each word once, then compare keys.</p>"
+time_complexity = "O(n * k log k + n^2)"
+space_complexity = "O(n * k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Starting j at i + 1 visits every unordered pair exactly once and never pairs a word with itself."
+
+[[trace_predictions]]
+line = 7
+question = "For [\"rat\", \"art\", \"tar\"], what are i and j the second time <code>pairs.append(...)</code> is reached?"
+answer = "i = 0 and j = 2 (the pair 'rat' and 'tar')."
+
+[[test_cases]]
+input = "[\"listen\", \"silent\", \"hello\", \"world\"]"
+expected_output = "[[\"listen\", \"silent\"]]"
+
+[[test_cases]]
+input = "[\"rat\", \"art\", \"tar\"]"
+expected_output = "[[\"rat\", \"art\"], [\"rat\", \"tar\"], [\"art\", \"tar\"]]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[\"a\"]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[\"ab\", \"ba\", \"ab\"]"
+expected_output = "[[\"ab\", \"ba\"], [\"ab\", \"ab\"], [\"ba\", \"ab\"]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[\"abc\", \"abd\"]"
+expected_output = "[]"
+is_hidden = true

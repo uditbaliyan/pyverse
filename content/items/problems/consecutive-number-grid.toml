@@ -1,0 +1,94 @@
+uid = "problem:consecutive-number-grid"
+slug = "consecutive-number-grid"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Grid of Consecutive Numbers"
+difficulty = "medium"
+function_name = "number_grid"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["Accumulator", "Nested Loops", "String Methods"]
+constraints = ["1 <= n <= 30"]
+description = '''
+<p>Fill an <code>n</code> by <code>n</code> grid with the numbers 1, 2, 3, ... going left to right, row by row. Write each row as its numbers separated by single spaces.</p><pre>1 2 3
+4 5 6
+7 8 9</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def number_grid(n: int) -> list[str]:
+    # Keep one running counter; collect each row's numbers, then join them with spaces.
+    pass
+'''
+solution_code = '''
+def number_grid(n: int) -> list[str]:
+    rows = []
+    number = 1
+    for _ in range(n):
+        cells = []
+        for _ in range(n):
+            cells.append(str(number))
+            number += 1
+        rows.append(" ".join(cells))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"1 2 3\", \"4 5 6\", \"7 8 9\"]"
+note = "Row 2 continues from where row 1 stopped."
+
+[[hints]]
+text = "<p>You need a counter that survives from one row to the next.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Collect each row's numbers in a list of strings, then turn the list into one line.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>\" \".join(cells)</code> glues the strings together with single spaces."
+
+[[approaches]]
+name = "Arithmetic"
+description = "<p>Cell (r, c) holds <code>r * n + c + 1</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Running counter"
+description = "<p>Count up while filling, joining each row at the end.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "join glues the strings with a single space between them and none at the ends, so rows never end with a stray space."
+
+[[trace_predictions]]
+line = 9
+question = "On the second row (the second time this line is reached), what is cells?"
+answer = "[\"4\", \"5\", \"6\"]"
+
+[[test_cases]]
+input = "3"
+expected_output = "['1 2 3', '4 5 6', '7 8 9']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['1 2 3 4', '5 6 7 8', '9 10 11 12', '13 14 15 16']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['1 2', '3 4']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['1 2 3 4 5 6', '7 8 9 10 11 12', '13 14 15 16 17 18', '19 20 21 22 23 24', '25 26 27 28 29 30', '31 32 33 34 35 36']"
+is_hidden = true

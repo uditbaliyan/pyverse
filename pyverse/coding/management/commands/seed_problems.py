@@ -32,6 +32,7 @@ from django.core.management.base import CommandError
 from django.db import transaction
 
 from pyverse.ai_content.verify import verify
+from pyverse.catalog.models import ItemSource
 from pyverse.coding.models import CodingProblem
 from pyverse.coding.problem_bank import PROBLEMS
 from pyverse.coding.problem_bank import TOPICS
@@ -265,6 +266,7 @@ class Command(BaseCommand):
         outcome = "created" if problem is None else "updated"
         problem = problem or CodingProblem(slug=spec["slug"])
 
+        problem.source = ItemSource.REPO
         problem.topic = topic
         problem.title = spec["title"]
         problem.difficulty = spec["difficulty"]

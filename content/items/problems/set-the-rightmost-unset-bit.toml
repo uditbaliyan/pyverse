@@ -1,0 +1,92 @@
+uid = "problem:set-the-rightmost-unset-bit"
+slug = "set-the-rightmost-unset-bit"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Set the Rightmost Unset Bit"
+function_name = "set_rightmost_unset_bit"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Mask", "Bitwise OR"]
+constraints = ["1 <= n <= 2^31 - 1"]
+description = "<p>Return <code>n</code> with its lowest <code>0</code> bit turned into a <code>1</code>. Only bits below the highest set bit count: if every bit of <code>n</code> is already 1 (such as 7 = 111), return <code>n</code> unchanged.</p>"
+starter_code = '''
+def set_rightmost_unset_bit(n: int) -> int:
+    # If n is all ones return it; otherwise find the lowest zero bit by walking a mask upward.
+    pass
+'''
+solution_code = '''
+def set_rightmost_unset_bit(n: int) -> int:
+    if n & (n + 1) == 0:
+        return n
+    bit = 1
+    while n & bit:
+        bit <<= 1
+    return n | bit
+'''
+
+[[examples]]
+input = "n = 6"
+output = "7"
+note = "110 becomes 111"
+
+[[examples]]
+input = "n = 47"
+output = "63"
+note = "101111 becomes 111111"
+
+[[hints]]
+text = "<p>Write n in binary and point at the lowest 0. What do all the bits to its right look like?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A number with all bits set is one less than a power of two. How can you detect that case?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Slide a single-bit mask up from the lowest position until it lands on a 0, then use OR to set it.</p>"
+
+[[approaches]]
+name = "Convert to a string"
+description = "<p>Find the last '0' in the binary string and flip it.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "Mask upward then OR"
+description = "<p>Move a one-bit mask left past every set bit, then n | mask.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 2
+note = "n &amp; (n + 1) is 0 only when n is all ones, because adding 1 carries through every bit."
+
+[[trace_predictions]]
+line = 6
+question = "For n = 47, what is <code>bit</code> the third time <code>bit &lt;&lt;= 1</code> is reached?"
+answer = "bit = 4; the three lowest bits of 47 are all set."
+
+[[test_cases]]
+input = "47"
+expected_output = "63"
+
+[[test_cases]]
+input = "6"
+expected_output = "7"
+
+[[test_cases]]
+input = "7"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "11"
+is_hidden = true

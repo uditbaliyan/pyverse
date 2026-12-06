@@ -1,0 +1,43 @@
+uid = "problem:print-hello-world"
+slug = "print-hello-world"
+subject = "python-basics/warm-up"
+topic = "practice/syntax/warm-up"
+title = "print hello world"
+function_name = "print_hi"
+trace_case = 1
+techniques = ["String Formatting"]
+description = "<p>Write a function <code>print_hi(name)</code> that returns the greeting string <code>\"hi \"</code> joined to <code>name</code>.</p><ul><li>Return the string — do not print it.</li><li>Use exactly one space between <code>hi</code> and the name.</li></ul>"
+starter_code = '''
+def print_hi(name):
+    # Return the greeting: print_hi("world") -> "hi world"
+    pass
+'''
+solution_code = '''
+def print_hi(name):
+    greeting = "hi "
+    return greeting + name
+'''
+solution_explanation = "<p>The function builds the greeting and <strong>returns</strong> it. Returning (not printing) is what lets the caller use the result.</p>"
+
+[[examples]]
+input = "name = \"world\""
+output = "\"hi world\""
+note = "One space between hi and the name."
+
+[[trace_notes]]
+line = 3
+note = "return sends the string back to the caller. print would show it on screen and hand back nothing."
+
+[[trace_predictions]]
+line = 3
+question = "What does greeting hold when this line runs?"
+answer = "\"hi \" (hi plus one space)"
+
+[[test_cases]]
+input = "\"world\""
+expected_output = "\"hi world\""
+
+[[test_cases]]
+input = "\"nice\""
+expected_output = "\"hi nice\""
+is_hidden = true

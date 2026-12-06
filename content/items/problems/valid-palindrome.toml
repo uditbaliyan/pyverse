@@ -1,0 +1,103 @@
+uid = "problem:valid-palindrome"
+slug = "valid-palindrome"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Valid Palindrome"
+function_name = "is_palindrome"
+function_signature = "(s: str) -> bool"
+trace_case = 2
+patterns = ["Two Pointers"]
+techniques = ["String Methods"]
+constraints = ["1 <= len(s) <= 2 * 10^5", "s is printable ASCII."]
+description = "<p>A phrase is a palindrome if, after ignoring everything that is not a letter or digit and ignoring case, it reads the same forwards and backwards.</p><p>Return <code>True</code> if <code>s</code> is a palindrome under that rule.</p>"
+starter_code = '''
+def is_palindrome(s: str) -> bool:
+    # Compare letters and digits from both ends, skipping everything else.
+    pass
+'''
+solution_code = '''
+def is_palindrome(s: str) -> bool:
+    left, right = 0, len(s) - 1
+    while left < right:
+        if not s[left].isalnum():
+            left += 1
+        elif not s[right].isalnum():
+            right -= 1
+        else:
+            if s[left].lower() != s[right].lower():
+                return False
+            left += 1
+            right -= 1
+    return True
+'''
+
+[[examples]]
+input = "s = \"A man, a plan, a canal: Panama\""
+output = "True"
+note = "\"amanaplanacanalpanama\" reads the same both ways."
+
+[[examples]]
+input = "s = \"race a car\""
+output = "False"
+note = "\"raceacar\" does not."
+
+[[hints]]
+text = "<p>You could build a cleaned copy and compare it with its reverse. Is there a way to avoid the copy?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Put one index at each end and move them towards each other, skipping characters that are not letters or digits.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>str.isalnum()</code> to skip, and compare with <code>.lower()</code>. Return False at the first mismatch.</p>"
+
+[[approaches]]
+name = "Clean, then compare with the reverse"
+description = "<p>Build <code>cleaned</code> and test <code>cleaned == cleaned[::-1]</code>.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>Walk inwards from both ends and skip junk in place.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Skip anything that is not a letter or digit instead of building a cleaned copy. That keeps extra memory at O(1)."
+every_visit = true
+
+[[trace_notes]]
+line = 10
+note = "One mismatch is enough to answer, so return early."
+
+[[trace_predictions]]
+line = 10
+question = "On 'race a car', which pair of characters finally disagrees?"
+answer = "'e' on the left and 'a' on the right."
+
+[[test_cases]]
+input = "\"A man, a plan, a canal: Panama\""
+expected_output = "True"
+
+[[test_cases]]
+input = "\"race a car\""
+expected_output = "False"
+
+[[test_cases]]
+input = "\" \""
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "\"0P\""
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "\".,\""
+expected_output = "True"
+is_hidden = true

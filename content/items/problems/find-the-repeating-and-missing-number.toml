@@ -1,0 +1,96 @@
+uid = "problem:find-the-repeating-and-missing-number"
+slug = "find-the-repeating-and-missing-number"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Find the Repeating and Missing Number"
+difficulty = "medium"
+function_name = "find_repeating_and_missing"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Math"]
+techniques = ["Accumulator", "Algebra", "Enumerate"]
+constraints = ["2 <= len(nums) <= 10^5", "1 <= nums[i] <= len(nums)", "exactly one repeated and one missing value"]
+description = "<code>nums</code> has <code>n</code> values taken from <code>1..n</code>. Exactly one value in that range appears twice and exactly one is missing.<p>Return <code>[repeating, missing]</code>. Aim for O(n) time and O(1) extra space using sums rather than a set.</p>"
+starter_code = '''
+def find_repeating_and_missing(nums: list[int]) -> list[int]:
+    # Compare the sum and the sum of squares of nums with those of 1..n to get repeating - missing and repeating + missing.
+    pass
+'''
+solution_code = '''
+def find_repeating_and_missing(nums: list[int]) -> list[int]:
+    diff = 0
+    sq_diff = 0
+    for i, x in enumerate(nums, start=1):
+        diff += x - i
+        sq_diff += x * x - i * i
+    total = sq_diff // diff
+    repeating = (total + diff) // 2
+    missing = total - repeating
+    return [repeating, missing]
+'''
+
+[[examples]]
+input = "nums = [3, 1, 2, 5, 3]"
+output = "[3, 4]"
+note = "3 appears twice and 4 never appears"
+
+[[hints]]
+text = "<p>Compare sum(nums) with 1 + 2 + ... + n. What does the difference equal in terms of the repeated and missing values?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The difference of squares gives (repeating - missing) * (repeating + missing). Divide to get the sum.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>With the difference and the sum of the two numbers, you can solve for each one.</p>"
+
+[[approaches]]
+name = "Hash set / counts"
+description = "<p>Count occurrences, then read off the one with count 2 and the one with count 0.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Sum and sum of squares"
+description = "<p>Two equations in two unknowns.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "sq_diff equals diff * (repeating + missing), so dividing by diff isolates the sum of the two unknowns."
+
+[[trace_predictions]]
+line = 7
+question = "For [3, 1, 2, 5, 3], what are <code>diff</code> and <code>sq_diff</code> when this line is reached?"
+answer = "diff = -1 and sq_diff = -7: 3 - 4 and 9 - 16."
+
+[[test_cases]]
+input = "[3, 1, 2, 5, 3]"
+expected_output = "[3, 4]"
+
+[[test_cases]]
+input = "[4, 3, 6, 2, 1, 1]"
+expected_output = "[1, 5]"
+
+[[test_cases]]
+input = "[1, 1]"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2]"
+expected_output = "[2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 2, 4]"
+expected_output = "[2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 5, 3, 2, 1, 5, 4]"
+expected_output = "[5, 6]"
+is_hidden = true

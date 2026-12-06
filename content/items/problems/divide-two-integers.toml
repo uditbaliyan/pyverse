@@ -1,0 +1,104 @@
+uid = "problem:divide-two-integers"
+slug = "divide-two-integers"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Divide Two Integers"
+difficulty = "medium"
+function_name = "divide_integers"
+function_signature = "(dividend: int, divisor: int) -> int"
+trace_case = 3
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Bit Shift", "Greedy"]
+constraints = ["-2^31 <= dividend, divisor <= 2^31 - 1", "divisor is not 0"]
+description = "<p>Divide <code>dividend</code> by <code>divisor</code> without using multiplication, division or modulo, truncating the result toward zero (so 7 / -3 is -2).</p><p>If the quotient falls outside the signed 32-bit range, clamp it to <code>-2^31</code> or <code>2^31 - 1</code>.</p>"
+starter_code = '''
+def divide_integers(dividend: int, divisor: int) -> int:
+    # Work with absolute values and repeatedly subtract the largest divisor * 2^k that still fits.
+    pass
+'''
+solution_code = '''
+def divide_integers(dividend: int, divisor: int) -> int:
+    negative = (dividend < 0) != (divisor < 0)
+    a = abs(dividend)
+    b = abs(divisor)
+    quotient = 0
+    while a >= b:
+        shift = 0
+        while a >= (b << (shift + 1)):
+            shift += 1
+        a -= b << shift
+        quotient += 1 << shift
+    if negative:
+        quotient = -quotient
+    return min(max(quotient, -2**31), 2**31 - 1)
+'''
+
+[[examples]]
+input = "dividend = 10, divisor = 3"
+output = "3"
+note = "3 * 3 = 9 fits, 4 * 3 = 12 does not"
+
+[[examples]]
+input = "dividend = 22, divisor = 3"
+output = "7"
+note = "7 * 3 = 21 and 1 is left over"
+
+[[hints]]
+text = "<p>Division is repeated subtraction, but subtracting the divisor one at a time is too slow. How could you subtract larger chunks?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The chunks b, 2b, 4b, 8b, ... are cheap to produce with left shifts. Find the biggest one that still fits.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After removing the biggest chunk, repeat on what is left, and add up which powers of two you used. Handle the sign and the overflow case separately.</p>"
+
+[[approaches]]
+name = "Repeated subtraction"
+description = "<p>Subtract the divisor until the remainder is smaller.</p>"
+time_complexity = "O(dividend / divisor)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Shift and subtract"
+description = "<p>Subtract the largest b * 2^k that fits, then repeat on the remainder.</p>"
+time_complexity = "O((log n)^2)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "b &lt;&lt; shift is b * 2^shift without multiplication; it is the biggest chunk that fits into a."
+
+[[trace_predictions]]
+line = 10
+question = "For dividend = 22, divisor = 3, what are <code>a</code> and <code>shift</code> the first time <code>a -= b &lt;&lt; shift</code> is reached?"
+answer = "a = 22 and shift = 2, so 3 * 2^2 = 12 is removed first."
+
+[[test_cases]]
+input = "10, 3"
+expected_output = "3"
+
+[[test_cases]]
+input = "7, -3"
+expected_output = "-2"
+
+[[test_cases]]
+input = "22, 3"
+expected_output = "7"
+
+[[test_cases]]
+input = "-2147483648, -1"
+expected_output = "2147483647"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "1"
+is_hidden = true

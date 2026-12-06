@@ -1,0 +1,94 @@
+uid = "problem:hollow-letter-triangle"
+slug = "hollow-letter-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Hollow Letter Triangle"
+difficulty = "medium"
+function_name = "hollow_letter_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Character Codes", "String Repetition"]
+constraints = ["1 <= n <= 26"]
+description = '''
+<p>Build a triangle outline of letters. Row <code>k</code> uses the k-th capital letter. Row 1 is just <code>A</code>; every later row has that row's letter at both ends, with spaces between, so the two copies move apart along two diagonals.</p><pre>A
+B B
+C   C
+D     D</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def hollow_letter_triangle(n: int) -> list[str]:
+    # Row 0 is one letter; later rows are letter + spaces + letter.
+    pass
+'''
+solution_code = '''
+def hollow_letter_triangle(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        letter = chr(ord("A") + row)
+        if row == 0:
+            rows.append(letter)
+        else:
+            rows.append(letter + " " * (2 * row - 1) + letter)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"A\", \"B B\", \"C   C\", \"D     D\"]"
+note = "The gap between the letters is 1, 3, 5 spaces in rows 2, 3, 4."
+
+[[hints]]
+text = "<p>Count the spaces between the two letters in each row of the example.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The gap is 1, 3, 5, ... spaces, and the first row has no gap at all.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For row <code>r</code> (from 0), the gap is <code>2 * r - 1</code> spaces; treat row 0 separately.</p>"
+
+[[approaches]]
+name = "Character grid"
+description = "<p>Create a row of spaces and set the two end positions.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Letter, gap, letter"
+description = "<p>Build each row from the gap size.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Row 0 would need a negative gap, so it is handled by its own branch with a single letter."
+
+[[trace_predictions]]
+line = 8
+question = "For n = 4, on the last pass of the loop, how many spaces sit between the two letters?"
+answer = "5: 2 * 3 - 1."
+
+[[test_cases]]
+input = "4"
+expected_output = "['A', 'B B', 'C   C', 'D     D']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['A', 'B B', 'C   C']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['A', 'B B']"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "['A', 'B B', 'C   C', 'D     D', 'E       E', 'F         F', 'G           G', 'H             H']"
+is_hidden = true

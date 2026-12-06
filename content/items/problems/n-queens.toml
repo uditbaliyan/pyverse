@@ -1,0 +1,111 @@
+uid = "problem:n-queens"
+slug = "n-queens"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "N-Queens"
+difficulty = "hard"
+function_name = "n_queens"
+function_signature = "(n: int) -> list[list[str]]"
+comparator = "sorted_list"
+trace_case = 2
+patterns = ["Matrix", "Recursion"]
+techniques = ["Backtracking", "Set"]
+constraints = ["1 <= n <= 6"]
+description = "<p>Place <code>n</code> queens on an <code>n x n</code> chessboard so that no two attack each other (no shared row, column or diagonal). Return every distinct arrangement.</p><p>Each arrangement is a list of <code>n</code> strings, one per row, with <code>Q</code> for a queen and <code>.</code> for an empty cell. The arrangements may be returned in any order.</p>"
+starter_code = '''
+def n_queens(n: int) -> list[list[str]]:
+    # Place one queen per row; keep sets of used columns and diagonals to reject attacked squares.
+    pass
+'''
+solution_code = '''
+def n_queens(n: int) -> list[list[str]]:
+    result = []
+    cols = set()
+    down = set()
+    up = set()
+    placement = []
+    def place(row: int) -> None:
+        if row == n:
+            result.append(["." * c + "Q" + "." * (n - c - 1) for c in placement])
+            return
+        for c in range(n):
+            if c in cols or row - c in down or row + c in up:
+                continue
+            cols.add(c)
+            down.add(row - c)
+            up.add(row + c)
+            placement.append(c)
+            place(row + 1)
+            placement.pop()
+            cols.remove(c)
+            down.remove(row - c)
+            up.remove(row + c)
+    place(0)
+    return result
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[[\".Q..\", \"...Q\", \"Q...\", \"..Q.\"], [\"..Q.\", \"Q...\", \"...Q\", \".Q..\"]]"
+note = "Two arrangements exist for a 4 x 4 board"
+
+[[examples]]
+input = "n = 1"
+output = "[[\"Q\"]]"
+note = "A single queen on a single cell"
+
+[[hints]]
+text = "<p>Two queens can never share a row. How does that shape the recursion?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Place exactly one queen per row. For each row, try each column and ask whether that square is attacked.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Cells on one diagonal share row - col, and cells on the other share row + col, so three sets answer 'is this square attacked' instantly.</p>"
+
+[[approaches]]
+name = "Try all permutations"
+description = "<p>Test every column permutation for diagonal clashes.</p>"
+time_complexity = "O(n! * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Backtracking with attack sets"
+description = "<p>Place row by row and reject attacked columns and diagonals in O(1).</p>"
+time_complexity = "O(n!)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 12
+note = "Squares on one diagonal share row - c, squares on the other share row + c, so two sets cover both diagonals."
+
+[[trace_predictions]]
+line = 9
+question = "For n = 1, what is <code>placement</code> the first time <code>result.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in placement])</code> is reached?"
+answer = "[0], the only queen sits in column 0."
+
+[[test_cases]]
+input = "4"
+expected_output = "[[\".Q..\", \"...Q\", \"Q...\", \"..Q.\"], [\"..Q.\", \"Q...\", \"...Q\", \".Q..\"]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[\"Q\"]]"
+
+[[test_cases]]
+input = "2"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[[\"Q....\", \"..Q..\", \"....Q\", \".Q...\", \"...Q.\"], [\"Q....\", \"...Q.\", \".Q...\", \"....Q\", \"..Q..\"], [\".Q...\", \"...Q.\", \"Q....\", \"..Q..\", \"....Q\"], [\".Q...\", \"....Q\", \"..Q..\", \"Q....\", \"...Q.\"], [\"..Q..\", \"Q....\", \"...Q.\", \".Q...\", \"....Q\"], [\"..Q..\", \"....Q\", \".Q...\", \"...Q.\", \"Q....\"], [\"...Q.\", \"Q....\", \"..Q..\", \"....Q\", \".Q...\"], [\"...Q.\", \".Q...\", \"....Q\", \"..Q..\", \"Q....\"], [\"....Q\", \".Q...\", \"...Q.\", \"Q....\", \"..Q..\"], [\"....Q\", \"..Q..\", \"Q....\", \"...Q.\", \".Q...\"]]"
+is_hidden = true

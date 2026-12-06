@@ -1,0 +1,102 @@
+uid = "problem:sum-of-subarray-ranges"
+slug = "sum-of-subarray-ranges"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Sum of Subarray Ranges"
+difficulty = "medium"
+function_name = "subarray_ranges"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 2
+patterns = ["Math", "Monotonic Stack"]
+techniques = ["Contribution Technique", "Sentinel Value"]
+constraints = ["1 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>The range of a subarray is its largest element minus its smallest element.</p><p>Return the sum of the ranges of all contiguous subarrays of <code>nums</code>.</p>"
+starter_code = '''
+def subarray_ranges(nums: list[int]) -> int:
+    # The answer is (sum of subarray maximums) - (sum of subarray minimums); compute both with monotonic stacks.
+    pass
+'''
+solution_code = '''
+def subarray_ranges(nums: list[int]) -> int:
+    n = len(nums)
+    total = 0
+    max_stack = []
+    min_stack = []
+    for i in range(n + 1):
+        while max_stack and (i == n or nums[max_stack[-1]] <= nums[i]):
+            mid = max_stack.pop()
+            prev = max_stack[-1] if max_stack else -1
+            total += nums[mid] * (mid - prev) * (i - mid)
+        while min_stack and (i == n or nums[min_stack[-1]] >= nums[i]):
+            mid = min_stack.pop()
+            prev = min_stack[-1] if min_stack else -1
+            total -= nums[mid] * (mid - prev) * (i - mid)
+        max_stack.append(i)
+        min_stack.append(i)
+    return total
+'''
+
+[[examples]]
+input = "nums = [2, 1, 3]"
+output = "5"
+note = "Ranges: 0, 0, 0, 1 ([2,1]), 2 ([1,3]), 2 ([2,1,3])"
+
+[[hints]]
+text = "<p>Sum of (max - min) over all subarrays splits into a sum of maximums and a sum of minimums.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Each element is the maximum of some number of subarrays and the minimum of some other number; a monotonic stack tells you both counts.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Run one decreasing stack for maximums (add the contribution) and one increasing stack for minimums (subtract it), with strict versus non-strict comparisons chosen so ties are counted once.</p>"
+
+[[approaches]]
+name = "Enumerate subarrays"
+description = "<p>Track the running max and min for every start.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Two monotonic stacks"
+description = "<p>Sum of maximums minus sum of minimums, each in linear time.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "i == n acts as a sentinel that empties both stacks at the end, so every element's contribution is added."
+
+[[trace_predictions]]
+line = 14
+question = "For [2, 1, 3], what is total the third time this line is reached?"
+answer = "9 (the maximum contributions total 12, and 3 has been subtracted for the element 3)."
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[2, 1, 3]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[4, -2, -3, 4, 1]"
+expected_output = "59"
+
+[[test_cases]]
+input = "[7]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 4, 1, 5]"
+expected_output = "33"
+is_hidden = true

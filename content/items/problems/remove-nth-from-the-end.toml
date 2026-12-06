@@ -1,0 +1,93 @@
+uid = "problem:remove-nth-from-the-end"
+slug = "remove-nth-from-the-end"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Remove the Nth Item From the End"
+difficulty = "medium"
+function_name = "remove_nth_from_end"
+function_signature = "(values: list[int], n: int) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Fast And Slow Pointers", "Slicing"]
+constraints = ["1 <= len(values) <= 1000", "1 <= n <= len(values)"]
+description = "<p>Return <code>values</code> with its <code>n</code>-th item from the end removed (<code>n = 1</code> removes the last item). Do it with two indices that move together, rather than by computing the length first.</p>"
+starter_code = '''
+def remove_nth_from_end(values: list[int], n: int) -> list[int]:
+    # Start a fast index n steps ahead of a slow index; move both until fast reaches the end.
+    pass
+'''
+solution_code = '''
+def remove_nth_from_end(values: list[int], n: int) -> list[int]:
+    fast = n
+    slow = 0
+    while fast < len(values):
+        fast += 1
+        slow += 1
+    return values[:slow] + values[slow + 1:]
+'''
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5], n = 2"
+output = "[1, 2, 3, 5]"
+note = "The second item from the end is 4"
+
+[[examples]]
+input = "values = [10, 20, 30], n = 1"
+output = "[10, 20]"
+note = "Remove the last item"
+
+[[hints]]
+text = "<p>Counting from the end needs the length. Is there a way to find the target without knowing it?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If one index is n steps ahead of another, what is the gap between them when the front one reaches the end?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the front index runs off the end, the back index is sitting on the item to remove.</p>"
+
+[[approaches]]
+name = "Two passes"
+description = "<p>Compute the length, then remove index length - n.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Gap of n between two indices"
+description = "<p>Move both together; the back one stops at the target.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "fast starts n steps ahead, so when it passes the end, slow is exactly n items from the end."
+
+[[trace_predictions]]
+line = 6
+question = "For values = [1, 2, 3, 4, 5], n = 2, what are <code>fast</code> and <code>slow</code> the third time <code>slow += 1</code> is reached?"
+answer = "fast = 5 and slow = 2."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 2"
+expected_output = "[1, 2, 3, 5]"
+
+[[test_cases]]
+input = "[10, 20, 30], 1"
+expected_output = "[10, 20]"
+
+[[test_cases]]
+input = "[1, 2], 2"
+expected_output = "[2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 8, 9], 3"
+expected_output = "[8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "[]"
+is_hidden = true

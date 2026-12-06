@@ -1,0 +1,92 @@
+uid = "problem:digit-sum-of-product"
+slug = "digit-sum-of-product"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Digit Sum of a Product"
+function_name = "digit_sum_of_product"
+function_signature = "(a: int, b: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Accumulator", "Integer Division"]
+constraints = ["0 <= a, b <= 10^6"]
+description = "<p>Multiply <code>a</code> and <code>b</code>, then return the sum of the decimal digits of the product.</p>"
+starter_code = '''
+def digit_sum_of_product(a: int, b: int) -> int:
+    # Compute the product, then peel its digits with % 10 and // 10.
+    pass
+'''
+solution_code = '''
+def digit_sum_of_product(a: int, b: int) -> int:
+    product = a * b
+    total = 0
+    while product > 0:
+        total += product % 10
+        product //= 10
+    return total
+'''
+
+[[examples]]
+input = "a = 12, b = 34"
+output = "12"
+note = "12 * 34 = 408 and 4 + 0 + 8 = 12"
+
+[[hints]]
+text = "<p>Python integers do not overflow, so multiply first. How do you read one digit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<code>product % 10</code> is the last digit and <code>product // 10</code> removes it."
+
+[[hints]]
+tier = "solution"
+text = "<p>Loop while <code>product > 0</code>, adding each last digit to <code>total</code>.</p>"
+
+[[approaches]]
+name = "Via a string"
+description = "<code>sum(int(d) for d in str(a * b))</code>."
+time_complexity = "O(log(a*b))"
+space_complexity = "O(log(a*b))"
+
+[[approaches]]
+name = "Peel digits"
+description = "<p>Use % and // so no string is needed.</p>"
+time_complexity = "O(log(a*b))"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "% 10 reads the last digit and // 10 removes it, so product shrinks towards 0 and the loop ends."
+
+[[trace_predictions]]
+line = 5
+question = "For (12, 34), what is product the second time <code>total += product % 10</code> is reached?"
+answer = "40 (408 with its last digit removed)."
+
+[[test_cases]]
+input = "12, 34"
+expected_output = "12"
+
+[[test_cases]]
+input = "99, 99"
+expected_output = "18"
+
+[[test_cases]]
+input = "0, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1000, 25"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "123456, 789"
+expected_output = "45"
+is_hidden = true

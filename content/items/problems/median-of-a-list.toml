@@ -1,0 +1,92 @@
+uid = "problem:median-of-a-list"
+slug = "median-of-a-list"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Median of a List"
+difficulty = "medium"
+function_name = "median"
+function_signature = "(nums: list[int]) -> float"
+comparator = "float_tolerance"
+trace_case = 2
+patterns = ["Sorting"]
+techniques = ["Integer Division", "Sorting"]
+constraints = ["1 <= len(nums) <= 10^5"]
+description = "<p>Return the median of <code>nums</code> as a float. After sorting, the median is the middle value; when the length is even it is the average of the two middle values. The list has at least one element.</p><p>Answers are compared with a small tolerance.</p>"
+starter_code = '''
+def median(nums: list[int]) -> float:
+    # Sort a copy, then pick the middle element or average the two middle ones.
+    pass
+'''
+solution_code = '''
+def median(nums: list[int]) -> float:
+    ordered = sorted(nums)
+    count = len(ordered)
+    mid = count // 2
+    if count % 2 == 1:
+        result = float(ordered[mid])
+    else:
+        low = ordered[mid - 1]
+        high = ordered[mid]
+        result = (low + high) / 2
+    return result
+'''
+
+[[examples]]
+input = "nums = [3, 1, 4, 1, 5]"
+output = "3.0"
+note = "Sorted: [1, 1, 3, 4, 5]; the middle value is 3"
+
+[[hints]]
+text = "<p>The median needs the values in order. What happens to 'the middle' when the count is even?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort first; with an odd count take index <code>count // 2</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>With an even count average <code>ordered[mid - 1]</code> and <code>ordered[mid]</code>.</p>"
+
+[[approaches]]
+name = "Sort and pick"
+description = "<p>Sorting dominates the cost.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "An even count has no single middle element, so take the two values that straddle the centre and average them."
+
+[[trace_predictions]]
+line = 10
+question = "For [7, 1, 3, 5], what are low and high when <code>result = (low + high) / 2</code> is reached?"
+answer = "low = 3 and high = 5 (sorted: 1, 3, 5, 7)."
+
+[[test_cases]]
+input = "[3, 1, 4, 1, 5]"
+expected_output = "3.0"
+
+[[test_cases]]
+input = "[7, 1, 3, 5]"
+expected_output = "4.0"
+
+[[test_cases]]
+input = "[2]"
+expected_output = "2.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "1.5"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, -1, -3]"
+expected_output = "-3.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 10, 10, 10]"
+expected_output = "10.0"
+is_hidden = true

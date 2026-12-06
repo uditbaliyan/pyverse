@@ -1,0 +1,94 @@
+uid = "problem:spaced-letter-triangle"
+slug = "spaced-letter-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Letter Triangle with Spaces"
+difficulty = "medium"
+function_name = "spaced_letter_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Character Codes", "Nested Loops", "String Methods"]
+constraints = ["1 <= n <= 6 (the triangle uses at most 21 letters)"]
+description = '''
+<p>Fill a right-angled triangle with the letters A, B, C, ... in alphabet order. Row <code>k</code> holds <code>k</code> letters separated by single spaces, and the lettering does not restart on a new row.</p><pre>A
+B C
+D E F</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def spaced_letter_triangle(n: int) -> list[str]:
+    # Keep a running letter code; join each row's letters with spaces.
+    pass
+'''
+solution_code = '''
+def spaced_letter_triangle(n: int) -> list[str]:
+    rows = []
+    code = ord("A")
+    for size in range(1, n + 1):
+        letters = []
+        for _ in range(size):
+            letters.append(chr(code))
+            code += 1
+        rows.append(" ".join(letters))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"A\", \"B C\", \"D E F\"]"
+note = "A | B C | D E F."
+
+[[hints]]
+text = "<p>It is the number triangle again, but the numbers are letters.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<code>ord</code> gives a letter's code, <code>chr</code> turns a code back into a letter."
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep <code>code = ord(\"A\")</code> outside the loops; append <code>chr(code)</code> and add 1.</p>"
+
+[[approaches]]
+name = "Index the alphabet"
+description = "<p>Keep a position and index into an alphabet string.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Character codes"
+description = "<p>Count codes upwards and convert with chr.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "chr converts the running code back to a character. Because capital letters have consecutive codes, adding 1 moves to the next letter."
+
+[[trace_predictions]]
+line = 9
+question = "For n = 3, when size is 3 and this line is reached, what is letters?"
+answer = "[\"D\", \"E\", \"F\"]"
+
+[[test_cases]]
+input = "3"
+expected_output = "['A', 'B C', 'D E F']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['A', 'B C', 'D E F', 'G H I J']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['A', 'B C']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['A', 'B C', 'D E F', 'G H I J', 'K L M N O', 'P Q R S T U']"
+is_hidden = true

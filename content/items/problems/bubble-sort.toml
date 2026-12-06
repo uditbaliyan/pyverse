@@ -1,0 +1,102 @@
+uid = "problem:bubble-sort"
+slug = "bubble-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Bubble Sort"
+function_name = "bubble_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Sorting"]
+techniques = ["Early Exit", "Nested Loops", "Swap"]
+constraints = ["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order using <strong>bubble sort</strong>: walk through the list swapping neighbours that are out of order, so the largest value of the unsorted part moves to the end on every pass.</p><p>Stop early when a full pass makes no swap. Do not use <code>sorted()</code> or <code>list.sort()</code>.</p>"
+starter_code = '''
+def bubble_sort(nums: list[int]) -> list[int]:
+    # Repeat passes over the unsorted prefix, swapping neighbours that are out of order; break if a pass swaps nothing.
+    pass
+'''
+solution_code = '''
+def bubble_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    n = len(arr)
+    for end in range(n - 1, 0, -1):
+        swapped = False
+        for j in range(end):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr
+'''
+
+[[examples]]
+input = "nums = [5, 1, 4, 2, 8]"
+output = "[1, 2, 4, 5, 8]"
+note = "8 is already last; 5, 4 and 2 bubble right"
+
+[[examples]]
+input = "nums = [1, 2, 3]"
+output = "[1, 2, 3]"
+note = "no swaps in the first pass, so it stops at once"
+
+[[hints]]
+text = "<p>After one full pass left to right, where is the largest value?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Each pass can stop one position earlier than the last, because the tail is already sorted.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a flag that you reset at the start of each pass and set when you swap. If it is still unset at the end, break.</p>"
+
+[[approaches]]
+name = "Bubble sort without early exit"
+description = "<p>Always run n - 1 passes.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1) extra"
+
+[[approaches]]
+name = "Bubble sort with early exit"
+description = "<p>Break when a pass has no swaps; sorted input costs one pass.</p>"
+time_complexity = "O(n^2) worst, O(n) best"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "If no swap happened, every neighbour pair was in order, so the list is sorted and more passes are wasted."
+
+[[trace_predictions]]
+line = 8
+question = "For [5, 1, 4, 2, 8], what is <code>arr[j]</code> the first time this line is reached?"
+answer = "5: the pair (5, 1) is the first one out of order."
+
+[[test_cases]]
+input = "[5, 1, 4, 2, 8]"
+expected_output = "[1, 2, 4, 5, 8]"
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "[1, 2, 3, 4, 5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 1]"
+expected_output = "[1, 2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, -1]"
+expected_output = "[-1, 9]"
+is_hidden = true

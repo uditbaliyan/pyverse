@@ -1,0 +1,116 @@
+uid = "problem:three-sum"
+slug = "three-sum"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "3Sum"
+difficulty = "medium"
+function_name = "three_sum"
+function_signature = "(nums: list[int]) -> list[list[int]]"
+comparator = "custom"
+custom_comparator_code = '''
+def compare(actual, expected):
+    def normal(triplets):
+        return sorted(sorted(triplet) for triplet in triplets)
+
+    return normal(actual) == normal(expected)
+'''
+trace_case = 1
+patterns = ["Sorting", "Two Pointers"]
+techniques = ["Early Continue", "Sorting"]
+constraints = ["3 <= nums.length <= 3000", "-10^5 <= nums[i] <= 10^5"]
+description = "<p>Given an integer array <code>nums</code>, return every <strong>unique</strong> triplet <code>[a, b, c]</code> of values that adds up to <code>0</code>, using three different positions.</p><p>The answer must not contain duplicate triplets. Triplets and the order of the answer may be in any order.</p>"
+starter_code = '''
+def three_sum(nums: list[int]) -> list[list[int]]:
+    # Return all unique triplets that sum to 0.
+    pass
+'''
+solution_code = '''
+def three_sum(nums: list[int]) -> list[list[int]]:
+    nums = sorted(nums)
+    result = []
+    for i in range(len(nums) - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
+        left, right = i + 1, len(nums) - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total < 0:
+                left += 1
+            elif total > 0:
+                right -= 1
+            else:
+                result.append([nums[i], nums[left], nums[right]])
+                left += 1
+                while left < right and nums[left] == nums[left - 1]:
+                    left += 1
+    return result
+'''
+
+[[examples]]
+input = "nums = [-1,0,1,2,-1,-4]"
+output = "[[-1,-1,2],[-1,0,1]]"
+
+[[examples]]
+input = "nums = [0,1,1]"
+output = "[]"
+note = "No triplet sums to 0."
+
+[[hints]]
+text = "<p>Fix one number. What are you looking for in the rest of the array?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort first. For each fixed number, the rest is a sorted Two Sum problem for <code>-nums[i]</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip a fixed number if it equals the previous one, and after recording a triplet advance <code>left</code> past equal values to avoid repeats.</p>"
+
+[[approaches]]
+name = "Three nested loops"
+description = "<p>Check every triplet and de-duplicate with a set. Far too slow for 3000 items.</p>"
+time_complexity = "O(n³)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Sort and two pointers"
+description = "<p>Fix one value, then sweep two pointers over the sorted remainder.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 2
+note = "Sorting lets two pointers work and puts duplicates side by side, so they are easy to skip."
+
+[[trace_notes]]
+line = 6
+note = "Same first number as last time would only repeat the same triplets, so skip it."
+
+[[trace_predictions]]
+line = 15
+question = "How many triplets have been appended by the end, for [-1, 0, 1, 2, -1, -4]?"
+answer = "2: [-1, -1, 2] and [-1, 0, 1]."
+
+[[test_cases]]
+input = "[-1, 0, 1, 2, -1, -4]"
+expected_output = "[[-1, -1, 2], [-1, 0, 1]]"
+
+[[test_cases]]
+input = "[0, 1, 1]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "[[0, 0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 0, 1, 1, 2]"
+expected_output = "[[-2, 0, 2], [-2, 1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0, 0]"
+expected_output = "[[0, 0, 0]]"
+is_hidden = true

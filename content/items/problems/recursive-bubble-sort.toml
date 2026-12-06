@@ -1,0 +1,97 @@
+uid = "problem:recursive-bubble-sort"
+slug = "recursive-bubble-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Recursive Bubble Sort"
+difficulty = "medium"
+function_name = "recursive_bubble_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Recursion", "Sorting"]
+techniques = ["Closure", "Recursion", "Swap"]
+constraints = ["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order using bubble sort <strong>without an outer loop</strong>: do one bubbling pass over the first <code>size</code> elements, then call yourself for the first <code>size - 1</code> elements.</p><p>Do not use <code>sorted()</code> or <code>list.sort()</code>.</p>"
+starter_code = '''
+def recursive_bubble_sort(nums: list[int]) -> list[int]:
+    # Copy the list, then write a helper sort_prefix(size): do one pass over arr[:size], then recurse with size - 1.
+    pass
+'''
+solution_code = '''
+def recursive_bubble_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    def sort_prefix(size):
+        if size <= 1:
+            return
+        for j in range(size - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+        sort_prefix(size - 1)
+    sort_prefix(len(arr))
+    return arr
+'''
+
+[[examples]]
+input = "nums = [4, 3, 2, 5, 1]"
+output = "[1, 2, 3, 4, 5]"
+note = "after the first pass 5 is last: [3, 2, 4, 1, 5]"
+
+[[hints]]
+text = "<p>What does one left-to-right bubbling pass guarantee about the last position it touched?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The recursive call handles a prefix that is one element shorter.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop recursing once the prefix has 0 or 1 elements.</p>"
+
+[[approaches]]
+name = "Recursive bubble sort"
+description = "<p>One pass per call, recursion replaces the outer loop.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n) stack"
+
+[[approaches]]
+name = "Iterative bubble sort"
+description = "<p>Same passes with a for loop.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "The recursion depth equals the number of passes: n - 1 calls deep for n values."
+
+[[trace_predictions]]
+line = 9
+question = "For [4, 3, 2, 5, 1], what is <code>arr</code> the first time this line is reached?"
+answer = "[3, 2, 4, 1, 5]: the first pass moved 5 to the end."
+
+[[test_cases]]
+input = "[4, 3, 2, 5, 1]"
+expected_output = "[1, 2, 3, 4, 5]"
+
+[[test_cases]]
+input = "[3, 1, 2]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[8]"
+expected_output = "[8]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 1, 1]"
+expected_output = "[1, 1, 2, 2]"
+is_hidden = true

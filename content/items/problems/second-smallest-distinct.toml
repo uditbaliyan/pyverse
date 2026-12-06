@@ -1,0 +1,95 @@
+uid = "problem:second-smallest-distinct"
+slug = "second-smallest-distinct"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Second Smallest Distinct Value"
+function_name = "second_smallest"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Conditional Expression", "None Sentinel"]
+constraints = ["0 <= len(nums) <= 10^5"]
+description = "<p>Return the second smallest <strong>distinct</strong> value in <code>nums</code>. A repeated minimum does not count twice. If there are fewer than two distinct values, return <code>-1</code>.</p>"
+starter_code = '''
+def second_smallest(nums: list[int]) -> int:
+    # Track the smallest and second smallest values seen so far in one pass.
+    pass
+'''
+solution_code = '''
+def second_smallest(nums: list[int]) -> int:
+    smallest = None
+    second = None
+    for x in nums:
+        if smallest is None or x < smallest:
+            second = smallest
+            smallest = x
+        elif x != smallest and (second is None or x < second):
+            second = x
+    return -1 if second is None else second
+'''
+
+[[examples]]
+input = "nums = [12, 13, 1, 10, 34, 1]"
+output = "10"
+note = "Distinct values are 1, 10, 12, 13, 34; the second smallest is 10"
+
+[[hints]]
+text = "<p>Sorting works, but can you do it with just two variables?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When a new minimum appears, the old minimum becomes the runner-up.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>x != smallest</code> so a repeat of the minimum is not mistaken for the second value.</p>"
+
+[[approaches]]
+name = "Sort the distinct values"
+description = "<code>sorted(set(nums))[1]</code> when it exists."
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Track two values"
+description = "<p>One pass keeping the smallest and runner-up.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "x != smallest stops a repeat of the minimum from becoming the runner-up; that is why the second 1 does not count."
+
+[[trace_predictions]]
+line = 9
+question = "For [12, 13, 1, 10, 34, 1], what is second just before <code>second = x</code> runs with x = 10?"
+answer = "12, the old runner-up that 10 is about to replace."
+
+[[test_cases]]
+input = "[12, 13, 1, 10, 34, 1]"
+expected_output = "10"
+
+[[test_cases]]
+input = "[5, 3, 8]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[4, 4, 4]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -3, 0, -1]"
+expected_output = "-1"
+is_hidden = true

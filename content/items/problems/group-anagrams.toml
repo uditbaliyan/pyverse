@@ -1,0 +1,96 @@
+uid = "problem:group-anagrams"
+slug = "group-anagrams"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Group Anagrams"
+difficulty = "medium"
+function_name = "group_anagrams"
+function_signature = "(strs: list[str]) -> list[list[str]]"
+comparator = "custom"
+custom_comparator_code = '''
+def compare(actual, expected):
+    def normal(groups):
+        return sorted(sorted(group) for group in groups)
+
+    return normal(actual) == normal(expected)
+'''
+trace_case = 1
+patterns = ["Hash Map"]
+techniques = ["Dict of Lists", "Sorting"]
+constraints = ["1 <= strs.length <= 10^4", "0 <= strs[i].length <= 100", "Lower-case letters only."]
+description = "<p>Given a list of strings, group the anagrams together. You may return the groups, and the words inside each group, in any order.</p>"
+starter_code = '''
+def group_anagrams(strs: list[str]) -> list[list[str]]:
+    # Return the words grouped by anagram.
+    pass
+'''
+solution_code = '''
+def group_anagrams(strs: list[str]) -> list[list[str]]:
+    groups = {}
+    for word in strs:
+        key = "".join(sorted(word))
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(word)
+    return list(groups.values())
+'''
+
+[[examples]]
+input = "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]"
+output = "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+note = "Order of groups does not matter."
+
+[[examples]]
+input = "strs = [\"\"]"
+output = "[[\"\"]]"
+
+[[hints]]
+text = "<p>What do all the words in one group have in common once you ignore order?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sorting a word's letters gives the same string for every anagram of it. Use that as a dict key.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>key = ''.join(sorted(word))</code>, then append the word to <code>groups[key]</code>."
+
+[[approaches]]
+name = "Sorted word as key"
+description = "<p>Anagrams sort to the same string, so it works as a shared label.</p>"
+time_complexity = "O(n · k log k)"
+space_complexity = "O(n · k)"
+is_optimal = true
+
+[[approaches]]
+name = "Letter-count tuple as key"
+description = "<p>Use a 26-slot count as the key instead of sorting. Faster when words are long.</p>"
+time_complexity = "O(n · k)"
+space_complexity = "O(n · k)"
+
+[[trace_notes]]
+line = 4
+note = "Anagrams sort to the same letters, so the sorted word works as a shared label."
+
+[[trace_predictions]]
+line = 8
+question = "How many keys does groups have when the loop ends?"
+answer = "3: 'aet', 'ant' and 'abt'."
+
+[[test_cases]]
+input = "[\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]"
+expected_output = "[[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]"
+
+[[test_cases]]
+input = "[\"a\", \"b\", \"a\"]"
+expected_output = "[[\"a\", \"a\"], [\"b\"]]"
+
+[[test_cases]]
+input = "[\"\"]"
+expected_output = "[[\"\"]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[\"abc\", \"bca\", \"cab\", \"xyz\"]"
+expected_output = "[[\"abc\", \"bca\", \"cab\"], [\"xyz\"]]"
+is_hidden = true

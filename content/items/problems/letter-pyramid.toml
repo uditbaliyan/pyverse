@@ -1,0 +1,93 @@
+uid = "problem:letter-pyramid"
+slug = "letter-pyramid"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Letter Pyramid"
+difficulty = "medium"
+function_name = "letter_pyramid"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Slicing", "String Repetition"]
+constraints = ["1 <= n <= 5 (the pyramid uses n * n letters, at most 26)"]
+description = '''
+<p>Build a centred pyramid whose rows are filled with the alphabet in order. Row <code>k</code> has <code>2k - 1</code> letters, and each row continues from the letter after the previous row's last letter.</p><pre>  A
+ BCD
+EFGHI</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def letter_pyramid(n: int) -> list[str]:
+    # Slice the alphabet: each row takes the next 2 * row - 1 letters.
+    pass
+'''
+solution_code = '''
+def letter_pyramid(n: int) -> list[str]:
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    rows = []
+    start = 0
+    for row in range(1, n + 1):
+        count = 2 * row - 1
+        rows.append(" " * (n - row) + alphabet[start:start + count])
+        start += count
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"  A\", \" BCD\", \"EFGHI\"]"
+note = "A | BCD | EFGHI: 1, 3 and 5 letters."
+
+[[hints]]
+text = "<p>Every row is a centred pyramid row, just filled with letters instead of stars.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a position in the alphabet and advance it by the row's width after each row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>alphabet[start:start + count]</code> takes the letters, then <code>start += count</code>."
+
+[[approaches]]
+name = "Character codes"
+description = "<p>Compute each letter from a running counter using chr and ord.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Slice the alphabet"
+description = "<p>Take each row as a slice and advance the start index.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Moving start by the row's width means the next slice begins at the letter after this row's last one."
+
+[[trace_predictions]]
+line = 8
+question = "For n = 3, when row is 3 and this line is reached, what is start?"
+answer = "4: A to D are used by rows 1 and 2; this row took E to I."
+
+[[test_cases]]
+input = "3"
+expected_output = "['  A', ' BCD', 'EFGHI']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['   A', '  BCD', ' EFGHI', 'JKLMNOP']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' A', 'BCD']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['    A', '   BCD', '  EFGHI', ' JKLMNOP', 'QRSTUVWXY']"
+is_hidden = true

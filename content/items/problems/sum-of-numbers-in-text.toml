@@ -1,0 +1,95 @@
+uid = "problem:sum-of-numbers-in-text"
+slug = "sum-of-numbers-in-text"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Sum of Numbers in Text"
+function_name = "sum_numbers_in_text"
+function_signature = "(text: str) -> int"
+trace_case = 2
+patterns = ["Strings"]
+techniques = ["Accumulator", "String Methods"]
+constraints = ["0 <= len(text) <= 10^4"]
+description = "<p>Every run of consecutive digits in <code>text</code> is one whole number (so <code>\"123\"</code> is 123, not 1 + 2 + 3). Return the sum of all such numbers; return 0 if there are none.</p><p>Numbers are non-negative; a minus sign is just an ordinary character.</p>"
+starter_code = '''
+def sum_numbers_in_text(text: str) -> int:
+    # Build the current number digit by digit; add it to the total when a non-digit ends it.
+    pass
+'''
+solution_code = '''
+def sum_numbers_in_text(text: str) -> int:
+    total = 0
+    current = 0
+    for ch in text:
+        if ch.isdigit():
+            current = current * 10 + int(ch)
+        else:
+            total += current
+            current = 0
+    return total + current
+'''
+
+[[examples]]
+input = "text = \"The numbers are 12 and 34\""
+output = "46"
+note = "12 + 34"
+
+[[hints]]
+text = "<p>How do you turn the digits '2' then '5' into the number 25?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a <code>current</code> number: multiply by 10 and add the new digit. A non-digit ends the number.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>On a non-digit add <code>current</code> to <code>total</code> and reset it; after the loop add whatever is left.</p>"
+
+[[approaches]]
+name = "Regular expression"
+description = "<code>re.findall(r'\\d+', text)</code> then sum the integers."
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Build numbers digit by digit"
+description = "<p>One pass with a running number.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "A number is only flushed when a non-digit follows it, so one at the very end of the text is still waiting in current."
+
+[[trace_predictions]]
+line = 8
+question = "For \"x7y25z\", what are ch and current the second time <code>total += current</code> is reached?"
+answer = "ch = 'y' and current = 7."
+
+[[test_cases]]
+input = "\"The numbers are 12 and 34\""
+expected_output = "46"
+
+[[test_cases]]
+input = "\"x7y25z\""
+expected_output = "32"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"no digits\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"007\""
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "\"100 200\""
+expected_output = "300"
+is_hidden = true

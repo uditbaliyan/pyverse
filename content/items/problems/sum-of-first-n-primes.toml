@@ -1,0 +1,89 @@
+uid = "problem:sum-of-first-n-primes"
+slug = "sum-of-first-n-primes"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Sum of the First N Primes"
+difficulty = "medium"
+function_name = "sum_first_primes"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Builtins", "List Comprehension"]
+constraints = ["0 <= n <= 1000"]
+description = "<p>Return the sum of the first <code>n</code> prime numbers (2, 3, 5, 7, ...). For <code>n = 0</code> return 0.</p>"
+starter_code = '''
+def sum_first_primes(n: int) -> int:
+    # Test candidates 2, 3, 4, ... and keep the primes you find until you have n of them.
+    pass
+'''
+solution_code = '''
+def sum_first_primes(n: int) -> int:
+    primes = []
+    candidate = 2
+    while len(primes) < n:
+        if all(candidate % p != 0 for p in primes):
+            primes.append(candidate)
+        candidate += 1
+    return sum(primes)
+'''
+
+[[examples]]
+input = "n = 4"
+output = "17"
+note = "2 + 3 + 5 + 7"
+
+[[hints]]
+text = "<p>A number is prime if no smaller prime divides it. Which primes do you already know?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a list of primes found so far and test each candidate against that list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append the candidate when <code>all(candidate % p != 0 for p in primes)</code>, then step the candidate.</p>"
+
+[[approaches]]
+name = "Test every smaller number"
+description = "<p>Check candidate against all d below it.</p>"
+time_complexity = "O(p_n^2)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Test against known primes"
+description = "<p>A composite always has a smaller prime factor already in the list.</p>"
+time_complexity = "O(n * p_n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Only earlier primes need testing: any composite candidate has a smaller prime factor that is already in the list."
+
+[[trace_predictions]]
+line = 6
+question = "For n = 4, what is candidate the third time <code>primes.append(candidate)</code> is reached?"
+answer = "5 (4 was rejected by 2)."
+
+[[test_cases]]
+input = "4"
+expected_output = "17"
+
+[[test_cases]]
+input = "10"
+expected_output = "129"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "25"
+expected_output = "1060"
+is_hidden = true

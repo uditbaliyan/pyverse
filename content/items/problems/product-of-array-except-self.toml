@@ -1,0 +1,101 @@
+uid = "problem:product-of-array-except-self"
+slug = "product-of-array-except-self"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Product of Array Except Self"
+difficulty = "medium"
+function_name = "product_except_self"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Prefix Sum"]
+techniques = ["Accumulator"]
+constraints = ["2 <= nums.length <= 10^5", "-30 <= nums[i] <= 30", "Every prefix and suffix product fits in a 32-bit integer."]
+description = "<p>Given an integer array <code>nums</code>, return an array <code>answer</code> where <code>answer[i]</code> is the product of every element of <code>nums</code> except <code>nums[i]</code>.</p><p>Do it <strong>without division</strong>, in O(n) time.</p>"
+starter_code = '''
+def product_except_self(nums: list[int]) -> list[int]:
+    # Return the product of everything except each element, without dividing.
+    pass
+'''
+solution_code = '''
+def product_except_self(nums: list[int]) -> list[int]:
+    n = len(nums)
+    result = [1] * n
+    prefix = 1
+    for i in range(n):
+        result[i] = prefix
+        prefix *= nums[i]
+    suffix = 1
+    for i in range(n - 1, -1, -1):
+        result[i] *= suffix
+        suffix *= nums[i]
+    return result
+'''
+
+[[examples]]
+input = "nums = [1,2,3,4]"
+output = "[24,12,8,6]"
+
+[[examples]]
+input = "nums = [-1,1,0,-3,3]"
+output = "[0,0,9,0,0]"
+note = "A zero makes most products zero."
+
+[[hints]]
+text = "<p>The product of everything except <code>nums[i]</code> is (product to its left) × (product to its right).</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Fill the answer with left-products in one pass, then multiply in the right-products in a second pass from the end.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a running <code>prefix</code> going forwards and a running <code>suffix</code> going backwards; write both straight into <code>result</code>.</p>"
+
+[[approaches]]
+name = "Divide by each element"
+description = "<p>Total product divided by <code>nums[i]</code>. Breaks on zeros and is not allowed here.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Prefix then suffix"
+description = "<p>Two passes that build left-products and then right-products in the same output list.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "result[i] is everything to the left of i, stored before nums[i] is multiplied in."
+
+[[trace_notes]]
+line = 10
+note = "Now multiply in everything to the right. Left times right is the product of everything but nums[i]."
+
+[[trace_predictions]]
+line = 8
+question = "For [1, 2, 3, 4], what does result hold after the first loop?"
+answer = "[1, 1, 2, 6]: the product of everything to the left of each index."
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[24, 12, 8, 6]"
+
+[[test_cases]]
+input = "[-1, 1, 0, -3, 3]"
+expected_output = "[0, 0, 9, 0, 0]"
+
+[[test_cases]]
+input = "[2, 3]"
+expected_output = "[3, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "[0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 1, 1]"
+expected_output = "[1, 5, 5]"
+is_hidden = true

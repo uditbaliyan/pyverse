@@ -68,16 +68,33 @@ def test_question_missing_from_seed_is_retired_not_deleted(seeded):
     quiz = Quiz.objects.filter(drill_topic__isnull=False).first()
     extra = Question.objects.create(
         quiz=quiz,
-        text="Admin-only extra?",
+        text="Stale seeded question?",
         correct_bool=True,
         question_type="true_false",
         sort_order=99,
+        source="repo",
     )
     pk = extra.pk
     call_command("seed_drills", verbosity=0)
     extra.refresh_from_db()
     assert extra.pk == pk
     assert extra.status == "retired"
+
+
+def test_admin_question_survives_a_reseed(seeded):
+    """Phase 7: only repo-owned rows are retired; admin-created ones are left alone."""
+    quiz = Quiz.objects.filter(drill_topic__isnull=False).first()
+    mine = Question.objects.create(
+        quiz=quiz,
+        text="Admin-only extra?",
+        correct_bool=True,
+        question_type="true_false",
+        sort_order=99,
+    )
+    assert mine.source == "admin"
+    call_command("seed_drills", verbosity=0)
+    mine.refresh_from_db()
+    assert mine.status == "published"
 
 
 def test_uid_is_not_recomputed_when_text_changes(seeded):

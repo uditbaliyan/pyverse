@@ -1,0 +1,99 @@
+uid = "problem:top-k-frequent-elements"
+slug = "top-k-frequent-elements"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Top K Frequent Elements"
+difficulty = "medium"
+function_name = "top_k_frequent"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Bucket Sort", "Hash Map"]
+techniques = ["Dict Counting", "List Comprehension"]
+constraints = ["1 <= nums.length <= 10^5", "k is in the range [1, number of distinct elements]", "The answer is unique."]
+description = "<p>Given an integer array <code>nums</code> and an integer <code>k</code>, return the <code>k</code> most frequent elements. The answer can be in any order.</p><p>The answer is guaranteed to be unique.</p>"
+starter_code = '''
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    # Return the k most frequent values, any order.
+    pass
+'''
+solution_code = '''
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    counts = {}
+    for value in nums:
+        counts[value] = counts.get(value, 0) + 1
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for value, count in counts.items():
+        buckets[count].append(value)
+    result = []
+    for count in range(len(buckets) - 1, 0, -1):
+        for value in buckets[count]:
+            result.append(value)
+            if len(result) == k:
+                return result
+    return result
+'''
+
+[[examples]]
+input = "nums = [1,1,1,2,2,3], k = 2"
+output = "[1,2]"
+note = "1 appears 3 times, 2 appears twice."
+
+[[examples]]
+input = "nums = [1], k = 1"
+output = "[1]"
+
+[[hints]]
+text = "<p>First you need a count for every value. Which structure gives you that?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sorting all values by count works. Can you avoid the sort by using the count itself as an index?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>No value can occur more than <code>len(nums)</code> times, so make a list of buckets indexed by frequency and read it from the top.</p>"
+
+[[approaches]]
+name = "Count, then sort"
+description = "<p>Sort the distinct values by count and take the first k.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Bucket by frequency"
+description = "<p>Put each value in <code>buckets[count]</code>, then walk from the highest count down until k values are collected.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "A value occurs at most len(nums) times, so 'frequency as an index' never runs out of room. This replaces sorting."
+
+[[trace_notes]]
+line = 9
+note = "Walk from the highest frequency down. The first k values met are the answer."
+
+[[trace_predictions]]
+line = 8
+question = "For [1, 1, 1, 2, 2, 3], which bucket index holds the value 1?"
+answer = "3: the value 1 appears three times."
+
+[[test_cases]]
+input = "[1, 1, 1, 2, 2, 3], 2"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[4, 4, 4, 4, 5, 5, 6], 1"
+expected_output = "[4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, 2, 2, 3], 2"
+expected_output = "[-1, 2]"
+is_hidden = true

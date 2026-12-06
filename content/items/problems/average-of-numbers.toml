@@ -1,0 +1,75 @@
+uid = "problem:average-of-numbers"
+slug = "average-of-numbers"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Average of Numbers"
+function_name = "average"
+function_signature = "(nums: list[float]) -> float"
+comparator = "float_tolerance"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Builtins"]
+constraints = ["1 <= nums.length <= 10^5"]
+description = "<p>Return the arithmetic mean of <code>nums</code>. Floating-point noise is tolerated, so <code>2.5</code> and <code>2.5000000001</code> both pass.</p>"
+starter_code = '''
+def average(nums: list[float]) -> float:
+    # Return the mean of nums.
+    pass
+'''
+solution_code = '''
+def average(nums: list[float]) -> float:
+    total = 0
+    count = 0
+    for value in nums:
+        total += value
+        count += 1
+    return total / count
+'''
+solution_explanation = "<p>Keep a running <code>total</code> and a <code>count</code> in one pass, then divide once at the end. <code>sum(nums) / len(nums)</code> does the same thing in one line.</p>"
+
+[[examples]]
+input = "nums = [1,2,3,4]"
+output = "2.5"
+note = "Sum is 10, count is 4."
+
+[[hints]]
+text = "<p>Two built-ins are enough: one for the sum, one for the count.</p>"
+
+[[approaches]]
+name = "sum / len"
+description = "<p>Divide the total by how many numbers there are.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 2
+note = "Two accumulators, because a mean needs both how much and how many."
+
+[[trace_notes]]
+line = 5
+note = "Every element adds to the total and to the count, in lockstep."
+every_visit = true
+
+[[trace_notes]]
+line = 7
+note = "Divide once, after the loop. Dividing inside it would average partial totals."
+
+[[trace_predictions]]
+line = 7
+question = "What are total and count when this line runs?"
+answer = "total is 10 and count is 4, so the result is 2.5."
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "2.5"
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "2.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "1.5"
+is_hidden = true

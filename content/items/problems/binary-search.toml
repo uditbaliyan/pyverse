@@ -1,0 +1,97 @@
+uid = "problem:binary-search"
+slug = "binary-search"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Binary Search"
+function_name = "search"
+function_signature = "(nums: list[int], target: int) -> int"
+trace_case = 1
+patterns = ["Binary Search"]
+techniques = ["Integer Division"]
+constraints = ["1 <= nums.length <= 10^4", "All values are distinct and sorted ascending."]
+description = "<p>Given a list <code>nums</code> sorted in ascending order and an integer <code>target</code>, return the index of <code>target</code> in <code>nums</code>, or <code>-1</code> if it is not there.</p><p>Your solution must run in O(log n) time.</p>"
+starter_code = '''
+def search(nums: list[int], target: int) -> int:
+    # Return the index of target, or -1.
+    pass
+'''
+solution_code = '''
+def search(nums: list[int], target: int) -> int:
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+'''
+
+[[examples]]
+input = "nums = [-1,0,3,5,9,12], target = 9"
+output = "4"
+note = "9 is at index 4."
+
+[[examples]]
+input = "nums = [-1,0,3,5,9,12], target = 2"
+output = "-1"
+note = "2 is not in the list."
+
+[[hints]]
+text = "<p>Because the list is sorted, one comparison can rule out half of it.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a range <code>[low, high]</code>. Look at the middle element and discard the half that cannot contain the target.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If <code>nums[mid] &lt; target</code> set <code>low = mid + 1</code>, otherwise <code>high = mid - 1</code>. Stop when <code>low &gt; high</code>.</p>"
+
+[[approaches]]
+name = "Linear scan"
+description = "<code>nums.index(target)</code> or a loop. Ignores the sorting."
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search"
+description = "<p>Halve the search range on every step.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Looking at the middle rules out half of what is left every time. That is why it takes about log n steps."
+every_visit = true
+
+[[trace_predictions]]
+line = 4
+question = "On the first pass for [-1, 0, 3, 5, 9, 12] and target 9, what is mid?"
+answer = "2, because (0 + 5) // 2 = 2. nums[2] is 3, which is too small."
+
+[[test_cases]]
+input = "[-1, 0, 3, 5, 9, 12], 9"
+expected_output = "4"
+
+[[test_cases]]
+input = "[-1, 0, 3, 5, 9, 12], 2"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], -5"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 7, 9, 11, 13], 13"
+expected_output = "6"
+is_hidden = true

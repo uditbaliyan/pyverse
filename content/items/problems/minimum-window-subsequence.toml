@@ -1,0 +1,115 @@
+uid = "problem:minimum-window-subsequence"
+slug = "minimum-window-subsequence"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Minimum Window Subsequence"
+difficulty = "hard"
+function_name = "min_window_subsequence"
+function_signature = "(s1: str, s2: str) -> str"
+trace_case = 2
+patterns = ["Sliding Window", "Two Pointers"]
+techniques = ["Forward Backward Scan", "Tuple Unpacking"]
+constraints = ["1 <= len(s1) <= 2000", "1 <= len(s2) <= 100", "Lowercase letters only"]
+description = "<p>Return the shortest contiguous substring of <code>s1</code> that has <code>s2</code> as a subsequence (the letters of <code>s2</code> appear in order, not necessarily next to each other).</p><p>If several substrings tie for shortest, return the one that starts first. If there is none, return the empty string.</p>"
+starter_code = '''
+def min_window_subsequence(s1: str, s2: str) -> str:
+    # Scan forward to find where s2 is first completed, then scan backward from there to find the tightest start.
+    pass
+'''
+solution_code = '''
+def min_window_subsequence(s1: str, s2: str) -> str:
+    best_start, best_len = 0, len(s1) + 1
+    i = 0
+    while i < len(s1):
+        j = 0
+        while i < len(s1):
+            if s1[i] == s2[j]:
+                j += 1
+                if j == len(s2):
+                    break
+            i += 1
+        if i == len(s1):
+            break
+        end = i
+        j = len(s2) - 1
+        while j >= 0:
+            if s1[i] == s2[j]:
+                j -= 1
+            i -= 1
+        i += 1
+        if end - i + 1 < best_len:
+            best_start, best_len = i, end - i + 1
+        i += 1
+    return "" if best_len > len(s1) else s1[best_start:best_start + best_len]
+'''
+
+[[examples]]
+input = "s1 = \"axbxcxb\", s2 = \"abc\""
+output = "\"axbxc\""
+note = "a, b, c occur in order inside indices 0 to 4"
+
+[[hints]]
+text = "<p>If you know where a match of s2 ends, how could you find the best start for that particular end?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Scan forward matching s2 letter by letter until all are matched; that index is the end. Then walk backward matching s2 from its last letter to find the latest possible start.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Record the window, then restart the forward scan from one past that start, so every candidate end is considered.</p>"
+
+[[approaches]]
+name = "Check every start"
+description = "<p>For each start, greedily match s2 and keep the shortest.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Forward then backward scan"
+description = "<p>Each forward match is tightened with one backward pass, then scanning resumes just after the new start.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 16
+note = "Walking backward from the end and matching s2 from its last letter lands on the latest valid start, which is the shortest window for this end."
+
+[[trace_predictions]]
+line = 15
+question = "For s1 = \"abxbc\" and s2 = \"abc\", what is end the first time this line is reached?"
+answer = "4, the index of the 'c' that completes a, b, c."
+
+[[test_cases]]
+input = "\"abcdebdde\", \"bde\""
+expected_output = "\"bcde\""
+
+[[test_cases]]
+input = "\"abxbc\", \"abc\""
+expected_output = "\"abxbc\""
+
+[[test_cases]]
+input = "\"axbxcxb\", \"abc\""
+expected_output = "\"axbxc\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"abc\", \"d\""
+expected_output = "\"\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"abc\", \"abc\""
+expected_output = "\"abc\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"aab\", \"ab\""
+expected_output = "\"ab\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"cnhczmccqouqadqtmjjzl\", \"mm\""
+expected_output = "\"mccqouqadqtm\""
+is_hidden = true

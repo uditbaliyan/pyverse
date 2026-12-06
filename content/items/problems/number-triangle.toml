@@ -1,0 +1,87 @@
+uid = "problem:number-triangle"
+slug = "number-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Number Triangle"
+function_name = "number_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "Type Conversion"]
+constraints = ["1 <= n <= 9"]
+description = '''
+<p>Build a right-angled triangle of digits. Row <code>k</code> is the digits <code>1</code> up to <code>k</code> written next to each other.</p><pre>1
+12
+123
+1234</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def number_triangle(n: int) -> list[str]:
+    # Build every row by joining the numbers 1..row as text.
+    pass
+'''
+solution_code = '''
+def number_triangle(n: int) -> list[str]:
+    rows = []
+    for size in range(1, n + 1):
+        line = ""
+        for number in range(1, size + 1):
+            line += str(number)
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"1\", \"12\", \"123\", \"1234\"]"
+note = "Each row restarts from 1."
+
+[[hints]]
+text = "<p>Each row is its own little counting loop starting at 1.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use an outer loop for the row length and an inner loop for the numbers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Reset <code>line = \"\"</code> for every row, then add <code>str(number)</code> for 1..size.</p>"
+
+[[approaches]]
+name = "Nested loops"
+description = "<p>Outer loop for rows, inner loop for the numbers in the row.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Slice a digit string"
+description = "<p>Slice <code>\"123456789\"[:size]</code> (only works because n <= 9).</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 4
+note = "line is reset for every row. Without this, the digits of all rows would pile up in one string."
+
+[[trace_predictions]]
+line = 7
+question = "When size is 3 and this line is reached, what is line?"
+answer = "\"123\""
+
+[[test_cases]]
+input = "4"
+expected_output = "['1', '12', '123', '1234']"
+
+[[test_cases]]
+input = "2"
+expected_output = "['1', '12']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['1', '12', '123', '1234', '12345', '123456', '1234567', '12345678', '123456789']"
+is_hidden = true

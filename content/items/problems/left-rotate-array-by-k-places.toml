@@ -1,0 +1,111 @@
+uid = "problem:left-rotate-array-by-k-places"
+slug = "left-rotate-array-by-k-places"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Left Rotate Array by K Places"
+difficulty = "medium"
+function_name = "rotate_left_k"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Two Pointers"]
+techniques = ["Modulo", "Reversal", "Swap"]
+constraints = ["0 <= len(nums) <= 10^5", "0 <= k <= 10^9"]
+description = "<p>Return a new list where <code>nums</code> is rotated to the left by <code>k</code> places: the first <code>k</code> elements move to the end in the same order.</p><code>k</code> can be larger than the length of the list. Aim for O(1) extra space beyond the copy by using the three-reversal trick."
+starter_code = '''
+def rotate_left_k(nums: list[int], k: int) -> list[int]:
+    # Reduce k modulo the length. Reverse the first k, reverse the rest, then reverse the whole list.
+    pass
+'''
+solution_code = '''
+def rotate_left_k(nums: list[int], k: int) -> list[int]:
+    n = len(nums)
+    if n == 0:
+        return []
+    k %= n
+    arr = list(nums)
+    def reverse_range(lo, hi):
+        while lo < hi:
+            arr[lo], arr[hi] = arr[hi], arr[lo]
+            lo += 1
+            hi -= 1
+    reverse_range(0, k - 1)
+    reverse_range(k, n - 1)
+    reverse_range(0, n - 1)
+    return arr
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5, 6, 7], k = 3"
+output = "[4, 5, 6, 7, 1, 2, 3]"
+note = "1, 2, 3 move to the end"
+
+[[examples]]
+input = "nums = [1, 2, 3], k = 4"
+output = "[2, 3, 1]"
+note = "4 % 3 = 1"
+
+[[hints]]
+text = "<p>Rotating by k and by k + n gives the same result. What does that suggest doing to k first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>What happens if you reverse the first k elements and the remaining n - k elements separately?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After those two partial reversals, one more reversal of the whole list puts everything in place.</p>"
+
+[[approaches]]
+name = "Slicing"
+description = "<code>nums[k:] + nums[:k]</code> after reducing k."
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Three reversals"
+description = "<p>Reverse [0, k), reverse [k, n), reverse everything.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) beyond the copy"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Without k %= n a large k would index out of range; the modulo makes every k equivalent to one in [0, n)."
+
+[[trace_predictions]]
+line = 13
+question = "For [1, 2, 3, 4, 5, 6, 7] and k = 3, what is <code>arr</code> the first time this line is reached?"
+answer = "[3, 2, 1, 4, 5, 6, 7]: only the first 3 are reversed so far."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 7], 3"
+expected_output = "[4, 5, 6, 7, 1, 2, 3]"
+
+[[test_cases]]
+input = "[1, 2, 3], 4"
+expected_output = "[2, 3, 1]"
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 10"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 0"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 4"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 5"
+expected_output = "[2, 1]"
+is_hidden = true

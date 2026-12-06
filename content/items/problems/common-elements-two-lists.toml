@@ -1,0 +1,93 @@
+uid = "problem:common-elements-two-lists"
+slug = "common-elements-two-lists"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Common Elements of Two Lists"
+difficulty = "medium"
+function_name = "common_elements"
+function_signature = "(a: list[int], b: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Sets", "Sorting"]
+constraints = ["0 <= len(a), len(b) <= 10^5"]
+description = "<p>Return the values that appear in both <code>a</code> and <code>b</code>. Each value is listed once, in ascending order.</p>"
+starter_code = '''
+def common_elements(a: list[int], b: list[int]) -> list[int]:
+    # Put one list in a set so membership tests are fast, then collect matches from the other.
+    pass
+'''
+solution_code = '''
+def common_elements(a: list[int], b: list[int]) -> list[int]:
+    in_b = set(b)
+    common = set()
+    for x in a:
+        if x in in_b:
+            common.add(x)
+    return sorted(common)
+'''
+
+[[examples]]
+input = "a = [1, 2, 3, 4], b = [3, 4, 5, 6]"
+output = "[3, 4]"
+note = "3 and 4 appear in both lists"
+
+[[hints]]
+text = "<p>Testing x in a list rescans the list. What structure makes that test cheap?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Convert one list to a set, then loop over the other.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add matches to a second set so duplicates collapse, and finish with <code>sorted(common)</code>.</p>"
+
+[[approaches]]
+name = "Compare every pair"
+description = "<p>Two nested loops over the lists.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Set membership"
+description = "<p>A set test is O(1) on average.</p>"
+time_complexity = "O(n + m + k log k)"
+space_complexity = "O(n + k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Membership in a set is O(1) on average; testing against the list b would rescan b for every x."
+
+[[trace_predictions]]
+line = 7
+question = "For [1, 2, 3, 4] and [3, 4, 5, 6], what is the set common before it is sorted?"
+answer = "{3, 4}."
+
+[[test_cases]]
+input = "[1, 2, 3, 4], [3, 4, 5, 6]"
+expected_output = "[3, 4]"
+
+[[test_cases]]
+input = "[5, 5, 1, 2], [2, 5, 5, 9]"
+expected_output = "[2, 5]"
+
+[[test_cases]]
+input = "[], [1]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], [3, 4]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 7], [7]"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 0, 4], [4, 0, -1, 8]"
+expected_output = "[-1, 0, 4]"
+is_hidden = true

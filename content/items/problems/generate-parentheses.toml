@@ -1,0 +1,94 @@
+uid = "problem:generate-parentheses"
+slug = "generate-parentheses"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Generate Parentheses"
+difficulty = "medium"
+function_name = "generate_parentheses"
+function_signature = "(n: int) -> list[str]"
+comparator = "sorted_list"
+trace_case = 2
+patterns = ["Recursion", "Strings"]
+techniques = ["Backtracking", "Nested Functions"]
+constraints = ["1 <= n <= 8"]
+description = "<p>Given <code>n</code> pairs of round brackets, return every well-formed (balanced) string that uses exactly <code>n</code> opening and <code>n</code> closing brackets.</p><p>The strings may be returned in any order.</p>"
+starter_code = '''
+def generate_parentheses(n: int) -> list[str]:
+    # Build the string one bracket at a time, tracking how many opens and closes you have used.
+    pass
+'''
+solution_code = '''
+def generate_parentheses(n: int) -> list[str]:
+    result = []
+    def build(current: str, opened: int, closed: int) -> None:
+        if len(current) == 2 * n:
+            result.append(current)
+            return
+        if opened < n:
+            build(current + "(", opened + 1, closed)
+        if closed < opened:
+            build(current + ")", opened, closed + 1)
+    build("", 0, 0)
+    return result
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]"
+note = "Five balanced strings exist for three pairs"
+
+[[examples]]
+input = "n = 2"
+output = "[\"(())\", \"()()\"]"
+note = "Only (()) and ()() are balanced"
+
+[[hints]]
+text = "<p>Which prefixes are worth extending? Think about when a prefix can no longer be completed into a balanced string.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count the opening and closing brackets placed so far. A closing bracket only makes sense if something is still open.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Recurse with those two counts and record the string once it reaches length 2n.</p>"
+
+[[approaches]]
+name = "Generate all, then filter"
+description = "<p>Build every one of the 2^(2n) bracket strings and keep the balanced ones.</p>"
+time_complexity = "O(2^(2n) * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Backtracking with counts"
+description = "<p>Extend a prefix only when it can still become balanced.</p>"
+time_complexity = "O(4^n / sqrt(n))"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "A closing bracket is only allowed while there are more opens than closes, which keeps every prefix valid."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 2, what is <code>current</code> the first time <code>result.append(current)</code> is reached?"
+answer = "\"(())\", the first complete string."
+
+[[test_cases]]
+input = "3"
+expected_output = "[\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]"
+
+[[test_cases]]
+input = "2"
+expected_output = "[\"(())\", \"()()\"]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[\"()\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "[\"(((())))\", \"((()()))\", \"((())())\", \"((()))()\", \"(()(()))\", \"(()()())\", \"(()())()\", \"(())(())\", \"(())()()\", \"()((()))\", \"()(()())\", \"()(())()\", \"()()(())\", \"()()()()\"]"
+is_hidden = true

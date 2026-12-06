@@ -1,0 +1,99 @@
+uid = "problem:longest-repeating-character-replacement"
+slug = "longest-repeating-character-replacement"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Repeating Character Replacement"
+difficulty = "medium"
+function_name = "character_replacement"
+function_signature = "(s: str, k: int) -> int"
+trace_case = 2
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dictionary Counting", "Running Maximum"]
+constraints = ["1 <= len(s) <= 10^5", "s has uppercase letters only", "0 <= k <= len(s)"]
+description = "<p>You may change at most <code>k</code> characters of the uppercase string <code>s</code> into any other uppercase letters.</p><p>Return the length of the longest substring made of one repeated letter that you can obtain.</p>"
+starter_code = '''
+def character_replacement(s: str, k: int) -> int:
+    # A window is valid if (its length - the count of its most common letter) <= k.
+    pass
+'''
+solution_code = '''
+def character_replacement(s: str, k: int) -> int:
+    counts = {}
+    left = 0
+    most = 0
+    best = 0
+    for right, ch in enumerate(s):
+        counts[ch] = counts.get(ch, 0) + 1
+        most = max(most, counts[ch])
+        if right - left + 1 - most > k:
+            counts[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "s = \"AABABBA\", k = 1"
+output = "4"
+note = "Change the B at index 2 into A to get \"AAAA\""
+
+[[hints]]
+text = "<p>In a window, which letters would you keep and which would you replace?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep the most frequent letter; everything else must be replaced, so the cost is length minus the highest count.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use a single <code>if</code> instead of a <code>while</code>: the window slides at most one step, and <code>most</code> never has to be lowered.</p>"
+
+[[approaches]]
+name = "Try every target letter"
+description = "<p>For each of the 26 letters run a window that allows k other letters.</p>"
+time_complexity = "O(26 * n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "One pass with the max count"
+description = "<p>Track the largest count seen in any window; the window only grows when that count improves.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "most is never lowered: a window can only beat the best size if some letter reaches a higher count, so a stale value does no harm."
+
+[[trace_predictions]]
+line = 10
+question = "For s = \"AABABBA\" and k = 1, what is most the first time this line is reached?"
+answer = "3 (A appeared three times by index 3)."
+
+[[test_cases]]
+input = "\"ABAB\", 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "\"AABABBA\", 1"
+expected_output = "4"
+
+[[test_cases]]
+input = "\"AAAA\", 0"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "\"ABCDE\", 1"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "\"A\", 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "\"ABBB\", 2"
+expected_output = "4"
+is_hidden = true

@@ -1,0 +1,79 @@
+uid = "quiz:drill-python-basics-1"
+slug = "drill-python-basics-1"
+subject = "python-basics/language-basics"
+title = "Python Basics: Set 1"
+drill_topic = "drills/quiz/python-basics"
+
+[[questions]]
+uid = "mcq:drill-python-basics-1-35777ae7"
+text = "What does this print?"
+code_snippet = "print(type(3 / 2).__name__)"
+explanation = "`/` is true division and always returns a float in Python 3."
+
+[[questions.choices]]
+text = "int"
+
+[[questions.choices]]
+text = "float"
+is_correct = true
+
+[[questions.choices]]
+text = "str"
+
+[[questions.choices]]
+text = "Fraction"
+
+[[questions]]
+uid = "mcq:drill-python-basics-1-124090c1"
+text = "What is the value of `x` afterwards?"
+code_snippet = '''
+x = [1, 2, 3]
+y = x
+y.append(4)
+x = len(x)'''
+explanation = "`y` and `x` pointed at the same list, so it grew to four items before `x` was rebound to its length."
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "4"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3, 4]"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:drill-python-basics-1-068a2554"
+type = "true_false"
+text = "`'abc'[::-1]` evaluates to `'cba'`."
+explanation = "A slice with step -1 walks the string backwards."
+correct_bool = true
+
+[[questions]]
+uid = "mcq:drill-python-basics-1-abaf7dd9"
+type = "true_false"
+text = "Tuples can be changed in place with `t[0] = 1`."
+explanation = "Tuples are immutable; item assignment raises `TypeError`."
+correct_bool = false
+
+[[questions]]
+uid = "mcq:drill-python-basics-1-9dca3590"
+text = "Which expression is `True`?"
+explanation = "An empty list is falsy, so `not []` is `True`. The others are all falsy."
+
+[[questions.choices]]
+text = "bool([])"
+
+[[questions.choices]]
+text = "bool('')"
+
+[[questions.choices]]
+text = "not []"
+is_correct = true
+
+[[questions.choices]]
+text = "bool(0)"

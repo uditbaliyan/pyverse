@@ -1,0 +1,93 @@
+uid = "problem:generate-binary-strings-without-consecutive-ones"
+slug = "generate-binary-strings-without-consecutive-ones"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Binary Strings Without Consecutive 1s"
+difficulty = "medium"
+function_name = "binary_strings_without_consecutive_ones"
+function_signature = "(n: int) -> list[str]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Recursion", "Strings"]
+techniques = ["Backtracking"]
+constraints = ["1 <= n <= 12"]
+description = "<p>Return every binary string of length <code>n</code> that never has two <code>1</code> characters next to each other.</p><p>The strings may be returned in any order.</p>"
+starter_code = '''
+def binary_strings_without_consecutive_ones(n: int) -> list[str]:
+    # Build the string one character at a time; only append 1 if the previous character is not 1.
+    pass
+'''
+solution_code = '''
+def binary_strings_without_consecutive_ones(n: int) -> list[str]:
+    result = []
+    def build(current: str) -> None:
+        if len(current) == n:
+            result.append(current)
+            return
+        build(current + "0")
+        if not current or current[-1] != "1":
+            build(current + "1")
+    build("")
+    return result
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"000\", \"001\", \"010\", \"100\", \"101\"]"
+note = "000, 001, 010, 100 and 101 qualify"
+
+[[examples]]
+input = "n = 2"
+output = "[\"00\", \"01\", \"10\"]"
+note = "11 is the only length-2 string that is ruled out"
+
+[[hints]]
+text = "<p>At each position you may write a 0 or a 1. Which choice is sometimes forbidden?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only the last character you wrote matters when deciding whether a 1 is allowed.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A 0 is always safe to append; a 1 is only safe when the string is empty or does not already end in 1.</p>"
+
+[[approaches]]
+name = "Generate all, then filter"
+description = "<p>Build every one of the 2^n strings and discard those containing 11.</p>"
+time_complexity = "O(2^n * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Backtracking"
+description = "<p>Skip the forbidden extension, so only valid prefixes are ever explored.</p>"
+time_complexity = "O(F(n) * n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Appending 0 is always legal, so this branch has no condition."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 3, what is <code>current</code> the first time <code>result.append(current)</code> is reached?"
+answer = "\"000\", the first complete string."
+
+[[test_cases]]
+input = "3"
+expected_output = "[\"000\", \"001\", \"010\", \"100\", \"101\"]"
+
+[[test_cases]]
+input = "2"
+expected_output = "[\"00\", \"01\", \"10\"]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[\"0\", \"1\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "[\"0000\", \"0001\", \"0010\", \"0100\", \"0101\", \"1000\", \"1001\", \"1010\"]"
+is_hidden = true

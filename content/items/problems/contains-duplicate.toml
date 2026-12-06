@@ -1,0 +1,93 @@
+uid = "problem:contains-duplicate"
+slug = "contains-duplicate"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Contains Duplicate"
+function_name = "contains_duplicate"
+function_signature = "(nums: list[int]) -> bool"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Sets"]
+constraints = ["1 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Given an integer array <code>nums</code>, return <code>True</code> if any value appears at least twice, and <code>False</code> if every element is distinct.</p>"
+starter_code = '''
+def contains_duplicate(nums: list[int]) -> bool:
+    # Return True if any value repeats.
+    pass
+'''
+solution_code = '''
+def contains_duplicate(nums: list[int]) -> bool:
+    seen = set()
+    for value in nums:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False
+'''
+
+[[examples]]
+input = "nums = [1,2,3,1]"
+output = "True"
+note = "1 appears twice."
+
+[[examples]]
+input = "nums = [1,2,3,4]"
+output = "False"
+note = "All elements are distinct."
+
+[[hints]]
+text = "<p>Comparing every pair works but is slow. What could you remember as you scan?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a <code>set</code> of values already seen. Membership tests on a set are O(1).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each value: if it is already in the set, return True; otherwise add it.</p>"
+
+[[approaches]]
+name = "Compare every pair"
+description = "<p>Two nested loops. Simple, but quadratic.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Set of seen values"
+description = "<p>One pass; stop as soon as a value is already in the set.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "A set answers 'have I seen this?' in one step, which is why one pass is enough."
+every_visit = true
+
+[[trace_predictions]]
+line = 5
+question = "Which value triggers this return for [1, 2, 3, 1]?"
+answer = "The last 1: it is already in seen."
+
+[[test_cases]]
+input = "[1, 2, 3, 1]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 3, 3, 4, 3, 2, 4, 2]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[-7, 7, -7]"
+expected_output = "True"
+is_hidden = true

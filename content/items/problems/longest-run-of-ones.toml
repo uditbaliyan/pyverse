@@ -1,0 +1,96 @@
+uid = "problem:longest-run-of-ones"
+slug = "longest-run-of-ones"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Longest Run of Ones"
+difficulty = "medium"
+function_name = "longest_ones"
+function_signature = "(bits: list[int]) -> int"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Builtins", "Running Counter"]
+constraints = ["0 <= len(bits) <= 10^5"]
+description = "<p>The list <code>bits</code> contains only 0s and 1s. Return the length of the longest block of consecutive 1s, or 0 if there are none.</p>"
+starter_code = '''
+def longest_ones(bits: list[int]) -> int:
+    # Count the current streak; reset it on a 0 and remember the largest streak seen.
+    pass
+'''
+solution_code = '''
+def longest_ones(bits: list[int]) -> int:
+    best = 0
+    run = 0
+    for bit in bits:
+        if bit == 1:
+            run += 1
+            best = max(best, run)
+        else:
+            run = 0
+    return best
+'''
+
+[[examples]]
+input = "bits = [1, 1, 0, 1, 1, 1]"
+output = "3"
+note = "The last three 1s form the longest block"
+
+[[hints]]
+text = "<p>What breaks a streak of 1s?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a counter of the current streak and a separate best.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add 1 to <code>run</code> on a 1 and update <code>best</code>; on a 0 reset <code>run</code> to 0.</p>"
+
+[[approaches]]
+name = "Join and split"
+description = "<p>Turn the bits into a string and split on '0'.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Running streak"
+description = "<p>One pass with two counters.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "A zero cuts the streak, so run restarts; best still holds the longest streak seen before the cut."
+
+[[trace_predictions]]
+line = 9
+question = "For [1, 1, 0, 1, 1, 1], what are run and best the first time <code>run = 0</code> is reached?"
+answer = "run = 2 and best = 2."
+
+[[test_cases]]
+input = "[1, 1, 0, 1, 1, 1]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 0, 1, 1, 0, 1]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1]"
+expected_output = "4"
+is_hidden = true

@@ -1,0 +1,98 @@
+uid = "problem:koko-eating-bananas"
+slug = "koko-eating-bananas"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Koko Eating Bananas"
+difficulty = "medium"
+function_name = "min_eating_speed"
+function_signature = "(piles: list[int], h: int) -> int"
+trace_case = 1
+patterns = ["Binary Search"]
+techniques = ["Ceiling Division"]
+constraints = ["1 <= piles.length <= h <= 10^9", "1 <= piles[i] <= 10^9"]
+description = "<p>Koko has piles of bananas: <code>piles[i]</code> bananas in pile <code>i</code>. She eats at a speed of <code>k</code> bananas per hour. Each hour she picks <strong>one</strong> pile and eats up to <code>k</code> bananas from it; if the pile has fewer, she finishes it and waits out the rest of the hour.</p><p>Return the <strong>smallest</strong> integer speed <code>k</code> with which she finishes all piles within <code>h</code> hours.</p>"
+starter_code = '''
+def min_eating_speed(piles: list[int], h: int) -> int:
+    # Return the smallest eating speed that finishes within h hours.
+    pass
+'''
+solution_code = '''
+def min_eating_speed(piles: list[int], h: int) -> int:
+    low, high = 1, max(piles)
+    while low < high:
+        speed = (low + high) // 2
+        hours = 0
+        for pile in piles:
+            hours += (pile + speed - 1) // speed
+        if hours <= h:
+            high = speed
+        else:
+            low = speed + 1
+    return low
+'''
+
+[[examples]]
+input = "piles = [3,6,7,11], h = 8"
+output = "4"
+
+[[examples]]
+input = "piles = [30,11,23,4,20], h = 5"
+output = "30"
+note = "She needs one hour per pile."
+
+[[hints]]
+text = "<p>Trying every speed from 1 upwards works but could take a billion steps.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If a speed is fast enough, every faster speed is too. That makes the <em>answer itself</em> something you can binary search for.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Search speeds between 1 and <code>max(piles)</code>. For a speed, hours needed is the sum of <code>ceil(pile / speed)</code>, written as <code>(pile + speed - 1) // speed</code>.</p>"
+
+[[approaches]]
+name = "Try every speed"
+description = "<p>Increase the speed until the hours fit.</p>"
+time_complexity = "O(max(piles) · n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search on the answer"
+description = "<p>Test the middle speed. If it is fast enough, shrink the upper bound; otherwise raise the lower bound.</p>"
+time_complexity = "O(n log max(piles))"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "If a speed finishes in time, every faster speed does too. That monotonic property is what makes binary search legal here."
+every_visit = true
+
+[[trace_predictions]]
+line = 8
+question = "On the first pass for [3, 6, 7, 11] (speed 6), how many hours does Koko need?"
+answer = "6 (1 + 1 + 2 + 2). That is within 8, so high becomes 6."
+
+[[test_cases]]
+input = "[3, 6, 7, 11], 8"
+expected_output = "4"
+
+[[test_cases]]
+input = "[30, 11, 23, 4, 20], 5"
+expected_output = "30"
+
+[[test_cases]]
+input = "[30, 11, 23, 4, 20], 6"
+expected_output = "23"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[312884470], 312884469"
+expected_output = "2"
+is_hidden = true

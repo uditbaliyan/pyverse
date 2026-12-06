@@ -1,0 +1,91 @@
+uid = "problem:repeated-block-string"
+slug = "repeated-block-string"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Repeated Block String"
+difficulty = "medium"
+function_name = "is_repeated_block"
+function_signature = "(s: str) -> bool"
+trace_case = 2
+patterns = ["Strings"]
+techniques = ["Slicing", "String Repetition"]
+constraints = ["1 <= len(s) <= 10^4"]
+description = "<p>Return <code>True</code> if <code>s</code> can be built by writing some shorter block of characters two or more times in a row, and <code>False</code> otherwise.</p><p>For example <code>\"abab\"</code> is the block <code>\"ab\"</code> twice. A single character has no shorter block, so the answer is <code>False</code>.</p>"
+starter_code = '''
+def is_repeated_block(s: str) -> bool:
+    # Try each block length that divides len(s) and check whether repeating that prefix rebuilds s.
+    pass
+'''
+solution_code = '''
+def is_repeated_block(s: str) -> bool:
+    n = len(s)
+    for size in range(1, n // 2 + 1):
+        if n % size == 0 and s[:size] * (n // size) == s:
+            return True
+    return False
+'''
+
+[[examples]]
+input = "s = \"abab\""
+output = "True"
+note = "The block 'ab' repeated twice"
+
+[[hints]]
+text = "<p>A repeated block must fit into the string a whole number of times. Which lengths allow that?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only block lengths up to n // 2 that divide n can work. Compare the repeated prefix with s.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>s[:size] * (n // size) == s</code> for any size where <code>n % size == 0</code>."
+
+[[approaches]]
+name = "Try every block length"
+description = "<p>Rebuild the string from each possible prefix.</p>"
+time_complexity = "O(n * d(n))"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[approaches]]
+name = "Search in the doubled string"
+description = "<p>s is repeated exactly when it appears inside <code>(s + s)[1:-1]</code>.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[trace_notes]]
+line = 4
+note = "Only block sizes that divide the length can tile the string; checking n % size first skips the string building for every other size."
+
+[[trace_predictions]]
+line = 5
+question = "For \"xyzxyz\", what is size when <code>return True</code> is reached?"
+answer = "3 (the block is 'xyz')."
+
+[[test_cases]]
+input = "\"abab\""
+expected_output = "True"
+
+[[test_cases]]
+input = "\"xyzxyz\""
+expected_output = "True"
+
+[[test_cases]]
+input = "\"abcab\""
+expected_output = "False"
+
+[[test_cases]]
+input = "\"a\""
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "\"aaaa\""
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abaababaab\""
+expected_output = "True"
+is_hidden = true

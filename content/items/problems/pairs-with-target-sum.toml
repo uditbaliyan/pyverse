@@ -1,0 +1,104 @@
+uid = "problem:pairs-with-target-sum"
+slug = "pairs-with-target-sum"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Pairs with a Target Sum"
+difficulty = "medium"
+function_name = "find_pairs"
+function_signature = "(nums: list[int], target: int) -> list[list[int]]"
+comparator = "custom"
+custom_comparator_code = '''
+def compare(actual, expected):
+    norm = lambda pairs: sorted(tuple(sorted(p)) for p in pairs)
+    try:
+        return norm(actual) == norm(expected)
+    except TypeError:
+        return False
+'''
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["List Comprehension", "Sets"]
+constraints = ["0 <= len(nums) <= 10^4", "-10^6 <= nums[i], target <= 10^6"]
+description = "<p>Find every distinct pair of values <code>[a, b]</code> with <code>a <= b</code> and <code>a + b == target</code>, where the two values come from two different positions in <code>nums</code>.</p><p>List each value pair once, even if it can be formed several ways, sorted in ascending order. Order inside the result does not matter to the grader.</p>"
+starter_code = '''
+def find_pairs(nums: list[int], target: int) -> list[list[int]]:
+    # Remember the values you have seen; for each x look for target - x among them.
+    pass
+'''
+solution_code = '''
+def find_pairs(nums: list[int], target: int) -> list[list[int]]:
+    seen = set()
+    found = set()
+    for x in nums:
+        need = target - x
+        if need in seen:
+            found.add((min(x, need), max(x, need)))
+        seen.add(x)
+    return [list(pair) for pair in sorted(found)]
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5], target = 5"
+output = "[[1, 4], [2, 3]]"
+note = "[1, 4] and [2, 3] both add to 5"
+
+[[hints]]
+text = "<p>For a given x, which single value would complete the pair?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a set of values already seen; test whether <code>target - x</code> is in it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check the set before adding x, and store pairs as <code>(min, max)</code> tuples in a set so repeats collapse.</p>"
+
+[[approaches]]
+name = "Check every pair"
+description = "<p>Two nested loops over positions i < j.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Seen set"
+description = "<p>One pass; a set answers 'have I seen the complement?' in O(1).</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Checking before adding x means x cannot pair with itself; a pair needs two different positions."
+
+[[trace_predictions]]
+line = 7
+question = "For nums = [1, 2, 3, 4, 5] and target 5, what are x and need the first time <code>found.add(...)</code> is reached?"
+answer = "x = 3 and need = 2 (2 was seen earlier)."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 5"
+expected_output = "[[1, 4], [2, 3]]"
+
+[[test_cases]]
+input = "[3, 3, 3, 6], 6"
+expected_output = "[[3, 3]]"
+
+[[test_cases]]
+input = "[], 5"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], 4"
+expected_output = "[[2, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 1, 0, 2, -2], 0"
+expected_output = "[[-2, 2], [-1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 10"
+expected_output = "[]"
+is_hidden = true

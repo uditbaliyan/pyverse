@@ -1,0 +1,89 @@
+uid = "problem:linear-search"
+slug = "linear-search"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Linear Search"
+function_name = "linear_search"
+function_signature = "(nums: list[int], target: int) -> int"
+trace_case = 1
+patterns = ["Arrays", "Searching"]
+techniques = ["Early Return", "Iteration"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i], target <= 10^9"]
+description = "<p>Return the index of the <strong>first</strong> occurrence of <code>target</code> in <code>nums</code>, or <code>-1</code> if it does not appear.</p><p>Check the elements one by one from the left; do not use <code>list.index</code>.</p>"
+starter_code = '''
+def linear_search(nums: list[int], target: int) -> int:
+    # Loop over the indices; return the first index whose value equals target, else -1.
+    pass
+'''
+solution_code = '''
+def linear_search(nums: list[int], target: int) -> int:
+    for i in range(len(nums)):
+        if nums[i] == target:
+            return i
+    return -1
+'''
+
+[[examples]]
+input = "nums = [4, 8, 15, 16, 23, 42], target = 23"
+output = "4"
+note = "23 is at index 4"
+
+[[examples]]
+input = "nums = [1, 2, 3], target = 9"
+output = "-1"
+note = "9 never appears"
+
+[[hints]]
+text = "<p>What must you do if the list is empty?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compare each element with the target, starting at index 0.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return as soon as you find a match; only return -1 after the loop has checked every element.</p>"
+
+[[approaches]]
+name = "Scan from the left"
+description = "<p>Check every element until a match.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 3
+note = "Returning inside the loop is what guarantees the FIRST match is reported."
+
+[[trace_predictions]]
+line = 3
+question = "For the first example, what is <code>i</code> the third time this line is reached?"
+answer = "2: the indices go 0, 1, 2."
+
+[[test_cases]]
+input = "[4, 8, 15, 16, 23, 42], 23"
+expected_output = "4"
+
+[[test_cases]]
+input = "[1, 2, 3], 9"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[], 1"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], 7"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 4, 1, 5], 1"
+expected_output = "1"
+is_hidden = true

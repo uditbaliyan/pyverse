@@ -1,0 +1,109 @@
+uid = "problem:next-permutation"
+slug = "next-permutation"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Next Permutation"
+difficulty = "medium"
+function_name = "next_permutation"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Two Pointers"]
+techniques = ["Pivot Search", "Reversal", "Swap"]
+constraints = ["1 <= len(nums) <= 100", "0 <= nums[i] <= 100"]
+description = "<p>Return the permutation of <code>nums</code> that comes right after it in dictionary order. If <code>nums</code> is already the largest arrangement, return the smallest one (ascending order).</p><p>Do not modify the input list. Values may repeat.</p>"
+starter_code = '''
+def next_permutation(nums: list[int]) -> list[int]:
+    # Find the rightmost i with arr[i] < arr[i + 1], swap it with the smallest larger value on its right, then reverse the tail.
+    pass
+'''
+solution_code = '''
+def next_permutation(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    n = len(arr)
+    i = n - 2
+    while i >= 0 and arr[i] >= arr[i + 1]:
+        i -= 1
+    if i >= 0:
+        j = n - 1
+        while arr[j] <= arr[i]:
+            j -= 1
+        arr[i], arr[j] = arr[j], arr[i]
+    arr[i + 1:] = reversed(arr[i + 1:])
+    return arr
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3]"
+output = "[1, 3, 2]"
+note = "the next arrangement in dictionary order"
+
+[[examples]]
+input = "nums = [3, 2, 1]"
+output = "[1, 2, 3]"
+note = "the largest wraps to the smallest"
+
+[[hints]]
+text = "<p>The longest non-increasing suffix cannot be made larger by rearranging only itself.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Find the pivot just left of that suffix, swap it with the smallest suffix value that is larger than it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The suffix is still non-increasing after the swap; reversing it gives its smallest arrangement. If there is no pivot, the reverse alone wraps to ascending.</p>"
+
+[[approaches]]
+name = "Generate all permutations"
+description = "<p>Sort every permutation and find the next one.</p>"
+time_complexity = "O(n! * n)"
+space_complexity = "O(n!)"
+
+[[approaches]]
+name = "Pivot, swap, reverse"
+description = "<p>Standard next-permutation algorithm.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) beyond the copy"
+is_optimal = true
+
+[[trace_notes]]
+line = 12
+note = "When no pivot exists (i = -1) this line reverses the whole list, which is the wrap-around case."
+
+[[trace_predictions]]
+line = 8
+question = "For [2, 1, 5, 4, 3, 0, 0], what is <code>i</code> when this line is reached?"
+answer = "1: the pivot is the value 1."
+
+[[test_cases]]
+input = "[2, 1, 5, 4, 3, 0, 0]"
+expected_output = "[2, 3, 0, 0, 1, 4, 5]"
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 3, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 5]"
+expected_output = "[1, 5, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 2]"
+expected_output = "[2, 1, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 4, 7, 5, 3, 2]"
+expected_output = "[5, 5, 2, 3, 4, 7]"
+is_hidden = true

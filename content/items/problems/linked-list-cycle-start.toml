@@ -1,0 +1,104 @@
+uid = "problem:linked-list-cycle-start"
+slug = "linked-list-cycle-start"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Find Where the Cycle Starts"
+difficulty = "medium"
+function_name = "cycle_start"
+function_signature = "(nxt: list[int]) -> int"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Fast And Slow Pointers"]
+constraints = ["1 <= len(nxt) <= 1000", "-1 <= nxt[i] < len(nxt)"]
+description = "<p>A linked list is described by a list <code>nxt</code> where <code>nxt[i]</code> is the index of the node that follows node <code>i</code>, or <code>-1</code> if node <code>i</code> is the last node. The list starts at node 0.</p><p>If following the links from node 0 leads into a loop, return the index of the first node of that loop (the first node reached twice). If there is no loop, return <code>-1</code>.</p>"
+starter_code = '''
+def cycle_start(nxt: list[int]) -> int:
+    # Find the meeting point with a slow and a fast pointer, then walk one pointer from node 0 and one from the meeting point, one step each, until they meet.
+    pass
+'''
+solution_code = '''
+def cycle_start(nxt: list[int]) -> int:
+    slow = 0
+    fast = 0
+    while fast != -1 and nxt[fast] != -1:
+        slow = nxt[slow]
+        fast = nxt[nxt[fast]]
+        if slow == fast:
+            finger = 0
+            while finger != slow:
+                finger = nxt[finger]
+                slow = nxt[slow]
+            return finger
+    return -1
+'''
+
+[[examples]]
+input = "nxt = [1, 2, 3, 4, 2]"
+output = "2"
+note = "The loop 2 -> 3 -> 4 -> 2 starts at node 2"
+
+[[examples]]
+input = "nxt = [1, 2, 3, -1]"
+output = "-1"
+note = "No loop"
+
+[[hints]]
+text = "<p>First detect that a loop exists. Once the two pointers have met, what do you know about where they are?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The distance from node 0 to the loop start equals the distance from the meeting point forward to the loop start, modulo the loop length.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start a second pointer at node 0 and move it together with the meeting-point pointer, one link at a time; where they meet is the start.</p>"
+
+[[approaches]]
+name = "Visited set"
+description = "<p>Walk from node 0 and return the first node seen twice.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Floyd's second phase"
+description = "<p>After the pointers meet, restart one from node 0; they meet at the loop start.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "Moving both pointers one link at a time makes them meet exactly at the first node of the loop."
+
+[[trace_predictions]]
+line = 10
+question = "For nxt = [1, 2, 3, 4, 2], what are <code>finger</code> and <code>slow</code> the first time <code>finger = nxt[finger]</code> is reached?"
+answer = "finger = 0 and slow = 3; slow is where the first phase met."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 2]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 2, 3, -1]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 3]"
+expected_output = "3"
+is_hidden = true

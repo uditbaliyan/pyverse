@@ -1,0 +1,91 @@
+uid = "problem:fizz-buzz"
+slug = "fizz-buzz"
+subject = "python-basics/warm-up"
+topic = "practice/syntax/warm-up"
+title = "Fizz Buzz"
+function_name = "fizz_buzz"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Modulo", "String Formatting"]
+constraints = ["1 <= n <= 10^4"]
+description = "<p>Return a list of strings for the numbers <code>1</code> to <code>n</code>:</p><ul><li><code>\"FizzBuzz\"</code> if the number is a multiple of both 3 and 5</li><li><code>\"Fizz\"</code> if it is a multiple of 3</li><li><code>\"Buzz\"</code> if it is a multiple of 5</li><li>otherwise the number itself, as a string</li></ul>"
+starter_code = '''
+def fizz_buzz(n: int) -> list[str]:
+    # Build and return the list for 1..n.
+    pass
+'''
+solution_code = '''
+def fizz_buzz(n: int) -> list[str]:
+    result = []
+    for number in range(1, n + 1):
+        if number % 15 == 0:
+            result.append("FizzBuzz")
+        elif number % 3 == 0:
+            result.append("Fizz")
+        elif number % 5 == 0:
+            result.append("Buzz")
+        else:
+            result.append(str(number))
+    return result
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]"
+note = "3 is Fizz, 5 is Buzz."
+
+[[hints]]
+text = "<p>A number can match more than one rule. What should happen to 15?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Loop over <code>range(1, n + 1)</code> and test the most specific rule first.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check <code>number % 15 == 0</code> before the 3 and 5 checks, then fall back to <code>str(number)</code>.</p>"
+
+[[approaches]]
+name = "Test 15 first"
+description = "<p>One loop with an if/elif chain. The multiple-of-15 test must come first.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[approaches]]
+name = "Build the word, then fall back"
+description = "<p>Start with an empty string, add 'Fizz' for 3 and 'Buzz' for 5, and use the number when the string stayed empty.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[trace_notes]]
+line = 4
+note = "Check 15 first. A multiple of 15 is also a multiple of 3 and of 5, so any later position would catch it too early."
+
+[[trace_notes]]
+line = 11
+note = "Everything that matched no rule is just the number, as a string."
+
+[[trace_predictions]]
+line = 7
+question = "For n = 5, which number is being handled when this line runs?"
+answer = "3"
+
+[[test_cases]]
+input = "5"
+expected_output = "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]"
+
+[[test_cases]]
+input = "3"
+expected_output = "[\"1\", \"2\", \"Fizz\"]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[\"1\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "15"
+expected_output = "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\", \"7\", \"8\", \"Fizz\", \"Buzz\", \"11\", \"Fizz\", \"13\", \"14\", \"FizzBuzz\"]"
+is_hidden = true

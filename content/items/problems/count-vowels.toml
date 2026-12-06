@@ -1,0 +1,96 @@
+uid = "problem:count-vowels"
+slug = "count-vowels"
+subject = "python-basics/warm-up"
+topic = "practice/syntax/warm-up"
+title = "Count Vowels"
+function_name = "count_vowels"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "Sets"]
+constraints = ["0 <= len(s) <= 10^5", "s may contain spaces and punctuation."]
+description = "<p>Return how many vowels (<code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>) appear in the string <code>s</code>.</p><p>Upper and lower case count the same. <code>y</code> is not a vowel.</p>"
+starter_code = '''
+def count_vowels(s: str) -> int:
+    # Count the vowels in s, ignoring case.
+    pass
+'''
+solution_code = '''
+def count_vowels(s: str) -> int:
+    vowels = set("aeiou")
+    count = 0
+    for char in s.lower():
+        if char in vowels:
+            count += 1
+    return count
+'''
+
+[[examples]]
+input = "s = \"hello\""
+output = "2"
+note = "e and o."
+
+[[examples]]
+input = "s = \"Python is fun\""
+output = "3"
+note = "o, i and u."
+
+[[hints]]
+text = "<p>Which characters should be ignored? Which should be counted?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Turn the string to lower case once, then test each character against the five vowels.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the vowels in a <code>set</code> and add 1 to a counter whenever <code>char in vowels</code>.</p>"
+
+[[approaches]]
+name = "Loop with a counter"
+description = "<p>Lower-case the string and add 1 for every character in a set of vowels.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[approaches]]
+name = "Generator and sum"
+description = "<code>sum(char in vowels for char in s.lower())</code> does the same thing in one line."
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[trace_notes]]
+line = 4
+note = "lower() runs once, before the loop, so 'A' and 'a' are treated the same."
+
+[[trace_notes]]
+line = 5
+note = "A set answers 'is this one of the vowels?' in one step."
+
+[[trace_predictions]]
+line = 7
+question = "How many times did the counter line run for \"hello\"?"
+answer = "2 (the e and the o)"
+
+[[test_cases]]
+input = "\"hello\""
+expected_output = "2"
+
+[[test_cases]]
+input = "\"Python is fun\""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"rhythm\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"AEIOU\""
+expected_output = "5"
+is_hidden = true

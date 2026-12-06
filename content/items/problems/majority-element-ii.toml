@@ -1,0 +1,117 @@
+uid = "problem:majority-element-ii"
+slug = "majority-element-ii"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Majority Element II"
+difficulty = "hard"
+function_name = "majority_element_ii"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 2
+patterns = ["Arrays", "Voting"]
+techniques = ["Boyer-Moore Voting", "Two Pass Verification"]
+constraints = ["0 <= len(nums) <= 5 * 10^4", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return all values that appear <strong>more than</strong> <code>len(nums) / 3</code> times in <code>nums</code>, sorted in ascending order. There are never more than two such values.</p><p>Aim for O(n) time and O(1) extra space with the extended Boyer-Moore voting idea, rather than counting every value in a dictionary.</p>"
+starter_code = '''
+def majority_element_ii(nums: list[int]) -> list[int]:
+    # Keep two candidates with counters, then verify each candidate by counting it.
+    pass
+'''
+solution_code = '''
+def majority_element_ii(nums: list[int]) -> list[int]:
+    cand1 = cand2 = None
+    cnt1 = cnt2 = 0
+    for x in nums:
+        if x == cand1:
+            cnt1 += 1
+        elif x == cand2:
+            cnt2 += 1
+        elif cnt1 == 0:
+            cand1, cnt1 = x, 1
+        elif cnt2 == 0:
+            cand2, cnt2 = x, 1
+        else:
+            cnt1 -= 1
+            cnt2 -= 1
+    threshold = len(nums) // 3
+    result = []
+    for cand in (cand1, cand2):
+        if cand is not None and nums.count(cand) > threshold:
+            result.append(cand)
+    return sorted(result)
+'''
+
+[[examples]]
+input = "nums = [3, 2, 3]"
+output = "[3]"
+note = "3 appears twice, more than 3 / 3 = 1"
+
+[[examples]]
+input = "nums = [1, 1, 1, 3, 3, 2, 2, 2]"
+output = "[1, 2]"
+note = "1 and 2 appear 3 times each, more than 8 / 3"
+
+[[hints]]
+text = "<p>How many values can exceed a third of the list? Think about what that says about how many candidates you need.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Track two candidates. A value that matches neither candidate cancels one vote from each.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The candidates are only possible answers: count each one at the end to confirm it really exceeds the threshold.</p>"
+
+[[approaches]]
+name = "Hash map count"
+description = "<p>Count every value with a dictionary.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Extended Boyer-Moore"
+description = "<p>Two candidates, then verify.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 14
+note = "Decrementing both counters cancels three different values at once, which is why anything above n/3 survives."
+
+[[trace_predictions]]
+line = 16
+question = "For [1, 1, 1, 3, 3, 2, 2, 2], what are <code>cand1</code> and <code>cand2</code> when this line is reached?"
+answer = "cand1 = 1 and cand2 = 2."
+
+[[test_cases]]
+input = "[3, 2, 3]"
+expected_output = "[3]"
+
+[[test_cases]]
+input = "[1, 1, 1, 3, 3, 2, 2, 2]"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 9, 9, 3, 2, 9, 3]"
+expected_output = "[2, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true

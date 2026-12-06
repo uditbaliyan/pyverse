@@ -1,0 +1,95 @@
+uid = "problem:celebrity-problem"
+slug = "celebrity-problem"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Celebrity Problem"
+difficulty = "medium"
+function_name = "find_celebrity"
+function_signature = "(knows: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Elimination", "Stack"]
+techniques = ["Candidate Elimination", "Two Pass Verification"]
+constraints = ["1 <= n <= 1000", "knows[i][i] == 0", "knows[i][j] is 0 or 1"]
+description = "<p>At a party of <code>n</code> people, <code>knows[i][j] == 1</code> means person <code>i</code> knows person <code>j</code> (the relation is not necessarily symmetric).</p><p>A celebrity is known by everyone else and knows nobody. Return the celebrity's index, or <code>-1</code> if there is none.</p>"
+starter_code = '''
+def find_celebrity(knows: list[list[int]]) -> int:
+    # Eliminate candidates in one pass: if the candidate knows i, the candidate is out; then verify the survivor.
+    pass
+'''
+solution_code = '''
+def find_celebrity(knows: list[list[int]]) -> int:
+    n = len(knows)
+    candidate = 0
+    for i in range(1, n):
+        if knows[candidate][i] == 1:
+            candidate = i
+    for i in range(n):
+        if i != candidate and (knows[candidate][i] == 1 or knows[i][candidate] == 0):
+            return -1
+    return candidate
+'''
+
+[[examples]]
+input = "knows = [[0, 1, 0], [0, 0, 0], [0, 1, 0]]"
+output = "1"
+note = "Persons 0 and 2 know person 1, who knows nobody"
+
+[[hints]]
+text = "<p>Pick two people a and b and ask whether a knows b. Whatever the answer, one of them can no longer be the celebrity. Which one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If a knows b, a is not a celebrity; if a does not know b, b is not one. So one question removes one candidate.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After eliminating down to a single candidate, check that nobody the candidate knows is left and everyone knows the candidate.</p>"
+
+[[approaches]]
+name = "Check every person"
+description = "<p>For each person verify the full row and column.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Eliminate, then verify"
+description = "<p>n - 1 questions leave one candidate; 2(n - 1) more confirm it.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "If the candidate knows i, the candidate cannot be the celebrity, but i still might be."
+
+[[trace_predictions]]
+line = 7
+question = "For [[0, 1, 0], [0, 0, 0], [0, 1, 0]], what is candidate the first time this line is reached?"
+answer = "1: person 0 knows person 1, so 0 is ruled out."
+
+[[test_cases]]
+input = "[[0, 1, 0], [0, 0, 0], [0, 1, 0]]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[[0, 1], [1, 0]]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[[0, 0], [1, 0]]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 1], [0, 0, 1], [0, 0, 0]]"
+expected_output = "2"
+is_hidden = true

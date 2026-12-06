@@ -1,0 +1,90 @@
+uid = "problem:character-frequency"
+slug = "character-frequency"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Character Frequency"
+function_name = "char_frequency"
+function_signature = "(s: str) -> dict[str, int]"
+trace_case = 1
+patterns = ["Hash Map"]
+techniques = ["Dict Counting"]
+constraints = ["0 <= len(s) <= 10^5"]
+description = "<p>Return a dictionary that maps each character of <code>s</code> to the number of times it occurs. Case matters and spaces count as characters. Key order does not matter.</p>"
+starter_code = '''
+def char_frequency(s: str) -> dict[str, int]:
+    # Walk through the string and bump a counter in a dictionary for each character.
+    pass
+'''
+solution_code = '''
+def char_frequency(s: str) -> dict[str, int]:
+    counts = {}
+    for ch in s:
+        counts[ch] = counts.get(ch, 0) + 1
+    return counts
+'''
+
+[[examples]]
+input = "s = \"hello\""
+output = "{'h': 1, 'e': 1, 'l': 2, 'o': 1}"
+note = "'l' occurs twice, the others once"
+
+[[hints]]
+text = "<p>A dictionary can hold one counter per character. What if the character has not been seen yet?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<code>counts.get(ch, 0)</code> returns 0 when ch is missing."
+
+[[hints]]
+tier = "solution"
+text = "<code>counts[ch] = counts.get(ch, 0) + 1</code> for each character."
+
+[[approaches]]
+name = "collections.Counter"
+description = "<code>dict(Counter(s))</code> does it in one call."
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Counting with dict.get"
+description = "<p>One pass, one dictionary update per character.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "get(ch, 0) supplies 0 the first time a character appears, so no separate 'is it in the dictionary yet' branch is needed."
+
+[[trace_predictions]]
+line = 4
+question = "For \"hello\", what is counts['l'] on the fourth arrival at <code>counts[ch] = ...</code> (the second 'l'), before the line runs?"
+answer = "1."
+
+[[test_cases]]
+input = "\"hello\""
+expected_output = "{'h': 1, 'e': 1, 'l': 2, 'o': 1}"
+
+[[test_cases]]
+input = "\"banana\""
+expected_output = "{'b': 1, 'a': 3, 'n': 2}"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "\"aaa\""
+expected_output = "{'a': 3}"
+is_hidden = true
+
+[[test_cases]]
+input = "\"a b a\""
+expected_output = "{'a': 2, ' ': 2, 'b': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "\"Aa\""
+expected_output = "{'A': 1, 'a': 1}"
+is_hidden = true

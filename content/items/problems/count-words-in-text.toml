@@ -1,0 +1,93 @@
+uid = "problem:count-words-in-text"
+slug = "count-words-in-text"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Count Words in Text"
+function_name = "count_words"
+function_signature = "(text: str) -> int"
+trace_case = 1
+patterns = ["Strings"]
+techniques = ["State Flag", "String Methods"]
+constraints = ["0 <= len(text) <= 10^5"]
+description = "<p>Return how many words <code>text</code> contains. A word is a maximal run of non-whitespace characters, so extra spaces, tabs and newlines never create extra words.</p>"
+starter_code = '''
+def count_words(text: str) -> int:
+    # Count each place where a word starts: a non-space right after a space (or at the start).
+    pass
+'''
+solution_code = '''
+def count_words(text: str) -> int:
+    count = 0
+    in_word = False
+    for ch in text:
+        if not ch.isspace() and not in_word:
+            count += 1
+        in_word = not ch.isspace()
+    return count
+'''
+
+[[examples]]
+input = "text = \"Hello world\""
+output = "2"
+note = "Two words"
+
+[[hints]]
+text = "<p>What distinguishes the first letter of a word from the others?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A word starts where a non-space follows a space or the start. Remember whether the previous character was inside a word.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add 1 when <code>not ch.isspace() and not in_word</code>, then update <code>in_word</code>.</p>"
+
+[[approaches]]
+name = "split()"
+description = "<code>len(text.split())</code> does the job in one call."
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Count word starts"
+description = "<p>One pass with a flag; no list is built.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "A word starts exactly where a non-space follows a space (or the start); in_word remembers what the previous character was."
+
+[[trace_predictions]]
+line = 6
+question = "For \"Hello world\", which character is ch the second time <code>count += 1</code> is reached?"
+answer = "'w', the first letter of 'world'."
+
+[[test_cases]]
+input = "\"Hello world\""
+expected_output = "2"
+
+[[test_cases]]
+input = "\"  many   spaces here \""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"   \""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"one\""
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "\"a\\tb\\nc\""
+expected_output = "3"
+is_hidden = true

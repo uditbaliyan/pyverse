@@ -1,0 +1,90 @@
+uid = "problem:inverted-letter-triangle"
+slug = "inverted-letter-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Inverted Letter Triangle"
+difficulty = "medium"
+function_name = "inverted_letter_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Character Codes", "String Repetition"]
+constraints = ["1 <= n <= 26"]
+description = '''
+<p>Build an upside-down right-aligned triangle of letters. The first row is the n-th letter repeated <code>n</code> times. Every row after it uses the previous letter of the alphabet, one fewer copy, and one more leading space. The last row is a single <code>A</code>.</p><pre>CCC
+ BB
+  A</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def inverted_letter_triangle(n: int) -> list[str]:
+    # Row r uses the letter n - 1 - r places after A.
+    pass
+'''
+solution_code = '''
+def inverted_letter_triangle(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        letter = chr(ord("A") + n - 1 - row)
+        rows.append(" " * row + letter * (n - row))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"CCC\", \" BB\", \"  A\"]"
+note = "CCC, then BB, then A."
+
+[[hints]]
+text = "<p>Row 0 uses the n-th letter, the last row uses A. The letter index goes down as the row goes up.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The letter for row r is <code>n - 1 - r</code> steps after A; the copies are <code>n - r</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>chr(ord(\"A\") + n - 1 - row)</code> for the letter, <code>\" \" * row + letter * (n - row)</code> for the row."
+
+[[approaches]]
+name = "Build then reverse"
+description = "<p>Build the letter triangle and reverse the list, then fix the indentation.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Direct formula"
+description = "<p>Compute letter, spaces and copies from the row index.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "The letter walks backwards through the alphabet while the row index walks forwards, hence n - 1 - row."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 3, when row is 1 and this line is reached, what is letter?"
+answer = "\"B\""
+
+[[test_cases]]
+input = "3"
+expected_output = "['CCC', ' BB', '  A']"
+
+[[test_cases]]
+input = "5"
+expected_output = "['EEEEE', ' DDDD', '  CCC', '   BB', '    A']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['BB', ' A']"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "['JJJJJJJJJJ', ' IIIIIIIII', '  HHHHHHHH', '   GGGGGGG', '    FFFFFF', '     EEEEE', '      DDDD', '       CCC', '        BB', '         A']"
+is_hidden = true

@@ -1,0 +1,103 @@
+uid = "problem:fruit-into-baskets"
+slug = "fruit-into-baskets"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Fruit Into Baskets"
+difficulty = "medium"
+function_name = "total_fruit"
+function_signature = "(fruits: list[int]) -> int"
+trace_case = 3
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dictionary Counting", "Shrinking Window"]
+constraints = ["1 <= len(fruits) <= 10^5", "0 <= fruits[i] < len(fruits)"]
+description = "<p>Trees stand in a row and <code>fruits[i]</code> is the kind of fruit on tree <code>i</code>. You carry two baskets, each holding a single kind of fruit without a size limit.</p><p>Pick one fruit from each tree while walking right from any starting tree, and stop as soon as a tree's fruit fits neither basket. Return the largest number of fruits you can collect.</p>"
+starter_code = '''
+def total_fruit(fruits: list[int]) -> int:
+    # Find the longest stretch containing at most two different values.
+    pass
+'''
+solution_code = '''
+def total_fruit(fruits: list[int]) -> int:
+    counts = {}
+    left = 0
+    best = 0
+    for right, fruit in enumerate(fruits):
+        counts[fruit] = counts.get(fruit, 0) + 1
+        while len(counts) > 2:
+            counts[fruits[left]] -= 1
+            if counts[fruits[left]] == 0:
+                del counts[fruits[left]]
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "fruits = [1, 2, 3, 2, 2]"
+output = "4"
+note = "Start at index 1 and pick 2, 3, 2, 2"
+
+[[hints]]
+text = "<p>Rephrase the story: what is the longest contiguous part of the array with at most two distinct values?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a dictionary of counts for the values inside the window.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>While the dictionary has more than two keys, shrink from the left, deleting a key when its count reaches zero.</p>"
+
+[[approaches]]
+name = "Check every start"
+description = "<p>From each start, walk right until a third kind appears.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Window with a count map"
+description = "<p>Slide a window that keeps at most two kinds.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "Deleting the key at zero keeps len(counts) equal to the number of distinct kinds inside the window."
+
+[[trace_predictions]]
+line = 8
+question = "For [1, 2, 3, 2, 2], what is counts the first time this line is reached?"
+answer = "{1: 1, 2: 1, 3: 1}, three kinds, so the window must shrink."
+
+[[test_cases]]
+input = "[1, 2, 1]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[0, 1, 2, 2]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 2, 3, 2, 2]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[3, 3, 3, 1, 2, 1, 1, 2, 3, 3, 4]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "2"
+is_hidden = true

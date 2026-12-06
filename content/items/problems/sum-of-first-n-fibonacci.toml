@@ -1,0 +1,87 @@
+uid = "problem:sum-of-first-n-fibonacci"
+slug = "sum-of-first-n-fibonacci"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Sum of the First N Fibonacci Numbers"
+difficulty = "medium"
+function_name = "sum_first_fibonacci"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Accumulator", "Tuple Unpacking"]
+constraints = ["0 <= n <= 90"]
+description = "<p>The Fibonacci sequence here starts <code>1, 1, 2, 3, 5, 8, ...</code> (each term is the sum of the two before it). Return the sum of the first <code>n</code> terms; for <code>n = 0</code> return 0.</p>"
+starter_code = '''
+def sum_first_fibonacci(n: int) -> int:
+    # Generate the terms with two running values and add each one to a total.
+    pass
+'''
+solution_code = '''
+def sum_first_fibonacci(n: int) -> int:
+    total = 0
+    a, b = 1, 1
+    for _ in range(n):
+        total += a
+        a, b = b, a + b
+    return total
+'''
+
+[[examples]]
+input = "n = 5"
+output = "12"
+note = "1 + 1 + 2 + 3 + 5"
+
+[[hints]]
+text = "<p>You only ever need the last two Fibonacci numbers.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a and b; add a to the total, then slide the pair forward.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>a, b = b, a + b</code> after <code>total += a</code>."
+
+[[approaches]]
+name = "Two running values"
+description = "<p>Generate each term once and add it.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "The right side uses the old a and b, so one tuple assignment advances the pair without a temporary variable."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 5, what are a and total the fourth time <code>total += a</code> is reached?"
+answer = "a = 3 and total = 4 (1 + 1 + 2)."
+
+[[test_cases]]
+input = "5"
+expected_output = "12"
+
+[[test_cases]]
+input = "8"
+expected_output = "54"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "2178308"
+is_hidden = true

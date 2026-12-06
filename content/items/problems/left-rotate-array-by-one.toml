@@ -1,0 +1,88 @@
+uid = "problem:left-rotate-array-by-one"
+slug = "left-rotate-array-by-one"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Left Rotate Array by One"
+function_name = "rotate_left_by_one"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["Index Arithmetic", "Iteration"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list where every element of <code>nums</code> has moved one place to the left and the first element has wrapped around to the end.</p><p>For an empty list, return an empty list.</p>"
+starter_code = '''
+def rotate_left_by_one(nums: list[int]) -> list[int]:
+    # Shift each element one step left into a copy, then put the first element in the last slot.
+    pass
+'''
+solution_code = '''
+def rotate_left_by_one(nums: list[int]) -> list[int]:
+    n = len(nums)
+    rotated = list(nums)
+    for i in range(1, n):
+        rotated[i - 1] = nums[i]
+    if n:
+        rotated[n - 1] = nums[0]
+    return rotated
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5]"
+output = "[2, 3, 4, 5, 1]"
+note = "the 1 wraps to the end"
+
+[[hints]]
+text = "<p>Where does the element at index i end up?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Element i moves to index i - 1, except index 0, which moves to the last index.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Guard the wrap-around write so an empty list does not crash.</p>"
+
+[[approaches]]
+name = "Slicing"
+description = "<code>nums[1:] + nums[:1]</code>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Shift into a copy"
+description = "<p>Move each element left, then place the first at the end.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "The saved first element is read from the original list, so the shifting loop cannot overwrite it."
+
+[[trace_predictions]]
+line = 6
+question = "For [1, 2, 3, 4, 5], what is <code>rotated</code> when this line is reached?"
+answer = "[2, 3, 4, 5, 5]: the shifts are done but the last slot still holds the old 5."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "[2, 3, 4, 5, 1]"
+
+[[test_cases]]
+input = "[9, 8]"
+expected_output = "[8, 9]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4]"
+expected_output = "[4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 2]"
+expected_output = "[1, 2, 1]"
+is_hidden = true

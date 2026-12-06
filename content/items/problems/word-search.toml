@@ -1,0 +1,109 @@
+uid = "problem:word-search"
+slug = "word-search"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Word Search"
+difficulty = "medium"
+function_name = "word_search"
+function_signature = "(board: list[list[str]], word: str) -> bool"
+trace_case = 3
+patterns = ["Matrix", "Recursion"]
+techniques = ["Backtracking", "Grid Neighbours", "Set"]
+constraints = ["1 <= rows, cols <= 6", "1 <= len(word) <= 15", "Letters are uppercase or lowercase English letters"]
+description = "<code>board</code> is a grid of single letters. Return <code>True</code> if <code>word</code> can be traced by moving between horizontally or vertically adjacent cells, never using the same cell twice in one path.<p>A path may start from any cell.</p>"
+starter_code = '''
+def word_search(board: list[list[str]], word: str) -> bool:
+    # Start a depth-first search from every cell, marking cells as visited while they are on the current path.
+    pass
+'''
+solution_code = '''
+def word_search(board: list[list[str]], word: str) -> bool:
+    rows, cols = len(board), len(board[0])
+    visited = set()
+    def walk(r: int, c: int, i: int) -> bool:
+        if i == len(word):
+            return True
+        if r < 0 or r >= rows or c < 0 or c >= cols:
+            return False
+        if (r, c) in visited or board[r][c] != word[i]:
+            return False
+        visited.add((r, c))
+        found = walk(r + 1, c, i + 1) or walk(r - 1, c, i + 1) or walk(r, c + 1, i + 1) or walk(r, c - 1, i + 1)
+        visited.remove((r, c))
+        return found
+    for r in range(rows):
+        for c in range(cols):
+            if walk(r, c, 0):
+                return True
+    return False
+'''
+
+[[examples]]
+input = "board = [\"ABCE\", \"SFCS\", \"ADEE\"], word = \"ABCCED\""
+output = "True"
+note = "Follow A, B, C, then down to C, E and D"
+
+[[examples]]
+input = "same board, word = \"SEE\""
+output = "True"
+note = "S at the right edge, then down and left through two Es"
+
+[[hints]]
+text = "<p>A path may start anywhere. How do you try every possible start cell?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>From a matching cell, try its four neighbours for the next letter. Which cells must be off limits?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A cell is off limits only while it is on the current path, so un-mark it when the search backs out of it.</p>"
+
+[[approaches]]
+name = "Copy the path at every step"
+description = "<p>Pass an immutable set of visited cells down each call.</p>"
+time_complexity = "O(R * C * 4^L)"
+space_complexity = "O(L^2)"
+
+[[approaches]]
+name = "DFS with mark and unmark"
+description = "<p>Share one visited set; add on entry, remove on exit.</p>"
+time_complexity = "O(R * C * 3^L)"
+space_complexity = "O(L)"
+is_optimal = true
+
+[[trace_notes]]
+line = 13
+note = "Removing the cell frees it for other paths; without this a cell blocked on one branch would stay blocked everywhere."
+
+[[trace_predictions]]
+line = 6
+question = "For board = [\"AB\", \"CD\"], word = \"ABDC\", what are <code>r</code>, <code>c</code> and <code>i</code> the first time <code>return True</code> is reached?"
+answer = "r = 2, c = 0 and i = 4; the whole word has been matched."
+
+[[test_cases]]
+input = "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], \"ABCCED\""
+expected_output = "True"
+
+[[test_cases]]
+input = "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], \"SEE\""
+expected_output = "True"
+
+[[test_cases]]
+input = "[[\"A\", \"B\"], [\"C\", \"D\"]], \"ABDC\""
+expected_output = "True"
+
+[[test_cases]]
+input = "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], \"ABCB\""
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[\"a\"]], \"a\""
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[\"C\", \"A\", \"A\"], [\"A\", \"A\", \"A\"], [\"B\", \"C\", \"D\"]], \"AAB\""
+expected_output = "True"
+is_hidden = true

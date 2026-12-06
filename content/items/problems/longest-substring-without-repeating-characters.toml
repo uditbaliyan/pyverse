@@ -1,0 +1,106 @@
+uid = "problem:longest-substring-without-repeating-characters"
+slug = "longest-substring-without-repeating-characters"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Substring Without Repeating Characters"
+difficulty = "medium"
+function_name = "length_of_longest_substring"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dict Lookup", "Enumeration"]
+constraints = ["0 <= len(s) <= 5 * 10^4", "s may contain letters, digits, symbols and spaces."]
+description = "<p>Given a string <code>s</code>, return the length of the longest <strong>substring</strong> (a contiguous part of <code>s</code>) that contains no repeated character.</p>"
+starter_code = '''
+def length_of_longest_substring(s: str) -> int:
+    # Return the length of the longest substring with all-different characters.
+    pass
+'''
+solution_code = '''
+def length_of_longest_substring(s: str) -> int:
+    last_seen = {}
+    start = 0
+    best = 0
+    for end, char in enumerate(s):
+        if char in last_seen and last_seen[char] >= start:
+            start = last_seen[char] + 1
+        last_seen[char] = end
+        best = max(best, end - start + 1)
+    return best
+'''
+
+[[examples]]
+input = "s = \"abcabcbb\""
+output = "3"
+note = "The answer is \"abc\"."
+
+[[examples]]
+input = "s = \"bbbbb\""
+output = "1"
+note = "The answer is \"b\"."
+
+[[hints]]
+text = "<p>Checking every substring is cubic. Think of a window that always holds distinct characters.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Grow the window by moving <code>end</code>. When a character repeats inside the window, move <code>start</code> forward.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Remember each character's last index. If it is inside the window, jump <code>start</code> to just after it.</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Test each substring for duplicates.</p>"
+time_complexity = "O(n³)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Window with last-seen indexes"
+description = "<p>One pass; a dict of last positions lets the left edge jump instead of creep.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(min(n, alphabet))"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "last_seen[char] >= start matters: a repeat to the left of the window no longer counts."
+every_visit = true
+
+[[trace_notes]]
+line = 7
+note = "Jump the window's left edge just past the earlier copy instead of shrinking one step at a time."
+
+[[trace_predictions]]
+line = 7
+question = "In 'abcabcbb', what does start become when the second 'a' (index 3) arrives?"
+answer = "1: one past the first 'a' at index 0."
+
+[[test_cases]]
+input = "\"abcabcbb\""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"bbbbb\""
+expected_output = "1"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"pwwkew\""
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abba\""
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "\"dvdf\""
+expected_output = "3"
+is_hidden = true

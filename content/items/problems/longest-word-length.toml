@@ -1,0 +1,91 @@
+uid = "problem:longest-word-length"
+slug = "longest-word-length"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Longest Word Length"
+function_name = "longest_word_length"
+function_signature = "(text: str) -> int"
+trace_case = 1
+patterns = ["Strings"]
+techniques = ["Running Maximum", "String Methods"]
+constraints = ["0 <= len(text) <= 10^5"]
+description = "<p>Words are separated by whitespace. Return the length of the longest word in <code>text</code>, or 0 if there are no words.</p>"
+starter_code = '''
+def longest_word_length(text: str) -> int:
+    # Split into words and keep the largest length seen.
+    pass
+'''
+solution_code = '''
+def longest_word_length(text: str) -> int:
+    longest = 0
+    for word in text.split():
+        if len(word) > longest:
+            longest = len(word)
+    return longest
+'''
+
+[[examples]]
+input = "text = \"Find the longest word\""
+output = "7"
+note = "'longest' has 7 letters"
+
+[[hints]]
+text = "<p>You only need a number, not the word itself. What should you remember while scanning?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Split the text, then compare each word's length with the best length so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start <code>longest</code> at 0 and set it to <code>len(word)</code> when that is larger.</p>"
+
+[[approaches]]
+name = "max over lengths"
+description = "<code>max(map(len, text.split()), default=0)</code>."
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Running maximum"
+description = "<p>One pass keeping the best length.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Only the best length so far is stored, since the answer is a number and not the word itself."
+
+[[trace_predictions]]
+line = 5
+question = "For \"Find the longest word\", what is longest just before <code>longest = len(word)</code> runs the second time (word = 'longest')?"
+answer = "4, from 'Find'; it is about to become 7."
+
+[[test_cases]]
+input = "\"Find the longest word\""
+expected_output = "7"
+
+[[test_cases]]
+input = "\"a bb ccc bb\""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"   \""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"supercalifragilistic\""
+expected_output = "20"
+is_hidden = true
+
+[[test_cases]]
+input = "\"ab cd ef\""
+expected_output = "2"
+is_hidden = true

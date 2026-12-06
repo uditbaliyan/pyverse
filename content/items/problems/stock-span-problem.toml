@@ -1,0 +1,94 @@
+uid = "problem:stock-span-problem"
+slug = "stock-span-problem"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Stock Span Problem"
+difficulty = "medium"
+function_name = "stock_span"
+function_signature = "(prices: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Monotonic Stack"]
+techniques = ["Conditional Expression", "Decreasing Stack"]
+constraints = ["1 <= len(prices) <= 10^5", "1 <= prices[i] <= 10^5"]
+description = "<code>prices[i]</code> is a stock's price on day <code>i</code>. The span of a day is the number of consecutive days ending on that day (the day itself included) whose price is less than or equal to that day's price.<p>Return the span for every day.</p>"
+starter_code = '''
+def stock_span(prices: list[int]) -> list[int]:
+    # Keep a stack of days with prices greater than everything after them; the span is the distance to the day left on top.
+    pass
+'''
+solution_code = '''
+def stock_span(prices: list[int]) -> list[int]:
+    spans = []
+    stack = []
+    for i, price in enumerate(prices):
+        while stack and prices[stack[-1]] <= price:
+            stack.pop()
+        spans.append(i - stack[-1] if stack else i + 1)
+        stack.append(i)
+    return spans
+'''
+
+[[examples]]
+input = "prices = [31, 27, 14, 21, 18, 26, 35]"
+output = "[1, 1, 1, 2, 1, 4, 7]"
+note = "The 26 on day 5 covers 18, 21, 14 and itself; 27 blocks it"
+
+[[hints]]
+text = "<p>The span of a day ends where a strictly higher price appears to the left. What are you really looking for?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>You want the previous day with a greater price. Days with a price not greater than today's can never matter for later days either.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Pop those days off the stack; the span is the distance from today to the new top (or i + 1 if the stack is empty).</p>"
+
+[[approaches]]
+name = "Walk back each day"
+description = "<p>Step left until a greater price is found.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Monotonic stack"
+description = "<p>Maintain days with strictly decreasing prices.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "After the pops the top is the previous strictly greater price, so everything between it and today is covered by today's span."
+
+[[trace_predictions]]
+line = 7
+question = "For [31, 27, 14, 21, 18, 26, 35], what is stack the fourth time this line is reached?"
+answer = "[0, 1]: day 2 (price 14) was popped because 21 covers it."
+
+[[test_cases]]
+input = "[31, 27, 14, 21, 18, 26, 35]"
+expected_output = "[1, 1, 1, 2, 1, 4, 7]"
+
+[[test_cases]]
+input = "[10, 20, 30]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[30, 20, 10]"
+expected_output = "[1, 1, 1]"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 7, 7]"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2, 5, 4]"
+expected_output = "[1, 1, 2, 4, 1]"
+is_hidden = true

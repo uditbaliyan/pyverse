@@ -1,0 +1,90 @@
+uid = "problem:star-diamond"
+slug = "star-diamond"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Diamond of Stars"
+function_name = "star_diamond"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Slicing", "String Repetition"]
+constraints = ["1 <= n <= 40"]
+description = '''
+<p>Build a centred diamond of stars. The top half is the pyramid from the previous problem (<code>n</code> rows, 1, 3, 5, ... stars). The bottom half mirrors it, so the whole diamond has <code>2 * n - 1</code> rows and the widest row appears once.</p><pre>  *
+ ***
+*****
+ ***
+  *</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def star_diamond(n: int) -> list[str]:
+    # Build the top half, then add its mirror image without repeating the middle row.
+    pass
+'''
+solution_code = '''
+def star_diamond(n: int) -> list[str]:
+    top = []
+    for row in range(1, n + 1):
+        top.append(" " * (n - row) + "*" * (2 * row - 1))
+    return top + top[-2::-1]
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"  *\", \" ***\", \"*****\", \" ***\", \"  *\"]"
+note = "A pyramid on top of an upside-down pyramid, sharing the widest row."
+
+[[hints]]
+text = "<p>The bottom half is the top half read backwards. Which row must not appear twice?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build the top half first; the bottom is the top reversed, minus the widest row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>top[-2::-1]</code> walks the list backwards starting from the second-to-last row."
+
+[[approaches]]
+name = "Two loops"
+description = "<p>One loop counting up for the top, a second counting down for the bottom.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Mirror the top half"
+description = "<p>Build the top once and append <code>top[-2::-1]</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Starting the slice at -2 skips the widest row, so it is not listed twice. For n = 1 the slice is empty, which is exactly right."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 3, when the return line is reached, what is top[-2::-1]?"
+answer = "[\" ***\", \"  *\"]: the rows above the widest one, in reverse order."
+
+[[test_cases]]
+input = "3"
+expected_output = "['  *', ' ***', '*****', ' ***', '  *']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['   *', '  ***', ' *****', '*******', ' *****', '  ***', '   *']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' *', '***', ' *']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['     *', '    ***', '   *****', '  *******', ' *********', '***********', ' *********', '  *******', '   *****', '    ***', '     *']"
+is_hidden = true

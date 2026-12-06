@@ -1,0 +1,82 @@
+uid = "problem:checkerboard-matrix"
+slug = "checkerboard-matrix"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Checkerboard Matrix"
+function_name = "alternating_matrix"
+function_signature = "(size: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Modulo", "Nested Loops"]
+constraints = ["1 <= size <= 50"]
+description = "<p>Return a <code>size x size</code> matrix of 0s and 1s that alternates like a checkerboard. The top-left cell is 0.</p>"
+starter_code = '''
+def alternating_matrix(size: int) -> list[list[int]]:
+    # A cell is 0 when row + column is even and 1 when it is odd.
+    pass
+'''
+solution_code = '''
+def alternating_matrix(size: int) -> list[list[int]]:
+    matrix = []
+    for i in range(size):
+        row = []
+        for j in range(size):
+            row.append((i + j) % 2)
+        matrix.append(row)
+    return matrix
+'''
+
+[[examples]]
+input = "size = 3"
+output = "[[0, 1, 0], [1, 0, 1], [0, 1, 0]]"
+note = "Rows: [0, 1, 0], [1, 0, 1], [0, 1, 0]"
+
+[[hints]]
+text = "<p>Compare the cell (0, 0) with its neighbours. What changes by one step right or down?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The value flips each step right and each step down, so it depends on <code>i + j</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>row.append((i + j) % 2)</code>."
+
+[[approaches]]
+name = "Parity of row + column"
+description = "<p>One formula per cell.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Each step right or down changes i + j by one, flipping its parity, which is exactly a checkerboard."
+
+[[trace_predictions]]
+line = 7
+question = "For size = 3, what is row the second time <code>matrix.append(row)</code> is reached?"
+answer = "[1, 0, 1]."
+
+[[test_cases]]
+input = "3"
+expected_output = "[[0, 1, 0], [1, 0, 1], [0, 1, 0]]"
+
+[[test_cases]]
+input = "4"
+expected_output = "[[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[[0, 1], [1, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[[0, 1, 0, 1, 0], [1, 0, 1, 0, 1], [0, 1, 0, 1, 0], [1, 0, 1, 0, 1], [0, 1, 0, 1, 0]]"
+is_hidden = true

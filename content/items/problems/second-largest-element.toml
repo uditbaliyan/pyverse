@@ -1,0 +1,105 @@
+uid = "problem:second-largest-element"
+slug = "second-largest-element"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Second Largest Element"
+function_name = "second_largest"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["Running Maximum", "Sentinel Value"]
+constraints = ["0 <= len(nums) <= 10^5", "0 <= nums[i] <= 10^9"]
+description = "<p>Return the <strong>second largest distinct</strong> value in <code>nums</code>. If the list has fewer than two distinct values, return <code>-1</code>.</p><p>Solve it in one pass; do not sort.</p>"
+starter_code = '''
+def second_largest(nums: list[int]) -> int:
+    # Track the largest and the second largest distinct values together as you scan.
+    pass
+'''
+solution_code = '''
+def second_largest(nums: list[int]) -> int:
+    largest = None
+    second = None
+    for x in nums:
+        if largest is None or x > largest:
+            second = largest
+            largest = x
+        elif x != largest and (second is None or x > second):
+            second = x
+    return -1 if second is None else second
+'''
+
+[[examples]]
+input = "nums = [12, 35, 1, 10, 34, 1]"
+output = "34"
+note = "35 is largest, 34 is next"
+
+[[examples]]
+input = "nums = [7, 7, 7]"
+output = "-1"
+note = "only one distinct value"
+
+[[hints]]
+text = "<p>You need two variables, not one.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When a new largest arrives, the old largest becomes the second largest.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A value equal to the current largest must not become the second largest.</p>"
+
+[[approaches]]
+name = "Sort distinct values"
+description = "<code>sorted(set(nums))[-2]</code>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "One pass with two trackers"
+description = "<p>Maintain largest and second largest while scanning.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Shifting the old largest down is what keeps the second-largest correct when a new maximum arrives."
+
+[[trace_predictions]]
+line = 6
+question = "For [12, 35, 1, 10, 34, 1], what is <code>largest</code> the second time this line is reached?"
+answer = "12: this line runs when 35 arrives, and 12 is the old largest about to become second."
+
+[[test_cases]]
+input = "[12, 35, 1, 10, 34, 1]"
+expected_output = "34"
+
+[[test_cases]]
+input = "[7, 7, 7]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 5, 10]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "3"
+is_hidden = true

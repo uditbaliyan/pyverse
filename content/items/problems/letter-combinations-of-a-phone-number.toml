@@ -1,0 +1,100 @@
+uid = "problem:letter-combinations-of-a-phone-number"
+slug = "letter-combinations-of-a-phone-number"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Letter Combinations of a Phone Number"
+difficulty = "medium"
+function_name = "letter_combinations"
+function_signature = "(digits: str) -> list[str]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Recursion", "Strings"]
+techniques = ["Backtracking", "Dict Lookup"]
+constraints = ["0 <= len(digits) <= 4", "digits[i] is between '2' and '9'"]
+description = "<p>On a classic phone keypad, 2 is abc, 3 is def, 4 is ghi, 5 is jkl, 6 is mno, 7 is pqrs, 8 is tuv and 9 is wxyz. Given a string of digits from 2 to 9, return every letter string those keys could spell.</p><p>Return an empty list for an empty input. The strings may be returned in any order.</p>"
+starter_code = '''
+def letter_combinations(digits: str) -> list[str]:
+    # Choose one letter for the current digit, then recurse to the next digit; record the string at the end.
+    pass
+'''
+solution_code = '''
+def letter_combinations(digits: str) -> list[str]:
+    if not digits:
+        return []
+    letters = {"2": "abc", "3": "def", "4": "ghi", "5": "jkl", "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"}
+    result = []
+    def build(index: int, current: str) -> None:
+        if index == len(digits):
+            result.append(current)
+            return
+        for ch in letters[digits[index]]:
+            build(index + 1, current + ch)
+    build(0, "")
+    return result
+'''
+
+[[examples]]
+input = "digits = \"23\""
+output = "[\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]"
+note = "Three letters for 2 times three for 3 gives nine strings"
+
+[[examples]]
+input = "digits = \"2\""
+output = "[\"a\", \"b\", \"c\"]"
+note = "Just a, b and c"
+
+[[hints]]
+text = "<p>Each digit independently offers a few letters. What does the full answer look like for a single digit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Handle the digits left to right, keeping the string built so far as part of the recursion state.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the index reaches the end of digits, the current string is finished. Do not forget the empty-input special case.</p>"
+
+[[approaches]]
+name = "Iterative product"
+description = "<p>Fold the digits, expanding the list of strings by one digit at a time.</p>"
+time_complexity = "O(4^n * n)"
+space_complexity = "O(4^n * n)"
+
+[[approaches]]
+name = "Backtracking"
+description = "<p>Recurse one digit per level and append each letter in turn.</p>"
+time_complexity = "O(4^n * n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Reaching the end of the digits means one letter was chosen for each, so the string is complete."
+
+[[trace_predictions]]
+line = 8
+question = "For digits = \"23\", what is <code>current</code> the first time <code>result.append(current)</code> is reached?"
+answer = "\"ad\", the first string built."
+
+[[test_cases]]
+input = "\"23\""
+expected_output = "[\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]"
+
+[[test_cases]]
+input = "\"2\""
+expected_output = "[\"a\", \"b\", \"c\"]"
+
+[[test_cases]]
+input = "\"\""
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"79\""
+expected_output = "[\"pw\", \"px\", \"py\", \"pz\", \"qw\", \"qx\", \"qy\", \"qz\", \"rw\", \"rx\", \"ry\", \"rz\", \"sw\", \"sx\", \"sy\", \"sz\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"234\""
+expected_output = "[\"adg\", \"adh\", \"adi\", \"aeg\", \"aeh\", \"aei\", \"afg\", \"afh\", \"afi\", \"bdg\", \"bdh\", \"bdi\", \"beg\", \"beh\", \"bei\", \"bfg\", \"bfh\", \"bfi\", \"cdg\", \"cdh\", \"cdi\", \"ceg\", \"ceh\", \"cei\", \"cfg\", \"cfh\", \"cfi\"]"
+is_hidden = true

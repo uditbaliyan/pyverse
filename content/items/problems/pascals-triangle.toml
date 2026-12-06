@@ -1,0 +1,95 @@
+uid = "problem:pascals-triangle"
+slug = "pascals-triangle"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Pascal's Triangle"
+difficulty = "medium"
+function_name = "pascal_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["List Comprehension", "Nested Loops"]
+constraints = ["1 <= n <= 12"]
+description = '''
+<p>Build the first <code>n</code> rows of Pascal's triangle. Every row starts and ends with 1; every other entry is the sum of the two entries just above it. Write each row with its numbers separated by single spaces, and put <code>n - 1 - r</code> leading spaces in front of row <code>r</code> (counting from 0).</p><pre>   1
+  1 1
+ 1 2 1
+1 3 3 1</pre><p>Return the rows as a list of strings; do not print them. The indent is fixed by the rule above even when numbers get wider than one digit, so rows with larger numbers will not look perfectly centred.</p>'''
+starter_code = '''
+def pascal_triangle(n: int) -> list[str]:
+    # Build each row from the previous one, then format it.
+    pass
+'''
+solution_code = '''
+def pascal_triangle(n: int) -> list[str]:
+    rows = []
+    previous = []
+    for row in range(n):
+        current = [1] * (row + 1)
+        for col in range(1, row):
+            current[col] = previous[col - 1] + previous[col]
+        rows.append(" " * (n - 1 - row) + " ".join(map(str, current)))
+        previous = current
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"   1\", \"  1 1\", \" 1 2 1\", \"1 3 3 1\"]"
+note = "Row 3 is 1 3 3 1: 1, 1+2, 2+1, 1."
+
+[[hints]]
+text = "<p>Each row can be computed from the row right above it. What do you have to remember between rows?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Start a row as all 1s, then overwrite the inner entries with sums from the previous row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>current[col] = previous[col - 1] + previous[col]</code> for <code>col</code> from 1 to <code>row - 1</code>."
+
+[[approaches]]
+name = "Binomial coefficients"
+description = "<p>Entry (r, c) is <code>math.comb(r, c)</code>; no previous row needed.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Row from previous row"
+description = "<p>Keep the last row and add neighbouring pairs.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Only the inner entries need a sum; the two 1s at the ends were already placed by [1] * (row + 1)."
+
+[[trace_predictions]]
+line = 9
+question = "When row is 3 and this line is reached, what is current?"
+answer = "[1, 3, 3, 1]"
+
+[[test_cases]]
+input = "4"
+expected_output = "['   1', '  1 1', ' 1 2 1', '1 3 3 1']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['  1', ' 1 1', '1 2 1']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' 1', '1 1']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['     1', '    1 1', '   1 2 1', '  1 3 3 1', ' 1 4 6 4 1', '1 5 10 10 5 1']"
+is_hidden = true

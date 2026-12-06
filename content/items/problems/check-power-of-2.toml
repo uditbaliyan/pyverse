@@ -1,0 +1,96 @@
+uid = "problem:check-power-of-2"
+slug = "check-power-of-2"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Check for a Power of Two"
+function_name = "is_power_of_two"
+function_signature = "(n: int) -> bool"
+trace_case = 1
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Early Exit", "Integer Division"]
+constraints = ["-2^31 <= n <= 2^31 - 1"]
+description = "<p>Return <code>True</code> if <code>n</code> equals <code>2^k</code> for some integer <code>k >= 0</code>, otherwise <code>False</code>.</p>"
+starter_code = '''
+def is_power_of_two(n: int) -> bool:
+    # Rule out n <= 0, then halve n while it is even; a power of two ends at exactly 1.
+    pass
+'''
+solution_code = '''
+def is_power_of_two(n: int) -> bool:
+    if n <= 0:
+        return False
+    while n % 2 == 0:
+        n //= 2
+    return n == 1
+'''
+
+[[examples]]
+input = "n = 64"
+output = "True"
+note = "64 = 2^6"
+
+[[examples]]
+input = "n = 12"
+output = "False"
+note = "12 lies between 8 and 16"
+
+[[hints]]
+text = "<p>What happens to a power of two if you keep halving it? What about a number that is not one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Negative numbers and 0 are never powers of two, so handle them first.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Write 1, 2, 4, 8, 16 in binary. What do they have in common, and what does n - 1 look like next to n?</p>"
+
+[[approaches]]
+name = "Divide by two"
+description = "<p>Halve while the number is even and check that you end at 1.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single set bit"
+description = "<p>A power of two has exactly one 1 bit, so n &gt; 0 and n &amp; (n - 1) == 0.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Each halving removes a factor of 2; a leftover other than 1 means an odd factor greater than 1 exists."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 64, what is <code>n</code> the third time <code>n //= 2</code> is reached?"
+answer = "n = 16; 64 was halved to 32 and then to 16."
+
+[[test_cases]]
+input = "64"
+expected_output = "True"
+
+[[test_cases]]
+input = "12"
+expected_output = "False"
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "-8"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "1073741824"
+expected_output = "True"
+is_hidden = true

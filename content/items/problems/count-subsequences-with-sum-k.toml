@@ -1,0 +1,94 @@
+uid = "problem:count-subsequences-with-sum-k"
+slug = "count-subsequences-with-sum-k"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Count Subsequences With Sum K"
+difficulty = "medium"
+function_name = "count_subsequences_with_sum"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Recursion"]
+techniques = ["Accumulator", "Backtracking"]
+constraints = ["1 <= len(nums) <= 20", "1 <= nums[i] <= 100", "1 <= k <= 1000"]
+description = "<p>Count how many subsequences of <code>nums</code> add up to exactly <code>k</code>. Two subsequences are different when they use different positions, even if the values are equal.</p>"
+starter_code = '''
+def count_subsequences_with_sum(nums: list[int], k: int) -> int:
+    # Return 1 or 0 at the end of the list, and add the counts of the take and skip choices.
+    pass
+'''
+solution_code = '''
+def count_subsequences_with_sum(nums: list[int], k: int) -> int:
+    def count(i: int, remaining: int) -> int:
+        if i == len(nums):
+            return 1 if remaining == 0 else 0
+        take = count(i + 1, remaining - nums[i])
+        skip = count(i + 1, remaining)
+        return take + skip
+    return count(0, k)
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3], k = 3"
+output = "2"
+note = "[3] and [1, 2]"
+
+[[examples]]
+input = "nums = [4, 9, 2, 5, 1], k = 10"
+output = "2"
+note = "[9, 1] and [4, 5, 1]"
+
+[[hints]]
+text = "<p>Instead of asking whether a subsequence exists, ask how many of them there are. How would counting change the recursion?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Every complete pass over the list is one subsequence. It counts as 1 if the leftover sum is 0, otherwise 0.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The count for position i is the count if you take nums[i] plus the count if you skip it.</p>"
+
+[[approaches]]
+name = "Take or skip recursion"
+description = "<p>Count both branches at every index and add them.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Dynamic programming over sums"
+description = "<p>ways[s] is the number of subsequences so far that make s.</p>"
+time_complexity = "O(n * k)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 3
+note = "Every leaf of the recursion tree is one choice of positions, so the leaf values add up to the answer."
+
+[[trace_predictions]]
+line = 6
+question = "For nums = [1, 2, 3], k = 3, what are <code>i</code> and <code>remaining</code> the first time <code>skip = count(i + 1, remaining)</code> is reached?"
+answer = "i = 2 and remaining = 0; this branch took 1 and 2 and has just evaluated taking 3."
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "2"
+
+[[test_cases]]
+input = "[4, 9, 2, 5, 1], 10"
+expected_output = "2"
+
+[[test_cases]]
+input = "[2, 2, 2], 4"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 3"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1], 2"
+expected_output = "6"
+is_hidden = true

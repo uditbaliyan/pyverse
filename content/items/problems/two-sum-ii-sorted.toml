@@ -1,0 +1,98 @@
+uid = "problem:two-sum-ii-sorted"
+slug = "two-sum-ii-sorted"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Two Sum II – Sorted Input"
+difficulty = "medium"
+function_name = "two_sum_sorted"
+function_signature = "(numbers: list[int], target: int) -> list[int]"
+trace_case = 2
+patterns = ["Two Pointers"]
+techniques = ["Tuple Unpacking"]
+constraints = ["2 <= numbers.length <= 3 * 10^4", "numbers is sorted.", "Exactly one solution exists."]
+description = "<p>Given an array <code>numbers</code> that is already sorted in <strong>non-decreasing</strong> order, find two numbers that add up to <code>target</code>.</p><p>Return their <strong>1-based</strong> positions as <code>[index1, index2]</code> with <code>index1 &lt; index2</code>. Exactly one solution exists, and you may not use the same element twice. Use only O(1) extra space.</p>"
+starter_code = '''
+def two_sum_sorted(numbers: list[int], target: int) -> list[int]:
+    # Return the 1-based positions of the two numbers that add to target.
+    pass
+'''
+solution_code = '''
+def two_sum_sorted(numbers: list[int], target: int) -> list[int]:
+    left, right = 0, len(numbers) - 1
+    while left < right:
+        total = numbers[left] + numbers[right]
+        if total == target:
+            return [left + 1, right + 1]
+        if total < target:
+            left += 1
+        else:
+            right -= 1
+    return []
+'''
+
+[[examples]]
+input = "numbers = [2,7,11,15], target = 9"
+output = "[1,2]"
+note = "2 + 7 = 9"
+
+[[examples]]
+input = "numbers = [1,3,4,5,7,10,11], target = 9"
+output = "[3,4]"
+note = "4 + 5 = 9"
+
+[[hints]]
+text = "<p>The classic Two Sum uses a dict. The array being sorted should let you do it with no extra memory.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Put one pointer at each end. Look at their sum.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Too small: move the left pointer right. Too big: move the right pointer left.</p>"
+
+[[approaches]]
+name = "Dict of seen values"
+description = "<p>The Two Sum solution works, but uses O(n) memory and ignores the sorting.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>The sort tells you which pointer to move after every comparison.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Sorted order is the whole trick: too small means only moving left can help, too big means only moving right can."
+every_visit = true
+
+[[trace_predictions]]
+line = 6
+question = "For [1, 3, 4, 5, 7, 10, 11] and target 9, what is returned?"
+answer = "[3, 4] (1-based positions of 4 and 5)."
+
+[[test_cases]]
+input = "[2, 7, 11, 15], 9"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[1, 3, 4, 5, 7, 10, 11], 9"
+expected_output = "[3, 4]"
+
+[[test_cases]]
+input = "[-1, 0], -1"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 25, 75], 100"
+expected_output = "[2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 4, 9, 56, 90], 8"
+expected_output = "[4, 5]"
+is_hidden = true

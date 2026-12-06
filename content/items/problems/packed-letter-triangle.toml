@@ -1,0 +1,94 @@
+uid = "problem:packed-letter-triangle"
+slug = "packed-letter-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Letter Triangle without Spaces"
+difficulty = "medium"
+function_name = "packed_letter_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "Character Codes", "Nested Loops"]
+constraints = ["1 <= n <= 6 (the triangle uses at most 21 letters)"]
+description = '''
+<p>Fill a right-angled triangle with the letters A, B, C, ... in alphabet order, with no restart. Row <code>k</code> holds <code>k</code> letters written directly next to each other.</p><pre>A
+BC
+DEF</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def packed_letter_triangle(n: int) -> list[str]:
+    # Same as the spaced version, but build every row as one string.
+    pass
+'''
+solution_code = '''
+def packed_letter_triangle(n: int) -> list[str]:
+    rows = []
+    code = ord("A")
+    for size in range(1, n + 1):
+        line = ""
+        for _ in range(size):
+            line += chr(code)
+            code += 1
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"A\", \"BC\", \"DEF\"]"
+note = "A | BC | DEF."
+
+[[hints]]
+text = "<p>No separator is needed this time, so each row can be one growing string.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep the running letter code outside both loops.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Inner loop: <code>line += chr(code)</code> then <code>code += 1</code>; reset <code>line</code> per row.</p>"
+
+[[approaches]]
+name = "Slice the alphabet"
+description = "<p>Take each row as a slice of the alphabet.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Running code"
+description = "<p>Count character codes upwards, append characters to a row string.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Strings are immutable, so += builds a new string each time. That is fine for rows this short."
+
+[[trace_predictions]]
+line = 9
+question = "For n = 3, when size is 3 and this line is reached, which letter will chr(code) give next?"
+answer = "\"G\": rows used A to F."
+
+[[test_cases]]
+input = "3"
+expected_output = "['A', 'BC', 'DEF']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['A', 'BC', 'DEF', 'GHIJ']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['A']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['A', 'BC']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['A', 'BC', 'DEF', 'GHIJ', 'KLMNO', 'PQRSTU']"
+is_hidden = true

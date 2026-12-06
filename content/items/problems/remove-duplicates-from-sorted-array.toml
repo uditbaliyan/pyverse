@@ -1,0 +1,95 @@
+uid = "problem:remove-duplicates-from-sorted-array"
+slug = "remove-duplicates-from-sorted-array"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Remove Duplicates from Sorted Array"
+function_name = "remove_duplicates"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Two Pointers"]
+techniques = ["Read/Write Pointers", "Slicing"]
+constraints = ["0 <= len(nums) <= 10^5", "nums is sorted in non-decreasing order"]
+description = "<code>nums</code> is sorted in non-decreasing order. Return a new list with each distinct value kept once, in the same order.<p>Use two pointers (a read position and a write position) rather than a set.</p>"
+starter_code = '''
+def remove_duplicates(nums: list[int]) -> list[int]:
+    # Write each value that differs from the last written value to the next write slot, then return the written prefix.
+    pass
+'''
+solution_code = '''
+def remove_duplicates(nums: list[int]) -> list[int]:
+    if not nums:
+        return []
+    arr = list(nums)
+    write = 1
+    for read in range(1, len(arr)):
+        if arr[read] != arr[write - 1]:
+            arr[write] = arr[read]
+            write += 1
+    return arr[:write]
+'''
+
+[[examples]]
+input = "nums = [1, 1, 2, 2, 2, 3, 4, 4]"
+output = "[1, 2, 3, 4]"
+note = "equal values sit next to each other"
+
+[[hints]]
+text = "<p>Because the list is sorted, duplicates are always adjacent.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a write index that marks where the next distinct value goes.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare the value at the read index with the last value you wrote, at <code>write - 1</code>.</p>"
+
+[[approaches]]
+name = "Set then sort"
+description = "<code>sorted(set(nums))</code>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>Write only values that differ from the last written one.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) beyond the copy"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Comparing with arr[write - 1] (the last kept value) rather than arr[read - 1] is what lets overwritten slots be ignored safely."
+
+[[trace_predictions]]
+line = 10
+question = "For [1, 1, 2, 2, 2, 3, 4, 4], what is <code>write</code> when this line is reached?"
+answer = "4: four distinct values were kept."
+
+[[test_cases]]
+input = "[1, 1, 2, 2, 2, 3, 4, 4]"
+expected_output = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[5, 5, 5]"
+expected_output = "[5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3]"
+expected_output = "[3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, -2, 0, 0, 7]"
+expected_output = "[-2, 0, 7]"
+is_hidden = true

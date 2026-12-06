@@ -1,0 +1,94 @@
+uid = "problem:number-diamond"
+slug = "number-diamond"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Number Diamond"
+function_name = "number_diamond"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "Slicing", "Type Conversion"]
+constraints = ["1 <= n <= 9"]
+description = '''
+<p>Build a centred diamond of digits. A row that peaks at <code>k</code> counts up <code>1, 2, ..., k</code> and back down <code>k-1, ..., 1</code>. The rows peak at 1, 2, ..., n, ..., 2, 1, so there are <code>2 * n - 1</code> rows.</p><pre>  1
+ 121
+12321
+ 121
+  1</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def number_diamond(n: int) -> list[str]:
+    # Build the top half row by row, then mirror it without repeating the middle row.
+    pass
+'''
+solution_code = '''
+def number_diamond(n: int) -> list[str]:
+    top = []
+    for peak in range(1, n + 1):
+        up = ""
+        for digit in range(1, peak + 1):
+            up += str(digit)
+        down = up[-2::-1]
+        top.append(" " * (n - peak) + up + down)
+    return top + top[-2::-1]
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"  1\", \" 121\", \"12321\", \" 121\", \"  1\"]"
+note = "Peaks 1, 2, 3, 2, 1."
+
+[[hints]]
+text = "<p>A row is a number run going up and then the same run, reversed, going down.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build <code>up = \"123..peak\"</code>; the descending part is <code>up</code> reversed without its last digit.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>up[-2::-1]</code> is that reversed part. Mirror the finished top half the same way."
+
+[[approaches]]
+name = "Compute each digit"
+description = "<p>For every column compute the digit from its distance to the centre.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Up, down, mirror"
+description = "<p>Build the ascending run, slice-reverse it, and mirror the top half.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Reversing up while skipping its last digit gives the descending half, so the peak digit is not repeated: 123 becomes 21."
+
+[[trace_predictions]]
+line = 8
+question = "When peak is 3 and this line is reached, what is down?"
+answer = "\"21\""
+
+[[test_cases]]
+input = "3"
+expected_output = "['  1', ' 121', '12321', ' 121', '  1']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['   1', '  121', ' 12321', '1234321', ' 12321', '  121', '   1']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' 1', '121', ' 1']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['        1', '       121', '      12321', '     1234321', '    123454321', '   12345654321', '  1234567654321', ' 123456787654321', '12345678987654321', ' 123456787654321', '  1234567654321', '   12345654321', '    123454321', '     1234321', '      12321', '       121', '        1']"
+is_hidden = true

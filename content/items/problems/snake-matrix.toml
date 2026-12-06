@@ -1,0 +1,94 @@
+uid = "problem:snake-matrix"
+slug = "snake-matrix"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Snake Matrix"
+difficulty = "medium"
+function_name = "snake_matrix"
+function_signature = "(rows: int, cols: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["List Methods", "Modulo"]
+constraints = ["1 <= rows <= 20", "1 <= cols <= 20"]
+description = '''
+<p>Fill a grid that has <code>rows</code> rows and <code>cols</code> columns with the numbers 1, 2, 3, ... in a snake. The first row runs left to right, the second runs right to left, the third left to right again, and so on. Write each row as its numbers separated by single spaces.</p><pre>1 2 3 4
+8 7 6 5
+9 10 11 12</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def snake_matrix(rows: int, cols: int) -> list[str]:
+    # Each row is a run of consecutive numbers; reverse every second row.
+    pass
+'''
+solution_code = '''
+def snake_matrix(rows: int, cols: int) -> list[str]:
+    result = []
+    number = 1
+    for row in range(rows):
+        values = list(range(number, number + cols))
+        number += cols
+        if row % 2 == 1:
+            values.reverse()
+        result.append(" ".join(map(str, values)))
+    return result
+'''
+
+[[examples]]
+input = "rows = 3, cols = 4"
+output = "[\"1 2 3 4\", \"8 7 6 5\", \"9 10 11 12\"]"
+note = "Row 2 is written backwards: 8 7 6 5."
+
+[[hints]]
+text = "<p>Without the snake, every row would be a plain run of consecutive numbers.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Create each row as a run, then reverse the rows with an odd index.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>values = list(range(number, number + cols))</code>, and <code>values.reverse()</code> when <code>row % 2 == 1</code>."
+
+[[approaches]]
+name = "Formula per cell"
+description = "<p>Compute each value from its row and column, mirroring the column on odd rows.</p>"
+time_complexity = "O(rows * cols)"
+space_complexity = "O(rows * cols)"
+
+[[approaches]]
+name = "Run then reverse"
+description = "<p>Make a normal run for each row and reverse the odd ones.</p>"
+time_complexity = "O(rows * cols)"
+space_complexity = "O(rows * cols)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Only odd rows are reversed, but number was already advanced past the row. The counting continues upwards while the direction alternates."
+
+[[trace_predictions]]
+line = 9
+question = "For rows = 3 and cols = 4, when row is 1 and this line is reached, what is values?"
+answer = "[8, 7, 6, 5]"
+
+[[test_cases]]
+input = "3, 4"
+expected_output = "['1 2 3 4', '8 7 6 5', '9 10 11 12']"
+
+[[test_cases]]
+input = "2, 2"
+expected_output = "['1 2', '4 3']"
+
+[[test_cases]]
+input = "1, 5"
+expected_output = "['1 2 3 4 5']"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 1"
+expected_output = "['1', '2', '3', '4']"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 3"
+expected_output = "['1 2 3', '6 5 4']"
+is_hidden = true

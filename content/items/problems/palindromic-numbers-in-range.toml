@@ -1,0 +1,93 @@
+uid = "problem:palindromic-numbers-in-range"
+slug = "palindromic-numbers-in-range"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Palindromic Numbers in a Range"
+difficulty = "medium"
+function_name = "palindromic_numbers"
+function_signature = "(start: int, end: int) -> list[int]"
+trace_case = 2
+patterns = ["Math", "Strings"]
+techniques = ["Slicing", "Type Conversion"]
+constraints = ["0 <= start <= end <= 10^5"]
+description = "<p>Return, in increasing order, every number from <code>start</code> to <code>end</code> inclusive that reads the same forwards and backwards (such as 7, 11 or 121).</p>"
+starter_code = '''
+def palindromic_numbers(start: int, end: int) -> list[int]:
+    # Convert each number to a string and compare it with its reverse.
+    pass
+'''
+solution_code = '''
+def palindromic_numbers(start: int, end: int) -> list[int]:
+    found = []
+    for n in range(start, end + 1):
+        digits = str(n)
+        if digits == digits[::-1]:
+            found.append(n)
+    return found
+'''
+
+[[examples]]
+input = "start = 1, end = 20"
+output = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11]"
+note = "Single digits and 11 are palindromes"
+
+[[hints]]
+text = "<p>When does a string equal its own reverse?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Turn n into a string with <code>str(n)</code> and compare with <code>digits[::-1]</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append n to the result whenever the comparison is true.</p>"
+
+[[approaches]]
+name = "Reverse the number arithmetically"
+description = "<p>Rebuild the reversed number with % and //.</p>"
+time_complexity = "O((end - start) log end)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Compare with the reversed string"
+description = "<code>s[::-1]</code> reverses a string in one slice."
+time_complexity = "O((end - start) log end)"
+space_complexity = "O(log end)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "s[::-1] reverses the string; a number is a palindrome exactly when it equals its reverse."
+
+[[trace_predictions]]
+line = 6
+question = "For (95, 112), what is n the first time <code>found.append(n)</code> is reached?"
+answer = "99."
+
+[[test_cases]]
+input = "1, 100"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33, 44, 55, 66, 77, 88, 99]"
+
+[[test_cases]]
+input = "95, 112"
+expected_output = "[99, 101, 111]"
+
+[[test_cases]]
+input = "5, 5"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "120, 130"
+expected_output = "[121]"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 9"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 200"
+expected_output = "[101, 111, 121, 131, 141, 151, 161, 171, 181, 191]"
+is_hidden = true

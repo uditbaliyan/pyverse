@@ -1,0 +1,100 @@
+uid = "problem:all-subsets"
+slug = "all-subsets"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "All Subsets"
+difficulty = "medium"
+function_name = "all_subsets"
+function_signature = "(nums: list[int]) -> list[list[int]]"
+comparator = "custom"
+custom_comparator_code = '''
+def compare(actual, expected):
+    norm = lambda groups: sorted(sorted(g) for g in groups)
+    try:
+        return norm(actual) == norm(expected)
+    except TypeError:
+        return False
+'''
+trace_case = 2
+patterns = ["Backtracking", "Combinatorics"]
+techniques = ["Augmented Assignment", "List Comprehension"]
+constraints = ["0 <= len(nums) <= 10", "All values are distinct"]
+description = "<p>Return every subset of the list <code>nums</code> (all values are distinct), including the empty subset and the whole list. Subsets may come back in any order, and the order of values inside a subset does not matter.</p>"
+starter_code = '''
+def all_subsets(nums: list[int]) -> list[list[int]]:
+    # Start with just the empty subset; for each value, add a copy of every existing subset that also contains it.
+    pass
+'''
+solution_code = '''
+def all_subsets(nums: list[int]) -> list[list[int]]:
+    subsets = [[]]
+    for x in nums:
+        subsets += [subset + [x] for subset in subsets]
+    return subsets
+'''
+
+[[examples]]
+input = "nums = [1, 2]"
+output = "[[], [1], [2], [1, 2]]"
+note = "[], [1], [2], [1, 2]"
+
+[[hints]]
+text = "<p>Each element is either in a subset or out of it. How many subsets does that give for n elements?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Process one element at a time; every subset built so far can be copied with that element added.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>subsets += [subset + [x] for subset in subsets]</code> doubles the list on every pass."
+
+[[approaches]]
+name = "Bitmask enumeration"
+description = "<p>Treat each number from 0 to 2^n - 1 as a choose/skip pattern.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+
+[[approaches]]
+name = "Doubling"
+description = "<p>Each new element doubles the collection of subsets.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Every existing subset spawns a twin that also contains x, so the list doubles on each pass: 2^n subsets in total."
+
+[[trace_predictions]]
+line = 4
+question = "For [1, 2, 3], how many subsets are in the list the third time <code>subsets += ...</code> is reached (x = 3)?"
+answer = "4: [], [1], [2], [1, 2]."
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "[[], [1], [2], [1, 2]]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[[]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[[], [5]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2, 4]"
+expected_output = "[[], [3], [1], [2], [4], [3, 1], [3, 2], [3, 4], [1, 2], [1, 4], [2, 4], [3, 1, 2], [3, 1, 4], [3, 2, 4], [1, 2, 4], [3, 1, 2, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 0]"
+expected_output = "[[], [-1], [0], [-1, 0]]"
+is_hidden = true

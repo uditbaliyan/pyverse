@@ -1,0 +1,106 @@
+uid = "problem:rat-in-a-maze"
+slug = "rat-in-a-maze"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Rat in a Maze"
+difficulty = "medium"
+function_name = "rat_in_a_maze"
+function_signature = "(maze: list[list[int]]) -> list[str]"
+comparator = "sorted_list"
+trace_case = 2
+patterns = ["Matrix", "Recursion"]
+techniques = ["Backtracking", "Grid Neighbours"]
+constraints = ["2 <= n <= 5", "maze[i][j] is 0 or 1"]
+description = "<code>maze</code> is an <code>n x n</code> grid where <code>1</code> is an open cell and <code>0</code> is a wall. A rat starts at the top-left cell and wants to reach the bottom-right cell.<p>It moves one step at a time as <code>D</code> (down), <code>L</code> (left), <code>R</code> (right) or <code>U</code> (up), never steps on a wall and never visits the same cell twice in one path. Return every possible path as a string of moves; return an empty list if there is none. The paths may be returned in any order.</p>"
+starter_code = '''
+def rat_in_a_maze(maze: list[list[int]]) -> list[str]:
+    # Try the four moves from each open, unvisited cell; mark the cell while it is on the path and unmark it on the way back.
+    pass
+'''
+solution_code = '''
+def rat_in_a_maze(maze: list[list[int]]) -> list[str]:
+    n = len(maze)
+    paths = []
+    if maze[0][0] == 0:
+        return paths
+    visited = [[False] * n for _ in range(n)]
+    moves = [("D", 1, 0), ("L", 0, -1), ("R", 0, 1), ("U", -1, 0)]
+    def walk(r: int, c: int, path: str) -> None:
+        if r == n - 1 and c == n - 1:
+            paths.append(path)
+            return
+        visited[r][c] = True
+        for letter, dr, dc in moves:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and not visited[nr][nc]:
+                walk(nr, nc, path + letter)
+        visited[r][c] = False
+    walk(0, 0, "")
+    return paths
+'''
+
+[[examples]]
+input = "a 4 x 4 maze with one wall column"
+output = "[\"DDRDRR\", \"DRDDRR\"]"
+note = "Two routes lead to the exit"
+
+[[examples]]
+input = "a 2 x 2 maze with no walls"
+output = "[\"DR\", \"RD\"]"
+note = "Down then right, or right then down"
+
+[[hints]]
+text = "<p>From any cell the rat has up to four moves. What stops it from walking in circles forever?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a visited grid. A cell is blocked while it is on the current path, but a different path may use it again.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the recursion returns from a cell, the cell must become available again. Record the path as soon as the last cell is reached.</p>"
+
+[[approaches]]
+name = "Enumerate all walks, then filter"
+description = "<p>Generate move strings and test each one against the maze.</p>"
+time_complexity = "O(4^(n*n))"
+space_complexity = "O(n * n)"
+
+[[approaches]]
+name = "DFS with visited marking"
+description = "<p>Only extend onto open, unvisited cells and unmark on return.</p>"
+time_complexity = "O(4^(n*n))"
+space_complexity = "O(n * n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 17
+note = "Unmarking lets other paths pass through this cell later; only cells on the current path are blocked."
+
+[[trace_predictions]]
+line = 10
+question = "For the 2 x 2 maze with no walls, what is <code>path</code> the first time <code>paths.append(path)</code> is reached?"
+answer = "\"DR\", the first route to the exit (down was tried first)."
+
+[[test_cases]]
+input = "[[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]"
+expected_output = "[\"DDRDRR\", \"DRDDRR\"]"
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "[\"DR\", \"RD\"]"
+
+[[test_cases]]
+input = "[[1, 0], [0, 1]]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1], [1, 1]]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+expected_output = "[\"DDRR\", \"DDRURD\", \"DDRUURDD\", \"DRDR\", \"DRRD\", \"DRURDD\", \"RDDR\", \"RDLDRR\", \"RDRD\", \"RRDD\", \"RRDLDR\", \"RRDLLDRR\"]"
+is_hidden = true

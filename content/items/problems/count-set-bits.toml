@@ -1,0 +1,91 @@
+uid = "problem:count-set-bits"
+slug = "count-set-bits"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Count Set Bits"
+function_name = "count_set_bits"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Accumulator", "Bitwise AND"]
+constraints = ["0 <= n <= 2^31 - 1"]
+description = "<p>Return the number of <code>1</code> bits in the binary representation of the non-negative integer <code>n</code>.</p>"
+starter_code = '''
+def count_set_bits(n: int) -> int:
+    # Repeatedly clear the lowest set bit of n and count how many times you can do it.
+    pass
+'''
+solution_code = '''
+def count_set_bits(n: int) -> int:
+    count = 0
+    while n > 0:
+        n &= n - 1
+        count += 1
+    return count
+'''
+
+[[examples]]
+input = "n = 13"
+output = "3"
+note = "13 is 1101 in binary, which has three 1s"
+
+[[examples]]
+input = "n = 255"
+output = "8"
+note = "255 is 11111111, eight 1s"
+
+[[hints]]
+text = "<p>Write 13 in binary. What would you look at to count its 1s?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Is there an operation that removes exactly one 1 bit per step, so the loop runs once per set bit?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare n with n - 1 in binary: the lowest 1 and every bit below it change. What does n AND (n - 1) give?</p>"
+
+[[approaches]]
+name = "Test every bit"
+description = "<p>Shift right and test the lowest bit until n becomes 0.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Clear the lowest set bit"
+description = "<p>n &amp; (n - 1) drops one 1 bit per step (Kernighan's trick).</p>"
+time_complexity = "O(number of set bits)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "n &amp; (n - 1) clears the lowest set bit, so the loop runs once per 1 bit rather than once per bit position."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 13, what are <code>n</code> and <code>count</code> the second time <code>count += 1</code> is reached?"
+answer = "n = 8 and count = 1."
+
+[[test_cases]]
+input = "13"
+expected_output = "3"
+
+[[test_cases]]
+input = "255"
+expected_output = "8"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1073741823"
+expected_output = "30"
+is_hidden = true

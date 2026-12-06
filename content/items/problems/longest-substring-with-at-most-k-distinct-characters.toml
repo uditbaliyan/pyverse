@@ -1,0 +1,98 @@
+uid = "problem:longest-substring-with-at-most-k-distinct-characters"
+slug = "longest-substring-with-at-most-k-distinct-characters"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Substring With At Most K Distinct Characters"
+difficulty = "medium"
+function_name = "longest_k_distinct"
+function_signature = "(s: str, k: int) -> int"
+trace_case = 1
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dictionary Counting", "Shrinking Window"]
+constraints = ["1 <= len(s) <= 10^5", "0 <= k <= 26", "s has lowercase letters only"]
+description = "<p>Given a string <code>s</code> and an integer <code>k</code>, return the length of the longest substring that contains at most <code>k</code> different characters.</p>"
+starter_code = '''
+def longest_k_distinct(s: str, k: int) -> int:
+    # Slide a window and keep a count per character; shrink while there are more than k kinds.
+    pass
+'''
+solution_code = '''
+def longest_k_distinct(s: str, k: int) -> int:
+    counts = {}
+    left = 0
+    best = 0
+    for right, ch in enumerate(s):
+        counts[ch] = counts.get(ch, 0) + 1
+        while len(counts) > k:
+            counts[s[left]] -= 1
+            if counts[s[left]] == 0:
+                del counts[s[left]]
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "s = \"abaccc\", k = 2"
+output = "4"
+note = "The substring \"accc\" has only the characters a and c"
+
+[[hints]]
+text = "<p>What changes in the window when you add one character on the right?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Store the number of occurrences of each character inside the window in a dictionary.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the dictionary has more than k keys, advance the left edge, decrementing counts and deleting keys that hit zero.</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Count distinct characters in every substring.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Window with a count map"
+description = "<p>Both edges only move forward.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "When the last copy of a character leaves the window its key must be removed, otherwise len(counts) would overstate the distinct count."
+
+[[trace_predictions]]
+line = 8
+question = "For s = \"eceba\" and k = 2, what is counts the first time this line is reached?"
+answer = "{'e': 2, 'c': 1, 'b': 1} with left = 0."
+
+[[test_cases]]
+input = "\"eceba\", 2"
+expected_output = "3"
+
+[[test_cases]]
+input = "\"aa\", 1"
+expected_output = "2"
+
+[[test_cases]]
+input = "\"abaccc\", 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "\"a\", 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abcabc\", 5"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abcd\", 1"
+expected_output = "1"
+is_hidden = true

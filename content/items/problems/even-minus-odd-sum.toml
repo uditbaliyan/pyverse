@@ -1,0 +1,94 @@
+uid = "problem:even-minus-odd-sum"
+slug = "even-minus-odd-sum"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Even Sum Minus Odd Sum"
+function_name = "even_odd_difference"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "Modulo"]
+constraints = ["0 <= len(nums) <= 10^5"]
+description = "<p>Return (the sum of the even numbers in <code>nums</code>) minus (the sum of the odd numbers). The result can be negative. Negative numbers count as odd or even by the usual rule (-3 is odd, -4 is even).</p>"
+starter_code = '''
+def even_odd_difference(nums: list[int]) -> int:
+    # Keep two running sums, one for evens and one for odds.
+    pass
+'''
+solution_code = '''
+def even_odd_difference(nums: list[int]) -> int:
+    even_sum = 0
+    odd_sum = 0
+    for x in nums:
+        if x % 2 == 0:
+            even_sum += x
+        else:
+            odd_sum += x
+    return even_sum - odd_sum
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5, 6]"
+output = "3"
+note = "Evens sum to 12, odds to 9, and 12 - 9 = 3"
+
+[[hints]]
+text = "<p>How do you tell whether a number is even?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use <code>x % 2 == 0</code> and keep a separate total for each group.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return <code>even_sum - odd_sum</code> after the loop.</p>"
+
+[[approaches]]
+name = "Two passes"
+description = "<p>Sum evens, then sum odds, with two generator expressions.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "One pass, two totals"
+description = "<p>Route each number to the right accumulator.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "In Python -3 % 2 is 1, so the remainder test classifies negative numbers correctly as well."
+
+[[trace_predictions]]
+line = 9
+question = "For [1, 2, 3, 4, 5, 6], what are even_sum and odd_sum when <code>return</code> is reached?"
+answer = "even_sum = 12 and odd_sum = 9, so the answer is 3."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[10, 7, 4]"
+expected_output = "7"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, 2]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "-5"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "0"
+is_hidden = true

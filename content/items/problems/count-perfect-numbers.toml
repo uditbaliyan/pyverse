@@ -1,0 +1,96 @@
+uid = "problem:count-perfect-numbers"
+slug = "count-perfect-numbers"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Count Perfect Numbers"
+difficulty = "medium"
+function_name = "count_perfect_numbers"
+function_signature = "(limit: int) -> int"
+trace_case = 2
+patterns = ["Iteration", "Math"]
+techniques = ["Accumulator", "Nested Loops"]
+constraints = ["1 <= limit <= 1000"]
+description = "<p>A perfect number equals the sum of its proper divisors (all positive divisors except itself). For example 6 = 1 + 2 + 3.</p><p>Return how many perfect numbers are at most <code>limit</code>.</p>"
+starter_code = '''
+def count_perfect_numbers(limit: int) -> int:
+    # For each n, add up its divisors below n and compare with n.
+    pass
+'''
+solution_code = '''
+def count_perfect_numbers(limit: int) -> int:
+    count = 0
+    for n in range(2, limit + 1):
+        divisor_sum = 1
+        for d in range(2, n // 2 + 1):
+            if n % d == 0:
+                divisor_sum += d
+        if divisor_sum == n:
+            count += 1
+    return count
+'''
+
+[[examples]]
+input = "limit = 30"
+output = "2"
+note = "6 = 1 + 2 + 3 and 28 = 1 + 2 + 4 + 7 + 14"
+
+[[hints]]
+text = "<p>What is a 'proper divisor', and which numbers can never be one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Divisors of n (other than n) are at most n // 2. Sum them and compare with n.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start <code>divisor_sum</code> at 1 (1 always divides n) and loop d from 2 to n // 2.</p>"
+
+[[approaches]]
+name = "Scan every smaller number"
+description = "<p>Test d = 1..n-1 for each n.</p>"
+time_complexity = "O(limit^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Scan up to n // 2"
+description = "<p>No proper divisor exceeds n // 2, so half the work; pairing divisors up to sqrt(n) is faster still.</p>"
+time_complexity = "O(limit^2)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "1 divides every n, and n itself is left out because only proper divisors count."
+
+[[trace_predictions]]
+line = 8
+question = "For limit = 10, what is divisor_sum on the fifth arrival at the line <code>if divisor_sum == n</code> (n = 6)?"
+answer = "6, since 1 + 2 + 3 = 6."
+
+[[test_cases]]
+input = "30"
+expected_output = "2"
+
+[[test_cases]]
+input = "10"
+expected_output = "1"
+
+[[test_cases]]
+input = "5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "28"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "500"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "0"
+is_hidden = true

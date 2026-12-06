@@ -1,0 +1,89 @@
+uid = "problem:lower-triangle-matrix"
+slug = "lower-triangle-matrix"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Lower Triangle Matrix"
+difficulty = "medium"
+function_name = "lower_triangle"
+function_signature = "(size: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Conditional Expression", "Nested Loops"]
+constraints = ["1 <= size <= 50"]
+description = "<p>Return a <code>size x size</code> matrix with 1 on the main diagonal and everywhere below it, and 0 above the diagonal.</p>"
+starter_code = '''
+def lower_triangle(size: int) -> list[list[int]]:
+    # A cell (i, j) is 1 when j <= i.
+    pass
+'''
+solution_code = '''
+def lower_triangle(size: int) -> list[list[int]]:
+    matrix = []
+    for i in range(size):
+        row = []
+        for j in range(size):
+            row.append(1 if j <= i else 0)
+        matrix.append(row)
+    return matrix
+'''
+
+[[examples]]
+input = "size = 4"
+output = "[[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]]"
+note = "Row 1 is [1, 0, 0, 0] and row 4 is [1, 1, 1, 1]"
+
+[[hints]]
+text = "<p>Which cells are 1? Compare the column number with the row number.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A cell is on or below the diagonal when its column does not exceed its row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>row.append(1 if j <= i else 0)</code>."
+
+[[approaches]]
+name = "Compare indices"
+description = "<p>Decide each cell from its row and column.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+
+[[approaches]]
+name = "Row construction"
+description = "<p>Row i is <code>[1] * (i + 1) + [0] * (size - i - 1)</code>.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "Cell (i, j) is 1 when the column does not pass the row: that is the diagonal and everything below it."
+
+[[trace_predictions]]
+line = 7
+question = "For size = 4, what is row the third time <code>matrix.append(row)</code> is reached?"
+answer = "[1, 1, 1, 0]."
+
+[[test_cases]]
+input = "4"
+expected_output = "[[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]]"
+
+[[test_cases]]
+input = "3"
+expected_output = "[[1, 0, 0], [1, 1, 0], [1, 1, 1]]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[[1, 0], [1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[[1, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 1, 0], [1, 1, 1, 1, 1]]"
+is_hidden = true

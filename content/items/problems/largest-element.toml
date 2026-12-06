@@ -1,0 +1,91 @@
+uid = "problem:largest-element"
+slug = "largest-element"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Largest Element in an Array"
+function_name = "largest_element"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["Iteration", "Running Maximum"]
+constraints = ["1 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return the largest value in the non-empty list <code>nums</code>.</p><p>Do not use the built-in <code>max()</code>.</p>"
+starter_code = '''
+def largest_element(nums: list[int]) -> int:
+    # Start with the first value as the best so far and update it whenever you see something bigger.
+    pass
+'''
+solution_code = '''
+def largest_element(nums: list[int]) -> int:
+    largest = nums[0]
+    for i in range(1, len(nums)):
+        if nums[i] > largest:
+            largest = nums[i]
+    return largest
+'''
+
+[[examples]]
+input = "nums = [3, 9, 2, 17, 5, 11]"
+output = "17"
+note = "17 beats every other value"
+
+[[hints]]
+text = "<p>Why can you not start from 0 as the best value so far?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Start from <code>nums[0]</code> and look at the rest.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Update the best value only when the current element is strictly greater.</p>"
+
+[[approaches]]
+name = "Single scan"
+description = "<p>Keep the maximum seen so far.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[approaches]]
+name = "Sort and take the last"
+description = "<p>Sort, then read the last element.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[trace_notes]]
+line = 2
+note = "Starting from nums[0] keeps negative-only lists correct; a start of 0 would wrongly win."
+
+[[trace_predictions]]
+line = 6
+question = "For [3, 9, 2, 17, 5, 11], what is <code>largest</code> when this line is reached?"
+answer = "17."
+
+[[test_cases]]
+input = "[3, 9, 2, 17, 5, 11]"
+expected_output = "17"
+
+[[test_cases]]
+input = "[-4, -9, -1, -7]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 1, 2, 3]"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 100]"
+expected_output = "100"
+is_hidden = true

@@ -1,0 +1,111 @@
+uid = "problem:expression-add-operators"
+slug = "expression-add-operators"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Expression Add Operators"
+difficulty = "hard"
+function_name = "expression_add_operators"
+function_signature = "(num: str, target: int) -> list[str]"
+comparator = "sorted_list"
+trace_case = 3
+patterns = ["Recursion", "Strings"]
+techniques = ["Backtracking", "Slicing"]
+constraints = ["1 <= len(num) <= 10", "num contains only digits", "-2^31 <= target <= 2^31 - 1"]
+description = "<code>num</code> is a string of digits. Insert <code>+</code>, <code>-</code> or <code>*</code> between some digits (or none) so the expression evaluates to <code>target</code>, using normal precedence (multiplication first).<p>Operands must not have leading zeros (so <code>05</code> is not allowed, but <code>0</code> alone is). Return every valid expression; the order does not matter.</p>"
+starter_code = '''
+def expression_add_operators(num: str, target: int) -> list[str]:
+    # Choose the next operand, then try +, - and *; remember the last term so a * can undo it.
+    pass
+'''
+solution_code = '''
+def expression_add_operators(num: str, target: int) -> list[str]:
+    result = []
+    def build(index: int, expr: str, value: int, last: int) -> None:
+        if index == len(num):
+            if value == target:
+                result.append(expr)
+            return
+        for end in range(index + 1, len(num) + 1):
+            if end > index + 1 and num[index] == "0":
+                break
+            text = num[index:end]
+            n = int(text)
+            if index == 0:
+                build(end, text, n, n)
+            else:
+                build(end, expr + "+" + text, value + n, n)
+                build(end, expr + "-" + text, value - n, -n)
+                build(end, expr + "*" + text, value - last + last * n, last * n)
+    build(0, "", 0, 0)
+    return result
+'''
+
+[[examples]]
+input = "num = \"123\", target = 6"
+output = "[\"1+2+3\", \"1*2*3\"]"
+note = "1+2+3 and 1*2*3"
+
+[[examples]]
+input = "num = \"232\", target = 8"
+output = "[\"2+3*2\", \"2*3+2\"]"
+note = "2*3+2 and 2+3*2"
+
+[[hints]]
+text = "<p>Between every two digits you can put an operator or nothing (which makes a longer number). How many operand splits are possible?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Evaluate while you build instead of at the end: carry the running value and the last term added.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Multiplication binds tighter than the previous term, so a * must replace that term rather than add to the total. Watch out for operands with leading zeros.</p>"
+
+[[approaches]]
+name = "Build every expression, then evaluate"
+description = "<p>Generate all strings and evaluate each one.</p>"
+time_complexity = "O(4^n * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Backtracking with a running value"
+description = "<p>Track the value and the last term so each extension is O(1).</p>"
+time_complexity = "O(4^n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 18
+note = "A product applies to the previous term only: undo it (value - last) and add last * n in its place."
+
+[[trace_predictions]]
+line = 6
+question = "For num = \"12\", target = 3, what is <code>expr</code> the first time <code>result.append(expr)</code> is reached?"
+answer = "\"1+2\", the first expression that reaches the target."
+
+[[test_cases]]
+input = "\"123\", 6"
+expected_output = "[\"1+2+3\", \"1*2*3\"]"
+
+[[test_cases]]
+input = "\"232\", 8"
+expected_output = "[\"2+3*2\", \"2*3+2\"]"
+
+[[test_cases]]
+input = "\"12\", 3"
+expected_output = "[\"1+2\"]"
+
+[[test_cases]]
+input = "\"105\", 5"
+expected_output = "[\"1*0+5\", \"10-5\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"00\", 0"
+expected_output = "[\"0+0\", \"0-0\", \"0*0\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"3456237490\", 9191"
+expected_output = "[]"
+is_hidden = true

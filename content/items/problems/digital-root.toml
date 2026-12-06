@@ -1,0 +1,93 @@
+uid = "problem:digital-root"
+slug = "digital-root"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Digital Root"
+function_name = "digital_root"
+function_signature = "(n: int) -> int"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Accumulator", "Nested Loops"]
+constraints = ["0 <= n <= 10^9"]
+description = "<p>Replace <code>n</code> with the sum of its decimal digits, and keep doing that until only a single digit is left. Return that digit.</p><p>For <code>n = 9875</code> the chain is 9875 -> 29 -> 11 -> 2.</p>"
+starter_code = '''
+def digital_root(n: int) -> int:
+    # Sum the digits of n; repeat while the result still has two or more digits.
+    pass
+'''
+solution_code = '''
+def digital_root(n: int) -> int:
+    while n >= 10:
+        total = 0
+        while n > 0:
+            total += n % 10
+            n //= 10
+        n = total
+    return n
+'''
+
+[[examples]]
+input = "n = 9875"
+output = "2"
+note = "29, then 11, then 2"
+
+[[hints]]
+text = "<p>What does <code>n % 10</code> give you, and how do you drop that digit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>An inner loop sums the digits; an outer loop repeats while the sum is still 10 or more.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After the inner loop, assign <code>n = total</code> so the outer loop sees the digit sum.</p>"
+
+[[approaches]]
+name = "Repeat the digit sum"
+description = "<p>Simulate the process exactly as described.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Casting out nines"
+description = "<p>For n > 0 the answer is <code>1 + (n - 1) % 9</code>.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 7
+note = "Reassigning n restarts the outer loop on the digit sum, which is smaller than n, so the process must end."
+
+[[trace_predictions]]
+line = 7
+question = "For n = 9875, what is total the first time <code>n = total</code> is reached?"
+answer = "29 (9 + 8 + 7 + 5)."
+
+[[test_cases]]
+input = "123"
+expected_output = "6"
+
+[[test_cases]]
+input = "9875"
+expected_output = "2"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "99999"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "1"
+is_hidden = true

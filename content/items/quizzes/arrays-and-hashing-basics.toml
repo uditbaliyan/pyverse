@@ -1,0 +1,50 @@
+uid = "quiz:arrays-and-hashing-basics"
+slug = "arrays-and-hashing-basics"
+subject = "dsa/arrays-and-hashing"
+title = "Arrays & Hashing Basics"
+topic = "practice/arrays-and-hashing"
+instructions = "Three quick checks on lists, dicts and sets. Retry whenever you like."
+techniques = ["Hash Map", "Sets"]
+
+[[questions]]
+uid = "mcq:arrays-and-hashing-basics-cf2b5b46"
+text = "What is the average time complexity of a dictionary lookup in Python?"
+explanation = "Dicts are hash tables: one hash, one probe, so O(1) on average."
+
+[[questions.choices]]
+text = "O(1)"
+is_correct = true
+
+[[questions.choices]]
+text = "O(log n)"
+
+[[questions.choices]]
+text = "O(n)"
+
+[[questions.choices]]
+text = "O(n log n)"
+
+[[questions]]
+uid = "mcq:arrays-and-hashing-basics-8cf9fb06"
+text = "Which approach finds two values summing to a target in a single pass?"
+explanation = "Storing value -> index lets each element's complement be looked up in O(1), so one pass suffices."
+
+[[questions.choices]]
+text = "A dict from value to index"
+is_correct = true
+
+[[questions.choices]]
+text = "Nested loops over every pair"
+
+[[questions.choices]]
+text = "Sorting, then binary searching for each element"
+
+[[questions.choices]]
+text = "Reversing the list first"
+
+[[questions]]
+uid = "mcq:arrays-and-hashing-basics-a9a48e3c"
+type = "true_false"
+text = "A Python set can contain duplicate values."
+explanation = "False: a set holds unique elements; adding a duplicate leaves it unchanged."
+correct_bool = false

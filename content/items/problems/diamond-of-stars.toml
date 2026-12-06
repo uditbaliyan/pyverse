@@ -1,0 +1,88 @@
+uid = "problem:diamond-of-stars"
+slug = "diamond-of-stars"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Diamond of Stars"
+difficulty = "medium"
+function_name = "diamond"
+function_signature = "(size: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Builtins", "String Repetition"]
+constraints = ["1 <= size <= 99", "size is odd"]
+description = "<p>Return the lines of a star diamond with <code>size</code> rows (<code>size</code> is odd). The widest row is in the middle and has <code>size</code> stars; each row away from the middle has two fewer.</p><p>Pad each line on the left with spaces so the diamond is centred. Do not add trailing spaces.</p>"
+starter_code = '''
+def diamond(size: int) -> list[str]:
+    # Work out how many stars row i has, then pad with (size - stars) // 2 spaces.
+    pass
+'''
+solution_code = '''
+def diamond(size: int) -> list[str]:
+    mid = size // 2
+    lines = []
+    for i in range(size):
+        stars = size - 2 * abs(mid - i)
+        lines.append(" " * ((size - stars) // 2) + "*" * stars)
+    return lines
+'''
+
+[[examples]]
+input = "size = 5"
+output = "[\"  *\", \" ***\", \"*****\", \" ***\", \"  *\"]"
+note = "Rows hold 1, 3, 5, 3, 1 stars"
+
+[[hints]]
+text = "<p>How does the star count change as you move away from the middle row?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Row i is <code>abs(mid - i)</code> rows from the middle; each step away removes 2 stars.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>stars = size - 2 * abs(mid - i)</code>, then <code>\" \" * ((size - stars) // 2) + \"*\" * stars</code>."
+
+[[approaches]]
+name = "Build top half, mirror it"
+description = "<p>Build rows up to the middle, then add them again in reverse.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+
+[[approaches]]
+name = "Distance from the middle"
+description = "<p>One loop; star count comes from the distance to the middle row.</p>"
+time_complexity = "O(size^2)"
+space_complexity = "O(size^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "abs(mid - i) is the distance from the widest row; each step away trims one star from each side, hence 2 * distance."
+
+[[trace_predictions]]
+line = 6
+question = "For size = 5, what is stars the third time <code>lines.append(...)</code> is reached (i = 2)?"
+answer = "5, the widest row (it sits at the middle)."
+
+[[test_cases]]
+input = "5"
+expected_output = "[\"  *\", \" ***\", \"*****\", \" ***\", \"  *\"]"
+
+[[test_cases]]
+input = "3"
+expected_output = "[\" *\", \"***\", \" *\"]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[\"*\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "[\"   *\", \"  ***\", \" *****\", \"*******\", \" *****\", \"  ***\", \"   *\"]"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "[\"    *\", \"   ***\", \"  *****\", \" *******\", \"*********\", \" *******\", \"  *****\", \"   ***\", \"    *\"]"
+is_hidden = true

@@ -1,0 +1,100 @@
+uid = "problem:linked-list-cycle"
+slug = "linked-list-cycle"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Detect a Cycle"
+difficulty = "medium"
+function_name = "has_cycle"
+function_signature = "(nxt: list[int]) -> bool"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Fast And Slow Pointers"]
+constraints = ["1 <= len(nxt) <= 1000", "-1 <= nxt[i] < len(nxt)"]
+description = "<p>A linked list is described by a list <code>nxt</code> where <code>nxt[i]</code> is the index of the node that follows node <code>i</code>, or <code>-1</code> if node <code>i</code> is the last node. The list starts at node 0.</p><p>Return <code>True</code> if following the links from node 0 ever revisits a node (a loop), otherwise <code>False</code>.</p>"
+starter_code = '''
+def has_cycle(nxt: list[int]) -> bool:
+    # Move a slow pointer one link and a fast pointer two links per step; if they ever meet there is a loop.
+    pass
+'''
+solution_code = '''
+def has_cycle(nxt: list[int]) -> bool:
+    slow = 0
+    fast = 0
+    while fast != -1 and nxt[fast] != -1:
+        slow = nxt[slow]
+        fast = nxt[nxt[fast]]
+        if slow == fast:
+            return True
+    return False
+'''
+
+[[examples]]
+input = "nxt = [1, 2, 3, 4, 2]"
+output = "True"
+note = "Node 4 links back to node 2"
+
+[[examples]]
+input = "nxt = [1, 2, 3, -1]"
+output = "False"
+note = "The chain simply ends at node 3"
+
+[[hints]]
+text = "<p>Remembering every visited node works but costs memory. Is there a way to notice a loop with only two variables?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Two runners on a circular track, one faster, must eventually meet.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Move slow by one link and fast by two. If fast reaches -1 the list ends and there is no loop.</p>"
+
+[[approaches]]
+name = "Visited set"
+description = "<p>Remember each node; stop when one repeats.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Floyd's tortoise and hare"
+description = "<p>A fast and a slow pointer meet inside any loop.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Both checks guard the double step: fast must not be at the end, and the node after it must exist."
+
+[[trace_predictions]]
+line = 8
+question = "For nxt = [1, 2, 3, 4, 2], what are <code>slow</code> and <code>fast</code> the first time <code>return True</code> is reached?"
+answer = "slow = 3 and fast = 3; the two pointers have met inside the loop."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 2]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 3, -1]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[-1]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, -1]"
+expected_output = "False"
+is_hidden = true

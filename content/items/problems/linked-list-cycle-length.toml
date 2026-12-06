@@ -1,0 +1,100 @@
+uid = "problem:linked-list-cycle-length"
+slug = "linked-list-cycle-length"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Length of the Cycle"
+difficulty = "medium"
+function_name = "loop_length"
+function_signature = "(nxt: list[int]) -> int"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Fast And Slow Pointers"]
+constraints = ["1 <= len(nxt) <= 1000", "-1 <= nxt[i] < len(nxt)"]
+description = "<p>A linked list is described by a list <code>nxt</code> where <code>nxt[i]</code> is the index of the node that follows node <code>i</code>, or <code>-1</code> if node <code>i</code> is the last node. The list starts at node 0.</p><p>If following the links from node 0 leads into a loop, return how many nodes the loop contains. If there is no loop, return <code>0</code>.</p>"
+starter_code = '''
+def loop_length(nxt: list[int]) -> int:
+    # Find a node inside the loop with a slow and a fast pointer, then count steps until you come back to it.
+    pass
+'''
+solution_code = '''
+def loop_length(nxt: list[int]) -> int:
+    slow = 0
+    fast = 0
+    while fast != -1 and nxt[fast] != -1:
+        slow = nxt[slow]
+        fast = nxt[nxt[fast]]
+        if slow == fast:
+            length = 1
+            node = nxt[slow]
+            while node != slow:
+                length += 1
+                node = nxt[node]
+            return length
+    return 0
+'''
+
+[[examples]]
+input = "nxt = [1, 2, 3, 4, 2]"
+output = "3"
+note = "The loop is nodes 2, 3 and 4"
+
+[[examples]]
+input = "nxt = [1, 2, 3, -1]"
+output = "0"
+note = "No loop"
+
+[[hints]]
+text = "<p>Counting the loop is easy if you start from a node that is certainly inside it. How do you get one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When the slow and fast pointers meet, that node is on the loop.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>From that node, follow the links and count steps until you return to it.</p>"
+
+[[approaches]]
+name = "Visited map of positions"
+description = "<p>Record when each node was first seen; the loop length is the difference when one repeats.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Floyd then count"
+description = "<p>Meet inside the loop, then walk once around it.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 10
+note = "node starts one link past slow and length starts at 1, so the walk counts every node on the loop exactly once."
+
+[[trace_predictions]]
+line = 11
+question = "For nxt = [1, 2, 3, 4, 2], what are <code>length</code> and <code>node</code> the second time <code>length += 1</code> is reached?"
+answer = "length = 2 and node = 2."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 2]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 2, 3, -1]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 3]"
+expected_output = "4"
+is_hidden = true

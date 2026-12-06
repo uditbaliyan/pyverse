@@ -1,0 +1,92 @@
+uid = "problem:middle-of-the-list"
+slug = "middle-of-the-list"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Middle of the List"
+function_name = "middle_of_list"
+function_signature = "(values: list[int]) -> int"
+trace_case = 2
+patterns = ["Two Pointers"]
+techniques = ["Fast And Slow Pointers"]
+constraints = ["1 <= len(values) <= 100"]
+description = "<p>Return the middle item of <code>values</code>. If there are two middle items, return the second one. Find it with a slow index that moves one step while a fast index moves two.</p>"
+starter_code = '''
+def middle_of_list(values: list[int]) -> int:
+    # Advance slow by 1 and fast by 2 until fast cannot move two more steps; slow is the middle.
+    pass
+'''
+solution_code = '''
+def middle_of_list(values: list[int]) -> int:
+    slow = 0
+    fast = 0
+    while fast + 1 < len(values):
+        slow += 1
+        fast += 2
+    return values[slow]
+'''
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5]"
+output = "3"
+note = "3 is in the centre"
+
+[[examples]]
+input = "values = [1, 2, 3, 4, 5, 6]"
+output = "4"
+note = "3 and 4 are both middles; return the second"
+
+[[hints]]
+text = "<p>Counting the length first takes two passes. Can you find the middle in a single pass?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If one index moves twice as fast as another, where is the slower one when the faster one finishes?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop when fast has no room for another full step; check both odd and even lengths by hand.</p>"
+
+[[approaches]]
+name = "Count then index"
+description = "<p>Use len(values) // 2.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Slow and fast indices"
+description = "<p>Slow reaches the middle as fast reaches the end (the linked-list technique).</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "fast + 1 < len means fast can still take its two-step jump or has an item after it."
+
+[[trace_predictions]]
+line = 6
+question = "For values = [1, 2, 3, 4, 5, 6], what are <code>slow</code> and <code>fast</code> the second time <code>fast += 2</code> is reached?"
+answer = "slow = 2 and fast = 2."
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[9]"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 8, 15, 16, 23, 42, 7, 3]"
+expected_output = "23"
+is_hidden = true

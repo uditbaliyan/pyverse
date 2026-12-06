@@ -1,0 +1,113 @@
+uid = "problem:four-sum"
+slug = "four-sum"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "4Sum"
+difficulty = "hard"
+function_name = "four_sum"
+function_signature = "(nums: list[int], target: int) -> list[list[int]]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Arrays", "Sorting", "Two Pointers"]
+techniques = ["Duplicate Skipping", "Sorting", "Two Pointers"]
+constraints = ["0 <= len(nums) <= 200", "-10^9 <= nums[i] <= 10^9", "-10^9 <= target <= 10^9"]
+description = "<p>Return every <strong>unique</strong> quadruplet of values from <code>nums</code> that adds up to <code>target</code>. The four values must come from four different positions, and no two quadruplets in the answer may contain the same four values.</p><p>Each quadruplet is listed in ascending order; the quadruplets themselves may come in any order.</p>"
+starter_code = '''
+def four_sum(nums: list[int], target: int) -> list[list[int]]:
+    # Sort, fix the first two values with nested loops (skipping repeats), then close in with two pointers.
+    pass
+'''
+solution_code = '''
+def four_sum(nums: list[int], target: int) -> list[list[int]]:
+    nums = sorted(nums)
+    n = len(nums)
+    result = []
+    for a in range(n - 3):
+        if a > 0 and nums[a] == nums[a - 1]:
+            continue
+        for b in range(a + 1, n - 2):
+            if b > a + 1 and nums[b] == nums[b - 1]:
+                continue
+            lo, hi = b + 1, n - 1
+            while lo < hi:
+                total = nums[a] + nums[b] + nums[lo] + nums[hi]
+                if total < target:
+                    lo += 1
+                elif total > target:
+                    hi -= 1
+                else:
+                    result.append([nums[a], nums[b], nums[lo], nums[hi]])
+                    lo += 1
+                    hi -= 1
+                    while lo < hi and nums[lo] == nums[lo - 1]:
+                        lo += 1
+                    while lo < hi and nums[hi] == nums[hi + 1]:
+                        hi -= 1
+    return result
+'''
+
+[[examples]]
+input = "nums = [1, 0, -1, 0, -2, 2], target = 0"
+output = "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]"
+note = "three distinct quadruplets"
+
+[[hints]]
+text = "<p>Sorting lets you reason about sums being too small or too large.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Fix the first two values; the remaining pair is a sorted two-sum problem solved by two pointers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>To avoid duplicate quadruplets, skip a value equal to the previous one at every level, and also after recording a match.</p>"
+
+[[approaches]]
+name = "Brute force"
+description = "<p>Try all four-index combinations and deduplicate with a set.</p>"
+time_complexity = "O(n^4)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Sort + two pointers"
+description = "<p>Two nested loops plus a two-pointer sweep.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(1) beyond the output"
+is_optimal = true
+
+[[trace_notes]]
+line = 15
+note = "total < target means the sum is too small, so only moving lo right (to a larger value) can help."
+
+[[trace_predictions]]
+line = 19
+question = "For the first example, what are <code>nums[lo]</code> and <code>nums[hi]</code> the first time this line is reached?"
+answer = "1 and 2: the sorted list is [-2, -1, 0, 0, 1, 2] and a = -2, b = -1."
+
+[[test_cases]]
+input = "[1, 0, -1, 0, -2, 2], 0"
+expected_output = "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]"
+
+[[test_cases]]
+input = "[2, 2, 2, 2, 2], 8"
+expected_output = "[[2, 2, 2, 2]]"
+
+[[test_cases]]
+input = "[1, 2, 3], 6"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0, 0], 0"
+expected_output = "[[0, 0, 0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -1, 0, 2, 4, 5], 2"
+expected_output = "[[-3, -1, 2, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[], 0"
+expected_output = "[]"
+is_hidden = true

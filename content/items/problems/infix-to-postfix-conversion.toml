@@ -1,0 +1,105 @@
+uid = "problem:infix-to-postfix-conversion"
+slug = "infix-to-postfix-conversion"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Infix to Postfix Conversion"
+difficulty = "medium"
+function_name = "infix_to_postfix"
+function_signature = "(expression: str) -> str"
+trace_case = 1
+patterns = ["Parsing", "Stack"]
+techniques = ["Operator Precedence", "Shunting Yard"]
+constraints = ["1 <= len(expression) <= 1000", "Valid expression, no spaces"]
+description = "<p>Convert an infix expression to postfix (reverse Polish) notation. Operands are single letters or digits; operators are <code>+ - * / ^</code> and parentheses may appear.</p><code>^</code> has the highest precedence and is right-associative, <code>* /</code> come next and <code>+ -</code> are lowest; the other operators are left-associative. The expression has no spaces."
+starter_code = '''
+def infix_to_postfix(expression: str) -> str:
+    # Send operands straight to the output; use a stack of operators and pop higher-precedence ones first.
+    pass
+'''
+solution_code = '''
+def infix_to_postfix(expression: str) -> str:
+    precedence = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3}
+    output = []
+    stack = []
+    for ch in expression:
+        if ch.isalnum():
+            output.append(ch)
+        elif ch == "(":
+            stack.append(ch)
+        elif ch == ")":
+            while stack[-1] != "(":
+                output.append(stack.pop())
+            stack.pop()
+        else:
+            while stack and stack[-1] != "(" and (precedence[stack[-1]] > precedence[ch] or (precedence[stack[-1]] == precedence[ch] and ch != "^")):
+                output.append(stack.pop())
+            stack.append(ch)
+    while stack:
+        output.append(stack.pop())
+    return "".join(output)
+'''
+
+[[examples]]
+input = "expression = \"(a+b)*c\""
+output = "\"ab+c*\""
+note = "The sum happens first because of the parentheses"
+
+[[hints]]
+text = "<p>Operands never need to wait: they go straight to the output in their original order.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Operators wait on a stack. Before pushing a new operator, pop the ones that must be applied first (higher precedence, or equal precedence when the operator is left-associative).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>An opening parenthesis is pushed and never popped by an operator; a closing parenthesis pops everything back to the matching opening one.</p>"
+
+[[approaches]]
+name = "Build a tree, then walk it"
+description = "<p>Parse into an expression tree and emit a post-order walk.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Shunting-yard with a stack"
+description = "<p>A single left-to-right pass with an operator stack.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 14
+note = "Equal precedence pops only for left-associative operators; ^ is right-associative, so a^b^c keeps the first ^ waiting."
+
+[[trace_predictions]]
+line = 13
+question = "For \"(a+b)*c\", what is output the first time this line is reached?"
+answer = "['a', 'b', '+']: the sum was emitted before the parenthesis is discarded."
+
+[[test_cases]]
+input = "\"(a+b)*c\""
+expected_output = "\"ab+c*\""
+
+[[test_cases]]
+input = "\"a+b*c\""
+expected_output = "\"abc*+\""
+
+[[test_cases]]
+input = "\"a^b^c\""
+expected_output = "\"abc^^\""
+
+[[test_cases]]
+input = "\"a-b-c\""
+expected_output = "\"ab-c-\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"a\""
+expected_output = "\"a\""
+is_hidden = true
+
+[[test_cases]]
+input = "\"a+b*(c^d-e)^(f+g*h)-i\""
+expected_output = "\"abcd^e-fgh*+^*+i-\""
+is_hidden = true

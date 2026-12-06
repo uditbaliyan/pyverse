@@ -1,0 +1,100 @@
+uid = "problem:best-time-to-buy-and-sell-stock"
+slug = "best-time-to-buy-and-sell-stock"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Best Time to Buy and Sell Stock"
+function_name = "max_profit"
+function_signature = "(prices: list[int]) -> int"
+trace_case = 1
+patterns = ["Greedy", "Sliding Window"]
+techniques = ["Accumulator"]
+constraints = ["1 <= prices.length <= 10^5", "0 <= prices[i] <= 10^4"]
+description = "<code>prices[i]</code> is the price of a stock on day <code>i</code>. You may buy on one day and sell on a <strong>later</strong> day.<p>Return the maximum profit you can make. If no profit is possible, return <code>0</code>.</p>"
+starter_code = '''
+def max_profit(prices: list[int]) -> int:
+    # Return the best profit from one buy followed by one later sell.
+    pass
+'''
+solution_code = '''
+def max_profit(prices: list[int]) -> int:
+    lowest = prices[0]
+    best = 0
+    for price in prices:
+        if price < lowest:
+            lowest = price
+        elif price - lowest > best:
+            best = price - lowest
+    return best
+'''
+
+[[examples]]
+input = "prices = [7,1,5,3,6,4]"
+output = "5"
+note = "Buy at 1, sell at 6."
+
+[[examples]]
+input = "prices = [7,6,4,3,1]"
+output = "0"
+note = "Prices only fall, so do not trade."
+
+[[hints]]
+text = "<p>For any selling day, which buying day would be best?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The best day to buy before day <code>i</code> is the cheapest day seen so far. Track it as you scan.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>At each price: if it is a new low, remember it; otherwise see whether <code>price - lowest</code> beats the best profit so far.</p>"
+
+[[approaches]]
+name = "Try every pair of days"
+description = "<p>Two nested loops over buy and sell days.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Track the lowest price so far"
+description = "<p>One pass keeps the cheapest buy price and the best profit.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "A new low is the best day to have bought so far. Nothing earlier can beat it."
+every_visit = true
+
+[[trace_predictions]]
+line = 9
+question = "For [7, 1, 5, 3, 6, 4], what does best hold when the function returns?"
+answer = "5: buy at 1, sell at 6."
+
+[[test_cases]]
+input = "[7, 1, 5, 3, 6, 4]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[7, 6, 4, 3, 1]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[2, 4, 1]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 2, 0, 1]"
+expected_output = "1"
+is_hidden = true

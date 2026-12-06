@@ -1,0 +1,96 @@
+uid = "problem:subsequence-with-sum-k"
+slug = "subsequence-with-sum-k"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Subsequence With Sum K"
+difficulty = "medium"
+function_name = "has_subsequence_with_sum"
+function_signature = "(nums: list[int], k: int) -> bool"
+trace_case = 1
+patterns = ["Recursion"]
+techniques = ["Backtracking", "Early Exit"]
+constraints = ["1 <= len(nums) <= 20", "1 <= nums[i] <= 100", "1 <= k <= 1000"]
+description = "<p>A subsequence keeps some of the elements of <code>nums</code> in their original order (it may skip any of them). Return <code>True</code> if at least one non-empty subsequence adds up to exactly <code>k</code>, otherwise <code>False</code>.</p>"
+starter_code = '''
+def has_subsequence_with_sum(nums: list[int], k: int) -> bool:
+    # For each index choose to take the element or skip it; stop with True as soon as the remaining sum hits 0.
+    pass
+'''
+solution_code = '''
+def has_subsequence_with_sum(nums: list[int], k: int) -> bool:
+    def search(i: int, remaining: int) -> bool:
+        if remaining == 0:
+            return True
+        if i == len(nums) or remaining < 0:
+            return False
+        if search(i + 1, remaining - nums[i]):
+            return True
+        return search(i + 1, remaining)
+    return search(0, k)
+'''
+
+[[examples]]
+input = "nums = [3, 34, 4, 12, 5, 2], k = 9"
+output = "True"
+note = "4 + 5 = 9"
+
+[[examples]]
+input = "nums = [1, 2, 3], k = 7"
+output = "False"
+note = "All three together only reach 6"
+
+[[hints]]
+text = "<p>For every element there are exactly two options. What are they, and what do they do to the sum you still need?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Write a function of (index, remaining) that answers: can the elements from index onward make exactly remaining?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Because every number is positive, a negative remaining can never recover, so that branch can stop early.</p>"
+
+[[approaches]]
+name = "Take or skip recursion"
+description = "<p>Try both options for every element, stopping when the target is reached.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Dynamic programming over sums"
+description = "<p>Track which sums up to k are reachable after each element.</p>"
+time_complexity = "O(n * k)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 3
+note = "Positive numbers only ever grow a subsequence sum, so remaining == 0 means a non-empty match was found."
+
+[[trace_predictions]]
+line = 4
+question = "For nums = [3, 34, 4, 12, 5, 2], k = 9, what is <code>i</code> the first time <code>return True</code> is reached?"
+answer = "i = 6; the subsequence 3 + 4 + 2 = 9 was found, so the search stops with True."
+
+[[test_cases]]
+input = "[3, 34, 4, 12, 5, 2], 9"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 3], 7"
+expected_output = "False"
+
+[[test_cases]]
+input = "[7], 7"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 4, 6], 5"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5], 10"
+expected_output = "True"
+is_hidden = true

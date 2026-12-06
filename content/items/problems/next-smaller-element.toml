@@ -1,0 +1,95 @@
+uid = "problem:next-smaller-element"
+slug = "next-smaller-element"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Next Smaller Element"
+difficulty = "medium"
+function_name = "next_smaller_element"
+function_signature = "(arr: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Monotonic Stack"]
+techniques = ["Increasing Stack", "Reverse Iteration"]
+constraints = ["1 <= len(arr) <= 10^5", "1 <= arr[i] <= 10^9"]
+description = "<p>For each element of <code>arr</code> find the first element to its right that is strictly smaller, and return those values in order. Use <code>-1</code> when no smaller element exists on the right.</p>"
+starter_code = '''
+def next_smaller_element(arr: list[int]) -> list[int]:
+    # Scan from right to left, popping stack values that are not smaller than the current one.
+    pass
+'''
+solution_code = '''
+def next_smaller_element(arr: list[int]) -> list[int]:
+    result = [-1] * len(arr)
+    stack = []
+    for i in range(len(arr) - 1, -1, -1):
+        while stack and stack[-1] >= arr[i]:
+            stack.pop()
+        if stack:
+            result[i] = stack[-1]
+        stack.append(arr[i])
+    return result
+'''
+
+[[examples]]
+input = "arr = [4, 8, 5, 2, 25]"
+output = "[2, 5, 2, -1, -1]"
+note = "2 is the first smaller value after 4; after 8 it is 5; after 5 it is 2"
+
+[[hints]]
+text = "<p>Scanning right from every element repeats a lot of work.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Go from right to left and keep a stack of candidates; a candidate that is not smaller than arr[i] can never be the answer for anything further left.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Pop those useless values, read the top as the answer (if any), then push the current value.</p>"
+
+[[approaches]]
+name = "Scan right for each element"
+description = "<p>For every index walk right until a smaller value is found.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Right-to-left stack"
+description = "<p>Each value is pushed and popped at most once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "A value on the stack that is greater than or equal to arr[i] is hidden behind arr[i] for every element further left, so it can be discarded."
+
+[[trace_predictions]]
+line = 8
+question = "For [4, 8, 5, 2, 25], what is stack the first time this line is reached?"
+answer = "[2]: the next smaller value after 5 is 2."
+
+[[test_cases]]
+input = "[4, 8, 5, 2, 25]"
+expected_output = "[2, 5, 2, -1, -1]"
+
+[[test_cases]]
+input = "[5, 6, 2, 3, 1, 7]"
+expected_output = "[2, 2, 1, 1, -1, -1]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[-1, -1, -1]"
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "[-1, -1, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9]"
+expected_output = "[-1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[2, 1, -1]"
+is_hidden = true

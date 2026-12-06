@@ -1,0 +1,97 @@
+uid = "problem:longest-consecutive-sequence"
+slug = "longest-consecutive-sequence"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Longest Consecutive Sequence"
+difficulty = "medium"
+function_name = "longest_consecutive"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Sets"]
+constraints = ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Given an unsorted array of integers <code>nums</code>, return the length of the longest run of consecutive values (like <code>3, 4, 5, 6</code>). The run does not need to appear in order in the array.</p><p>Your solution should run in O(n) time.</p>"
+starter_code = '''
+def longest_consecutive(nums: list[int]) -> int:
+    # Return the length of the longest run of consecutive integers.
+    pass
+'''
+solution_code = '''
+def longest_consecutive(nums: list[int]) -> int:
+    numbers = set(nums)
+    best = 0
+    for value in numbers:
+        if value - 1 not in numbers:
+            length = 1
+            while value + length in numbers:
+                length += 1
+            best = max(best, length)
+    return best
+'''
+
+[[examples]]
+input = "nums = [100,4,200,1,3,2]"
+output = "4"
+note = "The run is 1, 2, 3, 4."
+
+[[examples]]
+input = "nums = [0,3,7,2,5,8,4,6,0,1]"
+output = "9"
+note = "0 through 8."
+
+[[hints]]
+text = "<p>Sorting finds the answer in O(n log n). To beat that you need O(1) lookups.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Put everything in a set. Only start counting from a number that has no smaller neighbour in the set.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If <code>value - 1</code> is not in the set, count upwards with <code>value + length in numbers</code>.</p>"
+
+[[approaches]]
+name = "Sort and scan"
+description = "<p>Sort, then count the length of each run of neighbours.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Set, start only at run beginnings"
+description = "<p>A number starts a run only if its predecessor is missing, so each number is visited a constant number of times.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "Only a number with no left neighbour starts a run. That keeps the total work linear instead of quadratic."
+every_visit = true
+
+[[trace_predictions]]
+line = 10
+question = "For [100, 4, 200, 1, 3, 2], which numbers start a run?"
+answer = "100, 200 and 1. The numbers 4, 3 and 2 each have a left neighbour."
+
+[[test_cases]]
+input = "[100, 4, 200, 1, 3, 2]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]"
+expected_output = "9"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 0, 1]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]"
+expected_output = "7"
+is_hidden = true

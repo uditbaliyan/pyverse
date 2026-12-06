@@ -1,0 +1,94 @@
+uid = "problem:number-pyramid"
+slug = "number-pyramid"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Number Pyramid"
+function_name = "number_pyramid"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Accumulator", "Type Conversion"]
+constraints = ["1 <= n <= 5 (so every number is a single digit)"]
+description = '''
+<p>Build a centred pyramid of digits. Row <code>k</code> starts at <code>k</code>, counts up to <code>2k - 1</code> and then counts back down to <code>k</code>.</p><pre>  1
+ 232
+34543</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def number_pyramid(n: int) -> list[str]:
+    # Each row is an indent, an ascending run and a descending run.
+    pass
+'''
+solution_code = '''
+def number_pyramid(n: int) -> list[str]:
+    rows = []
+    for row in range(1, n + 1):
+        up = ""
+        for digit in range(row, 2 * row):
+            up += str(digit)
+        down = ""
+        for digit in range(2 * row - 2, row - 1, -1):
+            down += str(digit)
+        rows.append(" " * (n - row) + up + down)
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"  1\", \" 232\", \"34543\"]"
+note = "Row 3 is 3 4 5 4 3."
+
+[[hints]]
+text = "<p>Split each row into a rising part (ending at the peak) and a falling part.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Rising: <code>range(row, 2 * row)</code>. Falling: from <code>2 * row - 2</code> down to <code>row</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A falling range needs a negative step: <code>range(2 * row - 2, row - 1, -1)</code>.</p>"
+
+[[approaches]]
+name = "Rise then fall"
+description = "<p>Two small loops per row, one counting up and one down.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[approaches]]
+name = "Distance from centre"
+description = "<p>Compute each digit as <code>2k - 1 - |offset|</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[trace_notes]]
+line = 8
+note = "A negative step counts down. The stop value row - 1 is excluded, so the last digit written is row itself."
+
+[[trace_predictions]]
+line = 10
+question = "When row is 3 and this line is reached, what are up and down?"
+answer = "up is \"345\" and down is \"43\"."
+
+[[test_cases]]
+input = "3"
+expected_output = "['  1', ' 232', '34543']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['   1', '  232', ' 34543', '4567654']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[' 1', '232']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['    1', '   232', '  34543', ' 4567654', '567898765']"
+is_hidden = true

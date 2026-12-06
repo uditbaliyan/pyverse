@@ -1,0 +1,83 @@
+uid = "problem:running-sum"
+slug = "running-sum"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Running Sum of 1d Array"
+function_name = "running_sum"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+companies = ["Startup"]
+patterns = ["Prefix Sum"]
+techniques = ["Accumulator"]
+constraints = ["1 <= nums.length <= 1000"]
+description = "<p>Return the running sum of <code>nums</code>, where <code>result[i]</code> is the sum of the first <code>i + 1</code> elements. Order matters.</p>"
+starter_code = '''
+def running_sum(nums: list[int]) -> list[int]:
+    # Return the cumulative totals, in order.
+    pass
+'''
+solution_code = '''
+def running_sum(nums: list[int]) -> list[int]:
+    total = 0
+    out = []
+    for value in nums:
+        total += value
+        out.append(total)
+    return out
+'''
+
+[[examples]]
+input = "nums = [1,2,3,4]"
+output = "[1,3,6,10]"
+note = "Each element adds the previous total."
+
+[[hints]]
+text = "<p>You never need to look at the whole list again — only at the total so far.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Carry a running total in a variable and append it after each step.</p>"
+
+[[approaches]]
+name = "Accumulate"
+description = "<p>Keep a <code>total</code> and append it after adding each element.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 2
+note = "total is the only memory the loop needs: each answer builds on the last one, not on the whole prefix."
+
+[[trace_notes]]
+line = 5
+note = "Add first, then record, so the output at position i already includes element i."
+every_visit = true
+
+[[trace_notes]]
+line = 7
+note = "Returning out hands back the finished list; printing it would leave the caller with nothing."
+
+[[trace_predictions]]
+line = 5
+question = "What is total after this line runs the first time?"
+answer = "1"
+
+[[trace_predictions]]
+line = 6
+question = "What does out hold after this line runs the first time?"
+answer = "[1]"
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 3, 6, 10]"
+
+[[test_cases]]
+input = "[1, 1, 1, 1, 1]"
+expected_output = "[1, 2, 3, 4, 5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2, 10, 1]"
+expected_output = "[3, 4, 6, 16, 17]"
+is_hidden = true

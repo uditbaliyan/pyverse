@@ -1,0 +1,111 @@
+uid = "problem:subarrays-with-k-different-integers"
+slug = "subarrays-with-k-different-integers"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Subarrays With K Different Integers"
+difficulty = "hard"
+function_name = "subarrays_with_k_distinct"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Hash Map", "Sliding Window"]
+techniques = ["Dictionary Counting", "Two Windows"]
+constraints = ["1 <= len(nums) <= 2 * 10^4", "1 <= nums[i] <= len(nums)", "1 <= k <= len(nums)"]
+description = "<p>Return the number of contiguous subarrays of <code>nums</code> that contain exactly <code>k</code> different integers.</p>"
+starter_code = '''
+def subarrays_with_k_distinct(nums: list[int], k: int) -> int:
+    # For each right end, find the earliest start with at most k distinct values and the earliest start with at most k - 1; the gap is the answer for that end.
+    pass
+'''
+solution_code = '''
+def subarrays_with_k_distinct(nums: list[int], k: int) -> int:
+    count = 0
+    lo = 0
+    hi = 0
+    freq_lo = {}
+    freq_hi = {}
+    for right, x in enumerate(nums):
+        freq_lo[x] = freq_lo.get(x, 0) + 1
+        freq_hi[x] = freq_hi.get(x, 0) + 1
+        while len(freq_lo) > k:
+            freq_lo[nums[lo]] -= 1
+            if freq_lo[nums[lo]] == 0:
+                del freq_lo[nums[lo]]
+            lo += 1
+        while len(freq_hi) >= k:
+            freq_hi[nums[hi]] -= 1
+            if freq_hi[nums[hi]] == 0:
+                del freq_hi[nums[hi]]
+            hi += 1
+        count += hi - lo
+    return count
+'''
+
+[[examples]]
+input = "nums = [1, 2, 1, 3], k = 2"
+output = "4"
+note = "[1,2], [2,1], [1,2,1] and [1,3]"
+
+[[hints]]
+text = "<p>Counting subarrays with exactly k distinct values is hard directly. Which easier counts could you subtract?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>'At most k distinct' is easy with a window. Exactly k equals at most k minus at most k - 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Run both windows together. For each right end, lo is the first start with at most k distinct values and hi the first start with at most k - 1; add hi - lo.</p>"
+
+[[approaches]]
+name = "Check every subarray"
+description = "<p>Count distinct values for each pair (start, end).</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "At most k minus at most k - 1"
+description = "<p>Two coordinated windows in a single pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[trace_notes]]
+line = 20
+note = "Starts in [lo, hi) have at most k distinct values but not at most k - 1, so they have exactly k."
+
+[[trace_predictions]]
+line = 20
+question = "For [1, 2, 1, 3] and k = 2, what are lo and hi the third time this line is reached?"
+answer = "lo = 0 and hi = 2: starts 0 and 1 give exactly two distinct values."
+
+[[test_cases]]
+input = "[1, 2, 1, 3], 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "[1, 2, 1, 2, 3], 2"
+expected_output = "7"
+
+[[test_cases]]
+input = "[1, 1, 1], 1"
+expected_output = "6"
+
+[[test_cases]]
+input = "[1, 2, 1, 3, 4], 3"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 1"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 4"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 1, 1, 2], 1"
+expected_output = "8"
+is_hidden = true

@@ -1,0 +1,101 @@
+uid = "problem:palindrome-partitioning"
+slug = "palindrome-partitioning"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Palindrome Partitioning"
+difficulty = "medium"
+function_name = "palindrome_partitions"
+function_signature = "(s: str) -> list[list[str]]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Recursion", "Strings"]
+techniques = ["Backtracking", "Slicing"]
+constraints = ["1 <= len(s) <= 12", "s uses lowercase English letters"]
+description = "<p>Split <code>s</code> into consecutive pieces so that every piece is a palindrome. Return all possible ways to do it, each as a list of the pieces in order.</p><p>The partitions may be returned in any order.</p>"
+starter_code = '''
+def palindrome_partitions(s: str) -> list[list[str]]:
+    # Try every prefix from the current position; if it is a palindrome, take it and split the rest.
+    pass
+'''
+solution_code = '''
+def palindrome_partitions(s: str) -> list[list[str]]:
+    result = []
+    def split(start: int, path: list[str]) -> None:
+        if start == len(s):
+            result.append(path[:])
+            return
+        for end in range(start + 1, len(s) + 1):
+            piece = s[start:end]
+            if piece == piece[::-1]:
+                path.append(piece)
+                split(end, path)
+                path.pop()
+    split(0, [])
+    return result
+'''
+
+[[examples]]
+input = "s = \"aab\""
+output = "[[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]"
+note = "Either [\"a\", \"a\", \"b\"] or [\"aa\", \"b\"]"
+
+[[examples]]
+input = "s = \"a\""
+output = "[[\"a\"]]"
+note = "One piece, the string itself"
+
+[[hints]]
+text = "<p>The first piece must be some prefix of s. Which prefixes are allowed?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For each palindromic prefix, the rest of the string is the same problem on a shorter string.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the pieces so far in a list; when start reaches the end of s, that list is one finished partition.</p>"
+
+[[approaches]]
+name = "Try every set of cut points"
+description = "<p>Choose cut positions with a bitmask and test every piece.</p>"
+time_complexity = "O(2^n * n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Backtracking over prefixes"
+description = "<p>Only cut after a palindromic prefix, so invalid splits are never explored.</p>"
+time_complexity = "O(2^n * n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "A piece is only kept when it reads the same reversed, so every complete path is a valid partition."
+
+[[trace_predictions]]
+line = 5
+question = "For s = \"aab\", what is <code>path</code> the first time <code>result.append(path[:])</code> is reached?"
+answer = "['a', 'a', 'b'], the first complete partition."
+
+[[test_cases]]
+input = "\"aab\""
+expected_output = "[[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]"
+
+[[test_cases]]
+input = "\"a\""
+expected_output = "[[\"a\"]]"
+
+[[test_cases]]
+input = "\"aaa\""
+expected_output = "[[\"a\", \"a\", \"a\"], [\"a\", \"aa\"], [\"aa\", \"a\"], [\"aaa\"]]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abc\""
+expected_output = "[[\"a\", \"b\", \"c\"]]"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abba\""
+expected_output = "[[\"a\", \"b\", \"b\", \"a\"], [\"a\", \"bb\", \"a\"], [\"abba\"]]"
+is_hidden = true

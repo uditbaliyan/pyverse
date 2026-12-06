@@ -1,0 +1,92 @@
+uid = "problem:number-of-substrings-containing-all-three-characters"
+slug = "number-of-substrings-containing-all-three-characters"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Substrings Containing a, b and c"
+difficulty = "medium"
+function_name = "count_abc_substrings"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Counting", "Sliding Window"]
+techniques = ["Accumulator", "Last Seen Index"]
+constraints = ["3 <= len(s) <= 5 * 10^4", "s uses only a, b, c"]
+description = "<p>The string <code>s</code> contains only the letters <code>a</code>, <code>b</code> and <code>c</code>.</p><p>Return how many substrings contain at least one of each of the three letters.</p>"
+starter_code = '''
+def count_abc_substrings(s: str) -> int:
+    # For every end index, the valid starts are all positions up to the earliest of the last a, last b and last c.
+    pass
+'''
+solution_code = '''
+def count_abc_substrings(s: str) -> int:
+    last = {"a": -1, "b": -1, "c": -1}
+    total = 0
+    for i, ch in enumerate(s):
+        last[ch] = i
+        total += min(last.values()) + 1
+    return total
+'''
+
+[[examples]]
+input = "s = \"abcabc\""
+output = "10"
+note = "Substrings ending at index 2, 3, 4, 5 contribute 1, 2, 3, 4"
+
+[[hints]]
+text = "<p>Fix the right end of the substring. Which starting positions make it valid?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A start works if it is at or before the most recent a, the most recent b and the most recent c.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The number of valid starts for this end is the minimum of the three last positions plus one (0 if any letter has not appeared).</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Test each substring for the three letters.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Last seen positions"
+description = "<p>Each end index adds min(last positions) + 1 valid substrings.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[trace_notes]]
+line = 6
+note = "If a letter has not appeared its last index is -1, so the min is -1 and the contribution is 0."
+
+[[trace_predictions]]
+line = 6
+question = "For s = \"abcabc\", what is last the fourth time this line is reached?"
+answer = "{'a': 3, 'b': 1, 'c': 2}: the minimum is 1, so two substrings end here."
+
+[[test_cases]]
+input = "\"abcabc\""
+expected_output = "10"
+
+[[test_cases]]
+input = "\"aaacb\""
+expected_output = "3"
+
+[[test_cases]]
+input = "\"abc\""
+expected_output = "1"
+
+[[test_cases]]
+input = "\"aaa\""
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "\"ccbbaa\""
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "\"abababc\""
+expected_output = "5"
+is_hidden = true

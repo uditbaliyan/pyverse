@@ -1,0 +1,109 @@
+uid = "problem:merge-sort"
+slug = "merge-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Merge Sort"
+difficulty = "medium"
+function_name = "merge_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Divide And Conquer", "Recursion", "Sorting"]
+techniques = ["Recursion", "Slicing", "Two Pointers"]
+constraints = ["0 <= len(nums) <= 10^4", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order using <strong>merge sort</strong>: split the list in half, sort each half recursively, then merge the two sorted halves into one.</p><p>Equal values must keep their original relative order (the sort is stable). Do not use <code>sorted()</code> or <code>list.sort()</code>.</p>"
+starter_code = '''
+def merge_sort(nums: list[int]) -> list[int]:
+    # Base case: length 0 or 1. Otherwise sort both halves recursively and merge with two pointers.
+    pass
+'''
+solution_code = '''
+def merge_sort(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return list(nums)
+    mid = len(nums) // 2
+    left = merge_sort(nums[:mid])
+    right = merge_sort(nums[mid:])
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+'''
+
+[[examples]]
+input = "nums = [4, 1, 3, 2]"
+output = "[1, 2, 3, 4]"
+note = "[4, 1] and [3, 2] sort to [1, 4] and [2, 3], which merge into [1, 2, 3, 4]"
+
+[[hints]]
+text = "<p>What is the smallest list that is already sorted?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Merging two sorted lists only needs one pointer per list: always take the smaller front value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When one half runs out, the rest of the other half can be appended as it is.</p>"
+
+[[approaches]]
+name = "Top-down merge sort"
+description = "<p>Split in half, recurse, merge.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[approaches]]
+name = "Insertion sort"
+description = "<p>Simple but quadratic.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[trace_notes]]
+line = 10
+note = "Taking from the left on ties (<=) is what makes the sort stable."
+
+[[trace_predictions]]
+line = 7
+question = "For [4, 1, 3, 2], what are <code>left</code> and <code>right</code> the first time this line is reached?"
+answer = "left = [4], right = [1]: the first merge happens inside the call for [4, 1]."
+
+[[test_cases]]
+input = "[4, 1, 3, 2]"
+expected_output = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[5, 2, 9, 1, 5, 6]"
+expected_output = "[1, 2, 5, 5, 6, 9]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "[2, 2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 4, -7, 0, 4]"
+expected_output = "[-7, -1, 0, 4, 4]"
+is_hidden = true

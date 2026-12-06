@@ -1,0 +1,101 @@
+uid = "problem:number-border-frame"
+slug = "number-border-frame"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Number Frame"
+difficulty = "medium"
+function_name = "number_frame"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Matrix"]
+techniques = ["Accumulator", "String Repetition"]
+constraints = ["1 <= n <= 9"]
+description = '''
+<p>Build an <code>n</code> by <code>n</code> frame. The top and bottom rows read <code>1 2 ... n</code> written without spaces. Every row in between is a <code>1</code> at each end with spaces in the middle.</p><pre>1234
+1  1
+1  1
+1234</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row. For <code>n = 1</code> the answer is <code>["1"]</code>.</p>'''
+starter_code = '''
+def number_frame(n: int) -> list[str]:
+    # Build the solid border row once, then decide for every row which kind it is.
+    pass
+'''
+solution_code = '''
+def number_frame(n: int) -> list[str]:
+    edge = ""
+    for digit in range(1, n + 1):
+        edge += str(digit)
+    rows = []
+    for row in range(n):
+        if row == 0 or row == n - 1:
+            rows.append(edge)
+        else:
+            rows.append("1" + " " * (n - 2) + "1")
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"1234\", \"1  1\", \"1  1\", \"1234\"]"
+note = "Top and bottom are 1234; middle rows are 1, two spaces, 1."
+
+[[hints]]
+text = "<p>There are only two kinds of row. Which are they?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compute the border row once before the loop, because it is reused twice.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Middle rows are <code>\"1\" + \" \" * (n - 2) + \"1\"</code>.</p>"
+
+[[approaches]]
+name = "Test every cell"
+description = "<p>Nested loops, with a condition for the border.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Two row types"
+description = "<p>Build the border row once; middle rows come from string repetition.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 5
+note = "edge is finished before any row is built, so the top and bottom rows can just reuse it."
+
+[[trace_predictions]]
+line = 5
+question = "For n = 4, when this line is reached, what is edge?"
+answer = "\"1234\""
+
+[[test_cases]]
+input = "4"
+expected_output = "['1234', '1  1', '1  1', '1234']"
+
+[[test_cases]]
+input = "5"
+expected_output = "['12345', '1   1', '1   1', '1   1', '12345']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['12', '12']"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "['123', '1 1', '123']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['123456789', '1       1', '1       1', '1       1', '1       1', '1       1', '1       1', '1       1', '123456789']"
+is_hidden = true

@@ -1,0 +1,89 @@
+uid = "problem:insertion-sort"
+slug = "insertion-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Insertion Sort"
+function_name = "insertion_sort"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Sorting"]
+techniques = ["Nested Loops", "Shifting"]
+constraints = ["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a new list with the values of <code>nums</code> in ascending order using <strong>insertion sort</strong>: keep a sorted prefix, and for each next value slide it left past every larger value until it fits.</p><p>Do not use <code>sorted()</code> or <code>list.sort()</code>.</p>"
+starter_code = '''
+def insertion_sort(nums: list[int]) -> list[int]:
+    # For each i from 1, hold arr[i] as key, shift larger values on its left one step right, then drop key into the gap.
+    pass
+'''
+solution_code = '''
+def insertion_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr
+'''
+
+[[examples]]
+input = "nums = [7, 3, 5, 1]"
+output = "[1, 3, 5, 7]"
+note = "3 slides past 7, 5 slides past 7, 1 slides to the front"
+
+[[hints]]
+text = "<p>Think of sorting a hand of cards: the cards you have already placed are in order.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Save <code>arr[i]</code> in a variable, then move larger values on its left one slot to the right to open a gap.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Loop while <code>j >= 0 and arr[j] > key</code>; when the loop stops, <code>arr[j + 1]</code> is the gap.</p>"
+
+[[approaches]]
+name = "Insertion sort"
+description = "<p>Grow a sorted prefix by inserting one value at a time.</p>"
+time_complexity = "O(n^2) worst, O(n) best"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[trace_notes]]
+line = 9
+note = "After the while loop, j + 1 is the first slot not holding a larger value, which is exactly where key belongs."
+
+[[trace_predictions]]
+line = 9
+question = "For [7, 3, 5, 1], what is <code>j</code> the first time this line is reached?"
+answer = "-1: 3 slid past 7, so the gap is slot 0."
+
+[[test_cases]]
+input = "[7, 3, 5, 1]"
+expected_output = "[1, 3, 5, 7]"
+
+[[test_cases]]
+input = "[9, 8, 7, 6, 5]"
+expected_output = "[5, 6, 7, 8, 9]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4]"
+expected_output = "[4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 2, 1]"
+expected_output = "[1, 1, 2, 2]"
+is_hidden = true

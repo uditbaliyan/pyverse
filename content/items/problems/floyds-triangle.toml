@@ -1,0 +1,94 @@
+uid = "problem:floyds-triangle"
+slug = "floyds-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Floyd's Triangle"
+function_name = "floyds_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration", "Math"]
+techniques = ["Accumulator", "Nested Loops", "String Methods"]
+constraints = ["1 <= n <= 30"]
+description = '''
+<p>Fill a right-angled triangle with the numbers 1, 2, 3, ... in order, one number after another with no restart. Row <code>k</code> holds <code>k</code> numbers separated by single spaces.</p><pre>1
+2 3
+4 5 6
+7 8 9 10</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def floyds_triangle(n: int) -> list[str]:
+    # Use one running counter and join each row with spaces.
+    pass
+'''
+solution_code = '''
+def floyds_triangle(n: int) -> list[str]:
+    rows = []
+    number = 1
+    for size in range(1, n + 1):
+        cells = []
+        for _ in range(size):
+            cells.append(str(number))
+            number += 1
+        rows.append(" ".join(cells))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "[\"1\", \"2 3\", \"4 5 6\"]"
+note = "1 | 2 3 | 4 5 6."
+
+[[hints]]
+text = "<p>Numbers never restart, so the counter lives outside the row loop.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Collect each row's numbers as strings in a list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<code>\" \".join(cells)</code> turns the list into one line with single spaces."
+
+[[approaches]]
+name = "Triangular formula"
+description = "<p>Row k starts at <code>k * (k - 1) // 2 + 1</code>.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "Running counter"
+description = "<p>One counter hands out the numbers across all rows.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "number is never reset, so each row continues exactly where the previous one stopped."
+
+[[trace_predictions]]
+line = 9
+question = "For n = 3, when size is 3 and this line is reached, what is cells?"
+answer = "[\"4\", \"5\", \"6\"]"
+
+[[test_cases]]
+input = "3"
+expected_output = "['1', '2 3', '4 5 6']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['1', '2 3', '4 5 6', '7 8 9 10']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['1', '2 3']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['1', '2 3', '4 5 6', '7 8 9 10', '11 12 13 14 15', '16 17 18 19 20 21']"
+is_hidden = true

@@ -1,0 +1,100 @@
+uid = "problem:leaders-in-an-array"
+slug = "leaders-in-an-array"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Leaders in an Array"
+difficulty = "medium"
+function_name = "leaders"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays", "Running Maximum"]
+techniques = ["Reverse Iteration", "Running Maximum"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>An element is a <strong>leader</strong> if it is strictly greater than every element to its right. The last element is always a leader.</p><p>Return the leaders in the same left-to-right order they appear in <code>nums</code>.</p>"
+starter_code = '''
+def leaders(nums: list[int]) -> list[int]:
+    # Scan from the right, remembering the largest value seen so far; collect values that beat it, then restore the order.
+    pass
+'''
+solution_code = '''
+def leaders(nums: list[int]) -> list[int]:
+    result = []
+    best = None
+    for i in range(len(nums) - 1, -1, -1):
+        if best is None or nums[i] > best:
+            result.append(nums[i])
+            best = nums[i]
+    result.reverse()
+    return result
+'''
+
+[[examples]]
+input = "nums = [10, 22, 12, 3, 0, 6]"
+output = "[22, 12, 6]"
+note = "10 loses to 22; 3 and 0 lose to 6"
+
+[[hints]]
+text = "<p>Checking every element against everything on its right is O(n^2). Which direction makes that unnecessary?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk from the right and keep the maximum of what you have already passed.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>You will collect leaders right to left, so reverse the list before returning.</p>"
+
+[[approaches]]
+name = "Brute force"
+description = "<p>For each element scan everything to its right.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Right-to-left scan"
+description = "<p>Track the running maximum from the right.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) beyond the output"
+is_optimal = true
+
+[[trace_notes]]
+line = 8
+note = "Leaders were gathered right to left, so reversing restores the original order."
+
+[[trace_predictions]]
+line = 8
+question = "For [10, 22, 12, 3, 0, 6], what is <code>result</code> when this line is reached?"
+answer = "[6, 12, 22]."
+
+[[test_cases]]
+input = "[10, 22, 12, 3, 0, 6]"
+expected_output = "[22, 12, 6]"
+
+[[test_cases]]
+input = "[4, 7, 1, 0]"
+expected_output = "[7, 1, 0]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 3, 2, 1]"
+expected_output = "[4, 3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5]"
+expected_output = "[5]"
+is_hidden = true

@@ -1,0 +1,84 @@
+uid = "problem:star-right-triangle"
+slug = "star-right-triangle"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Right-Angle Triangle of Stars"
+function_name = "star_triangle"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "String Repetition"]
+constraints = ["1 <= n <= 50"]
+description = '''
+<p>Build a right-angled triangle out of <code>*</code> characters with <code>n</code> rows. Row 1 has one star, and every following row has one more star than the row above it.</p><pre>*
+**
+***
+****</pre><p>Return the rows as a list of strings; do not print them. A row has no trailing spaces, but leading spaces are part of the row.</p>'''
+starter_code = '''
+def star_triangle(n: int) -> list[str]:
+    # Loop over the row sizes and collect one string of stars per row.
+    pass
+'''
+solution_code = '''
+def star_triangle(n: int) -> list[str]:
+    rows = []
+    for size in range(1, n + 1):
+        rows.append("*" * size)
+    return rows
+'''
+
+[[examples]]
+input = "n = 4"
+output = "[\"*\", \"**\", \"***\", \"****\"]"
+note = "Rows hold 1, 2, 3 and 4 stars."
+
+[[hints]]
+text = "<p>How many stars does row number <code>k</code> contain?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Loop <code>size</code> from 1 to <code>n</code> and add one string per pass.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Strings can be repeated: <code>\"*\" * 3</code> is <code>\"***\"</code>. Append <code>\"*\" * size</code>.</p>"
+
+[[approaches]]
+name = "Inner loop per row"
+description = "<p>Build each row one star at a time with a second loop.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+
+[[approaches]]
+name = "String repetition"
+description = "<code>\"*\" * size</code> builds a whole row in one step."
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+
+[[trace_notes]]
+line = 4
+note = "Multiplying a string repeats it, so row k is exactly k stars. No inner loop is needed."
+
+[[trace_predictions]]
+line = 4
+question = "When this line is reached with size = 3, how many strings are already in rows?"
+answer = "2: the rows for size 1 and size 2."
+
+[[test_cases]]
+input = "4"
+expected_output = "['*', '**', '***', '****']"
+
+[[test_cases]]
+input = "2"
+expected_output = "['*', '**']"
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "['*', '**', '***', '****', '*****', '******', '*******']"
+is_hidden = true
