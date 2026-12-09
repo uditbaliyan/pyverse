@@ -37,6 +37,10 @@
   var worker = null;
   var readyPromise = null;
   var isReady = false;
+  // The last state and error, so a page that attaches its listener AFTER the
+  // runtime has already failed (a 404 answers in milliseconds) can still ask.
+  var lastState = "loading";
+  var lastError = null;
   var seq = 0;
   var pending = null; // the one in-flight call: {id, resolve, reject}
   var chain = Promise.resolve();
@@ -54,6 +58,8 @@
 
   function setState(state, detail) {
     isReady = state === "ready";
+    lastState = state;
+    lastError = detail || null;
     document.body.dataset.pyverseReady = isReady ? "1" : "";
     document.body.dataset.labReady = isReady ? "1" : "";
     document.dispatchEvent(new CustomEvent("pyverse:runtime", { detail: { state: state, error: detail || null } }));
@@ -61,7 +67,19 @@
 
   function boot(state) {
     setState(state);
-    worker = new Worker(WORKER_URL);
+    try {
+      worker = new Worker(WORKER_URL);
+    } catch (error) {
+      // Opened as file:// the browser refuses to start any worker, and nothing
+      // else would ever report it: say so instead of "loading" forever.
+      var hint =
+        window.location.protocol === "file:"
+          ? "this page was opened as a file; Python needs a web server (try: python -m http.server in the site folder)"
+          : (error && error.message) || "could not start the worker";
+      readyPromise = Promise.resolve(false);
+      setState("failed", hint);
+      return;
+    }
     readyPromise = new Promise(function (resolve) {
       worker.onmessage = function (event) {
         var msg = event.data;
@@ -202,6 +220,9 @@
     notebook: notebook,
     ready: function () {
       return isReady;
+    },
+    state: function () {
+      return { state: lastState, error: lastError };
     },
   };
 

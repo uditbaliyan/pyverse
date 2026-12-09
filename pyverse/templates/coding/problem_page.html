@@ -1481,11 +1481,14 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
         stxt.textContent = text;
         setBusy(state !== "ready");
         if (state === "failed") {
-          outEl.innerHTML = '<span class="tr">The Pyodide runtime could not be started' + (error ? " (" + escapeHtml(String(error)) + ")" : "") + ". Check your connection and reload the page.</span>";
+          outEl.innerHTML = '<span class="tr">The Pyodide runtime could not be started' + (error ? " (" + escapeHtml(String(error)) + ")" : "") + ". Reload the page. If it keeps failing, the Python files may be missing from the site (run utility/vendor_assets.py) or the page was opened as a file instead of through a web server.</span>";
         }
       }
       document.addEventListener("pyverse:runtime", (event) => showRuntime(event.detail.state, event.detail.error));
-      showRuntime(rtReady() ? "ready" : "loading");
+      // Ask for the current state: the runtime may have failed (or finished)
+      // before this listener existed, and no event is replayed.
+      const current = window.PyverseRuntime && window.PyverseRuntime.state ? window.PyverseRuntime.state() : null;
+      showRuntime(current ? current.state : rtReady() ? "ready" : "loading", current && current.error);
     })();
   </script>
   <script src="{% static 'js/tutor-view.js' %}"></script>
