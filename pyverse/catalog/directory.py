@@ -1,4 +1,10 @@
-"""Read side of the index: hub counts and subject listings.
+"""DEPRECATED (Practice IA, see DEVLOG 2026-12-09).
+
+The Question Bank hub/subject data. Every /question-bank/** URL now 301s
+(catalog/redirects.toml); replaced by catalog/practice.py. Kept for the
+follow-up patch that deletes it; do not build on it.
+
+Read side of the index: hub counts and subject listings.
 
 Every query count here is constant: it depends on the number of subjects at
 most through one fetch of the tree, never on the number of items.

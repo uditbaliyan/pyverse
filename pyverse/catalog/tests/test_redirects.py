@@ -62,11 +62,18 @@ def test_every_baseline_url_is_unchanged_or_in_the_table():
     assert not set(table.values()) & set(table)
     # every move is one of the two known shapes, to the one canonical URL
     for old in moved:
+        if old.startswith("/problems/subject/"):  # retired landing -> topic page
+            assert table[old].startswith("/problems/")
+            continue
         assert old.startswith("/practice/")
         assert table[old] == f"/problems/{old.strip('/').rsplit('/', 1)[-1]}/"
     # the 5 historical stubs: 4 map directly, 1 is left to its Wagtail row
     stubs = (BASELINE / "redirect-stubs.txt").read_text()
-    direct = [p for p in table if p.count("/") > 3 and "/problem/" not in p]  # noqa: PLR2004
+    direct = [
+        p
+        for p in table
+        if p.startswith("/practice/") and p.count("/") > 3 and "/problem/" not in p  # noqa: PLR2004
+    ]
     assert len(direct) == 4  # noqa: PLR2004
     assert "practice/syntax/nice-app/" in stubs
 

@@ -1,0 +1,60 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/quiz/<area>/<subject>/[page/<n>/]`: 4 questions a page, played in place under
+their quiz title and graded in the browser by the existing drill-quiz.js. There
+is no URL per question. Each question reuses `drills/_quiz_item.html`.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/drills.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+  {% if p.prev_url %}<link rel="prev" href="{{ p.prev_url }}" />{% endif %}
+  {% if p.next_url %}<link rel="next" href="{{ p.next_url }}" />{% endif %}
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    {% include "components/page_header.html" with title=topic.title meta=topic.label %}
+    <p class="font-mono text-xs text-muted"
+       role="status"
+       aria-live="polite"
+       data-page-progress
+       data-slugs="{{ p.slugs|join:',' }}">
+      {{ p.total }} question{{ p.total|pluralize }}{% if p.pages > 1 %} · page {{ p.number }} of {{ p.pages }}{% endif %}
+    </p>
+    {% for group in p.groups %}
+      <section class="mt-8" aria-labelledby="quiz-{{ forloop.counter }}">
+        <h2 id="quiz-{{ forloop.counter }}" class="font-black text-xl tracking-tight text-ink">{{ group.title }}</h2>
+        {% for row in group.rows %}
+          {% if row.question %}
+            {% include "drills/_quiz_item.html" with question=row.question number=row.number %}
+          {% else %}
+            <article class="pv-q">
+              <p class="pv-q__text"><span class="pv-parsons__num">{{ row.number }}</span> {{ row.item.title }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </section>
+    {% endfor %}
+    {% if p.pages > 1 %}
+      <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center gap-2">
+        {% for link in p.links %}
+          <a href="{{ link.url }}"
+             class="inline-flex min-h-11 min-w-11 items-center justify-center border-[3px] border-ink px-3 font-mono text-sm font-bold no-underline {% if link.current %}bg-ink text-bg{% else %}bg-bg text-ink hover:bg-bg-2{% endif %}"
+             aria-label="Page {{ link.number }}"
+             {% if link.current %}aria-current="page"{% endif %}>{{ link.number }}</a>
+        {% endfor %}
+      </nav>
+      {% include "components/prev_next.html" with prev_url=p.prev_url prev_title=prev_title next_url=p.next_url next_title=next_title next_kicker="Next page" %}
+    {% endif %}
+  </div>
+  <script src="{% static 'js/drill-quiz.js' %}" defer></script>
+{% endblock content %}

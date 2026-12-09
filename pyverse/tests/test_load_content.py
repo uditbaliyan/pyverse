@@ -52,7 +52,9 @@ def test_orphaned_child_rows_are_removed_without_touching_live_pages():
     # A lesson page nothing links to, so deleting just its parent row is a
     # faithful copy of what the raw delete in load_content leaves behind.
     victim = LessonPage.objects.exclude(
-        pk__in=NavItem.objects.values("link_page_id"),
+        # isnull=False: NOT IN (..., NULL) matches nothing, and external nav
+        # items (Playground) have no link_page.
+        pk__in=NavItem.objects.filter(link_page__isnull=False).values("link_page_id"),
     ).first()
     with connection.cursor() as cursor:  # FKs are deferred inside the test transaction
         cursor.execute("DELETE FROM wagtailcore_page WHERE id = %s", [victim.pk])

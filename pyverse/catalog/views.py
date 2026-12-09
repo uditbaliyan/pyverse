@@ -1,4 +1,10 @@
-"""Question Bank: the hub and the subject pages (Questions / Puzzles / Problems)."""
+"""DEPRECATED (Practice IA, see DEVLOG 2026-12-09).
+
+The Question Bank views (hub, subject). Unreachable: their URLs are redirects.
+Only `_breadcrumbs` is still imported (by problem_views.py): move it before
+deleting this module. Kept for the follow-up patch that deletes it.
+
+Question Bank: the hub and the subject pages (Questions / Puzzles / Problems)."""
 
 from __future__ import annotations
 

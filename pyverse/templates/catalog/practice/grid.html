@@ -1,0 +1,59 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/problems/` and `/quiz/`: the topic grid for ONE kind, grouped by area. A topic
+is its name and a count, nothing else. The filter is client-side; without
+JavaScript every topic is simply listed. Empty subjects are never passed in.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    {% include "components/page_header.html" with title=label meta=meta %}
+    {% if areas %}
+      <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+        <label for="topic-filter" class="form-label">Find a topic</label>
+        <input id="topic-filter"
+               type="search"
+               class="form-control"
+               autocomplete="off"
+               data-topic-filter />
+        <p class="mt-2 font-mono text-xs text-muted"
+           role="status"
+           aria-live="polite"
+           data-topic-status></p>
+      </div>
+      {% for area in areas %}
+        <section class="mb-10" aria-labelledby="area-{{ area.subject.slug }}" data-area>
+          <h2 id="area-{{ area.subject.slug }}" class="font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
+          <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {% for topic in area.topics %}
+              <li data-topic-item data-topic-name="{{ topic.title|lower }}">
+                <a href="{{ topic.url }}"
+                   class="pv-topic flex min-h-11 items-center justify-between gap-3 border-[3px] border-ink bg-bg-2 p-4 no-underline shadow-card hover:shadow-card-h">
+                  <span class="font-bold text-ink">{{ topic.title }}</span>
+                  <span class="font-mono text-xs text-muted">{{ topic.count }}</span>
+                  <span class="sr-only">{{ topic.label }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+      <p class="font-mono text-sm font-bold text-ink" data-topic-empty hidden>No topic matches that. Clear the box to see them all.</p>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nothing here yet" text="No topics have any of this yet. Check back soon." action_label="Back to Practice" action_url="/practice/" level="info" %}
+    {% endif %}
+  </div>
+  <script src="{% static 'js/practice-nav.js' %}" defer></script>
+{% endblock content %}

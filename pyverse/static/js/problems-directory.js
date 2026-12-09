@@ -1,3 +1,4 @@
+// DEPRECATED (Practice IA, DEVLOG 2026-12-09): old /problems/ table; page retired. Delete in the follow-up.
 /* /problems/ directory: filters over /problems/index.json.
  *
  * State lives in the query string (?difficulty=easy&pattern=two-pointers&...)

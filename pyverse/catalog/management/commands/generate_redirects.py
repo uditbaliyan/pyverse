@@ -9,6 +9,10 @@ Pure file work: no database. Rules, in order:
   than one hop. A stub with no matching problem is reported and left to the
   Wagtail redirect row that already serves it.
 
+* the retired Question Bank and ``/problems/subject/<path>/`` URL space, derived
+  from ``content/items`` by ``catalog.legacy_urls`` (see its docstring for the
+  old shapes and their new homes).
+
 Every other baseline URL stays a live page (it maps to itself).
 ``--check`` exits non-zero when the committed file differs from the output.
 """
@@ -21,15 +25,21 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.core.management.base import CommandError
 
+from pyverse.catalog import legacy_urls
 from pyverse.catalog import redirects as rd
 
 BASELINE = Path("docs/restructure/baseline")
+ITEMS = Path("content/items")
 _PROBLEM = re.compile(r"^/practice/problem/([a-z0-9-]+)/$")
 _STUB = re.compile(r"'path':\s*'([^']+)'")
 
 
-def build_rules(urls: list[str], stub_paths: list[str]):
-    """Return ``(rules, unmatched stub paths)``."""
+def build_rules(urls: list[str], stub_paths: list[str], counts=None):
+    """Return ``(rules, unmatched stub paths)``.
+
+    ``counts``: per-subject item counts from ``legacy_urls.read_counts``; the
+    retired Question Bank space is only redirected when it is given.
+    """
     slugs = {m.group(1) for url in urls if (m := _PROBLEM.match(url))}
     rules = [rd.Redirect(f"/practice/problem/{s}/", f"/problems/{s}/") for s in slugs]
     unmatched = []
@@ -40,6 +50,8 @@ def build_rules(urls: list[str], stub_paths: list[str]):
             rules.append(rd.Redirect(old, f"/problems/{slug}/"))
         elif not _PROBLEM.match(old):
             unmatched.append(old)
+    if counts:
+        rules += [rd.Redirect(*pair) for pair in legacy_urls.legacy_rules(counts)]
     return sorted(rules, key=lambda r: r.source), unmatched
 
 
@@ -48,6 +60,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--baseline", default=str(BASELINE))
+        parser.add_argument("--items", default=str(ITEMS))
         parser.add_argument("--out", default=str(rd.REDIRECTS_FILE))
         parser.add_argument("--check", action="store_true")
 
@@ -60,7 +73,8 @@ class Command(BaseCommand):
             msg = f"cannot read baseline: {exc}"
             raise CommandError(msg) from exc
 
-        rules, unmatched = build_rules(urls, stubs)
+        counts = legacy_urls.read_counts(Path(opts["items"]))
+        rules, unmatched = build_rules(urls, stubs, counts)
         text = rd.render(rules)
         rd.parse(text)  # the generator never writes a file the loader rejects
         out = Path(opts["out"])

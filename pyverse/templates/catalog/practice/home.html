@@ -1,0 +1,66 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/practice/`: two doors, Problems and Quiz, and nothing else. Each door is a
+name, one line, its biggest topics as chips and "All N topics →". The Continue
+strip is filled in by the browser from the learner's own progress and stays
+hidden when there is none.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "components/page_header.html" with title="Practice" subtitle="Pick one way to practise. You choose it once and stay in it." %}
+    <section class="mb-8 border-[3px] border-ink bg-bg-2 p-5 shadow-card"
+             aria-labelledby="continue-h"
+             data-continue
+             hidden>
+      <h2 id="continue-h" class="font-mono text-xs font-bold text-ink">CONTINUE</h2>
+      <ul class="mt-3 flex list-none flex-wrap gap-3 p-0" data-continue-list></ul>
+    </section>
+    <div hidden data-continue-data>
+      {% for t in continue_topics %}
+        <span data-kind="{{ t.kind }}"
+              data-title="{{ t.title }}"
+              data-topic-href="{{ t.url }}"
+              data-slugs="{{ t.slugs|join:',' }}"></span>
+      {% endfor %}
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      {% for door in doors %}
+        <section class="flex flex-col border-[3px] border-ink bg-bg-2 p-6 shadow-card"
+                 aria-labelledby="door-{{ door.kind }}">
+          <h2 id="door-{{ door.kind }}" class="font-black text-3xl tracking-tight text-ink">
+            <a href="{{ door.url }}" class="no-underline hover:text-red">{{ door.label }}</a>
+          </h2>
+          <p class="mt-2 text-body-txt">{{ door.blurb }}</p>
+          <p class="mt-2 font-mono text-xs text-muted">{{ door.unit }} · {{ door.topic_count }} topic{{ door.topic_count|pluralize }}</p>
+          {% if door.chips %}
+            <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
+              {% for chip in door.chips %}
+                <li>
+                  <a href="{{ chip.url }}"
+                     class="badge min-h-11 px-3 no-underline hover:bg-ink hover:text-bg">{{ chip.title }} · {{ chip.count }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <p class="mt-auto pt-6">
+            <a href="{{ door.url }}" class="btn">All {{ door.topic_count }} topic{{ door.topic_count|pluralize }} →</a>
+          </p>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+  <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
+  <script src="{% static 'js/practice-nav.js' %}" defer></script>
+{% endblock content %}

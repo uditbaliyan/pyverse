@@ -1,0 +1,83 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/problems/<area>/<subject>/[page/<n>/]`: 12 problems a page. Rows link to the
+existing `/problems/<slug>/` detail page. Solved state is read from
+PyverseProgress in the browser: a shape (filled, half, ring) plus text, never
+colour alone. `data-problem-href` carries every problem of the TOPIC (not just
+this page) so "Next unsolved" can point to another page; it is an attribute so
+the static export rewrites it like any other link.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+  {% if p.prev_url %}<link rel="prev" href="{{ p.prev_url }}" />{% endif %}
+  {% if p.next_url %}<link rel="next" href="{{ p.next_url }}" />{% endif %}
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]"
+       data-problem-list
+       data-total="{{ p.total }}">
+    {% include "catalog/_crumbs.html" %}
+    {% include "components/page_header.html" with title=topic.title meta=topic.label %}
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted"
+         role="status"
+         aria-live="polite"
+         data-topic-progress>
+        {{ p.total }} problem{{ p.total|pluralize }}{% if p.pages > 1 %} · page {{ p.number }} of {{ p.pages }}{% endif %}
+      </p>
+      <a href="{{ p.first_url }}" class="btn" data-next-unsolved>Next unsolved →</a>
+    </div>
+    <ol class="m-0 list-none border-[3px] border-ink bg-bg p-0 shadow-card">
+      {% for row in p.rows %}
+        <li class="border-t-[3px] border-ink first:border-t-0">
+          <a href="{{ row.url }}"
+             class="pv-row grid min-h-11 grid-cols-[2.25rem_1.25rem_minmax(0,1fr)_auto] items-center gap-x-3 px-3 py-3 no-underline hover:bg-bg-2"
+             data-row
+             data-slug="{{ row.slug }}">
+            <span class="font-mono text-xs text-muted">{{ row.number }}</span>
+            <span class="pv-dot"
+                  data-dot
+                  data-state="todo"
+                  role="img"
+                  aria-label="Not solved yet"
+                  title="Not solved yet"></span>
+            <span class="font-bold text-ink">{{ row.title }}</span>
+            {% if row.difficulty %}
+              {% include "components/badge.html" with label=row.difficulty_label tone=row.difficulty_tone %}
+            {% else %}
+              <span class="badge pv-badge-none"
+                    role="img"
+                    aria-label="No difficulty set"
+                    title="No difficulty set">—</span>
+            {% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+    <div hidden data-problem-keys>
+      {% for k in p.keyed %}<span data-slug="{{ k.slug }}" data-problem-href="{{ k.url }}"></span>{% endfor %}
+    </div>
+    {% if p.pages > 1 %}
+      <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center gap-2">
+        {% for link in p.links %}
+          <a href="{{ link.url }}"
+             class="inline-flex min-h-11 min-w-11 items-center justify-center border-[3px] border-ink px-3 font-mono text-sm font-bold no-underline {% if link.current %}bg-ink text-bg{% else %}bg-bg text-ink hover:bg-bg-2{% endif %}"
+             aria-label="Page {{ link.number }}"
+             {% if link.current %}aria-current="page"{% endif %}>{{ link.number }}</a>
+        {% endfor %}
+      </nav>
+      {% include "components/prev_next.html" with prev_url=p.prev_url prev_title=prev_title next_url=p.next_url next_title=next_title next_kicker="Next page" %}
+    {% endif %}
+  </div>
+  <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
+  <script src="{% static 'js/practice-nav.js' %}" defer></script>
+{% endblock content %}

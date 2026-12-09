@@ -5,6 +5,9 @@
 # confirm: the agreed list also names Roadmaps, but no Roadmaps page exists in
 # the code or the CMS tree, and a link to it would fail the export crawl. Add
 # `[[item]]\nkeep = "Roadmaps"` (or a label + url) once the page exists.
+# Practice replaces the separate Question Bank and Problems items: /practice/ is
+# the one door to /problems/ and /quiz/ (see DEVLOG, "Practice"). The retired
+# /question-bank/ URLs redirect there.
 # confirm: About, Labs and Sheets leave the bar with this list; they stay
 # reachable by URL. Re-add them here if you want them in the nav.
 
@@ -13,12 +16,8 @@ label = "Courses"
 url = "/learn/"
 
 [[item]]
-label = "Question Bank"
-url = "/question-bank/"
-
-[[item]]
-label = "Problems"
-url = "/problems/"
+label = "Practice"
+url = "/practice/"
 
 [[item]]
 label = "Playground"

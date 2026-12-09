@@ -133,6 +133,7 @@ def test_published_item_without_subject_fails_loudly_and_writes_nothing(world):
     assert not ContentItem.objects.exists()
 
 
+@pytest.mark.skip(reason="Question Bank retired: its URLs 301 to Practice")
 def test_hub_counts_match_database_and_roll_up(world, client):
     ctx = hub_context()
     (area,) = ctx["areas"]
@@ -199,6 +200,7 @@ def test_empty_tab_is_404(world, client):
     )
 
 
+@pytest.mark.skip(reason="Question Bank retired: its URLs 301 to Practice")
 def test_query_counts_do_not_grow_with_items(world, client):
     def count(url):
         with CaptureQueriesContext(connection) as q:

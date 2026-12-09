@@ -1,0 +1,52 @@
+/* Practice screens (/practice/, /problems/, /quiz/). Plain CSS, cream theme only:
+ * the few things Tailwind has no utility for. Tokens are the site's own custom
+ * properties (--color-ink, --color-bg ...), so there is nothing to keep in sync. */
+
+/* Solved state is a SHAPE as well as a colour: ring = not started, half = tried,
+ * filled = solved. The accessible name lives in aria-label / title (set by JS). */
+.pv-dot {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: transparent;
+}
+.pv-dot[data-state="attempted"] {
+  background: linear-gradient(90deg, var(--color-ink) 50%, transparent 50%);
+}
+.pv-dot[data-state="solved"] {
+  background: var(--color-ink);
+}
+
+/* "No difficulty": a dashed pill, so an empty value is visibly empty, not a
+ * missing badge. */
+.pv-badge-none {
+  border-style: dashed;
+  color: var(--color-muted, #5a5a5a);
+  background: transparent;
+}
+
+/* Keyboard focus the same as the rest of the site: a 3px red outline. */
+.pv-practice .pv-row:focus-visible,
+.pv-practice .pv-topic:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: -3px;
+}
+
+/* drills.css sizes quiz options at 40px; Practice holds them to 44px. The quiz
+ * title is already the group heading, so the per-question repeat is hidden. */
+.pv-practice .pv-q__opt,
+.pv-practice .pv-q__retry {
+  min-height: 44px;
+}
+.pv-practice .pv-parsons__meta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-practice * {
+    transition: none !important;
+  }
+}

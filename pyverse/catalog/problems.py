@@ -179,7 +179,7 @@ def build_index(directory: Directory) -> str:
             [
                 r.slug,
                 r.title,
-                pos["d"][r.difficulty],
+                pos["d"].get(r.difficulty, -1),  # empty difficulty must not crash
                 pos["s"][r.subject_path],
                 [pos["pa"][s] for s, _ in r.patterns],
                 [pos["te"][s] for s, _ in r.techniques],
@@ -201,7 +201,8 @@ def landing_paths(directory: Directory | None = None) -> list[str]:
         for diff in DIFFICULTIES
         if any(r.difficulty == diff for r in d.rows)
     ]
-    paths += [f"/problems/subject/{p}/" for p, _ in d.subjects]
+    # `/problems/subject/<path>/` is retired: it 301s to `/problems/<path>/`
+    # (catalog/redirects.toml), so it is neither listed nor exported as a page.
     paths += [f"/problems/pattern/{s}/" for s, _ in d.patterns]
     paths += [f"/problems/list/{s.slug}/" for s in d.sheets]
     return paths

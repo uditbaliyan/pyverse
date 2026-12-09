@@ -128,10 +128,10 @@ def test_landing_pages_match_the_index(world, client):
     easy = client.get("/problems/difficulty/easy/").content.decode()
     assert "Two Sum" in easy
     assert "Valid Parens" not in easy
-    dsa = client.get("/problems/subject/dsa/").content.decode()  # rolled up
-    assert dsa.count('href="/problems/') >= 3 + 1  # three problems + filter link
+    # the subject landings are retired: they 301 to the Practice topic pages
+    assert client.get("/problems/subject/dsa/")["Location"] == "/problems/"
     assert (
-        "Merge Sort" not in client.get("/problems/subject/dsa/stack/").content.decode()
+        client.get("/problems/subject/dsa/stack/")["Location"] == "/problems/dsa/stack/"
     )
     pat = client.get("/problems/pattern/hash-map/").content.decode()
     assert "Two Sum" in pat
@@ -152,8 +152,9 @@ def test_directory_page_size_is_independent_of_problem_count(world, client):
     # no per-problem markup: the page only knows the total
     assert b"Extra 5" not in page
     assert len(page) - before < SLACK
-    assert b'id="pd-list"' in page
-    assert b"/problems/index.json" in page
+    # /problems/ is now the topic grid (the old table lives at no URL any more,
+    # see DEVLOG "Practice"): topic names and counts only.
+    assert b"data-topic-item" in page
 
 
 def test_query_counts_bounded_and_flat(world, client):
@@ -161,7 +162,7 @@ def test_query_counts_bounded_and_flat(world, client):
         "/problems/",
         "/problems/index.json",
         "/problems/difficulty/easy/",
-        "/problems/subject/dsa/",
+        "/problems/dsa/stack/",
         "/problems/pattern/stack/",
     ]
 
@@ -188,9 +189,9 @@ def test_sitemap_has_new_urls_and_not_the_old_ones(world):
     assert {
         "/problems/",
         "/problems/difficulty/easy/",
-        "/problems/subject/dsa/stack/",
         "/problems/pattern/stack/",
     } <= locs
+    assert not any(u.startswith("/problems/subject/") for u in locs)  # retired
     assert all(not u.endswith(".json") for u in locs)
     assert (
         CodingProblemSitemap().location(CodingProblem.objects.get(slug="two-sum"))

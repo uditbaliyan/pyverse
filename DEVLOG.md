@@ -20,6 +20,22 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 
 ## Session log
 
+### 2026-12-09 — Practice: one door, one kind per screen
+
+- **Diagnosis:** the static export builds clean from a fresh clone (after
+  `utility/vendor_assets.py` + `tailwind build`) but nothing deploys it; the nav lived in
+  three places that disagreed (site.json, navigation.toml, DB) and "Practice" was not an
+  item; four trees (`/practice`, `/problems`, `/question-bank`, `/drills`) overlapped.
+- **Built:** `catalog/practice.py` (one grouped counts query), `/practice/` home,
+  `/problems/` + `/quiz/` grids and topic pages (12 / 4 per page), `PracticeSitemap`,
+  nav = Courses, Practice, Playground, Blog, tone 2 for all three trees, 70 new 301s
+  from `catalog/legacy_urls.py`. Details: `docs/restructure/phase-8-practice.md`.
+- **Fixed:** `/problems/index.json` crashed on an empty difficulty; the pager link
+  "Page" tripped `check_export` (now `aria-label`).
+- **Existing DBs:** run `manage.py apply_navigation`. **After content changes:** run
+  `manage.py generate_redirects`.
+- Deprecated, not deleted: Question Bank code/templates/JS (see the phase-8 note).
+
 ### 2026-11-22 — Static export: discover URLs by crawling, fail on broken references
 
 - **Symptoms:** unstyled pages, dead navbar image, blog archive/entry/feed links 404.
@@ -523,7 +539,10 @@ PYVERSE_CANONICAL_BASE_URL=https://pyverse.com \
   `seo.base_url()` falls back to the `django.contrib.sites` domain, which cannot
   know the scheme.
 - Serve the output locally: `python -m http.server 8000 --directory _site`.
-- `--collectstatic` matters on a fresh clone; `_site/` itself is gitignored.
+- `--collectstatic` matters on a fresh clone; `_site/` itself is gitignored. A fresh
+  clone also needs `python utility/vendor_assets.py` and `manage.py tailwind build`
+  (both outputs are gitignored); without them tests fail and pages are unstyled.
+- The export fails if `practice.check_slugs()` finds an ambiguous `/<kind>/<area>/`.
 
 ### Learner flow (live site)
 
@@ -620,6 +639,13 @@ per-page.
 
 ### Open decisions
 
+- `/problems/difficulty|pattern|list/*` and `/problems/index.json` still work, are
+  unlinked from the new nav, and are still in the sitemap. Keep, noindex, or redirect
+  into Practice? (Needs a decision before the Question Bank code is deleted.)
+- Where do Puzzles/Drills, Labs and Sheets live in the nav now that About/Labs/Sheets
+  left the bar?
+- Deploy host for the export is still undecided (nothing publishes `_site`).
+
 - Hidden cases and quiz answer flags ship inside each page payload
   (`grading_payload()` includes `expected` even for hidden cases), so answers are
   readable in page source. That is the accepted cost of spec "approach A"
@@ -640,6 +666,16 @@ per-page.
   "Welcome" page (id 2) is still in the tree — tidy before launch.
 
 ### Known rough edges
+
+- Practice: `/practice/` replaced the Wagtail hub's page, so its 23 topic/sheet pages
+  (`/practice/<topic>/`, `/practice/sheets/`) are exported but not linked from Practice.
+  The CMS hub page itself must stay (`problem_detail` needs it).
+- Practice: quiz kinds `output`/`trace`/`quiz` are counted but nothing produces them;
+  `drill-quiz.js` grades mcq/tf only. Items filed on an area (not a subject) get no page.
+- Practice: puzzle-only subjects (`control-flow`, `comprehensions`) are not in Practice;
+  their old Question Bank URLs go to `/drills/`.
+- Practice: old paged Question Bank URLs redirect to page 1 of the new home.
+- Whole-repo `ruff check` has 215 errors from before this work.
 
 - `_site/` is stale-but-gitignored; regenerate before any deploy (5.6 s).
 - Nothing tests practice, quiz, LMS, Labs or SEO — the only tests are

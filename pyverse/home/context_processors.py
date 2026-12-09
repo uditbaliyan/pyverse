@@ -12,12 +12,13 @@ from pyverse.home.models import SiteSettings
 #: The designated colour of each section, as on the poster: 1 red, 2 orange,
 #: 3 yellow, 4 green, 5 blue. It is keyed on the item's URL, not its position,
 #: so reordering or adding nav items in the CMS never shuffles the colours.
-#: Sheets live under /practice/, so they share Practice's orange.
+#: Sheets, /problems/ and /quiz/ all belong to Practice, so they share its orange.
 _SECTION_TONES = (
     ("/learn", 1),
     ("/practice", 2),
-    ("/question-bank", 2),
     ("/problems", 2),
+    ("/quiz", 2),
+    ("/question-bank", 2),  # retired: only ever a redirect now
     ("/playground", 3),
     ("/labs", 3),
     ("/python", 4),
@@ -36,13 +37,19 @@ def section_tone(url):
     return 0
 
 
+#: A nav item whose section spans several URL prefixes. Practice is one door:
+#: the home, the Problems tree and the Quiz tree all keep it marked current.
+_SECTION_PREFIXES = {"/practice/": ("/practice/", "/problems/", "/quiz/")}
+
+
 def _is_active(path, url):
     """True when `path` is inside the section a nav item points at."""
     if not url or url == "#" or url.startswith("http"):
         return False
     if url == "/":
         return path == "/"
-    return path == url or path.startswith(url)
+    prefixes = _SECTION_PREFIXES.get(url, (url,))
+    return path == url or any(path.startswith(p) for p in prefixes)
 
 
 def site_nav(request):

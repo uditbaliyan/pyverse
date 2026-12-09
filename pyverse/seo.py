@@ -506,12 +506,38 @@ class QuizSitemap(_CanonicalOrigin, Sitemap):
 
 
 class QuestionBankSitemap(_CanonicalOrigin, Sitemap):
-    """The Question Bank hub and every subject tab page (and page/<n>/)."""
+    """DEPRECATED: the Question Bank is retired; every URL of it 301s.
+
+    Not part of ``SITEMAPS`` any more (a sitemap must not list redirects). Kept
+    for the follow-up that deletes ``catalog/directory.py`` and its templates.
+    """
 
     def items(self):
         from pyverse.catalog.directory import sitemap_entries  # noqa: PLC0415
 
         return sitemap_entries()
+
+    def lastmod(self, obj):
+        return obj[1]
+
+    def location(self, obj):
+        return obj[0]
+
+
+class PracticeSitemap(_CanonicalOrigin, Sitemap):
+    """`/quiz/` and every topic page (and page/<n>/) of Problems and Quiz.
+
+    `/practice/` (when the CMS page record exists) and `/problems/`
+    (ProblemDirectorySitemap) are listed by their own sitemaps already; a URL
+    must appear once.
+    """
+
+    def items(self):
+        from pyverse.catalog.practice import sitemap_entries  # noqa: PLC0415
+
+        # The CMS hub page record normally lists `/practice/` already.
+        listed = {"/problems/"} | {page.url for page in live_pages()}
+        return [e for e in sitemap_entries() if e[0] not in listed]
 
     def lastmod(self, obj):
         return obj[1]
@@ -540,7 +566,7 @@ SITEMAPS = {
     "pages": LivePageSitemap,
     "problems": CodingProblemSitemap,
     "quizzes": QuizSitemap,
-    "question_bank": QuestionBankSitemap,
     "problem_directory": ProblemDirectorySitemap,
+    "practice": PracticeSitemap,
     "playground": PlaygroundSitemap,
 }

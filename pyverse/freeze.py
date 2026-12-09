@@ -75,10 +75,10 @@ def seed_paths():
         yield page_key(problem.canonical_url)
     for quiz in live_quizzes():
         yield page_key(quiz.get_absolute_url())
-    # Question Bank: the hub and every subject tab page, from the content index.
-    from pyverse.catalog.directory import sitemap_entries  # noqa: PLC0415
+    # Practice: the home, both topic grids, every topic page and page/<n>/.
+    from pyverse.catalog.practice import sitemap_entries as practice_entries  # noqa: PLC0415
 
-    for path, _lastmod in sitemap_entries():
+    for path, _lastmod in practice_entries():
         yield page_key(path)
     # Problems directory: the page, its landing pages and the JSON index the
     # directory's script fetches (nothing links to it, so the crawl cannot find it).
@@ -101,6 +101,11 @@ def discovered() -> CrawlResult:
     later, and shipping it is how an unstyled page or a dead navbar image gets
     to production.
     """
+    from pyverse.catalog.practice import check_slugs  # noqa: PLC0415
+
+    if clashes := check_slugs():  # /<kind>/<area>/ must be unambiguous
+        msg = "Practice URL space is ambiguous:\n  " + "\n  ".join(clashes)
+        raise CommandError(msg)
     result = crawl(seed_paths())
     if result.errors:
         problems = "\n  ".join(sorted(set(result.errors)))

@@ -1,3 +1,4 @@
+// DEPRECATED (Practice IA, DEVLOG 2026-12-09): Question Bank hub toggle; hub retired. Delete in the follow-up.
 // Toggle between the by-subject and by-kind views on /question-bank/.
 // Without this script both views are visible.
 (() => {
