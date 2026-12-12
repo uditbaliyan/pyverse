@@ -1,0 +1,84 @@
+uid = "problem:one-liner-readable-date"
+slug = "one-liner-readable-date"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Readable Date"
+function_name = "readable_date"
+function_signature = "(day: str) -> str"
+patterns = ["Parsing", "Strings"]
+techniques = ["Type Conversion", "String Formatting"]
+description = "<p>Convert <code>\"YYYY-MM-DD\"</code> to a readable form like <code>\"December 25, 2024\"</code>. The day is zero-padded to two digits (<code>\"January 05, 2024\"</code>).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from datetime import datetime
+
+
+def readable_date(day: str) -> str:
+    # strptime then strftime("%B %d, %Y")
+    pass
+'''
+solution_code = '''
+from datetime import datetime
+
+
+def readable_date(day: str) -> str:
+    return datetime.strptime(day, "%Y-%m-%d").strftime("%B %d, %Y")
+'''
+
+[[examples]]
+input = "day = '2024-12-25'"
+output = "'December 25, 2024'"
+
+[[examples]]
+input = "day = '2024-01-05'"
+output = "'January 05, 2024'"
+note = "The day stays two digits"
+
+[[examples]]
+input = "day = '1999-07-04'"
+output = "'July 04, 1999'"
+
+[[hints]]
+text = "<p>Parse the string, then format it back out differently.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>strptime</code> parses; <code>strftime</code> formats.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The codes you need: <code>%B</code> full month name, <code>%d</code> two-digit day, <code>%Y</code> four-digit year.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Split on \"-\" and look the month name up in a list.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'2024-12-25'"
+expected_output = "'December 25, 2024'"
+
+[[test_cases]]
+input = "'2024-01-05'"
+expected_output = "'January 05, 2024'"
+
+[[test_cases]]
+input = "'1999-07-04'"
+expected_output = "'July 04, 1999'"
+
+[[test_cases]]
+input = "'2000-02-29'"
+expected_output = "'February 29, 2000'"
+is_hidden = true
+
+[[test_cases]]
+input = "'2030-10-31'"
+expected_output = "'October 31, 2030'"
+is_hidden = true

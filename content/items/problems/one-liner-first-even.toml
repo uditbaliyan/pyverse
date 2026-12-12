@@ -1,0 +1,83 @@
+uid = "problem:one-liner-first-even"
+slug = "one-liner-first-even"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: First Match or None"
+function_name = "first_even"
+function_signature = "(nums: list[int]) -> int | None"
+patterns = ["Arrays"]
+techniques = ["Builtins", "Early Return"]
+description = "<p>Return the first <strong>even</strong> number in <code>nums</code>, or <code>None</code> if there is none.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def first_even(nums: list[int]) -> int | None:
+    # next(generator, default) stops at the first match.
+    pass
+'''
+solution_code = '''
+def first_even(nums: list[int]) -> int | None:
+    return next((x for x in nums if x % 2 == 0), None)
+'''
+
+[[examples]]
+input = "nums = [1, 3, 4, 6]"
+output = "4"
+
+[[examples]]
+input = "nums = [1, 3, 5]"
+output = "None"
+note = "No even number"
+
+[[examples]]
+input = "nums = [2]"
+output = "2"
+
+[[hints]]
+text = "<p>You only need the first hit, not a whole filtered list.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A generator expression produces matches lazily. <code>next(generator, default)</code> takes the first one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>next((x for x in nums if x % 2 == 0), None)</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and return as soon as you see an even number.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 3, 4, 6]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[1, 3, 5]"
+expected_output = "None"
+
+[[test_cases]]
+input = "[2]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[]"
+expected_output = "None"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 9, 11, 12, 14]"
+expected_output = "12"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1]"
+expected_output = "0"
+is_hidden = true

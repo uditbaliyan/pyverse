@@ -1,0 +1,78 @@
+uid = "problem:one-liner-intersect-dicts"
+slug = "one-liner-intersect-dicts"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Common Keys of Two Dictionaries"
+function_name = "intersect_dicts"
+function_signature = "(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup"]
+description = "<p>Return a dictionary with only the keys that appear in <strong>both</strong> inputs, using the values from <code>d1</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def intersect_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    # Filter d1 by membership in d2.
+    pass
+'''
+solution_code = '''
+def intersect_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    return {k: d1[k] for k in d1 if k in d2}
+'''
+
+[[examples]]
+input = "d1 = {'a': 1, 'b': 2}, d2 = {'b': 9, 'c': 3}"
+output = "{'b': 2}"
+note = "Value comes from d1"
+
+[[examples]]
+input = "d1 = {}, d2 = {'a': 1}"
+output = "{}"
+
+[[examples]]
+input = "d1 = {'a': 1}, d2 = {'a': 2}"
+output = "{'a': 1}"
+
+[[hints]]
+text = "<p>Which dict decides the values? Which decides the keys?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Loop over the keys of <code>d1</code> and keep those that are also in <code>d2</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>{k: d1[k] for k in d1 if k in d2}</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and copy matching entries.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2}, {'b': 9, 'c': 3}"
+expected_output = "{'b': 2}"
+
+[[test_cases]]
+input = "{}, {'a': 1}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'a': 1}, {'a': 2}"
+expected_output = "{'a': 1}"
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2}, {'a': 0, 'b': 0}"
+expected_output = "{'a': 1, 'b': 2}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'x': 1}, {'y': 1}"
+expected_output = "{}"
+is_hidden = true

@@ -1,0 +1,78 @@
+uid = "problem:one-liner-find-all-indices"
+slug = "one-liner-find-all-indices"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Find All Indices"
+function_name = "find_all_indices"
+function_signature = "(items: list[int], target: int) -> list[int]"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["List Comprehension", "Enumerate"]
+description = "<p>Return the indices of <strong>every</strong> occurrence of <code>target</code> in <code>items</code>, in increasing order. Return an empty list if there are none. (<code>list.index</code> only finds the first.)</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def find_all_indices(items: list[int], target: int) -> list[int]:
+    # enumerate gives you the index and value together.
+    pass
+'''
+solution_code = '''
+def find_all_indices(items: list[int], target: int) -> list[int]:
+    return [i for i, x in enumerate(items) if x == target]
+'''
+
+[[examples]]
+input = "items = [1, 2, 1, 3, 1], target = 1"
+output = "[0, 2, 4]"
+
+[[examples]]
+input = "items = [1, 2], target = 5"
+output = "[]"
+
+[[examples]]
+input = "items = [4, 4], target = 4"
+output = "[0, 1]"
+
+[[hints]]
+text = "<p><code>list.index</code> stops at the first match. What gives you each position?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>enumerate(items)</code> yields <code>(index, value)</code> pairs.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Filter with <code>if x == target</code> and keep the index.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop with range(len(items)).</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 1, 3, 1], 1"
+expected_output = "[0, 2, 4]"
+
+[[test_cases]]
+input = "[1, 2], 5"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[4, 4], 4"
+expected_output = "[0, 1]"
+
+[[test_cases]]
+input = "[], 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 3, 2], 3"
+expected_output = "[1]"
+is_hidden = true

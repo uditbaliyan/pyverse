@@ -1,0 +1,83 @@
+uid = "problem:one-liner-running-max"
+slug = "one-liner-running-max"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Running Maximum"
+function_name = "running_max"
+function_signature = "(items: list[int]) -> list[int]"
+patterns = ["Running Maximum"]
+techniques = ["Builtins"]
+description = "<p>Return a list where position <code>i</code> holds the largest value among <code>items[0..i]</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from itertools import accumulate
+
+
+def running_max(items: list[int]) -> list[int]:
+    # accumulate takes a function; try max.
+    pass
+'''
+solution_code = '''
+from itertools import accumulate
+
+
+def running_max(items: list[int]) -> list[int]:
+    return list(accumulate(items, max))
+'''
+
+[[examples]]
+input = "items = [1, 3, 2, 5, 4]"
+output = "[1, 3, 3, 5, 5]"
+
+[[examples]]
+input = "items = [5, 4, 3]"
+output = "[5, 5, 5]"
+
+[[examples]]
+input = "items = []"
+output = "[]"
+
+[[hints]]
+text = "<p>Each answer depends on the previous answer and the new item.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>itertools.accumulate(items, func)</code> keeps a running result with any two-argument function.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>list(accumulate(items, max))</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Keep a variable best and append it each step.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 3, 2, 5, 4]"
+expected_output = "[1, 3, 3, 5, 5]"
+
+[[test_cases]]
+input = "[5, 4, 3]"
+expected_output = "[5, 5, 5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[2]"
+expected_output = "[2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true

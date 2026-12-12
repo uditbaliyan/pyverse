@@ -1,0 +1,84 @@
+uid = "problem:one-liner-leading-below"
+slug = "one-liner-leading-below"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Take While Below a Limit"
+function_name = "leading_below"
+function_signature = "(nums: list[int], limit: int) -> list[int]"
+patterns = ["Arrays"]
+techniques = ["Builtins", "Early Return"]
+description = "<p>Return the items from the <strong>start</strong> of <code>nums</code> while they are smaller than <code>limit</code>. Stop at the first item that is not (later small items do not count).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from itertools import takewhile
+
+
+def leading_below(nums: list[int], limit: int) -> list[int]:
+    # takewhile stops at the first failing item.
+    pass
+'''
+solution_code = '''
+from itertools import takewhile
+
+
+def leading_below(nums: list[int], limit: int) -> list[int]:
+    return list(takewhile(lambda x: x < limit, nums))
+'''
+
+[[examples]]
+input = "nums = [1, 3, 5, 2, 7], limit = 5"
+output = "[1, 3]"
+note = "Stops at 5; the later 2 is ignored"
+
+[[examples]]
+input = "nums = [9, 1], limit = 5"
+output = "[]"
+
+[[examples]]
+input = "nums = [1, 2], limit = 5"
+output = "[1, 2]"
+
+[[hints]]
+text = "<p>A filter would also keep later small items. What stops at the first failure instead?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>itertools.takewhile(predicate, items)</code></p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>list(takewhile(lambda x: x &lt; limit, nums))</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and break at the first item that is too big.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 3, 5, 2, 7], 5"
+expected_output = "[1, 3]"
+
+[[test_cases]]
+input = "[9, 1], 5"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[1, 2], 5"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4, 6, 1], 5"
+expected_output = "[4, 4, 4]"
+is_hidden = true

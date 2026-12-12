@@ -1,0 +1,78 @@
+uid = "problem:one-liner-key-with-max-value"
+slug = "one-liner-key-with-max-value"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Key with the Largest Value"
+function_name = "key_with_max_value"
+function_signature = "(d: dict[str, int]) -> str"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup", "Builtins"]
+description = "<p>Return the key whose value is the largest in a non-empty dictionary. If several keys tie, return the one that was inserted first.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def key_with_max_value(d: dict[str, int]) -> str:
+    # max(d, key=d.get)
+    pass
+'''
+solution_code = '''
+def key_with_max_value(d: dict[str, int]) -> str:
+    return max(d, key=d.get)
+'''
+
+[[examples]]
+input = "d = {'a': 3, 'b': 9, 'c': 5}"
+output = "'b'"
+
+[[examples]]
+input = "d = {'x': 1}"
+output = "'x'"
+
+[[examples]]
+input = "d = {'p': 4, 'q': 4}"
+output = "'p'"
+note = "Tie: first inserted"
+
+[[hints]]
+text = "<p><code>max(d)</code> compares the keys. How do you compare by value instead?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Pass <code>key=</code>: a function that turns a key into the thing to compare.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>max(d, key=d.get)</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop over items() and remember the best pair.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 3, 'b': 9, 'c': 5}"
+expected_output = "'b'"
+
+[[test_cases]]
+input = "{'x': 1}"
+expected_output = "'x'"
+
+[[test_cases]]
+input = "{'p': 4, 'q': 4}"
+expected_output = "'p'"
+
+[[test_cases]]
+input = "{'a': -1, 'b': -5}"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 0, 'b': 0, 'c': 1}"
+expected_output = "'c'"
+is_hidden = true

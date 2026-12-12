@@ -1,0 +1,91 @@
+uid = "problem:one-liner-is-weekend"
+slug = "one-liner-is-weekend"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Is It a Weekend?"
+function_name = "is_weekend"
+function_signature = "(day: str) -> bool"
+patterns = ["Parsing"]
+techniques = ["Type Conversion", "Builtins"]
+description = "<p><code>day</code> is a date like <code>\"2024-12-28\"</code>. Return <code>True</code> if it falls on a Saturday or Sunday.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from datetime import datetime
+
+
+def is_weekend(day: str) -> bool:
+    # weekday() >= 5
+    pass
+'''
+solution_code = '''
+from datetime import datetime
+
+
+def is_weekend(day: str) -> bool:
+    return datetime.strptime(day, "%Y-%m-%d").weekday() >= 5
+'''
+
+[[examples]]
+input = "day = '2024-12-25'"
+output = "False"
+note = "A Wednesday"
+
+[[examples]]
+input = "day = '2024-12-28'"
+output = "True"
+note = "A Saturday"
+
+[[examples]]
+input = "day = '2024-12-29'"
+output = "True"
+note = "A Sunday"
+
+[[hints]]
+text = "<p>Python numbers the days of the week.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>.weekday()</code> returns 0 for Monday up to 6 for Sunday.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Saturday and Sunday are 5 and 6, so test <code>&gt;= 5</code> after parsing with <code>strptime</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Compute the day of the week with Zeller’s formula.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'2024-12-25'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'2024-12-28'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'2024-12-29'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'2025-01-01'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'2024-12-30'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'2000-01-01'"
+expected_output = "True"
+is_hidden = true

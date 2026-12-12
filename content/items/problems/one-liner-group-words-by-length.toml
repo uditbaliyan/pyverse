@@ -1,0 +1,88 @@
+uid = "problem:one-liner-group-words-by-length"
+slug = "one-liner-group-words-by-length"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Group Words by Length"
+difficulty = "medium"
+function_name = "group_words_by_length"
+function_signature = "(words: list[str]) -> dict[int, list[str]]"
+trace_case = 1
+patterns = ["Hash Map", "Sorting"]
+techniques = ["Dict of Lists", "Sorting"]
+description = "<p>Return a dictionary that maps each word length to the list of words with that length. Within a group keep the words in their original order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from itertools import groupby
+
+
+def group_words_by_length(words: list[str]) -> dict[int, list[str]]:
+    # sort, then groupby, then a dict comprehension
+    pass
+'''
+solution_code = '''
+from itertools import groupby
+
+
+def group_words_by_length(words: list[str]) -> dict[int, list[str]]:
+    return {
+        length: list(group)
+        for length, group in groupby(sorted(words, key=len), key=len)
+    }
+'''
+
+[[examples]]
+input = "words = ['hi', 'yo', 'cat', 'a', 'dog']"
+output = "{1: ['a'], 2: ['hi', 'yo'], 3: ['cat', 'dog']}"
+
+[[examples]]
+input = "words = []"
+output = "{}"
+
+[[examples]]
+input = "words = ['same', 'size']"
+output = "{4: ['same', 'size']}"
+
+[[hints]]
+text = "<p><code>groupby</code> groups only <em>neighbouring</em> equal keys. What do you do first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort by the same key function so equal lengths are adjacent (sorting is stable).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Then build the dict: <code>{k: list(g) for k, g in groupby(sorted(words, key=len), key=len)}</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Use a defaultdict(list) and append each word.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "['hi', 'yo', 'cat', 'a', 'dog']"
+expected_output = "{1: ['a'], 2: ['hi', 'yo'], 3: ['cat', 'dog']}"
+
+[[test_cases]]
+input = "[]"
+expected_output = "{}"
+
+[[test_cases]]
+input = "['same', 'size']"
+expected_output = "{4: ['same', 'size']}"
+
+[[test_cases]]
+input = "['b', 'a']"
+expected_output = "{1: ['b', 'a']}"
+is_hidden = true
+
+[[test_cases]]
+input = "['ab', 'c', 'de', 'f']"
+expected_output = "{1: ['c', 'f'], 2: ['ab', 'de']}"
+is_hidden = true

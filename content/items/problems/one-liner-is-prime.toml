@@ -1,0 +1,99 @@
+uid = "problem:one-liner-is-prime"
+slug = "one-liner-is-prime"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "One-Liner: Is It Prime?"
+function_name = "is_prime"
+function_signature = "(num: int) -> bool"
+patterns = ["Math"]
+techniques = ["Early Stop At Sqrt", "Builtins"]
+description = "<p>Return <code>True</code> if <code>num</code> is a prime number. Numbers below 2 are not prime.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def is_prime(num: int) -> bool:
+    # all(num % i for i in range(2, isqrt+1))
+    pass
+'''
+solution_code = '''
+def is_prime(num: int) -> bool:
+    return num > 1 and all(num % i for i in range(2, int(num ** 0.5) + 1))
+'''
+
+[[examples]]
+input = "num = 7"
+output = "True"
+
+[[examples]]
+input = "num = 1"
+output = "False"
+note = "1 is not prime"
+
+[[examples]]
+input = "num = 15"
+output = "False"
+note = "3 × 5"
+
+[[hints]]
+text = "<p>A number is composite if some number between 2 and its square root divides it.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>all(...)</code> is true when every item is truthy; <code>num % i</code> is 0 (falsy) exactly when <code>i</code> divides <code>num</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>num &gt; 1 and all(num % i for i in range(2, int(num ** 0.5) + 1))</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Trial division with an early return.</p>"
+time_complexity = "O(√n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(√n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "7"
+expected_output = "True"
+
+[[test_cases]]
+input = "1"
+expected_output = "False"
+
+[[test_cases]]
+input = "15"
+expected_output = "False"
+
+[[test_cases]]
+input = "2"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "-5"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "97"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "False"
+is_hidden = true

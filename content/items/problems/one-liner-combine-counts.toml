@@ -1,0 +1,84 @@
+uid = "problem:one-liner-combine-counts"
+slug = "one-liner-combine-counts"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Add Two Counters"
+function_name = "combine_counts"
+function_signature = "(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]"
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+description = "<p>Add two count dictionaries key by key and return the result as a normal dict. Keys whose total is <strong>zero or negative</strong> are dropped (that is how <code>Counter</code> addition behaves).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from collections import Counter
+
+
+def combine_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    # Counter(d1) + Counter(d2)
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+
+def combine_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    return dict(Counter(d1) + Counter(d2))
+'''
+
+[[examples]]
+input = "d1 = {'a': 1, 'b': 2}, d2 = {'b': 3, 'c': 1}"
+output = "{'a': 1, 'b': 5, 'c': 1}"
+
+[[examples]]
+input = "d1 = {}, d2 = {}"
+output = "{}"
+
+[[examples]]
+input = "d1 = {'a': 2}, d2 = {'a': -2}"
+output = "{}"
+note = "A total of 0 is dropped"
+
+[[hints]]
+text = "<p>Adding dicts with <code>+</code> does not work. Which class in <code>collections</code> adds counts?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>Counter(d1) + Counter(d2)</code> sums matching keys.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Wrap the result in <code>dict(...)</code> so it compares as a plain dict.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop over both dicts and add into a result dict.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2}, {'b': 3, 'c': 1}"
+expected_output = "{'a': 1, 'b': 5, 'c': 1}"
+
+[[test_cases]]
+input = "{}, {}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'a': 2}, {'a': -2}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'x': 1}, {}"
+expected_output = "{'x': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1}, {'a': 1}"
+expected_output = "{'a': 2}"
+is_hidden = true

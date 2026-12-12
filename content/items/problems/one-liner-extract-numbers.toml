@@ -1,0 +1,89 @@
+uid = "problem:one-liner-extract-numbers"
+slug = "one-liner-extract-numbers"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Extract Numbers from Text"
+function_name = "extract_numbers"
+function_signature = "(text: str) -> list[int]"
+patterns = ["Parsing", "Strings"]
+techniques = ["Type Conversion", "Builtins"]
+description = "<p>Return every whole number found in <code>text</code> as a list of integers, in the order they appear. Digits next to each other form one number.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+import re
+
+
+def extract_numbers(text: str) -> list[int]:
+    # re.findall(r"\d+", ...) then map int.
+    pass
+'''
+solution_code = '''
+import re
+
+
+def extract_numbers(text: str) -> list[int]:
+    return list(map(int, re.findall(r"\d+", text)))
+'''
+
+[[examples]]
+input = "text = 'a1b22c333'"
+output = "[1, 22, 333]"
+
+[[examples]]
+input = "text = 'none here'"
+output = "[]"
+
+[[examples]]
+input = "text = 'room 007'"
+output = "[7]"
+note = "Leading zeros vanish"
+
+[[hints]]
+text = "<p>You want runs of digits. Which tool finds all matches of a pattern?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>re.findall(r\"\\d+\", text)</code> returns the matching strings.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Convert them: <code>list(map(int, re.findall(r\"\\d+\", text)))</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop over characters, building numbers digit by digit.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'a1b22c333'"
+expected_output = "[1, 22, 333]"
+
+[[test_cases]]
+input = "'none here'"
+expected_output = "[]"
+
+[[test_cases]]
+input = "'room 007'"
+expected_output = "[7]"
+
+[[test_cases]]
+input = "''"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'10-20'"
+expected_output = "[10, 20]"
+is_hidden = true
+
+[[test_cases]]
+input = "'x9y'"
+expected_output = "[9]"
+is_hidden = true

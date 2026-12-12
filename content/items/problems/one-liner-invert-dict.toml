@@ -1,0 +1,78 @@
+uid = "problem:one-liner-invert-dict"
+slug = "one-liner-invert-dict"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Invert a Dictionary"
+function_name = "invert_dict"
+function_signature = "(d: dict[str, int]) -> dict[int, str]"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup"]
+description = "<p>Swap keys and values. If two keys share a value, the <strong>later</strong> key (in insertion order) wins.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def invert_dict(d: dict[str, int]) -> dict[int, str]:
+    # dict comprehension over items()
+    pass
+'''
+solution_code = '''
+def invert_dict(d: dict[str, int]) -> dict[int, str]:
+    return {v: k for k, v in d.items()}
+'''
+
+[[examples]]
+input = "d = {'a': 1, 'b': 2}"
+output = "{1: 'a', 2: 'b'}"
+
+[[examples]]
+input = "d = {}"
+output = "{}"
+
+[[examples]]
+input = "d = {'x': 5, 'y': 5}"
+output = "{5: 'y'}"
+note = "The later key wins"
+
+[[hints]]
+text = "<p>Each (key, value) pair becomes a (value, key) pair.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A dict comprehension can loop over <code>d.items()</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>{v: k for k, v in d.items()}</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and assign inverted[v] = k.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2}"
+expected_output = "{1: 'a', 2: 'b'}"
+
+[[test_cases]]
+input = "{}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'x': 5, 'y': 5}"
+expected_output = "{5: 'y'}"
+
+[[test_cases]]
+input = "{'k': 0}"
+expected_output = "{0: 'k'}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2, 'c': 1}"
+expected_output = "{1: 'c', 2: 'b'}"
+is_hidden = true

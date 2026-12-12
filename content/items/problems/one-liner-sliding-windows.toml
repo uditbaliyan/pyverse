@@ -1,0 +1,78 @@
+uid = "problem:one-liner-sliding-windows"
+slug = "one-liner-sliding-windows"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Sliding Windows"
+function_name = "sliding_windows"
+function_signature = "(items: list[int], n: int) -> list[list[int]]"
+patterns = ["Sliding Window"]
+techniques = ["List Comprehension", "Slicing"]
+description = "<p>Return every window of <code>n</code> consecutive items, left to right. If the list is shorter than <code>n</code>, return an empty list. <code>n &gt;= 1</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def sliding_windows(items: list[int], n: int) -> list[list[int]]:
+    # Count the valid start positions first.
+    pass
+'''
+solution_code = '''
+def sliding_windows(items: list[int], n: int) -> list[list[int]]:
+    return [items[i:i + n] for i in range(len(items) - n + 1)]
+'''
+
+[[examples]]
+input = "items = [1, 2, 3, 4], n = 2"
+output = "[[1, 2], [2, 3], [3, 4]]"
+
+[[examples]]
+input = "items = [1, 2], n = 3"
+output = "[]"
+note = "Too short"
+
+[[examples]]
+input = "items = [5, 6, 7], n = 3"
+output = "[[5, 6, 7]]"
+
+[[hints]]
+text = "<p>Where can a full window start?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The last full window starts at <code>len(items) - n</code>, so there are <code>len(items) - n + 1</code> starts.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>[items[i:i + n] for i in range(len(items) - n + 1)]</code> (a negative count gives an empty range).</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Nested loops that copy n items for every start.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(n·k)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(n·k)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 2"
+expected_output = "[[1, 2], [2, 3], [3, 4]]"
+
+[[test_cases]]
+input = "[1, 2], 3"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[5, 6, 7], 3"
+expected_output = "[[5, 6, 7]]"
+
+[[test_cases]]
+input = "[], 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 1"
+expected_output = "[[1], [2], [3]]"
+is_hidden = true

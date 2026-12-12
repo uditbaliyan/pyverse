@@ -1,0 +1,84 @@
+uid = "problem:one-liner-product-of-all"
+slug = "one-liner-product-of-all"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Product of All Numbers"
+function_name = "product_of_all"
+function_signature = "(nums: list[int]) -> int"
+patterns = ["Math"]
+techniques = ["Builtins"]
+description = "<p>Return the product of all numbers in <code>nums</code>. The product of an empty list is <code>1</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from math import prod
+
+
+def product_of_all(nums: list[int]) -> int:
+    # math.prod
+    pass
+'''
+solution_code = '''
+from math import prod
+
+
+def product_of_all(nums: list[int]) -> int:
+    return prod(nums)
+'''
+
+[[examples]]
+input = "nums = [2, 3, 4]"
+output = "24"
+
+[[examples]]
+input = "nums = []"
+output = "1"
+note = "Empty product"
+
+[[examples]]
+input = "nums = [5, 0]"
+output = "0"
+
+[[hints]]
+text = "<p><code>sum</code> adds everything. Is there a sibling for multiplication?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The <code>math</code> module has <code>prod</code> (Python 3.8+).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>math.prod(nums)</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Start result = 1 and multiply in a loop.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[2, 3, 4]"
+expected_output = "24"
+
+[[test_cases]]
+input = "[]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[5, 0]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[-2, 3]"
+expected_output = "-6"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "7"
+is_hidden = true

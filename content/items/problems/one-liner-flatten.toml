@@ -1,0 +1,79 @@
+uid = "problem:one-liner-flatten"
+slug = "one-liner-flatten"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Flatten One Level"
+function_name = "flatten"
+function_signature = "(nested: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["List Comprehension"]
+description = "<p>Flatten a list of lists into a single list, keeping the order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def flatten(nested: list[list[int]]) -> list[int]:
+    # Two for clauses in one comprehension.
+    pass
+'''
+solution_code = '''
+def flatten(nested: list[list[int]]) -> list[int]:
+    return [item for sublist in nested for item in sublist]
+'''
+
+[[examples]]
+input = "nested = [[1, 2], [3], [4, 5, 6]]"
+output = "[1, 2, 3, 4, 5, 6]"
+
+[[examples]]
+input = "nested = [[], [1]]"
+output = "[1]"
+note = "Empty sublists vanish"
+
+[[examples]]
+input = "nested = []"
+output = "[]"
+
+[[hints]]
+text = "<p>A comprehension can loop over the sublists and then over each sublist.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The order of the <code>for</code> clauses is the same as in nested loops.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>[item for sublist in nested for item in sublist]</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Two nested loops that append.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[[1, 2], [3], [4, 5, 6]]"
+expected_output = "[1, 2, 3, 4, 5, 6]"
+
+[[test_cases]]
+input = "[[], [1]]"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[[1], [2], [3]]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0]]"
+expected_output = "[0, 0, 0]"
+is_hidden = true

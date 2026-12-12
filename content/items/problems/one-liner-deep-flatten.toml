@@ -1,0 +1,85 @@
+uid = "problem:one-liner-deep-flatten"
+slug = "one-liner-deep-flatten"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Flatten Any Depth"
+difficulty = "medium"
+function_name = "deep_flatten"
+function_signature = "(items: list) -> list"
+trace_case = 2
+patterns = ["Recursion"]
+techniques = ["Recursion", "List Comprehension"]
+description = "<p>Flatten a list whose items may themselves be lists, nested to <strong>any depth</strong>. Keep the left-to-right order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def deep_flatten(items: list) -> list:
+    # Recursion inside a comprehension.
+    pass
+'''
+solution_code = '''
+def deep_flatten(items: list) -> list:
+    return [
+        leaf
+        for item in items
+        for leaf in (deep_flatten(item) if isinstance(item, list) else [item])
+    ]
+'''
+
+[[examples]]
+input = "items = [1, [2, [3, [4]], 5]]"
+output = "[1, 2, 3, 4, 5]"
+
+[[examples]]
+input = "items = [[], [[]]]"
+output = "[]"
+note = "Only empty lists inside"
+
+[[examples]]
+input = "items = [1, 2]"
+output = "[1, 2]"
+note = "Already flat"
+
+[[hints]]
+text = "<p>A nested list contains smaller instances of the same problem.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Recurse on items that are lists; wrap other items in a one-element list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Combine: <code>for leaf in (deep_flatten(item) if isinstance(item, list) else [item])</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Use an explicit stack and pop until it is empty.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(depth)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(depth)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, [2, [3, [4]], 5]]"
+expected_output = "[1, 2, 3, 4, 5]"
+
+[[test_cases]]
+input = "[[], [[]]]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[[[1]], 2, [[3, [4]]]]"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[[[[7]]]]]"
+expected_output = "[7]"
+is_hidden = true

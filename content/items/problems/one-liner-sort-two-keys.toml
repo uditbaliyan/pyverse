@@ -1,0 +1,77 @@
+uid = "problem:one-liner-sort-two-keys"
+slug = "one-liner-sort-two-keys"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Sort by Two Keys"
+function_name = "sort_by_two_keys"
+function_signature = "(data: list[tuple[int, int]]) -> list[tuple[int, int]]"
+patterns = ["Sorting"]
+techniques = ["Sorting"]
+description = "<p>Sort <code>(group, score)</code> pairs by <code>group</code> <strong>ascending</strong>, and within the same group by <code>score</code> <strong>descending</strong>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def sort_by_two_keys(data: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    # Return a tuple from the key; negate the number you want descending.
+    pass
+'''
+solution_code = '''
+def sort_by_two_keys(data: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    return sorted(data, key=lambda row: (row[0], -row[1]))
+'''
+
+[[examples]]
+input = "data = [(1, 5), (2, 3), (1, 9), (2, 8)]"
+output = "[(1, 9), (1, 5), (2, 8), (2, 3)]"
+
+[[examples]]
+input = "data = [(3, 1)]"
+output = "[(3, 1)]"
+
+[[examples]]
+input = "data = [(1, 2), (1, 2)]"
+output = "[(1, 2), (1, 2)]"
+
+[[hints]]
+text = "<p>A key can be a tuple: Python compares tuples element by element.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>To sort one part descending in an ascending sort, negate it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>key=lambda row: (row[0], -row[1])</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Sort twice: by score descending, then (stable) by group.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[(1, 5), (2, 3), (1, 9), (2, 8)]"
+expected_output = "[(1, 9), (1, 5), (2, 8), (2, 3)]"
+
+[[test_cases]]
+input = "[(3, 1)]"
+expected_output = "[(3, 1)]"
+
+[[test_cases]]
+input = "[(1, 2), (1, 2)]"
+expected_output = "[(1, 2), (1, 2)]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[(2, 1), (1, 1), (2, 2), (1, 2)]"
+expected_output = "[(1, 2), (1, 1), (2, 2), (2, 1)]"
+is_hidden = true

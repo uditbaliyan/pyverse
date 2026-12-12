@@ -1,0 +1,78 @@
+uid = "problem:one-liner-adjacent-pairs"
+slug = "one-liner-adjacent-pairs"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Adjacent Pairs"
+function_name = "adjacent_pairs"
+function_signature = "(items: list[int]) -> list[tuple[int, int]]"
+patterns = ["Arrays"]
+techniques = ["Builtins", "Slicing"]
+description = "<p>Return every pair of neighbouring items as tuples: <code>[1,2,3]</code> gives <code>[(1, 2), (2, 3)]</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def adjacent_pairs(items: list[int]) -> list[tuple[int, int]]:
+    # zip a list with itself shifted by one.
+    pass
+'''
+solution_code = '''
+def adjacent_pairs(items: list[int]) -> list[tuple[int, int]]:
+    return list(zip(items, items[1:]))
+'''
+
+[[examples]]
+input = "items = [1, 2, 3, 4]"
+output = "[(1, 2), (2, 3), (3, 4)]"
+
+[[examples]]
+input = "items = [1]"
+output = "[]"
+note = "No neighbours"
+
+[[examples]]
+input = "items = [5, 5]"
+output = "[(5, 5)]"
+
+[[hints]]
+text = "<p>Line the list up against a copy of itself shifted by one.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>items[1:]</code> is the list without its first item.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>zip</code> stops at the shorter list: <code>zip(items, items[1:])</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop i from 0 to len-2.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[(1, 2), (2, 3), (3, 4)]"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[5, 5]"
+expected_output = "[(5, 5)]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 8, 7]"
+expected_output = "[(9, 8), (8, 7)]"
+is_hidden = true

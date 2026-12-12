@@ -1,0 +1,83 @@
+uid = "problem:one-liner-chunk-list"
+slug = "one-liner-chunk-list"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Chunk a List"
+function_name = "chunk_list"
+function_signature = "(items: list[int], n: int) -> list[list[int]]"
+patterns = ["Arrays"]
+techniques = ["List Comprehension", "Slicing"]
+description = "<p>Split <code>items</code> into consecutive chunks of size <code>n</code> (the last one may be shorter). <code>n &gt;= 1</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def chunk_list(items: list[int], n: int) -> list[list[int]]:
+    # range with a step gives you the chunk starts.
+    pass
+'''
+solution_code = '''
+def chunk_list(items: list[int], n: int) -> list[list[int]]:
+    return [items[i:i + n] for i in range(0, len(items), n)]
+'''
+
+[[examples]]
+input = "items = [1, 2, 3, 4, 5], n = 2"
+output = "[[1, 2], [3, 4], [5]]"
+
+[[examples]]
+input = "items = [1, 2, 3], n = 5"
+output = "[[1, 2, 3]]"
+note = "One short chunk"
+
+[[examples]]
+input = "items = [], n = 3"
+output = "[]"
+
+[[hints]]
+text = "<p>Where does each chunk start?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Chunks start at 0, n, 2n, … which is exactly what <code>range(0, len(items), n)</code> produces.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Slice <code>items[i:i + n]</code> for each start <code>i</code>. Slicing past the end is safe.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Append to the current chunk and start a new one when it reaches size n.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 2"
+expected_output = "[[1, 2], [3, 4], [5]]"
+
+[[test_cases]]
+input = "[1, 2, 3], 5"
+expected_output = "[[1, 2, 3]]"
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 2"
+expected_output = "[[1, 2], [3, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 1"
+expected_output = "[[1], [2], [3], [4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 7], 3"
+expected_output = "[[1, 2, 3], [4, 5, 6], [7]]"
+is_hidden = true

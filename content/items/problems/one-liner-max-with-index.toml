@@ -1,0 +1,78 @@
+uid = "problem:one-liner-max-with-index"
+slug = "one-liner-max-with-index"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Max Value and Its Index"
+function_name = "max_with_index"
+function_signature = "(items: list[int]) -> tuple[int, int]"
+patterns = ["Arrays"]
+techniques = ["Enumerate", "Tuple Unpacking"]
+description = "<p>Return a tuple <code>(index, value)</code> for the <strong>largest</strong> value in a non-empty list. If the maximum appears several times, return the first one.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def max_with_index(items: list[int]) -> tuple[int, int]:
+    # max(enumerate(...), key=...) compares by the value.
+    pass
+'''
+solution_code = '''
+def max_with_index(items: list[int]) -> tuple[int, int]:
+    return max(enumerate(items), key=lambda pair: pair[1])
+'''
+
+[[examples]]
+input = "items = [3, 9, 2, 9]"
+output = "(1, 9)"
+note = "The first 9 wins"
+
+[[examples]]
+input = "items = [5]"
+output = "(0, 5)"
+
+[[examples]]
+input = "items = [-4, -2, -9]"
+output = "(1, -2)"
+
+[[hints]]
+text = "<p>You need the position as well as the value. What pairs them?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>max</code> accepts a <code>key</code> function that says what to compare.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>max(enumerate(items), key=lambda pair: pair[1])</code> compares by the value and returns the pair.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Track best_index and best_value in a loop.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[3, 9, 2, 9]"
+expected_output = "(1, 9)"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "(0, 5)"
+
+[[test_cases]]
+input = "[-4, -2, -9]"
+expected_output = "(1, -2)"
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "(3, 4)"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 3, 2, 1]"
+expected_output = "(0, 4)"
+is_hidden = true

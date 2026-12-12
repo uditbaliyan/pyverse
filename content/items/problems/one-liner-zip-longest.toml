@@ -1,0 +1,83 @@
+uid = "problem:one-liner-zip-longest"
+slug = "one-liner-zip-longest"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Zip with a Fill Value"
+function_name = "zip_with_fill"
+function_signature = "(a: list[int], b: list[int]) -> list[tuple[int, int]]"
+patterns = ["Arrays"]
+techniques = ["Builtins"]
+description = "<p>Pair the items of <code>a</code> and <code>b</code> by position. When one list is shorter, pad it with <code>0</code> instead of stopping early.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from itertools import zip_longest
+
+
+def zip_with_fill(a: list[int], b: list[int]) -> list[tuple[int, int]]:
+    # zip_longest with fillvalue.
+    pass
+'''
+solution_code = '''
+from itertools import zip_longest
+
+
+def zip_with_fill(a: list[int], b: list[int]) -> list[tuple[int, int]]:
+    return list(zip_longest(a, b, fillvalue=0))
+'''
+
+[[examples]]
+input = "a = [1, 2, 3], b = [4, 5]"
+output = "[(1, 4), (2, 5), (3, 0)]"
+
+[[examples]]
+input = "a = [], b = [1]"
+output = "[(0, 1)]"
+
+[[examples]]
+input = "a = [1], b = [2]"
+output = "[(1, 2)]"
+
+[[hints]]
+text = "<p>Plain <code>zip</code> stops at the shorter list.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>itertools.zip_longest</code> keeps going and fills gaps.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>list(zip_longest(a, b, fillvalue=0))</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop to the max length and pick a[i] if i exists else 0.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3], [4, 5]"
+expected_output = "[(1, 4), (2, 5), (3, 0)]"
+
+[[test_cases]]
+input = "[], [1]"
+expected_output = "[(0, 1)]"
+
+[[test_cases]]
+input = "[1], [2]"
+expected_output = "[(1, 2)]"
+
+[[test_cases]]
+input = "[], []"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], [3, 4, 5, 6]"
+expected_output = "[(1, 3), (2, 4), (0, 5), (0, 6)]"
+is_hidden = true

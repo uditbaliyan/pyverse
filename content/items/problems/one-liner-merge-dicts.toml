@@ -1,0 +1,78 @@
+uid = "problem:one-liner-merge-dicts"
+slug = "one-liner-merge-dicts"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Merge Two Dictionaries"
+function_name = "merge_dicts"
+function_signature = "(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup"]
+description = "<p>Return a new dictionary containing the items of both. When a key is in both, use the value from <code>d2</code>. Do not change the inputs.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def merge_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    # {**d1, **d2}
+    pass
+'''
+solution_code = '''
+def merge_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    return {**d1, **d2}
+'''
+
+[[examples]]
+input = "d1 = {'a': 1, 'b': 2}, d2 = {'b': 3, 'c': 4}"
+output = "{'a': 1, 'b': 3, 'c': 4}"
+note = "d2 wins on b"
+
+[[examples]]
+input = "d1 = {}, d2 = {'x': 1}"
+output = "{'x': 1}"
+
+[[examples]]
+input = "d1 = {'x': 1}, d2 = {}"
+output = "{'x': 1}"
+
+[[hints]]
+text = "<p>Later values overwrite earlier ones when keys repeat.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The <code>**</code> operator unpacks a dict inside a dict literal.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>{**d1, **d2}</code> (or <code>d1 | d2</code> on Python 3.9+).</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Copy d1 then update() it with d2.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2}, {'b': 3, 'c': 4}"
+expected_output = "{'a': 1, 'b': 3, 'c': 4}"
+
+[[test_cases]]
+input = "{}, {'x': 1}"
+expected_output = "{'x': 1}"
+
+[[test_cases]]
+input = "{'x': 1}, {}"
+expected_output = "{'x': 1}"
+
+[[test_cases]]
+input = "{}, {}"
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1}, {'a': 2}"
+expected_output = "{'a': 2}"
+is_hidden = true

@@ -1,0 +1,170 @@
+uid = "quiz:one-liners-dicts-numbers-pitfalls"
+slug = "one-liners-dicts-numbers-pitfalls"
+subject = "python-basics/language-basics"
+title = "One-Liners: Dicts, Numbers & Pitfalls"
+drill_topic = "drills/quiz/python-basics"
+quiz_type = "mcq"
+instructions = "Eight checks on dictionaries, counters, numbers and the classic one-liner traps."
+techniques = ["Dict Lookup", "Dict Counting", "Builtins"]
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-66274560"
+text = "What does this print?"
+code_snippet = '''
+from collections import Counter
+print(dict(Counter({"a": 3, "b": 1}) - Counter({"a": 1, "b": 5})))'''
+explanation = "Counter subtraction keeps only positive results, so `b` disappears."
+
+[[questions.choices]]
+text = "{'a': 2, 'b': 0}"
+
+[[questions.choices]]
+text = "{'a': 2, 'b': -4}"
+
+[[questions.choices]]
+text = "{'a': 2}"
+is_correct = true
+
+[[questions.choices]]
+text = "{'a': 2, 'b': 1}"
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-85d2dbd4"
+text = "What does this print?"
+code_snippet = '''
+d = {"a": 1, "b": 2}
+print({v: k for k, v in d.items()})'''
+explanation = "The comprehension swaps each key and value."
+
+[[questions.choices]]
+text = "{1: 'a', 2: 'b'}"
+is_correct = true
+
+[[questions.choices]]
+text = "{'a': 1, 'b': 2}"
+
+[[questions.choices]]
+text = "['a', 'b']"
+
+[[questions.choices]]
+text = "{1: 2}"
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-5c566c31"
+text = "What does this print?"
+code_snippet = '''
+config = {"retries": 0}
+print(config.get("retries") or 3)'''
+explanation = "Using `or` as a default treats 0 as missing. Use `config.get(\"retries\", 3)` when 0 is a valid value."
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "None"
+
+[[questions.choices]]
+text = "3"
+is_correct = true
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-5d2dcbe5"
+text = "What does this print?"
+code_snippet = "print(divmod(-17, 5))"
+explanation = "Python floors the division, so the quotient is -4 and the remainder is always non-negative here."
+
+[[questions.choices]]
+text = "(-3, 2)"
+
+[[questions.choices]]
+text = "(-4, 3)"
+is_correct = true
+
+[[questions.choices]]
+text = "(-4, -3)"
+
+[[questions.choices]]
+text = "(-3, -2)"
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-bd23900f"
+text = "What does this print?"
+code_snippet = "print(int(-3.99), round(2.5))"
+explanation = "`int` truncates toward zero, and `round` rounds halves to the nearest EVEN number."
+
+[[questions.choices]]
+text = "-4 3"
+
+[[questions.choices]]
+text = "-3 3"
+
+[[questions.choices]]
+text = "-4 2"
+
+[[questions.choices]]
+text = "-3 2"
+is_correct = true
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-2dd7d798"
+text = "What does this print?"
+code_snippet = "print(0.1 + 0.2 == 0.3)"
+explanation = "Binary floating point cannot store 0.1 or 0.2 exactly. Compare with `math.isclose`."
+
+[[questions.choices]]
+text = "False"
+is_correct = true
+
+[[questions.choices]]
+text = "True"
+
+[[questions.choices]]
+text = "0.30000000000000004"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-814b0a6d"
+text = "What does this print?"
+code_snippet = '''
+flag = 0
+print(flag and "yes" or "no")'''
+explanation = "`flag and \"yes\"` is 0 (falsy), so `or` falls through to \"no\"."
+
+[[questions.choices]]
+text = "yes"
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "no"
+is_correct = true
+
+[[questions.choices]]
+text = "0"
+
+[[questions]]
+uid = "mcq:one-liners-dicts-numbers-pitfalls-fd3eb5fa"
+text = "What does this print?"
+code_snippet = '''
+cond, value = True, 0
+print(cond and value or "fallback")'''
+explanation = "The `a and b or c` trick breaks when `b` is falsy: it should give 0, but returns \"fallback\". A real conditional expression is safer: `value if cond else \"fallback\"`."
+
+[[questions.choices]]
+text = "None"
+
+[[questions.choices]]
+text = "fallback"
+is_correct = true
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "True"

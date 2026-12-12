@@ -1,0 +1,94 @@
+uid = "problem:one-liner-last-day-of-month"
+slug = "one-liner-last-day-of-month"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Last Day of the Month"
+function_name = "last_day_of_month"
+function_signature = "(year: int, month: int) -> int"
+patterns = ["Math"]
+techniques = ["Builtins"]
+description = "<p>Return the number of days in <code>month</code> (1–12) of <code>year</code>, which is also the date of its last day. Leap years matter!</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+import calendar
+
+
+def last_day_of_month(year: int, month: int) -> int:
+    # calendar.monthrange(...)[1]
+    pass
+'''
+solution_code = '''
+import calendar
+
+
+def last_day_of_month(year: int, month: int) -> int:
+    return calendar.monthrange(year, month)[1]
+'''
+
+[[examples]]
+input = "year = 2024, month = 2"
+output = "29"
+note = "Leap year"
+
+[[examples]]
+input = "year = 2023, month = 2"
+output = "28"
+
+[[examples]]
+input = "year = 2024, month = 12"
+output = "31"
+
+[[hints]]
+text = "<p>A month has 28–31 days, and February depends on the year. Is there a library that knows?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The <code>calendar</code> module has <code>monthrange(year, month)</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>It returns <code>(weekday_of_first_day, days_in_month)</code>, so take index 1.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Write the leap-year rule (divisible by 4, except centuries not divisible by 400) yourself.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "2024, 2"
+expected_output = "29"
+
+[[test_cases]]
+input = "2023, 2"
+expected_output = "28"
+
+[[test_cases]]
+input = "2024, 12"
+expected_output = "31"
+
+[[test_cases]]
+input = "1900, 2"
+expected_output = "28"
+is_hidden = true
+
+[[test_cases]]
+input = "2000, 2"
+expected_output = "29"
+is_hidden = true
+
+[[test_cases]]
+input = "2024, 4"
+expected_output = "30"
+is_hidden = true
+
+[[test_cases]]
+input = "2024, 11"
+expected_output = "30"
+is_hidden = true

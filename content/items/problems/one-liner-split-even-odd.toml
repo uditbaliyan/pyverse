@@ -1,0 +1,79 @@
+uid = "problem:one-liner-split-even-odd"
+slug = "one-liner-split-even-odd"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Split Evens and Odds"
+function_name = "split_even_odd"
+function_signature = "(nums: list[int]) -> tuple[list[int], list[int]]"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["List Comprehension", "Modulo"]
+description = "<p>Return two lists as a tuple: first the even numbers, then the odd numbers. Keep their original order in each list.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def split_even_odd(nums: list[int]) -> tuple[list[int], list[int]]:
+    # Two comprehensions separated by a comma make a tuple.
+    pass
+'''
+solution_code = '''
+def split_even_odd(nums: list[int]) -> tuple[list[int], list[int]]:
+    return [x for x in nums if x % 2 == 0], [x for x in nums if x % 2 != 0]
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5]"
+output = "([2, 4], [1, 3, 5])"
+
+[[examples]]
+input = "nums = []"
+output = "([], [])"
+
+[[examples]]
+input = "nums = [2, 4]"
+output = "([2, 4], [])"
+note = "No odds"
+
+[[hints]]
+text = "<p>Two filters, two lists.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A comprehension with an <code>if</code> keeps only matching items.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>[x for x in nums if x % 2 == 0], [x for x in nums if x % 2 != 0]</code> (note: <code>-1 % 2</code> is 1 in Python).</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>One loop that appends to either list.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "([2, 4], [1, 3, 5])"
+
+[[test_cases]]
+input = "[]"
+expected_output = "([], [])"
+
+[[test_cases]]
+input = "[2, 4]"
+expected_output = "([2, 4], [])"
+
+[[test_cases]]
+input = "[7]"
+expected_output = "([], [7])"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, -1, -2, 3]"
+expected_output = "([0, -2], [-1, 3])"
+is_hidden = true

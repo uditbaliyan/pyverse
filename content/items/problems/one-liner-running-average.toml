@@ -1,0 +1,83 @@
+uid = "problem:one-liner-running-average"
+slug = "one-liner-running-average"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Running Average"
+function_name = "running_average"
+function_signature = "(nums: list[int]) -> list[float]"
+comparator = "float_tolerance"
+patterns = ["Prefix Sum"]
+techniques = ["List Comprehension", "Slicing"]
+description = "<p>Return a list where position <code>i</code> is the average of <code>nums[0..i]</code>. Answers within <code>1e-6</code> are accepted.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def running_average(nums: list[int]) -> list[float]:
+    # sum(prefix) / length for every prefix.
+    pass
+'''
+solution_code = '''
+def running_average(nums: list[int]) -> list[float]:
+    return [sum(nums[:i + 1]) / (i + 1) for i in range(len(nums))]
+'''
+
+[[examples]]
+input = "nums = [2, 4, 6]"
+output = "[2.0, 3.0, 4.0]"
+
+[[examples]]
+input = "nums = [5]"
+output = "[5.0]"
+
+[[examples]]
+input = "nums = [1, 2, 3, 4]"
+output = "[1.0, 1.5, 2.0, 2.5]"
+
+[[hints]]
+text = "<p>The average of the first <code>i + 1</code> items is their sum divided by <code>i + 1</code>.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Slice the prefix with <code>nums[:i + 1]</code> and call <code>sum</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Mind the division: <code>/</code> gives a float in Python 3.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Keep a running total instead of re-summing (O(n)).</p>"
+time_complexity = "O(n²) one-liner, O(n) loop"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n²) one-liner, O(n) loop"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[2, 4, 6]"
+expected_output = "[2.0, 3.0, 4.0]"
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[5.0]"
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1.0, 1.5, 2.0, 2.5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 3]"
+expected_output = "[0.0, 0.0, 1.0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 2]"
+expected_output = "[-2.0, 0.0]"
+is_hidden = true

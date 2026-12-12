@@ -1,0 +1,79 @@
+uid = "problem:one-liner-safe-nested-get"
+slug = "one-liner-safe-nested-get"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Safe Nested Lookup"
+function_name = "safe_nested_get"
+function_signature = "(data: dict, outer: str, inner: str) -> object"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup", "Builtins"]
+description = "<p>Look up <code>data[outer][inner]</code> without raising an error. If either key is missing, return the string <code>\"default\"</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def safe_nested_get(data: dict, outer: str, inner: str) -> object:
+    # Chain two .get calls; the first falls back to {}.
+    pass
+'''
+solution_code = '''
+def safe_nested_get(data: dict, outer: str, inner: str) -> object:
+    return data.get(outer, {}).get(inner, "default")
+'''
+
+[[examples]]
+input = "data = {'a': {'b': 1}}, outer = 'a', inner = 'b'"
+output = "1"
+
+[[examples]]
+input = "data = {'a': {'b': 1}}, outer = 'x', inner = 'b'"
+output = "'default'"
+note = "Outer key missing"
+
+[[examples]]
+input = "data = {'a': {}}, outer = 'a', inner = 'b'"
+output = "'default'"
+note = "Inner key missing"
+
+[[hints]]
+text = "<p>Indexing a missing key raises <code>KeyError</code>. What does <code>dict.get</code> do instead?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>d.get(key, fallback)</code> returns the fallback when the key is missing.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>{}</code> as the fallback for the outer lookup so the second <code>.get</code> still works.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>try/except KeyError.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': {'b': 1}}, 'a', 'b'"
+expected_output = "1"
+
+[[test_cases]]
+input = "{'a': {'b': 1}}, 'x', 'b'"
+expected_output = "'default'"
+
+[[test_cases]]
+input = "{'a': {}}, 'a', 'b'"
+expected_output = "'default'"
+
+[[test_cases]]
+input = "{}, 'a', 'b'"
+expected_output = "'default'"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {'b': None}}, 'a', 'b'"
+expected_output = "None"
+is_hidden = true

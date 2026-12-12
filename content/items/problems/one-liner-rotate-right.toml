@@ -1,0 +1,95 @@
+uid = "problem:one-liner-rotate-right"
+slug = "one-liner-rotate-right"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Rotate Right by n"
+function_name = "rotate_right"
+function_signature = "(items: list[int], n: int) -> list[int]"
+patterns = ["Arrays"]
+techniques = ["Slicing", "Modulo", "Index Arithmetic"]
+description = "<p>Rotate <code>items</code> to the right by <code>n</code> places and return the result. <code>n</code> can be <strong>any</strong> non-negative number, even bigger than the list. For example <code>[1,2,3,4,5]</code> rotated by 2 is <code>[4,5,1,2,3]</code>.</p><p>The popular snippet <code>items[-n:] + items[:-n]</code> works while <code>n &lt;= len(items)</code>, but silently returns the list unchanged for larger <code>n</code>. Can you handle that?</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def rotate_right(items: list[int], n: int) -> list[int]:
+    # Use n % len(items), guarding the empty list.
+    pass
+'''
+solution_code = '''
+def rotate_right(items: list[int], n: int) -> list[int]:
+    cut = len(items) - n % len(items) if items else 0
+    return items[cut:] + items[:cut]
+'''
+
+[[examples]]
+input = "items = [1, 2, 3, 4, 5], n = 2"
+output = "[4, 5, 1, 2, 3]"
+
+[[examples]]
+input = "items = [1, 2, 3], n = 4"
+output = "[3, 1, 2]"
+note = "n is bigger than the list: same as n = 1"
+
+[[examples]]
+input = "items = [1, 2, 3], n = 3"
+output = "[1, 2, 3]"
+note = "A full turn"
+
+[[hints]]
+text = "<p>Rotating right by n moves the last n items to the front. Rotating by the list length changes nothing, so how many rotations really matter?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Reduce <code>n</code> with <code>n % len(items)</code> (watch out for an empty list), then slice at <code>len(items) - n</code> and swap the halves.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>items[-n:] + items[:-n]</code> is not enough: with <code>n &gt; len(items)</code> both slices clamp to the whole list/empty list.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Pop from the end and insert at the front, n % len times.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 2"
+expected_output = "[4, 5, 1, 2, 3]"
+
+[[test_cases]]
+input = "[1, 2, 3], 4"
+expected_output = "[3, 1, 2]"
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[], 0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[], 5"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 7"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 0"
+expected_output = "[1, 2, 3, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 1"
+expected_output = "[4, 1, 2, 3]"
+is_hidden = true

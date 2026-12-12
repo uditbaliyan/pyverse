@@ -1,0 +1,83 @@
+uid = "problem:one-liner-format-currency"
+slug = "one-liner-format-currency"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Format Money"
+function_name = "format_currency"
+function_signature = "(amount: float) -> str"
+patterns = ["Strings"]
+techniques = ["F-strings", "String Formatting"]
+description = "<p>Format a non-negative <code>amount</code> as dollars with a thousands separator and exactly two decimals, e.g. <code>1234567.891</code> becomes <code>\"$1,234,567.89\"</code>.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def format_currency(amount: float) -> str:
+    # Format spec: ,.2f
+    pass
+'''
+solution_code = '''
+def format_currency(amount: float) -> str:
+    return f"${amount:,.2f}"
+'''
+
+[[examples]]
+input = "amount = 1234567.891"
+output = "'$1,234,567.89'"
+
+[[examples]]
+input = "amount = 5"
+output = "'$5.00'"
+note = "Two decimals even for whole numbers"
+
+[[examples]]
+input = "amount = 0.5"
+output = "'$0.50'"
+
+[[hints]]
+text = "<p>f-strings accept a format spec after a colon.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>,</code> adds thousands separators and <code>.2f</code> means two decimals.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>f\"${amount:,.2f}\"</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Round, split into integer and fraction, and insert commas by hand.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "1234567.891"
+expected_output = "'$1,234,567.89'"
+
+[[test_cases]]
+input = "5"
+expected_output = "'$5.00'"
+
+[[test_cases]]
+input = "0.5"
+expected_output = "'$0.50'"
+
+[[test_cases]]
+input = "0"
+expected_output = "'$0.00'"
+is_hidden = true
+
+[[test_cases]]
+input = "999.999"
+expected_output = "'$1,000.00'"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "'$1,000.00'"
+is_hidden = true

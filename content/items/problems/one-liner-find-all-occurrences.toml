@@ -1,0 +1,84 @@
+uid = "problem:one-liner-find-all-occurrences"
+slug = "one-liner-find-all-occurrences"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Find All Occurrences of a Substring"
+function_name = "find_all_occurrences"
+function_signature = "(s: str, sub: str) -> list[int]"
+trace_case = 1
+patterns = ["Strings"]
+techniques = ["List Comprehension", "String Methods"]
+description = "<p>Return the starting index of <strong>every</strong> occurrence of the non-empty string <code>sub</code> in <code>s</code>, including overlapping ones, in increasing order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def find_all_occurrences(s: str, sub: str) -> list[int]:
+    # startswith accepts a start index.
+    pass
+'''
+solution_code = '''
+def find_all_occurrences(s: str, sub: str) -> list[int]:
+    return [i for i in range(len(s)) if s.startswith(sub, i)]
+'''
+
+[[examples]]
+input = "s = 'abababa', sub = 'aba'"
+output = "[0, 2, 4]"
+note = "Overlaps count"
+
+[[examples]]
+input = "s = 'hello', sub = 'z'"
+output = "[]"
+
+[[examples]]
+input = "s = 'aaaa', sub = 'aa'"
+output = "[0, 1, 2]"
+
+[[hints]]
+text = "<p><code>str.find</code> only returns the first match. How can you test one position at a time?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>s.startswith(sub, i)</code> checks whether <code>sub</code> starts at index <code>i</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>[i for i in range(len(s)) if s.startswith(sub, i)]</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Call find repeatedly, moving the start by one each time.</p>"
+time_complexity = "O(n·m)"
+space_complexity = "O(k)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n·m)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[test_cases]]
+input = "'abababa', 'aba'"
+expected_output = "[0, 2, 4]"
+
+[[test_cases]]
+input = "'hello', 'z'"
+expected_output = "[]"
+
+[[test_cases]]
+input = "'aaaa', 'aa'"
+expected_output = "[0, 1, 2]"
+
+[[test_cases]]
+input = "'', 'a'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'abc'"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "'banana', 'ana'"
+expected_output = "[1, 3]"
+is_hidden = true

@@ -1,0 +1,77 @@
+uid = "problem:one-liner-remove-falsy"
+slug = "one-liner-remove-falsy"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Remove Falsy Values"
+function_name = "remove_falsy"
+function_signature = "(items: list) -> list"
+patterns = ["Arrays"]
+techniques = ["Builtins"]
+description = "<p>Remove every <strong>falsy</strong> value (<code>0</code>, <code>\"\"</code>, <code>None</code>, <code>False</code>, <code>[]</code>, …) from <code>items</code> and return the rest in order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def remove_falsy(items: list) -> list:
+    # filter(None, ...)
+    pass
+'''
+solution_code = '''
+def remove_falsy(items: list) -> list:
+    return list(filter(None, items))
+'''
+
+[[examples]]
+input = "items = [0, 1, '', 'a', None, [], [1], False, True]"
+output = "[1, 'a', [1], True]"
+
+[[examples]]
+input = "items = [None, None]"
+output = "[]"
+
+[[examples]]
+input = "items = [3, 2]"
+output = "[3, 2]"
+
+[[hints]]
+text = "<p>Which values count as false in an <code>if</code> test?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>filter(function, items)</code> keeps items where <code>function(item)</code> is truthy.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Passing <code>None</code> as the function means \"use the item itself\": <code>list(filter(None, items))</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>A comprehension with if x.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[0, 1, '', 'a', None, [], [1], False, True]"
+expected_output = "[1, 'a', [1], True]"
+
+[[test_cases]]
+input = "[None, None]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[3, 2]"
+expected_output = "[3, 2]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0.0, 0.5, 'x']"
+expected_output = "[0.5, 'x']"
+is_hidden = true

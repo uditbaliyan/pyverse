@@ -1,0 +1,78 @@
+uid = "problem:one-liner-sort-by-length"
+slug = "one-liner-sort-by-length"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Sort Words by Length"
+function_name = "sort_by_length"
+function_signature = "(words: list[str]) -> list[str]"
+patterns = ["Sorting"]
+techniques = ["Sorting", "Builtins"]
+description = "<p>Return the words sorted from shortest to longest. Words of equal length keep their original relative order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def sort_by_length(words: list[str]) -> list[str]:
+    # key=len
+    pass
+'''
+solution_code = '''
+def sort_by_length(words: list[str]) -> list[str]:
+    return sorted(words, key=len)
+'''
+
+[[examples]]
+input = "words = ['pear', 'fig', 'banana', 'kiwi']"
+output = "['fig', 'pear', 'kiwi', 'banana']"
+note = "pear stays before kiwi"
+
+[[examples]]
+input = "words = ['a']"
+output = "['a']"
+
+[[examples]]
+input = "words = []"
+output = "[]"
+
+[[hints]]
+text = "<p>What function gives the \"size\" of a word?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>sorted</code> accepts <code>key=</code>; the sort is stable.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>sorted(words, key=len)</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Insertion sort comparing len().</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "['pear', 'fig', 'banana', 'kiwi']"
+expected_output = "['fig', 'pear', 'kiwi', 'banana']"
+
+[[test_cases]]
+input = "['a']"
+expected_output = "['a']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "['bb', 'a', 'cc', 'd']"
+expected_output = "['a', 'd', 'bb', 'cc']"
+is_hidden = true
+
+[[test_cases]]
+input = "['xyz', 'xy', 'x']"
+expected_output = "['x', 'xy', 'xyz']"
+is_hidden = true

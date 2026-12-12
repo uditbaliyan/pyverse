@@ -1,0 +1,77 @@
+uid = "problem:one-liner-keep-positive-values"
+slug = "one-liner-keep-positive-values"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Keep Positive Values"
+function_name = "keep_positive_values"
+function_signature = "(d: dict[str, int]) -> dict[str, int]"
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup"]
+description = "<p>Return a new dictionary with only the entries whose value is greater than zero.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def keep_positive_values(d: dict[str, int]) -> dict[str, int]:
+    # dict comprehension with an if
+    pass
+'''
+solution_code = '''
+def keep_positive_values(d: dict[str, int]) -> dict[str, int]:
+    return {k: v for k, v in d.items() if v > 0}
+'''
+
+[[examples]]
+input = "d = {'a': 1, 'b': -2, 'c': 0, 'd': 5}"
+output = "{'a': 1, 'd': 5}"
+
+[[examples]]
+input = "d = {}"
+output = "{}"
+
+[[examples]]
+input = "d = {'x': -1}"
+output = "{}"
+
+[[hints]]
+text = "<p>Filtering a dict works like filtering a list.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A dict comprehension may end with an <code>if</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>{k: v for k, v in d.items() if v &gt; 0}</code></p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and copy the matching items.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': -2, 'c': 0, 'd': 5}"
+expected_output = "{'a': 1, 'd': 5}"
+
+[[test_cases]]
+input = "{}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'x': -1}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{'p': 3}"
+expected_output = "{'p': 3}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 0}"
+expected_output = "{}"
+is_hidden = true

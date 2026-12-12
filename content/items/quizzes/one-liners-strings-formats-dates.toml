@@ -1,0 +1,168 @@
+uid = "quiz:one-liners-strings-formats-dates"
+slug = "one-liners-strings-formats-dates"
+subject = "python-basics/language-basics"
+title = "One-Liners: Strings, Formats & Dates"
+drill_topic = "drills/quiz/python-basics"
+quiz_type = "mcq"
+instructions = "Eight checks on string methods, f-string formats, regex and dates."
+techniques = ["String Formatting", "F-strings", "String Methods"]
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-df9f9f14"
+text = "What does this print?"
+code_snippet = "print(\"a,b,c,d\".split(\",\", 2))"
+explanation = "The second argument is the maximum number of splits, so there are at most three pieces."
+
+[[questions.choices]]
+text = "['a,b', 'c', 'd']"
+
+[[questions.choices]]
+text = "['a', 'b']"
+
+[[questions.choices]]
+text = "['a', 'b', 'c', 'd']"
+
+[[questions.choices]]
+text = "['a', 'b', 'c,d']"
+is_correct = true
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-3835e525"
+text = "What does this print?"
+code_snippet = "print(\"a,b,c,d\".rsplit(\",\", 1))"
+explanation = "`rsplit` splits from the right, so one split peels off only the last piece."
+
+[[questions.choices]]
+text = "['a,b,c', 'b']"
+
+[[questions.choices]]
+text = "['a,b,c', 'd']"
+is_correct = true
+
+[[questions.choices]]
+text = "['a', 'b', 'c', 'd']"
+
+[[questions.choices]]
+text = "['a', 'b,c,d']"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-399a6848"
+text = "What does this print?"
+code_snippet = "print(\"key=value=x\".partition(\"=\"))"
+explanation = "`partition` splits at the FIRST separator and returns a 3-tuple: before, separator, after."
+
+[[questions.choices]]
+text = "('key', 'value=x')"
+
+[[questions.choices]]
+text = "('key=value', '=', 'x')"
+
+[[questions.choices]]
+text = "('key', '=', 'value=x')"
+is_correct = true
+
+[[questions.choices]]
+text = "['key', 'value', 'x']"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-0c7b109c"
+text = "What does this print?"
+code_snippet = '''
+ratio = 0.256
+print(f"{ratio:.1%}")'''
+explanation = "The `%` format multiplies by 100 and appends a percent sign; `.1` keeps one decimal."
+
+[[questions.choices]]
+text = "0.3%"
+
+[[questions.choices]]
+text = "25.6%"
+is_correct = true
+
+[[questions.choices]]
+text = "25.6"
+
+[[questions.choices]]
+text = "0.256%"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-9cb75afe"
+text = "What does this print?"
+code_snippet = '''
+num = 42
+print(f"{num:05d}")'''
+explanation = "`05d` pads an integer with zeros to a total width of 5."
+
+[[questions.choices]]
+text = "42000"
+
+[[questions.choices]]
+text = "00042"
+is_correct = true
+
+[[questions.choices]]
+text = "0042"
+
+[[questions.choices]]
+text = "00042.0"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-62aed2ba"
+text = "What does this print?"
+code_snippet = "print(\"abc\".center(9, \"-\"))"
+explanation = "`center` pads both sides to the requested width."
+
+[[questions.choices]]
+text = "-abc-"
+
+[[questions.choices]]
+text = "---abc---"
+is_correct = true
+
+[[questions.choices]]
+text = "------abc"
+
+[[questions.choices]]
+text = "abc------"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-0ee1ea25"
+text = "What does this print?"
+code_snippet = '''
+import re
+print(re.match(r"\d+", "ab12"))'''
+explanation = "`re.match` only matches at the START of the string, so it returns None here. Use `re.search` to look anywhere."
+
+[[questions.choices]]
+text = "<re.Match object; span=(2, 4), match='12'>"
+
+[[questions.choices]]
+text = "None"
+is_correct = true
+
+[[questions.choices]]
+text = "['12']"
+
+[[questions.choices]]
+text = "12"
+
+[[questions]]
+uid = "mcq:one-liners-strings-formats-dates-7bf2f7bf"
+text = "What does this print?"
+code_snippet = '''
+from datetime import date, timedelta
+print(date(2024, 2, 28) + timedelta(days=2))'''
+explanation = "2024 is a leap year, so the days are Feb 29 and then Mar 1."
+
+[[questions.choices]]
+text = "2024-03-02"
+
+[[questions.choices]]
+text = "2024-03-01"
+is_correct = true
+
+[[questions.choices]]
+text = "2024-03-03"
+
+[[questions.choices]]
+text = "2024-02-30"

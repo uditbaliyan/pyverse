@@ -1,0 +1,82 @@
+uid = "problem:one-liner-int-to-bases"
+slug = "one-liner-int-to-bases"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "One-Liner: Binary, Hex and Octal"
+function_name = "int_to_bases"
+function_signature = "(n: int) -> tuple[str, str, str]"
+patterns = ["Math"]
+techniques = ["Type Conversion", "Builtins"]
+description = "<p>Return the binary, hexadecimal and octal text of the non-negative integer <code>n</code> as a tuple of three strings, exactly as Python writes them (with the <code>0b</code>, <code>0x</code>, <code>0o</code> prefixes).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def int_to_bases(n: int) -> tuple[str, str, str]:
+    # bin, hex, oct
+    pass
+'''
+solution_code = '''
+def int_to_bases(n: int) -> tuple[str, str, str]:
+    return bin(n), hex(n), oct(n)
+'''
+
+[[examples]]
+input = "n = 10"
+output = "('0b1010', '0xa', '0o12')"
+
+[[examples]]
+input = "n = 255"
+output = "('0b11111111', '0xff', '0o377')"
+
+[[examples]]
+input = "n = 0"
+output = "('0b0', '0x0', '0o0')"
+
+[[hints]]
+text = "<p>Python has a built-in for each base.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>bin</code>, <code>hex</code> and <code>oct</code> return strings with a prefix.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return them as a tuple.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Repeated divmod by the base.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+is_optimal = true
+
+[[test_cases]]
+input = "10"
+expected_output = "('0b1010', '0xa', '0o12')"
+
+[[test_cases]]
+input = "255"
+expected_output = "('0b11111111', '0xff', '0o377')"
+
+[[test_cases]]
+input = "0"
+expected_output = "('0b0', '0x0', '0o0')"
+
+[[test_cases]]
+input = "8"
+expected_output = "('0b1000', '0x8', '0o10')"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "('0b1', '0x1', '0o1')"
+is_hidden = true
+
+[[test_cases]]
+input = "4095"
+expected_output = "('0b111111111111', '0xfff', '0o7777')"
+is_hidden = true

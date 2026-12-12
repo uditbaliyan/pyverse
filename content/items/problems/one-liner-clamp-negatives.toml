@@ -1,0 +1,78 @@
+uid = "problem:one-liner-clamp-negatives"
+slug = "one-liner-clamp-negatives"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Replace Negatives with Zero"
+function_name = "clamp_negatives"
+function_signature = "(numbers: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Arrays"]
+techniques = ["List Comprehension", "Conditional Expression"]
+description = "<p>Return a new list where every number that is not positive (zero or negative) becomes <code>0</code> and positive numbers stay.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def clamp_negatives(numbers: list[int]) -> list[int]:
+    # Put the if/else before the for in the comprehension.
+    pass
+'''
+solution_code = '''
+def clamp_negatives(numbers: list[int]) -> list[int]:
+    return [x if x > 0 else 0 for x in numbers]
+'''
+
+[[examples]]
+input = "numbers = [3, -1, 0, -7, 5]"
+output = "[3, 0, 0, 0, 5]"
+
+[[examples]]
+input = "numbers = []"
+output = "[]"
+
+[[examples]]
+input = "numbers = [-2, -3]"
+output = "[0, 0]"
+
+[[hints]]
+text = "<p>You are changing items, not removing them.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A comprehension can pick between two values with a conditional expression.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>[x if x &gt; 0 else 0 for x in numbers]</code>. The <code>if/else</code> goes <em>before</em> the <code>for</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and append either x or 0.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[3, -1, 0, -7, 5]"
+expected_output = "[3, 0, 0, 0, 5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[-2, -3]"
+expected_output = "[0, 0]"
+
+[[test_cases]]
+input = "[4]"
+expected_output = "[4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -1]"
+expected_output = "[1, 0]"
+is_hidden = true

@@ -1,0 +1,105 @@
+uid = "problem:one-liner-valid-email"
+slug = "one-liner-valid-email"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Check an Email Format"
+difficulty = "medium"
+function_name = "is_valid_email"
+function_signature = "(email: str) -> bool"
+patterns = ["Parsing", "Strings"]
+techniques = ["Builtins"]
+description = "<p>Return <code>True</code> if <code>email</code> looks like <code>name@domain.tld</code>: letters, digits, <code>_</code>, <code>.</code> or <code>-</code> before and after one <code>@</code>, then a dot and at least one more letter or digit at the end. (Real email validation is much harder than this regex!)</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+import re
+
+
+def is_valid_email(email: str) -> bool:
+    # re.match with ^ and $, wrapped in bool().
+    pass
+'''
+solution_code = '''
+import re
+
+
+def is_valid_email(email: str) -> bool:
+    return bool(re.match(r"^[\w.-]+@[\w.-]+\.\w+$", email))
+'''
+
+[[examples]]
+input = "email = 'user@example.com'"
+output = "True"
+
+[[examples]]
+input = "email = 'user@@example.com'"
+output = "False"
+note = "Two @ signs"
+
+[[examples]]
+input = "email = 'no-at-sign.com'"
+output = "False"
+
+[[hints]]
+text = "<p>Break the shape into parts: name, @, domain, dot, ending.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>[\\w.-]+</code> matches one or more word characters, dots or dashes; <code>\\w+</code> matches the ending.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Anchor the pattern with <code>^</code> and <code>$</code> and wrap the match in <code>bool(...)</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Check with split(\"@\") and manual rules.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'user@example.com'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'user@@example.com'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'no-at-sign.com'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'a.b-c@d-e.org'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'@x.com'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'a@b'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'a@b.c'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a b@c.com'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'a@b.'"
+expected_output = "False"
+is_hidden = true

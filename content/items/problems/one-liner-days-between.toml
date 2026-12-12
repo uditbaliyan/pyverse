@@ -1,0 +1,90 @@
+uid = "problem:one-liner-days-between"
+slug = "one-liner-days-between"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "One-Liner: Days Between Two Dates"
+function_name = "days_between"
+function_signature = "(start: str, end: str) -> int"
+patterns = ["Parsing"]
+techniques = ["Type Conversion", "Builtins"]
+description = "<p>Dates are given as <code>\"YYYY-MM-DD\"</code>. Return the number of days from <code>start</code> to <code>end</code> (negative if <code>end</code> is earlier).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from datetime import datetime
+
+
+def days_between(start: str, end: str) -> int:
+    # strptime, subtract, .days
+    pass
+'''
+solution_code = '''
+from datetime import datetime
+
+
+def days_between(start: str, end: str) -> int:
+    return (datetime.strptime(end, "%Y-%m-%d") - datetime.strptime(start, "%Y-%m-%d")).days
+'''
+
+[[examples]]
+input = "start = '2024-01-01', end = '2024-12-25'"
+output = "359"
+note = "2024 is a leap year"
+
+[[examples]]
+input = "start = '2024-03-01', end = '2024-02-01'"
+output = "-29"
+note = "Going backwards"
+
+[[examples]]
+input = "start = '2023-05-05', end = '2023-05-05'"
+output = "0"
+
+[[hints]]
+text = "<p>Strings cannot be subtracted. What type can?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>datetime.strptime(text, \"%Y-%m-%d\")</code> parses a string into a datetime.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Subtracting two datetimes gives a <code>timedelta</code>; its <code>.days</code> is the answer.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Count days year by year and month by month by hand.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'2024-01-01', '2024-12-25'"
+expected_output = "359"
+
+[[test_cases]]
+input = "'2024-03-01', '2024-02-01'"
+expected_output = "-29"
+
+[[test_cases]]
+input = "'2023-05-05', '2023-05-05'"
+expected_output = "0"
+
+[[test_cases]]
+input = "'2023-01-01', '2024-01-01'"
+expected_output = "365"
+is_hidden = true
+
+[[test_cases]]
+input = "'2024-02-28', '2024-03-01'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'1999-12-31', '2000-01-01'"
+expected_output = "1"
+is_hidden = true

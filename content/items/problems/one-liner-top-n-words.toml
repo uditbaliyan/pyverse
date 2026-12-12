@@ -1,0 +1,84 @@
+uid = "problem:one-liner-top-n-words"
+slug = "one-liner-top-n-words"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Most Common Words"
+function_name = "top_n_words"
+function_signature = "(words: list[str], n: int) -> list[tuple[str, int]]"
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+description = "<p>Return the <code>n</code> most frequent words with their counts, most frequent first. If two words have the same count, the one that appeared first in <code>words</code> comes first.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from collections import Counter
+
+
+def top_n_words(words: list[str], n: int) -> list[tuple[str, int]]:
+    # Counter(words).most_common(n)
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+
+def top_n_words(words: list[str], n: int) -> list[tuple[str, int]]:
+    return Counter(words).most_common(n)
+'''
+
+[[examples]]
+input = "words = ['a', 'b', 'a', 'c', 'b', 'a'], n = 2"
+output = "[('a', 3), ('b', 2)]"
+
+[[examples]]
+input = "words = ['x'], n = 3"
+output = "[('x', 1)]"
+note = "n larger than the number of words"
+
+[[examples]]
+input = "words = [], n = 2"
+output = "[]"
+
+[[hints]]
+text = "<p>Count first. Is there a class that counts and ranks?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>collections.Counter</code> counts items and has <code>.most_common(n)</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Ties keep first-seen order because dicts keep insertion order.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Count with a dict, then sort the items by count descending.</p>"
+time_complexity = "O(n log k)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n log k)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "['a', 'b', 'a', 'c', 'b', 'a'], 2"
+expected_output = "[('a', 3), ('b', 2)]"
+
+[[test_cases]]
+input = "['x'], 3"
+expected_output = "[('x', 1)]"
+
+[[test_cases]]
+input = "[], 2"
+expected_output = "[]"
+
+[[test_cases]]
+input = "['b', 'a', 'b', 'a'], 2"
+expected_output = "[('b', 2), ('a', 2)]"
+is_hidden = true
+
+[[test_cases]]
+input = "['p', 'q', 'r'], 2"
+expected_output = "[('p', 1), ('q', 1)]"
+is_hidden = true

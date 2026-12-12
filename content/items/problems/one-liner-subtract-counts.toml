@@ -1,0 +1,84 @@
+uid = "problem:one-liner-subtract-counts"
+slug = "one-liner-subtract-counts"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Subtract Counters"
+function_name = "subtract_counts"
+function_signature = "(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]"
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+description = "<p>Subtract <code>d2</code> from <code>d1</code> key by key. Keep only keys whose result is <strong>greater than zero</strong> (this is how <code>Counter</code> subtraction works).</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+from collections import Counter
+
+
+def subtract_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    # Counter(d1) - Counter(d2)
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+
+def subtract_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    return dict(Counter(d1) - Counter(d2))
+'''
+
+[[examples]]
+input = "d1 = {'a': 3, 'b': 1}, d2 = {'a': 1, 'b': 5}"
+output = "{'a': 2}"
+note = "b would be -4, so it is dropped"
+
+[[examples]]
+input = "d1 = {'x': 2}, d2 = {}"
+output = "{'x': 2}"
+
+[[examples]]
+input = "d1 = {'x': 1}, d2 = {'x': 1}"
+output = "{}"
+
+[[hints]]
+text = "<p>What should happen to a key that ends at zero or below?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>Counter(d1) - Counter(d2)</code> keeps only positive counts.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Convert back with <code>dict(...)</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Loop and delete keys that are not positive.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 3, 'b': 1}, {'a': 1, 'b': 5}"
+expected_output = "{'a': 2}"
+
+[[test_cases]]
+input = "{'x': 2}, {}"
+expected_output = "{'x': 2}"
+
+[[test_cases]]
+input = "{'x': 1}, {'x': 1}"
+expected_output = "{}"
+
+[[test_cases]]
+input = "{}, {'a': 1}"
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 5, 'b': 2}, {'b': 1}"
+expected_output = "{'a': 5, 'b': 1}"
+is_hidden = true

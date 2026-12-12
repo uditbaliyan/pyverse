@@ -1,0 +1,77 @@
+uid = "problem:one-liner-transpose"
+slug = "one-liner-transpose"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "One-Liner: Transpose a Matrix"
+function_name = "transpose"
+function_signature = "(matrix: list[list[int]]) -> list[list[int]]"
+patterns = ["Matrix"]
+techniques = ["Transpose", "Builtins"]
+description = "<p>Return the <strong>transpose</strong> of a rectangular matrix: rows become columns. A 2×3 matrix becomes 3×2.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    # zip(*matrix) yields the columns.
+    pass
+'''
+solution_code = '''
+def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    return list(map(list, zip(*matrix)))
+'''
+
+[[examples]]
+input = "matrix = [[1, 2, 3], [4, 5, 6]]"
+output = "[[1, 4], [2, 5], [3, 6]]"
+
+[[examples]]
+input = "matrix = [[1]]"
+output = "[[1]]"
+
+[[examples]]
+input = "matrix = [[1, 2], [3, 4]]"
+output = "[[1, 3], [2, 4]]"
+
+[[hints]]
+text = "<p><code>zip(a, b, c)</code> groups the 1st items, then the 2nd items, and so on. What if the rows were the arguments?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>zip(*matrix)</code> unpacks the rows as separate arguments, so each tuple it yields is a column.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The tuples need to become lists: <code>list(map(list, zip(*matrix)))</code>.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Two nested loops: result[c][r] = matrix[r][c].</p>"
+time_complexity = "O(r·c)"
+space_complexity = "O(r·c)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(r·c)"
+space_complexity = "O(r·c)"
+is_optimal = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6]]"
+expected_output = "[[1, 4], [2, 5], [3, 6]]"
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "[[1]]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "[[1, 3], [2, 4]]"
+
+[[test_cases]]
+input = "[[1], [2], [3]]"
+expected_output = "[[1, 2, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3]]"
+expected_output = "[[1], [2], [3]]"
+is_hidden = true

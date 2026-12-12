@@ -1,0 +1,77 @@
+uid = "problem:one-liner-unique-in-order"
+slug = "one-liner-unique-in-order"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "One-Liner: Unique Values, Keeping Order"
+function_name = "unique_in_order"
+function_signature = "(items: list[int]) -> list[int]"
+patterns = ["Hash Set"]
+techniques = ["Deduplication", "Dict Lookup"]
+description = "<p>Remove duplicates from <code>items</code> but keep the <strong>first occurrence</strong> of each value in its original position. (<code>list(set(items))</code> loses the order.)</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def unique_in_order(items: list[int]) -> list[int]:
+    # dict.fromkeys keeps the first occurrence of every key, in order.
+    pass
+'''
+solution_code = '''
+def unique_in_order(items: list[int]) -> list[int]:
+    return list(dict.fromkeys(items))
+'''
+
+[[examples]]
+input = "items = [3, 1, 3, 2, 1]"
+output = "[3, 1, 2]"
+
+[[examples]]
+input = "items = [1, 1, 1]"
+output = "[1]"
+
+[[examples]]
+input = "items = []"
+output = "[]"
+
+[[hints]]
+text = "<p>Sets forget order. Which built-in collection remembers insertion order and also has unique keys?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Since Python 3.7 a <code>dict</code> keeps insertion order. <code>dict.fromkeys(items)</code> makes keys from the items.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>list(dict.fromkeys(items))</code> gives the unique items in first-seen order.</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Keep a set of seen values and append only the unseen ones.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[3, 1, 3, 2, 1]"
+expected_output = "[3, 1, 2]"
+
+[[test_cases]]
+input = "[1, 1, 1]"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[5, 4, 3]"
+expected_output = "[5, 4, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 2, 1, 2]"
+expected_output = "[2, 1]"
+is_hidden = true

@@ -1,0 +1,78 @@
+uid = "problem:one-liner-sort-items-by-value"
+slug = "one-liner-sort-items-by-value"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "One-Liner: Sort a Dictionary by Value"
+function_name = "sort_items_by_value_desc"
+function_signature = "(d: dict[str, int]) -> list[tuple[str, int]]"
+patterns = ["Sorting", "Hash Map"]
+techniques = ["Sorting", "Dict Lookup"]
+description = "<p>Return the dictionary's <code>(key, value)</code> pairs sorted by value from <strong>largest to smallest</strong>. Pairs with equal values keep their insertion order.</p><p><em>One-liner challenge: the whole body should be a single <code>return</code> expression.</em></p>"
+starter_code = '''
+def sort_items_by_value_desc(d: dict[str, int]) -> list[tuple[str, int]]:
+    # sort d.items() with a key on the value
+    pass
+'''
+solution_code = '''
+def sort_items_by_value_desc(d: dict[str, int]) -> list[tuple[str, int]]:
+    return sorted(d.items(), key=lambda kv: -kv[1])
+'''
+
+[[examples]]
+input = "d = {'a': 2, 'b': 9, 'c': 5}"
+output = "[('b', 9), ('c', 5), ('a', 2)]"
+
+[[examples]]
+input = "d = {}"
+output = "[]"
+
+[[examples]]
+input = "d = {'x': 1, 'y': 1}"
+output = "[('x', 1), ('y', 1)]"
+note = "Ties keep their order"
+
+[[hints]]
+text = "<p>A dict cannot be sorted, but its items can.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>d.items()</code> gives pairs; <code>key=</code> picks the part to sort by.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>sorted(d.items(), key=lambda kv: -kv[1])</code> (the minus gives descending order and keeps the sort stable).</p>"
+
+[[approaches]]
+name = "Explicit loop"
+description = "<p>Repeatedly find the max and remove it.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single expression"
+description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "{'a': 2, 'b': 9, 'c': 5}"
+expected_output = "[('b', 9), ('c', 5), ('a', 2)]"
+
+[[test_cases]]
+input = "{}"
+expected_output = "[]"
+
+[[test_cases]]
+input = "{'x': 1, 'y': 1}"
+expected_output = "[('x', 1), ('y', 1)]"
+
+[[test_cases]]
+input = "{'a': 3}"
+expected_output = "[('a', 3)]"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1, 'b': 2, 'c': 2, 'd': 1}"
+expected_output = "[('b', 2), ('c', 2), ('a', 1), ('d', 1)]"
+is_hidden = true
