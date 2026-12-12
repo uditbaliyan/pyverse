@@ -207,6 +207,7 @@ Authoring checklist for a problem that traces well:
 |---|---|
 | Add a problem | CMS → Snippets → **Coding Problems** → Add. Attach it to a Practice topic. |
 | Add a lesson | CMS → Pages → Learn → Track → Course → add Lesson. |
+| Add a whole course | Write Markdown under `pyverse/lms/courses/<slug>/`, then `uv run python manage.py seed_courses`. See `pyverse/lms/courses/README.md`. |
 | Add a quiz | Under Practice (quizzes are pages). |
 | Add a lab by hand | CMS → Pages → Labs → add **Lab Page** (paste a program; labs are free playgrounds, not tied to a problem). |
 | Draft with an LLM | `uv run python manage.py ai_create` — pick a type, describe it, review the draft. |
