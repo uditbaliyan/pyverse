@@ -30,5 +30,6 @@ attribution on each page and the `source` block in each file.
 
 ## Gaps
 
-No navigation link yet. The solution ships inside the page (static site): the gate
+Importer skips challenges that import non-stdlib packages (`new_int` needs
+`bitstring`) and repairs upstream skeletons that do not compile. The solution ships inside the page (static site): the gate
 is a courtesy. Progress is `localStorage`, separate from the Practice store.

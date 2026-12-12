@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<h3>Brute force:</h3>\n<pre>sum = 1\n |\n[1, 2, 3, 4]\n ^\nskip if both pointers are pointing to the same spot\n    |\n[1, 2, 3, 4]\n ^\nsum *= 2\n       |\n[1, 2, 3, 4]\n ^\nsum *= 3\n          |\n[1, 2, 3, 4]\n ^\nsum *= 4\nresults.append(sum)\nresults = [24]\n\nrepeat for every element in the input list to obtain:\n\n[24, 12, 8, 6]\n\n</pre>\n\n<p>Complexity:\n* Time: O(n^2)\n* Space: O(n)</p>\n<h3>Greedy</h3>\n<pre>input  = [1, 2, 3, 4]\nresult = [2*3*4, 1*3*4, 1*2*4, 1*2*3]\n\nNote we are duplicating multiplications with the brute force approach.\n\nWe'll calculate all products before an index, and all products after an index.\nWe'll then multiple these two together to form the result.\n\ninput  = [1,         2,     3,     4]\nbefore = [1,         1,   1*2, 1*2*3]\nafter  = [2*3*4, 1*3*4, 1*2*4,     1]\nresult = [   24,    12,     8,     6] \n</pre>\n\n<p>Complexity:\n* Time: O(n)\n* Space: O(n)</p>",
+  "cases_html": "<pre>* None -&gt; TypeError\n* [] -&gt; []\n* [0] -&gt; []\n* [0, 1] -&gt; [1, 0]\n* [0, 1, 2] -&gt; [2, 0, 0]\n* [1, 2, 3, 4] -&gt; [24, 12, 8, 6]\n</pre>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Can we use division?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Is the output a list of ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Mult Other Numbers",
+  "order": 12,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "mult-other-numbers",
+  "solution": "class Solution(object):\n\n    def mult_other_numbers_brute(self, array):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if not array:\n            return array\n        if len(array) == 1:\n            return []\n        result = []\n        for i in range(len(array)):\n            curr_sum = 1\n            for j in range(len(array)):\n                if i == j:\n                    continue\n                curr_sum *= array[j]\n            result.append(curr_sum)\n        return result\n\n    def mult_other_numbers(self, array):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if not array:\n            return array\n        if len(array) == 1:\n            return []\n        result = [None] * len(array)\n        curr_product = 1\n        for i in range(len(array)):\n            result[i] = curr_product\n            curr_product *= array[i]\n        curr_product = 1\n        for i in range(len(array))[::-1]:\n            result[i] *= curr_product\n            curr_product *= array[i]\n        return result",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/mult_other_numbers",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def mult_other_numbers(self, array):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestMultOtherNumbers(unittest.TestCase):\n\n    def test_mult_other_numbers(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.mult_other_numbers, None)\n        self.assertEqual(solution.mult_other_numbers([0]), [])\n        self.assertEqual(solution.mult_other_numbers([0, 1]), [1, 0])\n        self.assertEqual(solution.mult_other_numbers([0, 1, 2]), [2, 0, 0])\n        self.assertEqual(solution.mult_other_numbers([1, 2, 3, 4]), [24, 12, 8, 6])\n        print('Success: test_mult_other_numbers')\n\n\ndef main():\n    test = TestMultOtherNumbers()\n    test.test_mult_other_numbers()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Given a list of ints, find the products of every other int for each index."
+}

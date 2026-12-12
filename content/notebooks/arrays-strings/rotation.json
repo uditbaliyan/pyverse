@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>Examine the following test case:\n* s1 = 'barbazfoo'\n* s2 = 'foobarbaz'</p>\n<p>We see that if we can use the given is_substring method if we take compare s2 with s1 + s1:\n* s2 = 'foobarbaz'\n* s3 = 'barbaz<em>foobarbaz</em>foo'</p>\n<p>Complexity:\n* Time: O(n)\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>Any strings that differ in size -&gt; False</li>\n<li>None, 'foo' -&gt; False (any None results in False)</li>\n<li>' ', 'foo' -&gt; False</li>\n<li>' ', ' ' -&gt; True</li>\n<li>'foobarbaz', 'barbazfoo' -&gt; True</li>\n</ul>",
+  "chapter": "arrays-strings",
+  "chapter_title": "Arrays & Strings",
+  "constraints_html": "<ul>\n<li>Can we assume the string is ASCII?<ul>\n<li>Yes</li>\n<li>Note: Unicode strings could require special handling depending on your language</li>\n</ul>\n</li>\n<li>Is this case sensitive?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we use additional data structures?  <ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits in memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Rotation",
+  "order": 8,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "rotation",
+  "solution": "class Rotation(object):\n\n    def is_substring(self, s1, s2):\n        return s1 in s2\n\n    def is_rotation(self, s1, s2):\n        if s1 is None or s2 is None:\n            return False\n        if len(s1) != len(s2):\n            return False\n        return self.is_substring(s1, s2 + s2)",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "arrays_strings/rotation",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Rotation(object):\n\n    def is_substring(self, s1, s2):\n        # TODO: Implement me\n        pass\n\n    def is_rotation(self, s1, s2):\n        # TODO: Implement me\n        # Call is_substring only once\n        pass",
+  "test": "import unittest\n\n\nclass TestRotation(unittest.TestCase):\n\n    def test_rotation(self):\n        rotation = Rotation()\n        self.assertEqual(rotation.is_rotation('o', 'oo'), False)\n        self.assertEqual(rotation.is_rotation(None, 'foo'), False)\n        self.assertEqual(rotation.is_rotation('', 'foo'), False)\n        self.assertEqual(rotation.is_rotation('', ''), True)\n        self.assertEqual(rotation.is_rotation('foobarbaz', 'barbazfoo'), True)\n        print('Success: test_rotation')\n\n\ndef main():\n    test = TestRotation()\n    test.test_rotation()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine if a string s1 is a rotation of another string s2, by calling (only once) a function is_substring."
+}

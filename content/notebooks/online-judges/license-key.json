@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Loop through each character in the license key backwards, keeping a count of the number of chars we've reached so far, while inserting each character into a result list (convert to upper case)<ul>\n<li>If we reach a '-', skip it</li>\n<li>Whenever we reach a char count of k, append a '-' character to the result list, reset the char count</li>\n</ul>\n</li>\n<li>Careful that we don't have a leading '-', which we might hit with test case: '2-4A0r7-4k', k=4 -&gt; '24A0-R74K'</li>\n<li>Reverse the result list and return it</li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; TypeError</li>\n<li>'---', k=3 -&gt; ''</li>\n<li>'2-4A0r7-4k', k=3 -&gt; '24-A0R-74K'</li>\n<li>'2-4A0r7-4k', k=4 -&gt; '24A0-R74K'</li>\n</ul>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Is the output a string?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we change the input string?<ul>\n<li>No, you can't modify the input string</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "License Key",
+  "order": 4,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "license-key",
+  "solution": "class Solution(object):\n\n    def format_license_key(self, license_key, k):\n        if license_key is None:\n            raise TypeError('license_key must be a str')\n        if not license_key:\n            raise ValueError('license_key must not be empty')\n        formatted_license_key = []\n        num_chars = 0\n        for char in license_key[::-1]:\n            if char == '-':\n                continue\n            num_chars += 1\n            formatted_license_key.append(char.upper())\n            if num_chars >= k:\n                formatted_license_key.append('-')\n                num_chars = 0\n        if formatted_license_key and formatted_license_key[-1] == '-':\n            formatted_license_key.pop(-1)\n        return ''.join(formatted_license_key[::-1])",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/license_key",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def format_license_key(self, license_key, k):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_format_license_key(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.format_license_key, None, None)\n        license_key = '---'\n        k = 3\n        expected = ''\n        self.assertEqual(solution.format_license_key(license_key, k), expected)\n        license_key = '2-4A0r7-4k'\n        k = 3\n        expected = '24-A0R-74K'\n        self.assertEqual(solution.format_license_key(license_key, k), expected)\n        license_key = '2-4A0r7-4k'\n        k = 4\n        expected = '24A0-R74K'\n        self.assertEqual(solution.format_license_key(license_key, k), expected)\n        print('Success: test_format_license_key')\n\ndef main():\n    test = TestSolution()\n    test.test_format_license_key()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Format license keys."
+}

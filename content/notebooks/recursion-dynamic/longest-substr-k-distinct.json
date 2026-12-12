@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll use a <code>chars_to_index_map</code> dictionary: char (key) to index (val) map to maintain a sliding window.</p>\n<p>The index (val) will keep track of the character index in the input string.</p>\n<p>For each character in the string:</p>\n<ul>\n<li>Add the char (key) and index (value) to the map</li>\n<li>If the length of our map is greater than k, then we'll need to eliminate one item<ul>\n<li>Scan the map to find the lowest index and remove it</li>\n<li>The new lowest index will therefore be incremented by 1</li>\n</ul>\n</li>\n<li>The max length will be the current index minus the lower index + 1</li>\n</ul>\n<p>Complexity:\n* Time: O(n*k), where n is the number of chars, k is the length of the map due to the min() call\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; TypeError</li>\n<li>'', k = 3 -&gt; 0</li>\n<li>'abcabcdefgghiij', k=3 -&gt; 6</li>\n<li>'abcabcdefgghighij', k=3 -&gt; 7</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the strings are ASCII?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is this case sensitive?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is a substring a contiguous block of chars?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Do we expect an int as a result?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Longest Substr K Distinct",
+  "order": 11,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "longest-substr-k-distinct",
+  "solution": "class Solution(object):\n\n    def longest_substr(self, string, k):\n        if not isinstance(string, str):\n            raise TypeError('string must be of type str')\n        if not isinstance(k, int):\n            raise TypeError('k must be of type int')\n        low_index = 0\n        max_length = 0\n        chars_to_index_map = {}\n        for index, char in enumerate(string):\n            chars_to_index_map[char] = index\n            if len(chars_to_index_map) > k:\n                low_index = min(chars_to_index_map.values())\n                del chars_to_index_map[string[low_index]]\n                low_index += 1\n            max_length = max(max_length, index - low_index + 1)\n        return max_length",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/longest_substr_k_distinct",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def longest_substr(self, string, k):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_longest_substr(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.longest_substr, None)\n        self.assertEqual(solution.longest_substr('', k=3), 0)\n        self.assertEqual(solution.longest_substr('abcabcdefgghiij', k=3), 6)\n        self.assertEqual(solution.longest_substr('abcabcdefgghighij', k=3), 7)\n        print('Success: test_longest_substr')\n\n\ndef main():\n    test = TestSolution()\n    test.test_longest_substr()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Find the longest substring with at most k distinct characters."
+}

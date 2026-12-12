@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>There is no fancy algorithm to solve fizz buzz.</p>\n<ul>\n<li>Iterate from 1 through n</li>\n<li>Use the mod operator to determine if the current iteration is divisible by:<ul>\n<li>3 and 5 -&gt; 'FizzBuzz'</li>\n<li>3 -&gt; 'Fizz'</li>\n<li>5 -&gt; 'Buzz'</li>\n<li>else -&gt; string of current iteration</li>\n</ul>\n</li>\n<li>return the results</li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: O(n)</p>",
+  "cases_html": "<pre>* None -&gt; Exception\n* &lt; 1 -&gt; Exception\n* 15 -&gt;\n[\n    '1',\n    '2',\n    'Fizz',\n    '4',\n    'Buzz',\n    'Fizz',\n    '7',\n    '8',\n    'Fizz',\n    'Buzz',\n    '11',\n    'Fizz',\n    '13',\n    '14',\n    'FizzBuzz'\n]\n</pre>",
+  "chapter": "arrays-strings",
+  "chapter_title": "Arrays & Strings",
+  "constraints_html": "<ul>\n<li>What is fizz buzz?<ul>\n<li>Return the string representation of numbers from 1 to n<ul>\n<li>Multiples of 3 -&gt; 'Fizz'</li>\n<li>Multiples of 5 -&gt; 'Buzz'</li>\n<li>Multiples of 3 and 5 -&gt; 'FizzBuzz'</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Fizz Buzz",
+  "order": 3,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "fizz-buzz",
+  "solution": "class Solution(object):\n\n    def fizz_buzz(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num < 1:\n            raise ValueError('num cannot be less than one')\n        results = []\n        for i in range(1, num + 1):\n            if i % 3 == 0 and i % 5 == 0:\n                results.append('FizzBuzz')\n            elif i % 3 == 0:\n                results.append('Fizz')\n            elif i % 5 == 0:\n                results.append('Buzz')\n            else:\n                results.append(str(i))\n        return results",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "arrays_strings/fizz_buzz",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def fizz_buzz(self, num):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestFizzBuzz(unittest.TestCase):\n\n    def test_fizz_buzz(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.fizz_buzz, None)\n        self.assertRaises(ValueError, solution.fizz_buzz, 0)\n        expected = [\n            '1',\n            '2',\n            'Fizz',\n            '4',\n            'Buzz',\n            'Fizz',\n            '7',\n            '8',\n            'Fizz',\n            'Buzz',\n            '11',\n            'Fizz',\n            '13',\n            '14',\n            'FizzBuzz'\n        ]\n        self.assertEqual(solution.fizz_buzz(15), expected)\n        print('Success: test_fizz_buzz')\n\n\ndef main():\n    test = TestFizzBuzz()\n    test.test_fizz_buzz()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement Fizz Buzz."
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll look at the following example, subtracting a and b:</p>\n<pre>a 0110 = 6 \nb 0101 = 5\n</pre>\n\n<p>First, subtract a and b, without worrying about the borrow (0-0=0, 0-1=1, 1-1=0):</p>\n<p>result = a ^ b = 0011</p>\n<p>Next, calculate the borrow (0-1=1).  We'll need to left shift one to prepare for the next iteration when we move to the next most significant bit:</p>\n<p>~a     = 1001\n b     = 0101\n~a &amp; b = 0001</p>\n<p>borrow = (~a&amp;b) &lt;&lt; 1 = 0010</p>\n<p>If the borrow is not zero, we'll need to subtract the borrow from the result.  Recursively call the function, passing in result and borrow.</p>\n<p>Complexity:\n* Time: O(b), where b is the number of bits\n* Space: O(b), where b is the number of bits</p>",
+  "cases_html": "<pre>* None input -&gt; TypeError\n* 7, 5 -&gt; 2\n* -5, -7 -&gt; 2\n* -5, 7 -&gt; -12\n* 5, -7 -&gt; 12\n</pre>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Can we assume we're working with 32 bit ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No, check for None</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Sub Two",
+  "order": 18,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "sub-two",
+  "solution": "class Solution(object):\n\n    def sub_two(self, a, b):\n        if a is None or b is None:\n            raise TypeError('a or b cannot be None')\n        result = a ^ b;\n        borrow = (~a&b) << 1\n        if borrow != 0:\n            return self.sub_two(result, borrow)\n        return result;",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/sub_two",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def sub_two(self, val):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSubTwo(unittest.TestCase):\n\n    def test_sub_two(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.sub_two, None)\n        self.assertEqual(solution.sub_two(7, 5), 2)\n        self.assertEqual(solution.sub_two(-5, -7), 2)\n        self.assertEqual(solution.sub_two(-5, 7), -12)\n        self.assertEqual(solution.sub_two(5, -7), 12)\n        print('Success: test_sub_two')\n\n\ndef main():\n    test = TestSubTwo()\n    test.test_sub_two()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Sum of Two Integers (Subtraction Variant)."
+}

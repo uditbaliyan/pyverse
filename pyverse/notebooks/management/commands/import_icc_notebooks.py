@@ -12,8 +12,10 @@ here (so the browser needs no IPython magics) and writes one JSON file under
 
 from __future__ import annotations
 
+import ast
 import json
 import re
+import sys
 from pathlib import Path
 
 import markdown
@@ -77,9 +79,52 @@ def _body(cell) -> str | None:
     return None if text.startswith(("%", "#")) else text
 
 
-def _classes(cells) -> list[str]:
+def _definitions(cells) -> list[str]:
     bodies = (_body(c) for c in cells if c["cell_type"] == "code")
-    return [b for b in bodies if b and re.search(r"^class ", b, re.MULTILINE)]
+    return [b for b in bodies if b and re.search(r"^(class|def) ", b, re.MULTILINE)]
+
+
+def third_party_imports(*sources: str) -> set[str]:
+    """Top-level imports outside the standard library (Pyodide cannot assume them)."""
+    found: set[str] = set()
+    for source in sources:
+        for node in ast.walk(ast.parse(source)):
+            if isinstance(node, ast.Import):
+                found.update(a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                found.add(node.module.split(".")[0])
+    return found - set(sys.stdlib_module_names) - {"__future__"}
+
+
+def _repair_starter(text: str) -> str:
+    """Fix upstream skeletons that do not compile.
+
+    matrix_mult and bst_min leave a ``def`` with an unindented or missing body.
+    """
+    try:
+        compile(text, "<starter>", "exec")
+    except SyntaxError:
+        out: list[str] = []
+        lines = text.split("\n")
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            out.append(line)
+            i += 1
+            if not re.match(r"\s*def .*:\s*$", line):
+                continue
+            indent = len(line) - len(line.lstrip())
+            body: list[str] = []
+            while i < len(lines) and re.match(r"\s*(#.*|pass)?\s*$", lines[i]):
+                if lines[i].strip():
+                    body.append(" " * (indent + 4) + lines[i].strip())
+                i += 1
+            if body and not any(b.strip() == "pass" for b in body):
+                body.append(" " * (indent + 4) + "pass")
+            out.extend(body)
+        text = "\n".join(out)
+        compile(text, "<starter>", "exec")  # still broken: fail loudly
+    return text
 
 
 def convert(folder: Path, chapter: str, order: int) -> dict:  # noqa: C901
@@ -127,9 +172,9 @@ def convert(folder: Path, chapter: str, order: int) -> dict:  # noqa: C901
         "algorithm_html": _html("\n\n".join(algorithm)),
         "prelude": "\n\n".join(modules)
         or "# (no helper module needed for this challenge)",
-        "starter": _classes(challenge)[0],
+        "starter": _repair_starter("\n\n".join(_definitions(challenge))),
         "test": test_file.read_text(encoding="utf-8"),
-        "solution": "\n\n".join(_classes(solution)),
+        "solution": "\n\n".join(_definitions(solution)),
         "source": {"repo": REPO, "path": f"{chapter}/{name}", "license": "Apache-2.0"},
     }
 
@@ -171,6 +216,15 @@ class Command(BaseCommand):
                 except (StopIteration, KeyError, AttributeError) as exc:
                     message = f"{folder}: unexpected notebook layout ({exc!r})"
                     raise CommandError(message) from exc
+                extra = third_party_imports(
+                    item["prelude"],
+                    item["starter"],
+                    item["solution"],
+                    item["test"],
+                )
+                if extra:
+                    self.stdout.write(f"skipped {folder.name}: needs {sorted(extra)}")
+                    continue
                 out = dest / item["chapter"] / f"{item['slug']}.json"
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text(

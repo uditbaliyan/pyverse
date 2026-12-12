@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<h3>Dictionary</h3>\n<ul>\n<li>Keep a dictionary of seen values in s</li>\n<li>Loop through t, decrementing the seen values<ul>\n<li>If the char is not there or if the decrement results in a negative value, return the char</li>\n</ul>\n</li>\n<li>Return the differing char from the dictionary</li>\n</ul>\n<p>Complexity:\n* Time: O(m+n), where m and n are the lengths of s, t\n* Space: O(h), for the dict, where h is the unique chars in s</p>\n<h3>XOR</h3>\n<ul>\n<li>XOR the two strings, which will isolate the differing char</li>\n</ul>\n<p>Complexity:\n* Time: O(m+n), where m and n are the lengths of s, t\n* Space: O(1)</p>",
+  "cases_html": "<ul>\n<li>None input -&gt; TypeError</li>\n<li>'ab', 'aab' -&gt; 'a'</li>\n<li>'aab', 'ab' -&gt; 'a'</li>\n<li>'abcd', 'abcde' -&gt; 'e'</li>\n<li>'aaabbcdd', 'abdbacade' -&gt; 'e'</li>\n</ul>",
+  "chapter": "arrays-strings",
+  "chapter_title": "Arrays & Strings",
+  "constraints_html": "<ul>\n<li>Can we assume the strings are ASCII?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is case important?<ul>\n<li>The strings are lower case</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No, check for None</li>\n<li>Otherwise, assume there is only a single different char between the two strings</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Str Diff",
+  "order": 9,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "str-diff",
+  "solution": "class Solution(object):\n\n    def find_diff(self, str1, str2):\n        if str1 is None or str2 is None:\n            raise TypeError('str1 or str2 cannot be None')\n        seen = {}\n        for char in str1:\n            if char in seen:\n                seen[char] += 1\n            else:\n                seen[char] = 1\n        for char in str2:\n            try:\n                seen[char] -= 1\n            except KeyError:\n                return char\n            if seen[char] < 0:\n                return char\n        for char, count in seen.items():\n            return char\n\n    def find_diff_xor(self, str1, str2):\n        if str1 is None or str2 is None:\n            raise TypeError('str1 or str2 cannot be None')\n        result = 0\n        for char in str1:\n            result ^= ord(char)\n        for char in str2:\n            result ^= ord(char)\n        return chr(result)",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "arrays_strings/str_diff",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def find_diff(self, str1, str2):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestFindDiff(unittest.TestCase):\n\n    def test_find_diff(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.find_diff, None)\n        self.assertEqual(solution.find_diff('ab', 'aab'), 'a')\n        self.assertEqual(solution.find_diff('aab', 'ab'), 'a')\n        self.assertEqual(solution.find_diff('abcd', 'abcde'), 'e')\n        self.assertEqual(solution.find_diff('aaabbcdd', 'abdbacade'), 'e')\n        self.assertEqual(solution.find_diff_xor('ab', 'aab'), 'a')\n        self.assertEqual(solution.find_diff_xor('aab', 'ab'), 'a')\n        self.assertEqual(solution.find_diff_xor('abcd', 'abcde'), 'e')\n        self.assertEqual(solution.find_diff_xor('aaabbcdd', 'abdbacade'), 'e')\n        print('Success: test_find_diff')\n\n\ndef main():\n    test = TestFindDiff()\n    test.test_find_diff()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Find the single different char between two strings."
+}

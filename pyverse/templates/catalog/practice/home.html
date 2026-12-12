@@ -60,6 +60,17 @@ hidden when there is none.
         </section>
       {% endfor %}
     </div>
+    {# A secondary strip, not a third door: Practice home keeps exactly two (problems, quiz). #}
+    <section class="mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             aria-labelledby="notebooks-h">
+      <div>
+        <h2 id="notebooks-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="/notebooks/" class="no-underline hover:text-red">Notebook challenges</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">Classic interview problems laid out like a notebook: write your code in a cell, run the unit test, then check the reference solution.</p>
+      </div>
+      <a href="/notebooks/" class="btn shrink-0">Open the notebooks →</a>
+    </section>
   </div>
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
   <script src="{% static 'js/practice-nav.js' %}" defer></script>

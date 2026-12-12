@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Set max to 0</li>\n<li>For i in the range (lower, upper) inclusive<ul>\n<li>For j in the range (lower, upper) inclusive<ul>\n<li>Compare i ^ j with max, update max if needed</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>return max</li>\n</ul>\n<p>Complexity:\n* Time: O(n^2) - See note below\n* Space: O(1)</p>\n<p>Note:\n* TODO: Add more optimal solutions such as those discussed <a href=\"https://www.hackerrank.com/challenges/maximizing-xor/editorial\" rel=\"noopener noreferrer\">here</a>.</p>",
+  "cases_html": "<p>See the <a href=\"https://www.hackerrank.com/challenges/maximizing-xor\" rel=\"noopener noreferrer\">HackerRank problem page</a>.</p>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<p>See the <a href=\"https://www.hackerrank.com/challenges/maximizing-xor\" rel=\"noopener noreferrer\">HackerRank problem page</a>.</p>",
+  "name": "Maximizing Xor",
+  "order": 9,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "maximizing-xor",
+  "solution": "class Solution(object):\n\n    def max_xor(self, lower, upper):\n        result = 0\n        for l in range(lower, upper + 1):\n            for u in range(lower, upper + 1):\n                curr = l ^ u\n                if result < curr:\n                    result = curr\n        return result",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/maximizing_xor",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def max_xor(self, lower, upper):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestMaximizingXor(unittest.TestCase):\n\n    def test_maximizing_xor(self):\n        solution = Solution()\n        self.assertEqual(solution.max_xor(10, 15), 7)\n        print('Success: test_maximizing_xor')\n\n\ndef main():\n    test = TestMaximizingXor()\n    test.test_maximizing_xor()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Maximizing XOR"
+}

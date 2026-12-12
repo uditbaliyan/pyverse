@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>For a number to be prime, it must be 2 or greater and cannot be divisible by another number other than itself (and 1).</p>\n<p>We'll check by dividing all numbers from 2 to the input number to determine if the number is prime.</p>\n<p>As an optimization, we can divide from 2 to the square root of the input number.  For each value that divides the input number evenly, there is a complement b where a * b = n.  If a &gt; sqrt(n) then b &lt; sqrt(n) because sqrt(n^2) = n.</p>\n<p>Complexity:\n* Time: O(n) where n is the value of the input number\n* Space: O(1)</p>\n<h3>Sieve of Eratosthenes</h3>\n<p>The Sieve of Eratosthenes provides a more efficient way of computing and generating primes.  See the challenge <a href=\"\" rel=\"noopener noreferrer\">\"Generate a list of primes\"</a> for more details.</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>Not an int -&gt; Exception</li>\n<li>Less than 2 -&gt; False</li>\n<li>General case</li>\n</ul>",
+  "chapter": "math-probability",
+  "chapter_title": "Math & Probability",
+  "constraints_html": "<ul>\n<li>Is it correct that 1 is not considered a prime number?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Check Prime",
+  "order": 2,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "check-prime",
+  "solution": "import math\n\n\nclass Math(object):\n\n    def check_prime(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num < 2:\n            return False\n        for i in range(2, num):\n            if num % i == 0:\n                return False\n        return True\n\n    def check_prime_optimized(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num < 2:\n            return False\n        for i in range(2, int(math.sqrt(num)+1)):\n            if num % i == 0:\n                return False\n        return True",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "math_probability/check_prime",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Math(object):\n\n    def check_prime(self, num):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestMath(unittest.TestCase):\n\n    def test_check_prime(self):\n        math = Math()\n        self.assertRaises(TypeError, math.check_prime, None)\n        self.assertRaises(TypeError, math.check_prime, 98.6)\n        self.assertEqual(math.check_prime(0), False)\n        self.assertEqual(math.check_prime(1), False)\n        self.assertEqual(math.check_prime(97), True)\n        print('Success: test_check_prime')\n\n\ndef main():\n    test = TestMath()\n    test.test_check_prime()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Check if a number is prime."
+}

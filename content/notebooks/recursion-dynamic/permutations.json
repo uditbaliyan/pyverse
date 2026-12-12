@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Build a dictionary of {chars: counts} where counts is the number of times each char is found in the input</li>\n<li>Loop through each item in the dictionary<ul>\n<li>If the counts is 0, continue</li>\n<li>Decrement the current char's count in the dictionary</li>\n<li>Add the current char to the current results</li>\n<li>If the current result is the same length as the input, add it to the results</li>\n<li>Else, recurse</li>\n<li>Backtrack by:<ul>\n<li>Removing the just added current char from the current results</li>\n<li>Incrementing the current char's count in the dictionary</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(n!)\n* Space: O(n!) since we are storing the results in an array, or O(n) if we are just printing each result</p>",
+  "cases_html": "<pre>* None -&gt; None\n* '' -&gt; ''\n* 'AABC' -&gt; ['AABC', 'AACB', 'ABAC', 'ABCA',\n             'ACAB', 'ACBA', 'BAAC', 'BACA',\n             'BCAA', 'CAAB', 'CABA', 'CBAA']\n</pre>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Can the input have duplicates?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can the output have duplicates?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Is the output a list of strings?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Do we have to output the results in sorted order?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Permutations",
+  "order": 17,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "permutations",
+  "solution": "from collections import OrderedDict\n\n\nclass Permutations(object):\n\n    def _build_counts_map(self, string):\n        counts_map = OrderedDict()\n        for char in string:\n            if char in counts_map:\n                counts_map[char] += 1\n            else:\n                counts_map[char] = 1\n        return counts_map\n\n    def find_permutations(self, string):\n        if string is None or string == '':\n            return string\n        counts_map = self._build_counts_map(string)\n        curr_results = []\n        results = []\n        self._find_permutations(counts_map, curr_results, results, len(string))\n        return results\n\n    def _find_permutations(self, counts_map, curr_result,\n                           results, input_length):\n        for char in counts_map:\n            if counts_map[char] == 0:\n                continue\n            curr_result.append(char)\n            counts_map[char] -= 1\n            if len(curr_result) == input_length:\n                results.append(''.join(curr_result))\n            else:\n                self._find_permutations(counts_map, curr_result,\n                                        results, input_length)\n            counts_map[char] += 1\n            curr_result.pop()",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/permutations",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Permutations(object):\n\n    def find_permutations(self, string):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestPermutations(unittest.TestCase):\n\n    def test_permutations(self):\n        permutations = Permutations()\n        self.assertEqual(permutations.find_permutations(None), None)\n        self.assertEqual(permutations.find_permutations(''), '')\n        string = 'AABC'\n        expected = [\n            'AABC', 'AACB', 'ABAC', 'ABCA',\n            'ACAB', 'ACBA', 'BAAC', 'BACA',\n            'BCAA', 'CAAB', 'CABA', 'CBAA'\n        ]\n        self.assertEqual(permutations.find_permutations(string), expected)\n        print('Success: test_permutations')\n\n\ndef main():\n    test = TestPermutations()\n    test.test_permutations()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Find all permutations of an input string."
+}

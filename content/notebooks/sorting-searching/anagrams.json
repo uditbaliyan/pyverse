@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<pre>Input: ['ram', 'act', 'arm', 'bat', 'cat', 'tab']\n\nSort the chars for each item:\n\n'ram' -&gt; 'amr'\n'act' -&gt; 'act'\n'arm' -&gt; 'amr'\n'abt' -&gt; 'bat'\n'cat' -&gt; 'act'\n'abt' -&gt; 'tab'\n\nUse a map of sorted chars to each item to group anagrams:\n\n{\n    'amr': ['ram', 'arm'], \n    'act': ['act', 'cat'], \n    'abt': ['bat', 'tab']\n}\n\nResult: ['arm', 'ram', 'act', 'cat', 'bat', 'tab']\n</pre>\n\n<p>Complexity:\n* Time: O(k * n), due to the modified bucket sort\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>[] -&gt; []</li>\n<li>General case<ul>\n<li>Input: ['ram', 'act', 'arm', 'bat', 'cat', 'tab']</li>\n<li>Result: ['arm', 'ram', 'act', 'cat', 'bat', 'tab']</li>\n</ul>\n</li>\n</ul>",
+  "chapter": "sorting-searching",
+  "chapter_title": "Sorting & Searching",
+  "constraints_html": "<ul>\n<li>Are there any other sorting requirements other than the grouping of anagrams?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Anagrams",
+  "order": 1,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "anagrams",
+  "solution": "from collections import OrderedDict\n\n\nclass Anagram(object):\n\n    def group_anagrams(self, items):\n        if items is None:\n            raise TypeError('items cannot be None')\n        if not items:\n            return items\n        anagram_map = OrderedDict()\n        for item in items:\n            # Use a tuple, which is hashable and\n            # serves as the key in anagram_map\n            sorted_chars = tuple(sorted(item))\n            if sorted_chars in anagram_map:\n                anagram_map[sorted_chars].append(item)\n            else:\n                anagram_map[sorted_chars] = [item]\n        result = []\n        for value in anagram_map.values():\n            result.extend(value)\n        return result",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "sorting_searching/anagrams",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "from collections import OrderedDict\n\n\nclass Anagram(object):\n\n    def group_anagrams(self, items):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestAnagrams(unittest.TestCase):\n\n    def test_group_anagrams(self):\n        anagram = Anagram()\n        self.assertRaises(TypeError, anagram.group_anagrams, None)\n        data = ['ram', 'act', 'arm', 'bat', 'cat', 'tab']\n        expected = ['ram', 'arm', 'act', 'cat', 'bat', 'tab']\n        self.assertEqual(anagram.group_anagrams(data), expected)\n\n        print('Success: test_group_anagrams')\n\n\ndef main():\n    test = TestAnagrams()\n    test.test_group_anagrams()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Sort an array of strings so all anagrams are next to each other."
+}

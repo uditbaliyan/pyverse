@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>Recursive:\n* Fibonacci is as follows: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34...\n* If n = 0 or 1, return n\n* Else return fib(n-1) + fib(n-2)</p>\n<p>Complexity:\n* Time: O(2^n) if recursive or iterative, O(n) if dynamic\n* Space: O(n) if recursive, O(1) if iterative, O(n) if dynamic</p>",
+  "cases_html": "<ul>\n<li>n = 0 -&gt; 0</li>\n<li>n = 1 -&gt; 1</li>\n<li>n = 6 -&gt; 8</li>\n<li>Fib sequence: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34...</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Does the sequence start at 0 or 1?<ul>\n<li>0</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid non-negative ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Are you looking for a recursive or iterative solution?<ul>\n<li>Implement both</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Fibonacci",
+  "order": 4,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "fibonacci",
+  "solution": "class Math(object):\n\n    def fib_iterative(self, n):\n        a = 0\n        b = 1\n        for _ in range(n):\n            a, b = b, a + b\n        return a\n\n    def fib_recursive(self, n):\n        if n == 0 or n == 1:\n            return n\n        else:\n            return self.fib_recursive(n-1) + self.fib_recursive(n-2)\n\n    def fib_dynamic(self, n):\n        cache = {}\n        return self._fib_dynamic(n, cache)\n\n    def _fib_dynamic(self, n, cache):\n        if n == 0 or n == 1:\n            return n\n        if n in cache:\n            return cache[n]\n        cache[n] = self._fib_dynamic(n-1, cache) + self._fib_dynamic(n-2, cache)\n        return cache[n]",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/fibonacci",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Math(object):\n\n    def fib_iterative(self, n):\n        # TODO: Implement me\n        pass\n\n    def fib_recursive(self, n):\n        # TODO: Implement me\n        pass\n\n    def fib_dynamic(self, n):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestFib(unittest.TestCase):\n\n    def test_fib(self, func):\n        result = []\n        expected = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n        for i in range(len(expected)):\n            result.append(func(i))\n        self.assertEqual(result, expected)\n        print('Success: test_fib')\n\n\ndef main():\n    test = TestFib()\n    math = Math()\n    test.test_fib(math.fib_recursive)\n    test.test_fib(math.fib_dynamic)\n    test.test_fib(math.fib_iterative)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement fibonacci recursively, dynamically, and iteratively."
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll use top down dynamic programming with memoization.</p>\n<ul>\n<li>Base case: If the total is 0, return 0</li>\n<li>If the total is already in the memo, return it</li>\n<li>For each coin denomination:<ul>\n<li>If this coin &gt; total, continue</li>\n<li>Recurse, decreasing total by the coin denomination, keeping track of the min return</li>\n</ul>\n</li>\n<li>Set memo[total] to the min value + 1</li>\n<li>Return the memo[total]</li>\n</ul>\n<pre>total: 5\ncoins: [1,2,3]\nmemo key: total value: min ways\nmemo = {\n    1: 1,\n    2: 1,\n    3: 1,\n    4: 2,\n    5: 2\n}\n                              5\n                           1, 2, 3\n                          /\n                         4\n                      1, 2, 3\n                     /\n                    3\n              1,    2,    3\n             /       \\     \\____\n            2         1         0\n         1, 2, 3   1, 2, 3\n        /   |\n       1    0\n    1, 2, 3\n   /\n  0\n</pre>\n\n<p>Complexity:\n* Time: O(t * n), where t is the total and n is the number of coin denominations\n* Space: O(t) for the recursion depth</p>",
+  "cases_html": "<ul>\n<li>coins: None or n: None -&gt; Exception</li>\n<li>coins: [] or n: 0 -&gt; 0</li>\n<li>coins: [1, 2, 3] or [3, 2, 1] -&gt; 2</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Do the coins have to reach exactly n cents?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume we have an infinite number of coins to make n cents?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Do we need to report the combination(s) of coins that represent the minimum?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the coin denominations are given in sorted order?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Coin Change Min",
+  "order": 2,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "coin-change-min",
+  "solution": "import sys\n\n\nclass CoinChanger(object):\n\n    def make_change(self, coins, total):\n        if coins is None or total is None:\n            raise TypeError('coins or total cannot be None')\n        if not coins or total == 0:\n            return 0\n        cache = {}\n        return self._make_change(coins, total, cache)\n\n    def _make_change(self, coins, total, cache):\n        if total == 0:\n            return 0\n        if total in cache:\n            return cache[total]\n        min_ways = sys.maxsize\n        for coin in coins:\n            if total - coin < 0:\n                continue\n            ways = self._make_change(coins, total - coin, cache)\n            if ways < min_ways:\n                min_ways = ways\n        cache[total] = min_ways + 1\n        return cache[total]",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/coin_change_min",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestCoinChange(unittest.TestCase):\n\n    def test_coin_change(self):\n        coin_changer = CoinChanger()\n        self.assertRaises(TypeError, coin_changer.make_change, None, None)\n        self.assertEqual(coin_changer.make_change([], 0), 0)\n        self.assertEqual(coin_changer.make_change([1, 2, 3], 5), 2)\n        self.assertEqual(coin_changer.make_change([3, 2, 1], 5), 2)\n        self.assertEqual(coin_changer.make_change([3, 2, 1], 8), 3)\n        print('Success: test_coin_change')\n\n\ndef main():\n    test = TestCoinChange()\n    test.test_coin_change()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine the minimum number of ways to make n cents, given coins of denominations less than n cents."
+}

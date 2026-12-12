@@ -25,8 +25,9 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 - **What:** a notebook-style learning page per problem, imported from
   [interactive-coding-challenges](https://github.com/donnemartin/interactive-coding-challenges)
   (Apache-2.0). Problem, constraints, test cases, gated algorithm notes, your code
-  cell, the *unchanged* upstream unit test, gated reference solution. First batch:
-  Linked Lists (8) and Stacks & Queues (7).
+  cell, the *unchanged* upstream unit test, gated reference solution. All 9 ICC
+  chapters: 110 challenges (`new_int` is skipped: it needs `bitstring`, which the
+  worker cannot assume; the importer skips anything with a non-stdlib import).
 - **Why not Practice problems:** most ICC problems are classes / data structures,
   which the Practice grader (`fn(args) == expected`) cannot express. The notebook
   contract needs no grader change: `PyverseRuntime.notebook([shim, helper, code,
@@ -40,9 +41,15 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
   reference solution must pass its unit test and the starter must fail it.
 - **Progress** is `localStorage` (`pv-notebook:<chapter>/<slug>`), not the Practice
   IndexedDB store (that one is keyed by problem slug and feeds the Practice stats).
-- **Not done:** nav link (nav lives in three places, see below), Practice-home
-  card, the other 7 ICC chapters, per-case feedback (a failed assert aborts the
-  test method), unify progress with `PyverseProgress`.
+- **Where it lives:** inside the Practice section (`/notebooks` shares Practice's
+  tone and keeps the Practice nav item current, `home/context_processors.py`).
+  Practice home gets a secondary strip, deliberately *not* a third door (a test
+  pins exactly two). No separate nav item: nav items are CMS data.
+- **Upstream fixes at import:** two skeletons did not compile (`matrix_mult`,
+  `bst_min`), repaired by `_repair_starter`; function-style skeletons
+  (`compress_alt`, `coin_change_ways`) are supported.
+- **Not done:** per-case feedback (a failed assert aborts the test method), unify
+  progress with `PyverseProgress`, difficulty/tags for these challenges.
 
 ### 2026-12-09 — Practice: one door, one kind per screen
 

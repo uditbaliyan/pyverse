@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We can use bit manipulation to determine if a number is a power of two.  </p>\n<p>For a number to be a power of two, there must only be one bit that is a <code>1</code>.  </p>\n<p>We can use the following bit manipulation trick to determine this:</p>\n<p><code>n &amp; (n - 1)</code></p>\n<p>Here's an example why:</p>\n<pre>0000 1000 = n\n0000 0001 = 1\n0000 0111 = n-1\n\n0000 1000 = n\n0000 0111 = n-1\n0000 0000 = n &amp; n-1, result = 0\n</pre>\n\n<p>Complexity:\n* Time: O(1)\n* Space: O(1)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; TypeError</li>\n<li>0 -&gt; False</li>\n<li>1 -&gt; True</li>\n<li>2 -&gt; True</li>\n<li>15 -&gt; False</li>\n<li>16 -&gt; True</li>\n</ul>",
+  "chapter": "math-probability",
+  "chapter_title": "Math & Probability",
+  "constraints_html": "<ul>\n<li>Is the input number an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Is the output a boolean?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Power Two",
+  "order": 5,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "power-two",
+  "solution": "class Solution(object):\n\n    def is_power_of_two(self, n):\n        if n is None:\n            raise TypeError('n cannot be None')\n        if n <= 0:\n            return False\n        return (n & (n - 1)) == 0",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "math_probability/power_two",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def is_power_of_two(self, val):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_is_power_of_two(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.is_power_of_two, None)\n        self.assertEqual(solution.is_power_of_two(0), False)\n        self.assertEqual(solution.is_power_of_two(1), True)\n        self.assertEqual(solution.is_power_of_two(2), True)\n        self.assertEqual(solution.is_power_of_two(15), False)\n        self.assertEqual(solution.is_power_of_two(16), True)\n        print('Success: test_is_power_of_two')\n\n\ndef main():\n    test = TestSolution()\n    test.test_is_power_of_two()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine if a number is a power of two."
+}

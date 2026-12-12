@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<pre>* Isolate the odd bits with a mask:\n    0000 1001 1111 0110  num\n    1010 1010 1010 1010  mask\n    --------------------------------\n    0000 1000 1010 0010  num &amp; mask\n\n* Shift the odd bits right:\n    0000 0100 0101 0001  odd\n\n* Isolate the even bits with a mask:\n    0000 1001 1111 0110  num\n    0101 0101 0101 0101  mask\n    --------------------------------\n    0000 0001 0101 0100  num &amp; mask\n\n* Shift the even bits left:\n    0000 0010 1010 1000  even\n\n* Return even | odd\n    0000 0100 0101 0001  odd\n    0000 0010 1010 1000  even\n    --------------------------------\n    0000 0110 1111 1001  odd | even\n</pre>\n\n<p>Complexity:\n* Time: O(b), where b is the number of bits\n* Space: O(b), where b is the number of bits</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>0 -&gt; 0</li>\n<li>-1 -&gt; -1</li>\n<li>General case</li>\n</ul>\n<pre>    input  = 1001 1111 0110\n    result = 0110 1111 1001\n<pre></pre></pre>",
+  "chapter": "bit-manipulation",
+  "chapter_title": "Bit Manipulation",
+  "constraints_html": "<ul>\n<li>Can we assume the input is always a positive int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume we're working with 32 bits?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the output an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid (not None)?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Pairwise Swap",
+  "order": 7,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "pairwise-swap",
+  "solution": "class Bits(object):\n\n    def pairwise_swap(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num == 0 or num == 1:\n            return num\n        odd = (num & int('1010101010101010', base=2)) >> 1\n        even = (num & int('0101010101010101', base=2)) << 1\n        return odd | even",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "bit_manipulation/pairwise_swap",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Bits(object):\n\n    def pairwise_swap(self, num):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestBits(unittest.TestCase):\n\n    def test_pairwise_swap(self):\n        bits = Bits()\n        self.assertEqual(bits.pairwise_swap(0), 0)\n        self.assertEqual(bits.pairwise_swap(1), 1)\n        num = int('0000100111110110', base=2)\n        expected = int('0000011011111001', base=2)\n        self.assertEqual(bits.pairwise_swap(num), expected)\n        self.assertRaises(TypeError, bits.pairwise_swap, None)\n        \n        print('Success: test_pairwise_swap')\n\n\ndef main():\n    test = TestBits()\n    test.test_pairwise_swap()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Swap the odd and even bits of a positive integer with as few operations as possible."
+}

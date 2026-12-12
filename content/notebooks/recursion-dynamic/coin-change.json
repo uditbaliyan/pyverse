@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll use a bottom-up dynamic programming approach.</p>\n<pre>The rows (i) represent the coin values.\nThe columns (j) represent the totals.\n\n  -------------------------\n  | 0 | 1 | 2 | 3 | 4 | 5 |\n  -------------------------\n0 | 1 | 0 | 0 | 0 | 0 | 0 |\n1 | 1 | 1 | 1 | 1 | 1 | 1 |\n2 | 1 | 1 | 2 | 2 | 3 | 3 |\n3 | 1 | 1 | 2 | 3 | 4 | 5 |\n  -------------------------\n\nNumber of ways to get total n with coin[n] equals:\n* Number of ways to get total n with coin[n - 1] plus\n* Number of ways to get total n - coin[n]\n\nif j == 0:\n    T[i][j] = 1\nif row == 0:\n    T[i][j] = 0\nif coins[i] &gt;= j\n    T[i][j] = T[i - 1][j] + T[i][j - coins[i]]\nelse:\n    T[i][j] = T[i - 1][j]\n\nThe answer will be in the bottom right corner of the matrix.\n</pre>\n\n<p>Complexity:\n* Time: O(i * j)\n* Space: O(i * j)</p>",
+  "cases_html": "<ul>\n<li>coins: None or n: None -&gt; Exception</li>\n<li>coins: [] or n: 0 -&gt; 0</li>\n<li>coins: [1, 2, 3], n: 5 -&gt; 5</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Do the coins have to reach exactly n cents?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume we have an infinite number of coins to make n cents?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Do we need to report the combination(s) of coins that represent the minimum?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the coin denominations are given in sorted order?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Coin Change",
+  "order": 1,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "coin-change",
+  "solution": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        if coins is None or total is None:\n            return None\n        if not coins or total == 0:\n            return 0\n        coins = [0] + coins\n        num_rows = len(coins)\n        num_cols = total + 1\n        T = [[None] * num_cols for _ in range(num_rows)]\n        for i in range(num_rows):\n            for j in range(num_cols):\n                if i == 0:\n                    T[i][j] = 0\n                    continue\n                if j == 0:\n                    T[i][j] = 1\n                    continue\n                if coins[i] <= j:\n                    T[i][j] = T[i - 1][j] + T[i][j - coins[i]]\n                else:\n                    T[i][j] = T[i - 1][j]\n        return T[num_rows - 1][num_cols - 1]",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/coin_change",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        # TODO: Implement me\n        return n",
+  "test": "import unittest\n\n\nclass Challenge(unittest.TestCase):\n\n    def test_coin_change(self):\n        coin_changer = CoinChanger()\n        self.assertEqual(coin_changer.make_change([1, 2], 0), 0)\n        self.assertEqual(coin_changer.make_change([1, 2, 3], 5), 5)\n        self.assertEqual(coin_changer.make_change([1, 5, 25, 50], 10), 3)\n        print('Success: test_coin_change')\n\n\ndef main():\n    test = Challenge()\n    test.test_coin_change()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine the total number of unique ways to make n cents, given coins of denominations less than n cents."
+}

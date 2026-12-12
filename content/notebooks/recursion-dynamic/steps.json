@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>To get to step n, we will need to have gone:</p>\n<ul>\n<li>One step from n-1</li>\n<li>Two steps from n-2</li>\n<li>Three steps from n-3</li>\n</ul>\n<p>If we go the one step route above, we'll be at n-1 before taking the last step.  To get to step n-1, we will need to have gone:</p>\n<ul>\n<li>One step from n-1-1</li>\n<li>Two steps from n-1-2</li>\n<li>Three steps from n-1-2</li>\n</ul>\n<p>Continue this process until we reach the start.</p>\n<p>Base case:</p>\n<ul>\n<li>If n &lt; 0: return 0</li>\n<li>If n == 0: return 1</li>\n</ul>\n<p>Note, if we had chosen n == 0 to return 0 instead, we would need to add additional base cases.  Otherwise we'd be adding multiple 0's once we hit the base cases and not get any result &gt; 0.</p>\n<p>Recursive case:</p>\n<p>We'll memoize the solution to improve performance.</p>\n<ul>\n<li>Use the memo if we've already processed the current step.</li>\n<li>Update the memo by adding the recursive calls to step(n-1), step(n-2), step(n-3)</li>\n</ul>\n<p>Complexity:\n* Time: O(n), if using memoization\n* Space: O(n), where n is the recursion depth</p>\n<p>Note: The number of ways will quickly overflow the bounds of an integer.</p>",
+  "cases_html": "<ul>\n<li>None or negative input -&gt; Exception</li>\n<li>n == 0 -&gt; 1</li>\n<li>n == 1 -&gt; 1</li>\n<li>n == 2 -&gt; 2</li>\n<li>n == 3 -&gt; 4</li>\n<li>n == 4 -&gt; 7</li>\n<li>n == 10 -&gt; 274</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>If n == 0, what should the result be?<ul>\n<li>Go with 1, but discuss different approaches</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Steps",
+  "order": 19,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "steps",
+  "solution": "class Steps(object):\n\n    def count_ways(self, num_steps):\n        if num_steps is None or num_steps < 0:\n            raise TypeError('num_steps cannot be None or negative')\n        cache = {}\n        return self._count_ways(num_steps, cache)\n\n    def _count_ways(self, num_steps, cache):\n        if num_steps < 0:\n            return 0\n        if num_steps == 0:\n            return 1\n        if num_steps in cache:\n            return cache[num_steps]\n        cache[num_steps] = (self._count_ways(num_steps-1, cache) +\n                            self._count_ways(num_steps-2, cache) +\n                            self._count_ways(num_steps-3, cache))\n        return cache[num_steps]",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/steps",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Steps(object):\n\n    def count_ways(self, num_steps):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSteps(unittest.TestCase):\n\n    def test_steps(self):\n        steps = Steps()\n        self.assertRaises(TypeError, steps.count_ways, None)\n        self.assertRaises(TypeError, steps.count_ways, -1)\n        self.assertEqual(steps.count_ways(0), 1)\n        self.assertEqual(steps.count_ways(1), 1)\n        self.assertEqual(steps.count_ways(2), 2)\n        self.assertEqual(steps.count_ways(3), 4)\n        self.assertEqual(steps.count_ways(4), 7)\n        self.assertEqual(steps.count_ways(10), 274)\n        print('Success: test_steps')\n\n\ndef main():\n    test = TestSteps()\n    test.test_steps()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "You are running up n steps.  If you can take a single, double, or triple step, how many possible ways are there to run up to the nth step?"
+}

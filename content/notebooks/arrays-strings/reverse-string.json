@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>Since Python strings are immutable, we'll use a list of chars instead to exercise in-place string manipulation as you would get with a C string.</p>\n<ul>\n<li>Iterate len(string)/2 times, starting with i = 0:<ul>\n<li>Swap char with index (i) and char with index (len(string) - 1 - i)</li>\n<li>Increment i</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: O(1)</p>\n<p>Note:\n* You could use a byte array instead of a list to do in-place string operations</p>\n<h2>C Algorithm</h2>\n<p>This is a classic problem in C/C++</p>\n<p>We'll want to keep two pointers:\n* i is a pointer to the first char\n* j is a pointer to the last char</p>\n<p>To get a pointer to the last char, we need to loop through all characters, take note of null terminator.</p>\n<ul>\n<li>while i &lt; j<ul>\n<li>swap i and j</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: In-place</p>\n<p>Note:\n* Instead of using i, you can use str instead, although this might not be as intuitive.</p>",
+  "cases_html": "<ul>\n<li>None -&gt; None</li>\n<li>[''] -&gt; ['']</li>\n<li>['f', 'o', 'o', ' ', 'b', 'a', 'r'] -&gt; ['r', 'a', 'b', ' ', 'o', 'o', 'f']</li>\n</ul>",
+  "chapter": "arrays-strings",
+  "chapter_title": "Arrays & Strings",
+  "constraints_html": "<ul>\n<li>Can we assume the string is ASCII?<ul>\n<li>Yes</li>\n<li>Note: Unicode strings could require special handling depending on your language</li>\n</ul>\n</li>\n<li>Since we need to do this in-place, it seems we cannot use the slice operator or the reversed function?<ul>\n<li>Correct</li>\n</ul>\n</li>\n<li>Since Python string are immutable, can we use a list of characters instead?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Reverse String",
+  "order": 7,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "reverse-string",
+  "solution": "from __future__ import division\n\n\nclass ReverseString(object):\n\n    def reverse(self, chars):\n        if chars:\n            size = len(chars)\n            for i in range(size // 2):\n                chars[i], chars[size - 1 - i] = \\\n                    chars[size - 1 - i], chars[i]\n        return chars\n\nclass ReverseStringAlt(object):\n\n    def reverse_string_alt(string):\n        if string:\n            return string[::-1]\n        return string\n\n    def reverse_string_alt2(string):\n        if string:\n            return ''.join(reversed(string))\n        return string",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "arrays_strings/reverse_string",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class ReverseString(object):\n\n    def reverse(self, chars):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestReverse(unittest.TestCase):\n\n    def test_reverse(self, func):\n        self.assertEqual(func(None), None)\n        self.assertEqual(func(['']), [''])\n        self.assertEqual(func(\n            ['f', 'o', 'o', ' ', 'b', 'a', 'r']),\n            ['r', 'a', 'b', ' ', 'o', 'o', 'f'])\n        print('Success: test_reverse')\n\n    def test_reverse_inplace(self, func):\n        target_list = ['f', 'o', 'o', ' ', 'b', 'a', 'r']\n        func(target_list)\n        self.assertEqual(target_list, ['r', 'a', 'b', ' ', 'o', 'o', 'f'])\n        print('Success: test_reverse_inplace')\n\n\ndef main():\n    test = TestReverse()\n    reverse_string = ReverseString()\n    test.test_reverse(reverse_string.reverse)\n    test.test_reverse_inplace(reverse_string.reverse)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement a function to reverse a string (a list of characters), in-place."
+}

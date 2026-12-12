@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>This is somewhat of a one-trick puzzle, where the only way you can lose if you take the first stone while playing optimally is if the number of remaining stones is divisible by 4.</p>\n<p>Complexity:\n* Time: O(1)\n* Space: O(1)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; TypeError</li>\n<li>1, 2, or 3 -&gt; True</li>\n<li>4 -&gt; False</li>\n<li>7 -&gt; True</li>\n<li>40 -&gt; False</li>\n</ul>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Is the input an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the output a boolean?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Nim",
+  "order": 13,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "nim",
+  "solution": "class Solution(object):\n\n    def can_win_nim(self, num_stones_left):\n        return num_stones_left % 4 != 0",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/nim",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def can_win_nim(self, num_stones_left):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_can_win_nim(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.can_win_nim, None)\n        self.assertEqual(solution.can_win_nim(1), True)\n        self.assertEqual(solution.can_win_nim(2), True)\n        self.assertEqual(solution.can_win_nim(3), True)\n        self.assertEqual(solution.can_win_nim(4), False)\n        self.assertEqual(solution.can_win_nim(7), True)\n        self.assertEqual(solution.can_win_nim(40), False)\n        print('Success: test_can_win_nim')\n\n\ndef main():\n    test = TestSolution()\n    test.test_can_win_nim()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine whether you can win the Nim game given the remaining stones."
+}

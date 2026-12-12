@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Create three stacks to represent each tower</li>\n<li>def hanoi(n, src, dest, buffer):<ul>\n<li>If 0 disks return</li>\n<li>hanoi(n-1, src, buffer, dest)</li>\n<li>Move remaining element from src to dest</li>\n<li>hanoi(n-1, buffer, dest, src)</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(2^n)\n* Space: O(m) where m is the number of recursion levels</p>",
+  "cases_html": "<ul>\n<li>None tower(s) -&gt; Exception</li>\n<li>0 disks -&gt; None</li>\n<li>1 disk</li>\n<li>2 or more disks</li>\n</ul>",
+  "chapter": "recursion-dynamic",
+  "chapter_title": "Recursion & Dynamic Programming",
+  "constraints_html": "<ul>\n<li>Can we assume we already have a stack class that can be used for this problem?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Hanoi",
+  "order": 6,
+  "prelude": "class Node(object):\n\n    def __init__(self, data, next=None):\n        self.data = data\n        self.next = next\n\n\nclass Stack(object):\n\n    def __init__(self, top=None):\n        self.top = top\n\n    def push(self, data):\n        self.top = Node(data, self.top)\n\n    def pop(self):\n        if self.top is None:\n            return None\n        data = self.top.data\n        self.top = self.top.next\n        return data\n\n    def peek(self):\n        return self.top.data if self.top is not None else None\n\n    def is_empty(self):\n        return self.peek() is None\n",
+  "slug": "hanoi",
+  "solution": "class Hanoi(object):\n\n    def move_disks(self, num_disks, src, dest, buff):\n        if src is None or dest is None or buff is None:\n            raise TypeError('Cannot have a None input')\n        self._move_disks(num_disks, src, dest, buff)\n\n    def _move_disks(self, num_disks, src, dest, buff):\n        if num_disks == 0:\n            return\n        self.move_disks(num_disks - 1, src, buff, dest)\n        dest.push(src.pop())\n        self.move_disks(num_disks - 1, buff, dest, src)",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "recursion_dynamic/hanoi",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Hanoi(object):\n\n    def move_disks(self, num_disks, src, dest, buff):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestHanoi(unittest.TestCase):\n\n    def test_hanoi(self):\n        hanoi = Hanoi()\n        num_disks = 3\n        src = Stack()\n        buff = Stack()\n        dest = Stack()\n\n        print('Test: None towers')\n        self.assertRaises(TypeError, hanoi.move_disks, num_disks, None, None, None)\n\n        print('Test: 0 disks')\n        hanoi.move_disks(num_disks, src, dest, buff)\n        self.assertEqual(dest.pop(), None)\n\n        print('Test: 1 disk')\n        src.push(5)\n        hanoi.move_disks(num_disks, src, dest, buff)\n        self.assertEqual(dest.pop(), 5)\n\n        print('Test: 2 or more disks')\n        for disk_index in range(num_disks, -1, -1):\n            src.push(disk_index)\n        hanoi.move_disks(num_disks, src, dest, buff)\n        for disk_index in range(0, num_disks):\n            self.assertEqual(dest.pop(), disk_index)\n\n        print('Success: test_hanoi')\n\n\ndef main():\n    test = TestHanoi()\n    test.test_hanoi()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement the Towers of Hanoi with 3 towers and N disks."
+}

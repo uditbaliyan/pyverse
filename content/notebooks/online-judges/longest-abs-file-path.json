@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll use a dictionary <code>path_len</code> to keep track of the current character length (values) at each depth (keys).  Depth 0 will have a length of 0.</p>\n<p>Initialize <code>max_len</code> to 0.</p>\n<p>Split the input based on the newline character.  Iterate on each resulting line:</p>\n<ul>\n<li>Extract the <code>name</code> by excluding the tab characters</li>\n<li>Calculate the depth length by taking into account the tab characters</li>\n<li>If we are dealing with a file path (there is a '.' in <code>name</code>)<ul>\n<li>Calculate <code>path_len[depth] + len(name)</code> and update <code>max_len</code> if needed</li>\n</ul>\n</li>\n<li>Else, update <code>path_len[depth + 1] = path_len[depth] + len(name) + 1</code><ul>\n<li>We add <code>+ 1</code> because each depth is separated by the '/' character</li>\n</ul>\n</li>\n<li>Return <code>max_len</code></li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; TypeError</li>\n<li>'' -&gt; 0</li>\n<li>'dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\t\\tsubsubdir1\\n\\tsubdir2\\n\\t\\tsubsubdir2\\n\\t\\t\\tfile2.ext' -&gt; 32</li>\n</ul>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Is the input a string?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the input is valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Will there always be a file in the input?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the output an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Longest Abs File Path",
+  "order": 5,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "longest-abs-file-path",
+  "solution": "class Solution(object):\n\n    def length_longest_path(self, file_system):\n        if file_system is None:\n            raise TypeError('file_system cannot be None')\n        max_len = 0\n        path_len = {0: 0}\n        for line in file_system.splitlines():\n            name = line.lstrip('\\t')\n            depth = len(line) - len(name)\n            if '.' in name:\n                max_len = max(max_len, path_len[depth] + len(name))\n            else:\n                path_len[depth + 1] = path_len[depth] + len(name) + 1\n        return max_len",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/longest_abs_file_path",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def length_longest_path(self, file_system):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_length_longest_path(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.length_longest_path, None)\n        self.assertEqual(solution.length_longest_path(''), 0)\n        file_system = 'dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\t\\tsubsubdir1\\n\\tsubdir2\\n\\t\\tsubsubdir2\\n\\t\\t\\tfile2.ext'\n        expected = 32\n        self.assertEqual(solution.length_longest_path(file_system), expected)\n        print('Success: test_length_longest_path')\n\n\ndef main():\n    test = TestSolution()\n    test.test_length_longest_path()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Find the longest absolute file path."
+}

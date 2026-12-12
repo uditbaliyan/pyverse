@@ -7,6 +7,8 @@ from http import HTTPStatus
 
 import pytest
 
+from pyverse.home.context_processors import _is_active
+from pyverse.home.context_processors import section_tone
 from pyverse.notebooks import data
 from pyverse.seo import SITEMAPS
 
@@ -90,3 +92,15 @@ def test_unknown_challenge_is_404(client):
         client.get("/notebooks/linked-lists/nope/").status_code == HTTPStatus.NOT_FOUND
     )
     assert client.get("/notebooks/nope/stack/").status_code == HTTPStatus.NOT_FOUND
+
+
+def test_notebooks_belong_to_the_practice_section():
+    assert section_tone("/notebooks/linked-lists/stack/") == section_tone("/practice/")
+    assert _is_active("/notebooks/", "/practice/")
+    assert _is_active("/notebooks/stacks-queues/stack-min/", "/practice/")
+    assert not _is_active("/playground/", "/practice/")
+
+
+@pytest.mark.django_db
+def test_practice_home_links_to_the_notebooks(client):
+    assert 'href="/notebooks/"' in client.get("/practice/").content.decode()

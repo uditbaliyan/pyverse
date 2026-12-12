@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Sort the inputs</li>\n<li>We'll keep an index to the current greed factor</li>\n<li>For each cookie<ul>\n<li>Assign it to a child if its size &gt;= the child's greed factor<ul>\n<li>Increment result counter</li>\n<li>Increment the index to the greed factor<ul>\n<li>Careful of this index going out of bounds</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Return the result counter</li>\n</ul>\n<p>Complexity:\n* Time: O(n log n) for the sort\n* Space: O(1), assuming the sort is in-place</p>",
+  "cases_html": "<pre>* None input -&gt; TypeError\n[1, 2, 3], [1, 1] -&gt; 1\n[1, 2], [1, 2, 3] -&gt; 2\n[7, 8, 9, 10], [5, 6, 7, 8] -&gt; 2\n</pre>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Are the inputs two list(int), one for greed factor and the other for cookie size?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Are the inputs are sorted increasing order?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we change inputs themselves, or do we need to make a copy?<ul>\n<li>You can change them</li>\n</ul>\n</li>\n<li>Is the output an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the greed factor always &gt;= 1?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No, check for None</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Assign Cookies",
+  "order": 1,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "assign-cookies",
+  "solution": "class Solution(object):\n\n    def find_content_children(self, greed_indices, cookie_sizes):\n        if greed_indices is None or cookie_sizes is None:\n            raise TypeError('greed_indices or cookie_sizes cannot be None')\n        if not greed_indices or not cookie_sizes:\n            return 0\n        greed_indices.sort()\n        cookie_sizes.sort()\n        greed_index = 0\n        num_children = 0\n        for size in cookie_sizes:\n            if greed_index >= len(greed_indices):\n                break\n            if size >= greed_indices[greed_index]:\n                num_children += 1\n                greed_index += 1\n        return num_children",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/assign_cookies",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def find_content_children(self, g, s):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestAssignCookie(unittest.TestCase):\n\n    def test_assign_cookie(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.find_content_children, None, None)\n        self.assertEqual(solution.find_content_children([1, 2, 3], \n                                                    [1, 1]), 1)\n        self.assertEqual(solution.find_content_children([1, 2], \n                                                    [1, 2, 3]), 2)\n        self.assertEqual(solution.find_content_children([7, 8, 9, 10], \n                                                    [5, 6, 7, 8]), 2)\n        print('Success: test_find_content_children')\n\n\ndef main():\n    test = TestAssignCookie()\n    test.test_assign_cookie()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Assign Cookies."
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>Sample input: [1, 220, 122, 112]</p>\n<ul>\n<li>We'll evaluate each digit starting with the ones position<ul>\n<li>[<strong>1</strong>, 22<strong>0</strong>, 12<strong>2</strong>, 11<strong>2</strong>]<ul>\n<li>Bucket 0: 220</li>\n<li>Bucket 1: 1</li>\n<li>Bucket 2: 122, 112</li>\n<li>Result: [220, 1, 122, 112]</li>\n</ul>\n</li>\n<li>[2<strong>2</strong>0, 1, 1<strong>2</strong>2, 1<strong>1</strong>2]<ul>\n<li>Bucket 0: 1</li>\n<li>Bucket 1: 112</li>\n<li>Bucket 2: 220, 122</li>\n<li>Result: [1, 112, 220, 122]</li>\n</ul>\n</li>\n<li>[1, <strong>1</strong>12, <strong>2</strong>20, <strong>1</strong>22]<ul>\n<li>Bucket 0: 1</li>\n<li>Bucket 1: 112, 122</li>\n<li>Bucket 2: 220</li>\n<li>Result: [1, 112, 122, 220]</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p>Bucketing example: 123</p>\n<ul>\n<li>Ones<ul>\n<li>12<strong>3</strong> // 10^0 = 123</li>\n<li>123 % 10 = 3</li>\n</ul>\n</li>\n<li>Tens<ul>\n<li>1<strong>2</strong>3 // 10^1 = 12</li>\n<li>12 % 10 = 2</li>\n</ul>\n</li>\n<li>Hundreds<ul>\n<li><strong>1</strong>23 // 10^2 = 1</li>\n<li>1 % 10 = 1</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(k*n), where n is the number of items and k is the number of digits in the largest item\n* Space: O(k+n)</p>\n<p>Misc:\n* Not in-place\n* Most implementations are stable</p>\n<p>If k (the number of digits) is less than log(n), radix sort can be faster than algorithms such as quicksort.</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>[] -&gt; []</li>\n<li>[128, 256, 164, 8, 2, 148, 212, 242, 244] -&gt; [2, 8, 128, 148, 164, 212, 242, 244, 256]</li>\n</ul>",
+  "chapter": "sorting-searching",
+  "chapter_title": "Sorting & Searching",
+  "constraints_html": "<ul>\n<li>Is the input a list?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>Check for None in place of an array</li>\n<li>Assume array elements are ints</li>\n</ul>\n</li>\n<li>Do we know the max digits to handle?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Are the digits base 10?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Radix Sort",
+  "order": 7,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "radix-sort",
+  "solution": "class RadixSort(object):\n\n    def sort(self, array, base=10):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if not array:\n            return []\n        max_element = max(array)\n        max_digits = len(str(abs(max_element)))\n        curr_array = array\n        for digit in range(max_digits):\n            buckets = [[] for _ in range(base)]\n            for item in curr_array:\n                buckets[(item//(base**digit))%base].append(item)\n            curr_array = []\n            for bucket in buckets:\n                curr_array.extend(bucket)\n        return curr_array",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "sorting_searching/radix_sort",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class RadixSort(object):\n\n    def sort(self, array, base=10):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestRadixSort(unittest.TestCase):\n\n    def test_sort(self):\n        radix_sort = RadixSort()\n        self.assertRaises(TypeError, radix_sort.sort, None)\n        self.assertEqual(radix_sort.sort([]), [])\n        array = [128, 256, 164, 8, 2, 148, 212, 242, 244]\n        expected = [2, 8, 128, 148, 164, 212, 242, 244, 256]\n        self.assertEqual(radix_sort.sort(array), expected)\n        print('Success: test_sort')\n\n\ndef main():\n    test = TestRadixSort()\n    test.test_sort()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement radix sort."
+}

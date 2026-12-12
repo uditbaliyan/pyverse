@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<pre>\nFind 60 (val = 60)\n\n 20  40  63   80\n 30  50  80   90\n 40  60  100 110\n 50  65  105 150\n\n* If the start of a col &gt; val, look left\n* If the end of a col &lt; val, look right\n* If the start of row &gt; val, look up\n* If the end of a row &lt; val, look down\n\nIf we start at the upper right corner, we just need to use these cases:\n\n* If the start of a col &gt; val, look left\n* If the end of a row &lt; val, look down\n\n</pre>\n\n<p>Complexity:\n* Time: O(n + m), where n and m are the matrix dimensions\n* Space: O(1)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>General case<ul>\n<li>Item found -&gt; (row, col)</li>\n<li>Item not found -&gt; None</li>\n</ul>\n</li>\n</ul>",
+  "chapter": "sorting-searching",
+  "chapter_title": "Sorting & Searching",
+  "constraints_html": "<ul>\n<li>Are items in each row sorted?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Are items in each column sorted?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the sorting in ascending or descending order?<ul>\n<li>Ascending</li>\n</ul>\n</li>\n<li>Is the matrix a rectangle?  Not jagged?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the matrix square?<ul>\n<li>Not necessarily</li>\n</ul>\n</li>\n<li>Is the output a tuple (row, col)?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the item you are searching for always in the matrix?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Search Sorted Matrix",
+  "order": 9,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "search-sorted-matrix",
+  "solution": "class SortedMatrix(object):\n\n    def find_val(self, matrix, val):\n        if matrix is None or val is None:\n            raise TypeError('matrix and val cannot be None')\n        row = 0\n        col = len(matrix[0]) - 1\n        while row < len(matrix) and col >= 0:\n            if matrix[row][col] == val:\n                return (row, col)\n            elif matrix[row][col] > val:\n                col -= 1\n            else:\n                row += 1\n        return None",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "sorting_searching/search_sorted_matrix",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class SortedMatrix(object):\n\n    def find_val(self, matrix, val):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSortedMatrix(unittest.TestCase):\n\n    def test_find_val(self):\n        matrix = [[20, 40, 63, 80],\n                  [30, 50, 80, 90],\n                  [40, 60, 110, 110],\n                  [50, 65, 105, 150]]\n        sorted_matrix = SortedMatrix()\n        self.assertRaises(TypeError, sorted_matrix.find_val, None, None)\n        self.assertEqual(sorted_matrix.find_val(matrix, 1000), None)\n        self.assertEqual(sorted_matrix.find_val(matrix, 60), (2, 1))\n        print('Success: test_find_val')\n\n\ndef main():\n    test = TestSortedMatrix()\n    test.test_find_val()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Search a sorted matrix for an item."
+}

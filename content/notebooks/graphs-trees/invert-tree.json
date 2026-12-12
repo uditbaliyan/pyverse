@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Base case<ul>\n<li>If the root is None, return</li>\n</ul>\n</li>\n<li>Recursive case<ul>\n<li>Recurse on the left node</li>\n<li>Recurse on the right node</li>\n<li>Swap left and right</li>\n</ul>\n</li>\n<li>Return the node</li>\n</ul>\n<p>Complexity:\n* Time: O(n)\n* Space: O(h), where h is the height, for the recursion depth</p>",
+  "cases_html": "<pre>Input:\n     5\n   /   \\\n  2     7\n / \\   / \\\n1   3 6   9\n\nOutput:\n     5\n   /   \\\n  7     2\n / \\   / \\\n9   6 3   1\n</pre>",
+  "chapter": "graphs-trees",
+  "chapter_title": "Trees & Graphs",
+  "constraints_html": "<ul>\n<li>What does it mean to invert a binary tree?<ul>\n<li>Swap all left and right node pairs</li>\n</ul>\n</li>\n<li>Can we assume we already have a Node class?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Invert Tree",
+  "order": 14,
+  "prelude": "class Node(object):\n\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n        self.parent = None\n\n    def __repr__(self):\n        return str(self.data)\n\n\nclass Bst(object):\n\n    def __init__(self, root=None):\n        self.root = root\n\n    def insert(self, data):\n        if data is None:\n            raise TypeError('data cannot be None')\n        if self.root is None:\n            self.root = Node(data)\n            return self.root\n        else:\n            return self._insert(self.root, data)\n\n    def _insert(self, node, data):\n        if node is None:\n            return Node(data)\n        if data <= node.data:\n            if node.left is None:\n                node.left = self._insert(node.left, data)\n                node.left.parent = node\n                return node.left\n            else:\n                return self._insert(node.left, data)\n        else:\n            if node.right is None:\n                node.right = self._insert(node.right, data)\n                node.right.parent = node\n                return node.right\n            else:\n                return self._insert(node.right, data)\n",
+  "slug": "invert-tree",
+  "solution": "class InverseBst(Bst):\n\n    def invert_tree(self):\n        if self.root is None:\n            raise TypeError('root cannot be None')\n        return self._invert_tree(self.root)\n\n    def _invert_tree(self, root):\n        if root is None:\n            return\n        self._invert_tree(root.left)\n        self._invert_tree(root.right)\n        root.left, root.right = root.right, root.left\n        return root",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "graphs_trees/invert_tree",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class InverseBst(Bst):\n\n    def invert_tree(self):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestInvertTree(unittest.TestCase):\n\n    def test_invert_tree(self):\n        root = Node(5)\n        bst = InverseBst(root)\n        node2 = bst.insert(2)\n        node3 = bst.insert(3)\n        node1 = bst.insert(1)\n        node7 = bst.insert(7)\n        node6 = bst.insert(6)\n        node9 = bst.insert(9)\n        result = bst.invert_tree()\n        self.assertEqual(result, root)\n        self.assertEqual(result.left, node7)\n        self.assertEqual(result.right, node2)\n        self.assertEqual(result.left.left, node9)\n        self.assertEqual(result.left.right, node6)\n        self.assertEqual(result.right.left, node3)\n        self.assertEqual(result.right.right, node1)\n        print('Success: test_invert_tree')\n\n\ndef main():\n    test = TestInvertTree()\n    test.test_invert_tree()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Invert a binary tree."
+}

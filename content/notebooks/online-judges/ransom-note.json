@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Build a dictionary of the magazine characters and counts.</li>\n<li>Loop through each letter in the ransom note and see if there are enough letters in the magazine's dictionary.</li>\n<li>Note: You could make this more efficient by not scanning the entire magazine all at once, but instead scan just in time as you run out of letters in the dictionary.</li>\n</ul>\n<p>Complexity:\n* Time: O(n+m), where n is the length of the ransom note and m is the length of the magazine\n* Space: O(n+m)</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>'', '' -&gt; Exception</li>\n<li>'a', 'b' -&gt; False</li>\n<li>'aa', 'ab' -&gt; False</li>\n<li>'aa', 'aab' -&gt; True</li>\n</ul>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Is this case sensitive?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume we're working with ASCII characters?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we scan the entire magazine, or should we scan only when necessary?<ul>\n<li>You can scan the entire magazine</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Ransom Note",
+  "order": 15,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "ransom-note",
+  "solution": "class Solution(object):\n\n    def match_note_to_magazine(self, ransom_note, magazine):\n        if ransom_note is None or magazine is None:\n            raise TypeError('ransom_note or magazine cannot be None')\n        seen_chars = {}\n        for char in magazine:\n            if char in seen_chars:\n                seen_chars[char] += 1\n            else:\n                seen_chars[char] = 1\n        for char in ransom_note:\n            try:\n                seen_chars[char] -= 1\n            except KeyError:\n                return False\n            if seen_chars[char] < 0:\n                return False\n        return True",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/ransom_note",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def match_note_to_magazine(self, ransom_note, magazine):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestRansomNote(unittest.TestCase):\n\n    def test_ransom_note(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.match_note_to_magazine, None, None)\n        self.assertEqual(solution.match_note_to_magazine('', ''), True)\n        self.assertEqual(solution.match_note_to_magazine('a', 'b'), False)\n        self.assertEqual(solution.match_note_to_magazine('aa', 'ab'), False)\n        self.assertEqual(solution.match_note_to_magazine('aa', 'aab'), True)\n        print('Success: test_ransom_note')\n\n\ndef main():\n    test = TestRansomNote()\n    test.test_ransom_note()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Given a magazine, see if a ransom note could have been written using the letters in the magazine."
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>Wikipedia's animation:\n</p>\n<ul>\n<li>For each value index 1 to n - 1<ul>\n<li>Compare with all elements to the left of the current value to determine new insertion point<ul>\n<li>Hold current value in temp variable</li>\n<li>Shift elements from new insertion point right</li>\n<li>Insert value in temp variable</li>\n<li>Break</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(n^2) average, worst.  O(1) best if input is already sorted\n* Space: O(1) for the iterative solution</p>\n<p>Misc: </p>\n<ul>\n<li>In-place</li>\n<li>Stable</li>\n</ul>\n<p>Insertion sort works well for very small datasets where most of the input is already sorted.</p>",
+  "cases_html": "<ul>\n<li>None -&gt; Exception</li>\n<li>Empty input -&gt; []</li>\n<li>One element -&gt; [element]</li>\n<li>Two or more elements</li>\n</ul>",
+  "chapter": "sorting-searching",
+  "chapter_title": "Sorting & Searching",
+  "constraints_html": "<ul>\n<li>Is a naive solution sufficient?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Are duplicates allowed?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the input is valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Insertion Sort",
+  "order": 2,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "insertion-sort",
+  "solution": "class InsertionSort(object):\n\n    def sort(self, data):\n        if data is None:\n            raise TypeError('data cannot be None')\n        if len(data) < 2:\n            return data\n        for r in range(1, len(data)):\n            for l in range(r):\n                if data[r] < data[l]:\n                    temp = data[r]\n                    data[l+1:r+1] = data[l:r]\n                    data[l] = temp\n        return data",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "sorting_searching/insertion_sort",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class InsertionSort(object):\n\n    def sort(self, data):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestInsertionSort(unittest.TestCase):\n\n    def test_insertion_sort(self):\n        insertion_sort = InsertionSort()\n\n        print('None input')\n        self.assertRaises(TypeError, insertion_sort.sort, None)\n\n        print('Empty input')\n        self.assertEqual(insertion_sort.sort([]), [])\n\n        print('One element')\n        self.assertEqual(insertion_sort.sort([5]), [5])\n\n        print('Two or more elements')\n        data = [5, 1, 7, 2, 6, -3, 5, 7, -1]\n        self.assertEqual(insertion_sort.sort(data), sorted(data))\n\n        print('Success: test_insertion_sort')\n\n\ndef main():\n    test = TestInsertionSort()\n    test.test_insertion_sort()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement insertion sort."
+}

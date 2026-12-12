@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>pos = 0</li>\n<li>Loop through each item in the input<ul>\n<li>If the item != 0, set input[pos] = item<ul>\n<li>pos++</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Fill input[pos:] with zeroes</li>\n</ul>\n<pre> |\n[0, 1, 0, 3, 12]\n ^\n    |\n[0, 1, 0, 3, 12]\n ^\n    |\n[1, 1, 0, 3, 12]\n ^\n       |\n[1, 1, 0, 3, 12]\n    ^\n          |\n[1, 1, 0, 3, 12]\n    ^\n          |\n[1, 3, 0, 3, 12]\n    ^\n              |\n[1, 3, 0, 3, 12]\n       ^\n              |\n[1, 3, 12, 3, 12]\n       ^\n\nFill right with zeroes:\n\n[1, 3, 12, 3, 12]\n           ^\n[1, 3, 12, 0, 12]\n           ^\n[1, 3, 12, 0, 0]\n              ^\n</pre>\n\n<p>Complexity:\n* Time: O(n)\n* Space: O(1)</p>",
+  "cases_html": "<pre>* None -&gt; TypeError\n* [0, 1, 0, 3, 12]\n* [1, 0] -&gt; [1, 0]\n* [0, 1] -&gt; [1, 0]\n* [0] -&gt; [0]\n* [1] -&gt; [1]\n* [1, 1] -&gt; [1, 1]\n</pre>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Is the input an array of ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the output a new array of ints?<ul>\n<li>No, do this in-place</li>\n</ul>\n</li>\n<li>Do we need to maintain ordering of non-zero values?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Move Zeroes",
+  "order": 11,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "move-zeroes",
+  "solution": "class Solution(object):\n\n    def move_zeroes(self, nums):\n        if nums is None:\n            raise TypeError('nums cannot be None')\n        pos = 0\n        for num in nums:\n            if num != 0:\n                nums[pos] = num\n                pos += 1\n        if pos < len(nums):\n            nums[pos:] = [0] * (len(nums) - pos)",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/move_zeroes",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def move_zeroes(self, nums):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestMoveZeroes(unittest.TestCase):\n\n    def test_move_zeroes(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.move_zeroes, None)\n        array = [0, 1, 0, 3, 12]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [1, 3, 12, 0, 0])\n        array = [1, 0]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [1, 0])\n        array = [0, 1]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [1, 0])\n        array = [0]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [0])\n        array = [1]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [1])\n        array = [1, 1]\n        solution.move_zeroes(array)\n        self.assertEqual(array, [1, 1])\n        print('Success: test_move_zeroes')\n\n\ndef main():\n    test = TestMoveZeroes()\n    test.test_move_zeroes()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Move all zeroes in a list to the end."
+}

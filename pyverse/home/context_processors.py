@@ -18,6 +18,7 @@ _SECTION_TONES = (
     ("/practice", 2),
     ("/problems", 2),
     ("/quiz", 2),
+    ("/notebooks", 2),
     ("/question-bank", 2),  # retired: only ever a redirect now
     ("/playground", 3),
     ("/labs", 3),
@@ -38,8 +39,11 @@ def section_tone(url):
 
 
 #: A nav item whose section spans several URL prefixes. Practice is one door:
-#: the home, the Problems tree and the Quiz tree all keep it marked current.
-_SECTION_PREFIXES = {"/practice/": ("/practice/", "/problems/", "/quiz/")}
+#: the home, the Problems tree, the Quiz tree and the notebook challenges all
+#: keep it marked current.
+_SECTION_PREFIXES = {
+    "/practice/": ("/practice/", "/problems/", "/quiz/", "/notebooks/"),
+}
 
 
 def _is_active(path, url):

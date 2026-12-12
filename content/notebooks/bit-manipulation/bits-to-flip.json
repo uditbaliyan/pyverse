@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We can use the xor operator to determine the bit differences between a and b</p>\n<ul>\n<li>Set count to 0</li>\n<li>Set c to a xor b</li>\n<li>Loop while c != 0:<ul>\n<li>Increment count if the LSB in c is a 1<ul>\n<li>We can check this by using a mask of 1</li>\n</ul>\n</li>\n<li>Right shift c by 1</li>\n</ul>\n</li>\n<li>Return the count</li>\n</ul>\n<p>Complexity:\n* Time: O(b), where b is the number of bits\n* Space: O(b), where b is the number of bits</p>",
+  "cases_html": "<ul>\n<li>A or B is None -&gt; Exception</li>\n<li>General case</li>\n</ul>\n<pre>    A = 11101\n    B = 01111\n    Result: 2\n<pre></pre></pre>",
+  "chapter": "bit-manipulation",
+  "chapter_title": "Bit Manipulation",
+  "constraints_html": "<ul>\n<li>Can we assume A and B are always ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Is the output an int?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume A and B are always the same number of bits?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid (not None)?<ul>\n<li>No</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Bits To Flip",
+  "order": 2,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "bits-to-flip",
+  "solution": "class Bits(object):\n\n    def bits_to_flip(self, a, b):\n        if a is None or b is None:\n            raise TypeError('a or b cannot be None')\n        count = 0\n        c = a ^ b\n        while c:\n            count += c & 1\n            c >>= 1\n        return count",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "bit_manipulation/bits_to_flip",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Bits(object):\n\n    def bits_to_flip(self, a, b):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestBits(unittest.TestCase):\n\n    def test_bits_to_flip(self):\n        bits = Bits()\n        a = int('11101', base=2)\n        b = int('01111', base=2)\n        expected = 2\n        self.assertEqual(bits.bits_to_flip(a, b), expected)\n        print('Success: test_bits_to_flip')\n\n\ndef main():\n    test = TestBits()\n    test.test_bits_to_flip()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Determine the number of bits to flip to convert int a to int b'."
+}

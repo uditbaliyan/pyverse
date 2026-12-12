@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<p>We'll look at the following example, adding a and b:</p>\n<pre>a 0111 \nb 0101\n</pre>\n\n<p>First, add a and b, without worrying about the carry (0+0=0, 0+1=1, 1+1=0):</p>\n<p>result = a ^ b = 0010</p>\n<p>Next, calculate the carry (1+1=2).  We'll need to left shift one to prepare for the next iteration when we move to the next most significant bit:</p>\n<p>carry = (a&amp;b) &lt;&lt; 1 = 1010</p>\n<p>If the carry is not zero, we'll need to add the carry to the result.  Recursively call the function, passing in result and carry.</p>\n<p>Below are the values of a, b, and the carry of a = 7 and b = 5, producing the result of 12.</p>\n<pre>a 0111 \nb 0101 \n----- \nc 0101 \na 0010 \nb 1010 \n----- \nc 0010 \na 1000 \nb 0100 \n----- \nc 0000 \na 1100 \nb 0000\n\nc = carry = 0, return the result 1100\n</pre>\n\n<p>Complexity:\n* Time: O(b), where b is the number of bits\n* Space: O(b), where b is the number of bits</p>",
+  "cases_html": "<p>See the <a href=\"https://leetcode.com/problems/sum-of-two-integers/\" rel=\"noopener noreferrer\">LeetCode</a> problem page.</p>",
+  "chapter": "online-judges",
+  "chapter_title": "Online Judges",
+  "constraints_html": "<ul>\n<li>Can we assume we're working with 32 bit ints?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume the inputs are valid?<ul>\n<li>No, check for None</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Sum Two",
+  "order": 19,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "sum-two",
+  "solution": "class Solution(object):\n\n    def sum_two(self, a, b):\n        if a is None or b is None:\n            raise TypeError('a or b cannot be None')\n        result = a ^ b;\n        carry = (a&b) << 1\n        if carry != 0:\n            return self.sum_two(result, carry)\n        return result;",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "online_judges/sum_two",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Solution(object):\n\n    def sum_two(self, val):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestSumTwo(unittest.TestCase):\n\n    def test_sum_two(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.sum_two, None)\n        self.assertEqual(solution.sum_two(5, 7), 12)\n        self.assertEqual(solution.sum_two(-5, -7), -12)\n        self.assertEqual(solution.sum_two(5, -7), -2)\n        print('Success: test_sum_two')\n\n\ndef main():\n    test = TestSumTwo()\n    test.test_sum_two()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Sum of Two Integers."
+}
