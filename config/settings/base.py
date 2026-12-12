@@ -117,6 +117,7 @@ LOCAL_APPS = [
     "pyverse.puput",
     "pyverse.catalog",
     "pyverse.playground",
+    "pyverse.notebooks",
     "pyverse.lms",
     "pyverse.quiz",
     "pyverse.home",

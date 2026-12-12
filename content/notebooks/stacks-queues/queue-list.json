@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<h3>Enqueue</h3>\n<ul>\n<li>If the list is empty, set head and tail to node</li>\n<li>Else, set tail to node</li>\n</ul>\n<p>Complexity:\n* Time: O(1)\n* Space: O(1)</p>\n<h3>Dequeue</h3>\n<ul>\n<li>If the list is empty, return None</li>\n<li>If the list has one node<ul>\n<li>Save the head node's value</li>\n<li>Set head and tail to None</li>\n<li>Return the saved value</li>\n</ul>\n</li>\n<li>Else<ul>\n<li>Save the head node's value</li>\n<li>Set head to its next node</li>\n<li>Return the saved value</li>\n</ul>\n</li>\n</ul>\n<p>Complexity:\n* Time: O(1)\n* Space: O(1)</p>",
+  "cases_html": "<h3>Enqueue</h3>\n<ul>\n<li>Enqueue to an empty queue</li>\n<li>Enqueue to a non-empty queue</li>\n</ul>\n<h3>Dequeue</h3>\n<ul>\n<li>Dequeue an empty queue -&gt; None</li>\n<li>Dequeue a queue with one element</li>\n<li>Dequeue a queue with more than one element</li>\n</ul>",
+  "chapter": "stacks-queues",
+  "chapter_title": "Stacks & Queues",
+  "constraints_html": "<ul>\n<li>If there is one item in the list, do you expect the first and last pointers to both point to it?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>If there are no items on the list, do you expect the first and last pointers to be None?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>If you dequeue on an empty queue, does that return None?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Queue List",
+  "order": 2,
+  "prelude": "# (no helper module needed for this challenge)",
+  "slug": "queue-list",
+  "solution": "class Node(object):\n\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\n\nclass Queue(object):\n\n    def __init__(self):\n        self.head = None\n        self.tail = None\n\n    def enqueue(self, data):\n        node = Node(data)\n        # Empty list\n        if self.head is None and self.tail is None:\n            self.head = node\n            self.tail = node\n        else:\n            self.tail.next = node\n            self.tail = node\n\n    def dequeue(self):\n        # Empty list\n        if self.head is None and self.tail is None:\n            return None\n        data = self.head.data\n        # Remove only element from a one element list\n        if self.head == self.tail:\n            self.head = None\n            self.tail = None\n        else:\n            self.head = self.head.next\n        return data",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "stacks_queues/queue_list",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class Node(object):\n\n    def __init__(self, data):\n        # TODO: Implement me\n        pass\n\n\nclass Queue(object):\n\n    def __init__(self):\n        # TODO: Implement me\n        pass\n\n    def enqueue(self, data):\n        # TODO: Implement me\n        pass\n\n    def dequeue(self):\n        # TODO: Implement me\n        pass",
+  "test": "import unittest\n\n\nclass TestQueue(unittest.TestCase):\n\n    # TODO: It would be better if we had unit tests for each\n    # method in addition to the following end-to-end test\n    def test_end_to_end(self):\n        print('Test: Dequeue an empty queue')\n        queue = Queue()\n        self.assertEqual(queue.dequeue(), None)\n\n        print('Test: Enqueue to an empty queue')\n        queue.enqueue(1)\n\n        print('Test: Dequeue a queue with one element')\n        self.assertEqual(queue.dequeue(), 1)\n\n        print('Test: Enqueue to a non-empty queue')\n        queue.enqueue(2)\n        queue.enqueue(3)\n        queue.enqueue(4)\n\n        print('Test: Dequeue a queue with more than one element')\n        self.assertEqual(queue.dequeue(), 2)\n        self.assertEqual(queue.dequeue(), 3)\n        self.assertEqual(queue.dequeue(), 4)\n\n        print('Success: test_end_to_end')\n\n\ndef main():\n    test = TestQueue()\n    test.test_end_to_end()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Implement a queue with enqueue and dequeue methods using a linked list."
+}

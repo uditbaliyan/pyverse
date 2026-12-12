@@ -1,0 +1,20 @@
+{
+  "algorithm_html": "<h2>Algorithm</h2>\n<ul>\n<li>Our buffer will hold elements in reverse sorted order, smallest at the top</li>\n<li>Store the current top element in a temp variable</li>\n<li>While stack is not empty<ul>\n<li>While buffer is not empty or buffer top is &gt; than temp<ul>\n<li>Move buffer top to stack</li>\n</ul>\n</li>\n<li>Move temp to top of buffer</li>\n</ul>\n</li>\n<li>Return buffer</li>\n</ul>\n<p>Complexity:\n* Time: O(n^2)\n* Space: O(n)</p>",
+  "cases_html": "<ul>\n<li>Empty stack -&gt; None</li>\n<li>One element stack</li>\n<li>Two or more element stack (general case)</li>\n<li>Already sorted stack</li>\n</ul>",
+  "chapter": "stacks-queues",
+  "chapter_title": "Stacks & Queues",
+  "constraints_html": "<ul>\n<li>When sorted, should the largest element be at the top or bottom?<ul>\n<li>Top</li>\n</ul>\n</li>\n<li>Can you have duplicate values like 5, 5?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume we already have a stack class that can be used for this problem?<ul>\n<li>Yes</li>\n</ul>\n</li>\n<li>Can we assume this fits memory?<ul>\n<li>Yes</li>\n</ul>\n</li>\n</ul>",
+  "name": "Sort Stack",
+  "order": 6,
+  "prelude": "class Node(object):\n\n    def __init__(self, data, next=None):\n        self.data = data\n        self.next = next\n\n\nclass Stack(object):\n\n    def __init__(self, top=None):\n        self.top = top\n\n    def push(self, data):\n        self.top = Node(data, self.top)\n\n    def pop(self):\n        if self.top is None:\n            return None\n        data = self.top.data\n        self.top = self.top.next\n        return data\n\n    def peek(self):\n        return self.top.data if self.top is not None else None\n\n    def is_empty(self):\n        return self.peek() is None\n",
+  "slug": "sort-stack",
+  "solution": "class MyStack(Stack):\n\n    def sort(self):\n        buff = MyStack()\n        while not self.is_empty():\n            temp = self.pop()\n            if buff.is_empty() or temp >= buff.peek():\n                buff.push(temp)\n            else:\n                while not buff.is_empty() and temp < buff.peek():\n                    self.push(buff.pop())\n                buff.push(temp)\n        return buff\n\nclass MyStackSimplified(Stack):\n\n    def sort(self):\n        buff = MyStack()\n        while not self.is_empty():\n            temp = self.pop()\n            while not buff.is_empty() and temp < buff.peek():\n                self.push(buff.pop())\n            buff.push(temp)\n        return buff",
+  "source": {
+    "license": "Apache-2.0",
+    "path": "stacks_queues/sort_stack",
+    "repo": "donnemartin/interactive-coding-challenges"
+  },
+  "starter": "class MyStack(Stack):\n\n    def sort(self):\n        # TODO: Implement me\n        pass",
+  "test": "from random import randint\nimport unittest\n\n\nclass TestSortStack(unittest.TestCase):\n\n    def get_sorted_stack(self, stack, numbers):\n        for x in numbers:\n            stack.push(x)\n        sorted_stack = stack.sort()\n        return sorted_stack\n\n    def test_sort_stack(self, stack):\n        print('Test: Empty stack')\n        sorted_stack = self.get_sorted_stack(stack, [])\n        self.assertEqual(sorted_stack.pop(), None)\n\n        print('Test: One element stack')\n        sorted_stack = self.get_sorted_stack(stack, [1])\n        self.assertEqual(sorted_stack.pop(), 1)\n\n        print('Test: Two or more element stack (general case)')\n        num_items = 10\n        numbers = [randint(0, 10) for x in range(num_items)]\n        sorted_stack = self.get_sorted_stack(stack, numbers)\n        sorted_numbers = []\n        for _ in range(num_items):\n            sorted_numbers.append(sorted_stack.pop())\n        self.assertEqual(sorted_numbers, sorted(numbers, reverse=True))\n\n        print('Success: test_sort_stack')\n\n\ndef main():\n    test = TestSortStack()\n    test.test_sort_stack(MyStack())\n    test.test_sort_stack(MyStackSimplified())\n\n\nif __name__ == '__main__':\n    main()\n",
+  "title": "Sort a stack.  You can use another stack as a buffer."
+}

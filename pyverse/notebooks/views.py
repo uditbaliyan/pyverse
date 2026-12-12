@@ -1,0 +1,61 @@
+"""``/notebooks/`` and ``/notebooks/<chapter>/<slug>/``."""
+
+from __future__ import annotations
+
+from django.http import Http404
+from django.shortcuts import render
+
+from pyverse.catalog.views import _breadcrumbs
+from pyverse.notebooks import data
+
+
+def index(request):
+    full = [("Home", "/"), ("Notebook Challenges", data.BASE)]
+    ctx = {
+        "chapters": data.chapters(),
+        "total": len(data.load_all()),
+        "seo_title": "Notebook Challenges: classic problems, solved in your browser",
+        "seo_description": (
+            "Interview-style problems laid out like a notebook: read the problem, "
+            "write code in a cell, run the unit test, then check the reference "
+            "solution. Python runs in your browser."
+        ),
+        "trail": full[:-1],
+        "current": "Notebook Challenges",
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "notebooks/index.html", ctx)
+
+
+def challenge(request, chapter, slug):
+    item = data.get(chapter, slug)
+    if item is None:
+        raise Http404
+    prev_item, next_item = data.neighbours(item)
+    full = [
+        ("Home", "/"),
+        ("Notebook Challenges", data.BASE),
+        (item.chapter_title, f"{data.BASE}#{item.chapter}"),
+        (item.name, item.path),
+    ]
+    ctx = {
+        "challenge": item,
+        "prev": prev_item,
+        "next": next_item,
+        # Read by static/js/notebook-challenge.js. The solution ships in the page
+        # (static site, no server) and is hidden behind a button, like hidden
+        # test cases: a courtesy gate, not a secret.
+        "config": {
+            "key": item.key,
+            "starter": item.starter,
+            "prelude": item.prelude,
+            "test": item.test,
+            "solution": item.solution,
+        },
+        "seo_title": f"{item.name}: {item.chapter_title} notebook challenge",
+        "seo_description": item.title,
+        "trail": full[:-1],
+        "current": item.name,
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "notebooks/challenge.html", ctx)

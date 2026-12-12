@@ -1,0 +1,116 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/notebooks/<chapter>/<slug>/`: one challenge in notebook order. Python runs in the
+shared worker runtime (js/pyverse-runtime.js): the same Practice runtime as the
+lessons, called through PyverseRuntime.notebook(). Markup carries no inline script.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+  <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
+  <style>
+    .nb-cell { margin-top: 1rem; border: 1px solid rgba(128,128,128,.5); }
+    .nb-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .4rem .7rem; border-bottom: 1px solid rgba(128,128,128,.5); font: 12px ui-monospace, monospace; }
+    .nb-head .grow { flex: 1; }
+    .nb-cell textarea, .nb-cell .CodeMirror { width: 100%; height: 14rem; font: 14px/1.5 ui-monospace, monospace; }
+    .nb-src { margin: 0; padding: .75rem; overflow: auto; max-height: 22rem; font: 13px/1.5 ui-monospace, monospace; white-space: pre; }
+    .nb-out { display: none; margin: 0; padding: .75rem; border-top: 1px solid rgba(128,128,128,.5); font: 13px/1.45 ui-monospace, monospace; white-space: pre-wrap; max-height: 20rem; overflow: auto; }
+    .nb-out[data-status] { display: block; }
+    .nb-out[data-status="ok"] { border-left: 4px solid #2e7d32; }
+    .nb-out[data-status="error"] { border-left: 4px solid #c0392b; }
+    .nb-prose ul { list-style: disc; padding-left: 1.4rem; }
+    .nb-prose ul ul { margin-top: 0; }
+    .nb-prose code { font-family: ui-monospace, monospace; }
+    .nb-gate { margin-top: 1rem; padding: .8rem 1rem; border: 1px dashed rgba(128,128,128,.6); }
+    .nb-solved { margin-left: .5rem; font: 12px ui-monospace, monospace; border: 1px solid currentColor; padding: .1rem .5rem; }
+  </style>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">
+      {{ challenge.name }}<span id="nb-solved" class="nb-solved" hidden>solved</span>
+    </h1>
+    <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ challenge.title }}</p>
+    {# The HTML below was sanitised (nh3) when the challenge was imported. #}
+    <section class="nb-prose mt-6 max-w-[65ch]" aria-labelledby="nb-constraints">
+      <h2 id="nb-constraints" class="font-black text-[20px] tracking-tight">Constraints</h2>
+      {{ challenge.constraints_html|safe }}
+      <h2 class="mt-6 font-black text-[20px] tracking-tight">Test cases</h2>
+      {{ challenge.cases_html|safe }}
+    </section>
+    <section class="mt-6 max-w-[65ch]" aria-labelledby="nb-algo">
+      <h2 id="nb-algo" class="font-black text-[20px] tracking-tight">Algorithm</h2>
+      <div class="nb-gate">
+        <button id="nb-algo-btn" type="button" class="pv-pager__btn">Stuck? Show the algorithm notes</button>
+        <div id="nb-algo-body" class="nb-prose mt-3" hidden>{{ challenge.algorithm_html|safe }}</div>
+      </div>
+    </section>
+    <h2 class="mt-8 font-black text-[20px] tracking-tight">Code</h2>
+    <div class="nb-cell">
+      <div class="nb-head"><b>[1]</b> helper (read-only, loaded before your code)</div>
+      <pre class="nb-src" id="nb-prelude">{{ challenge.prelude }}</pre>
+    </div>
+    <div class="nb-cell">
+      <div class="nb-head">
+        <b>[2]</b> your code
+        <span class="grow"></span>
+        <span id="nb-status" class="text-muted" role="status" aria-live="polite">Loading Python…</span>
+        <button id="nb-reset" type="button" class="pv-pager__btn">Reset</button>
+        <button id="nb-run" type="button" class="pv-pager__btn" disabled>Run</button>
+      </div>
+      <label class="sr-only" for="nb-code">Your code</label>
+      <textarea id="nb-code" spellcheck="false" autocomplete="off">{{ challenge.starter }}</textarea>
+      <pre id="nb-out-code" class="nb-out" aria-label="Output of your code" aria-live="polite"></pre>
+    </div>
+    <h2 class="mt-8 font-black text-[20px] tracking-tight">Unit test</h2>
+    <p class="mt-2 max-w-[65ch] text-body-txt">Expected to fail until you solve the challenge.</p>
+    <div class="nb-cell">
+      <div class="nb-head">
+        <b>[3]</b> unit test (read-only)
+        <span class="grow"></span>
+        <button id="nb-test" type="button" class="pv-pager__btn" disabled>Run tests</button>
+      </div>
+      <pre class="nb-src" id="nb-test-src">{{ challenge.test }}</pre>
+      <pre id="nb-out-test" class="nb-out" aria-label="Test output" aria-live="polite"></pre>
+    </div>
+    <h2 class="mt-8 font-black text-[20px] tracking-tight">Solution</h2>
+    <div class="nb-gate" id="nb-gate">
+      <p class="text-body-txt">Try it first. The reference solution stays hidden until you ask.</p>
+      <button id="nb-reveal" type="button" class="pv-pager__btn mt-2">Reveal the reference solution</button>
+    </div>
+    <div class="nb-cell" id="nb-solution-cell" hidden>
+      <div class="nb-head"><b>reference</b><span class="grow"></span><button id="nb-use" type="button" class="pv-pager__btn">Copy into my cell</button></div>
+      <pre class="nb-src" id="nb-solution"></pre>
+    </div>
+    <nav class="mt-10 flex flex-wrap justify-between gap-4 font-mono text-[13px]" aria-label="Challenge navigation">
+      {% if prev %}<a class="underline underline-offset-4" href="{{ prev.path }}">← {{ prev.name }}</a>{% else %}<span></span>{% endif %}
+      <a class="underline underline-offset-4" href="/notebooks/#{{ challenge.chapter }}">All {{ challenge.chapter_title }}</a>
+      {% if next %}<a class="underline underline-offset-4" href="{{ next.path }}">{{ next.name }} →</a>{% else %}<span></span>{% endif %}
+    </nav>
+    <p class="mt-8 font-mono text-[12px] text-muted">
+      Adapted from <a class="underline underline-offset-4" href="https://github.com/{{ challenge.source.repo }}">{{ challenge.source.repo }}</a> ({{ challenge.source.license }}, modified: helper modules inlined, unit test unchanged).
+    </p>
+    <noscript><p class="mt-4 text-body-txt">Running Python needs JavaScript. The problem, the starter code and the unit test above are readable without it.</p></noscript>
+    {{ config|json_script:"nb-config" }}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'vendor/codemirror/5.65.17/lib/codemirror.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/mode/python/python.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/closebrackets.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
+  {# Python as inert text; pyverse-runtime.js runs it in a killable Web Worker. #}
+  {% include "includes/pyscript_runtime.html" with embedded=True %}
+  <script src="{% static 'js/pyverse-runtime.js' %}"
+          data-worker="{% static 'js/pyverse-runner.js' %}"
+          data-pyodide="{% static 'vendor/pyodide/0.27.7/pyodide.js' %}"></script>
+  <script src="{% static 'js/notebook-challenge.js' %}"></script>
+{% endblock extra_js %}

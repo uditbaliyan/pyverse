@@ -91,6 +91,11 @@ def seed_paths():
 
     for path, _lastmod in playground_entries():
         yield page_key(path)
+    # Notebook challenges: the index and one page per imported challenge.
+    from pyverse.notebooks.data import sitemap_entries as notebook_entries  # noqa: PLC0415
+
+    for path, _lastmod in notebook_entries():
+        yield page_key(path)
 
 
 @lru_cache(maxsize=1)

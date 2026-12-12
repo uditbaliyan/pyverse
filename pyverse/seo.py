@@ -561,6 +561,21 @@ class PlaygroundSitemap(_CanonicalOrigin, Sitemap):
         return obj[0]
 
 
+class NotebooksSitemap(_CanonicalOrigin, Sitemap):
+    """`/notebooks/` and every notebook challenge."""
+
+    def items(self):
+        from pyverse.notebooks.data import sitemap_entries  # noqa: PLC0415
+
+        return sitemap_entries()
+
+    def lastmod(self, obj):
+        return obj[1]
+
+    def location(self, obj):
+        return obj[0]
+
+
 # What `/sitemap.xml` serves, and the same set the static export walks.
 SITEMAPS = {
     "pages": LivePageSitemap,
@@ -569,4 +584,5 @@ SITEMAPS = {
     "problem_directory": ProblemDirectorySitemap,
     "practice": PracticeSitemap,
     "playground": PlaygroundSitemap,
+    "notebooks": NotebooksSitemap,
 }

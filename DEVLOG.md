@@ -20,6 +20,30 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 
 ## Session log
 
+### 2026-12-12 — Notebook challenges (`/notebooks/`)
+
+- **What:** a notebook-style learning page per problem, imported from
+  [interactive-coding-challenges](https://github.com/donnemartin/interactive-coding-challenges)
+  (Apache-2.0). Problem, constraints, test cases, gated algorithm notes, your code
+  cell, the *unchanged* upstream unit test, gated reference solution. First batch:
+  Linked Lists (8) and Stacks & Queues (7).
+- **Why not Practice problems:** most ICC problems are classes / data structures,
+  which the Practice grader (`fn(args) == expected`) cannot express. The notebook
+  contract needs no grader change: `PyverseRuntime.notebook([shim, helper, code,
+  test])`, one fresh namespace per run, killable worker (same runtime as lessons).
+- **Content:** `content/notebooks/<chapter>/<slug>.json`, written by
+  `manage.py import_icc_notebooks <clone> --chapter linked_lists …`. The importer
+  resolves `%run ../x/x.py` helpers at import time (no IPython magics in the
+  browser), sanitises HTML (nh3), drops upstream images. Hand edits are lost on
+  re-import.
+- **Safety net:** `pyverse/notebooks/tests` runs every challenge in CPython: the
+  reference solution must pass its unit test and the starter must fail it.
+- **Progress** is `localStorage` (`pv-notebook:<chapter>/<slug>`), not the Practice
+  IndexedDB store (that one is keyed by problem slug and feeds the Practice stats).
+- **Not done:** nav link (nav lives in three places, see below), Practice-home
+  card, the other 7 ICC chapters, per-case feedback (a failed assert aborts the
+  test method), unify progress with `PyverseProgress`.
+
 ### 2026-12-09 — Practice: one door, one kind per screen
 
 - **Diagnosis:** the static export builds clean from a fresh clone (after
