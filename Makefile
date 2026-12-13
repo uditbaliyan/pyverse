@@ -1,4 +1,4 @@
-.PHONY: setup vendor tailwind test build-site check-site
+.PHONY: setup vendor tailwind test build-site check-site fresh-db
 
 setup:
 	uv sync --locked
@@ -15,6 +15,23 @@ tailwind:
 test: vendor
 	uv run pytest
 
+# The order matters, and every step needs the one before it:
+#   load_content            page tree + the committed problem/quiz rows (content/site.json)
+#   seed_drills             the /drills/ pages that puzzles and quizzes attach to
+#   apply_subject_mapping   subjects, which load_content_files validates against
+#   load_content_files      content/items/*.toml -> DB (new problems, puzzles, quizzes)
+#   rebuild_content_index, apply_navigation
+CONTENT_STEPS = uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py load_content_files && uv run python manage.py rebuild_content_index && uv run python manage.py apply_navigation
+
+# Rebuild your local development database from scratch (no vendoring or
+# tailwind needed). The old file is kept as db.sqlite3.bak-<timestamp>. It has
+# no users afterwards: run `uv run python manage.py createsuperuser`.
+DEVDB ?= db.sqlite3
+fresh-db:
+	@if [ -f $(DEVDB) ]; then b=$(DEVDB).bak-$$(date +%Y%m%d-%H%M%S); mv $(DEVDB) $$b && echo "old database kept as $$b"; fi
+	DATABASE_URL=sqlite:///$(CURDIR)/$(DEVDB) sh -c 'uv run python manage.py migrate && $(CONTENT_STEPS)'
+	@echo "fresh database ready: $(DEVDB). Next: uv run python manage.py createsuperuser"
+
 # Static export.
 #
 # Default: a scratch DB (build.sqlite3) that is deleted and rebuilt from
@@ -25,7 +42,7 @@ test: vendor
 # migrated but never wiped or seeded, because load_content replaces the page tree.
 DB ?= build.sqlite3
 ifeq ($(DB),build.sqlite3)
-PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index && uv run python manage.py apply_navigation
+PREPARE_DB = rm -f $(DB) && uv run python manage.py migrate && $(CONTENT_STEPS)
 else
 PREPARE_DB = uv run python manage.py migrate && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index
 endif
