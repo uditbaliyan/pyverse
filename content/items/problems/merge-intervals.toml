@@ -1,0 +1,90 @@
+uid = "problem:merge-intervals"
+slug = "merge-intervals"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Merge Intervals"
+difficulty = "medium"
+function_name = "merge_intervals"
+function_signature = "(intervals: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Sorting", "Merge"]
+techniques = ["Sorting", "Tuple Unpacking"]
+constraints = ["1 <= len(intervals) <= 10^4", "intervals[i] = [start, end]", "0 <= start <= end <= 10^4"]
+description = "<p>Merge all <strong>overlapping</strong> intervals and return the non-overlapping intervals that cover the same ranges, sorted by start. Intervals that merely touch (like <code>[1,4]</code> and <code>[4,5]</code>) count as overlapping.</p>"
+starter_code = '''
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    # Sort by start, then extend the last merged interval when the next one overlaps.
+    pass
+'''
+solution_code = '''
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    merged: list[list[int]] = []
+    for start, end in sorted(intervals):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+'''
+
+[[examples]]
+input = "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]"
+output = "[[1, 6], [8, 10], [15, 18]]"
+note = "[1,3] and [2,6] overlap"
+
+[[examples]]
+input = "intervals = [[1, 4], [4, 5]]"
+output = "[[1, 5]]"
+note = "They touch at 4"
+
+[[hints]]
+text = "<p>If the intervals were sorted by start, which ones could possibly overlap a given interval?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort by start. Then only the interval most recently added to the result can overlap the next one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If <code>start &lt;= merged[-1][1]</code>, extend that interval's end with <code>max</code>; otherwise append a new interval.</p>"
+
+[[approaches]]
+name = "Compare all pairs"
+description = "<p>Repeatedly merge any two overlapping intervals.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Sort then sweep"
+description = "<p>After sorting, a single pass merges everything.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[[1, 3], [2, 6], [8, 10], [15, 18]]"
+expected_output = "[[1, 6], [8, 10], [15, 18]]"
+
+[[test_cases]]
+input = "[[1, 4], [4, 5]]"
+expected_output = "[[1, 5]]"
+
+[[test_cases]]
+input = "[[1, 4], [0, 4]]"
+expected_output = "[[0, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 4], [2, 3]]"
+expected_output = "[[1, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5, 6], [1, 2]]"
+expected_output = "[[1, 2], [5, 6]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 10], [2, 3], [4, 5], [6, 7]]"
+expected_output = "[[1, 10]]"
+is_hidden = true

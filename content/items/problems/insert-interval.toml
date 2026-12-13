@@ -1,0 +1,100 @@
+uid = "problem:insert-interval"
+slug = "insert-interval"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Insert Interval"
+difficulty = "medium"
+function_name = "insert_interval"
+function_signature = "(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]"
+trace_case = 2
+patterns = ["Sorting", "Merge"]
+techniques = ["Tuple Unpacking", "Early Continue"]
+constraints = ["0 <= len(intervals) <= 10^4", "intervals are non-overlapping and sorted by start", "0 <= start <= end <= 10^5"]
+description = "<p><code>intervals</code> is a sorted list of non-overlapping intervals. Insert <code>new_interval</code>, merging any overlaps, and return the resulting sorted list.</p>"
+starter_code = '''
+def insert_interval(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:
+    # Three phases: copy intervals before, merge the overlapping ones, copy the rest.
+    pass
+'''
+solution_code = '''
+def insert_interval(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:
+    start, end = new_interval
+    result = []
+    i = 0
+    while i < len(intervals) and intervals[i][1] < start:
+        result.append(intervals[i])
+        i += 1
+    while i < len(intervals) and intervals[i][0] <= end:
+        start = min(start, intervals[i][0])
+        end = max(end, intervals[i][1])
+        i += 1
+    result.append([start, end])
+    result.extend(intervals[i:])
+    return result
+'''
+
+[[examples]]
+input = "intervals = [[1, 3], [6, 9]], new_interval = [2, 5]"
+output = "[[1, 5], [6, 9]]"
+
+[[examples]]
+input = "intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], new_interval = [4, 8]"
+output = "[[1, 2], [3, 10], [12, 16]]"
+note = "Merges [3,5] [6,7] [8,10]"
+
+[[hints]]
+text = "<p>The list is already sorted. Where does the new interval fit relative to the others?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Intervals that end before the new one starts are untouched. Intervals that start after it ends are also untouched.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Everything in between overlaps: take the smallest start and the largest end among them.</p>"
+
+[[approaches]]
+name = "Append, sort, merge"
+description = "<p>Add the interval, sort, and use Merge Intervals.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single pass"
+description = "<p>Use the sorted order: copy, merge, copy.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[[1, 3], [6, 9]], [2, 5]"
+expected_output = "[[1, 5], [6, 9]]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]"
+expected_output = "[[1, 2], [3, 10], [12, 16]]"
+
+[[test_cases]]
+input = "[], [5, 7]"
+expected_output = "[[5, 7]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 5]], [2, 3]"
+expected_output = "[[1, 5]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 5]], [6, 8]"
+expected_output = "[[1, 5], [6, 8]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[3, 5], [12, 15]], [6, 6]"
+expected_output = "[[3, 5], [6, 6], [12, 15]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 5]], [0, 0]"
+expected_output = "[[0, 0], [1, 5]]"
+is_hidden = true

@@ -1,0 +1,93 @@
+uid = "problem:ransom-note"
+slug = "ransom-note"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Ransom Note"
+function_name = "can_construct"
+function_signature = "(ransom_note: str, magazine: str) -> bool"
+trace_case = 3
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= len(ransom_note), len(magazine) <= 10^5", "Both strings use lowercase letters"]
+description = "<p>Return <code>True</code> if <code>ransom_note</code> can be built from the letters of <code>magazine</code>. Each letter in <code>magazine</code> can be used <strong>once</strong>.</p>"
+starter_code = '''
+def can_construct(ransom_note: str, magazine: str) -> bool:
+    # Count the letters you have, then spend them.
+    pass
+'''
+solution_code = '''
+def can_construct(ransom_note: str, magazine: str) -> bool:
+    available: dict[str, int] = {}
+    for ch in magazine:
+        available[ch] = available.get(ch, 0) + 1
+    for ch in ransom_note:
+        if available.get(ch, 0) == 0:
+            return False
+        available[ch] -= 1
+    return True
+'''
+
+[[examples]]
+input = "ransom_note = 'a', magazine = 'b'"
+output = "False"
+note = "No a in the magazine"
+
+[[examples]]
+input = "ransom_note = 'aa', magazine = 'ab'"
+output = "False"
+note = "Only one a"
+
+[[examples]]
+input = "ransom_note = 'aa', magazine = 'aab'"
+output = "True"
+note = "Two a’s are available"
+
+[[hints]]
+text = "<p>What if the note needs three <code>a</code>s? What do you need to know about the magazine?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count each letter of the magazine in a dict.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each letter of the note, fail if its count is 0; otherwise decrement it.</p>"
+
+[[approaches]]
+name = "Count with a dict"
+description = "<p>Spend letters from a count table.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(1) (26 letters)"
+is_optimal = true
+
+[[test_cases]]
+input = "'a', 'b'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'aa', 'ab'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'aa', 'aab'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'abc', 'cba'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'ab'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'z', 'zzzz'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab', 'baa'"
+expected_output = "True"
+is_hidden = true

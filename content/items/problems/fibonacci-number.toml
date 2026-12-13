@@ -1,0 +1,97 @@
+uid = "problem:fibonacci-number"
+slug = "fibonacci-number"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Fibonacci Number"
+function_name = "fib"
+function_signature = "(n: int) -> int"
+trace_case = 3
+patterns = ["Recursion"]
+techniques = ["Recursion", "Dict Lookup"]
+constraints = ["0 <= n <= 30"]
+description = "<p>The Fibonacci numbers start <code>F(0) = 0</code>, <code>F(1) = 1</code> and every later number is the sum of the previous two. Return <code>F(n)</code>.</p>"
+starter_code = '''
+def fib(n: int) -> int:
+    # Base cases for 0 and 1, then add the two previous values.
+    pass
+'''
+solution_code = '''
+def fib(n: int) -> int:
+    memo = {0: 0, 1: 1}
+
+    def helper(k: int) -> int:
+        if k not in memo:
+            memo[k] = helper(k - 1) + helper(k - 2)
+        return memo[k]
+
+    return helper(n)
+'''
+
+[[examples]]
+input = "n = 2"
+output = "1"
+note = "F(2) = F(1) + F(0)"
+
+[[examples]]
+input = "n = 3"
+output = "2"
+
+[[examples]]
+input = "n = 4"
+output = "3"
+
+[[hints]]
+text = "<p>A recursive definition needs base cases. Which values of n can you answer immediately?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>F(0) = 0 and F(1) = 1. For larger n, return <code>fib(n - 1) + fib(n - 2)</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The naive version recomputes the same values many times. Store results in a dict.</p>"
+
+[[approaches]]
+name = "Naive recursion"
+description = "<p>Directly follows the definition.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Memoised recursion"
+description = "<p>Each F(k) is computed once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "2"
+expected_output = "1"
+
+[[test_cases]]
+input = "3"
+expected_output = "2"
+
+[[test_cases]]
+input = "4"
+expected_output = "3"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "55"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "832040"
+is_hidden = true

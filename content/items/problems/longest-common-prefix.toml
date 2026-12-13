@@ -1,0 +1,92 @@
+uid = "problem:longest-common-prefix"
+slug = "longest-common-prefix"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Longest Common Prefix"
+function_name = "longest_common_prefix"
+function_signature = "(strs: list[str]) -> str"
+trace_case = 1
+patterns = ["Strings"]
+techniques = ["Early Return", "Slicing"]
+constraints = ["1 <= len(strs) <= 200", "0 <= len(strs[i]) <= 200", "Lowercase letters only"]
+description = "<p>Return the longest string that is a prefix of <strong>every</strong> string in <code>strs</code>. If there is none, return an empty string.</p>"
+starter_code = '''
+def longest_common_prefix(strs: list[str]) -> str:
+    # Compare column by column against the first string.
+    pass
+'''
+solution_code = '''
+def longest_common_prefix(strs: list[str]) -> str:
+    first = strs[0]
+    for i, ch in enumerate(first):
+        for other in strs[1:]:
+            if i == len(other) or other[i] != ch:
+                return first[:i]
+    return first
+'''
+
+[[examples]]
+input = "strs = ['flower', 'flow', 'flight']"
+output = "'fl'"
+
+[[examples]]
+input = "strs = ['dog', 'racecar', 'car']"
+output = "''"
+note = "They share no prefix"
+
+[[hints]]
+text = "<p>The prefix can never be longer than the shortest string. What would you compare first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Take the first string as the candidate and check its characters one position at a time across all strings.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>At the first position where any string ends or has a different character, return the candidate up to that position.</p>"
+
+[[approaches]]
+name = "Vertical scan"
+description = "<p>Compare the same index across all strings and stop at the first mismatch.</p>"
+time_complexity = "O(S)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[approaches]]
+name = "Shrink a prefix"
+description = "<p>Start with the first string and trim it until every string starts with it.</p>"
+time_complexity = "O(S)"
+space_complexity = "O(1)"
+
+[[test_cases]]
+input = "['flower', 'flow', 'flight']"
+expected_output = "'fl'"
+
+[[test_cases]]
+input = "['dog', 'racecar', 'car']"
+expected_output = "''"
+
+[[test_cases]]
+input = "['a']"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "['', 'b']"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "['abc', 'abc', 'abc']"
+expected_output = "'abc'"
+is_hidden = true
+
+[[test_cases]]
+input = "['ab', 'a']"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "['cir', 'car']"
+expected_output = "'c'"
+is_hidden = true

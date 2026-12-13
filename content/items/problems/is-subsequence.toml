@@ -1,0 +1,92 @@
+uid = "problem:is-subsequence"
+slug = "is-subsequence"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Is Subsequence"
+function_name = "is_subsequence"
+function_signature = "(s: str, t: str) -> bool"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "Early Return"]
+constraints = ["0 <= len(s) <= 100", "0 <= len(t) <= 10^4", "Lowercase letters only"]
+description = "<p>Return <code>True</code> if <code>s</code> is a <strong>subsequence</strong> of <code>t</code>: you can delete some characters of <code>t</code> (maybe none) without reordering the rest and get <code>s</code>.</p>"
+starter_code = '''
+def is_subsequence(s: str, t: str) -> bool:
+    # Advance a pointer in s every time t offers the character you need.
+    pass
+'''
+solution_code = '''
+def is_subsequence(s: str, t: str) -> bool:
+    i = 0
+    for ch in t:
+        if i == len(s):
+            break
+        if ch == s[i]:
+            i += 1
+    return i == len(s)
+'''
+
+[[examples]]
+input = "s = 'abc', t = 'ahbgdc'"
+output = "True"
+note = "a, b, c appear in order"
+
+[[examples]]
+input = "s = 'axc', t = 'ahbgdc'"
+output = "False"
+note = "There is no x"
+
+[[examples]]
+input = "s = '', t = 'ahbgdc'"
+output = "True"
+note = "The empty string is always a subsequence"
+
+[[hints]]
+text = "<p>You must match the characters of <code>s</code> in order. How many of them have you matched so far?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk through <code>t</code> once. Keep an index <code>i</code> into <code>s</code> of the next character you still need.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When <code>t</code>'s character equals <code>s[i]</code>, advance <code>i</code>. At the end, check whether <code>i == len(s)</code>.</p>"
+
+[[approaches]]
+name = "Greedy with two pointers"
+description = "<p>Match each needed character at its earliest opportunity.</p>"
+time_complexity = "O(len(t))"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'abc', 'ahbgdc'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'axc', 'ahbgdc'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'', 'ahbgdc'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'a', ''"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaa', 'aa'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'ace', 'abcde'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'aec', 'abcde'"
+expected_output = "False"
+is_hidden = true

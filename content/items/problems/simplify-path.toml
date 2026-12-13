@@ -1,0 +1,101 @@
+uid = "problem:simplify-path"
+slug = "simplify-path"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Simplify Path"
+difficulty = "medium"
+function_name = "simplify_path"
+function_signature = "(path: str) -> str"
+trace_case = 4
+patterns = ["Stack", "Parsing"]
+techniques = ["Stack", "String Methods", "String Join"]
+constraints = ["1 <= len(path) <= 3000", "path is an absolute Unix path starting with \"/\""]
+description = "<p>Convert an absolute Unix-style <code>path</code> to its simplified canonical form. <code>.</code> means the current directory, <code>..</code> means go up one level, and repeated slashes count as one. The result starts with <code>/</code>, has no trailing slash, and has no <code>.</code> or <code>..</code> parts. Names like <code>...</code> are ordinary names.</p>"
+starter_code = '''
+def simplify_path(path: str) -> str:
+    # Split on "/" and keep a stack of directory names.
+    pass
+'''
+solution_code = '''
+def simplify_path(path: str) -> str:
+    stack: list[str] = []
+    for part in path.split("/"):
+        if part == "..":
+            if stack:
+                stack.pop()
+        elif part and part != ".":
+            stack.append(part)
+    return "/" + "/".join(stack)
+'''
+
+[[examples]]
+input = "path = '/home/'"
+output = "'/home'"
+
+[[examples]]
+input = "path = '/../'"
+output = "'/'"
+note = "You cannot go above the root"
+
+[[examples]]
+input = "path = '/home//foo/'"
+output = "'/home/foo'"
+note = "Multiple slashes become one"
+
+[[examples]]
+input = "path = '/a/./b/../../c/'"
+output = "'/c'"
+
+[[hints]]
+text = "<p>Each directory name is either entered or left again. What structure models \"go back up\"?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>path.split(\"/\")</code> gives the parts (some are empty or \".\").</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip empty and \".\", pop on \"..\" if possible, otherwise push the name. Return \"/\" plus the joined stack.</p>"
+
+[[approaches]]
+name = "Split and stack"
+description = "<p>Process each component once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'/home/'"
+expected_output = "'/home'"
+
+[[test_cases]]
+input = "'/../'"
+expected_output = "'/'"
+
+[[test_cases]]
+input = "'/home//foo/'"
+expected_output = "'/home/foo'"
+
+[[test_cases]]
+input = "'/a/./b/../../c/'"
+expected_output = "'/c'"
+
+[[test_cases]]
+input = "'/'"
+expected_output = "'/'"
+is_hidden = true
+
+[[test_cases]]
+input = "'/.../a/../b/c/../d/./'"
+expected_output = "'/.../b/d'"
+is_hidden = true
+
+[[test_cases]]
+input = "'/a/b/c/../../..'"
+expected_output = "'/'"
+is_hidden = true
+
+[[test_cases]]
+input = "'/../..'"
+expected_output = "'/'"
+is_hidden = true

@@ -1,0 +1,91 @@
+uid = "problem:subarray-sum-equals-k"
+slug = "subarray-sum-equals-k"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Subarray Sum Equals K"
+difficulty = "medium"
+function_name = "subarray_sum"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Prefix Sum", "Hash Map"]
+techniques = ["Accumulator", "Dict Counting"]
+constraints = ["1 <= len(nums) <= 2 * 10^4", "-1000 <= nums[i] <= 1000", "-10^7 <= k <= 10^7"]
+description = "<p>Return the number of <strong>contiguous</strong> subarrays of <code>nums</code> whose sum equals <code>k</code>. The values may be negative, so a sliding window will not work.</p>"
+starter_code = '''
+def subarray_sum(nums: list[int], k: int) -> int:
+    # Keep a running prefix sum and count how often each prefix has occurred.
+    pass
+'''
+solution_code = '''
+def subarray_sum(nums: list[int], k: int) -> int:
+    seen = {0: 1}
+    prefix = 0
+    count = 0
+    for value in nums:
+        prefix += value
+        count += seen.get(prefix - k, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+'''
+
+[[examples]]
+input = "nums = [1, 1, 1], k = 2"
+output = "2"
+note = "[1,1] twice"
+
+[[examples]]
+input = "nums = [1, 2, 3], k = 3"
+output = "2"
+note = "[1,2] and [3]"
+
+[[hints]]
+text = "<p>A subarray from <code>i</code> to <code>j</code> has sum <code>prefix[j] - prefix[i]</code>. What must <code>prefix[i]</code> equal?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For each new prefix <code>p</code>, you need earlier prefixes equal to <code>p - k</code>. Store how many times each prefix has occurred.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start the dict with <code>{0: 1}</code> so subarrays that begin at index 0 are counted.</p>"
+
+[[approaches]]
+name = "Check every subarray"
+description = "<p>Try all start and end pairs, keeping a running sum.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Prefix sums + dict"
+description = "<p>Count earlier prefixes equal to <code>prefix - k</code> in O(1) each.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 1, 1], 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, 1], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], 0"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 4, 7, 2, -3, 1, 4, 2], 7"
+expected_output = "4"
+is_hidden = true

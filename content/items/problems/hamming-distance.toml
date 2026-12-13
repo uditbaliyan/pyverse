@@ -1,0 +1,93 @@
+uid = "problem:hamming-distance"
+slug = "hamming-distance"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Hamming Distance"
+function_name = "hamming_distance"
+function_signature = "(x: int, y: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bitwise XOR", "Counter Variable"]
+constraints = ["0 <= x, y <= 2^31 - 1"]
+description = "<p>The <strong>Hamming distance</strong> between two integers is the number of bit positions where their binary representations differ. Return it for <code>x</code> and <code>y</code>.</p>"
+starter_code = '''
+def hamming_distance(x: int, y: int) -> int:
+    # XOR marks differing bits with 1; count the 1s.
+    pass
+'''
+solution_code = '''
+def hamming_distance(x: int, y: int) -> int:
+    diff = x ^ y
+    count = 0
+    while diff:
+        diff &= diff - 1
+        count += 1
+    return count
+'''
+
+[[examples]]
+input = "x = 1, y = 4"
+output = "2"
+note = "001 vs 100 differ in 2 places"
+
+[[examples]]
+input = "x = 3, y = 1"
+output = "1"
+note = "11 vs 01"
+
+[[hints]]
+text = "<p>Which bit operator is 1 exactly where two bits differ?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>x ^ y</code> has a 1 in every position where x and y differ.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count the 1 bits. <code>diff &amp;= diff - 1</code> removes the lowest 1 each time, so the loop runs once per set bit.</p>"
+
+[[approaches]]
+name = "XOR then count the string"
+description = "<p><code>bin(x ^ y).count(\"1\")</code></p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "XOR and clear the lowest bit"
+description = "<p>Brian Kernighan's trick.</p>"
+time_complexity = "O(set bits)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "1, 4"
+expected_output = "2"
+
+[[test_cases]]
+input = "3, 1"
+expected_output = "1"
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 7"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483647, 0"
+expected_output = "31"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "93, 73"
+expected_output = "2"
+is_hidden = true

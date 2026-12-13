@@ -1,0 +1,98 @@
+uid = "problem:find-minimum-in-rotated-sorted-array"
+slug = "find-minimum-in-rotated-sorted-array"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Find Minimum in Rotated Sorted Array"
+difficulty = "medium"
+function_name = "find_min_rotated"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 2
+patterns = ["Binary Search"]
+techniques = ["Pivot Search"]
+constraints = ["1 <= len(nums) <= 5000", "All values are distinct", "nums is a sorted list rotated between 1 and n times"]
+description = "<p>A sorted list of distinct numbers has been rotated. Return the <strong>minimum</strong> element in O(log n).</p>"
+starter_code = '''
+def find_min_rotated(nums: list[int]) -> int:
+    # Compare mid with the rightmost element to see which side the minimum is on.
+    pass
+'''
+solution_code = '''
+def find_min_rotated(nums: list[int]) -> int:
+    low, high = 0, len(nums) - 1
+    while low < high:
+        mid = (low + high) // 2
+        if nums[mid] > nums[high]:
+            low = mid + 1
+        else:
+            high = mid
+    return nums[low]
+'''
+
+[[examples]]
+input = "nums = [3, 4, 5, 1, 2]"
+output = "1"
+
+[[examples]]
+input = "nums = [4, 5, 6, 7, 0, 1, 2]"
+output = "0"
+
+[[examples]]
+input = "nums = [11, 13, 15, 17]"
+output = "11"
+note = "Rotated all the way back to sorted"
+
+[[hints]]
+text = "<p>The minimum is where the order \"breaks\". Which half of the list contains that break?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If <code>nums[mid] &gt; nums[high]</code> the break (and minimum) is to the right of mid.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Otherwise the minimum is at <code>mid</code> or to its left, so set <code>high = mid</code>.</p>"
+
+[[approaches]]
+name = "Min of the list"
+description = "<p><code>min(nums)</code> is O(n).</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search for the break"
+description = "<p>Shrink the range using the rightmost value as reference.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "[3, 4, 5, 1, 2]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[4, 5, 6, 7, 0, 1, 2]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[11, 13, 15, 17]"
+expected_output = "11"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 1, 2, 3, 4]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 3, 4, 5, 1]"
+expected_output = "1"
+is_hidden = true

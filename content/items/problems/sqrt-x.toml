@@ -1,0 +1,109 @@
+uid = "problem:sqrt-x"
+slug = "sqrt-x"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Sqrt(x)"
+function_name = "my_sqrt"
+function_signature = "(x: int) -> int"
+trace_case = 2
+patterns = ["Binary Search", "Math"]
+techniques = ["Integer Division", "Early Return"]
+constraints = ["0 <= x <= 2^31 - 1"]
+description = "<p>Return the square root of the non-negative integer <code>x</code>, <strong>rounded down</strong> to an integer. Do not use <code>x ** 0.5</code> or <code>math.sqrt</code>.</p>"
+starter_code = '''
+def my_sqrt(x: int) -> int:
+    # Binary search for the largest r with r * r <= x.
+    pass
+'''
+solution_code = '''
+def my_sqrt(x: int) -> int:
+    low, high = 0, x
+    answer = 0
+    while low <= high:
+        mid = (low + high) // 2
+        if mid * mid <= x:
+            answer = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    return answer
+'''
+
+[[examples]]
+input = "x = 4"
+output = "2"
+
+[[examples]]
+input = "x = 8"
+output = "2"
+note = "2.828… rounds down to 2"
+
+[[examples]]
+input = "x = 0"
+output = "0"
+
+[[hints]]
+text = "<p>Trying each r from 1 up works but is slow. What property of r * r lets you discard half the candidates?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>r * r grows with r, so search for the <em>largest</em> r where <code>r * r &lt;= x</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When <code>mid * mid &lt;= x</code>, save <code>mid</code> and search right; otherwise search left.</p>"
+
+[[approaches]]
+name = "Linear scan"
+description = "<p>Increase r until r * r exceeds x.</p>"
+time_complexity = "O(√x)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search on the answer"
+description = "<p>Search the range 0..x for the last r with r * r <= x.</p>"
+time_complexity = "O(log x)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "4"
+expected_output = "2"
+
+[[test_cases]]
+input = "8"
+expected_output = "2"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "15"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "16"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "2147395599"
+expected_output = "46339"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483647"
+expected_output = "46340"
+is_hidden = true

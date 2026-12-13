@@ -1,0 +1,96 @@
+uid = "problem:add-binary"
+slug = "add-binary"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Add Binary"
+function_name = "add_binary"
+function_signature = "(a: str, b: str) -> str"
+trace_case = 1
+patterns = ["Math", "Strings"]
+techniques = ["Carry", "Reverse Iteration", "String Join"]
+constraints = ["1 <= len(a), len(b) <= 10^4", "Both consist of 0 and 1 with no leading zeros, except for \"0\" itself"]
+description = "<p>Given two binary strings <code>a</code> and <code>b</code>, return their sum as a binary string. Do it digit by digit, as you would add on paper.</p>"
+starter_code = '''
+def add_binary(a: str, b: str) -> str:
+    # Add from the right with a carry.
+    pass
+'''
+solution_code = '''
+def add_binary(a: str, b: str) -> str:
+    i, j = len(a) - 1, len(b) - 1
+    carry = 0
+    digits = []
+    while i >= 0 or j >= 0 or carry:
+        total = carry
+        if i >= 0:
+            total += int(a[i])
+            i -= 1
+        if j >= 0:
+            total += int(b[j])
+            j -= 1
+        digits.append(str(total % 2))
+        carry = total // 2
+    return "".join(reversed(digits))
+'''
+
+[[examples]]
+input = "a = '11', b = '1'"
+output = "'100'"
+note = "3 + 1 = 4"
+
+[[examples]]
+input = "a = '1010', b = '1011'"
+output = "'10101'"
+note = "10 + 11 = 21"
+
+[[hints]]
+text = "<p>Which end of the strings do you start from when you add by hand?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use two indices that move left, plus a <code>carry</code>. Keep going while either string has digits or a carry remains.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Each step: <code>digit = total % 2</code>, <code>carry = total // 2</code>. Reverse the collected digits at the end.</p>"
+
+[[approaches]]
+name = "Use Python integers"
+description = "<p><code>bin(int(a, 2) + int(b, 2))[2:]</code> works but hides the idea (and the interview).</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Manual carry"
+description = "<p>Add digit by digit from the right.</p>"
+time_complexity = "O(max(n, m))"
+space_complexity = "O(max(n, m))"
+is_optimal = true
+
+[[test_cases]]
+input = "'11', '1'"
+expected_output = "'100'"
+
+[[test_cases]]
+input = "'1010', '1011'"
+expected_output = "'10101'"
+
+[[test_cases]]
+input = "'0', '0'"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1', '1'"
+expected_output = "'10'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1111', '1'"
+expected_output = "'10000'"
+is_hidden = true
+
+[[test_cases]]
+input = "'0', '101'"
+expected_output = "'101'"
+is_hidden = true

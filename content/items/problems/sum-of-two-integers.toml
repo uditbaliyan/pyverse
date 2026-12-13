@@ -1,0 +1,97 @@
+uid = "problem:sum-of-two-integers"
+slug = "sum-of-two-integers"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Sum of Two Integers"
+difficulty = "medium"
+function_name = "get_sum"
+function_signature = "(a: int, b: int) -> int"
+trace_case = 2
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Bitwise XOR", "Bitwise AND", "Bit Shift", "Bit Mask"]
+constraints = ["-1000 <= a, b <= 1000", "Do not use the + or - operators"]
+description = "<p>Return <code>a + b</code> <strong>without using the <code>+</code> or <code>-</code> operators</strong>, using only bit operations. (Python integers are unbounded, so you must emulate 32-bit two's complement.)</p>"
+starter_code = '''
+def get_sum(a: int, b: int) -> int:
+    # XOR adds without carry; AND shifted left is the carry. Repeat until the carry is 0.
+    pass
+'''
+solution_code = '''
+def get_sum(a: int, b: int) -> int:
+    mask = 0xFFFFFFFF
+    a &= mask
+    b &= mask
+    while b:
+        carry = ((a & b) << 1) & mask
+        a = (a ^ b) & mask
+        b = carry
+    return a if a <= 0x7FFFFFFF else ~(a ^ mask)
+'''
+
+[[examples]]
+input = "a = 1, b = 2"
+output = "3"
+
+[[examples]]
+input = "a = 2, b = 3"
+output = "5"
+
+[[examples]]
+input = "a = -1, b = 1"
+output = "0"
+note = "Needs two's complement"
+
+[[hints]]
+text = "<p>How does a half-adder add two single bits? Which operator gives the sum bit and which gives the carry?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>a ^ b</code> is the sum without carries; <code>(a &amp; b) &lt;&lt; 1</code> is the carries. Add them by repeating the process.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Python ints never overflow, so mask to 32 bits at each step and convert back to a negative number at the end if bit 31 is set.</p>"
+
+[[approaches]]
+name = "Carry loop with a 32-bit mask"
+description = "<p>Repeat XOR and carry until no carry remains.</p>"
+time_complexity = "O(32)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "1, 2"
+expected_output = "3"
+
+[[test_cases]]
+input = "2, 3"
+expected_output = "5"
+
+[[test_cases]]
+input = "-1, 1"
+expected_output = "0"
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "-2, -3"
+expected_output = "-5"
+is_hidden = true
+
+[[test_cases]]
+input = "-5, 3"
+expected_output = "-2"
+is_hidden = true
+
+[[test_cases]]
+input = "999, -1000"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "1000, 1000"
+expected_output = "2000"
+is_hidden = true

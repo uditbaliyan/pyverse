@@ -1,0 +1,97 @@
+uid = "problem:roman-to-integer"
+slug = "roman-to-integer"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Roman to Integer"
+function_name = "roman_to_int"
+function_signature = "(s: str) -> int"
+trace_case = 3
+patterns = ["Math", "Strings"]
+techniques = ["Dict Lookup", "Reverse Iteration"]
+constraints = ["1 <= len(s) <= 15", "s contains only I, V, X, L, C, D, M", "Every input is a valid Roman numeral from 1 to 3999"]
+description = "<p>Roman numerals use <code>I=1, V=5, X=10, L=50, C=100, D=500, M=1000</code>. Normally larger symbols come first and values add up, but a smaller symbol <strong>before</strong> a larger one is subtracted (<code>IV = 4</code>, <code>XC = 90</code>). Convert the Roman numeral <code>s</code> to an integer.</p>"
+starter_code = '''
+def roman_to_int(s: str) -> int:
+    # Add each value, but subtract it when the next symbol is larger.
+    pass
+'''
+solution_code = '''
+def roman_to_int(s: str) -> int:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    total = 0
+    for i, ch in enumerate(s):
+        if i + 1 < len(s) and values[ch] < values[s[i + 1]]:
+            total -= values[ch]
+        else:
+            total += values[ch]
+    return total
+'''
+
+[[examples]]
+input = "s = 'III'"
+output = "3"
+
+[[examples]]
+input = "s = 'LVIII'"
+output = "58"
+note = "L = 50, V = 5, III = 3"
+
+[[examples]]
+input = "s = 'MCMXCIV'"
+output = "1994"
+note = "M = 1000, CM = 900, XC = 90, IV = 4"
+
+[[hints]]
+text = "<p>Most of the time you just add. When do you subtract?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Put the symbol values in a dict, then look at each symbol and the one after it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If the current value is smaller than the next one, subtract it; otherwise add it.</p>"
+
+[[approaches]]
+name = "Look ahead one symbol"
+description = "<p>Subtract a symbol when it is smaller than its successor.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'III'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'LVIII'"
+expected_output = "58"
+
+[[test_cases]]
+input = "'MCMXCIV'"
+expected_output = "1994"
+
+[[test_cases]]
+input = "'IV'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'IX'"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "'XL'"
+expected_output = "40"
+is_hidden = true
+
+[[test_cases]]
+input = "'MMMCMXCIX'"
+expected_output = "3999"
+is_hidden = true
+
+[[test_cases]]
+input = "'DCXXI'"
+expected_output = "621"
+is_hidden = true

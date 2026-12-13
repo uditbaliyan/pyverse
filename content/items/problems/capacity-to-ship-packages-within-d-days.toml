@@ -1,0 +1,107 @@
+uid = "problem:capacity-to-ship-packages-within-d-days"
+slug = "capacity-to-ship-packages-within-d-days"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Capacity To Ship Packages Within D Days"
+difficulty = "medium"
+function_name = "ship_within_days"
+function_signature = "(weights: list[int], days: int) -> int"
+trace_case = 3
+patterns = ["Binary Search", "Greedy"]
+techniques = ["Pivot Search", "Accumulator"]
+constraints = ["1 <= days <= len(weights) <= 5 * 10^4", "1 <= weights[i] <= 500"]
+description = "<p>Packages with the given <code>weights</code> must ship <strong>in order</strong>, one ship load per day, and a load cannot exceed the ship's capacity. Return the <strong>least capacity</strong> that gets everything shipped within <code>days</code> days.</p>"
+starter_code = '''
+def ship_within_days(weights: list[int], days: int) -> int:
+    # Binary search the capacity; for each guess, simulate loading greedily.
+    pass
+'''
+solution_code = '''
+def ship_within_days(weights: list[int], days: int) -> int:
+    def days_needed(capacity: int) -> int:
+        used, load = 1, 0
+        for w in weights:
+            if load + w > capacity:
+                used += 1
+                load = 0
+            load += w
+        return used
+
+    low, high = max(weights), sum(weights)
+    while low < high:
+        mid = (low + high) // 2
+        if days_needed(mid) <= days:
+            high = mid
+        else:
+            low = mid + 1
+    return low
+'''
+
+[[examples]]
+input = "weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5"
+output = "15"
+note = "[1..5] [6,7] [8] [9] [10]"
+
+[[examples]]
+input = "weights = [3, 2, 2, 4, 1, 4], days = 3"
+output = "6"
+
+[[examples]]
+input = "weights = [1, 2, 3, 1, 1], days = 4"
+output = "3"
+
+[[hints]]
+text = "<p>Rather than searching the schedule, what if you guessed a capacity and checked if it works?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The capacity is at least <code>max(weights)</code> and at most <code>sum(weights)</code>. A larger capacity never needs more days.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Binary search that range. A guess works when greedy loading (start a new day when the next package will not fit) uses at most <code>days</code> days.</p>"
+
+[[approaches]]
+name = "Try every capacity"
+description = "<p>Increase capacity until the schedule fits.</p>"
+time_complexity = "O(n · sum)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search on capacity"
+description = "<p>Feasibility is monotone in the capacity.</p>"
+time_complexity = "O(n log sum)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5"
+expected_output = "15"
+
+[[test_cases]]
+input = "[3, 2, 2, 4, 1, 4], 3"
+expected_output = "6"
+
+[[test_cases]]
+input = "[1, 2, 3, 1, 1], 4"
+expected_output = "3"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], 3"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], 1"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 50, 100, 100, 50, 10], 2"
+expected_output = "160"
+is_hidden = true

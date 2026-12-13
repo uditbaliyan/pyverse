@@ -1,0 +1,96 @@
+uid = "problem:word-pattern"
+slug = "word-pattern"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Word Pattern"
+function_name = "word_pattern"
+function_signature = "(pattern: str, s: str) -> bool"
+trace_case = 1
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup", "Early Return"]
+constraints = ["1 <= len(pattern) <= 300", "pattern uses lowercase letters", "s holds lowercase words separated by single spaces"]
+description = "<p>Return <code>True</code> if the string <code>s</code> follows <code>pattern</code>: there is a <strong>one-to-one</strong> match between each letter of <code>pattern</code> and each word of <code>s</code>.</p>"
+starter_code = '''
+def word_pattern(pattern: str, s: str) -> bool:
+    # Split s into words, then map letter ↔ word both ways.
+    pass
+'''
+solution_code = '''
+def word_pattern(pattern: str, s: str) -> bool:
+    words = s.split()
+    if len(words) != len(pattern):
+        return False
+    letter_to_word: dict[str, str] = {}
+    word_to_letter: dict[str, str] = {}
+    for letter, word in zip(pattern, words):
+        if letter_to_word.get(letter, word) != word or word_to_letter.get(word, letter) != letter:
+            return False
+        letter_to_word[letter] = word
+        word_to_letter[word] = letter
+    return True
+'''
+
+[[examples]]
+input = "pattern = 'abba', s = 'dog cat cat dog'"
+output = "True"
+note = "a→dog, b→cat"
+
+[[examples]]
+input = "pattern = 'abba', s = 'dog cat cat fish'"
+output = "False"
+note = "a would map to both dog and fish"
+
+[[examples]]
+input = "pattern = 'aaaa', s = 'dog cat cat dog'"
+output = "False"
+note = "a cannot map to different words"
+
+[[hints]]
+text = "<p>This is Isomorphic Strings with words instead of characters. First, are the lengths even compatible?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>s.split()</code> gives the words. Keep a letter→word map and a word→letter map.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return <code>False</code> as soon as either map disagrees with the current pair.</p>"
+
+[[approaches]]
+name = "Two maps"
+description = "<p>Keep both directions consistent while scanning.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'abba', 'dog cat cat dog'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'abba', 'dog cat cat fish'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'aaaa', 'dog cat cat dog'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'abba', 'dog dog dog dog'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'b c a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 'x y'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab', 'cat'"
+expected_output = "False"
+is_hidden = true

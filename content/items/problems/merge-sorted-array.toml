@@ -1,0 +1,100 @@
+uid = "problem:merge-sorted-array"
+slug = "merge-sorted-array"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Merge Sorted Array"
+function_name = "merge_sorted_arrays"
+function_signature = "(nums1: list[int], m: int, nums2: list[int], n: int) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers", "Merge"]
+techniques = ["Three Pointers", "Reverse Iteration"]
+constraints = ["len(nums1) == m + n", "len(nums2) == n", "0 <= m, n <= 200"]
+description = "<p><code>nums1</code> holds <code>m</code> sorted numbers followed by <code>n</code> zeros of spare room. <code>nums2</code> holds <code>n</code> sorted numbers. Merge <code>nums2</code> into <code>nums1</code> so the result is sorted, and return <code>nums1</code>.</p><p>Do it <strong>in place from the back</strong> so nothing gets overwritten before it is read.</p>"
+starter_code = '''
+def merge_sorted_arrays(nums1: list[int], m: int, nums2: list[int], n: int) -> list[int]:
+    # Write the largest remaining value at the end and move backwards.
+    pass
+'''
+solution_code = '''
+def merge_sorted_arrays(nums1: list[int], m: int, nums2: list[int], n: int) -> list[int]:
+    i, j, write = m - 1, n - 1, m + n - 1
+    while j >= 0:
+        if i >= 0 and nums1[i] > nums2[j]:
+            nums1[write] = nums1[i]
+            i -= 1
+        else:
+            nums1[write] = nums2[j]
+            j -= 1
+        write -= 1
+    return nums1
+'''
+
+[[examples]]
+input = "nums1 = [1, 2, 3, 0, 0, 0], m = 3, nums2 = [2, 5, 6], n = 3"
+output = "[1, 2, 2, 3, 5, 6]"
+
+[[examples]]
+input = "nums1 = [1], m = 1, nums2 = [], n = 0"
+output = "[1]"
+note = "Nothing to merge"
+
+[[examples]]
+input = "nums1 = [0], m = 0, nums2 = [1], n = 1"
+output = "[1]"
+note = "nums1 starts empty"
+
+[[hints]]
+text = "<p>If you merge from the front, you overwrite numbers you still need. Which end is free?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The back of <code>nums1</code> is empty space. Fill it starting with the <em>largest</em> value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep pointers at the last real element of each list and a write pointer at the very end. Copy the bigger one and step back.</p>"
+
+[[approaches]]
+name = "Merge into a new list"
+description = "<p>Standard merge, then copy back.</p>"
+time_complexity = "O(m + n)"
+space_complexity = "O(m + n)"
+
+[[approaches]]
+name = "Merge from the back"
+description = "<p>Write into the spare room at the end of <code>nums1</code>.</p>"
+time_complexity = "O(m + n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3"
+expected_output = "[1, 2, 2, 3, 5, 6]"
+
+[[test_cases]]
+input = "[1], 1, [], 0"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[0], 0, [1], 1"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[4, 5, 6, 0, 0, 0], 3, [1, 2, 3], 3"
+expected_output = "[1, 2, 3, 4, 5, 6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 0, 0, 0], 3, [4, 5, 6], 3"
+expected_output = "[1, 2, 3, 4, 5, 6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 0], 1, [1], 1"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], 0, [1, 2, 3], 3"
+expected_output = "[1, 2, 3]"
+is_hidden = true

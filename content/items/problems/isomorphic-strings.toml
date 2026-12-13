@@ -1,0 +1,99 @@
+uid = "problem:isomorphic-strings"
+slug = "isomorphic-strings"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Isomorphic Strings"
+function_name = "is_isomorphic"
+function_signature = "(s: str, t: str) -> bool"
+trace_case = 3
+patterns = ["Hash Map"]
+techniques = ["Dict Lookup", "Early Return"]
+constraints = ["1 <= len(s) <= 5 * 10^4", "len(t) == len(s)"]
+description = "<p>Two strings are <strong>isomorphic</strong> if the characters of <code>s</code> can be replaced to get <code>t</code>, where each character maps to exactly one character, order is kept, and no two characters map to the same one. A character may map to itself.</p>"
+starter_code = '''
+def is_isomorphic(s: str, t: str) -> bool:
+    # Track the mapping in both directions.
+    pass
+'''
+solution_code = '''
+def is_isomorphic(s: str, t: str) -> bool:
+    forward: dict[str, str] = {}
+    backward: dict[str, str] = {}
+    for a, b in zip(s, t):
+        if forward.get(a, b) != b or backward.get(b, a) != a:
+            return False
+        forward[a] = b
+        backward[b] = a
+    return True
+'''
+
+[[examples]]
+input = "s = 'egg', t = 'add'"
+output = "True"
+note = "e→a, g→d"
+
+[[examples]]
+input = "s = 'foo', t = 'bar'"
+output = "False"
+note = "o cannot map to both a and r"
+
+[[examples]]
+input = "s = 'paper', t = 'title'"
+output = "True"
+note = "p→t, a→i, e→l, r→e"
+
+[[hints]]
+text = "<p>Checking one direction misses cases like <code>\"ab\"</code> vs <code>\"aa\"</code>. Why?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep two dicts: <code>s→t</code> and <code>t→s</code>. Both must stay consistent.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each pair <code>(a, b)</code>, fail if <code>a</code> was mapped to something else, or <code>b</code> was already the image of something else.</p>"
+
+[[approaches]]
+name = "Two dictionaries"
+description = "<p>Check each pair against both mappings as you scan.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[approaches]]
+name = "Compare patterns"
+description = "<p>Replace each character by the index of its first occurrence for both strings and compare the two lists.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[test_cases]]
+input = "'egg', 'add'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'foo', 'bar'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'paper', 'title'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'badc', 'baba'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 'a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab', 'aa'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcabc', 'xyzxyz'"
+expected_output = "True"
+is_hidden = true

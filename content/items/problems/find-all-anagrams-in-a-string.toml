@@ -1,0 +1,97 @@
+uid = "problem:find-all-anagrams-in-a-string"
+slug = "find-all-anagrams-in-a-string"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Find All Anagrams in a String"
+difficulty = "medium"
+function_name = "find_anagrams"
+function_signature = "(s: str, p: str) -> list[int]"
+trace_case = 2
+patterns = ["Sliding Window", "Hash Map"]
+techniques = ["Dict Counting", "Shrinking Window"]
+constraints = ["1 <= len(s), len(p) <= 3 * 10^4", "Lowercase letters only"]
+description = "<p>Return the start index of every substring of <code>s</code> that is an <strong>anagram</strong> of <code>p</code>, in increasing order.</p>"
+starter_code = '''
+def find_anagrams(s: str, p: str) -> list[int]:
+    # Same window as Permutation in String, but record every match.
+    pass
+'''
+solution_code = '''
+def find_anagrams(s: str, p: str) -> list[int]:
+    result = []
+    if len(p) > len(s):
+        return result
+    need = [0] * 26
+    window = [0] * 26
+    for ch in p:
+        need[ord(ch) - 97] += 1
+    for i, ch in enumerate(s):
+        window[ord(ch) - 97] += 1
+        if i >= len(p):
+            window[ord(s[i - len(p)]) - 97] -= 1
+        if window == need:
+            result.append(i - len(p) + 1)
+    return result
+'''
+
+[[examples]]
+input = "s = 'cbaebabacd', p = 'abc'"
+output = "[0, 6]"
+note = "\"cba\" and \"bac\""
+
+[[examples]]
+input = "s = 'abab', p = 'ab'"
+output = "[0, 1, 2]"
+note = "\"ab\", \"ba\", \"ab\""
+
+[[hints]]
+text = "<p>This is the same idea as checking for a permutation, but you must report every position.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Maintain a 26-slot count array for the current window and compare it with the counts of <code>p</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the arrays are equal the window ends at <code>i</code>, so it starts at <code>i - len(p) + 1</code>.</p>"
+
+[[approaches]]
+name = "Sort every window"
+description = "<p>Sort each substring of length <code>len(p)</code>.</p>"
+time_complexity = "O(n · m log m)"
+space_complexity = "O(m)"
+
+[[approaches]]
+name = "Sliding count array"
+description = "<p>Slide and compare 26 counters.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'cbaebabacd', 'abc'"
+expected_output = "[0, 6]"
+
+[[test_cases]]
+input = "'abab', 'ab'"
+expected_output = "[0, 1, 2]"
+
+[[test_cases]]
+input = "'a', 'b'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa', 'aaa'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'baa', 'aa'"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaaa', 'aa'"
+expected_output = "[0, 1, 2, 3]"
+is_hidden = true

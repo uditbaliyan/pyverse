@@ -1,0 +1,107 @@
+uid = "problem:palindrome-number"
+slug = "palindrome-number"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Palindrome Number"
+function_name = "is_palindrome_number"
+function_signature = "(x: int) -> bool"
+trace_case = 1
+patterns = ["Math", "Two Pointers"]
+techniques = ["Integer Division", "Modulo", "Early Return"]
+constraints = ["-2^31 <= x <= 2^31 - 1"]
+description = "<p>Return <code>True</code> if the integer <code>x</code> reads the same forwards and backwards. Negative numbers are never palindromes. Try to solve it <strong>without converting to a string</strong>.</p>"
+starter_code = '''
+def is_palindrome_number(x: int) -> bool:
+    # Reverse half of the digits and compare with the other half.
+    pass
+'''
+solution_code = '''
+def is_palindrome_number(x: int) -> bool:
+    if x < 0 or (x % 10 == 0 and x != 0):
+        return False
+    reversed_half = 0
+    while x > reversed_half:
+        x, digit = divmod(x, 10)
+        reversed_half = reversed_half * 10 + digit
+    return x == reversed_half or x == reversed_half // 10
+'''
+
+[[examples]]
+input = "x = 121"
+output = "True"
+
+[[examples]]
+input = "x = -121"
+output = "False"
+note = "The minus sign makes it read 121-"
+
+[[examples]]
+input = "x = 10"
+output = "False"
+note = "Reads 01 backwards"
+
+[[hints]]
+text = "<p>Numbers ending in 0 can only be palindromes if they are 0 itself. Why?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build the reverse of the <em>second half</em> of the digits while shrinking <code>x</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop when <code>x &lt;= reversed_half</code>. For an odd number of digits, drop the middle digit with <code>reversed_half // 10</code>.</p>"
+
+[[approaches]]
+name = "Compare with the string"
+description = "<p><code>str(x) == str(x)[::-1]</code>.</p>"
+time_complexity = "O(log x)"
+space_complexity = "O(log x)"
+
+[[approaches]]
+name = "Reverse half the number"
+description = "<p>Avoids overflow concerns and extra memory.</p>"
+time_complexity = "O(log x)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "121"
+expected_output = "True"
+
+[[test_cases]]
+input = "-121"
+expected_output = "False"
+
+[[test_cases]]
+input = "10"
+expected_output = "False"
+
+[[test_cases]]
+input = "0"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "1221"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "12321"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "123454321"
+expected_output = "True"
+is_hidden = true

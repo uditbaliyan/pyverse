@@ -1,0 +1,97 @@
+uid = "problem:contains-duplicate-ii"
+slug = "contains-duplicate-ii"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Contains Duplicate II"
+function_name = "contains_nearby_duplicate"
+function_signature = "(nums: list[int], k: int) -> bool"
+trace_case = 3
+patterns = ["Hash Map"]
+techniques = ["Last Seen Index", "Dict Lookup"]
+constraints = ["1 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9", "0 <= k <= 10^5"]
+description = "<p>Given a list <code>nums</code> and an integer <code>k</code>, return <code>True</code> if some value appears at two different indices <code>i</code> and <code>j</code> with <code>abs(i - j) &lt;= k</code>. Otherwise return <code>False</code>.</p>"
+starter_code = '''
+def contains_nearby_duplicate(nums: list[int], k: int) -> bool:
+    # Remember where each value was last seen.
+    pass
+'''
+solution_code = '''
+def contains_nearby_duplicate(nums: list[int], k: int) -> bool:
+    last_seen: dict[int, int] = {}
+    for i, value in enumerate(nums):
+        if value in last_seen and i - last_seen[value] <= k:
+            return True
+        last_seen[value] = i
+    return False
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 1], k = 3"
+output = "True"
+note = "The two 1s are 3 apart"
+
+[[examples]]
+input = "nums = [1, 0, 1, 1], k = 1"
+output = "True"
+note = "indices 2 and 3 hold 1"
+
+[[examples]]
+input = "nums = [1, 2, 3, 1, 2, 3], k = 2"
+output = "False"
+note = "Equal values are always 3 apart"
+
+[[hints]]
+text = "<p>Comparing every pair works but is O(n²). What single fact about each value would let you decide in one step?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a <code>dict</code> from value to the <em>latest</em> index where you saw it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>At index <code>i</code>, if the value is in the dict and <code>i - last_seen[value] &lt;= k</code>, return <code>True</code>. Then overwrite the stored index.</p>"
+
+[[approaches]]
+name = "Check every pair"
+description = "<p>Compare each index with the next <code>k</code> indices.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Last-seen dictionary"
+description = "<p>Only the most recent occurrence can be the closest, so one index per value is enough.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 3, 1], 3"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 0, 1, 1], 1"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 3, 1, 2, 3], 2"
+expected_output = "False"
+
+[[test_cases]]
+input = "[99, 99], 2"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 1], 1"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 8, 9, 7], 0"
+expected_output = "False"
+is_hidden = true

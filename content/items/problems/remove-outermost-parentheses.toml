@@ -1,0 +1,96 @@
+uid = "problem:remove-outermost-parentheses"
+slug = "remove-outermost-parentheses"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Remove Outermost Parentheses"
+function_name = "remove_outer_parentheses"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Stack", "Strings"]
+techniques = ["Counter Variable", "String Join"]
+constraints = ["1 <= len(s) <= 10^5", "s is a valid parentheses string"]
+description = "<p>A valid parentheses string splits into <strong>primitive</strong> pieces (the smallest non-empty valid pieces). Remove the outermost pair of parentheses from every primitive piece and return the result.</p>"
+starter_code = '''
+def remove_outer_parentheses(s: str) -> str:
+    # Track the nesting depth; skip a "(" at depth 0 and a ")" that returns to depth 0.
+    pass
+'''
+solution_code = '''
+def remove_outer_parentheses(s: str) -> str:
+    depth = 0
+    kept = []
+    for ch in s:
+        if ch == "(":
+            if depth > 0:
+                kept.append(ch)
+            depth += 1
+        else:
+            depth -= 1
+            if depth > 0:
+                kept.append(ch)
+    return "".join(kept)
+'''
+
+[[examples]]
+input = "s = '(()())(())'"
+output = "'()()()'"
+note = "\"(()())\" + \"(())\" → \"()()\" + \"()\""
+
+[[examples]]
+input = "s = '(()())(())(()(()))'"
+output = "'()()()()(())'"
+
+[[examples]]
+input = "s = '()()'"
+output = "''"
+note = "Each primitive is just \"()\""
+
+[[hints]]
+text = "<p>An opening bracket is \"outer\" when nothing is open yet. What number tells you how many are open?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a <code>depth</code> counter. Add a \"(\" to the output only if depth is already above 0 (before incrementing).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For \")\", decrement first, then add it only if depth is still above 0.</p>"
+
+[[approaches]]
+name = "Depth counter"
+description = "<p>No stack needed: only the depth matters.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'(()())(())'"
+expected_output = "'()()()'"
+
+[[test_cases]]
+input = "'(()())(())(()(()))'"
+expected_output = "'()()()()(())'"
+
+[[test_cases]]
+input = "'()()'"
+expected_output = "''"
+
+[[test_cases]]
+input = "'()'"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'(())'"
+expected_output = "'()'"
+is_hidden = true
+
+[[test_cases]]
+input = "'((()))'"
+expected_output = "'(())'"
+is_hidden = true
+
+[[test_cases]]
+input = "'(()(()))()'"
+expected_output = "'()(())'"
+is_hidden = true

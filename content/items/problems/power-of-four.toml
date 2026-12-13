@@ -1,0 +1,118 @@
+uid = "problem:power-of-four"
+slug = "power-of-four"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Power of Four"
+function_name = "is_power_of_four"
+function_signature = "(n: int) -> bool"
+trace_case = 3
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Bit Shift", "Early Return"]
+constraints = ["-2^31 <= n <= 2^31 - 1"]
+description = "<p>Return <code>True</code> if <code>n</code> is a power of four (<code>1, 4, 16, 64, ...</code>).</p>"
+starter_code = '''
+def is_power_of_four(n: int) -> bool:
+    # Start from 1 and shift left by 2 (multiply by 4) until you reach or pass n.
+    pass
+'''
+solution_code = '''
+def is_power_of_four(n: int) -> bool:
+    if n <= 0:
+        return False
+    power = 1
+    while power < n:
+        power <<= 2
+    return power == n
+'''
+
+[[examples]]
+input = "n = 16"
+output = "True"
+note = "4²"
+
+[[examples]]
+input = "n = 5"
+output = "False"
+note = "Between 4 and 16"
+
+[[examples]]
+input = "n = 64"
+output = "True"
+note = "4³"
+
+[[hints]]
+text = "<p>Powers of four are 1, 4, 16, 64… Is there a simple way to walk through them?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Shifting left by 2 bits multiplies by 4: <code>power &lt;&lt;= 2</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start at 1, shift until <code>power &gt;= n</code>, then check <code>power == n</code>. Remember to reject <code>n &lt;= 0</code>.</p>"
+
+[[approaches]]
+name = "Divide by four"
+description = "<p>Keep dividing by 4 while divisible, then check you reached 1.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Shift a power up to n"
+description = "<p>Walk through 1, 4, 16, … with <code>&lt;&lt; 2</code>.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Constant-time bit mask"
+description = "<p>A power of four has exactly one set bit (<code>n &amp; (n - 1) == 0</code>) and it is in an even position (<code>n &amp; 0x55555555 != 0</code>).</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "16"
+expected_output = "True"
+
+[[test_cases]]
+input = "5"
+expected_output = "False"
+
+[[test_cases]]
+input = "64"
+expected_output = "True"
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "-4"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483647"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "1073741824"
+expected_output = "True"
+is_hidden = true

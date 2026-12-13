@@ -1,0 +1,97 @@
+uid = "problem:valid-perfect-square"
+slug = "valid-perfect-square"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Valid Perfect Square"
+function_name = "is_perfect_square"
+function_signature = "(num: int) -> bool"
+trace_case = 2
+patterns = ["Binary Search", "Math"]
+techniques = ["Early Return"]
+constraints = ["1 <= num <= 2^31 - 1"]
+description = "<p>Return <code>True</code> if <code>num</code> is a perfect square (the square of an integer). Do not use <code>sqrt</code> or <code>** 0.5</code>.</p>"
+starter_code = '''
+def is_perfect_square(num: int) -> bool:
+    # Binary search for an integer whose square equals num.
+    pass
+'''
+solution_code = '''
+def is_perfect_square(num: int) -> bool:
+    low, high = 1, num
+    while low <= high:
+        mid = (low + high) // 2
+        square = mid * mid
+        if square == num:
+            return True
+        if square < num:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+'''
+
+[[examples]]
+input = "num = 16"
+output = "True"
+note = "4 × 4"
+
+[[examples]]
+input = "num = 14"
+output = "False"
+
+[[hints]]
+text = "<p>If a square root exists it is between 1 and <code>num</code>. How can you search that range quickly?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Square the middle value and compare it with <code>num</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Too small → search right; too big → search left; equal → <code>True</code>.</p>"
+
+[[approaches]]
+name = "Try every integer"
+description = "<p>Check each r until r * r reaches num.</p>"
+time_complexity = "O(√n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Binary search"
+description = "<p>Halve the candidate range each step.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "16"
+expected_output = "True"
+
+[[test_cases]]
+input = "14"
+expected_output = "False"
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "808201"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483647"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "2147395600"
+expected_output = "True"
+is_hidden = true

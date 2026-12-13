@@ -1,0 +1,102 @@
+uid = "problem:k-th-symbol-in-grammar"
+slug = "k-th-symbol-in-grammar"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "K-th Symbol in Grammar"
+difficulty = "medium"
+function_name = "kth_grammar"
+function_signature = "(n: int, k: int) -> int"
+trace_case = 3
+patterns = ["Recursion", "Math"]
+techniques = ["Recursion", "Conditional Expression"]
+constraints = ["1 <= n <= 30", "1 <= k <= 2^(n - 1)"]
+description = "<p>Row 1 is <code>0</code>. Each next row is made by replacing every <code>0</code> in the previous row with <code>01</code> and every <code>1</code> with <code>10</code>. So row 2 is <code>01</code>, row 3 is <code>0110</code>, row 4 is <code>01101001</code>. Return the <code>k</code>-th symbol (1-indexed) in row <code>n</code>.</p>"
+starter_code = '''
+def kth_grammar(n: int, k: int) -> int:
+    # The k-th symbol of row n comes from the ((k + 1) // 2)-th symbol of row n - 1.
+    pass
+'''
+solution_code = '''
+def kth_grammar(n: int, k: int) -> int:
+    if n == 1:
+        return 0
+    parent = kth_grammar(n - 1, (k + 1) // 2)
+    if k % 2 == 1:
+        return parent
+    return 1 - parent
+'''
+
+[[examples]]
+input = "n = 1, k = 1"
+output = "0"
+
+[[examples]]
+input = "n = 2, k = 2"
+output = "1"
+note = "Row 2 is 01"
+
+[[examples]]
+input = "n = 4, k = 5"
+output = "1"
+note = "Row 4 is 01101001"
+
+[[hints]]
+text = "<p>Writing out every row is exponential. Each symbol only depends on one symbol in the row above. Which one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The symbol at position k came from position <code>(k + 1) // 2</code> in the previous row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If k is odd it equals its parent; if k is even it is the opposite of its parent.</p>"
+
+[[approaches]]
+name = "Build every row"
+description = "<p>Expand strings up to row n.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(2ⁿ)"
+
+[[approaches]]
+name = "Trace the parent chain"
+description = "<p>Recurse upward, flipping the bit when k is even.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "0"
+
+[[test_cases]]
+input = "2, 2"
+expected_output = "1"
+
+[[test_cases]]
+input = "4, 5"
+expected_output = "1"
+
+[[test_cases]]
+input = "3, 3"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 8"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 11"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "30, 434991989"
+expected_output = "0"
+is_hidden = true

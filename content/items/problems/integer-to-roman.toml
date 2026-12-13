@@ -1,0 +1,100 @@
+uid = "problem:integer-to-roman"
+slug = "integer-to-roman"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Integer to Roman"
+difficulty = "medium"
+function_name = "int_to_roman"
+function_signature = "(num: int) -> str"
+trace_case = 1
+patterns = ["Math", "Greedy"]
+techniques = ["Integer Division", "String Join"]
+constraints = ["1 <= num <= 3999"]
+description = "<p>Convert the integer <code>num</code> to a Roman numeral. Use the usual subtractive forms: <code>IV</code>, <code>IX</code>, <code>XL</code>, <code>XC</code>, <code>CD</code>, <code>CM</code>.</p>"
+starter_code = '''
+def int_to_roman(num: int) -> str:
+    # Go through the symbol values from largest to smallest and take as many of each as fit.
+    pass
+'''
+solution_code = '''
+def int_to_roman(num: int) -> str:
+    table = [
+        (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+        (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+        (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+    ]
+    parts = []
+    for value, symbol in table:
+        count, num = divmod(num, value)
+        parts.append(symbol * count)
+    return "".join(parts)
+'''
+
+[[examples]]
+input = "num = 3"
+output = "'III'"
+
+[[examples]]
+input = "num = 58"
+output = "'LVIII'"
+note = "50 + 5 + 3"
+
+[[examples]]
+input = "num = 1994"
+output = "'MCMXCIV'"
+note = "1000 + 900 + 90 + 4"
+
+[[hints]]
+text = "<p>Think greedy: use the biggest symbol that still fits, again and again.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Include the subtractive pairs (900, 400, 90, 40, 9, 4) in your table so you never need special cases.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>count, num = divmod(num, value)</code> tells you how many copies of the symbol to emit.</p>"
+
+[[approaches]]
+name = "Greedy with a value table"
+description = "<p>Walk the table from large to small, emitting symbols.</p>"
+time_complexity = "O(1) (at most 13 steps)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "3"
+expected_output = "'III'"
+
+[[test_cases]]
+input = "58"
+expected_output = "'LVIII'"
+
+[[test_cases]]
+input = "1994"
+expected_output = "'MCMXCIV'"
+
+[[test_cases]]
+input = "4"
+expected_output = "'IV'"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "'IX'"
+is_hidden = true
+
+[[test_cases]]
+input = "3999"
+expected_output = "'MMMCMXCIX'"
+is_hidden = true
+
+[[test_cases]]
+input = "444"
+expected_output = "'CDXLIV'"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "'M'"
+is_hidden = true

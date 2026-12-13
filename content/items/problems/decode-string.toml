@@ -1,0 +1,105 @@
+uid = "problem:decode-string"
+slug = "decode-string"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Decode String"
+difficulty = "medium"
+function_name = "decode_string"
+function_signature = "(s: str) -> str"
+trace_case = 2
+patterns = ["Stack", "Parsing"]
+techniques = ["Stack", "Tuple Unpacking", "String Repetition"]
+constraints = ["1 <= len(s) <= 30", "Digits only appear as repeat counts", "The input is always valid", "Repeat counts are in [1, 300]"]
+description = "<p>Decode a string with the rule <code>k[encoded]</code>, meaning <code>encoded</code> repeated <code>k</code> times. Rules can be nested. For example <code>\"3[a2[c]]\"</code> becomes <code>\"accaccacc\"</code>.</p>"
+starter_code = '''
+def decode_string(s: str) -> str:
+    # When you see "[" save the current text and repeat count; when you see "]" restore them.
+    pass
+'''
+solution_code = '''
+def decode_string(s: str) -> str:
+    stack: list[tuple[str, int]] = []
+    current = ""
+    count = 0
+    for ch in s:
+        if ch.isdigit():
+            count = count * 10 + int(ch)
+        elif ch == "[":
+            stack.append((current, count))
+            current, count = "", 0
+        elif ch == "]":
+            previous, repeat = stack.pop()
+            current = previous + current * repeat
+        else:
+            current += ch
+    return current
+'''
+
+[[examples]]
+input = "s = '3[a]2[bc]'"
+output = "'aaabcbc'"
+
+[[examples]]
+input = "s = '3[a2[c]]'"
+output = "'accaccacc'"
+note = "Inner rule first"
+
+[[examples]]
+input = "s = '2[abc]3[cd]ef'"
+output = "'abcabccdcdcdef'"
+
+[[hints]]
+text = "<p>Brackets nest, so you will need to remember an outer context while decoding an inner one.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a running <code>current</code> string and a running number. On \"[\" push both onto a stack and start fresh.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>On \"]\" pop <code>(previous, repeat)</code> and set <code>current = previous + current * repeat</code>.</p>"
+
+[[approaches]]
+name = "Stack of (text, count)"
+description = "<p>One pass; each bracket pair saves and restores state.</p>"
+time_complexity = "O(n · max output)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[approaches]]
+name = "Recursion"
+description = "<p>Parse a bracket group by calling the function on the inside.</p>"
+time_complexity = "O(n · max output)"
+space_complexity = "O(depth)"
+
+[[test_cases]]
+input = "'3[a]2[bc]'"
+expected_output = "'aaabcbc'"
+
+[[test_cases]]
+input = "'3[a2[c]]'"
+expected_output = "'accaccacc'"
+
+[[test_cases]]
+input = "'2[abc]3[cd]ef'"
+expected_output = "'abcabccdcdcdef'"
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "'abc'"
+is_hidden = true
+
+[[test_cases]]
+input = "'10[a]'"
+expected_output = "'aaaaaaaaaa'"
+is_hidden = true
+
+[[test_cases]]
+input = "'2[2[2[a]]]'"
+expected_output = "'aaaaaaaa'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1[x]1[y]'"
+expected_output = "'xy'"
+is_hidden = true

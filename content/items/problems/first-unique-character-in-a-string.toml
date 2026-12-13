@@ -1,0 +1,87 @@
+uid = "problem:first-unique-character-in-a-string"
+slug = "first-unique-character-in-a-string"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "First Unique Character in a String"
+function_name = "first_unique_char"
+function_signature = "(s: str) -> int"
+trace_case = 2
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting", "Two Pass"]
+constraints = ["1 <= len(s) <= 10^5", "s uses lowercase letters"]
+description = "<p>Return the <strong>index</strong> of the first character in <code>s</code> that does not repeat anywhere in the string. If there is none, return <code>-1</code>.</p>"
+starter_code = '''
+def first_unique_char(s: str) -> int:
+    # First pass: count. Second pass: find the first count of 1.
+    pass
+'''
+solution_code = '''
+def first_unique_char(s: str) -> int:
+    counts: dict[str, int] = {}
+    for ch in s:
+        counts[ch] = counts.get(ch, 0) + 1
+    for i, ch in enumerate(s):
+        if counts[ch] == 1:
+            return i
+    return -1
+'''
+
+[[examples]]
+input = "s = 'leetcode'"
+output = "0"
+note = "l appears once"
+
+[[examples]]
+input = "s = 'loveleetcode'"
+output = "2"
+note = "v is the first character that appears once"
+
+[[examples]]
+input = "s = 'aabb'"
+output = "-1"
+note = "Every letter repeats"
+
+[[hints]]
+text = "<p>You cannot know whether a letter is unique until you have seen the whole string. How can you split the work?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Pass 1 builds a count per letter. Pass 2 walks the string in order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return the first index whose letter has count 1.</p>"
+
+[[approaches]]
+name = "Two passes with counts"
+description = "<p>Count first, then scan in original order.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) (26 letters)"
+is_optimal = true
+
+[[test_cases]]
+input = "'leetcode'"
+expected_output = "0"
+
+[[test_cases]]
+input = "'loveleetcode'"
+expected_output = "2"
+
+[[test_cases]]
+input = "'aabb'"
+expected_output = "-1"
+
+[[test_cases]]
+input = "'z'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'aadadaad'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcabcd'"
+expected_output = "6"
+is_hidden = true

@@ -1,0 +1,98 @@
+uid = "problem:reverse-vowels-of-a-string"
+slug = "reverse-vowels-of-a-string"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Reverse Vowels of a String"
+function_name = "reverse_vowels"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "Swap", "Set"]
+constraints = ["1 <= len(s) <= 3 * 10^5", "s has printable ASCII characters"]
+description = "<p>Reverse only the <strong>vowels</strong> (<code>a e i o u</code>, upper or lower case) of <code>s</code>. All other characters stay where they are.</p>"
+starter_code = '''
+def reverse_vowels(s: str) -> str:
+    # Move two pointers inward until each rests on a vowel, then swap.
+    pass
+'''
+solution_code = '''
+def reverse_vowels(s: str) -> str:
+    vowels = set("aeiouAEIOU")
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        while left < right and chars[left] not in vowels:
+            left += 1
+        while left < right and chars[right] not in vowels:
+            right -= 1
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return "".join(chars)
+'''
+
+[[examples]]
+input = "s = 'IceCreAm'"
+output = "'AceCreIm'"
+note = "The vowels I, e, A, e become A, e, e, I"
+
+[[examples]]
+input = "s = 'leetcode'"
+output = "'leotcede'"
+
+[[hints]]
+text = "<p>Strings are immutable in Python. What type is easier to swap in?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Convert to a list. Use a left pointer from the start and a right pointer from the end.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Move each pointer until it hits a vowel, swap, and continue inward.</p>"
+
+[[approaches]]
+name = "Collect then refill"
+description = "<p>Collect the vowels, reverse them, and write them back in order.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>Swap vowels from both ends in a single pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'IceCreAm'"
+expected_output = "'AceCreIm'"
+
+[[test_cases]]
+input = "'leetcode'"
+expected_output = "'leotcede'"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'bcd'"
+expected_output = "'bcd'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aA'"
+expected_output = "'Aa'"
+is_hidden = true
+
+[[test_cases]]
+input = "'hello'"
+expected_output = "'holle'"
+is_hidden = true
+
+[[test_cases]]
+input = "'race car'"
+expected_output = "'race car'"
+is_hidden = true

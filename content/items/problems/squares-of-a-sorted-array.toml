@@ -1,0 +1,95 @@
+uid = "problem:squares-of-a-sorted-array"
+slug = "squares-of-a-sorted-array"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Squares of a Sorted Array"
+function_name = "sorted_squares"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Two Pointers", "Index Arithmetic"]
+constraints = ["1 <= len(nums) <= 10^4", "-10^4 <= nums[i] <= 10^4", "nums is sorted in non-decreasing order"]
+description = "<p><code>nums</code> is sorted in non-decreasing order. Return a list of the <strong>squares</strong> of each number, also sorted in non-decreasing order. Try to beat <code>sorted(x * x for x in nums)</code>.</p>"
+starter_code = '''
+def sorted_squares(nums: list[int]) -> list[int]:
+    # The largest square is always at one of the two ends.
+    pass
+'''
+solution_code = '''
+def sorted_squares(nums: list[int]) -> list[int]:
+    result = [0] * len(nums)
+    left, right = 0, len(nums) - 1
+    for pos in range(len(nums) - 1, -1, -1):
+        if abs(nums[left]) > abs(nums[right]):
+            result[pos] = nums[left] * nums[left]
+            left += 1
+        else:
+            result[pos] = nums[right] * nums[right]
+            right -= 1
+    return result
+'''
+
+[[examples]]
+input = "nums = [-4, -1, 0, 3, 10]"
+output = "[0, 1, 9, 16, 100]"
+
+[[examples]]
+input = "nums = [-7, -3, 2, 3, 11]"
+output = "[4, 9, 9, 49, 121]"
+
+[[hints]]
+text = "<p>Negative numbers become large positives. Where can the biggest square be?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It is at either the far-left or the far-right of the sorted input. Compare the absolute values.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Fill the result <em>from the back</em>: put the larger square last, then move that pointer inward.</p>"
+
+[[approaches]]
+name = "Square and sort"
+description = "<p>Sort the squared values.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers from both ends"
+description = "<p>Place the larger square at the end of the result each step.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[-4, -1, 0, 3, 10]"
+expected_output = "[0, 1, 9, 16, 100]"
+
+[[test_cases]]
+input = "[-7, -3, 2, 3, 11]"
+expected_output = "[4, 9, 9, 49, 121]"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5]"
+expected_output = "[25]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -2, -1]"
+expected_output = "[1, 4, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 1]"
+expected_output = "[0, 0, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-10, -10, 10, 10]"
+expected_output = "[100, 100, 100, 100]"
+is_hidden = true

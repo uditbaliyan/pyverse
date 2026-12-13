@@ -1,0 +1,111 @@
+uid = "problem:valid-palindrome-ii"
+slug = "valid-palindrome-ii"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Valid Palindrome II"
+function_name = "valid_palindrome_ii"
+function_signature = "(s: str) -> bool"
+trace_case = 3
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "Early Return", "Slicing"]
+constraints = ["1 <= len(s) <= 10^5", "s uses lowercase letters"]
+description = "<p>Return <code>True</code> if <code>s</code> can become a palindrome after deleting <strong>at most one</strong> character.</p>"
+starter_code = '''
+def valid_palindrome_ii(s: str) -> bool:
+    # Walk inward from both ends; on the first mismatch try skipping either side.
+    pass
+'''
+solution_code = '''
+def valid_palindrome_ii(s: str) -> bool:
+    def is_pal(lo: int, hi: int) -> bool:
+        while lo < hi:
+            if s[lo] != s[hi]:
+                return False
+            lo += 1
+            hi -= 1
+        return True
+
+    left, right = 0, len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return is_pal(left + 1, right) or is_pal(left, right - 1)
+        left += 1
+        right -= 1
+    return True
+'''
+
+[[examples]]
+input = "s = 'aba'"
+output = "True"
+note = "Already a palindrome"
+
+[[examples]]
+input = "s = 'abca'"
+output = "True"
+note = "Delete c (or b)"
+
+[[examples]]
+input = "s = 'abc'"
+output = "False"
+note = "One deletion is not enough"
+
+[[hints]]
+text = "<p>A normal palindrome check uses two pointers. What changes after the first mismatch?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>At the first mismatch you have exactly one chance: drop the left character or the right one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check whether the remaining inner range is a palindrome for either choice.</p>"
+
+[[approaches]]
+name = "Try every deletion"
+description = "<p>Build each string with one character removed and test it.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Two pointers, one skip"
+description = "<p>Only the first mismatch matters, so test two inner ranges.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'aba'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'abca'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'deeee'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'cupuufxoohdfpgjdmysgvhmvffcnqxjjxqncffvmhvgsymdjgpfdhooxfuupucu'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcdcbaa'"
+expected_output = "True"
+is_hidden = true

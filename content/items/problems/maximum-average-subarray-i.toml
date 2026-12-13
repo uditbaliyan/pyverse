@@ -1,0 +1,88 @@
+uid = "problem:maximum-average-subarray-i"
+slug = "maximum-average-subarray-i"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Maximum Average Subarray I"
+function_name = "find_max_average"
+function_signature = "(nums: list[int], k: int) -> float"
+comparator = "float_tolerance"
+trace_case = 1
+patterns = ["Sliding Window"]
+techniques = ["Accumulator", "Float Arithmetic"]
+constraints = ["1 <= k <= len(nums) <= 10^5", "-10^4 <= nums[i] <= 10^4"]
+description = "<p>Find the contiguous subarray of length exactly <code>k</code> that has the <strong>largest average</strong>, and return that average. Answers within <code>1e-5</code> are accepted.</p>"
+starter_code = '''
+def find_max_average(nums: list[int], k: int) -> float:
+    # Slide the window and update the sum instead of re-adding k numbers.
+    pass
+'''
+solution_code = '''
+def find_max_average(nums: list[int], k: int) -> float:
+    window = sum(nums[:k])
+    best = window
+    for i in range(k, len(nums)):
+        window += nums[i] - nums[i - k]
+        best = max(best, window)
+    return best / k
+'''
+
+[[examples]]
+input = "nums = [1, 12, -5, -6, 50, 3], k = 4"
+output = "12.75"
+note = "[12, -5, -6, 50] has sum 51"
+
+[[examples]]
+input = "nums = [5], k = 1"
+output = "5.0"
+
+[[hints]]
+text = "<p>The average is just the sum divided by <code>k</code>, so you can compare sums.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Computing each window sum from scratch is O(n·k). How does the sum change when the window moves by one?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add the entering value and subtract the leaving one, tracking the best sum. Divide by <code>k</code> at the end.</p>"
+
+[[approaches]]
+name = "Recompute each window"
+description = "<p>Sum k numbers for every start.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Rolling sum"
+description = "<p>Add one value, drop one value.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 12, -5, -6, 50, 3], 4"
+expected_output = "12.75"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "5.0"
+
+[[test_cases]]
+input = "[0, 4, 0, 3, 2], 1"
+expected_output = "4.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1], 1"
+expected_output = "-1.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, -3, -4], 2"
+expected_output = "-3.5"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 7, 7], 4"
+expected_output = "7.0"
+is_hidden = true

@@ -1,0 +1,88 @@
+uid = "problem:excel-sheet-column-number"
+slug = "excel-sheet-column-number"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Excel Sheet Column Number"
+function_name = "title_to_number"
+function_signature = "(column_title: str) -> int"
+trace_case = 2
+patterns = ["Math"]
+techniques = ["Character Codes", "Accumulator"]
+constraints = ["1 <= len(column_title) <= 7", "Only uppercase letters A-Z"]
+description = "<p>Spreadsheet columns are named <code>A, B, ..., Z, AA, AB, ...</code>. Given a column title, return its column number. <code>A → 1</code>, <code>Z → 26</code>, <code>AA → 27</code>.</p>"
+starter_code = '''
+def title_to_number(column_title: str) -> int:
+    # It is a base-26 number where A is 1.
+    pass
+'''
+solution_code = '''
+def title_to_number(column_title: str) -> int:
+    result = 0
+    for ch in column_title:
+        result = result * 26 + (ord(ch) - ord("A") + 1)
+    return result
+'''
+
+[[examples]]
+input = "column_title = 'A'"
+output = "1"
+
+[[examples]]
+input = "column_title = 'AB'"
+output = "28"
+note = "1 × 26 + 2"
+
+[[examples]]
+input = "column_title = 'ZY'"
+output = "701"
+note = "26 × 26 + 25"
+
+[[hints]]
+text = "<p>Compare with reading a decimal number digit by digit: <code>result = result * 10 + digit</code>.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Here the base is 26 and the digits are 1 to 26 instead of 0 to 25.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>ord(ch) - ord(\"A\") + 1</code> turns a letter into its digit value.</p>"
+
+[[approaches]]
+name = "Left to right, base 26"
+description = "<p>Multiply the running result by 26 and add the next letter value.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'A'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'AB'"
+expected_output = "28"
+
+[[test_cases]]
+input = "'ZY'"
+expected_output = "701"
+
+[[test_cases]]
+input = "'Z'"
+expected_output = "26"
+is_hidden = true
+
+[[test_cases]]
+input = "'AA'"
+expected_output = "27"
+is_hidden = true
+
+[[test_cases]]
+input = "'FXSHRXW'"
+expected_output = "2147483647"
+is_hidden = true
+
+[[test_cases]]
+input = "'AZ'"
+expected_output = "52"
+is_hidden = true

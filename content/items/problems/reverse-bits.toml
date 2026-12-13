@@ -1,0 +1,91 @@
+uid = "problem:reverse-bits"
+slug = "reverse-bits"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Reverse Bits"
+function_name = "reverse_bits"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Shift", "Bitwise AND", "Bitwise OR"]
+constraints = ["0 <= n < 2^32"]
+description = "<p>Treat <code>n</code> as an unsigned <strong>32-bit</strong> number. Reverse the order of its 32 bits and return the new number.</p>"
+starter_code = '''
+def reverse_bits(n: int) -> int:
+    # Shift bits out of n from the right and into the result from the left.
+    pass
+'''
+solution_code = '''
+def reverse_bits(n: int) -> int:
+    result = 0
+    for _ in range(32):
+        result = (result << 1) | (n & 1)
+        n >>= 1
+    return result
+'''
+
+[[examples]]
+input = "n = 43261596"
+output = "964176192"
+note = "00000010100101000001111010011100 reversed"
+
+[[examples]]
+input = "n = 4294967293"
+output = "3221225471"
+
+[[hints]]
+text = "<p>Reading bits from the right of n and writing them from the left of the result reverses them. Which operators read and move bits?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>n &amp; 1</code> reads the lowest bit; <code>n &gt;&gt;= 1</code> drops it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Repeat exactly 32 times: <code>result = (result &lt;&lt; 1) | (n &amp; 1)</code>. Leading zeros matter, so do not stop early.</p>"
+
+[[approaches]]
+name = "String reversal"
+description = "<p>Format as 32-bit binary, reverse the string, parse it back.</p>"
+time_complexity = "O(32)"
+space_complexity = "O(32)"
+
+[[approaches]]
+name = "Bit shifting"
+description = "<p>Move one bit per iteration.</p>"
+time_complexity = "O(32)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "43261596"
+expected_output = "964176192"
+
+[[test_cases]]
+input = "4294967293"
+expected_output = "3221225471"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "2147483648"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483648"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "4294967295"
+expected_output = "4294967295"
+is_hidden = true
+
+[[test_cases]]
+input = "65535"
+expected_output = "4294901760"
+is_hidden = true

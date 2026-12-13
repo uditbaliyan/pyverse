@@ -1,0 +1,85 @@
+uid = "problem:find-all-numbers-disappeared-in-an-array"
+slug = "find-all-numbers-disappeared-in-an-array"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Find All Numbers Disappeared in an Array"
+function_name = "find_disappeared_numbers"
+function_signature = "(nums: list[int]) -> list[int]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Set"]
+constraints = ["n == len(nums)", "1 <= n <= 10^5", "1 <= nums[i] <= n"]
+description = "<p><code>nums</code> has <code>n</code> integers, each in the range <code>[1, n]</code>. Return every number in <code>[1, n]</code> that does <strong>not</strong> appear in <code>nums</code>.</p>"
+starter_code = '''
+def find_disappeared_numbers(nums: list[int]) -> list[int]:
+    # Which of 1..n never shows up?
+    pass
+'''
+solution_code = '''
+def find_disappeared_numbers(nums: list[int]) -> list[int]:
+    present = set(nums)
+    return [value for value in range(1, len(nums) + 1) if value not in present]
+'''
+
+[[examples]]
+input = "nums = [4, 3, 2, 7, 8, 2, 3, 1]"
+output = "[5, 6]"
+note = "Neither 5 nor 6 is in the list"
+
+[[examples]]
+input = "nums = [1, 1]"
+output = "[2]"
+note = "Only 2 is missing"
+
+[[hints]]
+text = "<p>Because every value is between 1 and n, you know exactly which values to look for.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Put the list in a <code>set</code> so membership checks are O(1).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return every <code>v</code> in <code>range(1, n + 1)</code> that is not in the set.</p>"
+
+[[approaches]]
+name = "Set of present values"
+description = "<p>Build a set and list the numbers from 1 to n that are absent.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Mark by sign (in place)"
+description = "<p>Use each value as an index and negate the item there; positive slots are the missing numbers. Needs O(1) extra space but changes the input.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "[4, 3, 2, 7, 8, 2, 3, 1]"
+expected_output = "[5, 6]"
+
+[[test_cases]]
+input = "[1, 1]"
+expected_output = "[2]"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "[1, 2]"
+is_hidden = true

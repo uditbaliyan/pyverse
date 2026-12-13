@@ -1,0 +1,97 @@
+uid = "problem:length-of-last-word"
+slug = "length-of-last-word"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Length of Last Word"
+function_name = "length_of_last_word"
+function_signature = "(s: str) -> int"
+trace_case = 3
+patterns = ["Strings"]
+techniques = ["Reverse Iteration", "String Methods"]
+constraints = ["1 <= len(s) <= 10^4", "s has letters and spaces", "s contains at least one word"]
+description = "<p>Return the length of the <strong>last word</strong> in <code>s</code>. A word is a run of non-space characters. The string may have extra spaces at either end.</p>"
+starter_code = '''
+def length_of_last_word(s: str) -> int:
+    # Skip trailing spaces, then count letters back to the previous space.
+    pass
+'''
+solution_code = '''
+def length_of_last_word(s: str) -> int:
+    i = len(s) - 1
+    while i >= 0 and s[i] == " ":
+        i -= 1
+    length = 0
+    while i >= 0 and s[i] != " ":
+        length += 1
+        i -= 1
+    return length
+'''
+
+[[examples]]
+input = "s = 'Hello World'"
+output = "5"
+
+[[examples]]
+input = "s = '   fly me   to   the moon  '"
+output = "4"
+note = "The last word is moon"
+
+[[examples]]
+input = "s = 'luffy is still joyboy'"
+output = "6"
+
+[[hints]]
+text = "<p>Trailing spaces are not part of any word. Where should the scan start?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Scan from the end. First skip spaces, then count characters until the next space (or the start).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The python shortcut is <code>len(s.split()[-1])</code>. The manual scan avoids building a list of all the words.</p>"
+
+[[approaches]]
+name = "Split and take the last"
+description = "<p><code>s.split()[-1]</code></p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Scan from the end"
+description = "<p>Skip trailing spaces, then count back to the previous space.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'Hello World'"
+expected_output = "5"
+
+[[test_cases]]
+input = "'   fly me   to   the moon  '"
+expected_output = "4"
+
+[[test_cases]]
+input = "'luffy is still joyboy'"
+expected_output = "6"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'a '"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'  a  b '"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'word'"
+expected_output = "4"
+is_hidden = true

@@ -1,0 +1,96 @@
+uid = "problem:find-all-duplicates-in-an-array"
+slug = "find-all-duplicates-in-an-array"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Find All Duplicates in an Array"
+difficulty = "medium"
+function_name = "find_duplicates"
+function_signature = "(nums: list[int]) -> list[int]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Set", "Early Continue"]
+constraints = ["n == len(nums)", "1 <= n <= 10^5", "1 <= nums[i] <= n", "Each value appears once or twice"]
+description = "<p>Every integer in <code>nums</code> is in <code>[1, n]</code> and appears <strong>once or twice</strong>. Return the values that appear twice, in any order.</p>"
+starter_code = '''
+def find_duplicates(nums: list[int]) -> list[int]:
+    # Track what you have already seen.
+    pass
+'''
+solution_code = '''
+def find_duplicates(nums: list[int]) -> list[int]:
+    seen: set[int] = set()
+    twice = []
+    for value in nums:
+        if value in seen:
+            twice.append(value)
+        else:
+            seen.add(value)
+    return twice
+'''
+
+[[examples]]
+input = "nums = [4, 3, 2, 7, 8, 2, 3, 1]"
+output = "[2, 3]"
+note = "2 and 3 appear twice"
+
+[[examples]]
+input = "nums = [1, 1, 2]"
+output = "[1]"
+note = "Only 1 repeats"
+
+[[examples]]
+input = "nums = [1]"
+output = "[]"
+note = "No repeats"
+
+[[hints]]
+text = "<p>A value is a duplicate the second time you meet it. What do you need to remember?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use a set of values seen so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If the value is already in the set, record it; otherwise add it.</p>"
+
+[[approaches]]
+name = "Count everything"
+description = "<p>Count each value and keep those with count 2.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Single pass with a set"
+description = "<p>The second sighting of a value marks it as a duplicate.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[4, 3, 2, 7, 8, 2, 3, 1]"
+expected_output = "[2, 3]"
+
+[[test_cases]]
+input = "[1, 1, 2]"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[2, 2]"
+expected_output = "[2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 3, 1, 2]"
+expected_output = "[3, 1]"
+is_hidden = true

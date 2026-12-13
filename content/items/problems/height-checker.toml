@@ -1,0 +1,96 @@
+uid = "problem:height-checker"
+slug = "height-checker"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Height Checker"
+function_name = "height_checker"
+function_signature = "(heights: list[int]) -> int"
+trace_case = 1
+patterns = ["Sorting", "Counting"]
+techniques = ["Sorting", "Enumerate"]
+constraints = ["1 <= len(heights) <= 100", "1 <= heights[i] <= 100"]
+description = "<p>Students line up for a photo and should be in non-decreasing height order. Return the number of positions where a student's height differs from the <strong>expected</strong> (sorted) order.</p>"
+starter_code = '''
+def height_checker(heights: list[int]) -> int:
+    # Compare the list with a sorted copy.
+    pass
+'''
+solution_code = '''
+def height_checker(heights: list[int]) -> int:
+    expected = sorted(heights)
+    mismatches = 0
+    for actual, wanted in zip(heights, expected):
+        if actual != wanted:
+            mismatches += 1
+    return mismatches
+'''
+
+[[examples]]
+input = "heights = [1, 1, 4, 2, 1, 3]"
+output = "3"
+note = "Positions 2, 4 and 5 differ"
+
+[[examples]]
+input = "heights = [5, 1, 2, 3, 4]"
+output = "5"
+
+[[examples]]
+input = "heights = [1, 2, 3, 4, 5]"
+output = "0"
+note = "Already ordered"
+
+[[hints]]
+text = "<p>What would the correct line-up look like?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort a copy of the list; the sorted copy is the expected order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count positions where the original and the sorted copy differ.</p>"
+
+[[approaches]]
+name = "Sort and compare"
+description = "<p>Compare each position with the sorted copy.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Counting sort"
+description = "<p>Heights are small, so count them and walk through the counts in order.</p>"
+time_complexity = "O(n + k)"
+space_complexity = "O(k)"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 1, 4, 2, 1, 3]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[5, 1, 2, 3, 4]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 6, 8, 6]"
+expected_output = "2"
+is_hidden = true

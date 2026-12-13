@@ -1,0 +1,92 @@
+uid = "problem:intersection-of-two-arrays-ii"
+slug = "intersection-of-two-arrays-ii"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Intersection of Two Arrays II"
+function_name = "intersect"
+function_signature = "(nums1: list[int], nums2: list[int]) -> list[int]"
+comparator = "sorted_list"
+trace_case = 2
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= len(nums1), len(nums2) <= 1000", "0 <= nums[i] <= 1000"]
+description = "<p>Return the intersection of two lists. Every value appears in the result as many times as it appears in <strong>both</strong> lists. The result may be in any order.</p>"
+starter_code = '''
+def intersect(nums1: list[int], nums2: list[int]) -> list[int]:
+    # Count one list, then walk the other and spend the counts.
+    pass
+'''
+solution_code = '''
+def intersect(nums1: list[int], nums2: list[int]) -> list[int]:
+    counts: dict[int, int] = {}
+    for value in nums1:
+        counts[value] = counts.get(value, 0) + 1
+    result = []
+    for value in nums2:
+        if counts.get(value, 0) > 0:
+            result.append(value)
+            counts[value] -= 1
+    return result
+'''
+
+[[examples]]
+input = "nums1 = [1, 2, 2, 1], nums2 = [2, 2]"
+output = "[2, 2]"
+note = "Two 2s appear in both"
+
+[[examples]]
+input = "nums1 = [4, 9, 5], nums2 = [9, 4, 9, 8, 4]"
+output = "[4, 9]"
+note = "9 only appears once in the first list"
+
+[[hints]]
+text = "<p>A value that appears twice in both lists must appear twice in the answer. What do you need to track per value?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count the occurrences in the first list in a dict.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Walk the second list. When a value still has a positive count, add it to the result and decrement the count.</p>"
+
+[[approaches]]
+name = "Sort and two pointers"
+description = "<p>Sort both lists and advance two indices, keeping equal values.</p>"
+time_complexity = "O(n log n + m log m)"
+space_complexity = "O(1) extra"
+
+[[approaches]]
+name = "Count with a dictionary"
+description = "<p>Count the first list, then consume the counts while scanning the second.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(min(n, m))"
+is_optimal = true
+
+[[test_cases]]
+input = "[1, 2, 2, 1], [2, 2]"
+expected_output = "[2, 2]"
+
+[[test_cases]]
+input = "[4, 9, 5], [9, 4, 9, 8, 4]"
+expected_output = "[4, 9]"
+
+[[test_cases]]
+input = "[1], [2]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3], [3]"
+expected_output = "[3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[], [1, 2]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 2, 2], [2, 2, 2, 1]"
+expected_output = "[2, 2, 1]"
+is_hidden = true

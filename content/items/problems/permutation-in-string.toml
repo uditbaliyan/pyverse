@@ -1,0 +1,95 @@
+uid = "problem:permutation-in-string"
+slug = "permutation-in-string"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Permutation in String"
+difficulty = "medium"
+function_name = "check_inclusion"
+function_signature = "(s1: str, s2: str) -> bool"
+trace_case = 1
+patterns = ["Sliding Window", "Hash Map"]
+techniques = ["Dict Counting", "Shrinking Window"]
+constraints = ["1 <= len(s1), len(s2) <= 10^4", "Lowercase letters only"]
+description = "<p>Return <code>True</code> if <code>s2</code> contains a <strong>permutation</strong> of <code>s1</code> as a contiguous substring.</p>"
+starter_code = '''
+def check_inclusion(s1: str, s2: str) -> bool:
+    # Slide a window of len(s1) over s2 and compare letter counts.
+    pass
+'''
+solution_code = '''
+def check_inclusion(s1: str, s2: str) -> bool:
+    if len(s1) > len(s2):
+        return False
+    need = [0] * 26
+    window = [0] * 26
+    for ch in s1:
+        need[ord(ch) - 97] += 1
+    for i, ch in enumerate(s2):
+        window[ord(ch) - 97] += 1
+        if i >= len(s1):
+            window[ord(s2[i - len(s1)]) - 97] -= 1
+        if window == need:
+            return True
+    return False
+'''
+
+[[examples]]
+input = "s1 = 'ab', s2 = 'eidbaooo'"
+output = "True"
+note = "\"ba\" is a permutation of \"ab\""
+
+[[examples]]
+input = "s1 = 'ab', s2 = 'eidboaoo'"
+output = "False"
+
+[[hints]]
+text = "<p>A permutation has the same letter counts as <code>s1</code>. So which windows of <code>s2</code> are candidates?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only windows of length <code>len(s1)</code>. Keep a 26-slot count array for the window and update it as it slides.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add the new right character, remove the character that just left, then compare the two count arrays.</p>"
+
+[[approaches]]
+name = "Sort every window"
+description = "<p>Sort each window and compare to the sorted <code>s1</code>.</p>"
+time_complexity = "O(n · m log m)"
+space_complexity = "O(m)"
+
+[[approaches]]
+name = "Sliding count array"
+description = "<p>Update 26 counters in O(1) per step.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'ab', 'eidbaooo'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'ab', 'eidboaoo'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'a', 'a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'ab'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'adc', 'dcda'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'hello', 'ooolleoooleh'"
+expected_output = "False"
+is_hidden = true

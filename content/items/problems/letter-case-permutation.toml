@@ -1,0 +1,100 @@
+uid = "problem:letter-case-permutation"
+slug = "letter-case-permutation"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Letter Case Permutation"
+difficulty = "medium"
+function_name = "letter_case_permutation"
+function_signature = "(s: str) -> list[str]"
+comparator = "sorted_list"
+trace_case = 2
+patterns = ["Backtracking"]
+techniques = ["Backtracking", "String Methods"]
+constraints = ["1 <= len(s) <= 12", "s has letters and digits"]
+description = "<p>Each letter in <code>s</code> can be lower case or upper case; digits never change. Return every string you can make by changing the case of letters, in any order.</p>"
+starter_code = '''
+def letter_case_permutation(s: str) -> list[str]:
+    # At each letter, branch into two choices; at a digit there is only one.
+    pass
+'''
+solution_code = '''
+def letter_case_permutation(s: str) -> list[str]:
+    result: list[str] = []
+
+    def backtrack(i: int, current: str) -> None:
+        if i == len(s):
+            result.append(current)
+            return
+        ch = s[i]
+        if ch.isalpha():
+            backtrack(i + 1, current + ch.lower())
+            backtrack(i + 1, current + ch.upper())
+        else:
+            backtrack(i + 1, current + ch)
+
+    backtrack(0, "")
+    return result
+'''
+
+[[examples]]
+input = "s = 'a1b2'"
+output = "['a1b2', 'a1B2', 'A1b2', 'A1B2']"
+
+[[examples]]
+input = "s = '3z4'"
+output = "['3z4', '3Z4']"
+
+[[examples]]
+input = "s = '12345'"
+output = "['12345']"
+note = "No letters, one result"
+
+[[hints]]
+text = "<p>How many results are there for a string with 3 letters?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Go through the characters left to right. A digit has one option; a letter has two.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Recurse with the next index and the string built so far; when the index reaches the end, save the string.</p>"
+
+[[approaches]]
+name = "Backtracking / recursion"
+description = "<p>Branch on each letter.</p>"
+time_complexity = "O(2^L · n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'a1b2'"
+expected_output = "['a1b2', 'a1B2', 'A1b2', 'A1B2']"
+
+[[test_cases]]
+input = "'3z4'"
+expected_output = "['3z4', '3Z4']"
+
+[[test_cases]]
+input = "'12345'"
+expected_output = "['12345']"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "['a', 'A']"
+is_hidden = true
+
+[[test_cases]]
+input = "'Ab'"
+expected_output = "['ab', 'aB', 'Ab', 'AB']"
+is_hidden = true
+
+[[test_cases]]
+input = "'1a1'"
+expected_output = "['1a1', '1A1']"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab12'"
+expected_output = "['ab12', 'aB12', 'Ab12', 'AB12']"
+is_hidden = true

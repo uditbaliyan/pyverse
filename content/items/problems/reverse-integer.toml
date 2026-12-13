@@ -1,0 +1,106 @@
+uid = "problem:reverse-integer"
+slug = "reverse-integer"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Reverse Integer"
+difficulty = "medium"
+function_name = "reverse_integer"
+function_signature = "(x: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Integer Division", "Modulo", "Early Return"]
+constraints = ["-2^31 <= x <= 2^31 - 1"]
+description = "<p>Reverse the digits of the integer <code>x</code>, keeping its sign. If the reversed value is outside the signed 32-bit range <code>[-2^31, 2^31 - 1]</code>, return <code>0</code>.</p>"
+starter_code = '''
+def reverse_integer(x: int) -> int:
+    # Peel digits off with divmod and build the reverse; check the 32-bit range at the end.
+    pass
+'''
+solution_code = '''
+def reverse_integer(x: int) -> int:
+    sign = -1 if x < 0 else 1
+    x = abs(x)
+    result = 0
+    while x > 0:
+        x, digit = divmod(x, 10)
+        result = result * 10 + digit
+    result *= sign
+    if result < -2**31 or result > 2**31 - 1:
+        return 0
+    return result
+'''
+
+[[examples]]
+input = "x = 123"
+output = "321"
+
+[[examples]]
+input = "x = -123"
+output = "-321"
+note = "The sign stays"
+
+[[examples]]
+input = "x = 120"
+output = "21"
+note = "Leading zeros vanish"
+
+[[hints]]
+text = "<p>How do you get the last digit of a number, and how do you drop it?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>x, digit = divmod(x, 10)</code> splits off the last digit; <code>result = result * 10 + digit</code> appends it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Handle the sign separately by working with <code>abs(x)</code>, and test the 32-bit limits only at the very end (Python integers do not overflow).</p>"
+
+[[approaches]]
+name = "Convert to string and reverse"
+description = "<p>Reverse <code>str(abs(x))</code>, restore the sign, then range-check.</p>"
+time_complexity = "O(log x)"
+space_complexity = "O(log x)"
+
+[[approaches]]
+name = "Peel digits with divmod"
+description = "<p>Build the reversed number arithmetically.</p>"
+time_complexity = "O(log x)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "123"
+expected_output = "321"
+
+[[test_cases]]
+input = "-123"
+expected_output = "-321"
+
+[[test_cases]]
+input = "120"
+expected_output = "21"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1534236469"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "-2147483648"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483412"
+expected_output = "2143847412"
+is_hidden = true
+
+[[test_cases]]
+input = "-100"
+expected_output = "-1"
+is_hidden = true

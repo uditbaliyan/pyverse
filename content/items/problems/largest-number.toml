@@ -1,0 +1,105 @@
+uid = "problem:largest-number"
+slug = "largest-number"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Largest Number"
+difficulty = "medium"
+function_name = "largest_number"
+function_signature = "(nums: list[int]) -> str"
+trace_case = 2
+patterns = ["Sorting", "Greedy"]
+techniques = ["Sorting", "String Join"]
+constraints = ["1 <= len(nums) <= 100", "0 <= nums[i] <= 10^9"]
+description = "<p>Arrange the numbers in <code>nums</code> so they form the <strong>largest possible number</strong>, and return it as a string (the result can be huge).</p>"
+starter_code = '''
+def largest_number(nums: list[int]) -> str:
+    # Sort with a custom order: a before b when a+b > b+a as strings.
+    pass
+'''
+solution_code = '''
+from functools import cmp_to_key
+
+
+def largest_number(nums: list[int]) -> str:
+    def order(a: str, b: str) -> int:
+        if a + b > b + a:
+            return -1
+        if a + b < b + a:
+            return 1
+        return 0
+
+    words = sorted(map(str, nums), key=cmp_to_key(order))
+    if words[0] == "0":
+        return "0"
+    return "".join(words)
+'''
+
+[[examples]]
+input = "nums = [10, 2]"
+output = "'210'"
+
+[[examples]]
+input = "nums = [3, 30, 34, 5, 9]"
+output = "'9534330'"
+
+[[hints]]
+text = "<p>Sorting numbers by value or by their string alone does not work: \"3\" should come before \"30\", but also \"30\" vs \"34\"?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>To decide whether <code>a</code> goes before <code>b</code>, compare the two concatenations <code>a + b</code> and <code>b + a</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sort with <code>functools.cmp_to_key</code>. If the biggest first piece is \"0\", the answer is just \"0\".</p>"
+
+[[approaches]]
+name = "Try every order"
+description = "<p>Check all permutations.</p>"
+time_complexity = "O(n! · n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Custom comparator sort"
+description = "<p>The concatenation order is a valid total order.</p>"
+time_complexity = "O(n log n · k)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[10, 2]"
+expected_output = "'210'"
+
+[[test_cases]]
+input = "[3, 30, 34, 5, 9]"
+expected_output = "'9534330'"
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "'1'"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "[121, 12]"
+expected_output = "'12121'"
+is_hidden = true
+
+[[test_cases]]
+input = "[824, 8247]"
+expected_output = "'8248247'"
+is_hidden = true
+
+[[test_cases]]
+input = "[432, 43243]"
+expected_output = "'43243432'"
+is_hidden = true

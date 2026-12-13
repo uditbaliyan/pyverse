@@ -1,0 +1,94 @@
+uid = "problem:remove-all-adjacent-duplicates-in-string"
+slug = "remove-all-adjacent-duplicates-in-string"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Remove All Adjacent Duplicates In String"
+function_name = "remove_adjacent_duplicates"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Stack", "Strings"]
+techniques = ["Stack", "String Join"]
+constraints = ["1 <= len(s) <= 10^5", "s uses lowercase letters"]
+description = "<p>Repeatedly remove two <strong>equal adjacent</strong> letters from <code>s</code> until no more can be removed. Return the final string.</p>"
+starter_code = '''
+def remove_adjacent_duplicates(s: str) -> str:
+    # A stack remembers the unmatched letters so far.
+    pass
+'''
+solution_code = '''
+def remove_adjacent_duplicates(s: str) -> str:
+    stack: list[str] = []
+    for ch in s:
+        if stack and stack[-1] == ch:
+            stack.pop()
+        else:
+            stack.append(ch)
+    return "".join(stack)
+'''
+
+[[examples]]
+input = "s = 'abbaca'"
+output = "'ca'"
+note = "Remove bb, then aa"
+
+[[examples]]
+input = "s = 'azxxzy'"
+output = "'ay'"
+note = "Remove xx, then zz"
+
+[[hints]]
+text = "<p>Removing a pair can make two new letters adjacent. What structure handles \"the previous surviving letter\"?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a stack. If the top equals the new letter, pop it; otherwise push.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Join the stack at the end.</p>"
+
+[[approaches]]
+name = "Rescan until stable"
+description = "<p>Remove pairs and repeat.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Stack"
+description = "<p>One pass; the top of the stack is always the last surviving letter.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'abbaca'"
+expected_output = "'ca'"
+
+[[test_cases]]
+input = "'azxxzy'"
+expected_output = "'ay'"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa'"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "'abc'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaa'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'abccba'"
+expected_output = "''"
+is_hidden = true

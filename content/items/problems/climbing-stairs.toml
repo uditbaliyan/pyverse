@@ -1,0 +1,105 @@
+uid = "problem:climbing-stairs"
+slug = "climbing-stairs"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Climbing Stairs"
+function_name = "climb_stairs"
+function_signature = "(n: int) -> int"
+trace_case = 3
+patterns = ["Recursion", "Dynamic Programming"]
+techniques = ["Recursion", "Dict Lookup"]
+constraints = ["1 <= n <= 45"]
+description = "<p>You are climbing a staircase with <code>n</code> steps. Each move you can climb <code>1</code> or <code>2</code> steps. In how many <strong>distinct ways</strong> can you reach the top?</p>"
+starter_code = '''
+def climb_stairs(n: int) -> int:
+    # ways(n) = ways(n - 1) + ways(n - 2). Remember answers you have already computed.
+    pass
+'''
+solution_code = '''
+def climb_stairs(n: int) -> int:
+    memo: dict[int, int] = {}
+
+    def ways(steps: int) -> int:
+        if steps <= 2:
+            return steps
+        if steps not in memo:
+            memo[steps] = ways(steps - 1) + ways(steps - 2)
+        return memo[steps]
+
+    return ways(n)
+'''
+
+[[examples]]
+input = "n = 2"
+output = "2"
+note = "1+1 or 2"
+
+[[examples]]
+input = "n = 3"
+output = "3"
+note = "1+1+1, 1+2, 2+1"
+
+[[examples]]
+input = "n = 10"
+output = "89"
+
+[[hints]]
+text = "<p>To stand on step n, what must your previous position have been?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>You came from step n-1 (one-step move) or step n-2 (two-step move). So the answers add up.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Plain recursion repeats work. Cache each result in a dict (memoisation).</p>"
+
+[[approaches]]
+name = "Plain recursion"
+description = "<p>ways(n) = ways(n-1) + ways(n-2). Exponential.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Recursion with memo"
+description = "<p>Compute each sub-answer once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "2"
+expected_output = "2"
+
+[[test_cases]]
+input = "3"
+expected_output = "3"
+
+[[test_cases]]
+input = "10"
+expected_output = "89"
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "20"
+expected_output = "10946"
+is_hidden = true
+
+[[test_cases]]
+input = "45"
+expected_output = "1836311903"
+is_hidden = true

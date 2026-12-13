@@ -1,0 +1,104 @@
+uid = "problem:count-primes"
+slug = "count-primes"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Count Primes"
+difficulty = "medium"
+function_name = "count_primes"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Math", "Counting"]
+techniques = ["Early Stop At Sqrt", "List Multiplication", "Range With Step"]
+constraints = ["0 <= n <= 5 * 10^6"]
+description = "<p>Return the number of prime numbers that are <strong>strictly less than</strong> <code>n</code>.</p>"
+starter_code = '''
+def count_primes(n: int) -> int:
+    # Cross off the multiples of each prime (Sieve of Eratosthenes).
+    pass
+'''
+solution_code = '''
+def count_primes(n: int) -> int:
+    if n < 3:
+        return 0
+    is_prime = [True] * n
+    is_prime[0] = is_prime[1] = False
+    for p in range(2, int(n ** 0.5) + 1):
+        if is_prime[p]:
+            for multiple in range(p * p, n, p):
+                is_prime[multiple] = False
+    return sum(is_prime)
+'''
+
+[[examples]]
+input = "n = 10"
+output = "4"
+note = "2, 3, 5, 7"
+
+[[examples]]
+input = "n = 0"
+output = "0"
+
+[[examples]]
+input = "n = 1"
+output = "0"
+
+[[hints]]
+text = "<p>Testing every number for primality works but repeats a lot of work. Is there a way to rule out many numbers at once?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Make a list of booleans. When you find a prime <code>p</code>, mark all its multiples as not prime.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>You can start crossing off at <code>p * p</code>, and you only need primes up to <code>sqrt(n)</code>.</p>"
+
+[[approaches]]
+name = "Trial division"
+description = "<p>Test each number up to its square root.</p>"
+time_complexity = "O(n√n)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Sieve of Eratosthenes"
+description = "<p>Cross off multiples of each prime.</p>"
+time_complexity = "O(n log log n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "10"
+expected_output = "4"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+
+[[test_cases]]
+input = "1"
+expected_output = "0"
+
+[[test_cases]]
+input = "2"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "20"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "25"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "168"
+is_hidden = true

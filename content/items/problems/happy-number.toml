@@ -1,0 +1,96 @@
+uid = "problem:happy-number"
+slug = "happy-number"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Happy Number"
+function_name = "is_happy"
+function_signature = "(n: int) -> bool"
+trace_case = 1
+patterns = ["Hash Set", "Math"]
+techniques = ["Set", "Integer Division"]
+constraints = ["1 <= n <= 2^31 - 1"]
+description = "<p>Replace a number by the <strong>sum of the squares of its digits</strong>, and repeat. If the process reaches <code>1</code>, the number is happy. If it loops forever without reaching 1, it is not. Return whether <code>n</code> is happy.</p>"
+starter_code = '''
+def is_happy(n: int) -> bool:
+    # Stop when you reach 1, or when a number repeats.
+    pass
+'''
+solution_code = '''
+def is_happy(n: int) -> bool:
+    seen: set[int] = set()
+    while n != 1 and n not in seen:
+        seen.add(n)
+        total = 0
+        while n > 0:
+            n, digit = divmod(n, 10)
+            total += digit * digit
+        n = total
+    return n == 1
+'''
+
+[[examples]]
+input = "n = 19"
+output = "True"
+note = "1² + 9² = 82 → 68 → 100 → 1"
+
+[[examples]]
+input = "n = 2"
+output = "False"
+note = "Falls into a loop that never reaches 1"
+
+[[hints]]
+text = "<p>If it is not happy, the numbers must eventually repeat. How could you notice a repeat?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compute the digit-square sum with <code>divmod(n, 10)</code> in an inner loop.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a <code>set</code> of numbers already visited and stop when <code>n</code> is 1 or already in the set.</p>"
+
+[[approaches]]
+name = "Set of visited values"
+description = "<p>Detect the loop by remembering every value.</p>"
+time_complexity = "O(log n) per step"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "Floyd cycle detection"
+description = "<p>Advance a slow pointer one step and a fast one two steps; they meet inside any cycle.</p>"
+time_complexity = "O(log n) per step"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "19"
+expected_output = "True"
+
+[[test_cases]]
+input = "2"
+expected_output = "False"
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "116"
+expected_output = "False"
+is_hidden = true

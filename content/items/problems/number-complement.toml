@@ -1,0 +1,91 @@
+uid = "problem:number-complement"
+slug = "number-complement"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Number Complement"
+function_name = "find_complement"
+function_signature = "(num: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Mask", "Bitwise XOR", "Bit Shift"]
+constraints = ["1 <= num < 2^31"]
+description = "<p>The <strong>complement</strong> of an integer flips every bit of its binary representation, <em>ignoring leading zeros</em>. For example 5 is <code>101</code>, so its complement is <code>010</code> = 2. Return the complement of <code>num</code>.</p>"
+starter_code = '''
+def find_complement(num: int) -> int:
+    # Build a mask of 1s as long as num, then XOR.
+    pass
+'''
+solution_code = '''
+def find_complement(num: int) -> int:
+    mask = 1
+    while mask <= num:
+        mask <<= 1
+    return (mask - 1) ^ num
+'''
+
+[[examples]]
+input = "num = 5"
+output = "2"
+note = "101 → 010"
+
+[[examples]]
+input = "num = 1"
+output = "0"
+note = "1 → 0"
+
+[[hints]]
+text = "<p>Simply using <code>~num</code> in Python gives a negative number, because there are infinitely many leading zeros. How can you limit the flip to the real bits?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Create a mask of all 1s that is exactly as long as <code>num</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Double a <code>mask</code> until it is greater than <code>num</code>, then return <code>(mask - 1) ^ num</code>.</p>"
+
+[[approaches]]
+name = "String flip"
+description = "<p>Flip each character of <code>bin(num)</code>.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+
+[[approaches]]
+name = "Mask and XOR"
+description = "<p>XOR with a mask of the same bit length.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "5"
+expected_output = "2"
+
+[[test_cases]]
+input = "1"
+expected_output = "0"
+
+[[test_cases]]
+input = "2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483647"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "5"
+is_hidden = true

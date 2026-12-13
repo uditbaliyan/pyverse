@@ -1,0 +1,85 @@
+uid = "problem:counting-bits"
+slug = "counting-bits"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Counting Bits"
+function_name = "count_bits"
+function_signature = "(n: int) -> list[int]"
+trace_case = 2
+patterns = ["Bit Manipulation", "Dynamic Programming"]
+techniques = ["Bit Shift", "Bitwise AND", "List Multiplication"]
+constraints = ["0 <= n <= 10^5"]
+description = "<p>Return a list <code>ans</code> of length <code>n + 1</code> where <code>ans[i]</code> is the number of <code>1</code> bits in the binary form of <code>i</code>.</p>"
+starter_code = '''
+def count_bits(n: int) -> list[int]:
+    # ans[i] = ans[i >> 1] + (i & 1): reuse the answer for the number with its last bit removed.
+    pass
+'''
+solution_code = '''
+def count_bits(n: int) -> list[int]:
+    ans = [0] * (n + 1)
+    for i in range(1, n + 1):
+        ans[i] = ans[i >> 1] + (i & 1)
+    return ans
+'''
+
+[[examples]]
+input = "n = 2"
+output = "[0, 1, 1]"
+note = "0 = 0, 1 = 1, 2 = 10"
+
+[[examples]]
+input = "n = 5"
+output = "[0, 1, 1, 2, 1, 2]"
+
+[[hints]]
+text = "<p>Counting bits for each number separately works. Is there a relationship between the answer for i and an answer you already know?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Removing the last bit of <code>i</code> gives <code>i &gt;&gt; 1</code>, whose answer is already in the list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>ans[i] = ans[i &gt;&gt; 1] + (i &amp; 1)</code>.</p>"
+
+[[approaches]]
+name = "Count each number"
+description = "<p>Loop over the bits of every i.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(1) extra"
+
+[[approaches]]
+name = "Reuse earlier answers (DP)"
+description = "<p>Each answer builds on a smaller one.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) extra"
+is_optimal = true
+
+[[test_cases]]
+input = "2"
+expected_output = "[0, 1, 1]"
+
+[[test_cases]]
+input = "5"
+expected_output = "[0, 1, 1, 2, 1, 2]"
+
+[[test_cases]]
+input = "0"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "[0, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "[0, 1, 1, 2, 1, 2, 2, 3, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "16"
+expected_output = "[0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1]"
+is_hidden = true

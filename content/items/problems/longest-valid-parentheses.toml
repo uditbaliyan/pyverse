@@ -1,0 +1,108 @@
+uid = "problem:longest-valid-parentheses"
+slug = "longest-valid-parentheses"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Longest Valid Parentheses"
+difficulty = "hard"
+function_name = "longest_valid_parentheses"
+function_signature = "(s: str) -> int"
+trace_case = 2
+patterns = ["Stack"]
+techniques = ["Index Stack", "Sentinel Value"]
+constraints = ["0 <= len(s) <= 3 * 10^4", "s contains only \"(\" and \")\""]
+description = "<p>Return the length of the longest <strong>valid</strong> (well-formed, contiguous) parentheses substring of <code>s</code>.</p>"
+starter_code = '''
+def longest_valid_parentheses(s: str) -> int:
+    # Push indices, not characters, and keep a base index below the stack.
+    pass
+'''
+solution_code = '''
+def longest_valid_parentheses(s: str) -> int:
+    stack = [-1]
+    best = 0
+    for i, ch in enumerate(s):
+        if ch == "(":
+            stack.append(i)
+        else:
+            stack.pop()
+            if not stack:
+                stack.append(i)
+            else:
+                best = max(best, i - stack[-1])
+    return best
+'''
+
+[[examples]]
+input = "s = '(()'"
+output = "2"
+note = "\"()\""
+
+[[examples]]
+input = "s = ')()())'"
+output = "4"
+note = "\"()()\""
+
+[[examples]]
+input = "s = ''"
+output = "0"
+
+[[hints]]
+text = "<p>Checking each substring works in O(n²) or worse. What do you need to know to measure a valid run <em>ending here</em>?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a stack of indices. The bottom entry is the index just before the current valid run (start with -1).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>On \")\" pop. If the stack becomes empty, push the current index as the new base; otherwise the run length is <code>i - stack[-1]</code>.</p>"
+
+[[approaches]]
+name = "Check all substrings"
+description = "<p>Test validity of each substring.</p>"
+time_complexity = "O(n³)"
+space_complexity = "O(1)"
+
+[[approaches]]
+name = "Index stack"
+description = "<p>Track the boundary of the current valid run on a stack.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "'(()'"
+expected_output = "2"
+
+[[test_cases]]
+input = "')()())'"
+expected_output = "4"
+
+[[test_cases]]
+input = "''"
+expected_output = "0"
+
+[[test_cases]]
+input = "'()'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'(((('"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'()(()'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'()(())'"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "')('"
+expected_output = "0"
+is_hidden = true

@@ -1,0 +1,101 @@
+uid = "problem:backspace-string-compare"
+slug = "backspace-string-compare"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Backspace String Compare"
+function_name = "backspace_compare"
+function_signature = "(s: str, t: str) -> bool"
+trace_case = 2
+patterns = ["Stack", "Strings"]
+techniques = ["Stack", "List Methods"]
+constraints = ["1 <= len(s), len(t) <= 200", "s and t contain lowercase letters and \"#\""]
+description = "<p>Both <code>s</code> and <code>t</code> are typed into text editors where <code>#</code> means <strong>backspace</strong>. Return <code>True</code> if the two texts are equal. Backspacing an empty text leaves it empty.</p>"
+starter_code = '''
+def backspace_compare(s: str, t: str) -> bool:
+    # Simulate each string with a stack, then compare the stacks.
+    pass
+'''
+solution_code = '''
+def backspace_compare(s: str, t: str) -> bool:
+    def typed(text: str) -> list[str]:
+        stack = []
+        for ch in text:
+            if ch != "#":
+                stack.append(ch)
+            elif stack:
+                stack.pop()
+        return stack
+
+    return typed(s) == typed(t)
+'''
+
+[[examples]]
+input = "s = 'ab#c', t = 'ad#c'"
+output = "True"
+note = "Both become \"ac\""
+
+[[examples]]
+input = "s = 'ab##', t = 'c#d#'"
+output = "True"
+note = "Both become \"\""
+
+[[examples]]
+input = "s = 'a#c', t = 'b'"
+output = "False"
+note = "\"c\" vs \"b\""
+
+[[hints]]
+text = "<p>A backspace undoes the most recent typed character. What data structure undoes the most recent thing?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Push letters on a stack; on <code>#</code>, pop if the stack is not empty.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare the two final stacks.</p>"
+
+[[approaches]]
+name = "Stack simulation"
+description = "<p>Build both final strings.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(n + m)"
+
+[[approaches]]
+name = "Two pointers from the end"
+description = "<p>Skip over backspaced characters while comparing from the right.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(1)"
+is_optimal = true
+
+[[test_cases]]
+input = "'ab#c', 'ad#c'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'ab##', 'c#d#'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'a#c', 'b'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'a##c', '#a#c'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'y#fo##f', 'y#f#o##f'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'bxj##tw', 'bxo#j##tw'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'###', ''"
+expected_output = "True"
+is_hidden = true

@@ -1,0 +1,90 @@
+uid = "problem:relative-sort-array"
+slug = "relative-sort-array"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Relative Sort Array"
+function_name = "relative_sort_array"
+function_signature = "(arr1: list[int], arr2: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting", "Counting"]
+techniques = ["Dict Counting", "Sorting"]
+constraints = ["1 <= len(arr1), len(arr2) <= 1000", "0 <= arr1[i], arr2[i] <= 1000", "All values in arr2 are distinct and appear in arr1"]
+description = "<p>Sort <code>arr1</code> so that elements follow the order given in <code>arr2</code>. Elements that are not in <code>arr2</code> go at the end in <strong>ascending</strong> order.</p>"
+starter_code = '''
+def relative_sort_array(arr1: list[int], arr2: list[int]) -> list[int]:
+    # Count arr1, emit in arr2 order, then the leftovers sorted.
+    pass
+'''
+solution_code = '''
+def relative_sort_array(arr1: list[int], arr2: list[int]) -> list[int]:
+    counts: dict[int, int] = {}
+    for value in arr1:
+        counts[value] = counts.get(value, 0) + 1
+    result = []
+    for value in arr2:
+        result.extend([value] * counts.pop(value))
+    for value in sorted(counts):
+        result.extend([value] * counts[value])
+    return result
+'''
+
+[[examples]]
+input = "arr1 = [2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], arr2 = [2, 1, 4, 3, 9, 6]"
+output = "[2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]"
+note = "7 and 19 are not in arr2"
+
+[[examples]]
+input = "arr1 = [28, 6, 22, 8, 44, 17], arr2 = [22, 28, 8, 6]"
+output = "[22, 28, 8, 6, 17, 44]"
+
+[[hints]]
+text = "<p>Values in <code>arr2</code> have a custom rank. How do the others compare?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count each value of <code>arr1</code>, then write out the values in <code>arr2</code> order, using the counts.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Whatever is left in the counts gets written in ascending order at the end.</p>"
+
+[[approaches]]
+name = "Sort with a key"
+description = "<p>Key = position in arr2, with leftovers ranked after by value.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+
+[[approaches]]
+name = "Counting"
+description = "<p>Count, emit in order, then sort the few leftovers.</p>"
+time_complexity = "O(n + m + k log k)"
+space_complexity = "O(n)"
+is_optimal = true
+
+[[test_cases]]
+input = "[2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]"
+expected_output = "[2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]"
+
+[[test_cases]]
+input = "[28, 6, 22, 8, 44, 17], [22, 28, 8, 6]"
+expected_output = "[22, 28, 8, 6, 17, 44]"
+
+[[test_cases]]
+input = "[1], [1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 3], [5]"
+expected_output = "[5, 5, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1], [2]"
+expected_output = "[2, 1, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4], [4]"
+expected_output = "[4, 4, 4]"
+is_hidden = true

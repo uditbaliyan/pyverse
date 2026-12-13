@@ -1,0 +1,108 @@
+uid = "problem:count-and-say"
+slug = "count-and-say"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Count and Say"
+difficulty = "medium"
+function_name = "count_and_say"
+function_signature = "(n: int) -> str"
+trace_case = 2
+patterns = ["Recursion", "Strings"]
+techniques = ["Recursion", "String Join"]
+constraints = ["1 <= n <= 30"]
+description = "<p>The <strong>count-and-say</strong> sequence starts with <code>\"1\"</code>. Each next term describes the previous one by reading its groups of equal digits: <code>\"1\"</code> is \"one 1\" → <code>\"11\"</code>, which is \"two 1s\" → <code>\"21\"</code>, then <code>\"1211\"</code>, <code>\"111221\"</code>, and so on. Return the n-th term.</p>"
+starter_code = '''
+def count_and_say(n: int) -> str:
+    # Build term n from term n - 1 by counting runs of equal digits.
+    pass
+'''
+solution_code = '''
+def count_and_say(n: int) -> str:
+    if n == 1:
+        return "1"
+    previous = count_and_say(n - 1)
+    parts = []
+    i = 0
+    while i < len(previous):
+        j = i
+        while j < len(previous) and previous[j] == previous[i]:
+            j += 1
+        parts.append(str(j - i) + previous[i])
+        i = j
+    return "".join(parts)
+'''
+
+[[examples]]
+input = "n = 1"
+output = "'1'"
+
+[[examples]]
+input = "n = 4"
+output = "'1211'"
+note = "one 2, then one 1"
+
+[[examples]]
+input = "n = 5"
+output = "'111221'"
+note = "one 1, one 2, two 1s"
+
+[[hints]]
+text = "<p>Each term is built purely from the one before it. That is a recursive structure.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The base case is <code>n == 1</code>. Otherwise get <code>count_and_say(n - 1)</code> first.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Scan that string, measure each run of equal digits, and write \"count + digit\" for every run.</p>"
+
+[[approaches]]
+name = "Recursion"
+description = "<p>Describe term n - 1 by its runs.</p>"
+time_complexity = "O(L) per term"
+space_complexity = "O(L)"
+is_optimal = true
+
+[[approaches]]
+name = "Iteration"
+description = "<p>Loop from term 1 up to n applying the same rule.</p>"
+time_complexity = "O(L) per term"
+space_complexity = "O(L)"
+
+[[test_cases]]
+input = "1"
+expected_output = "'1'"
+
+[[test_cases]]
+input = "4"
+expected_output = "'1211'"
+
+[[test_cases]]
+input = "5"
+expected_output = "'111221'"
+
+[[test_cases]]
+input = "2"
+expected_output = "'11'"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "'21'"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "'312211'"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "'13112221'"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "'13211311123113112211'"
+is_hidden = true
