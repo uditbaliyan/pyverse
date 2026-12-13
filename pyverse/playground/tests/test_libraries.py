@@ -70,8 +70,8 @@ def test_duplicate_example_title_fails(tmp_path):
 
 
 def test_packages_are_gated_until_approved(tmp_path):
-    bad = GOOD.replace("packages = []", 'packages = ["numpy"]')
-    assert any("package 'numpy' is not enabled" in e for e in errors_for(tmp_path, bad))
+    bad = GOOD.replace("packages = []", 'packages = ["scipy"]')
+    assert any("package 'scipy' is not enabled" in e for e in errors_for(tmp_path, bad))
 
 
 def test_enabled_package_passes(tmp_path, monkeypatch):
@@ -115,5 +115,5 @@ def test_invalid_toml_fails(tmp_path):
 
 
 def test_all_errors_are_listed_at_once(tmp_path):
-    bad = GOOD.replace("packages = []", 'packages = ["numpy"]') + "extra = 1\n"
+    bad = GOOD.replace("packages = []", 'packages = ["scipy"]') + "extra = 1\n"
     assert len(errors_for(tmp_path, bad)) == 2  # noqa: PLR2004

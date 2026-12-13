@@ -11,7 +11,9 @@ from django.shortcuts import render
 
 from pyverse.catalog.views import _breadcrumbs
 from pyverse.playground import hashcodec
+from pyverse.playground.libraries import PYODIDE_CDN_URL
 from pyverse.playground.libraries import get_library
+from pyverse.playground.libraries import load_libraries
 
 PYODIDE_DIR = "vendor/pyodide/0.27.7/"
 # What the browser downloads before the first program can run.
@@ -49,7 +51,10 @@ def library_page(request, slug):
     full = [("Home", "/"), (f"{library.title} Playground", library.path)]
     ctx = {
         "library": library,
-        "size_label": size_label(runtime_bytes()),
+        "size_label": "" if library.needs_cdn else size_label(runtime_bytes()),
+        "needs_cdn": library.needs_cdn,
+        "pyodide_cdn_url": PYODIDE_CDN_URL,
+        "libraries": load_libraries(),
         "hash_max": hashcodec.MAX_ENCODED_CHARS,
         "runtime_payload": {
             "packages": list(library.packages),

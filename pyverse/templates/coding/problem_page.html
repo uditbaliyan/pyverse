@@ -1067,6 +1067,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
                     </div>
                   </div>
                 {% endfor %}
+                <p class="ptext"><a href="{{ problem.editorial_url }}">Read the full editorial, with code and a step-by-step trace →</a></p>
               </div>
             {% endif %}
             {# ── Solutions ───────────────────────────────────────────── #}
@@ -1075,7 +1076,8 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
                 {% if problem.solution_explanation %}
                   <div class="ptext rich-text">{{ problem.solution_explanation|richtext }}</div>
                 {% endif %}
-                {% if problem.solution_code %}<div class="sol-block">{{ problem.solution_code }}</div>{% endif %}
+                {% if solution_html %}<pre class="sol-block code-block"><code>{{ solution_html }}</code></pre>{% endif %}
+                {% if problem.has_editorial %}<p class="ptext"><a href="{{ problem.editorial_url }}">Full editorial: approaches, complexity and a step-by-step trace →</a></p>{% endif %}
               </div>
             {% endif %}
             {# ── Submissions ─────────────────────────────────────────── #}

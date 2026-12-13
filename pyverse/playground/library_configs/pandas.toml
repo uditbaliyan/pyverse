@@ -1,0 +1,63 @@
+title = "pandas"
+description = "Free practice with pandas on small built-in tables (sales.csv, people.csv). Nothing is graded and nothing is saved."
+packages = ["numpy", "pandas"]
+preload = ["pandas"]
+
+[[datasets]]
+path = "sales.csv"
+content = '''city,item,units,price
+Delhi,pen,10,5
+Delhi,book,3,120
+Mumbai,pen,7,5
+Mumbai,book,5,120
+Pune,pen,12,5
+Pune,bag,2,450
+'''
+
+[[datasets]]
+path = "people.csv"
+content = '''name,age,city
+Asha,31,Delhi
+Ben,25,Mumbai
+Chitra,42,Pune
+Dev,19,Delhi
+'''
+
+[[examples]]
+title = "Read a CSV"
+code = '''
+import pandas as pd
+
+df = pd.read_csv("sales.csv")
+print(df)
+print(df.dtypes)
+'''
+
+[[examples]]
+title = "Add a column and group"
+code = '''
+import pandas as pd
+
+df = pd.read_csv("sales.csv")
+df["revenue"] = df["units"] * df["price"]
+print(df.groupby("city")["revenue"].sum().sort_values(ascending=False))
+'''
+
+[[examples]]
+title = "Filter rows"
+code = '''
+import pandas as pd
+
+people = pd.read_csv("people.csv")
+print(people[people["age"] > 24])
+'''
+
+[[examples]]
+title = "Merge two tables"
+code = '''
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+people = pd.read_csv("people.csv")
+print(sales.merge(people, on="city").head())
+'''

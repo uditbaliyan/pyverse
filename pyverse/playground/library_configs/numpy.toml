@@ -1,0 +1,44 @@
+title = "NumPy"
+description = "Free practice with NumPy arrays. Nothing is graded and nothing is saved."
+packages = ["numpy"]
+preload = ["numpy"]
+
+[[examples]]
+title = "Arrays and shapes"
+code = '''
+import numpy as np
+
+a = np.arange(12).reshape(3, 4)
+print(a)
+print("shape:", a.shape, "sum:", a.sum(), "column means:", a.mean(axis=0))
+'''
+
+[[examples]]
+title = "Broadcasting"
+code = '''
+import numpy as np
+
+col = np.array([[1], [2], [3]])
+row = np.array([10, 20, 30])
+print(col + row)
+'''
+
+[[examples]]
+title = "Boolean masks"
+code = '''
+import numpy as np
+
+scores = np.array([52, 71, 88, 40, 95, 63])
+print(scores[scores >= 60])
+print("passed:", (scores >= 60).sum(), "of", scores.size)
+'''
+
+[[examples]]
+title = "Random numbers with a seed"
+code = '''
+import numpy as np
+
+rng = np.random.default_rng(42)
+print(rng.integers(1, 7, size=10))
+print(rng.normal(size=3).round(3))
+'''

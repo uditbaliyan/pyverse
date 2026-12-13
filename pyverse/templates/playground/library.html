@@ -15,7 +15,12 @@ first Run, and only then does the browser fetch Pyodide.
 {% block extra_head %}
   <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
   <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/problem-trace.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/tutor-view.css' %}" />
   <style>
+    .gym-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1.25rem; border-bottom: 3px solid #1c1b19; }
+    .gym-tabs a { padding: .6rem 1.1rem; font: 700 14px/1 var(--font-sans, system-ui); text-decoration: none; border: 3px solid #1c1b19; border-bottom: 0; background: #ebe0c8; color: #1c1b19; }
+    .gym-tabs a[aria-current="page"] { background: #1c1b19; color: #f4ead8; }
     .pg-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
     .pg-toolbar select, .pg-share input { min-height: 2.75rem; padding: 0 .5rem; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; font: inherit; }
     .pg-editor .CodeMirror { height: 22rem; border: 1px solid rgba(128,128,128,.5); font-size: 14px; }
@@ -29,10 +34,15 @@ first Run, and only then does the browser fetch Pyodide.
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ library.title }} Playground</h1>
+    <nav class="gym-tabs" aria-label="Gym libraries">
+      {% for lib in libraries %}
+        <a href="{{ lib.path }}"{% if lib.slug == library.slug %} aria-current="page"{% endif %}>{{ lib.title }}</a>
+      {% endfor %}
+    </nav>
+    <h1 class="mt-5 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ library.title }} Playground</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ library.description }}</p>
     <p id="pg-notice" class="mt-3 max-w-[65ch] font-mono text-[12px] text-muted">
-      {% if size_label %}The first time you press Run, your browser downloads the Python runtime (about {{ size_label }}).{% else %}The first time you press Run, your browser downloads the Python runtime.{% endif %}
+      {% if needs_cdn %}The first time you press Run, your browser downloads Python and {{ library.title }} from the Pyodide CDN (jsDelivr, a few tens of MB). Nothing you write is sent anywhere.{% elif size_label %}The first time you press Run, your browser downloads the Python runtime (about {{ size_label }}).{% else %}The first time you press Run, your browser downloads the Python runtime.{% endif %}
       After that, programs run on your device without a network connection.
     </p>
     <div id="pg-app"
@@ -41,13 +51,14 @@ first Run, and only then does the browser fetch Pyodide.
          data-size-label="{{ size_label }}"
          data-runtime-src="{% static 'js/pyverse-runtime.js' %}"
          data-worker-src="{% static 'js/playground-worker.js' %}"
-         data-pyodide-src="{% static 'vendor/pyodide/0.27.7/pyodide.js' %}">
+         data-pyodide-src="{% if needs_cdn %}{{ pyodide_cdn_url }}{% else %}{% static 'vendor/pyodide/0.27.7/pyodide.js' %}{% endif %}">
       <div class="pg-toolbar">
         <label class="sr-only" for="pg-examples">Examples</label>
         <select id="pg-examples">
           <option value="">Load an example…</option>
         </select>
         <button id="pg-run" type="button" class="pv-pager__btn">Run</button>
+        <button id="pg-trace" type="button" class="pv-pager__btn" title="Step through the program line by line">Trace</button>
         <button id="pg-share" type="button" class="pv-pager__btn">Share link</button>
         <button id="pg-clear" type="button" class="pv-pager__btn">Clear</button>
         <span id="pg-status" class="font-mono text-[12px] text-muted" role="status" aria-live="polite"></span>
@@ -66,6 +77,7 @@ first Run, and only then does the browser fetch Pyodide.
       <p class="mt-4 text-body-txt">Running Python needs JavaScript. This example shows what the editor starts with:</p>
       <pre class="pg-out"><code>{{ library.examples.0.code }}</code></pre>
     </noscript>
+    {% include "includes/trace_panel.html" with gym=True %}
     {{ runtime_payload|json_script:"pyverse-payload" }}
     {{ page_config|json_script:"pg-config" }}
   </div>
@@ -76,6 +88,9 @@ first Run, and only then does the browser fetch Pyodide.
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/closebrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/selection/active-line.js' %}"></script>
+  {# The tracer's Python, as inert text: pyverse-runtime.js hands it to the worker on first Run. #}
+  {% include "includes/tracer_runtime.html" with embedded=True %}
+  <script src="{% static 'js/tutor-view.js' %}"></script>
   <script src="{% static 'js/playground-hash.js' %}"></script>
   <script src="{% static 'js/playground.js' %}"></script>
 {% endblock extra_js %}

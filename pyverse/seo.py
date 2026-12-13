@@ -494,6 +494,29 @@ class ProblemDirectorySitemap(_CanonicalOrigin, Sitemap):
         return obj[0]
 
 
+class EditorialSitemap(_CanonicalOrigin, Sitemap):
+    """``/problems/<slug>/editorial/`` for every served problem that has one.
+
+    Same set the view serves (published), not ``live_problems()``: that one
+    needs a legacy topic page, which flat ``/problems/<slug>/`` URLs do not.
+    """
+
+    def items(self):
+        from pyverse.coding.models import CodingProblem  # noqa: PLC0415
+
+        return [
+            p
+            for p in CodingProblem.objects.filter(status="published").order_by("slug")
+            if p.has_editorial
+        ]
+
+    def lastmod(self, obj):
+        return getattr(obj, "updated_at", None)
+
+    def location(self, obj):
+        return obj.editorial_url
+
+
 class QuizSitemap(_CanonicalOrigin, Sitemap):
     def items(self):
         return live_quizzes()
@@ -580,6 +603,7 @@ class NotebooksSitemap(_CanonicalOrigin, Sitemap):
 SITEMAPS = {
     "pages": LivePageSitemap,
     "problems": CodingProblemSitemap,
+    "editorials": EditorialSitemap,
     "quizzes": QuizSitemap,
     "problem_directory": ProblemDirectorySitemap,
     "practice": PracticeSitemap,

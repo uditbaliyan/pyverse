@@ -284,9 +284,22 @@ class LMSIndexPage(SEOFields, Page):
         for course in featured_courses:
             course.set_lesson_count(counts.get(course.pk, 0))
         context["featured_courses"] = featured_courses
-        context["all_courses_count"] = (
-            CoursePage.objects.descendant_of(self).live().count()
+        # Every live course goes on this page (like a topic page does): the
+        # export is static, so `lms/js/course-filter.js` filters in the browser.
+        # `is_featured` no longer decides visibility, it only orders.
+        all_courses = list(
+            CoursePage.objects.descendant_of(self)
+            .live()
+            .select_related("hero_image")
+            .order_by("-is_featured", "display_order", "-first_published_at", "path"),
         )
+        all_counts = lesson_counts_for(self, all_courses)
+        for course in all_courses:
+            course.set_lesson_count(all_counts.get(course.pk, 0))
+        context["all_courses"] = all_courses
+        context["difficulty_choices"] = DifficultyLevel.choices
+        context["type_choices"] = CourseType.choices
+        context["all_courses_count"] = len(all_courses)
         context["all_topics_count"] = len(topics)
         return context
 

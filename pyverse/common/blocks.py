@@ -20,6 +20,14 @@ class EditorialApproachBlock(blocks.StructBlock):
         default=False,
         help_text="Marks this approach as the intended optimal one.",
     )
+    code = blocks.TextBlock(
+        required=False,
+        label="Code",
+        help_text=(
+            "Python for THIS approach, shown highlighted on the editorial page. "
+            "Leave empty to show only the description."
+        ),
+    )
 
     class Meta:
         icon = "code"

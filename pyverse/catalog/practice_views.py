@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 
 from django.http import Http404
+from django.shortcuts import redirect
 from django.shortcuts import render
 
 from pyverse import seo
@@ -82,6 +83,14 @@ def _topic(request, kind, area, subject, number):
         "prev_title": f"Page {page.number - 1}",
         "next_title": f"Page {page.number + 1}",
     }
+    if kind == practice.PROBLEMS:
+        shown = {r["difficulty"] for r in page.rows}
+        ctx["difficulty_filters"] = [
+            (d, d.capitalize()) for d in ("easy", "medium", "hard") if d in shown
+        ]
+        ctx["pattern_filters"] = sorted(
+            {name for r in page.rows for name in r["patterns"]},
+        )
     template = (
         "catalog/practice/topic_problems.html"
         if kind == practice.PROBLEMS
@@ -99,4 +108,7 @@ def topic_page(request, kind, area, subject, number):
     """``/<kind>/<area>/<subject>/page/<n>/``: n >= 2 only."""
     if number < _FIRST_PAGE_N:
         raise Http404
+    if kind == practice.PROBLEMS:
+        # Problems are one page per topic now; old ``page/<n>/`` links land there.
+        return redirect(practice.find_topic(kind, area, subject).url(), permanent=True)
     return _topic(request, kind, area, subject, number)

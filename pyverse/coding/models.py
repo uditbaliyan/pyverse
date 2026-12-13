@@ -430,6 +430,34 @@ class CodingProblem(ItemIdentity, ClusterableModel):
         return f"/problems/{self.slug}/"
 
     @property
+    def editorial_url(self):
+        return f"{self.canonical_url}editorial/"
+
+    @property
+    def has_editorial(self):
+        """True when ``/problems/<slug>/editorial/`` has something to show."""
+        return bool(
+            self.editorial_approaches
+            or self.solution_code.strip()
+            or self.solution_explanation.strip(),
+        )
+
+    @property
+    def editorial_cases(self):
+        """Visible cases the editorial tracer can run the reference solution on.
+
+        ``[{"label", "input", "pinned"}]``; the pinned Trace example is first.
+        Hidden cases are never offered.
+        """
+        pinned = self.trace_case_input
+        cases = [
+            {"label": c["input"], "input": c["input"], "pinned": c["input"] == pinned}
+            for c in self.visible_test_cases
+        ]
+        cases.sort(key=lambda c: not c["pinned"])
+        return cases[:6]
+
+    @property
     def visible_test_cases(self):
         return [case for case in self.test_case_payload() if not case["hidden"]]
 

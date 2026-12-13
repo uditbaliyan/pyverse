@@ -67,6 +67,8 @@ def test_sitemap_lists_the_page():
 
     sitemap = SITEMAPS["playground"]()
     assert [sitemap.location(item) for item in sitemap.items()] == [
+        "/playground/numpy/",
+        "/playground/pandas/",
         "/playground/python/",
     ]
 
@@ -90,3 +92,22 @@ def test_open_in_playground_is_empty_without_code():
         render_to_string("playground/open_in_playground.html", {"code": ""}).strip()
         == ""
     )
+
+
+def test_package_libraries_load_pyodide_from_the_pinned_cdn_and_python_stays_vendored(
+    client,
+):
+    py = client.get("/playground/python/").content.decode()
+    assert "cdn.jsdelivr.net/pyodide" not in py
+    assert "vendor/pyodide/0.27.7/pyodide.js" in py
+    pd = client.get("/playground/pandas/").content.decode()
+    assert 'data-pyodide-src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"' in pd
+
+
+def test_every_gym_page_has_a_tab_bar_and_a_trace_button(client):
+    for slug in ("python", "numpy", "pandas"):
+        html = client.get(f"/playground/{slug}/").content.decode()
+        assert 'aria-label="Gym libraries"' in html
+        assert 'id="pg-trace"' in html
+        assert "data-gym" in html
+        assert "js/tutor-view.js" in html

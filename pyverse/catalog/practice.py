@@ -51,8 +51,11 @@ BLURBS = {
     QUIZ: "Short questions with instant feedback and the reason why.",
 }
 
-#: Rows per topic page: 12 problems, 4 quiz questions.
-PAGE_SIZE = {PROBLEMS: 12, QUIZ: 4}
+#: Rows per topic page. Problems are never paged: one page per topic, filtered in
+#: the browser (``static/js/problem-filter.js``), so a topic is one URL however
+#: large it grows. Quiz questions are played in place, 4 to a page.
+PROBLEMS_UNPAGED = 100_000
+PAGE_SIZE = {PROBLEMS: PROBLEMS_UNPAGED, QUIZ: 4}
 #: Badge tone per difficulty (text is always shown too: never colour alone).
 DIFFICULTY_TONES = {"easy": "ok", "medium": "warn", "hard": "err"}
 #: Topic chips on a Practice door.
@@ -300,6 +303,7 @@ def _problem_row(number: int, item: ContentItem) -> dict:
         "difficulty": item.difficulty,
         "difficulty_label": item.difficulty.capitalize() if item.difficulty else "",
         "difficulty_tone": DIFFICULTY_TONES.get(item.difficulty, "neutral"),
+        "patterns": list((item.meta or {}).get("patterns", [])),
     }
 
 

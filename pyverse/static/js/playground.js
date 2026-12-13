@@ -17,6 +17,8 @@
   var runBtn = document.getElementById("pg-run");
   var shareBtn = document.getElementById("pg-share");
   var clearBtn = document.getElementById("pg-clear");
+  var traceBtn = document.getElementById("pg-trace");
+  var traceSection = document.getElementById("trace-section");
   var examples = document.getElementById("pg-examples");
   var shareRow = document.getElementById("pg-share-row");
   var shareUrl = document.getElementById("pg-share-url");
@@ -82,6 +84,44 @@
         function () {
           running = false;
           runBtn.disabled = false;
+        }
+      );
+  }
+
+  // Trace: step through the whole program line by line (the Labs tracer, in the
+  // same worker as Run). Needs the tracer include and tutor-view.js on the page.
+  function trace() {
+    if (running || !traceSection || !window.PyverseLab) return;
+    running = true;
+    runBtn.disabled = true;
+    traceBtn.disabled = true;
+    ensureRuntime()
+      .then(function (ok) {
+        if (!ok) {
+          say("The Python runtime could not start. Reload the page to try again.");
+          return null;
+        }
+        say("Tracing…");
+        return window.PyverseRuntime.labTrace(getCode()).then(function (raw) {
+          traceSection.classList.remove("hidden");
+          window.PyverseLab.show(raw);
+          window.PyverseLab.setMode("line");
+          traceSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          setState("ready");
+          say("Traced. Step with Forward and Back.");
+        });
+      })
+      .then(
+        function () {
+          running = false;
+          runBtn.disabled = false;
+          traceBtn.disabled = false;
+        },
+        function (error) {
+          say("Tracing failed: " + error);
+          running = false;
+          runBtn.disabled = false;
+          traceBtn.disabled = false;
         }
       );
   }
@@ -201,6 +241,7 @@
       examples.value = "";
     });
     runBtn.addEventListener("click", run);
+    if (traceBtn) traceBtn.addEventListener("click", trace);
     shareBtn.addEventListener("click", share);
     clearBtn.addEventListener("click", function () {
       setCode("");

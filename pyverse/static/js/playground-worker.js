@@ -5,6 +5,7 @@
  *
  *   main -> worker  {type:"init", sources, payload:"<json>", pyodideUrl}
  *                   {type:"exec", id, code, isSubmit, customJson}
+ *                   {type:"lab",  id, code, limit}   trace a whole program (the Gym)
  *   worker -> main  {type:"ready"} | {type:"fatal", error}
  *                   {type:"result", id, value:[metaJson, log]} | {type:"error", id, error}
  *
@@ -13,6 +14,22 @@
  * `input()` sees end-of-file: there is no keyboard prompt in a worker.
  */
 "use strict";
+
+// The tracer (`includes/tracer_runtime.html`) is the Practice/Labs Python, written
+// for PyScript on the main thread. Same shim as pyverse-runner.js gives it the few
+// browser objects it touches, so the Gym traces with the one shipped tracer.
+var payloadText = "";
+self.window = self;
+self.document = {
+  createElement: function () {
+    return {};
+  },
+  head: { appendChild: function () {} },
+  body: { dataset: {} },
+  getElementById: function (id) {
+    return { textContent: id === "pyverse-payload" ? payloadText : "" };
+  },
+};
 
 var MAX_LOG = 200000; // characters shown
 var MAX_BYTES = 800000; // bytes kept while a program runs (an endless print loop)
@@ -53,6 +70,7 @@ self.onmessage = async function (event) {
   try {
     if (msg.type === "init") {
       if (!msg.pyodideUrl) throw new Error("no Pyodide URL was given");
+      payloadText = msg.payload || "";
       var config = JSON.parse(msg.payload || "{}");
       importScripts(msg.pyodideUrl);
       pyodide = await self.loadPyodide();
@@ -71,11 +89,21 @@ self.onmessage = async function (event) {
         pyodide.FS.writeFile(file.path, file.content);
       });
       pyodide.runPython(HARNESS);
+      var sources = msg.sources || [];
+      for (var i = 0; i < sources.length; i += 1) {
+        await pyodide.runPythonAsync(sources[i]);
+      }
       runProgram = pyodide.globals.get("_pg_run");
       (config.preload || []).forEach(function (name) {
         pyodide.runPython("import " + name);
       });
       self.postMessage({ type: "ready" });
+      return;
+    }
+    if (msg.type === "lab") {
+      // Trace a whole program line by line (same JSON as the Labs page).
+      if (typeof self._pvTrace !== "function") throw new Error("the tracer is not loaded on this page");
+      self.postMessage({ type: "result", id: msg.id, value: String(self._pvTrace(msg.code || "", msg.limit || null)) });
       return;
     }
     if (msg.type === "exec") {

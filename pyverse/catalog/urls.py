@@ -57,6 +57,13 @@ urlpatterns = [
     path("problems/pattern/<slug:slug>/", pv.by_pattern, name="problems-pattern"),
     path("problems/list/<slug:slug>/", pv.by_sheet, name="problems-sheet"),
     path("problems/<slug:slug>/", pv.problem_detail, name="problem"),
+    # Before the topic routes: `/problems/<slug>/editorial/` has the same shape as
+    # `/problems/<area>/<subject>/`.
+    path(
+        "problems/<slug:slug>/editorial/",
+        pv.problem_editorial,
+        name="problem-editorial",
+    ),
     *_practice_routes("problems"),
     *_practice_routes("quiz"),
     path("question-bank/", views.hub, name="hub"),

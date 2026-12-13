@@ -399,7 +399,7 @@ class HomePage(SEOFields, Page):
             ],
             heading="Social Proof Strip",
         ),
-        InlinePanel("modules", label="Module Cards", min_num=1),
+        InlinePanel("modules", label="Module Cards (no longer shown on the home page)", min_num=0),
         MultiFieldPanel(
             [FieldPanel("og_image")],
             heading="SEO / Social Sharing",
@@ -427,7 +427,7 @@ class HomePage(SEOFields, Page):
             return self.hero_primary_cta_external
         if self.hero_primary_cta_link:
             return self.hero_primary_cta_link.url
-        return "#modules"
+        return "#learn"
 
     @property
     def secondary_cta_url(self):
@@ -435,7 +435,7 @@ class HomePage(SEOFields, Page):
             return self.hero_secondary_cta_external
         if self.hero_secondary_cta_link:
             return self.hero_secondary_cta_link.url
-        return "#modules"
+        return "#practice"
 
 
 # ════════════════════════════════════════════════════════════

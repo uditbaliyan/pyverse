@@ -38,8 +38,6 @@ def test_sitemap_contains_every_new_page_exactly_once(world, client):
         "/problems/",
         "/quiz/",
         "/problems/basics/strings/",
-        "/problems/basics/strings/page/2/",
-        "/problems/basics/strings/page/3/",
         "/problems/basics/lists/",
         "/problems/algo/search/",
         "/quiz/basics/strings/",
@@ -62,8 +60,7 @@ def test_sitemap_lists_no_empty_or_missing_page(world, client):
     # (the retired /question-bank/ tree is still listed until the redirects patch)
     new = [u for u in found if not u.startswith("/question-bank/")]
     assert not [u for u in new if "/empty/" in u or "puzzles-only" in u]
-    assert "/problems/basics/strings/page/4/" not in found
-    assert "/problems/basics/strings/page/1/" not in found
+    assert not [u for u in found if u.startswith("/problems/") and "/page/" in u]
 
 
 def test_every_sitemap_url_of_the_practice_trees_renders(world, client):
@@ -86,7 +83,6 @@ def test_crawl_from_practice_alone_reaches_every_topic_page_with_no_404(
         "problems/",
         "quiz/",
         "problems/basics/strings/",
-        "problems/basics/strings/page/3/",
         "quiz/basics/strings/",
         "quiz/basics/strings/page/3/",
         "quiz/basics/quizzes-only/",

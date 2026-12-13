@@ -1,0 +1,95 @@
+{% extends "home/base_.html" %}
+
+{% load static wagtailcore_tags %}
+
+{% comment %}
+`/problems/<slug>/editorial/`: the long read for one problem, on a page of its
+own (indexable, linkable) instead of a tab in the console.
+
+  approaches   each with complexity chips and its own highlighted code
+  reference    the reference solution, highlighted
+  trace        the reference solution stepped through line by line, on any of
+               the visible examples. Same tracer as the problem page and the
+               Gym (static/js/problem-trace.js in ref-only mode). No hidden
+               case is ever offered.
+{% endcomment %}
+{% block head_meta %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  <link rel="stylesheet" href="{% static 'css/problem-trace.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/tutor-view.css' %}" />
+  <style>
+    .ed-code { margin: 0; overflow-x: auto; background: #1f1e1c; color: #efe6d2; border: 3px solid #1c1b19; padding: 14px 16px; font: 400 13px/1.65 "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+    .ed-code .code-line { display: block; }
+    .ed-code .code-line::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 2.2ch; margin-right: 1.4ch; text-align: right; color: #8a8372; }
+    .ed-code { counter-reset: ln; }
+    .ed-chip { display: inline-block; border: 2px solid #1c1b19; padding: 3px 9px; font: 600 12px/1.3 "IBM Plex Mono", ui-monospace, monospace; background: #ebe0c8; }
+    .ed-opt { background: #1c1b19; color: #f4ead8; }
+  </style>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-ink pb-5">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[2px] text-muted">Editorial</p>
+        <h1 class="m-0 text-3xl font-black leading-tight tracking-tight md:text-5xl">{{ problem.title }}</h1>
+      </div>
+      <a href="{{ problem.canonical_url }}" class="btn btn-red">Solve it yourself →</a>
+    </header>
+    <p class="mb-8 max-w-[62ch] font-mono text-xs text-muted">
+      Tried the problem first? The editorial spoils it. Hints live on the problem page.
+    </p>
+    {% if approaches %}
+      <section aria-labelledby="ed-approaches" class="mb-12">
+        <h2 id="ed-approaches" class="mb-5 text-2xl font-black tracking-tight">Approaches</h2>
+        <div class="grid gap-8">
+          {% for a in approaches %}
+            <article class="border-[3px] border-ink bg-bg p-5 shadow-card">
+              <div class="mb-3 flex flex-wrap items-center gap-3">
+                <h3 class="m-0 text-xl font-black">{{ forloop.counter }}. {{ a.value.name }}</h3>
+                {% if a.value.is_optimal %}<span class="ed-chip ed-opt">OPTIMAL</span>{% endif %}
+                {% if a.value.time_complexity %}<span class="ed-chip">time {{ a.value.time_complexity }}</span>{% endif %}
+                {% if a.value.space_complexity %}<span class="ed-chip">space {{ a.value.space_complexity }}</span>{% endif %}
+              </div>
+              {% if a.value.description %}<div class="rich-text mb-4 max-w-[70ch]">{{ a.value.description|richtext }}</div>{% endif %}
+              {% if a.code_html %}<pre class="ed-code code-block"><code>{{ a.code_html }}</code></pre>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if solution_html or problem.solution_explanation %}
+      <section aria-labelledby="ed-solution" class="mb-12">
+        <h2 id="ed-solution" class="mb-5 text-2xl font-black tracking-tight">Reference solution</h2>
+        {% if problem.solution_explanation %}<div class="rich-text mb-4 max-w-[70ch]">{{ problem.solution_explanation|richtext }}</div>{% endif %}
+        {% if solution_html %}<pre class="ed-code code-block"><code>{{ solution_html }}</code></pre>{% endif %}
+      </section>
+    {% endif %}
+    {% if problem.solution_code %}
+      <section aria-labelledby="ed-trace">
+        <h2 id="ed-trace" class="mb-2 text-2xl font-black tracking-tight">Watch it run</h2>
+        <p class="mb-4 max-w-[62ch]">Step through the reference solution one line at a time. Pick an example; the red arrow is the line that just ran.</p>
+        {% include "includes/trace_panel.html" with ref_only=True %}
+      </section>
+    {% endif %}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  {{ payload|json_script:"pyverse-payload" }}
+  {% if problem.solution_code %}{{ problem.solution_code|json_script:"pyverse-trace-reference" }}{% endif %}
+  {% if problem.solution_code and problem.trace_case_input %}{{ problem.trace_case_input|json_script:"pyverse-trace-case" }}{% endif %}
+  {% with annotations=problem.trace_annotations %}{% if annotations %}{{ annotations|json_script:"pyverse-trace-annotations" }}{% endif %}{% endwith %}
+  {% if problem.solution_code %}
+    {% include "includes/pyscript_runtime.html" with embedded=True %}
+    {% include "includes/tracer_runtime.html" with embedded=True %}
+    <script src="{% static 'js/pyverse-runtime.js' %}"
+            data-worker="{% static 'js/pyverse-runner.js' %}"
+            data-pyodide="{% static 'vendor/pyodide/0.27.7/pyodide.js' %}"></script>
+    <script src="{% static 'js/tutor-view.js' %}"></script>
+    <script src="{% static 'js/problem-trace.js' %}"></script>
+  {% endif %}
+{% endblock extra_js %}

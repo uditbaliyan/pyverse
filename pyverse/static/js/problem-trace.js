@@ -60,7 +60,13 @@
     annotations = null;
   }
 
-  var source = "mine"; // "mine" | "ref"
+  // Ref-only mode (editorial page, Gym): no editor and no learner code. The panel
+  // is visible from the start, always traces the reference solution, takes its
+  // arguments from #trace-case-select, and runs once as soon as Python is ready.
+  var refOnly = section.hasAttribute("data-ref-only");
+  var autoTraced = false;
+
+  var source = refOnly && reference ? "ref" : "mine"; // "mine" | "ref"
   var busy = false;
 
   function runtimeReady() {
@@ -75,7 +81,7 @@
   }
 
   function argsEl() {
-    return document.getElementById("p-args");
+    return document.getElementById(refOnly ? "trace-case-select" : "p-args");
   }
 
   function setSource(next) {
@@ -96,7 +102,7 @@
   function trace(trigger, opts) {
     opts = opts || {};
     if (busy || !runtimeReady()) return;
-    if (opts.source) setSource(opts.source);
+    if (opts.source) setSource(refOnly ? "ref" : opts.source);
     if (typeof opts.args === "string" && argsEl()) argsEl().value = opts.args;
 
     var args = argsEl() ? argsEl().value.trim() : "";
@@ -108,7 +114,7 @@
     section.classList.remove("hidden");
     callEl.textContent = label;
     if (window.PyverseLab) window.PyverseLab.setStatus("busy", "Tracing…");
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!refOnly) section.scrollIntoView({ behavior: "smooth", block: "start" });
 
     // Runs in the Python worker under a time budget (pyverse-runtime.js): a call
     // that never returns is killed and comes back as a trace with `error` set.
@@ -252,7 +258,20 @@
   // Follow the runtime: disabled while it loads or restarts (after a runaway
   // loop was killed), enabled when ready. The page's own status pill reports it.
   setEnabled(runtimeReady());
+  var select = refOnly ? document.getElementById("trace-case-select") : null;
+  if (select) {
+    select.addEventListener("change", function () {
+      trace("case-change", { source: "ref" });
+    });
+  }
+  function autoTrace() {
+    if (!refOnly || autoTraced || !reference || !runtimeReady()) return;
+    autoTraced = true;
+    trace("auto", { source: "ref" });
+  }
   document.addEventListener("pyverse:runtime", function () {
     if (!busy) setEnabled(runtimeReady());
+    autoTrace();
   });
+  autoTrace();
 })();

@@ -130,21 +130,16 @@ def practice_world_problem(subject, i):
 # ── pages ─────────────────────────────────────────────────────────────────
 
 
-def test_problem_pages_are_twelve_rows_with_global_numbers(world):
+def test_problem_topic_is_one_unpaged_page_with_every_row(world):
     p1 = practice.page_of("problems", "basics", "strings", 1)
-    p3 = practice.page_of("problems", "basics", "strings", 3)
-    assert (p1.pages, p1.total) == (3, 27)
-    assert [
-        len(p.rows)
-        for p in (p1, practice.page_of("problems", "basics", "strings", 2), p3)
-    ] == [12, 12, 3]
-    assert [r["number"] for r in p1.rows] == list(range(1, 13))
-    assert p3.rows[0]["number"] == 25  # noqa: PLR2004
+    assert (p1.pages, p1.total) == (1, 27)
+    assert len(p1.rows) == 27  # noqa: PLR2004
+    assert [r["number"] for r in p1.rows] == list(range(1, 28))
     assert p1.prev_url == ""
-    assert p1.next_url == "/problems/basics/strings/page/2/"
-    assert p3.prev_url == "/problems/basics/strings/page/2/"
-    assert p3.next_url == ""
-    assert len(p1.slugs) == 27  # noqa: PLR2004 — progress keys cover every page
+    assert p1.next_url == ""
+    assert len(p1.slugs) == 27  # noqa: PLR2004
+    with pytest.raises(Http404):
+        practice.page_of("problems", "basics", "strings", 2)
 
 
 def test_problem_rows_link_to_the_existing_detail_page(world):
@@ -228,8 +223,7 @@ def test_sitemap_lists_every_page_once_and_no_empty_topic(world):
     paths = [p for p, _ in practice.sitemap_entries()]
     assert len(paths) == len(set(paths))
     assert {"/practice/", "/problems/", "/quiz/"} <= set(paths)
-    assert "/problems/basics/strings/page/3/" in paths
-    assert "/problems/basics/strings/page/4/" not in paths
+    assert not [p for p in paths if p.startswith("/problems/") and "/page/" in p]
     assert "/quiz/basics/strings/page/3/" in paths
     assert not [p for p in paths if "empty" in p or "puzzles-only" in p]
     assert "/problems/basics/strings/page/1/" not in paths

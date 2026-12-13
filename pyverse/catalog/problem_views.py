@@ -14,6 +14,13 @@ from pyverse.coding.models import CodingProblem
 from pyverse.taxonomy import Difficulty
 
 
+def _highlight(code):
+    from pyverse.common.highlight import highlight_block  # noqa: PLC0415
+
+    code = (code or "").strip("\n")
+    return highlight_block(code, "python") if code else ""
+
+
 def problem_detail(request, slug):
     """The existing problem template at the canonical URL."""
     from pyverse.topics.models import PracticeHubPage  # noqa: PLC0415
@@ -32,7 +39,69 @@ def problem_detail(request, slug):
             "problem": problem,
             "topic": problem.topic,
             "payload": problem.grading_payload(),
+            "solution_html": _highlight(problem.solution_code),
             **_crumbs(request, [], problem.title),
+        },
+    )
+
+
+def problem_editorial(request, slug):
+    """``/problems/<slug>/editorial/``: approaches, code and the reference trace."""
+    problem = get_object_or_404(CodingProblem, slug=slug, status="published")
+    if not problem.has_editorial:
+        raise Http404
+    from pyverse.topics.models import PracticeHubPage  # noqa: PLC0415
+
+    hub = PracticeHubPage.objects.live().first()
+    if hub is None:
+        raise Http404
+    from pyverse.common.highlight import highlight_numbered_block  # noqa: PLC0415
+
+    approaches = []
+    for block in problem.editorial_approaches:
+        value = block.value
+        code = (value.get("code") or "").strip("\n")
+        approaches.append(
+            {
+                "value": value,
+                "code_html": highlight_numbered_block(code, "python") if code else "",
+            },
+        )
+    solution = problem.solution_code.strip("\n")
+    # Not `problem=`: that pins the canonical URL to the problem page. This page
+    # is its own canonical, with its own title and description.
+    from pyverse import seo  # noqa: PLC0415
+
+    meta = seo.meta_for(
+        request=request,
+        page=hub,
+        overrides={
+            "title": f"Editorial: {problem.title} | PyVerse",
+            "description": (
+                f"Approaches, complexity and a step-by-step trace for "
+                f"{problem.title}. Python, runs in your browser."
+            ),
+        },
+    )
+    if meta.get("canonical"):
+        meta["canonical"] = seo.canonical_for(request, routed_path=request.path)
+    return TemplateResponse(
+        request,
+        "coding/editorial_page.html",
+        {
+            "page": hub,
+            "seo": meta,
+            "problem": problem,
+            "payload": problem.grading_payload(),
+            "approaches": approaches,
+            "solution_html": (
+                highlight_numbered_block(solution, "python") if solution else ""
+            ),
+            **_crumbs(
+                request,
+                [(problem.title, problem.canonical_url)],
+                "Editorial",
+            ),
         },
     )
 

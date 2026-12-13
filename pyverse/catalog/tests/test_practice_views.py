@@ -80,19 +80,23 @@ def test_grid_seo_and_breadcrumbs(world, client):
 # ── problems topic pages ──────────────────────────────────────────────────
 
 
-def test_problem_pages_have_twelve_rows_and_page_boundaries(world, client):
-    p1 = html(client, "/problems/basics/strings/")
-    p2 = html(client, "/problems/basics/strings/page/2/")
-    p3 = html(client, "/problems/basics/strings/page/3/")
-    assert [p.count("data-row") for p in (p1, p2, p3)] == [12, 12, 3]
-    for bad in ("page/4", "page/1", "page/0"):
+def test_problem_topic_is_one_page_and_old_page_urls_redirect(world, client):
+    page = html(client, "/problems/basics/strings/")
+    assert page.count("data-row") == 27  # noqa: PLR2004
+    assert 'aria-label="Pages"' not in page
+    assert "data-problem-filter" in page
+    for old in ("page/2", "page/3"):
+        r = get(client, f"/problems/basics/strings/{old}/")
+        assert r.status_code == HTTPStatus.MOVED_PERMANENTLY
+        assert r["Location"] == "/problems/basics/strings/"
+    for bad in ("page/1", "page/0"):
         assert get(client, f"/problems/basics/strings/{bad}/").status_code == 404
 
 
 def test_rows_link_to_the_existing_detail_page(world, client):
     page = html(client, "/problems/basics/strings/")
     hrefs = re.findall(r'<a href="(/problems/[^"]+)"\s+class="pv-row', page)
-    assert len(hrefs) == 12
+    assert len(hrefs) == 27  # noqa: PLR2004
     assert all(re.fullmatch(r"/problems/[a-z0-9-]+/", h) for h in hrefs)
     assert not any(h.count("/") > 3 for h in hrefs)
 
@@ -115,21 +119,8 @@ def test_empty_difficulty_is_a_dashed_dash_with_a_label(world, client):
 
 
 def test_next_unsolved_knows_every_problem_of_the_topic(world, client):
-    page = html(client, "/problems/basics/strings/page/3/")
-    assert page.count("data-problem-href") == 27
-
-
-def test_paged_pages_link_prev_next_and_own_canonical(world, client):
-    p1 = html(client, "/problems/basics/strings/")
-    p2 = html(client, "/problems/basics/strings/page/2/")
-    assert canonical(p1) == "/problems/basics/strings/"
-    assert canonical(p2) == "/problems/basics/strings/page/2/"
-    assert 'rel="next" href="/problems/basics/strings/page/2/"' in p1
-    assert 'rel="prev"' not in p1
-    assert 'rel="prev" href="/problems/basics/strings/"' in p2
-    assert 'rel="next" href="/problems/basics/strings/page/3/"' in p2
-    assert "Page 2" in title(p2)
-    assert "Page" not in title(p1)
+    page = html(client, "/problems/basics/strings/")
+    assert page.count("data-problem-href") == 27  # noqa: PLR2004
 
 
 def test_single_page_topic_has_no_pager(world, client):
@@ -273,8 +264,8 @@ def test_legacy_problem_index_json_survives_an_empty_difficulty(world, client):
     assert data["v"] == 1
 
 
-def test_pager_links_are_named_by_aria_label_not_a_bare_page_word(world, client):
-    page = html(client, "/problems/basics/strings/")
+def test_quiz_pager_links_are_named_by_aria_label_not_a_bare_page_word(world, client):
+    page = html(client, "/quiz/basics/strings/")
     assert 'aria-label="Page 2"' in page
     assert 'aria-current="page"' in page
     # utility/check_export.py rejects a link whose whole text is "Page"

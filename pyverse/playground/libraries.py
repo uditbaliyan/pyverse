@@ -12,9 +12,11 @@ strict and loud like ``catalog.sheets``: an unknown field, a missing title, a
 duplicate example title, a bad path, or a package that has not been enabled
 raises ``LibraryError`` listing every problem, so a bad file fails the build.
 
-``ENABLED_PACKAGES`` is the approval gate for phase 5 step 8. The vendored
-Pyodide ships the stdlib only (no wheels), so a package would be fetched from a
-third-party host. It stays empty until the owner approves vendoring wheels.
+``ENABLED_PACKAGES`` is the approval gate. The vendored Pyodide ships the
+stdlib only (no wheels), so a page whose library lists packages loads Pyodide
+(and the wheels) from the pinned jsDelivr build instead: ``PYODIDE_CDN_URL``.
+Only those pages talk to a third-party host; Core Python stays fully vendored.
+To self-host later, vendor the wheels and point ``views.pyodide_src`` back.
 """
 
 from __future__ import annotations
@@ -25,7 +27,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LIBRARIES_DIR = Path(__file__).parent / "library_configs"
-ENABLED_PACKAGES: frozenset[str] = frozenset()
+ENABLED_PACKAGES: frozenset[str] = frozenset({"numpy", "pandas"})
+#: Same version as the vendored core (``vendor/pyodide/0.27.7/``).
+PYODIDE_CDN_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
 MAX_EXAMPLE_CHARS = 4000
 MAX_DATASET_CHARS = 100_000
 
@@ -70,6 +74,11 @@ class Library:
     @property
     def path(self) -> str:
         return f"/playground/{self.slug}/"
+
+    @property
+    def needs_cdn(self) -> bool:
+        """Packages are wheels the vendored runtime does not ship."""
+        return bool(self.packages)
 
 
 def _str_list(name: str, field: str, value, errors: list[str]) -> list[str]:

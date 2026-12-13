@@ -3,7 +3,8 @@
 {% load seo_tags static %}
 
 {% comment %}
-`/problems/<area>/<subject>/[page/<n>/]`: 12 problems a page. Rows link to the
+`/problems/<area>/<subject>/`: every problem of the topic on ONE page, filtered in
+the browser (static/js/problem-filter.js). Rows link to the
 existing `/problems/<slug>/` detail page. Solved state is read from
 PyverseProgress in the browser: a shape (filled, half, ring) plus text, never
 colour alone. `data-problem-href` carries every problem of the TOPIC (not just
@@ -36,13 +37,50 @@ the static export rewrites it like any other link.
       </p>
       <a href="{{ p.first_url }}" class="btn" data-next-unsolved>Next unsolved →</a>
     </div>
+    <section aria-label="Filter problems"
+             class="mb-4 border-[3px] border-ink bg-bg p-3"
+             data-problem-filter
+             hidden>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <label class="flex min-w-[12rem] flex-1 items-center gap-2 font-mono text-xs font-bold text-muted">
+          <span class="sr-only">Search problems</span>
+          <input type="search"
+                 data-filter-q
+                 placeholder="Search {{ p.total }} problems"
+                 class="min-h-11 w-full border-[3px] border-ink bg-bg px-3 font-sans text-sm text-ink" />
+        </label>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Difficulty">
+          {% for value, label in difficulty_filters %}
+            <button type="button" class="btn btn-sm btn-secondary" data-filter-diff="{{ value }}" aria-pressed="false">{{ label }}</button>
+          {% endfor %}
+        </div>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Progress">
+          <button type="button" class="btn btn-sm btn-secondary" data-filter-state="todo" aria-pressed="false">Unsolved</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-filter-state="solved" aria-pressed="false">Solved</button>
+        </div>
+        {% if pattern_filters %}
+          <label class="flex items-center gap-2 font-mono text-xs font-bold text-muted">
+            Pattern
+            <select data-filter-pattern class="min-h-11 border-[3px] border-ink bg-bg px-2 font-sans text-sm text-ink">
+              <option value="">All</option>
+              {% for name in pattern_filters %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+            </select>
+          </label>
+        {% endif %}
+        <button type="button" class="btn btn-sm" data-filter-clear hidden>Clear</button>
+      </div>
+      <p class="mt-3 font-mono text-xs text-muted" role="status" aria-live="polite" data-filter-status></p>
+    </section>
     <ol class="m-0 list-none border-[3px] border-ink bg-bg p-0 shadow-card">
       {% for row in p.rows %}
         <li class="border-t-[3px] border-ink first:border-t-0">
           <a href="{{ row.url }}"
              class="pv-row grid min-h-11 grid-cols-[2.25rem_1.25rem_minmax(0,1fr)_auto] items-center gap-x-3 px-3 py-3 no-underline hover:bg-bg-2"
              data-row
-             data-slug="{{ row.slug }}">
+             data-slug="{{ row.slug }}"
+             data-title="{{ row.title|lower }}"
+             data-difficulty="{{ row.difficulty }}"
+             data-patterns="{{ row.patterns|join:'|' }}">
             <span class="font-mono text-xs text-muted">{{ row.number }}</span>
             <span class="pv-dot"
                   data-dot
@@ -63,6 +101,9 @@ the static export rewrites it like any other link.
         </li>
       {% endfor %}
     </ol>
+    <div hidden data-filter-empty class="mt-4">
+      {% include "components/empty_state.html" with level="info" title="No problems match" text="Remove a filter or clear the search." %}
+    </div>
     <div hidden data-problem-keys>
       {% for k in p.keyed %}<span data-slug="{{ k.slug }}" data-problem-href="{{ k.url }}"></span>{% endfor %}
     </div>
@@ -80,4 +121,5 @@ the static export rewrites it like any other link.
   </div>
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
   <script src="{% static 'js/practice-nav.js' %}" defer></script>
+  <script src="{% static 'js/problem-filter.js' %}" defer></script>
 {% endblock content %}
