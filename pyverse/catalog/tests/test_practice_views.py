@@ -82,7 +82,7 @@ def test_grid_seo_and_breadcrumbs(world, client):
 
 def test_problem_topic_is_one_page_and_old_page_urls_redirect(world, client):
     page = html(client, "/problems/basics/strings/")
-    assert page.count("data-row") == 27  # noqa: PLR2004
+    assert page.count("data-row") == 27
     assert 'aria-label="Pages"' not in page
     assert "data-problem-filter" in page
     for old in ("page/2", "page/3"):
@@ -96,7 +96,7 @@ def test_problem_topic_is_one_page_and_old_page_urls_redirect(world, client):
 def test_rows_link_to_the_existing_detail_page(world, client):
     page = html(client, "/problems/basics/strings/")
     hrefs = re.findall(r'<a href="(/problems/[^"]+)"\s+class="pv-row', page)
-    assert len(hrefs) == 27  # noqa: PLR2004
+    assert len(hrefs) == 27
     assert all(re.fullmatch(r"/problems/[a-z0-9-]+/", h) for h in hrefs)
     assert not any(h.count("/") > 3 for h in hrefs)
 
@@ -120,7 +120,7 @@ def test_empty_difficulty_is_a_dashed_dash_with_a_label(world, client):
 
 def test_next_unsolved_knows_every_problem_of_the_topic(world, client):
     page = html(client, "/problems/basics/strings/")
-    assert page.count("data-problem-href") == 27  # noqa: PLR2004
+    assert page.count("data-problem-href") == 27
 
 
 def test_single_page_topic_has_no_pager(world, client):

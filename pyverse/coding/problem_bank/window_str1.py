@@ -21,7 +21,10 @@ PROBLEMS = [
                 "Take the three rightmost cards: 5 + 6 + 1",
             ),
         ],
-        constraints=["1 <= k <= len(card_points) <= 10^5", "1 <= card_points[i] <= 10^4"],
+        constraints=[
+            "1 <= k <= len(card_points) <= 10^5",
+            "1 <= card_points[i] <= 10^4",
+        ],
         todo="Start with the k leftmost cards, then swap them one at a time for cards from the right end.",
         solution="""
             def max_card_points(card_points: list[int], k: int) -> int:
@@ -98,7 +101,11 @@ PROBLEMS = [
                 "Flip the zero at index 1 (or index 4) to get four ones in a row",
             ),
         ],
-        constraints=["1 <= len(nums) <= 10^5", "nums[i] is 0 or 1", "0 <= k <= len(nums)"],
+        constraints=[
+            "1 <= len(nums) <= 10^5",
+            "nums[i] is 0 or 1",
+            "0 <= k <= len(nums)",
+        ],
         todo="Grow a window to the right; shrink it from the left whenever it holds more than k zeros.",
         solution="""
             def longest_ones(nums: list[int], k: int) -> int:
@@ -262,7 +269,11 @@ PROBLEMS = [
                 'The substring "accc" has only the characters a and c',
             ),
         ],
-        constraints=["1 <= len(s) <= 10^5", "0 <= k <= 26", "s has lowercase letters only"],
+        constraints=[
+            "1 <= len(s) <= 10^5",
+            "0 <= k <= 26",
+            "s has lowercase letters only",
+        ],
         todo="Slide a window and keep a count per character; shrink while there are more than k kinds.",
         solution="""
             def longest_k_distinct(s: str, k: int) -> int:
@@ -344,7 +355,11 @@ PROBLEMS = [
                 'Change the B at index 2 into A to get "AAAA"',
             ),
         ],
-        constraints=["1 <= len(s) <= 10^5", "s has uppercase letters only", "0 <= k <= len(s)"],
+        constraints=[
+            "1 <= len(s) <= 10^5",
+            "s has uppercase letters only",
+            "0 <= k <= len(s)",
+        ],
         todo="A window is valid if (its length - the count of its most common letter) <= k.",
         solution="""
             def character_replacement(s: str, k: int) -> int:

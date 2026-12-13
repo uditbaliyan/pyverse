@@ -21,7 +21,11 @@ PROBLEMS = [
                 "a, b, c occur in order inside indices 0 to 4",
             ),
         ],
-        constraints=["1 <= len(s1) <= 2000", "1 <= len(s2) <= 100", "Lowercase letters only"],
+        constraints=[
+            "1 <= len(s1) <= 2000",
+            "1 <= len(s2) <= 100",
+            "Lowercase letters only",
+        ],
         todo="Scan forward to find where s2 is first completed, then scan backward from there to find the tightest start.",
         solution="""
             def min_window_subsequence(s1: str, s2: str) -> str:
@@ -190,7 +194,11 @@ PROBLEMS = [
                 "[1,0,1], [1,0,1,0], [0,1,0,1] and [1,0,1] (the last three elements)",
             ),
         ],
-        constraints=["1 <= len(nums) <= 3 * 10^4", "nums[i] is 0 or 1", "0 <= goal <= len(nums)"],
+        constraints=[
+            "1 <= len(nums) <= 3 * 10^4",
+            "nums[i] is 0 or 1",
+            "0 <= goal <= len(nums)",
+        ],
         todo="Maintain two windows per right end: one for sums <= goal and one for sums < goal; their left edges bracket the matches.",
         solution="""
             def num_subarrays_with_sum(nums: list[int], goal: int) -> int:
@@ -276,7 +284,11 @@ PROBLEMS = [
                 "[1,2,1], [1,2,1,2], [2,1,2,1] and [1,2,1]",
             ),
         ],
-        constraints=["1 <= len(nums) <= 5 * 10^4", "1 <= nums[i] <= 10^5", "1 <= k <= len(nums)"],
+        constraints=[
+            "1 <= len(nums) <= 5 * 10^4",
+            "1 <= nums[i] <= 10^5",
+            "1 <= k <= len(nums)",
+        ],
         todo="Track how many odd numbers you have seen so far, and how often each running odd-count has occurred.",
         solution="""
             def number_of_nice_subarrays(nums: list[int], k: int) -> int:
@@ -353,7 +365,11 @@ PROBLEMS = [
                 "[1,2], [2,1], [1,2,1] and [1,3]",
             ),
         ],
-        constraints=["1 <= len(nums) <= 2 * 10^4", "1 <= nums[i] <= len(nums)", "1 <= k <= len(nums)"],
+        constraints=[
+            "1 <= len(nums) <= 2 * 10^4",
+            "1 <= nums[i] <= len(nums)",
+            "1 <= k <= len(nums)",
+        ],
         todo="For each right end, find the earliest start with at most k distinct values and the earliest start with at most k - 1; the gap is the answer for that end.",
         solution="""
             def subarrays_with_k_distinct(nums: list[int], k: int) -> int:

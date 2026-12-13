@@ -15,7 +15,11 @@ PROBLEMS = [
             "Do not call <code>sorted()</code> or <code>list.sort()</code>. The input list may be empty.",
         ),
         examples=[
-            ("nums = [5, 2, 9, 1, 3]", "[1, 2, 3, 5, 9]", "each pass fixes one more value at the front"),
+            (
+                "nums = [5, 2, 9, 1, 3]",
+                "[1, 2, 3, 5, 9]",
+                "each pass fixes one more value at the front",
+            ),
             ("nums = [3, 3, 1, 3]", "[1, 3, 3, 3]", "duplicates are kept"),
         ],
         constraints=["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"],
@@ -48,14 +52,34 @@ PROBLEMS = [
             "The outer loop only needs <code>n - 1</code> passes: when one value is left, it is already in place.",
         ),
         approaches=[
-            ("Selection sort", "Repeatedly pick the minimum of the unsorted part and swap it to the front.", "O(n^2)", "O(1) extra", False),
-            ("Built-in sort", "<code>sorted(nums)</code> uses Timsort.", "O(n log n)", "O(n)", True),
+            (
+                "Selection sort",
+                "Repeatedly pick the minimum of the unsorted part and swap it to the front.",
+                "O(n^2)",
+                "O(1) extra",
+                False,
+            ),
+            (
+                "Built-in sort",
+                "<code>sorted(nums)</code> uses Timsort.",
+                "O(n log n)",
+                "O(n)",
+                True,
+            ),
         ],
         notes=[
-            (9, "One swap per pass: selection sort does at most n - 1 swaps, fewer than bubble or insertion sort.", False),
+            (
+                9,
+                "One swap per pass: selection sort does at most n - 1 swaps, fewer than bubble or insertion sort.",
+                False,
+            ),
         ],
         predictions=[
-            (9, "For [5, 2, 9, 1, 3], what is <code>smallest</code> the first time this line is reached?", "3, the index where the value 1 sits."),
+            (
+                9,
+                "For [5, 2, 9, 1, 3], what is <code>smallest</code> the first time this line is reached?",
+                "3, the index where the value 1 sits.",
+            ),
         ],
         patterns=["Sorting", "Arrays"],
         techniques=["Nested Loops", "Swap", "Tuple Unpacking"],
@@ -72,8 +96,16 @@ PROBLEMS = [
             "Stop early when a full pass makes no swap. Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [5, 1, 4, 2, 8]", "[1, 2, 4, 5, 8]", "8 is already last; 5, 4 and 2 bubble right"),
-            ("nums = [1, 2, 3]", "[1, 2, 3]", "no swaps in the first pass, so it stops at once"),
+            (
+                "nums = [5, 1, 4, 2, 8]",
+                "[1, 2, 4, 5, 8]",
+                "8 is already last; 5, 4 and 2 bubble right",
+            ),
+            (
+                "nums = [1, 2, 3]",
+                "[1, 2, 3]",
+                "no swaps in the first pass, so it stops at once",
+            ),
         ],
         constraints=["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"],
         todo="Repeat passes over the unsorted prefix, swapping neighbours that are out of order; break if a pass swaps nothing.",
@@ -106,14 +138,34 @@ PROBLEMS = [
             "Keep a flag that you reset at the start of each pass and set when you swap. If it is still unset at the end, break.",
         ),
         approaches=[
-            ("Bubble sort without early exit", "Always run n - 1 passes.", "O(n^2)", "O(1) extra", False),
-            ("Bubble sort with early exit", "Break when a pass has no swaps; sorted input costs one pass.", "O(n^2) worst, O(n) best", "O(1) extra", True),
+            (
+                "Bubble sort without early exit",
+                "Always run n - 1 passes.",
+                "O(n^2)",
+                "O(1) extra",
+                False,
+            ),
+            (
+                "Bubble sort with early exit",
+                "Break when a pass has no swaps; sorted input costs one pass.",
+                "O(n^2) worst, O(n) best",
+                "O(1) extra",
+                True,
+            ),
         ],
         notes=[
-            (10, "If no swap happened, every neighbour pair was in order, so the list is sorted and more passes are wasted.", False),
+            (
+                10,
+                "If no swap happened, every neighbour pair was in order, so the list is sorted and more passes are wasted.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For [5, 1, 4, 2, 8], what is <code>arr[j]</code> the first time this line is reached?", "5: the pair (5, 1) is the first one out of order."),
+            (
+                8,
+                "For [5, 1, 4, 2, 8], what is <code>arr[j]</code> the first time this line is reached?",
+                "5: the pair (5, 1) is the first one out of order.",
+            ),
         ],
         patterns=["Sorting", "Arrays"],
         techniques=["Nested Loops", "Swap", "Early Exit"],
@@ -130,7 +182,11 @@ PROBLEMS = [
             "Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [7, 3, 5, 1]", "[1, 3, 5, 7]", "3 slides past 7, 5 slides past 7, 1 slides to the front"),
+            (
+                "nums = [7, 3, 5, 1]",
+                "[1, 3, 5, 7]",
+                "3 slides past 7, 5 slides past 7, 1 slides to the front",
+            ),
         ],
         constraints=["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"],
         todo="For each i from 1, hold arr[i] as key, shift larger values on its left one step right, then drop key into the gap.",
@@ -161,13 +217,27 @@ PROBLEMS = [
             "Loop while <code>j >= 0 and arr[j] > key</code>; when the loop stops, <code>arr[j + 1]</code> is the gap.",
         ),
         approaches=[
-            ("Insertion sort", "Grow a sorted prefix by inserting one value at a time.", "O(n^2) worst, O(n) best", "O(1) extra", True),
+            (
+                "Insertion sort",
+                "Grow a sorted prefix by inserting one value at a time.",
+                "O(n^2) worst, O(n) best",
+                "O(1) extra",
+                True,
+            ),
         ],
         notes=[
-            (9, "After the while loop, j + 1 is the first slot not holding a larger value, which is exactly where key belongs.", False),
+            (
+                9,
+                "After the while loop, j + 1 is the first slot not holding a larger value, which is exactly where key belongs.",
+                False,
+            ),
         ],
         predictions=[
-            (9, "For [7, 3, 5, 1], what is <code>j</code> the first time this line is reached?", "-1: 3 slid past 7, so the gap is slot 0."),
+            (
+                9,
+                "For [7, 3, 5, 1], what is <code>j</code> the first time this line is reached?",
+                "-1: 3 slid past 7, so the gap is slot 0.",
+            ),
         ],
         patterns=["Sorting", "Arrays"],
         techniques=["Nested Loops", "Shifting"],
@@ -184,7 +254,11 @@ PROBLEMS = [
             "Equal values must keep their original relative order (the sort is stable). Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [4, 1, 3, 2]", "[1, 2, 3, 4]", "[4, 1] and [3, 2] sort to [1, 4] and [2, 3], which merge into [1, 2, 3, 4]"),
+            (
+                "nums = [4, 1, 3, 2]",
+                "[1, 2, 3, 4]",
+                "[4, 1] and [3, 2] sort to [1, 4] and [2, 3], which merge into [1, 2, 3, 4]",
+            ),
         ],
         constraints=["0 <= len(nums) <= 10^4", "-10^9 <= nums[i] <= 10^9"],
         todo="Base case: length 0 or 1. Otherwise sort both halves recursively and merge with two pointers.",
@@ -224,14 +298,28 @@ PROBLEMS = [
             "When one half runs out, the rest of the other half can be appended as it is.",
         ),
         approaches=[
-            ("Top-down merge sort", "Split in half, recurse, merge.", "O(n log n)", "O(n)", True),
+            (
+                "Top-down merge sort",
+                "Split in half, recurse, merge.",
+                "O(n log n)",
+                "O(n)",
+                True,
+            ),
             ("Insertion sort", "Simple but quadratic.", "O(n^2)", "O(1)", False),
         ],
         notes=[
-            (10, "Taking from the left on ties (<=) is what makes the sort stable.", False),
+            (
+                10,
+                "Taking from the left on ties (<=) is what makes the sort stable.",
+                False,
+            ),
         ],
         predictions=[
-            (7, "For [4, 1, 3, 2], what are <code>left</code> and <code>right</code> the first time this line is reached?", "left = [4], right = [1]: the first merge happens inside the call for [4, 1]."),
+            (
+                7,
+                "For [4, 1, 3, 2], what are <code>left</code> and <code>right</code> the first time this line is reached?",
+                "left = [4], right = [1]: the first merge happens inside the call for [4, 1].",
+            ),
         ],
         patterns=["Sorting", "Divide And Conquer", "Recursion"],
         techniques=["Two Pointers", "Slicing", "Recursion"],
@@ -248,7 +336,11 @@ PROBLEMS = [
             "Use the middle element (<code>nums[len(nums) // 2]</code>) as the pivot. Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [6, 2, 9, 2, 5]", "[2, 2, 5, 6, 9]", "pivot 9 leaves everything else on the smaller side"),
+            (
+                "nums = [6, 2, 9, 2, 5]",
+                "[2, 2, 5, 6, 9]",
+                "pivot 9 leaves everything else on the smaller side",
+            ),
         ],
         constraints=["0 <= len(nums) <= 10^4", "-10^9 <= nums[i] <= 10^9"],
         todo="Base case: length 0 or 1. Otherwise partition around the middle value and recurse on the smaller and larger parts.",
@@ -278,14 +370,28 @@ PROBLEMS = [
             "The result is the sorted smaller part, then the equal part, then the sorted larger part.",
         ),
         approaches=[
-            ("Quick sort with three-way split", "Partition into smaller / equal / larger lists and recurse.", "O(n log n) average, O(n^2) worst", "O(n)", True),
+            (
+                "Quick sort with three-way split",
+                "Partition into smaller / equal / larger lists and recurse.",
+                "O(n log n) average, O(n^2) worst",
+                "O(n)",
+                True,
+            ),
             ("Selection sort", "Simple but always quadratic.", "O(n^2)", "O(1)", False),
         ],
         notes=[
-            (8, "Because equal values are separated out, many duplicates never cause deep recursion.", False),
+            (
+                8,
+                "Because equal values are separated out, many duplicates never cause deep recursion.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For [6, 2, 9, 2, 5], what is <code>smaller</code> the first time this line is reached?", "[6, 2, 2, 5]: the pivot is 9."),
+            (
+                8,
+                "For [6, 2, 9, 2, 5], what is <code>smaller</code> the first time this line is reached?",
+                "[6, 2, 2, 5]: the pivot is 9.",
+            ),
         ],
         patterns=["Sorting", "Divide And Conquer", "Recursion"],
         techniques=["List Comprehension", "Recursion"],
@@ -302,7 +408,11 @@ PROBLEMS = [
             "Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [4, 3, 2, 5, 1]", "[1, 2, 3, 4, 5]", "after the first pass 5 is last: [3, 2, 4, 1, 5]"),
+            (
+                "nums = [4, 3, 2, 5, 1]",
+                "[1, 2, 3, 4, 5]",
+                "after the first pass 5 is last: [3, 2, 4, 1, 5]",
+            ),
         ],
         constraints=["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"],
         todo="Copy the list, then write a helper sort_prefix(size): do one pass over arr[:size], then recurse with size - 1.",
@@ -334,14 +444,34 @@ PROBLEMS = [
             "Stop recursing once the prefix has 0 or 1 elements.",
         ),
         approaches=[
-            ("Recursive bubble sort", "One pass per call, recursion replaces the outer loop.", "O(n^2)", "O(n) stack", False),
-            ("Iterative bubble sort", "Same passes with a for loop.", "O(n^2)", "O(1)", True),
+            (
+                "Recursive bubble sort",
+                "One pass per call, recursion replaces the outer loop.",
+                "O(n^2)",
+                "O(n) stack",
+                False,
+            ),
+            (
+                "Iterative bubble sort",
+                "Same passes with a for loop.",
+                "O(n^2)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (9, "The recursion depth equals the number of passes: n - 1 calls deep for n values.", False),
+            (
+                9,
+                "The recursion depth equals the number of passes: n - 1 calls deep for n values.",
+                False,
+            ),
         ],
         predictions=[
-            (9, "For [4, 3, 2, 5, 1], what is <code>arr</code> the first time this line is reached?", "[3, 2, 4, 1, 5]: the first pass moved 5 to the end."),
+            (
+                9,
+                "For [4, 3, 2, 5, 1], what is <code>arr</code> the first time this line is reached?",
+                "[3, 2, 4, 1, 5]: the first pass moved 5 to the end.",
+            ),
         ],
         patterns=["Sorting", "Recursion"],
         techniques=["Recursion", "Swap", "Closure"],
@@ -358,7 +488,11 @@ PROBLEMS = [
             "Do not use <code>sorted()</code> or <code>list.sort()</code>.",
         ),
         examples=[
-            ("nums = [4, 2, 5, 1]", "[1, 2, 4, 5]", "sort [4, 2, 5] to [2, 4, 5], then insert 1 at the front"),
+            (
+                "nums = [4, 2, 5, 1]",
+                "[1, 2, 4, 5]",
+                "sort [4, 2, 5] to [2, 4, 5], then insert 1 at the front",
+            ),
         ],
         constraints=["0 <= len(nums) <= 1000", "-10^9 <= nums[i] <= 10^9"],
         todo="Base case: length 0 or 1. Otherwise recurse on nums[:-1], then slide nums[-1] left into position.",
@@ -391,14 +525,34 @@ PROBLEMS = [
             "Use the same while loop as iterative insertion sort, with <code>j</code> starting at the old last index.",
         ),
         approaches=[
-            ("Recursive insertion sort", "Sort the prefix by recursion, then insert the last value.", "O(n^2)", "O(n) stack", False),
-            ("Iterative insertion sort", "Same insertions driven by a for loop.", "O(n^2)", "O(1)", True),
+            (
+                "Recursive insertion sort",
+                "Sort the prefix by recursion, then insert the last value.",
+                "O(n^2)",
+                "O(n) stack",
+                False,
+            ),
+            (
+                "Iterative insertion sort",
+                "Same insertions driven by a for loop.",
+                "O(n^2)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (11, "After append, the list has one extra slot at the end; shifting larger values right fills the gap that key then takes.", False),
+            (
+                11,
+                "After append, the list has one extra slot at the end; shifting larger values right fills the gap that key then takes.",
+                False,
+            ),
         ],
         predictions=[
-            (5, "For [4, 2, 5, 1], what is <code>arr</code> the first time this line is reached?", "[4]: the base case returned the one-element prefix."),
+            (
+                5,
+                "For [4, 2, 5, 1], what is <code>arr</code> the first time this line is reached?",
+                "[4]: the base case returned the one-element prefix.",
+            ),
         ],
         patterns=["Sorting", "Recursion"],
         techniques=["Recursion", "Slicing", "Shifting"],

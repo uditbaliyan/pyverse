@@ -180,7 +180,11 @@ PROBLEMS = [
                 "-5 destroys the 2, then loses to the 10",
             ),
         ],
-        constraints=["2 <= len(asteroids) <= 10^4", "asteroids[i] != 0", "-1000 <= asteroids[i] <= 1000"],
+        constraints=[
+            "2 <= len(asteroids) <= 10^4",
+            "asteroids[i] != 0",
+            "-1000 <= asteroids[i] <= 1000",
+        ],
         todo="Keep a stack of survivors; a left-moving asteroid fights the right-moving ones on top of the stack.",
         solution="""
             def asteroid_collision(asteroids: list[int]) -> list[int]:
@@ -421,7 +425,7 @@ PROBLEMS = [
         signature="(num: str, k: int) -> str",
         description=html(
             "<code>num</code> is a non-negative integer written as a string. Delete exactly <code>k</code> of its digits so that the number that remains is as small as possible.",
-            "Return it without leading zeros; if nothing is left, return <code>\"0\"</code>.",
+            'Return it without leading zeros; if nothing is left, return <code>"0"</code>.',
         ),
         examples=[
             (

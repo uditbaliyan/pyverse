@@ -6,7 +6,6 @@ import json
 from http import HTTPStatus
 
 import pytest
-
 from wagtail.models import Site
 
 from pyverse.catalog.tests.practice_world import build_world

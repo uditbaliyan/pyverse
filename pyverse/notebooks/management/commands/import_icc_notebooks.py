@@ -55,7 +55,13 @@ def _cells(path: Path) -> list[dict]:
 def _html(text: str) -> str:
     out = nh3.clean(markdown.markdown(text.strip(), extensions=["fenced_code"]))
     out = re.sub(r"<img[^>]*>", "", out)  # upstream images are not ours to ship
-    return re.sub(r'<a href="#[^"]*"[^>]*>(.*?)</a>', r"\1", out)  # in-notebook anchors
+    out = re.sub(r'<a href="#[^"]*"[^>]*>(.*?)</a>', r"\1", out)  # in-notebook anchors
+    # Upstream authoring notes ("TODO: Add more ...") are not learner content.
+    return re.sub(
+        r"\bTODO:\s*Add more optimal solutions such as those",
+        "More optimal solutions are",
+        out,
+    )
 
 
 def _section(cells, head: str) -> str:

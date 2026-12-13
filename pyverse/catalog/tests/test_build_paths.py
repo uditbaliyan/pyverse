@@ -16,9 +16,19 @@ def _prepare_commands() -> list[tuple[str, str]]:
     """``(where, command text)`` for each Makefile PREPARE_DB and each CI step."""
     found = []
     makefile = (REPO / "Makefile").read_text(encoding="utf-8")
+    # PREPARE_DB refers to `$(CONTENT_STEPS)`; expand it so the steps it runs
+    # are visible to the order check below.
+    steps = next(
+        (
+            line.split("=", 1)[1].strip()
+            for line in makefile.splitlines()
+            if line.startswith("CONTENT_STEPS")
+        ),
+        "",
+    )
     for n, line in enumerate(makefile.splitlines(), 1):
         if line.startswith("PREPARE_DB"):
-            found.append((f"Makefile:{n}", line))
+            found.append((f"Makefile:{n}", line.replace("$(CONTENT_STEPS)", steps)))
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     # A build path is a CI step that runs `manage.py load_content`.
     found.extend(

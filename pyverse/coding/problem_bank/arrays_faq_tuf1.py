@@ -15,7 +15,11 @@ PROBLEMS = [
             "Return the leaders in the same left-to-right order they appear in <code>nums</code>.",
         ),
         examples=[
-            ("nums = [10, 22, 12, 3, 0, 6]", "[22, 12, 6]", "10 loses to 22; 3 and 0 lose to 6"),
+            (
+                "nums = [10, 22, 12, 3, 0, 6]",
+                "[22, 12, 6]",
+                "10 loses to 22; 3 and 0 lose to 6",
+            ),
         ],
         constraints=["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"],
         todo="Scan from the right, remembering the largest value seen so far; collect values that beat it, then restore the order.",
@@ -46,14 +50,34 @@ PROBLEMS = [
             "You will collect leaders right to left, so reverse the list before returning.",
         ),
         approaches=[
-            ("Brute force", "For each element scan everything to its right.", "O(n^2)", "O(1)", False),
-            ("Right-to-left scan", "Track the running maximum from the right.", "O(n)", "O(1) beyond the output", True),
+            (
+                "Brute force",
+                "For each element scan everything to its right.",
+                "O(n^2)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Right-to-left scan",
+                "Track the running maximum from the right.",
+                "O(n)",
+                "O(1) beyond the output",
+                True,
+            ),
         ],
         notes=[
-            (8, "Leaders were gathered right to left, so reversing restores the original order.", False),
+            (
+                8,
+                "Leaders were gathered right to left, so reversing restores the original order.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For [10, 22, 12, 3, 0, 6], what is <code>result</code> when this line is reached?", "[6, 12, 22]."),
+            (
+                8,
+                "For [10, 22, 12, 3, 0, 6], what is <code>result</code> when this line is reached?",
+                "[6, 12, 22].",
+            ),
         ],
         patterns=["Arrays", "Running Maximum"],
         techniques=["Reverse Iteration", "Running Maximum"],
@@ -70,9 +94,17 @@ PROBLEMS = [
             "Positives must keep their original relative order, and so must negatives.",
         ),
         examples=[
-            ("nums = [3, 1, -2, -5, 2, -4]", "[3, -2, 1, -5, 2, -4]", "positives 3, 1, 2 go to even slots; negatives -2, -5, -4 to odd slots"),
+            (
+                "nums = [3, 1, -2, -5, 2, -4]",
+                "[3, -2, 1, -5, 2, -4]",
+                "positives 3, 1, 2 go to even slots; negatives -2, -5, -4 to odd slots",
+            ),
         ],
-        constraints=["0 <= len(nums) <= 10^5", "nums has as many positives as negatives", "nums[i] != 0"],
+        constraints=[
+            "0 <= len(nums) <= 10^5",
+            "nums has as many positives as negatives",
+            "nums[i] != 0",
+        ],
         todo="Keep two write positions: positives fill indices 0, 2, 4, ... and negatives fill 1, 3, 5, ...",
         solution="""
             def rearrange_by_sign(nums: list[int]) -> list[int]:
@@ -103,14 +135,34 @@ PROBLEMS = [
             "Advance each write position by 2 after using it.",
         ),
         approaches=[
-            ("Separate lists then interleave", "Split into positives and negatives, then zip them back together.", "O(n)", "O(n)", False),
-            ("Two write pointers", "Write each value directly to its final slot in one pass.", "O(n)", "O(n) for the output", True),
+            (
+                "Separate lists then interleave",
+                "Split into positives and negatives, then zip them back together.",
+                "O(n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Two write pointers",
+                "Write each value directly to its final slot in one pass.",
+                "O(n)",
+                "O(n) for the output",
+                True,
+            ),
         ],
         notes=[
-            (7, "pos only ever visits even indices, so positives can never overwrite a negative slot.", False),
+            (
+                7,
+                "pos only ever visits even indices, so positives can never overwrite a negative slot.",
+                False,
+            ),
         ],
         predictions=[
-            (12, "For [3, 1, -2, -5, 2, -4], what are <code>pos</code> and <code>neg</code> when this line is reached?", "pos = 6 and neg = 7: three values were written to each side."),
+            (
+                12,
+                "For [3, 1, -2, -5, 2, -4], what are <code>pos</code> and <code>neg</code> when this line is reached?",
+                "pos = 6 and neg = 7: three values were written to each side.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers"],
         techniques=["Write Pointers", "Stable Partition"],
@@ -157,14 +209,34 @@ PROBLEMS = [
             "Multiply first, then use <code>//</code>; after each step the running value is itself a binomial coefficient, so the division is exact.",
         ),
         approaches=[
-            ("Build the triangle", "Compute rows 1..row by adding neighbours.", "O(row^2)", "O(row)", False),
-            ("Multiplicative formula", "Compute C(n, r) in r steps.", "O(col)", "O(1)", True),
+            (
+                "Build the triangle",
+                "Compute rows 1..row by adding neighbours.",
+                "O(row^2)",
+                "O(row)",
+                False,
+            ),
+            (
+                "Multiplicative formula",
+                "Compute C(n, r) in r steps.",
+                "O(col)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (6, "Multiplying before dividing keeps every intermediate value an integer, because result is always C(n, i + 1) after step i.", False),
+            (
+                6,
+                "Multiplying before dividing keeps every intermediate value an integer, because result is always C(n, i + 1) after step i.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For row = 10, col = 5, what is <code>result</code> the third time this line is reached (before it updates)?", "36: after two steps result is C(9, 2) = 36."),
+            (
+                6,
+                "For row = 10, col = 5, what is <code>result</code> the third time this line is reached (before it updates)?",
+                "36: after two steps result is C(9, 2) = 36.",
+            ),
         ],
         patterns=["Math", "Combinatorics"],
         techniques=["Accumulator", "Integer Division"],
@@ -181,7 +253,11 @@ PROBLEMS = [
             "A neat way: transpose the matrix, then reverse every row. Do not modify the input.",
         ),
         examples=[
-            ("matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]", "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]", "the first column, read bottom to top, becomes the first row"),
+            (
+                "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+                "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+                "the first column, read bottom to top, becomes the first row",
+            ),
         ],
         constraints=["1 <= n <= 200", "matrix is n x n"],
         todo="Copy the matrix, swap matrix[i][j] with matrix[j][i] above the diagonal, then reverse each row.",
@@ -198,10 +274,18 @@ PROBLEMS = [
         """,
         trace=1,
         cases=[
-            ("[[1, 2, 3], [4, 5, 6], [7, 8, 9]]", "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]", False),
+            (
+                "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+                "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+                False,
+            ),
             ("[[1, 2], [3, 4]]", "[[3, 1], [4, 2]]", False),
             ("[[5]]", "[[5]]", True),
-            ("[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]", "[[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]", True),
+            (
+                "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]",
+                "[[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]",
+                True,
+            ),
         ],
         hints=(
             "Where does the element in row 0, column j end up after a clockwise rotation?",
@@ -209,14 +293,34 @@ PROBLEMS = [
             "Only swap pairs with j > i, otherwise you swap each pair twice and undo the transpose.",
         ),
         approaches=[
-            ("New matrix by index formula", "<code>new[j][n - 1 - i] = old[i][j]</code>", "O(n^2)", "O(n^2)", False),
-            ("Transpose then reverse rows", "Two simple passes; the in-place variant needs no copy.", "O(n^2)", "O(n^2) here, O(1) in place", True),
+            (
+                "New matrix by index formula",
+                "<code>new[j][n - 1 - i] = old[i][j]</code>",
+                "O(n^2)",
+                "O(n^2)",
+                False,
+            ),
+            (
+                "Transpose then reverse rows",
+                "Two simple passes; the in-place variant needs no copy.",
+                "O(n^2)",
+                "O(n^2) here, O(1) in place",
+                True,
+            ),
         ],
         notes=[
-            (7, "Each pair above the diagonal is visited exactly once, so the matrix is transposed rather than restored.", False),
+            (
+                7,
+                "Each pair above the diagonal is visited exactly once, so the matrix is transposed rather than restored.",
+                False,
+            ),
         ],
         predictions=[
-            (7, "For the 3 x 3 example, what is <code>rotated</code> the first time this line is reached?", "[[1, 4, 7], [2, 5, 8], [3, 6, 9]]: the transpose."),
+            (
+                7,
+                "For the 3 x 3 example, what is <code>rotated</code> the first time this line is reached?",
+                "[[1, 4, 7], [2, 5, 8], [3, 6, 9]]: the transpose.",
+            ),
         ],
         patterns=["Matrix", "Arrays"],
         techniques=["Transpose", "Nested Loops", "Reversal"],
@@ -233,7 +337,11 @@ PROBLEMS = [
             "Return the resulting matrix as a new list of lists, leaving the input unchanged. Zeroes that were created by this rule must not trigger further zeroing: decide which rows and columns to clear using the original matrix only.",
         ),
         examples=[
-            ("matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]", "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]", "the single zero clears row 1 and column 1"),
+            (
+                "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+                "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+                "the single zero clears row 1 and column 1",
+            ),
         ],
         constraints=["1 <= rows, cols <= 200", "-2^31 <= matrix[r][c] <= 2^31 - 1"],
         todo="Record the rows and columns that contain a zero, then build the new matrix, writing 0 for any cell in a recorded row or column.",
@@ -252,8 +360,16 @@ PROBLEMS = [
         """,
         trace=1,
         cases=[
-            ("[[1, 1, 1], [1, 0, 1], [1, 1, 1]]", "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]", False),
-            ("[[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]", "[[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]", False),
+            (
+                "[[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+                "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+                False,
+            ),
+            (
+                "[[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]",
+                "[[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]",
+                False,
+            ),
             ("[[0]]", "[[0]]", True),
             ("[[1, 2], [3, 4]]", "[[1, 2], [3, 4]]", True),
             ("[[1, 0]]", "[[0, 0]]", True),
@@ -265,14 +381,34 @@ PROBLEMS = [
             "A cell becomes 0 when its row is in the zero-row set or its column is in the zero-column set.",
         ),
         approaches=[
-            ("Row and column sets", "Record zero rows/columns, then rebuild.", "O(rows * cols)", "O(rows + cols) extra", False),
-            ("First row/column as markers", "Use the matrix's own first row and column to store flags in place.", "O(rows * cols)", "O(1)", True),
+            (
+                "Row and column sets",
+                "Record zero rows/columns, then rebuild.",
+                "O(rows * cols)",
+                "O(rows + cols) extra",
+                False,
+            ),
+            (
+                "First row/column as markers",
+                "Use the matrix's own first row and column to store flags in place.",
+                "O(rows * cols)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (8, "The scan reads only original values, so zeroes added later cannot spread.", False),
+            (
+                8,
+                "The scan reads only original values, so zeroes added later cannot spread.",
+                False,
+            ),
         ],
         predictions=[
-            (11, "For the first example, what are <code>zero_rows</code> and <code>zero_cols</code> when this line is reached?", "{1} and {1}: only the centre cell is zero."),
+            (
+                11,
+                "For the first example, what are <code>zero_rows</code> and <code>zero_cols</code> when this line is reached?",
+                "{1} and {1}: only the centre cell is zero.",
+            ),
         ],
         patterns=["Matrix", "Arrays", "Hashing"],
         techniques=["Two Pass", "Sets", "List Comprehension"],
@@ -289,9 +425,17 @@ PROBLEMS = [
             "Each quadruplet is listed in ascending order; the quadruplets themselves may come in any order.",
         ),
         examples=[
-            ("nums = [1, 0, -1, 0, -2, 2], target = 0", "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]", "three distinct quadruplets"),
+            (
+                "nums = [1, 0, -1, 0, -2, 2], target = 0",
+                "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]",
+                "three distinct quadruplets",
+            ),
         ],
-        constraints=["0 <= len(nums) <= 200", "-10^9 <= nums[i] <= 10^9", "-10^9 <= target <= 10^9"],
+        constraints=[
+            "0 <= len(nums) <= 200",
+            "-10^9 <= nums[i] <= 10^9",
+            "-10^9 <= target <= 10^9",
+        ],
         todo="Sort, fix the first two values with nested loops (skipping repeats), then close in with two pointers.",
         solution="""
             def four_sum(nums: list[int], target: int) -> list[list[int]]:
@@ -324,7 +468,11 @@ PROBLEMS = [
         trace=1,
         comparator="sorted_list",
         cases=[
-            ("[1, 0, -1, 0, -2, 2], 0", "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]", False),
+            (
+                "[1, 0, -1, 0, -2, 2], 0",
+                "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]",
+                False,
+            ),
             ("[2, 2, 2, 2, 2], 8", "[[2, 2, 2, 2]]", False),
             ("[1, 2, 3], 6", "[]", True),
             ("[0, 0, 0, 0], 0", "[[0, 0, 0, 0]]", True),
@@ -337,14 +485,34 @@ PROBLEMS = [
             "To avoid duplicate quadruplets, skip a value equal to the previous one at every level, and also after recording a match.",
         ),
         approaches=[
-            ("Brute force", "Try all four-index combinations and deduplicate with a set.", "O(n^4)", "O(k)", False),
-            ("Sort + two pointers", "Two nested loops plus a two-pointer sweep.", "O(n^3)", "O(1) beyond the output", True),
+            (
+                "Brute force",
+                "Try all four-index combinations and deduplicate with a set.",
+                "O(n^4)",
+                "O(k)",
+                False,
+            ),
+            (
+                "Sort + two pointers",
+                "Two nested loops plus a two-pointer sweep.",
+                "O(n^3)",
+                "O(1) beyond the output",
+                True,
+            ),
         ],
         notes=[
-            (15, "total < target means the sum is too small, so only moving lo right (to a larger value) can help.", False),
+            (
+                15,
+                "total < target means the sum is too small, so only moving lo right (to a larger value) can help.",
+                False,
+            ),
         ],
         predictions=[
-            (19, "For the first example, what are <code>nums[lo]</code> and <code>nums[hi]</code> the first time this line is reached?", "1 and 2: the sorted list is [-2, -1, 0, 0, 1, 2] and a = -2, b = -1."),
+            (
+                19,
+                "For the first example, what are <code>nums[lo]</code> and <code>nums[hi]</code> the first time this line is reached?",
+                "1 and 2: the sorted list is [-2, -1, 0, 0, 1, 2] and a = -2, b = -1.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers", "Sorting"],
         techniques=["Sorting", "Two Pointers", "Duplicate Skipping"],
@@ -361,7 +529,11 @@ PROBLEMS = [
             "Do it in a single pass with three pointers (the Dutch national flag method); do not use any sort function.",
         ),
         examples=[
-            ("nums = [2, 0, 2, 1, 1, 0]", "[0, 0, 1, 1, 2, 2]", "all 0s first, then 1s, then 2s"),
+            (
+                "nums = [2, 0, 2, 1, 1, 0]",
+                "[0, 0, 1, 1, 2, 2]",
+                "all 0s first, then 1s, then 2s",
+            ),
         ],
         constraints=["0 <= len(nums) <= 10^5", "nums[i] is 0, 1 or 2"],
         todo="Keep low, mid and high pointers: 0s are swapped to low, 2s are swapped to high, 1s are left in the middle.",
@@ -397,14 +569,34 @@ PROBLEMS = [
             "After swapping a 2 to the right, do not advance mid: the value that arrived there has not been looked at yet.",
         ),
         approaches=[
-            ("Counting sort", "Count each value, then rewrite the list.", "O(n)", "O(1)", False),
-            ("Dutch national flag", "One pass with low, mid and high pointers.", "O(n)", "O(1) beyond the copy", True),
+            (
+                "Counting sort",
+                "Count each value, then rewrite the list.",
+                "O(n)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Dutch national flag",
+                "One pass with low, mid and high pointers.",
+                "O(n)",
+                "O(1) beyond the copy",
+                True,
+            ),
         ],
         notes=[
-            (14, "mid is not advanced here: the element swapped in from high is still unclassified.", False),
+            (
+                14,
+                "mid is not advanced here: the element swapped in from high is still unclassified.",
+                False,
+            ),
         ],
         predictions=[
-            (13, "For [2, 0, 2, 1, 1, 0], what is <code>arr[high]</code> the first time this line is reached?", "0: the last element will be swapped to the front."),
+            (
+                13,
+                "For [2, 0, 2, 1, 1, 0], what is <code>arr[high]</code> the first time this line is reached?",
+                "0: the last element will be swapped to the front.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers", "Sorting"],
         techniques=["Three Pointers", "Swap", "Partitioning"],
@@ -421,7 +613,11 @@ PROBLEMS = [
             "Do not modify the input list. Values may repeat.",
         ),
         examples=[
-            ("nums = [1, 2, 3]", "[1, 3, 2]", "the next arrangement in dictionary order"),
+            (
+                "nums = [1, 2, 3]",
+                "[1, 3, 2]",
+                "the next arrangement in dictionary order",
+            ),
             ("nums = [3, 2, 1]", "[1, 2, 3]", "the largest wraps to the smallest"),
         ],
         constraints=["1 <= len(nums) <= 100", "0 <= nums[i] <= 100"],
@@ -457,14 +653,34 @@ PROBLEMS = [
             "The suffix is still non-increasing after the swap; reversing it gives its smallest arrangement. If there is no pivot, the reverse alone wraps to ascending.",
         ),
         approaches=[
-            ("Generate all permutations", "Sort every permutation and find the next one.", "O(n! * n)", "O(n!)", False),
-            ("Pivot, swap, reverse", "Standard next-permutation algorithm.", "O(n)", "O(1) beyond the copy", True),
+            (
+                "Generate all permutations",
+                "Sort every permutation and find the next one.",
+                "O(n! * n)",
+                "O(n!)",
+                False,
+            ),
+            (
+                "Pivot, swap, reverse",
+                "Standard next-permutation algorithm.",
+                "O(n)",
+                "O(1) beyond the copy",
+                True,
+            ),
         ],
         notes=[
-            (12, "When no pivot exists (i = -1) this line reverses the whole list, which is the wrap-around case.", False),
+            (
+                12,
+                "When no pivot exists (i = -1) this line reverses the whole list, which is the wrap-around case.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For [2, 1, 5, 4, 3, 0, 0], what is <code>i</code> when this line is reached?", "1: the pivot is the value 1."),
+            (
+                8,
+                "For [2, 1, 5, 4, 3, 0, 0], what is <code>i</code> when this line is reached?",
+                "1: the pivot is the value 1.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers"],
         techniques=["Pivot Search", "Swap", "Reversal"],
@@ -482,7 +698,11 @@ PROBLEMS = [
         ),
         examples=[
             ("nums = [3, 2, 3]", "[3]", "3 appears twice, more than 3 / 3 = 1"),
-            ("nums = [1, 1, 1, 3, 3, 2, 2, 2]", "[1, 2]", "1 and 2 appear 3 times each, more than 8 / 3"),
+            (
+                "nums = [1, 1, 1, 3, 3, 2, 2, 2]",
+                "[1, 2]",
+                "1 and 2 appear 3 times each, more than 8 / 3",
+            ),
         ],
         constraints=["0 <= len(nums) <= 5 * 10^4", "-10^9 <= nums[i] <= 10^9"],
         todo="Keep two candidates with counters, then verify each candidate by counting it.",
@@ -525,14 +745,34 @@ PROBLEMS = [
             "The candidates are only possible answers: count each one at the end to confirm it really exceeds the threshold.",
         ),
         approaches=[
-            ("Hash map count", "Count every value with a dictionary.", "O(n)", "O(n)", False),
-            ("Extended Boyer-Moore", "Two candidates, then verify.", "O(n)", "O(1)", True),
+            (
+                "Hash map count",
+                "Count every value with a dictionary.",
+                "O(n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Extended Boyer-Moore",
+                "Two candidates, then verify.",
+                "O(n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (14, "Decrementing both counters cancels three different values at once, which is why anything above n/3 survives.", False),
+            (
+                14,
+                "Decrementing both counters cancels three different values at once, which is why anything above n/3 survives.",
+                False,
+            ),
         ],
         predictions=[
-            (16, "For [1, 1, 1, 3, 3, 2, 2, 2], what are <code>cand1</code> and <code>cand2</code> when this line is reached?", "cand1 = 1 and cand2 = 2."),
+            (
+                16,
+                "For [1, 1, 1, 3, 3, 2, 2, 2], what are <code>cand1</code> and <code>cand2</code> when this line is reached?",
+                "cand1 = 1 and cand2 = 2.",
+            ),
         ],
         patterns=["Arrays", "Voting"],
         techniques=["Boyer-Moore Voting", "Two Pass Verification"],
@@ -551,7 +791,11 @@ PROBLEMS = [
         examples=[
             ("nums = [3, 1, 2, 5, 3]", "[3, 4]", "3 appears twice and 4 never appears"),
         ],
-        constraints=["2 <= len(nums) <= 10^5", "1 <= nums[i] <= len(nums)", "exactly one repeated and one missing value"],
+        constraints=[
+            "2 <= len(nums) <= 10^5",
+            "1 <= nums[i] <= len(nums)",
+            "exactly one repeated and one missing value",
+        ],
         todo="Compare the sum and the sum of squares of nums with those of 1..n to get repeating - missing and repeating + missing.",
         solution="""
             def find_repeating_and_missing(nums: list[int]) -> list[int]:
@@ -580,14 +824,34 @@ PROBLEMS = [
             "With the difference and the sum of the two numbers, you can solve for each one.",
         ),
         approaches=[
-            ("Hash set / counts", "Count occurrences, then read off the one with count 2 and the one with count 0.", "O(n)", "O(n)", False),
-            ("Sum and sum of squares", "Two equations in two unknowns.", "O(n)", "O(1)", True),
+            (
+                "Hash set / counts",
+                "Count occurrences, then read off the one with count 2 and the one with count 0.",
+                "O(n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Sum and sum of squares",
+                "Two equations in two unknowns.",
+                "O(n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (7, "sq_diff equals diff * (repeating + missing), so dividing by diff isolates the sum of the two unknowns.", False),
+            (
+                7,
+                "sq_diff equals diff * (repeating + missing), so dividing by diff isolates the sum of the two unknowns.",
+                False,
+            ),
         ],
         predictions=[
-            (7, "For [3, 1, 2, 5, 3], what are <code>diff</code> and <code>sq_diff</code> when this line is reached?", "diff = -1 and sq_diff = -7: 3 - 4 and 9 - 16."),
+            (
+                7,
+                "For [3, 1, 2, 5, 3], what are <code>diff</code> and <code>sq_diff</code> when this line is reached?",
+                "diff = -1 and sq_diff = -7: 3 - 4 and 9 - 16.",
+            ),
         ],
         patterns=["Arrays", "Math"],
         techniques=["Algebra", "Accumulator", "Enumerate"],

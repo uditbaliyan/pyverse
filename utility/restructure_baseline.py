@@ -1,3 +1,4 @@
+# ruff: noqa: INP001
 """Write the restructure baseline URL lists and measure hot-page query counts.
 
     DJANGO_SETTINGS_MODULE=config.settings.distill \\
@@ -16,6 +17,8 @@ from pathlib import Path
 import django
 
 ROOT = Path(__file__).resolve().parents[1]
+# "/drills/<subject>/<topic>/" has four slashes: a topic page, not a sub-page.
+DRILL_TOPIC_URL_SLASHES = 4
 sys.path.insert(0, str(ROOT))
 
 
@@ -44,14 +47,20 @@ def main() -> None:
 
     legacy = sorted(str(p) for p in legacy_redirect_paths())
     (args.out / "redirect-stubs.txt").write_text(
-        "\n".join(legacy) + ("\n" if legacy else ""), encoding="utf-8"
+        "\n".join(legacy) + ("\n" if legacy else ""),
+        encoding="utf-8",
     )
 
     client = Client(SERVER_NAME="testserver")
     probes = {
         "practice hub": "/practice/",
         "drill topic (page 1)": next(
-            (u for u in urls if u.startswith("/drills/") and u.count("/") == 4), ""
+            (
+                u
+                for u in urls
+                if u.startswith("/drills/") and u.count("/") == DRILL_TOPIC_URL_SLASHES
+            ),
+            "",
         ),
     }
     lines = []
@@ -62,8 +71,11 @@ def main() -> None:
             status = client.get(url).status_code
         lines.append(f"{label}\t{url}\t{status}\t{len(ctx)} queries")
     (args.out / "queries.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(result.summary(), f"| {len(urls)} urls, {len(locs)} sitemap, {len(legacy)} stubs")
-    print("\n".join(lines))
+    print(  # noqa: T201
+        result.summary(),
+        f"| {len(urls)} urls, {len(locs)} sitemap, {len(legacy)} stubs",
+    )
+    print("\n".join(lines))  # noqa: T201
 
 
 if __name__ == "__main__":

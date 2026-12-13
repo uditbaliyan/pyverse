@@ -6,30 +6,30 @@ Every entry is a plain dict (see `_spec.problem`). Load them into the database
 with `manage.py seed_problems`; verify them with `manage.py check_problem_traces`.
 """
 
-from . import arrays
-from . import matrix_patterns
-from . import pattern_printing
-from . import pointers
-from . import stack_search
-from . import warmup
-from . import window
 from . import array_drills
-from . import grid_drills
-from . import number_drills
-from . import string_drills
-from . import sorting_tuf1
+from . import arrays
 from . import arrays_basics_tuf1
 from . import arrays_faq_tuf1
-from . import recursion_rec1
 from . import backtracking_rec1
 from . import bits_rec1
-from . import singles_rec1
-from . import mazes_rec2
+from . import grid_drills
 from . import linkedlist_rec2
-from . import window_str1
-from . import window_count_str1
-from . import stack_str1
+from . import matrix_patterns
+from . import mazes_rec2
+from . import number_drills
+from . import pattern_printing
+from . import pointers
+from . import recursion_rec1
+from . import singles_rec1
+from . import sorting_tuf1
 from . import stack_hard_str1
+from . import stack_search
+from . import stack_str1
+from . import string_drills
+from . import warmup
+from . import window
+from . import window_count_str1
+from . import window_str1
 from ._spec import TOPICS
 
 PROBLEMS: list[dict] = [

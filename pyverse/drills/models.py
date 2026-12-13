@@ -272,14 +272,14 @@ class ParsonsProblem(ItemIdentity, models.Model):
     class Meta:
         ordering = ["position", "id"]
 
-    def build_uid(self) -> str:
-        return f"puzzle:{self.slug}"
-
     def __str__(self) -> str:
         return self.title
 
     def get_absolute_url(self) -> str:
         return f"{self.topic.url}#{self.slug}" if self.topic_id else ""
+
+    def build_uid(self) -> str:
+        return f"puzzle:{self.slug}"
 
     def clean(self):
         super().clean()

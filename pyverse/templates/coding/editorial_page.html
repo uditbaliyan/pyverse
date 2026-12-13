@@ -18,16 +18,54 @@ own (indexable, linkable) instead of a tab in the console.
   {% include "partials/_seo_meta.html" %}
 {% endblock head_meta %}
 {% block extra_head %}
-  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}
+    <script type="application/ld+json">
+      {{ breadcrumb_ld|safe }}
+    </script>
+  {% endif %}
   <link rel="stylesheet" href="{% static 'css/problem-trace.css' %}" />
   <link rel="stylesheet" href="{% static 'css/tutor-view.css' %}" />
   <style>
-    .ed-code { margin: 0; overflow-x: auto; background: #1f1e1c; color: #efe6d2; border: 3px solid #1c1b19; padding: 14px 16px; font: 400 13px/1.65 "IBM Plex Mono", ui-monospace, Menlo, monospace; }
-    .ed-code .code-line { display: block; }
-    .ed-code .code-line::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 2.2ch; margin-right: 1.4ch; text-align: right; color: #8a8372; }
-    .ed-code { counter-reset: ln; }
-    .ed-chip { display: inline-block; border: 2px solid #1c1b19; padding: 3px 9px; font: 600 12px/1.3 "IBM Plex Mono", ui-monospace, monospace; background: #ebe0c8; }
-    .ed-opt { background: #1c1b19; color: #f4ead8; }
+    .ed-code {
+      margin: 0;
+      overflow-x: auto;
+      background: #1f1e1c;
+      color: #efe6d2;
+      border: 3px solid #1c1b19;
+      padding: 14px 16px;
+      font: 400 13px/1.65 "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+
+    .ed-code .code-line {
+      display: block;
+    }
+
+    .ed-code .code-line::before {
+      counter-increment: ln;
+      content: counter(ln);
+      display: inline-block;
+      width: 2.2ch;
+      margin-right: 1.4ch;
+      text-align: right;
+      color: #8a8372;
+    }
+
+    .ed-code {
+      counter-reset: ln;
+    }
+
+    .ed-chip {
+      display: inline-block;
+      border: 2px solid #1c1b19;
+      padding: 3px 9px;
+      font: 600 12px/1.3 "IBM Plex Mono", ui-monospace, monospace;
+      background: #ebe0c8;
+    }
+
+    .ed-opt {
+      background: #1c1b19;
+      color: #f4ead8;
+    }
   </style>
 {% endblock extra_head %}
 {% block content %}

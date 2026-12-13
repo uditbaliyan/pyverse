@@ -42,13 +42,27 @@ PROBLEMS = [
             "Return as soon as you find a match; only return -1 after the loop has checked every element.",
         ),
         approaches=[
-            ("Scan from the left", "Check every element until a match.", "O(n)", "O(1)", True),
+            (
+                "Scan from the left",
+                "Check every element until a match.",
+                "O(n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (3, "Returning inside the loop is what guarantees the FIRST match is reported.", False),
+            (
+                3,
+                "Returning inside the loop is what guarantees the FIRST match is reported.",
+                False,
+            ),
         ],
         predictions=[
-            (3, "For the first example, what is <code>i</code> the third time this line is reached?", "2: the indices go 0, 1, 2."),
+            (
+                3,
+                "For the first example, what is <code>i</code> the third time this line is reached?",
+                "2: the indices go 0, 1, 2.",
+            ),
         ],
         patterns=["Arrays", "Searching"],
         techniques=["Iteration", "Early Return"],
@@ -93,13 +107,27 @@ PROBLEMS = [
         ),
         approaches=[
             ("Single scan", "Keep the maximum seen so far.", "O(n)", "O(1)", True),
-            ("Sort and take the last", "Sort, then read the last element.", "O(n log n)", "O(n)", False),
+            (
+                "Sort and take the last",
+                "Sort, then read the last element.",
+                "O(n log n)",
+                "O(n)",
+                False,
+            ),
         ],
         notes=[
-            (2, "Starting from nums[0] keeps negative-only lists correct; a start of 0 would wrongly win.", False),
+            (
+                2,
+                "Starting from nums[0] keeps negative-only lists correct; a start of 0 would wrongly win.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For [3, 9, 2, 17, 5, 11], what is <code>largest</code> when this line is reached?", "17."),
+            (
+                6,
+                "For [3, 9, 2, 17, 5, 11], what is <code>largest</code> when this line is reached?",
+                "17.",
+            ),
         ],
         patterns=["Arrays"],
         techniques=["Running Maximum", "Iteration"],
@@ -149,14 +177,34 @@ PROBLEMS = [
             "A value equal to the current largest must not become the second largest.",
         ),
         approaches=[
-            ("Sort distinct values", "<code>sorted(set(nums))[-2]</code>", "O(n log n)", "O(n)", False),
-            ("One pass with two trackers", "Maintain largest and second largest while scanning.", "O(n)", "O(1)", True),
+            (
+                "Sort distinct values",
+                "<code>sorted(set(nums))[-2]</code>",
+                "O(n log n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "One pass with two trackers",
+                "Maintain largest and second largest while scanning.",
+                "O(n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (6, "Shifting the old largest down is what keeps the second-largest correct when a new maximum arrives.", False),
+            (
+                6,
+                "Shifting the old largest down is what keeps the second-largest correct when a new maximum arrives.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For [12, 35, 1, 10, 34, 1], what is <code>largest</code> the second time this line is reached?", "12: this line runs when 35 arrives, and 12 is the old largest about to become second."),
+            (
+                6,
+                "For [12, 35, 1, 10, 34, 1], what is <code>largest</code> the second time this line is reached?",
+                "12: this line runs when 35 arrives, and 12 is the old largest about to become second.",
+            ),
         ],
         patterns=["Arrays"],
         techniques=["Running Maximum", "Sentinel Value"],
@@ -202,13 +250,27 @@ PROBLEMS = [
         ),
         approaches=[
             ("Slicing", "<code>nums[1:] + nums[:1]</code>", "O(n)", "O(n)", False),
-            ("Shift into a copy", "Move each element left, then place the first at the end.", "O(n)", "O(n)", True),
+            (
+                "Shift into a copy",
+                "Move each element left, then place the first at the end.",
+                "O(n)",
+                "O(n)",
+                True,
+            ),
         ],
         notes=[
-            (7, "The saved first element is read from the original list, so the shifting loop cannot overwrite it.", False),
+            (
+                7,
+                "The saved first element is read from the original list, so the shifting loop cannot overwrite it.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For [1, 2, 3, 4, 5], what is <code>rotated</code> when this line is reached?", "[2, 3, 4, 5, 5]: the shifts are done but the last slot still holds the old 5."),
+            (
+                6,
+                "For [1, 2, 3, 4, 5], what is <code>rotated</code> when this line is reached?",
+                "[2, 3, 4, 5, 5]: the shifts are done but the last slot still holds the old 5.",
+            ),
         ],
         patterns=["Arrays"],
         techniques=["Iteration", "Index Arithmetic"],
@@ -225,7 +287,11 @@ PROBLEMS = [
             "<code>k</code> can be larger than the length of the list. Aim for O(1) extra space beyond the copy by using the three-reversal trick.",
         ),
         examples=[
-            ("nums = [1, 2, 3, 4, 5, 6, 7], k = 3", "[4, 5, 6, 7, 1, 2, 3]", "1, 2, 3 move to the end"),
+            (
+                "nums = [1, 2, 3, 4, 5, 6, 7], k = 3",
+                "[4, 5, 6, 7, 1, 2, 3]",
+                "1, 2, 3 move to the end",
+            ),
             ("nums = [1, 2, 3], k = 4", "[2, 3, 1]", "4 % 3 = 1"),
         ],
         constraints=["0 <= len(nums) <= 10^5", "0 <= k <= 10^9"],
@@ -263,14 +329,34 @@ PROBLEMS = [
             "After those two partial reversals, one more reversal of the whole list puts everything in place.",
         ),
         approaches=[
-            ("Slicing", "<code>nums[k:] + nums[:k]</code> after reducing k.", "O(n)", "O(n)", False),
-            ("Three reversals", "Reverse [0, k), reverse [k, n), reverse everything.", "O(n)", "O(1) beyond the copy", True),
+            (
+                "Slicing",
+                "<code>nums[k:] + nums[:k]</code> after reducing k.",
+                "O(n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Three reversals",
+                "Reverse [0, k), reverse [k, n), reverse everything.",
+                "O(n)",
+                "O(1) beyond the copy",
+                True,
+            ),
         ],
         notes=[
-            (5, "Without k %= n a large k would index out of range; the modulo makes every k equivalent to one in [0, n).", False),
+            (
+                5,
+                "Without k %= n a large k would index out of range; the modulo makes every k equivalent to one in [0, n).",
+                False,
+            ),
         ],
         predictions=[
-            (13, "For [1, 2, 3, 4, 5, 6, 7] and k = 3, what is <code>arr</code> the first time this line is reached?", "[3, 2, 1, 4, 5, 6, 7]: only the first 3 are reversed so far."),
+            (
+                13,
+                "For [1, 2, 3, 4, 5, 6, 7] and k = 3, what is <code>arr</code> the first time this line is reached?",
+                "[3, 2, 1, 4, 5, 6, 7]: only the first 3 are reversed so far.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers"],
         techniques=["Reversal", "Modulo", "Swap"],
@@ -287,9 +373,16 @@ PROBLEMS = [
             "Use two pointers (a read position and a write position) rather than a set.",
         ),
         examples=[
-            ("nums = [1, 1, 2, 2, 2, 3, 4, 4]", "[1, 2, 3, 4]", "equal values sit next to each other"),
+            (
+                "nums = [1, 1, 2, 2, 2, 3, 4, 4]",
+                "[1, 2, 3, 4]",
+                "equal values sit next to each other",
+            ),
         ],
-        constraints=["0 <= len(nums) <= 10^5", "nums is sorted in non-decreasing order"],
+        constraints=[
+            "0 <= len(nums) <= 10^5",
+            "nums is sorted in non-decreasing order",
+        ],
         todo="Write each value that differs from the last written value to the next write slot, then return the written prefix.",
         solution="""
             def remove_duplicates(nums: list[int]) -> list[int]:
@@ -318,14 +411,34 @@ PROBLEMS = [
             "Compare the value at the read index with the last value you wrote, at <code>write - 1</code>.",
         ),
         approaches=[
-            ("Set then sort", "<code>sorted(set(nums))</code>", "O(n log n)", "O(n)", False),
-            ("Two pointers", "Write only values that differ from the last written one.", "O(n)", "O(1) beyond the copy", True),
+            (
+                "Set then sort",
+                "<code>sorted(set(nums))</code>",
+                "O(n log n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Two pointers",
+                "Write only values that differ from the last written one.",
+                "O(n)",
+                "O(1) beyond the copy",
+                True,
+            ),
         ],
         notes=[
-            (7, "Comparing with arr[write - 1] (the last kept value) rather than arr[read - 1] is what lets overwritten slots be ignored safely.", False),
+            (
+                7,
+                "Comparing with arr[write - 1] (the last kept value) rather than arr[read - 1] is what lets overwritten slots be ignored safely.",
+                False,
+            ),
         ],
         predictions=[
-            (10, "For [1, 1, 2, 2, 2, 3, 4, 4], what is <code>write</code> when this line is reached?", "4: four distinct values were kept."),
+            (
+                10,
+                "For [1, 1, 2, 2, 2, 3, 4, 4], what is <code>write</code> when this line is reached?",
+                "4: four distinct values were kept.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers"],
         techniques=["Read/Write Pointers", "Slicing"],
@@ -342,7 +455,11 @@ PROBLEMS = [
             "Do it with two pointers in a single merge-like pass; do not use <code>set</code>.",
         ),
         examples=[
-            ("a = [1, 2, 2, 4, 6], b = [2, 3, 4, 4, 7]", "[1, 2, 3, 4, 6, 7]", "every value appears once"),
+            (
+                "a = [1, 2, 2, 4, 6], b = [2, 3, 4, 4, 7]",
+                "[1, 2, 3, 4, 6, 7]",
+                "every value appears once",
+            ),
         ],
         constraints=["0 <= len(a), len(b) <= 10^5", "both lists are sorted"],
         todo="Merge with two pointers, always taking the smaller front value, and append it only if it differs from the last appended value.",
@@ -377,14 +494,34 @@ PROBLEMS = [
             "Keep looping while either list still has elements, and take from a when b is exhausted.",
         ),
         approaches=[
-            ("Set union", "<code>sorted(set(a) | set(b))</code>", "O((n + m) log(n + m))", "O(n + m)", False),
-            ("Two-pointer merge", "Merge and skip values equal to the last appended one.", "O(n + m)", "O(1) beyond the output", True),
+            (
+                "Set union",
+                "<code>sorted(set(a) | set(b))</code>",
+                "O((n + m) log(n + m))",
+                "O(n + m)",
+                False,
+            ),
+            (
+                "Two-pointer merge",
+                "Merge and skip values equal to the last appended one.",
+                "O(n + m)",
+                "O(1) beyond the output",
+                True,
+            ),
         ],
         notes=[
-            (11, "Checking only result[-1] is enough: the merged stream is sorted, so equal values arrive consecutively.", False),
+            (
+                11,
+                "Checking only result[-1] is enough: the merged stream is sorted, so equal values arrive consecutively.",
+                False,
+            ),
         ],
         predictions=[
-            (11, "For the first example, what is <code>value</code> the third time this line is reached?", "2: it is the second 2 from a, which will be skipped because result[-1] is already 2."),
+            (
+                11,
+                "For the first example, what is <code>value</code> the third time this line is reached?",
+                "2: it is the second 2 from a, which will be skipped because result[-1] is already 2.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers", "Merge"],
         techniques=["Two Pointers", "Deduplication"],
@@ -401,7 +538,11 @@ PROBLEMS = [
             "Use two pointers; do not use <code>set</code> or <code>Counter</code>.",
         ),
         examples=[
-            ("a = [1, 2, 2, 3, 3, 4, 5, 6], b = [2, 3, 3, 5, 6, 6, 7]", "[2, 3, 3, 5, 6]", "2 once, 3 twice, 5 once, 6 once"),
+            (
+                "a = [1, 2, 2, 3, 3, 4, 5, 6], b = [2, 3, 3, 5, 6, 6, 7]",
+                "[2, 3, 3, 5, 6]",
+                "2 once, 3 twice, 5 once, 6 once",
+            ),
         ],
         constraints=["0 <= len(a), len(b) <= 10^5", "both lists are sorted"],
         todo="Advance the pointer at the smaller value; when the values match, record it and advance both.",
@@ -422,7 +563,11 @@ PROBLEMS = [
         """,
         trace=1,
         cases=[
-            ("[1, 2, 2, 3, 3, 4, 5, 6], [2, 3, 3, 5, 6, 6, 7]", "[2, 3, 3, 5, 6]", False),
+            (
+                "[1, 2, 2, 3, 3, 4, 5, 6], [2, 3, 3, 5, 6, 6, 7]",
+                "[2, 3, 3, 5, 6]",
+                False,
+            ),
             ("[1, 2, 3], [4, 5, 6]", "[]", False),
             ("[], [1]", "[]", True),
             ("[2, 2, 2], [2, 2]", "[2, 2]", True),
@@ -435,14 +580,34 @@ PROBLEMS = [
             "Stop as soon as either list is exhausted.",
         ),
         approaches=[
-            ("Counter intersection", "Count both lists and take min counts.", "O(n + m)", "O(n + m)", False),
-            ("Two pointers", "Walk both sorted lists together.", "O(n + m)", "O(1) beyond the output", True),
+            (
+                "Counter intersection",
+                "Count both lists and take min counts.",
+                "O(n + m)",
+                "O(n + m)",
+                False,
+            ),
+            (
+                "Two pointers",
+                "Walk both sorted lists together.",
+                "O(n + m)",
+                "O(1) beyond the output",
+                True,
+            ),
         ],
         notes=[
-            (11, "Advancing both pointers pairs each element with exactly one partner, which gives the min-count behaviour.", False),
+            (
+                11,
+                "Advancing both pointers pairs each element with exactly one partner, which gives the min-count behaviour.",
+                False,
+            ),
         ],
         predictions=[
-            (10, "For the first example, what is appended the first time this line is reached?", "2: both lists hold a 2 at that point."),
+            (
+                10,
+                "For the first example, what is appended the first time this line is reached?",
+                "2: both lists hold a 2 at that point.",
+            ),
         ],
         patterns=["Arrays", "Two Pointers", "Merge"],
         techniques=["Two Pointers"],

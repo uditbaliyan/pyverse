@@ -41,14 +41,34 @@ PROBLEMS = [
             "Compare n with n - 1 in binary: the lowest 1 and every bit below it change. What does n AND (n - 1) give?",
         ),
         approaches=[
-            ("Test every bit", "Shift right and test the lowest bit until n becomes 0.", "O(log n)", "O(1)", False),
-            ("Clear the lowest set bit", "n &amp; (n - 1) drops one 1 bit per step (Kernighan's trick).", "O(number of set bits)", "O(1)", True),
+            (
+                "Test every bit",
+                "Shift right and test the lowest bit until n becomes 0.",
+                "O(log n)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Clear the lowest set bit",
+                "n &amp; (n - 1) drops one 1 bit per step (Kernighan's trick).",
+                "O(number of set bits)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (4, "n &amp; (n - 1) clears the lowest set bit, so the loop runs once per 1 bit rather than once per bit position.", False),
+            (
+                4,
+                "n &amp; (n - 1) clears the lowest set bit, so the loop runs once per 1 bit rather than once per bit position.",
+                False,
+            ),
         ],
         predictions=[
-            (5, "For n = 13, what are <code>n</code> and <code>count</code> the second time <code>count += 1</code> is reached?", "n = 8 and count = 1."),
+            (
+                5,
+                "For n = 13, what are <code>n</code> and <code>count</code> the second time <code>count += 1</code> is reached?",
+                "n = 8 and count = 1.",
+            ),
         ],
         patterns=["Bit Manipulation"],
         techniques=["Bitwise AND", "Accumulator"],
@@ -92,14 +112,34 @@ PROBLEMS = [
             "Write 1, 2, 4, 8, 16 in binary. What do they have in common, and what does n - 1 look like next to n?",
         ),
         approaches=[
-            ("Divide by two", "Halve while the number is even and check that you end at 1.", "O(log n)", "O(1)", False),
-            ("Single set bit", "A power of two has exactly one 1 bit, so n &gt; 0 and n &amp; (n - 1) == 0.", "O(1)", "O(1)", True),
+            (
+                "Divide by two",
+                "Halve while the number is even and check that you end at 1.",
+                "O(log n)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Single set bit",
+                "A power of two has exactly one 1 bit, so n &gt; 0 and n &amp; (n - 1) == 0.",
+                "O(1)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (6, "Each halving removes a factor of 2; a leftover other than 1 means an odd factor greater than 1 exists.", False),
+            (
+                6,
+                "Each halving removes a factor of 2; a leftover other than 1 means an odd factor greater than 1 exists.",
+                False,
+            ),
         ],
         predictions=[
-            (5, "For n = 64, what is <code>n</code> the third time <code>n //= 2</code> is reached?", "n = 16; 64 was halved to 32 and then to 16."),
+            (
+                5,
+                "For n = 64, what is <code>n</code> the third time <code>n //= 2</code> is reached?",
+                "n = 16; 64 was halved to 32 and then to 16.",
+            ),
         ],
         patterns=["Math", "Bit Manipulation"],
         techniques=["Integer Division", "Early Exit"],
@@ -143,14 +183,34 @@ PROBLEMS = [
             "Now the problem is to count the 1 bits of that XOR value.",
         ),
         approaches=[
-            ("Compare bit by bit", "Shift both numbers and compare the lowest bits each time.", "O(log n)", "O(1)", False),
-            ("XOR then count set bits", "XOR marks every differing bit; counting them gives the answer.", "O(log n)", "O(1)", True),
+            (
+                "Compare bit by bit",
+                "Shift both numbers and compare the lowest bits each time.",
+                "O(log n)",
+                "O(1)",
+                False,
+            ),
+            (
+                "XOR then count set bits",
+                "XOR marks every differing bit; counting them gives the answer.",
+                "O(log n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (5, "diff &amp; 1 is 1 when the lowest remaining bit is a difference, so flips counts the differing positions.", False),
+            (
+                5,
+                "diff &amp; 1 is 1 when the lowest remaining bit is a difference, so flips counts the differing positions.",
+                False,
+            ),
         ],
         predictions=[
-            (5, "For start = 10, goal = 7, what are <code>diff</code> and <code>flips</code> the third time <code>flips += diff &amp; 1</code> is reached?", "diff = 3 and flips = 1."),
+            (
+                5,
+                "For start = 10, goal = 7, what are <code>diff</code> and <code>flips</code> the third time <code>flips += diff &amp; 1</code> is reached?",
+                "diff = 3 and flips = 1.",
+            ),
         ],
         patterns=["Bit Manipulation"],
         techniques=["Bitwise XOR", "Accumulator"],
@@ -194,14 +254,34 @@ PROBLEMS = [
             "Slide a single-bit mask up from the lowest position until it lands on a 0, then use OR to set it.",
         ),
         approaches=[
-            ("Convert to a string", "Find the last '0' in the binary string and flip it.", "O(log n)", "O(log n)", False),
-            ("Mask upward then OR", "Move a one-bit mask left past every set bit, then n | mask.", "O(log n)", "O(1)", True),
+            (
+                "Convert to a string",
+                "Find the last '0' in the binary string and flip it.",
+                "O(log n)",
+                "O(log n)",
+                False,
+            ),
+            (
+                "Mask upward then OR",
+                "Move a one-bit mask left past every set bit, then n | mask.",
+                "O(log n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (2, "n &amp; (n + 1) is 0 only when n is all ones, because adding 1 carries through every bit.", False),
+            (
+                2,
+                "n &amp; (n + 1) is 0 only when n is all ones, because adding 1 carries through every bit.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For n = 47, what is <code>bit</code> the third time <code>bit &lt;&lt;= 1</code> is reached?", "bit = 4; the three lowest bits of 47 are all set."),
+            (
+                6,
+                "For n = 47, what is <code>bit</code> the third time <code>bit &lt;&lt;= 1</code> is reached?",
+                "bit = 4; the three lowest bits of 47 are all set.",
+            ),
         ],
         patterns=["Bit Manipulation"],
         techniques=["Bit Mask", "Bitwise OR"],
@@ -243,14 +323,34 @@ PROBLEMS = [
             "Write f(n) for n = 0 to 8 and look at the pattern every four numbers.",
         ),
         approaches=[
-            ("XOR them all", "Loop from left to right.", "O(right - left)", "O(1)", False),
-            ("Prefix XOR formula", "f(n) cycles with n % 4: n, 1, n + 1, 0; the answer is f(right) ^ f(left - 1).", "O(1)", "O(1)", True),
+            (
+                "XOR them all",
+                "Loop from left to right.",
+                "O(right - left)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Prefix XOR formula",
+                "f(n) cycles with n % 4: n, 1, n + 1, 0; the answer is f(right) ^ f(left - 1).",
+                "O(1)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (4, "XOR is its own inverse, so the order of numbers does not change the result.", False),
+            (
+                4,
+                "XOR is its own inverse, so the order of numbers does not change the result.",
+                False,
+            ),
         ],
         predictions=[
-            (4, "For left = 4, right = 8, what are <code>x</code> and <code>result</code> the third time <code>result ^= x</code> is reached?", "x = 6 and result = 1 (4 ^ 5)."),
+            (
+                4,
+                "For left = 4, right = 8, what are <code>x</code> and <code>result</code> the third time <code>result ^= x</code> is reached?",
+                "x = 6 and result = 1 (4 ^ 5).",
+            ),
         ],
         patterns=["Bit Manipulation", "Math"],
         techniques=["Bitwise XOR", "Accumulator"],
@@ -303,14 +403,34 @@ PROBLEMS = [
             "After removing the biggest chunk, repeat on what is left, and add up which powers of two you used. Handle the sign and the overflow case separately.",
         ),
         approaches=[
-            ("Repeated subtraction", "Subtract the divisor until the remainder is smaller.", "O(dividend / divisor)", "O(1)", False),
-            ("Shift and subtract", "Subtract the largest b * 2^k that fits, then repeat on the remainder.", "O((log n)^2)", "O(1)", True),
+            (
+                "Repeated subtraction",
+                "Subtract the divisor until the remainder is smaller.",
+                "O(dividend / divisor)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Shift and subtract",
+                "Subtract the largest b * 2^k that fits, then repeat on the remainder.",
+                "O((log n)^2)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (10, "b &lt;&lt; shift is b * 2^shift without multiplication; it is the biggest chunk that fits into a.", False),
+            (
+                10,
+                "b &lt;&lt; shift is b * 2^shift without multiplication; it is the biggest chunk that fits into a.",
+                False,
+            ),
         ],
         predictions=[
-            (10, "For dividend = 22, divisor = 3, what are <code>a</code> and <code>shift</code> the first time <code>a -= b &lt;&lt; shift</code> is reached?", "a = 22 and shift = 2, so 3 * 2^2 = 12 is removed first."),
+            (
+                10,
+                "For dividend = 22, divisor = 3, what are <code>a</code> and <code>shift</code> the first time <code>a -= b &lt;&lt; shift</code> is reached?",
+                "a = 22 and shift = 2, so 3 * 2^2 = 12 is removed first.",
+            ),
         ],
         patterns=["Math", "Bit Manipulation"],
         techniques=["Bit Shift", "Greedy"],

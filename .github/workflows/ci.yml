@@ -80,6 +80,11 @@ jobs:
       - name: Fetch vendored browser assets
         run: uv run python utility/vendor_assets.py
 
+      - name: Build Tailwind stylesheet
+        # styles.css is gitignored build output; the export-crawl tests fail
+        # with "static file not found" without it.
+        run: uv run python manage.py tailwind build
+
       - name: Check DB Migrations
         # Scoped to project apps: unscoped, Wagtail 7.4.x reports a pending
         # wagtailcore migration that lives in site-packages (audit F-02).

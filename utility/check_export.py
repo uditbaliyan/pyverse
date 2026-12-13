@@ -36,6 +36,10 @@ ID_ATTR = re.compile(r"""<[a-z][^>]*?\sid=["']([^"']+)["']""", re.I)
 MAIN = re.compile(r"<main\b", re.I)
 SCRIPT_STYLE = re.compile(r"<(script|style)\b.*?</\1>", re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
+# Starter code (`# TODO: Implement me`) is intentional learner content, so the
+# "todo:" needle is checked against prose only.
+CODE = re.compile(r"<(pre|code|textarea)\b.*?</\1>", re.I | re.S)
+PROSE_ONLY = ("todo:",)
 
 # Text that must never ship: scaffold leftovers and stand-in copy.
 PLACEHOLDERS = (
@@ -88,8 +92,13 @@ def check_anchor(root: Path, page: Path, href: str) -> str | None:
 def placeholder_problems(html: str) -> list[str]:
     """Placeholder strings in the page's markup or visible text."""
     visible = TAG.sub(" ", SCRIPT_STYLE.sub(" ", html)).lower()
+    prose = TAG.sub(" ", CODE.sub(" ", SCRIPT_STYLE.sub(" ", html))).lower()
     haystack = html.lower()
-    found = [needle for needle in PLACEHOLDERS if needle in haystack]
+    found = [
+        needle
+        for needle in PLACEHOLDERS
+        if needle in (prose if needle in PROSE_ONLY else haystack)
+    ]
     # A card or link whose entire title is the bare word "page".
     if re.search(r">\s*page\s*<", html, re.I) and " page " in f" {visible} ":
         found.append("untitled 'page' card")

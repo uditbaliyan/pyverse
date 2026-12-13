@@ -18,7 +18,11 @@ PROBLEMS = [
             ("x = 2.0, n = 10", "1024.0", "2 multiplied by itself ten times is 1024"),
             ("x = 2.0, n = -2", "0.25", "2 to the minus 2 is 1 / 4"),
         ],
-        constraints=["-100.0 < x < 100.0", "-2^31 <= n <= 2^31 - 1", "x is not 0 when n is negative"],
+        constraints=[
+            "-100.0 < x < 100.0",
+            "-2^31 <= n <= 2^31 - 1",
+            "x is not 0 when n is negative",
+        ],
         todo="Flip x when n is negative, then repeatedly square x and halve n, collecting x whenever n is odd.",
         solution="""
             def my_pow(x: float, n: int) -> float:
@@ -50,14 +54,34 @@ PROBLEMS = [
             "Look at the binary digits of n: each 1 digit means one of the repeated squares of x belongs in the answer.",
         ),
         approaches=[
-            ("Multiply n times", "Loop |n| times, multiplying by x each pass.", "O(|n|)", "O(1)", False),
-            ("Exponentiation by squaring", "Square the base and halve the exponent, folding the base into the result on every odd step.", "O(log |n|)", "O(1)", True),
+            (
+                "Multiply n times",
+                "Loop |n| times, multiplying by x each pass.",
+                "O(|n|)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Exponentiation by squaring",
+                "Square the base and halve the exponent, folding the base into the result on every odd step.",
+                "O(log |n|)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (8, "An odd exponent leaves one copy of x behind; result collects it before x is squared.", False),
+            (
+                8,
+                "An odd exponent leaves one copy of x behind; result collects it before x is squared.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For x = 2.0, n = 10, what are <code>x</code> and <code>result</code> the first time <code>result *= x</code> is reached?", "x = 4.0 and result = 1.0."),
+            (
+                8,
+                "For x = 2.0, n = 10, what are <code>x</code> and <code>result</code> the first time <code>result *= x</code> is reached?",
+                "x = 4.0 and result = 1.0.",
+            ),
         ],
         patterns=["Math", "Recursion"],
         techniques=["Exponentiation By Squaring", "Accumulator"],
@@ -74,7 +98,11 @@ PROBLEMS = [
             "The strings may be returned in any order.",
         ),
         examples=[
-            ("n = 3", '["((()))", "(()())", "(())()", "()(())", "()()()"]', "Five balanced strings exist for three pairs"),
+            (
+                "n = 3",
+                '["((()))", "(()())", "(())()", "()(())", "()()()"]',
+                "Five balanced strings exist for three pairs",
+            ),
             ("n = 2", '["(())", "()()"]', "Only (()) and ()() are balanced"),
         ],
         constraints=["1 <= n <= 8"],
@@ -99,7 +127,11 @@ PROBLEMS = [
             ("3", '["((()))", "(()())", "(())()", "()(())", "()()()"]', False),
             ("2", '["(())", "()()"]', False),
             ("1", '["()"]', True),
-            ("4", '["(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()", "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()"]', True),
+            (
+                "4",
+                '["(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()", "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()"]',
+                True,
+            ),
         ],
         hints=(
             "Which prefixes are worth extending? Think about when a prefix can no longer be completed into a balanced string.",
@@ -107,14 +139,34 @@ PROBLEMS = [
             "Recurse with those two counts and record the string once it reaches length 2n.",
         ),
         approaches=[
-            ("Generate all, then filter", "Build every one of the 2^(2n) bracket strings and keep the balanced ones.", "O(2^(2n) * n)", "O(n)", False),
-            ("Backtracking with counts", "Extend a prefix only when it can still become balanced.", "O(4^n / sqrt(n))", "O(n)", True),
+            (
+                "Generate all, then filter",
+                "Build every one of the 2^(2n) bracket strings and keep the balanced ones.",
+                "O(2^(2n) * n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Backtracking with counts",
+                "Extend a prefix only when it can still become balanced.",
+                "O(4^n / sqrt(n))",
+                "O(n)",
+                True,
+            ),
         ],
         notes=[
-            (9, "A closing bracket is only allowed while there are more opens than closes, which keeps every prefix valid.", False),
+            (
+                9,
+                "A closing bracket is only allowed while there are more opens than closes, which keeps every prefix valid.",
+                False,
+            ),
         ],
         predictions=[
-            (5, "For n = 2, what is <code>current</code> the first time <code>result.append(current)</code> is reached?", '"(())", the first complete string.'),
+            (
+                5,
+                "For n = 2, what is <code>current</code> the first time <code>result.append(current)</code> is reached?",
+                '"(())", the first complete string.',
+            ),
         ],
         patterns=["Recursion", "Strings"],
         techniques=["Backtracking", "Nested Functions"],
@@ -164,14 +216,34 @@ PROBLEMS = [
             "n can be 10^15, so a loop of n multiplications is far too slow. Use repeated squaring and reduce modulo 10^9 + 7 as you go.",
         ),
         approaches=[
-            ("Multiply position by position", "Multiply 5 or 4 into the answer once per position.", "O(n)", "O(1)", False),
-            ("Fast modular power", "Compute 5^ceil(n/2) and 4^floor(n/2) by repeated squaring.", "O(log n)", "O(1)", True),
+            (
+                "Multiply position by position",
+                "Multiply 5 or 4 into the answer once per position.",
+                "O(n)",
+                "O(1)",
+                False,
+            ),
+            (
+                "Fast modular power",
+                "Compute 5^ceil(n/2) and 4^floor(n/2) by repeated squaring.",
+                "O(log n)",
+                "O(1)",
+                True,
+            ),
         ],
         notes=[
-            (11, "(n + 1) // 2 counts the even positions (0, 2, ...) and n // 2 counts the odd ones, for odd and even n alike.", False),
+            (
+                11,
+                "(n + 1) // 2 counts the even positions (0, 2, ...) and n // 2 counts the odd ones, for odd and even n alike.",
+                False,
+            ),
         ],
         predictions=[
-            (8, "For n = 4, what are <code>base</code> and <code>exp</code> the first time <code>result = result * base % mod</code> is reached?", "base = 25 and exp = 1; 5 was squared once to reach 25 before the first odd exponent."),
+            (
+                8,
+                "For n = 4, what are <code>base</code> and <code>exp</code> the first time <code>result = result * base % mod</code> is reached?",
+                "base = 25 and exp = 1; 5 was squared once to reach 25 before the first odd exponent.",
+            ),
         ],
         patterns=["Math", "Recursion"],
         techniques=["Exponentiation By Squaring", "Modular Arithmetic"],
@@ -218,14 +290,34 @@ PROBLEMS = [
             "Because every number is positive, a negative remaining can never recover, so that branch can stop early.",
         ),
         approaches=[
-            ("Take or skip recursion", "Try both options for every element, stopping when the target is reached.", "O(2^n)", "O(n)", False),
-            ("Dynamic programming over sums", "Track which sums up to k are reachable after each element.", "O(n * k)", "O(k)", True),
+            (
+                "Take or skip recursion",
+                "Try both options for every element, stopping when the target is reached.",
+                "O(2^n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Dynamic programming over sums",
+                "Track which sums up to k are reachable after each element.",
+                "O(n * k)",
+                "O(k)",
+                True,
+            ),
         ],
         notes=[
-            (3, "Positive numbers only ever grow a subsequence sum, so remaining == 0 means a non-empty match was found.", False),
+            (
+                3,
+                "Positive numbers only ever grow a subsequence sum, so remaining == 0 means a non-empty match was found.",
+                False,
+            ),
         ],
         predictions=[
-            (4, "For nums = [3, 34, 4, 12, 5, 2], k = 9, what is <code>i</code> the first time <code>return True</code> is reached?", "i = 6; the subsequence 3 + 4 + 2 = 9 was found, so the search stops with True."),
+            (
+                4,
+                "For nums = [3, 34, 4, 12, 5, 2], k = 9, what is <code>i</code> the first time <code>return True</code> is reached?",
+                "i = 6; the subsequence 3 + 4 + 2 = 9 was found, so the search stops with True.",
+            ),
         ],
         patterns=["Recursion"],
         techniques=["Backtracking", "Early Exit"],
@@ -270,14 +362,34 @@ PROBLEMS = [
             "The count for position i is the count if you take nums[i] plus the count if you skip it.",
         ),
         approaches=[
-            ("Take or skip recursion", "Count both branches at every index and add them.", "O(2^n)", "O(n)", False),
-            ("Dynamic programming over sums", "ways[s] is the number of subsequences so far that make s.", "O(n * k)", "O(k)", True),
+            (
+                "Take or skip recursion",
+                "Count both branches at every index and add them.",
+                "O(2^n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Dynamic programming over sums",
+                "ways[s] is the number of subsequences so far that make s.",
+                "O(n * k)",
+                "O(k)",
+                True,
+            ),
         ],
         notes=[
-            (3, "Every leaf of the recursion tree is one choice of positions, so the leaf values add up to the answer.", False),
+            (
+                3,
+                "Every leaf of the recursion tree is one choice of positions, so the leaf values add up to the answer.",
+                False,
+            ),
         ],
         predictions=[
-            (6, "For nums = [1, 2, 3], k = 3, what are <code>i</code> and <code>remaining</code> the first time <code>skip = count(i + 1, remaining)</code> is reached?", "i = 2 and remaining = 0; this branch took 1 and 2 and has just evaluated taking 3."),
+            (
+                6,
+                "For nums = [1, 2, 3], k = 3, what are <code>i</code> and <code>remaining</code> the first time <code>skip = count(i + 1, remaining)</code> is reached?",
+                "i = 2 and remaining = 0; this branch took 1 and 2 and has just evaluated taking 3.",
+            ),
         ],
         patterns=["Recursion"],
         techniques=["Backtracking", "Accumulator"],
@@ -294,8 +406,16 @@ PROBLEMS = [
             "The strings may be returned in any order.",
         ),
         examples=[
-            ("n = 3", '["000", "001", "010", "100", "101"]', "000, 001, 010, 100 and 101 qualify"),
-            ("n = 2", '["00", "01", "10"]', "11 is the only length-2 string that is ruled out"),
+            (
+                "n = 3",
+                '["000", "001", "010", "100", "101"]',
+                "000, 001, 010, 100 and 101 qualify",
+            ),
+            (
+                "n = 2",
+                '["00", "01", "10"]',
+                "11 is the only length-2 string that is ruled out",
+            ),
         ],
         constraints=["1 <= n <= 12"],
         todo="Build the string one character at a time; only append 1 if the previous character is not 1.",
@@ -318,7 +438,11 @@ PROBLEMS = [
             ("3", '["000", "001", "010", "100", "101"]', False),
             ("2", '["00", "01", "10"]', False),
             ("1", '["0", "1"]', True),
-            ("4", '["0000", "0001", "0010", "0100", "0101", "1000", "1001", "1010"]', True),
+            (
+                "4",
+                '["0000", "0001", "0010", "0100", "0101", "1000", "1001", "1010"]',
+                True,
+            ),
         ],
         hints=(
             "At each position you may write a 0 or a 1. Which choice is sometimes forbidden?",
@@ -326,14 +450,30 @@ PROBLEMS = [
             "A 0 is always safe to append; a 1 is only safe when the string is empty or does not already end in 1.",
         ),
         approaches=[
-            ("Generate all, then filter", "Build every one of the 2^n strings and discard those containing 11.", "O(2^n * n)", "O(n)", False),
-            ("Backtracking", "Skip the forbidden extension, so only valid prefixes are ever explored.", "O(F(n) * n)", "O(n)", True),
+            (
+                "Generate all, then filter",
+                "Build every one of the 2^n strings and discard those containing 11.",
+                "O(2^n * n)",
+                "O(n)",
+                False,
+            ),
+            (
+                "Backtracking",
+                "Skip the forbidden extension, so only valid prefixes are ever explored.",
+                "O(F(n) * n)",
+                "O(n)",
+                True,
+            ),
         ],
         notes=[
             (7, "Appending 0 is always legal, so this branch has no condition.", False),
         ],
         predictions=[
-            (5, "For n = 3, what is <code>current</code> the first time <code>result.append(current)</code> is reached?", '"000", the first complete string.'),
+            (
+                5,
+                "For n = 3, what is <code>current</code> the first time <code>result.append(current)</code> is reached?",
+                '"000", the first complete string.',
+            ),
         ],
         patterns=["Recursion", "Strings"],
         techniques=["Backtracking"],

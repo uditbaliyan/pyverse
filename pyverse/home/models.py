@@ -399,7 +399,11 @@ class HomePage(SEOFields, Page):
             ],
             heading="Social Proof Strip",
         ),
-        InlinePanel("modules", label="Module Cards (no longer shown on the home page)", min_num=0),
+        InlinePanel(
+            "modules",
+            label="Module Cards (no longer shown on the home page)",
+            min_num=0,
+        ),
         MultiFieldPanel(
             [FieldPanel("og_image")],
             heading="SEO / Social Sharing",

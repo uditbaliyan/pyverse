@@ -12,7 +12,9 @@ one row per problem, each linking to its canonical `/problems/<slug>/` page.
   {% include "partials/_seo_meta.html" %}
 {% endblock head_meta %}
 {% block extra_head %}
-  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
@@ -20,7 +22,8 @@ one row per problem, each linking to its canonical `/problems/<slug>/` page.
     <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ heading }}</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ intro }}</p>
     <p class="mt-3">
-      <a class="underline underline-offset-4" href="/problems/">Filter all problems</a>
+      <a class="underline underline-offset-4"
+         href="{% url 'catalog:problems-grid' %}">Filter all problems</a>
     </p>
     <ol class="mt-6 grid gap-1">
       {% for row in rows %}

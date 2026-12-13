@@ -54,7 +54,7 @@ print("a highlighted example")      # shown, not runnable
 ```
 
 ```python run
-print("the learner can run this")   # a notebook in the browser
+print("the learner can run this")  # a notebook in the browser
 ```
 
 ::: tip A callout
@@ -65,6 +65,7 @@ Styles: info, tip, warning, danger, note. Title is optional.
 def double(x):
     # TODO
     pass
+
 
 # tests
 assert double(2) == 4

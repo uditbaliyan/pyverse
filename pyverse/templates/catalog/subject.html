@@ -4,7 +4,7 @@
 {% load seo_tags static %}
 
 {% comment %}
-`/question-bank/<area>/<subject>/[puzzles|problems/][page/<n>/]`.
+`/question-bank/<area />/<subject>/[puzzles|problems/][page/<n>/]`.
 Canonical is the request path (page N is its own page); the title carries "Page N".
 {% endcomment %}
 {% block head_meta %}
@@ -16,7 +16,9 @@ Canonical is the request path (page N is its own page); the title carries "Page 
   <link rel="stylesheet" href="{% static 'css/drills.css' %}" />
   {% if prev_url %}<link rel="prev" href="{{ prev_url }}" />{% endif %}
   {% if next_url %}<link rel="next" href="{{ next_url }}" />{% endif %}
-  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
@@ -62,5 +64,7 @@ Canonical is the request path (page N is its own page); the title carries "Page 
   </div>
 {% endblock content %}
 {% block extra_js %}
-  {% if tab == "puzzles" %}<script src="{% static 'js/parsons.js' %}" defer></script>{% endif %}
+  {% if tab == "puzzles" %}
+    <script src="{% static 'js/parsons.js' %}" defer></script>
+  {% endif %}
 {% endblock extra_js %}

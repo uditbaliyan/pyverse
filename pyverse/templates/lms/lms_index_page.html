@@ -31,47 +31,47 @@
   <section aria-labelledby="all-courses-h" class="mt-14">
     <h2 id="all-courses-h" class="mb-5 font-black text-2xl tracking-tight">All courses</h2>
     {% if all_courses %}
-    {% if all_courses|length > 1 %}
-      <section aria-label="Filter courses"
-               class="mb-8 border-y-[3px] border-ink py-4"
-               data-course-filter
-               hidden>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <div class="flex flex-wrap items-center gap-2"
-               role="group"
-               aria-labelledby="filter-difficulty">
-            <span id="filter-difficulty" class="font-mono text-xs font-bold text-muted">Difficulty</span>
-            {% for value, label in difficulty_choices %}
-              <button type="button"
-                      class="btn btn-sm btn-secondary"
-                      data-filter="difficulty"
-                      data-value="{{ value }}"
-                      aria-pressed="false">{{ label }}</button>
-            {% endfor %}
+      {% if all_courses|length > 1 %}
+        <section aria-label="Filter courses"
+                 class="mb-8 border-y-[3px] border-ink py-4"
+                 data-course-filter
+                 hidden>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div class="flex flex-wrap items-center gap-2"
+                 role="group"
+                 aria-labelledby="filter-difficulty">
+              <span id="filter-difficulty" class="font-mono text-xs font-bold text-muted">Difficulty</span>
+              {% for value, label in difficulty_choices %}
+                <button type="button"
+                        class="btn btn-sm btn-secondary"
+                        data-filter="difficulty"
+                        data-value="{{ value }}"
+                        aria-pressed="false">{{ label }}</button>
+              {% endfor %}
+            </div>
+            <div class="flex flex-wrap items-center gap-2"
+                 role="group"
+                 aria-labelledby="filter-type">
+              <span id="filter-type" class="font-mono text-xs font-bold text-muted">Type</span>
+              {% for value, label in type_choices %}
+                <button type="button"
+                        class="btn btn-sm btn-secondary"
+                        data-filter="type"
+                        data-value="{{ value }}"
+                        aria-pressed="false">{{ label }}</button>
+              {% endfor %}
+            </div>
+            <button type="button"
+                    class="btn btn-sm btn-secondary"
+                    data-filter="free"
+                    data-value="1"
+                    aria-pressed="false">Free only</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2"
-               role="group"
-               aria-labelledby="filter-type">
-            <span id="filter-type" class="font-mono text-xs font-bold text-muted">Type</span>
-            {% for value, label in type_choices %}
-              <button type="button"
-                      class="btn btn-sm btn-secondary"
-                      data-filter="type"
-                      data-value="{{ value }}"
-                      aria-pressed="false">{{ label }}</button>
-            {% endfor %}
-          </div>
-          <button type="button"
-                  class="btn btn-sm btn-secondary"
-                  data-filter="free"
-                  data-value="1"
-                  aria-pressed="false">Free only</button>
-        </div>
-        <p class="mt-3 font-mono text-xs text-muted"
-           role="status"
-           data-filter-status></p>
-      </section>
-    {% endif %}
+          <p class="mt-3 font-mono text-xs text-muted"
+             role="status"
+             data-filter-status></p>
+        </section>
+      {% endif %}
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-course-grid>
         {% for course in all_courses %}
           {% include "lms/components/course_card.html" with course=course %}

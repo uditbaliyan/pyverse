@@ -13,7 +13,8 @@ from pyverse.home.models import SiteSettings
 
 
 @pytest.mark.parametrize(
-    "url", ["/practice/", "/problems/", "/quiz/", "/practice/sheets/"],
+    "url",
+    ["/practice/", "/problems/", "/quiz/", "/practice/sheets/"],
 )
 def test_practice_problems_and_quiz_share_tone_two(url):
     assert section_tone(url) == 2  # noqa: PLR2004

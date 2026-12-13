@@ -111,21 +111,21 @@ class ItemIdentity(models.Model):
     )
     kind = models.CharField(
         max_length=20,
-        choices=ItemKind.choices,
+        choices=ItemKind,
         blank=True,
         editable=False,
         db_index=True,
     )
     status = models.CharField(
         max_length=20,
-        choices=ItemStatus.choices,
+        choices=ItemStatus,
         default=ItemStatus.PUBLISHED,
         db_index=True,
         help_text="Seeds never delete: items missing from seed data become retired.",
     )
     source = models.CharField(
         max_length=10,
-        choices=ItemSource.choices,
+        choices=ItemSource,
         default=ItemSource.ADMIN,
         editable=False,
         help_text="repo: owned by content/ files and seeds. admin: never overwritten.",
@@ -178,7 +178,7 @@ class ContentItem(models.Model):
     """
 
     uid = models.CharField(max_length=200, unique=True)
-    kind = models.CharField(max_length=20, choices=ItemKind.choices, db_index=True)
+    kind = models.CharField(max_length=20, choices=ItemKind, db_index=True)
     subject = models.ForeignKey(
         Subject,
         null=True,
@@ -191,7 +191,7 @@ class ContentItem(models.Model):
     url_path = models.CharField(max_length=500, blank=True)
     status = models.CharField(
         max_length=20,
-        choices=ItemStatus.choices,
+        choices=ItemStatus,
         default=ItemStatus.PUBLISHED,
     )
     updated_at = models.DateTimeField(null=True, blank=True)

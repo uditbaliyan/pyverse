@@ -15,7 +15,9 @@ hidden when there is none.
 {% endblock head_meta %}
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
-  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pv-practice pt-7 pb-[90px]">
@@ -25,7 +27,8 @@ hidden when there is none.
              data-continue
              hidden>
       <h2 id="continue-h" class="font-mono text-xs font-bold text-ink">CONTINUE</h2>
-      <ul class="mt-3 flex list-none flex-wrap gap-3 p-0" data-continue-list></ul>
+      <ul class="mt-3 flex list-none flex-wrap gap-3 p-0" data-continue-list>
+      </ul>
     </section>
     <div hidden data-continue-data>
       {% for t in continue_topics %}
@@ -39,7 +42,8 @@ hidden when there is none.
       {% for door in doors %}
         <section class="flex flex-col border-[3px] border-ink bg-bg-2 p-6 shadow-card"
                  aria-labelledby="door-{{ door.kind }}">
-          <h2 id="door-{{ door.kind }}" class="font-black text-3xl tracking-tight text-ink">
+          <h2 id="door-{{ door.kind }}"
+              class="font-black text-3xl tracking-tight text-ink">
             <a href="{{ door.url }}" class="no-underline hover:text-red">{{ door.label }}</a>
           </h2>
           <p class="mt-2 text-body-txt">{{ door.blurb }}</p>
@@ -65,11 +69,12 @@ hidden when there is none.
              aria-labelledby="notebooks-h">
       <div>
         <h2 id="notebooks-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/notebooks/" class="no-underline hover:text-red">Notebook challenges</a>
+          <a href="{% url 'notebooks:index' %}"
+             class="no-underline hover:text-red">Notebook challenges</a>
         </h2>
         <p class="mt-2 max-w-[60ch] text-body-txt">Classic interview problems laid out like a notebook: write your code in a cell, run the unit test, then check the reference solution.</p>
       </div>
-      <a href="/notebooks/" class="btn shrink-0">Open the notebooks →</a>
+      <a href="{% url 'notebooks:index' %}" class="btn shrink-0">Open the notebooks →</a>
     </section>
   </div>
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>

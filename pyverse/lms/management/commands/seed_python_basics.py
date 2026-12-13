@@ -28,13 +28,19 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.apps import apps
-from django.core.exceptions import FieldDoesNotExist, ValidationError
-from django.core.management.base import BaseCommand, CommandError
-from django.db import models, transaction
+from django.core.exceptions import FieldDoesNotExist
+from django.core.exceptions import ValidationError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
+from django.db import models
+from django.db import transaction
 from django.utils.text import slugify
-from wagtail.blocks import ListBlock, RichTextBlock, StructBlock
+from wagtail.blocks import ListBlock
+from wagtail.blocks import RichTextBlock
+from wagtail.blocks import StructBlock
 from wagtail.fields import StreamField
-from wagtail.models import Page, Site
+from wagtail.models import Page
+from wagtail.models import Site
 from wagtail.rich_text import RichText
 
 # ───────────────────────── CONFIG ─────────────────────────
@@ -164,7 +170,7 @@ Type every example yourself, change one thing, and predict the result before run
 """
 
 # ───────────────────────── CONTENT ─────────────────────────
-# (title, minutes, summary, markdown)
+# Each lesson is a tuple: title, minutes, summary, markdown body.
 LESSONS = [
     (
         "Hello, World: How Programs Run",
@@ -1038,7 +1044,7 @@ MODULES = [
     ),
     ("Objects and Capstone", ["Classes and Objects", "Capstone: Number Guessing Game"]),
 ]
-BY_TITLE = {l[0]: l for l in LESSONS + NEW_LESSONS}
+BY_TITLE = {lesson[0]: lesson for lesson in LESSONS + NEW_LESSONS}
 
 # ── per-lesson extras ──
 EXTRAS = {}
@@ -2435,7 +2441,8 @@ _CODE, _B = re.compile(r"`([^`]+)`"), re.compile(r"\*\*([^*]+)\*\*")
 
 def _inline(s):
     return _B.sub(
-        r"<b>\1</b>", _CODE.sub(r"<code>\1</code>", html.escape(s, quote=False))
+        r"<b>\1</b>",
+        _CODE.sub(r"<code>\1</code>", html.escape(s, quote=False)),
     )
 
 
@@ -2443,13 +2450,13 @@ def parse(md):
     """markdown subset -> [("html", str) | ("code", str)], adjacent html merged."""
     segs = []
     for i, part in enumerate(
-        re.split(r"```python\n(.*?)```", md.strip("\n"), flags=re.S)
+        re.split(r"```python\n(.*?)```", md.strip("\n"), flags=re.S),
     ):
         if i % 2:
             segs.append(("code", part.rstrip("\n")))
             continue
-        for blk in re.split(r"\n\s*\n", part.strip()):
-            blk = blk.strip()
+        for raw in re.split(r"\n\s*\n", part.strip()):
+            blk = raw.strip()
             if not blk:
                 continue
             if blk.startswith("## "):
@@ -2457,7 +2464,7 @@ def parse(md):
             elif blk.startswith("- "):
                 h = (
                     "<ul>"
-                    + "".join(f"<li>{_inline(l[2:])}</li>" for l in blk.splitlines())
+                    + "".join(f"<li>{_inline(ln[2:])}</li>" for ln in blk.splitlines())
                     + "</ul>"
                 )
             else:
@@ -2504,7 +2511,7 @@ def challenge_md(ch):
             "## Hints\n\n" + _bullets(ch["hints"]),
             "## Tests\n\n```python\n" + "\n".join(tests_src(ch)) + "\n```",
             "## Solution\n\n```python\n" + ch["solution"].rstrip("\n") + "\n```",
-        ]
+        ],
     )
 
 
@@ -2546,6 +2553,7 @@ def _field(model, names, rel=False):
         if not f.concrete and not rel:
             continue
         return f
+    return None
 
 
 def _trunc(f, v):
@@ -2638,7 +2646,7 @@ def _set_body(page, segs, required=True, extra=()):
         ]
         raise CommandError(
             f"{type(page).__name__}: no body field among {FIELDS['body']}; "
-            f"add the right name to FIELDS['body']. Fields on model: {have}"
+            f"add the right name to FIELDS['body']. Fields on model: {have}",
         )
     if not isinstance(f, StreamField):
         setattr(page, f.name, "".join(v if k == "html" else _pre(v) for k, v in segs))
@@ -2647,7 +2655,7 @@ def _set_body(page, segs, required=True, extra=()):
     rb = next((b for b in RICH_BLOCKS if b in blocks), None)
     if rb is None:
         raise CommandError(
-            f"{type(page).__name__}.{f.name}: no rich-text block in {list(blocks)}; edit RICH_BLOCKS"
+            f"{type(page).__name__}.{f.name}: no rich-text block in {list(blocks)}; edit RICH_BLOCKS",
         )
     cb = next((b for b in CODE_BLOCKS if b in blocks), None)
     out = []
@@ -2685,7 +2693,8 @@ def _option_model(Q):
         RM = r.related_model
         text = _field(RM, OPT_TEXT)
         flag = next(
-            (f for f in RM._meta.fields if isinstance(f, models.BooleanField)), None
+            (f for f in RM._meta.fields if isinstance(f, models.BooleanField)),
+            None,
         )
         if text is not None and flag is not None:
             return RM, r.field.name, text.name, flag.name
@@ -2698,7 +2707,9 @@ class Command(BaseCommand):
 
     def add_arguments(self, p):
         p.add_argument(
-            "--dry-run", action="store_true", help="run everything, then roll back"
+            "--dry-run",
+            action="store_true",
+            help="run everything, then roll back",
         )
         p.add_argument(
             "--update",
@@ -2729,7 +2740,8 @@ class Command(BaseCommand):
             except LookupError:
                 return None
         return next(
-            (m for m in self._page_models() if m.__name__.lower() == name.lower()), None
+            (m for m in self._page_models() if m.__name__.lower() == name.lower()),
+            None,
         )
 
     @staticmethod
@@ -2754,7 +2766,8 @@ class Command(BaseCommand):
             if f.is_relation and f.many_to_one and f.related_model is not Page:
                 try:
                     if issubclass(L, f.related_model) or issubclass(
-                        C_, f.related_model
+                        C_,
+                        f.related_model,
                     ):
                         return "fk", f.name, f"FK {M.__name__}.{f.name}"
                 except TypeError:
@@ -2809,7 +2822,7 @@ class Command(BaseCommand):
                 for m in self._page_models()
             )
             raise CommandError(
-                f"no page model for {missing}. Set MODELS to one of:\n{avail}"
+                f"no page model for {missing}. Set MODELS to one of:\n{avail}",
             )
         self.O = (
             {} if no_objects else {k: self._resolve_obj(v) for k, v in OBJECTS.items()}
@@ -2825,8 +2838,8 @@ class Command(BaseCommand):
                     transaction.set_rollback(True)
         except ValidationError as e:
             raise CommandError(
-                f"validation failed: {getattr(e, 'message_dict', e)} -> set it via EXTRA"
-            )
+                f"validation failed: {getattr(e, 'message_dict', e)} -> set it via EXTRA",
+            ) from e
         if export:
             self.export(Path(export))
         self.report(dry_run)
@@ -2850,7 +2863,13 @@ class Command(BaseCommand):
             parent = index
         if self.m["track"]:
             parent = self._upsert(
-                parent, "track", TRACK[0], TRACK[1], {}, None, TRACK[2]
+                parent,
+                "track",
+                TRACK[0],
+                TRACK[1],
+                {},
+                None,
+                TRACK[2],
             )
         total = sum(BY_TITLE[t][1] for _, ts in MODULES for t in ts)
         self.course = self._upsert(
@@ -2885,7 +2904,16 @@ class Command(BaseCommand):
                 self._lesson(mparent, mtitle, BY_TITLE[t])
 
     def _upsert(
-        self, parent, key, title, slug, fields, segs, desc, seo=None, finish=True
+        self,
+        parent,
+        key,
+        title,
+        slug,
+        fields,
+        segs,
+        desc,
+        seo=None,
+        finish=True,
     ):
         Model = self.m[key]
         existing = parent.get_children().filter(slug=slug).first()
@@ -2981,7 +3009,7 @@ class Command(BaseCommand):
                 with transaction.atomic():
                     objs = [self._make(feat, s, page, x) for s in specs]
                     extra += self._attach(page, kind, det, objs)
-            except Exception as e:  # noqa: BLE001 - isolate each extra; fall back inline
+            except Exception as e:
                 failed.add(feat)
                 self.rep[feat]["fallback"] += 1
                 self.rep[feat]["err"].add(f"{type(e).__name__}: {e}"[:200])
@@ -3005,7 +3033,7 @@ class Command(BaseCommand):
         idf = _field(M, T[ident[0]])
         if idf is not None:
             found = M._default_manager.filter(
-                **{idf.name: _trunc(idf, ident[1])}
+                **{idf.name: _trunc(idf, ident[1])},
             ).first()
             if found is not None:
                 self.rep[feat]["reused"] += 1
@@ -3078,7 +3106,7 @@ class Command(BaseCommand):
         child = _option_model(M)
         if child is None:
             raise CommandError(
-                f"{M.__name__}: no options field and no option child model"
+                f"{M.__name__}: no options field and no option child model",
             )
         return child
 
@@ -3110,7 +3138,7 @@ class Command(BaseCommand):
         w = self.stdout.write
         w("\nCOVERAGE REPORT" + (" (dry-run, rolled back)" if dry_run else ""))
         w(
-            f"  pages: {self.stats}  (lesson objectives/takeaways/mistakes without a field are rendered inline in the body)"
+            f"  pages: {self.stats}  (lesson objectives/takeaways/mistakes without a field are rendered inline in the body)",
         )
         for model in sorted({k[0] for k in list(MAP) + list(MISS)}):
             if model not in {
@@ -3125,8 +3153,8 @@ class Command(BaseCommand):
             miss = ", ".join(
                 sorted(
                     {k for (mn, k), n in MISS.items() if mn == model}
-                    - {k for (mn, k) in MAP if mn == model}
-                )
+                    - {k for (mn, k) in MAP if mn == model},
+                ),
             )
             w(f"  {model:14} stored: {got or '-'}")
             if miss:
@@ -3135,11 +3163,11 @@ class Command(BaseCommand):
             if self.m[k] is None:
                 w(f"  {k}: no model, level skipped")
         for feat in OBJECTS:
-            M, (kind, _, note) = self.O.get(feat), self.plans[feat]
+            M, (_, _, note) = self.O.get(feat), self.plans[feat]
             r = self.rep[feat]
             label = M._meta.label if M else "-"
             w(
-                f"  {feat:10} model={label}  link={note}  created={r['objs']} reused={r['reused']} inline-fallback-lessons={r['fallback']}"
+                f"  {feat:10} model={label}  link={note}  created={r['objs']} reused={r['reused']} inline-fallback-lessons={r['fallback']}",
             )
             for e in sorted(r["err"]):
                 w(f"             error: {e}")
@@ -3159,7 +3187,8 @@ class Command(BaseCommand):
                     f'tags: {json.dumps(x["tags"])}\nsummary: "{summ}"\n---\n'
                 )
                 (out / f"{n:02d}-{slugify(t)}.md").write_text(
-                    fm + sections_md(md, x, everything) + "\n", encoding="utf-8"
+                    fm + sections_md(md, x, everything) + "\n",
+                    encoding="utf-8",
                 )
         (out / "00-course.md").write_text(
             f'---\ntitle: "{COURSE["title"]}"\nsummary: "{COURSE["summary"]}"\n---\n'

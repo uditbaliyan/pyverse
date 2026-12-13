@@ -14,7 +14,9 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
 {% endblock head_meta %}
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
-  <script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pv-practice pt-7 pb-[90px]">
@@ -34,8 +36,11 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
            data-topic-status></p>
       </div>
       {% for area in areas %}
-        <section class="mb-10" aria-labelledby="area-{{ area.subject.slug }}" data-area>
-          <h2 id="area-{{ area.subject.slug }}" class="font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
+        <section class="mb-10"
+                 aria-labelledby="area-{{ area.subject.slug }}"
+                 data-area>
+          <h2 id="area-{{ area.subject.slug }}"
+              class="font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
           <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {% for topic in area.topics %}
               <li data-topic-item data-topic-name="{{ topic.title|lower }}">

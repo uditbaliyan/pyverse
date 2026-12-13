@@ -27,29 +27,33 @@ chosen with #trace-case-select. problem-trace.js reads `data-ref-only`.
     <span class="text-red">trace/</span> watch it execute
   </p>
   {% if not gym %}
-  <div class="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
-    <span class="text-muted">Tracing</span>
-    {% if not ref_only %}
-    <button type="button"
-            class="pt-src pt-src-on"
-            id="trace-src-mine"
-            data-src="mine">your code</button>
-    {% endif %}
-    {% if problem.solution_code %}
-      <button type="button" class="pt-src{% if ref_only %} pt-src-on{% endif %}" id="trace-src-ref" data-src="ref">reference solution</button>
-    {% endif %}
-    {% if ref_only %}
-    <label class="sr-only" for="trace-case-select">Example</label>
-    <select id="trace-case-select" class="pt-call border-2 border-ink bg-bg px-2 py-1">
-      {% for c in problem.editorial_cases %}
-        <option value="{{ c.input }}"{% if c.pinned %} selected{% endif %}>{{ problem.function_name }}({{ c.input }})</option>
-      {% endfor %}
-    </select>
-    {% else %}
-    <span class="text-muted">on</span>{% endif %}
-    <code class="pt-call" id="trace-call">—</code>
-    <button type="button" class="pt-retrace" id="trace-retrace">↻ Re-trace</button>
-  </div>
+    <div class="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
+      <span class="text-muted">Tracing</span>
+      {% if not ref_only %}
+        <button type="button"
+                class="pt-src pt-src-on"
+                id="trace-src-mine"
+                data-src="mine">your code</button>
+      {% endif %}
+      {% if problem.solution_code %}
+        <button type="button"
+                class="pt-src{% if ref_only %} pt-src-on{% endif %}"
+                id="trace-src-ref"
+                data-src="ref">reference solution</button>
+      {% endif %}
+      {% if ref_only %}
+        <label class="sr-only" for="trace-case-select">Example</label>
+        <select id="trace-case-select"
+                class="pt-call border-2 border-ink bg-bg px-2 py-1">
+          {% for c in problem.editorial_cases %}
+            <option value="{{ c.input }}"{% if c.pinned %} selected{% endif %}>{{ problem.function_name }}({{ c.input }})</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <span class="text-muted">on</span>{% endif %}
+      <code class="pt-call" id="trace-call">—</code>
+      <button type="button" class="pt-retrace" id="trace-retrace">↻ Re-trace</button>
+    </div>
   {% endif %}
   <div class="tv mt-5"
        id="lab-root"
