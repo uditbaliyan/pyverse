@@ -1,0 +1,276 @@
+uid = "quiz:c-sharp-programming-namespaces"
+slug = "c-sharp-programming-namespaces"
+subject = "c-sharp-programming"
+title = "Namespaces"
+quiz_type = "mcq"
+instructions = "C# Programming: 15 multiple-choice questions. Source: https://www.indiabix.com/c-sharp-programming/namespaces/"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-2df14541"
+text = "If a namespace is present in a library then which of the following is the correct way to use the elements of the namespace?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Add Reference of the namespace. Use the elements of the namespace."
+
+[[questions.choices]]
+text = "Add Reference of the namespace. Import the namespace. Use the elements of the namespace."
+is_correct = true
+
+[[questions.choices]]
+text = "Import the namespace. Use the elements of the namespace."
+
+[[questions.choices]]
+text = "Copy the library in the same directory as the project that is trying to use it. Use the elements of the namespace."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-924a717f"
+text = "Which of the following is NOT a namespace in the .NET Framework Class Library?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "System.Process"
+is_correct = true
+
+[[questions.choices]]
+text = "System.Security"
+
+[[questions.choices]]
+text = "System.Threading"
+
+[[questions.choices]]
+text = "System.Drawing"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-9a7b585a"
+text = "Which of the following statments are the correct way to call the method Issue() defined in the code snippet given below? namespace College { namespace Lib { class Book { public void Issue() { // Implementation code } } class Journal { public void Issue() { // Implementation code } } } } College.Lib.Book b = new College.Lib.Book(); b.Issue(); Book b = new Book(); b.Issue(); using College.Lib; Book b = new Book(); b.Issue(); using College; Lib.Book b = new Lib.Book(); b.Issue(); using College.Lib.Book; Book b = new Book(); b.Issue();"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 4"
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-72ab1a81"
+text = "Which of the following statements is correct about a namespace in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Namespaces help us to control the visibility of the elements present in it."
+is_correct = true
+
+[[questions.choices]]
+text = "A namespace can contain a class but not another namespace."
+
+[[questions.choices]]
+text = "If not mentioned, then the name 'root' gets assigned to the namespace."
+
+[[questions.choices]]
+text = "It is necessary to use the using statement to be able to use an element of a namespace."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-644b6b28"
+text = "Which of the following is absolutely neccessary to use a class Point present in namespace Graph stored in library?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Use fully qualified name of the Point class."
+
+[[questions.choices]]
+text = "Use using statement before using the Point class."
+
+[[questions.choices]]
+text = "Add Reference of the library before using the Point class."
+is_correct = true
+
+[[questions.choices]]
+text = "Use using statement before using the Point class."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-34bd3a3a"
+text = "If a class called Point is present in namespace n1 as well as in namespace n2 , then which of the following is the correct way to use the Point class?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { import n1; Point x = new Point(); x.fun(); import n2; Point y = new Point(); y.fun(); } } }"
+
+[[questions.choices]]
+text = "import n1; import n2; namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { n1.Point x = new n1.Point(); x.fun(); n2.Point y = new n2.Point(); y.fun(); } } }"
+
+[[questions.choices]]
+text = "namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { using n1; Point x = new Point(); x.fun(); using n2; Point y = new Point(); y.fun(); } } }"
+
+[[questions.choices]]
+text = "using n1; using n2; namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { n1.Point x = new n1.Point(); x.fun(); n2.Point y = new n2.Point(); y.fun(); } } }"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-88028988"
+text = "Which of the followings are NOT a .NET namespace? System.Web System.Process System.Data System.Drawing2D System.Drawing3D"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 4, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "1, 2, 3"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-a9b4ab42"
+text = "Which of the following statements is correct about namespaces in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Namespaces can be nested only up to level 5."
+
+[[questions.choices]]
+text = "A namespace cannot be nested."
+
+[[questions.choices]]
+text = "There is no limit on the number of levels while nesting namespaces."
+is_correct = true
+
+[[questions.choices]]
+text = "If namespaces are nested, then it is necessary to use using statement while using the elements of the inner namespace."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-34a8a16e"
+text = "Which of the following is correct way to rewrite the C#.NET code snippet given below? using Microsoft.VisualBasic; using System.Windows.Forms; MessageBox.Show(\"Wait for a\" + ControlChars.CrLf + \"miracle\");"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "using System.Windows.Forms; using CtrlChars = Microsoft.VisualBasic.ControlChars; MessageBox.Show(\"Wait for a\" + CrLf + \"miracle\");"
+
+[[questions.choices]]
+text = "using Microsoft.VisualBasic; using System.Windows.Forms; CtrlChars = ControlChars; MessageBox.Show(\"Wait for a\" + CtrlChars.CrLf + \"miracle\");"
+
+[[questions.choices]]
+text = "using Microsoft.VisualBasic; using System.Windows.Forms; CtrlChars = ControlChars; MessageBox.Show (\"Wait for a\" + CrLf + \"miracle\");"
+
+[[questions.choices]]
+text = "using System.Windows.Forms; using CtrlChars = Microsoft.VisualBasic.ControlChars; MessageBox.Show(\"Wait for a\" + CtrlChars.CrLf + \"miracle\");"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-ff19d0d9"
+text = "Which of the following statements is correct about the using statement used in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "using statement can be placed anywhere in the C#.NET source code file."
+
+[[questions.choices]]
+text = "It is permitted to define a member at namespace level as a using alias."
+
+[[questions.choices]]
+text = "A C#.NET source code file can contain any number of using statement."
+is_correct = true
+
+[[questions.choices]]
+text = "By using using statement it is possible to create an alias for the namespace but not for the namespace element."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-ec250e69"
+text = "Which of the following statements are correct about a namespace used in C#.NET? Classes must belong to a namespace, whereas structures need not. Every class , struct, enum , delegate and interlace has to belong to some or the other namespace. All elements of the namespace have to belong to one file. If not mentioned, a namespace takes the name of the current project. The namespace should be imported to be able to use the elements in it."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 4, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "4 only"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-e0c5a150"
+text = "Which of the following CANNOT belong to a C#.NET Namespace?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "class"
+
+[[questions.choices]]
+text = "struct"
+
+[[questions.choices]]
+text = "enum"
+
+[[questions.choices]]
+text = "Data"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-51876173"
+text = "Which of the following statements is correct about a namespace used in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Nested namespaces are not allowed."
+
+[[questions.choices]]
+text = "Importing outer namespace imports inner namespace."
+
+[[questions.choices]]
+text = "Nested namespaces are allowed."
+is_correct = true
+
+[[questions.choices]]
+text = "If nested, the namespaces cannot be split across files."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-c6361984"
+text = "Which of the following C#.NET code snippets will correctly print \"Hello C#.NET\"?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "import System; namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { Console.WriteLine(\"Hello C#.NET\"); } } }"
+
+[[questions.choices]]
+text = "using System; namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[ ] args) { WriteLine(\"Hello C#.NET\"); } } }"
+
+[[questions.choices]]
+text = "using System.Console; namespace IndiabixConsoleApplication { class MyProgram { static void Main (string[ ] args) { WriteLine(\"Hello C#.NET\"); } } }"
+
+[[questions.choices]]
+text = "using System; namespace IndiabixConsoleApplication { class MyProgram { static void Main(string[] args) { Console.WriteLine(\"Hello C#.NET\"); } } }"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-namespaces-b31d2a5a"
+text = "If ListBox is class present in System.Windows.Forms namespace, then which of the following statements are the correct way to create an object of ListBox Class? using System.Windows.Forms; ListBox lb = new ListBox(); using LBControl = System.Windows.Forms; LBControl lb = new LBControl(); System.Windows.Forms.ListBox lb = new System.Windows.Forms.ListBox(); using LBControl lb = new System.Windows.Forms.ListBox; using LBControl = System.Windows.Forms.ListBox; LBControl lb = new LBControl();"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 4, 5"
+
+[[questions.choices]]
+text = "1, 3, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "5 only"

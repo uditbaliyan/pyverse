@@ -1,0 +1,258 @@
+uid = "quiz:java-programming-language-fundamentals"
+slug = "java-programming-language-fundamentals"
+subject = "java-programming"
+title = "Language Fundamentals"
+quiz_type = "mcq"
+instructions = "Java Programming: 14 multiple-choice questions. Source: https://www.indiabix.com/java-programming/language-fundamentals/"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-ce3ed604"
+text = "Which four options describe the correct default values for array elements of the types indicated? int -> 0 String -> \"null\" Dog -> null char -> '\\u0000' float -> 0.0f boolean -> true"
+explanation = "(1), (3), (4), (5) are the correct statements. (2) is wrong because the default value for a String (and any other object reference) is null , with no quotes. (6) is wrong because the default value for boolean elements is false ."
+
+[[questions.choices]]
+text = "1, 2, 3, 4"
+
+[[questions.choices]]
+text = "1, 3, 4, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 4, 5, 6"
+
+[[questions.choices]]
+text = "3, 4, 5, 6"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-84fbcc74"
+text = "Which one of these lists contains only Java programming language keywords?"
+explanation = "All the words in option B are among the 49 Java keywords. Although goto reserved as a keyword in Java, goto is not used and has no function. Option A is wrong because the keyword for the primitive int starts with a lowercase i. Option C is wrong because \" virtual \" is a keyword in C++, but not Java. Option D is wrong because \" constant \" is not a keyword. Constants in Java are marked static and final . Option E is wrong because \" include \" is a keyword in C, but not in Java."
+
+[[questions.choices]]
+text = "class, if, void, long, Int, continue"
+
+[[questions.choices]]
+text = "goto, instanceof, native, finally, default, throws"
+is_correct = true
+
+[[questions.choices]]
+text = "try, virtual, throw, final, volatile, transient"
+
+[[questions.choices]]
+text = "strictfp, constant, super, implements, do"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-69e872b3"
+text = "Which will legally declare, construct, and initialize an array?"
+explanation = "The only legal array declaration and assignment statement is Option D Option A is wrong because it initializes an int array with String literals. Option B is wrong because it use something other than curly braces for the initialization. Option C is wrong because it provides initial values for only one dimension, although the declared array is a two-dimensional array."
+
+[[questions.choices]]
+text = "int [] myList = {\"1\", \"2\", \"3\"};"
+
+[[questions.choices]]
+text = "int [] myList = (5, 8, 2);"
+
+[[questions.choices]]
+text = "int myList [] [] = {4,9,7,0};"
+
+[[questions.choices]]
+text = "int myList [] = {4, 3, 7};"
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-e0abb184"
+text = "Which is a reserved word in the Java programming language?"
+explanation = "The word \" native \" is a valid keyword, used to modify a method declaration. Option A, D and E are not keywords. Option C is wrong because the keyword for subclassing in Java is extends, not 'subclasses'."
+
+[[questions.choices]]
+text = "method"
+
+[[questions.choices]]
+text = "native"
+is_correct = true
+
+[[questions.choices]]
+text = "subclasses"
+
+[[questions.choices]]
+text = "reference"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-1cc161fe"
+text = "Which is a valid keyword in java?"
+explanation = "interface is a valid keyword. Option B is wrong because although \" String \" is a class type in Java, \" string \" is not a keyword. Option C is wrong because \" Float \" is a class type. The keyword for the Java primitive is float . Option D is wrong because \" unsigned \" is a keyword in C/C++ but not in Java."
+
+[[questions.choices]]
+text = "interface"
+is_correct = true
+
+[[questions.choices]]
+text = "string"
+
+[[questions.choices]]
+text = "Float"
+
+[[questions.choices]]
+text = "unsigned"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-bb2a4b67"
+text = "Which three are legal array declarations? int [] myScores []; char [] myChars; int [6] myScores; Dog myDogs []; Dog myDogs [7];"
+explanation = "(1), (2), and (4) are legal array declarations. With an array declaration, you can place the brackets to the right or left of the identifier. Option A looks strange, but it's perfectly legal to split the brackets in a multidimensional array, and place them on both sides of the identifier. Although coding this way would only annoy your fellow programmers, for the exam, you need to know it's legal. (3) and (5) are wrong because you can't declare an array with a size. The size is only needed when the array is actually instantiated (and the JVM needs to know how much space to allocate for the array, based on the type of array and the size)."
+
+[[questions.choices]]
+text = "1, 2, 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 4, 5"
+
+[[questions.choices]]
+text = "2, 3, 4"
+
+[[questions.choices]]
+text = "All are correct."
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-3fd9db49"
+text = "public interface Foo { int k = 4; /* Line 3 */ } Which three piece of codes are equivalent to line 3? final int k = 4; public int k = 4; static int k = 4; abstract int k = 4; volatile int k = 4; protected int k = 4;"
+explanation = "(1), (2) and (3) are correct. Interfaces can have constants, which are always implicitly public , static , and final . Interface constant declarations of public , static , and final are optional in any combination."
+
+[[questions.choices]]
+text = "1, 2 and 3"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3 and 4"
+
+[[questions.choices]]
+text = "3, 4 and 5"
+
+[[questions.choices]]
+text = "4, 5 and 6"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-b55c4a11"
+text = "Which one of the following will declare an array and initialize it with five numbers?"
+explanation = "Option B is the legal way to declare and initialize an array with five elements. Option A is wrong because it shows an example of instantiating a class named Array , passing the integer value 5 to the object's constructor. If you don't see the brackets, you can be certain there is no actual array object! In other words, an Array object (instance of class Array ) is not the same as an array object. Option C is wrong because it shows a legal array declaration, but with no initialization. Option D is wrong (and will not compile) because it declares an array with a size. Arrays must never be given a size when declared."
+
+[[questions.choices]]
+text = "Array a = new Array(5);"
+
+[[questions.choices]]
+text = "int [] a = {23,22,21,20,19};"
+is_correct = true
+
+[[questions.choices]]
+text = "int a [] = new int[5];"
+
+[[questions.choices]]
+text = "int [5] array;"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-dbc238fe"
+text = "Which three are valid declarations of a char? char c1 = 064770; char c2 = 'face'; char c3 = 0xbeef; char c4 = \\u0022; char c5 = '\\iface'; char c6 = '\\uface';"
+explanation = "(1), (3), and (6) are correct. char c1 = 064770; is an octal representation of the integer value 27128 , which is legal because it fits into an unsigned 16-bit integer. char c3 = 0xbeef; is a hexadecimal representation of the integer value 48879 , which fits into an unsigned 16-bit integer. char c6 = '\\uface'; is a Unicode representation of a character. char c2 = 'face'; is wrong because you can't put more than one character in a char literal. The only other acceptable char literal that can go between single quotes is a Unicode value, and Unicode literals must always start with a '\\u' . char c4 = \\u0022; is wrong because the single quotes are missing. char c5 = '\\iface'; is wrong because it appears to be a Unicode representation (notice the backslash), but starts with '\\i' rather than '\\u' ."
+
+[[questions.choices]]
+text = "1, 2, 4"
+
+[[questions.choices]]
+text = "1, 3, 6"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "5 only"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-feb5889e"
+text = "Which is the valid declarations within an interface definition?"
+explanation = "Option A is correct. A public access modifier is acceptable. The method prototypes in an interface are all abstract by virtue of their declaration, and should not be declared abstract . Option B is wrong. The final modifier means that this method cannot be constructed in a subclass. A final method cannot be abstract . Option C is wrong. static is concerned with the class and not an instance. Option D is wrong. protected is not permitted when declaring a method of an interface. See information below. Member declarations in an interface disallow the use of some declaration modifiers; you cannot use transient , volatile , or synchronized in a member declaration in an interface. Also, you may not use the private and protected specifiers when declaring members of an interface."
+
+[[questions.choices]]
+text = "public double methoda();"
+is_correct = true
+
+[[questions.choices]]
+text = "public final double methoda();"
+
+[[questions.choices]]
+text = "static void methoda(double d1);"
+
+[[questions.choices]]
+text = "protected void methoda(double d1);"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-78af5728"
+text = "Which one is a valid declaration of a boolean?"
+explanation = "A boolean can only be assigned the literal true or false ."
+
+[[questions.choices]]
+text = "boolean b1 = 0;"
+
+[[questions.choices]]
+text = "boolean b2 = 'false';"
+
+[[questions.choices]]
+text = "boolean b3 = false;"
+is_correct = true
+
+[[questions.choices]]
+text = "boolean b4 = Boolean.false();"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-5123c0a9"
+text = "Which three are valid declarations of a float? float f1 = -343; float f2 = 3.14; float f3 = 0x12345; float f4 = 42e7; float f5 = 2001.0D; float f6 = 2.81F;"
+explanation = "(1) and (3) are integer literals (32 bits), and integers can be legally assigned to float s (also 32 bits). (6) is correct because (F) is appended to the literal, declaring it as a float rather than a double (the default for floating point literals). (2), (4),and (5) are all doubles."
+
+[[questions.choices]]
+text = "1, 2, 4"
+
+[[questions.choices]]
+text = "2, 3, 5"
+
+[[questions.choices]]
+text = "1, 3, 6"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 4, 6"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-8c5aa1d1"
+text = "Which is a valid declarations of a String?"
+explanation = "Option A sets the String reference to null . Option B is wrong because null cannot be in single quotes. Option C is wrong because there are multiple characters between the single quotes ('abc'). Option D is wrong because you can't cast a char (primitive) to a String (object)."
+
+[[questions.choices]]
+text = "String s1 = null;"
+is_correct = true
+
+[[questions.choices]]
+text = "String s2 = 'null';"
+
+[[questions.choices]]
+text = "String s3 = (String) 'abc';"
+
+[[questions.choices]]
+text = "String s4 = (String) '\\ufeed';"
+
+[[questions]]
+uid = "mcq:java-programming-language-fundamentals-96562011"
+text = "What is the numerical range of a char?"
+explanation = "A char is really a 16-bit integer behind the scenes, so it supports 2 16 (from 0 to 65535) values."
+
+[[questions.choices]]
+text = "-128 to 127"
+
+[[questions.choices]]
+text = "-(2 15) to (2 15 ) - 1"
+
+[[questions.choices]]
+text = "0 to 32767"
+
+[[questions.choices]]
+text = "0 to 65535"
+is_correct = true

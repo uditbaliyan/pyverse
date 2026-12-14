@@ -1,0 +1,45 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/playground/`: one card per playground. Libraries come from
+playground/library_configs/*.toml; embedded tools from EMBEDDED_TOOLS in
+playground/libraries.py. Cards are plain links, so this page needs no JavaScript.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+  <link rel="stylesheet" href="{% static 'css/playground-hub.css' %}" />
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pgh pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <header class="pgh-head">
+      <p class="pgh-eyebrow">Run it in this tab</p>
+      <h1 class="pgh-title">Playground</h1>
+      <p class="pgh-lede">
+        Pick a tool and start typing. Everything runs in your browser: nothing to install, nothing graded, nothing saved to an account.
+      </p>
+    </header>
+    <ul class="pgh-grid">
+      {% for card in cards %}
+        <li>
+          <a class="pgh-card" href="{{ card.path }}">
+            <p class="pgh-kind">{{ card.kind }}</p>
+            <h2 class="pgh-name">{{ card.title }}</h2>
+            <p class="pgh-desc">{{ card.description }}</p>
+            <p class="pgh-meta">{{ card.meta }}</p>
+            <span class="pgh-cta">{{ card.cta }} →</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock content %}

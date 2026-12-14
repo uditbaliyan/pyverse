@@ -1,0 +1,672 @@
+uid = "quiz:python-programming-exception-handling"
+slug = "python-programming-exception-handling"
+subject = "python-programming"
+title = "Exception Handling"
+quiz_type = "mcq"
+instructions = "Python Programming: 37 multiple-choice questions. Source: https://www.indiabix.com/python-programming/exception-handling/"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-e5d1c580"
+text = "In Python, what is the purpose of the assert statement?"
+explanation = "The assert statement is used to check if a condition is True. If the condition is False, it raises an AssertionError , allowing you to catch unexpected conditions during development."
+
+[[questions.choices]]
+text = "To handle exceptions"
+
+[[questions.choices]]
+text = "To define custom exception classes"
+
+[[questions.choices]]
+text = "To check if a condition is True, otherwise raise an AssertionError"
+is_correct = true
+
+[[questions.choices]]
+text = "To terminate the program immediately"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-6ade3f67"
+text = "Consider the following Python code: try: result = 10 / 0 except ZeroDivisionError: result = \"Error: Division by zero\" What will be the value of \"result\" after the execution of this code?"
+explanation = "The code attempts to divide by zero, which raises a ZeroDivisionError . The exception is caught, and \"result\" is assigned the string \"Error: Division by zero.\""
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "\"Error: Division by zero\""
+is_correct = true
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-63f989bf"
+text = "Which of the following is a built-in exception in Python for handling errors related to accessing a key that does not exist in a dictionary?"
+explanation = "A KeyError is raised when attempting to access a key in a dictionary that does not exist."
+
+[[questions.choices]]
+text = "KeyError"
+is_correct = true
+
+[[questions.choices]]
+text = "ValueNotFoundError"
+
+[[questions.choices]]
+text = "NoSuchElementError"
+
+[[questions.choices]]
+text = "DictionaryError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-938e97a9"
+text = "In Python, what is the purpose of the else block in exception handling?"
+explanation = "The else block is executed only if no exceptions are raised in the associated \"try\" block. It is used to specify code that should run when there are no exceptions."
+
+[[questions.choices]]
+text = "It is executed if an exception occurs"
+
+[[questions.choices]]
+text = "It is used to define custom exception classes"
+
+[[questions.choices]]
+text = "It is executed if no exception occurs in the try block"
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to raise exceptions"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-487c2de1"
+text = "What is the purpose of the pass statement in exception handling?"
+explanation = "The pass statement is used as a placeholder to ignore an exception and continue with the program execution when no action is required."
+
+[[questions.choices]]
+text = "To re-raise an exception"
+
+[[questions.choices]]
+text = "To ignore an exception and continue with the program execution"
+is_correct = true
+
+[[questions.choices]]
+text = "To define custom exception classes"
+
+[[questions.choices]]
+text = "To print the exception message"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-ae40e321"
+text = "What does the try and except blocks in Python exception handling allow you to do?"
+explanation = "The try block is used to enclose code that might raise an exception, and the except block is used to handle and catch the raised exceptions."
+
+[[questions.choices]]
+text = "Define custom exception classes"
+
+[[questions.choices]]
+text = "Raise exceptions intentionally"
+
+[[questions.choices]]
+text = "Handle and catch exceptions"
+is_correct = true
+
+[[questions.choices]]
+text = "Terminate the program"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-55d4712f"
+text = "Consider the following Python code: try: num = int(\"abc\") except ValueError: print(\"Invalid conversion\") else: print(\"Conversion successful\") What will be the output of this code?"
+explanation = "The try block attempts to convert the string \"abc\" to an integer, resulting in a ValueError. The except block is executed, printing \"Invalid conversion.\""
+
+[[questions.choices]]
+text = "Invalid conversion"
+is_correct = true
+
+[[questions.choices]]
+text = "Conversion successful"
+
+[[questions.choices]]
+text = "ValueError: invalid literal for int() with base 10: 'abc'"
+
+[[questions.choices]]
+text = "No output, it will raise an exception"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-61d977b5"
+text = "Which of the following is NOT a built-in exception in Python for handling errors related to accessing a key that does not exist in a dictionary?"
+explanation = "NoSuchKeyError is not specifically related to accessing keys in a dictionary."
+
+[[questions.choices]]
+text = "KeyError"
+
+[[questions.choices]]
+text = "ValueError"
+
+[[questions.choices]]
+text = "NoSuchKeyError"
+is_correct = true
+
+[[questions.choices]]
+text = "NameError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-c1b6e669"
+text = "In Python, what will happen if an exception is not caught?"
+explanation = "If an exception is not caught, the program will terminate abruptly, and an error message will be displayed."
+
+[[questions.choices]]
+text = "The program will continue executing normally"
+
+[[questions.choices]]
+text = "The program will terminate immediately"
+is_correct = true
+
+[[questions.choices]]
+text = "The program will prompt the user to handle the exception"
+
+[[questions.choices]]
+text = "The program will enter an infinite loop"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-d17267b3"
+text = "What is the purpose of the finally block in Python exception handling?"
+explanation = "The finally block contains code that will be executed no matter what, whether an exception is raised or not. It is useful for cleanup operations or releasing resources."
+
+[[questions.choices]]
+text = "Define custom exception classes"
+
+[[questions.choices]]
+text = "Terminate the program"
+
+[[questions.choices]]
+text = "Execute code regardless of whether an exception is raised or not"
+is_correct = true
+
+[[questions.choices]]
+text = "Raise exceptions intentionally"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-bacafb33"
+text = "Consider the following Python code: try: x = int(\"42\") except ValueError: x = \"Invalid conversion\" else: x += 1 What will be the value of \"x\" after the execution of this code?"
+explanation = "The try block successfully converts the string \"42\" to an integer. The else block increments the value of \"x\" by 1."
+
+[[questions.choices]]
+text = "42"
+
+[[questions.choices]]
+text = "\"42\""
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "43"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-c80c0d12"
+text = "Which built-in Python function is used to raise an exception?"
+explanation = "The raise() function is used to explicitly raise an exception in Python."
+
+[[questions.choices]]
+text = "raise()"
+is_correct = true
+
+[[questions.choices]]
+text = "throw()"
+
+[[questions.choices]]
+text = "except()"
+
+[[questions.choices]]
+text = "error()"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-6f44f68f"
+text = "In Python, what is the purpose of the except block without specifying an exception type?"
+explanation = "An except block without specifying an exception type catches all exceptions, which can be useful for handling unexpected errors."
+
+[[questions.choices]]
+text = "It catches all exceptions"
+is_correct = true
+
+[[questions.choices]]
+text = "It is a syntax error"
+
+[[questions.choices]]
+text = "It only catches specific exceptions"
+
+[[questions.choices]]
+text = "It is not allowed"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-e675f0b7"
+text = "Consider the following Python code: try: value = int(\"abc\") except ValueError: result = \"Invalid conversion\" finally: result += \" - Finally block executed\" What will be the value of \"result\" after the execution of this code?"
+explanation = "The finally block is executed regardless of whether an exception occurs or not. It appends \" - Finally block executed\" to the \"result\" string."
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "\"Invalid conversion - Finally block executed\""
+is_correct = true
+
+[[questions.choices]]
+text = "\" - Finally block executed\""
+
+[[questions.choices]]
+text = "Raises an exception"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-52a799eb"
+text = "Which of the following statements is true about the raise statement?"
+explanation = "The raise statement is used to explicitly raise an exception in Python."
+
+[[questions.choices]]
+text = "It is used to terminate the program"
+
+[[questions.choices]]
+text = "It can only raise built-in exceptions"
+
+[[questions.choices]]
+text = "It is used to catch exceptions"
+
+[[questions.choices]]
+text = "It is used to explicitly raise an exception"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-1611f678"
+text = "Consider the following Python code: try: x = int(\"42\") except ValueError: x = \"Invalid conversion\" else: x += 1 finally: x *= 2 What will be the value of \"x\" after the execution of this code?"
+explanation = "The try block successfully converts the string \"42\" to an integer. The else block increments the value of \"x\" by 1, and the finally block multiplies \"x\" by 2."
+
+[[questions.choices]]
+text = "42"
+
+[[questions.choices]]
+text = "\"42\""
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "86"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-3f4b0caa"
+text = "Which of the following statements is true about the try , except , and finally blocks?"
+explanation = "The finally block is optional in exception handling. It can be used for cleanup operations and will be executed whether an exception occurs or not."
+
+[[questions.choices]]
+text = "The except block is mandatory if there is a finally block"
+
+[[questions.choices]]
+text = "The finally block is optional"
+is_correct = true
+
+[[questions.choices]]
+text = "The try block is optional"
+
+[[questions.choices]]
+text = "The except block is optional if there is a finally block"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-8be47b1a"
+text = "What is the purpose of the AssertionError ?"
+explanation = "The AssertionError is raised when an assert statement fails, indicating that a condition specified in the assert statement is False."
+
+[[questions.choices]]
+text = "It is a generic exception raised for all assert statements"
+
+[[questions.choices]]
+text = "It is raised when an assertion fails"
+is_correct = true
+
+[[questions.choices]]
+text = "It is raised when an assert statement is not used"
+
+[[questions.choices]]
+text = "It is raised when a try block encounters an error"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-f4cf7987"
+text = "Which of the following is a built-in exception in Python that is raised when a specified key is not found in a dictionary?"
+explanation = "A KeyError is raised when attempting to access a key in a dictionary that does not exist."
+
+[[questions.choices]]
+text = "KeyError"
+is_correct = true
+
+[[questions.choices]]
+text = "ValueError"
+
+[[questions.choices]]
+text = "NotFoundException"
+
+[[questions.choices]]
+text = "MissingKeyError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-93dea374"
+text = "What does the with statement provide in Python for file handling?"
+explanation = "The with statement is used for file handling in Python and ensures proper resource cleanup by automatically closing the file when the block is exited, even if an exception occurs."
+
+[[questions.choices]]
+text = "It raises exceptions"
+
+[[questions.choices]]
+text = "It terminates the program"
+
+[[questions.choices]]
+text = "It ensures proper resource cleanup"
+is_correct = true
+
+[[questions.choices]]
+text = "It defines custom exception classes"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-9c2b0c1b"
+text = "Consider the following Python code: try: result = 10 / 0 except ZeroDivisionError as e: result = \"Error: \" + str(e) What will be the value of \"result\" after the execution of this code?"
+explanation = "The code attempts to divide by zero, resulting in a ZeroDivisionError. The exception is caught, and \"result\" is assigned the string \"Error: division by zero.\""
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "\"Error: division by zero\""
+is_correct = true
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-28b4f4b8"
+text = "Which of the following is a built-in exception in Python for handling errors related to importing modules that do not exist?"
+explanation = "ModuleNotFoundError is raised when attempting to import a module that does not exist."
+
+[[questions.choices]]
+text = "ImportError"
+
+[[questions.choices]]
+text = "ModuleNotFoundError"
+is_correct = true
+
+[[questions.choices]]
+text = "NoSuchModuleError"
+
+[[questions.choices]]
+text = "ModuleImportError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-36bfd418"
+text = "What is the purpose of the try , except , else , and finally blocks collectively?"
+explanation = "The combination of these blocks provides comprehensive exception handling in Python, allowing for handling exceptions, executing code when no exception occurs, and always executing code."
+
+[[questions.choices]]
+text = "To define custom exception classes"
+
+[[questions.choices]]
+text = "To terminate the program immediately"
+
+[[questions.choices]]
+text = "To handle and catch exceptions, execute code when no exception occurs, and always execute code, respectively"
+is_correct = true
+
+[[questions.choices]]
+text = "To raise exceptions intentionally"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-175a8154"
+text = "What is the purpose of the sys.exc_info() function?"
+explanation = "sys.exc_info() returns a tuple of information about the currently handled exception, including the type, value, and traceback."
+
+[[questions.choices]]
+text = "To define custom exception classes"
+
+[[questions.choices]]
+text = "To terminate the program immediately"
+
+[[questions.choices]]
+text = "To retrieve information about the currently handled exception"
+is_correct = true
+
+[[questions.choices]]
+text = "To raise exceptions intentionally"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-12a712ca"
+text = "Consider the following Python code: try: value = int(\"abc\") except ValueError: result = \"Invalid conversion\" finally: result += \" - Finally block executed\" What will be the value of \"result\" after the execution of this code?"
+explanation = "The finally block is executed regardless of whether an exception occurs or not. It appends \" - Finally block executed\" to the \"result\" string."
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "\"Invalid conversion - Finally block executed\""
+is_correct = true
+
+[[questions.choices]]
+text = "\" - Finally block executed\""
+
+[[questions.choices]]
+text = "Raises an exception"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-7740d1a8"
+text = "In Python, what will happen if an exception is not caught?"
+explanation = "If an exception is not caught, the program will terminate abruptly, and an error message will be displayed."
+
+[[questions.choices]]
+text = "The program will continue executing normally"
+
+[[questions.choices]]
+text = "The program will terminate immediately"
+is_correct = true
+
+[[questions.choices]]
+text = "The program will prompt the user to handle the exception"
+
+[[questions.choices]]
+text = "The program will enter an infinite loop"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-38f2d20f"
+text = "Consider the following Python code: try: x = int(\"42\") except ValueError: x = \"Invalid conversion\" else: x += 1 What will be the value of \"x\" after the execution of this code?"
+explanation = "The try block successfully converts the string \"42\" to an integer. The else block increments the value of \"x\" by 1."
+
+[[questions.choices]]
+text = "42"
+
+[[questions.choices]]
+text = "\"42\""
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "43"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-4e3e6bc9"
+text = "Which of the following statements is true about the raise statement?"
+explanation = "The raise statement is used to explicitly raise an exception in Python."
+
+[[questions.choices]]
+text = "It is used to terminate the program"
+
+[[questions.choices]]
+text = "It can only raise built-in exceptions"
+
+[[questions.choices]]
+text = "It is used to catch exceptions"
+
+[[questions.choices]]
+text = "It is used to explicitly raise an exception"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-e757228a"
+text = "Consider the following Python code: try: x = int(\"42\") except ValueError: x = \"Invalid conversion\" else: x += 1 finally: x *= 2 What will be the value of \"x\" after the execution of this code?"
+explanation = "The try block successfully converts the string \"42\" to an integer. The else block increments the value of \"x\" by 1, and the finally block multiplies \"x\" by 2."
+
+[[questions.choices]]
+text = "42"
+
+[[questions.choices]]
+text = "\"42\""
+
+[[questions.choices]]
+text = "\"Invalid conversion\""
+
+[[questions.choices]]
+text = "86"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-ce8ab315"
+text = "Which of the following statements is true about the try , except , and finally blocks?"
+explanation = "The finally block is optional in exception handling. It can be used for cleanup operations and will be executed whether an exception occurs or not."
+
+[[questions.choices]]
+text = "The except block is mandatory if there is a finally block"
+
+[[questions.choices]]
+text = "The finally block is optional"
+is_correct = true
+
+[[questions.choices]]
+text = "The try block is optional"
+
+[[questions.choices]]
+text = "The except block is optional if there is a finally block"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-43700317"
+text = "What is the purpose of the AssertionError ?"
+explanation = "The AssertionError is raised when an assert statement fails, indicating that a condition specified in the assert statement is False."
+
+[[questions.choices]]
+text = "It is a generic exception raised for all assert statements"
+
+[[questions.choices]]
+text = "It is raised when an assertion fails"
+is_correct = true
+
+[[questions.choices]]
+text = "It is raised when an assert statement is not used"
+
+[[questions.choices]]
+text = "It is raised when a try block encounters an error"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-46199b3b"
+text = "Which of the following is a built-in exception in Python that is raised when a specified key is not found in a dictionary?"
+explanation = "A KeyError is raised when attempting to access a key in a dictionary that does not exist."
+
+[[questions.choices]]
+text = "KeyError"
+is_correct = true
+
+[[questions.choices]]
+text = "ValueError"
+
+[[questions.choices]]
+text = "NotFoundException"
+
+[[questions.choices]]
+text = "MissingKeyError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-1439ec0d"
+text = "Consider the following Python code: try: x = int(\"abc\") except ValueError as e: x = \"Error: \" + str(e) What will be the value of \"x\" after the execution of this code?"
+explanation = "The try block attempts to convert the string \"abc\" to an integer, causing a ValueError . The except block captures the exception and assigns an error message to \"x.\""
+
+[[questions.choices]]
+text = "\"Error: invalid literal for int() with base 10: 'abc'\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"abc\""
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-175a8154"
+text = "What is the purpose of the sys.exc_info() function?"
+explanation = "sys.exc_info() returns a tuple of information about the currently handled exception, including the type, value, and traceback."
+
+[[questions.choices]]
+text = "To define custom exception classes"
+
+[[questions.choices]]
+text = "To terminate the program immediately"
+
+[[questions.choices]]
+text = "To retrieve information about the currently handled exception"
+is_correct = true
+
+[[questions.choices]]
+text = "To raise exceptions intentionally"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-2a15fe8b"
+text = "Consider the following Python code: try: result = 10 / 0 except ZeroDivisionError as e: result = \"Error: \" + str(e) What will be the value of \"result\" after the execution of this code?"
+explanation = "The code attempts to divide by zero, resulting in a ZeroDivisionError. The exception is caught, and \"result\" is assigned the string \"Error: division by zero.\""
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "\"Error: division by zero\""
+is_correct = true
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-fc60b4ec"
+text = "Which of the following is a built-in exception in Python for handling errors related to importing modules that do not exist?"
+explanation = "ModuleNotFoundError is raised when attempting to import a module that does not exist."
+
+[[questions.choices]]
+text = "ImportError"
+
+[[questions.choices]]
+text = "ModuleNotFoundError"
+is_correct = true
+
+[[questions.choices]]
+text = "NoSuchModuleError"
+
+[[questions.choices]]
+text = "ModuleImportError"
+
+[[questions]]
+uid = "mcq:python-programming-exception-handling-b8a9227f"
+text = "What is the purpose of the with statement in Python for file handling?"
+explanation = "The with statement is used for file handling in Python and ensures proper resource cleanup by automatically closing the file when the block is exited, even if an exception occurs."
+
+[[questions.choices]]
+text = "It raises exceptions"
+
+[[questions.choices]]
+text = "It terminates the program"
+
+[[questions.choices]]
+text = "It ensures proper resource cleanup"
+is_correct = true
+
+[[questions.choices]]
+text = "It defines custom exception classes"

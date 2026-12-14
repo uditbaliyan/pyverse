@@ -1,0 +1,186 @@
+uid = "quiz:c-programming-floating-point-issues"
+slug = "c-programming-floating-point-issues"
+subject = "c-programming"
+title = "Floating Point Issues"
+quiz_type = "mcq"
+instructions = "C Programming: 10 multiple-choice questions. Source: https://www.indiabix.com/c-programming/floating-point-issues/"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-703e8bf2"
+text = "What are the different types of real data type in C ?"
+explanation = "The floating point data types are called real data types. Hence float , double , and long double are real data types."
+
+[[questions.choices]]
+text = "float, double"
+
+[[questions.choices]]
+text = "short int, double, long int"
+
+[[questions.choices]]
+text = "float, double, long double"
+is_correct = true
+
+[[questions.choices]]
+text = "double, long int, float"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-dfb7ce88"
+text = "What will you do to treat the constant 3.14 as a long double ?"
+explanation = "Given 3.14 is a double constant. To specify 3.14 as long double , we have to add L to the 3.14. (i.e 3.14L )"
+
+[[questions.choices]]
+text = "use 3.14LD"
+
+[[questions.choices]]
+text = "use 3.14L"
+is_correct = true
+
+[[questions.choices]]
+text = "use 3.14DL"
+
+[[questions.choices]]
+text = "use 3.14LF"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-8b6ca676"
+text = "If the binary eauivalent of 5.375 in normalised form is 0100 0000 1010 1100 0000 0000 0000 0000, what will be the output of the program (on intel machine)? #include<stdio.h> #include<math.h> int main() { float a=5.375; char *p; int i; p = (char*)&a; for(i=0; i<=3; i++) printf(\"%02x\\n\", (unsigned char)p[i]); return 0; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "40 AC 00 00"
+
+[[questions.choices]]
+text = "04 CA 00 00"
+
+[[questions.choices]]
+text = "00 00 AC 40"
+is_correct = true
+
+[[questions.choices]]
+text = "00 00 CA 04"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-9445acb7"
+text = "Which of the following range is a valid long double (Turbo C in 16 bit DOS OS) ?"
+explanation = "The range of long double is 3.4E -4932 to 1.1E +4932"
+
+[[questions.choices]]
+text = "3.4E -4932 to 1.1E +4932"
+is_correct = true
+
+[[questions.choices]]
+text = "3.4E -4932 to 3.4E +4932"
+
+[[questions.choices]]
+text = "1.1E -4932 to 1.1E +4932"
+
+[[questions.choices]]
+text = "1.7E -4932 to 1.7E +4932"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-2c2da782"
+text = "Which statement will you add in the following program to work it correctly? #include<stdio.h> int main() { printf(\"%f\\n\", log(36.0)); return 0; }"
+explanation = "math.h is a header file in the standard library of C programming language designed for basic mathematical operations. Declaration syntax : double log(double);"
+
+[[questions.choices]]
+text = "#include<conio.h>"
+
+[[questions.choices]]
+text = "#include<math.h>"
+is_correct = true
+
+[[questions.choices]]
+text = "#include<stdlib.h>"
+
+[[questions.choices]]
+text = "#include<dos.h>"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-90976241"
+text = "We want to round off x , a float , to an int value, The correct way to do is"
+explanation = "Rounding off a value means replacing it by a nearest value that is approximately equal or smaller or greater to the given number. y = (int)(x + 0.5); here x is any float value. To roundoff, we have to typecast the value of x by using (int) Example : #include <stdio.h> int main () { float x = 3.6; int y = (int)(x + 0.5); printf (\"Result = %d\\n\", y ); return 0; } Output : Result = 4."
+
+[[questions.choices]]
+text = "y = (int)(x + 0.5)"
+is_correct = true
+
+[[questions.choices]]
+text = "y = int(x + 0.5)"
+
+[[questions.choices]]
+text = "y = (int)x + 0.5"
+
+[[questions.choices]]
+text = "y = (int)((int)x + 0.5)"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-f31be696"
+text = "The binary equivalent of 5.375 is"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "101.101110111"
+
+[[questions.choices]]
+text = "101.011"
+is_correct = true
+
+[[questions.choices]]
+text = "101011"
+
+[[questions.choices]]
+text = "None of above"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-5bcb0bdc"
+text = "A float occupies 4 bytes. If the hexadecimal equivalent of these 4 bytes are A, B, C and D, then when this float is stored in memory in which of the following order do these bytes gets stored?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "ABCD"
+
+[[questions.choices]]
+text = "DCBA"
+
+[[questions.choices]]
+text = "0xABCD"
+
+[[questions.choices]]
+text = "Depends on big endian or little endian architecture"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-dc637ed0"
+text = "What will you do to treat the constant 3.14 as a float ?"
+explanation = "Given 3.14 is a double constant. To specify 3.14 as float , we have to add f to the 3.14. (i.e 3.14f )"
+
+[[questions.choices]]
+text = "use float(3.14f)"
+
+[[questions.choices]]
+text = "use 3.14f"
+is_correct = true
+
+[[questions.choices]]
+text = "use f(3.14)"
+
+[[questions.choices]]
+text = "use (f)(3.14)"
+
+[[questions]]
+uid = "mcq:c-programming-floating-point-issues-c7c85bb5"
+text = "Which of the following statement obtains the remainder on dividing 5.5 by 1.3 ?"
+explanation = "fmod(x,y) - Calculates x modulo y, the remainder of x/y. This function is the same as the modulus operator. But fmod() performs floating point divisions. Example : #include <stdio.h> #include <math.h> int main () { printf (\"fmod of 5.5 by 1.3 is %lf\\n\", fmod (5.5, 1.3) ); return 0; } Output : fmod of 5.5 by 1.3 is 0.300000"
+
+[[questions.choices]]
+text = "rem = (5.5 % 1.3)"
+
+[[questions.choices]]
+text = "rem = modf(5.5, 1.3)"
+
+[[questions.choices]]
+text = "rem = fmod(5.5, 1.3)"
+is_correct = true
+
+[[questions.choices]]
+text = "Error: we can't divide"

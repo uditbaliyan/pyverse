@@ -1,0 +1,222 @@
+uid = "quiz:java-programming-objects-and-collections"
+slug = "java-programming-objects-and-collections"
+subject = "java-programming"
+title = "Objects and Collections"
+quiz_type = "mcq"
+instructions = "Java Programming: 12 multiple-choice questions. Source: https://www.indiabix.com/java-programming/objects-and-collections/"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-4f69c6a9"
+text = "Suppose that you would like to create an instance of a new Map that has an iteration order that is the same as the iteration order of an existing instance of a Map . Which concrete implementation of the Map interface should be used for the new instance?"
+explanation = "The iteration order of a Collection is the order in which an iterator moves through the elements of the Collection . The iteration order of a LinkedHashMap is determined by the order in which elements are inserted. When a new LinkedHashMap is created by passing a reference to an existing Collection to the constructor of a LinkedHashMap the Collection.addAll method will ultimately be invoked. The addAll method uses an iterator to the existing Collection to iterate through the elements of the existing Collection and add each to the instance of the new LinkedHashMap . Since the iteration order of the LinkedHashMap is determined by the order of insertion, the iteration order of the new LinkedHashMap must be the same as the interation order of the old Collection ."
+
+[[questions.choices]]
+text = "TreeMap"
+
+[[questions.choices]]
+text = "HashMap"
+
+[[questions.choices]]
+text = "LinkedHashMap"
+is_correct = true
+
+[[questions.choices]]
+text = "The answer depends on the implementation of the existing instance."
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-9b04acfd"
+text = "Which class does not override the equals() and hashCode() methods, inheriting them directly from class Object?"
+explanation = "java.lang.StringBuffer is the only class in the list that uses the default methods provided by class Object ."
+
+[[questions.choices]]
+text = "java.lang.String"
+
+[[questions.choices]]
+text = "java.lang.Double"
+
+[[questions.choices]]
+text = "java.lang.StringBuffer"
+is_correct = true
+
+[[questions.choices]]
+text = "java.lang.Character"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-d714b18a"
+text = "Which collection class allows you to grow or shrink its size and provides indexed access to its elements, but whose methods are not synchronized?"
+explanation = "All of the collection classes allow you to grow or shrink the size of your collection. ArrayList provides an index to its elements. The newer collection classes tend not to have synchronized methods. Vector is an older implementation of ArrayList functionality and has synchronized methods; it is slower than ArrayList ."
+
+[[questions.choices]]
+text = "java.util.HashSet"
+
+[[questions.choices]]
+text = "java.util.LinkedHashSet"
+
+[[questions.choices]]
+text = "java.util.List"
+
+[[questions.choices]]
+text = "java.util.ArrayList"
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-57b55665"
+text = "You need to store elements in a collection that guarantees that no duplicates are stored and all elements can be accessed in natural order. Which interface provides that capability?"
+explanation = "Option B is correct. A set is a collection that contains no duplicate elements. The iterator returns the elements in no particular order (unless this set is an instance of some class that provides a guarantee). A map cannot contain duplicate keys but it may contain duplicate values. List and Collection allow duplicate elements. Option A is wrong. A map is an object that maps keys to values. A map cannot contain duplicate keys; each key can map to at most one value. The Map interface provides three collection views, which allow a map's contents to be viewed as a set of keys, collection of values, or set of key-value mappings. The order of a map is defined as the order in which the iterators on the map's collection views return their elements. Some map implementations, like the TreeMap class, make specific guarantees as to their order (ascending key order); others, like the HashMap class, do not (does not guarantee that the order will remain constant over time). Option C is wrong. A list is an ordered collection (also known as a sequence). The user of this interface has precise control over where in the list each element is inserted. The user can access elements by their integer index (position in the list), and search for elements in the list. Unlike sets, lists typically allow duplicate elements. Option D is wrong. A collection is also known as a sequence. The user of this interface has precise control over where in the list each element is inserted. The user can access elements by their integer index (position in the list), and search for elements in the list. Unlike sets, lists typically allow duplicate elements."
+
+[[questions.choices]]
+text = "java.util.Map"
+
+[[questions.choices]]
+text = "java.util.Set"
+is_correct = true
+
+[[questions.choices]]
+text = "java.util.List"
+
+[[questions.choices]]
+text = "java.util.Collection"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-d9454f1a"
+text = "Which interface does java.util.Hashtable implement?"
+explanation = "Hash table based implementation of the Map interface."
+
+[[questions.choices]]
+text = "Java.util.Map"
+is_correct = true
+
+[[questions.choices]]
+text = "Java.util.List"
+
+[[questions.choices]]
+text = "Java.util.HashTable"
+
+[[questions.choices]]
+text = "Java.util.Collection"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-0dda34cc"
+text = "Which interface provides the capability to store objects using a key-value pair?"
+explanation = "An object that maps keys to values. A map cannot contain duplicate keys; each key can map to at most one value."
+
+[[questions.choices]]
+text = "Java.util.Map"
+is_correct = true
+
+[[questions.choices]]
+text = "Java.util.Set"
+
+[[questions.choices]]
+text = "Java.util.List"
+
+[[questions.choices]]
+text = "Java.util.Collection"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-5354d647"
+text = "Which collection class allows you to associate its elements with key values, and allows you to retrieve objects in FIFO (first-in, first-out) sequence?"
+explanation = "LinkedHashMap is the collection class used for caching purposes. FIFO is another way to indicate caching behavior. To retrieve LinkedHashMap elements in cached order, use the values() method and iterate over the resultant collection."
+
+[[questions.choices]]
+text = "java.util.ArrayList"
+
+[[questions.choices]]
+text = "java.util.LinkedHashMap"
+is_correct = true
+
+[[questions.choices]]
+text = "java.util.HashMap"
+
+[[questions.choices]]
+text = "java.util.TreeMap"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-e726acb7"
+text = "Which collection class allows you to access its elements by associating a key with an element's value, and provides synchronization?"
+explanation = "Hashtable is the only class listed that provides synchronized methods. If you need synchronization great; otherwise, use HashMap , it's faster."
+
+[[questions.choices]]
+text = "java.util.SortedMap"
+
+[[questions.choices]]
+text = "java.util.TreeMap"
+
+[[questions.choices]]
+text = "java.util.TreeSet"
+
+[[questions.choices]]
+text = "java.util.Hashtable"
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-ca615e8c"
+text = "Which is valid declaration of a float?"
+explanation = "Option A is valid declaration of float. Option B is incorrect because any literal number with a decimal point u declare the computer will implicitly cast to double unless you include \"F or f\" Option C is incorrect because it is a String . Option D is incorrect because \"d\" tells the computer it is a double so therefore you are trying to put a double value into a float variable i.e there might be a loss of precision."
+
+[[questions.choices]]
+text = "float f = 1F;"
+is_correct = true
+
+[[questions.choices]]
+text = "float f = 1.0;"
+
+[[questions.choices]]
+text = "float f = \"1\";"
+
+[[questions.choices]]
+text = "float f = 1.0d;"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-37a8f276"
+text = "/* Missing Statement ? */ public class foo { public static void main(String[]args)throws Exception { java.io.PrintWriter out = new java.io.PrintWriter(); new java.io.OutputStreamWriter(System.out,true); out.println(\"Hello\"); } } What line of code should replace the missing statement to make this program compile?"
+explanation = "The usual method for using/importing the java packages/classes is by using an import statement at the top of your code. However it is possible to explicitly import the specific class that you want to use as you use it which is shown in the code above. The disadvantage of this however is that every time you create a new object you will have to use the class path in the case \" java.io \" then the class name in the long run leading to a lot more typing."
+
+[[questions.choices]]
+text = "No statement required."
+is_correct = true
+
+[[questions.choices]]
+text = "import java.io.*;"
+
+[[questions.choices]]
+text = "include java.io.*;"
+
+[[questions.choices]]
+text = "import java.io.PrintWriter;"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-c82cefee"
+text = "What is the numerical range of char?"
+explanation = "The char type is integral but unsigned. The range of a variable of type char is from 0 to 2 16 -1 or 0 to 65535 . Java characters are Unicode, which is a 16-bit encoding capable of representing a wide range of international characters. If the most significant nine bits of a char are 0 , then the encoding is the same as seven-bit ASCII."
+
+[[questions.choices]]
+text = "0 to 32767"
+
+[[questions.choices]]
+text = "0 to 65535"
+is_correct = true
+
+[[questions.choices]]
+text = "-256 to 255"
+
+[[questions.choices]]
+text = "-32768 to 32767"
+
+[[questions]]
+uid = "mcq:java-programming-objects-and-collections-a47dae1a"
+text = "Which of the following are Java reserved words? run import default implement"
+explanation = "(2) - This is a Java keyword (3) - This is a Java keyword (1) - Is incorrect because although it is a method of Thread / Runnable it is not a keyword (4) - This is not a Java keyword the keyword is implements"
+
+[[questions.choices]]
+text = "1 and 2"
+
+[[questions.choices]]
+text = "2 and 3"
+is_correct = true
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions.choices]]
+text = "2 and 4"

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlparse
 
 from django.contrib.staticfiles import finders
 from django.http import Http404
@@ -11,8 +12,10 @@ from django.shortcuts import render
 
 from pyverse.catalog.views import _breadcrumbs
 from pyverse.playground import hashcodec
+from pyverse.playground.libraries import EMBEDDED_TOOLS
 from pyverse.playground.libraries import PYODIDE_CDN_URL
 from pyverse.playground.libraries import get_library
+from pyverse.playground.libraries import get_tool
 from pyverse.playground.libraries import load_libraries
 
 PYODIDE_DIR = "vendor/pyodide/0.27.7/"
@@ -44,17 +47,94 @@ def size_label(size: int | None) -> str:
     return f"{round(size / 1_000_000)} MB"
 
 
+def hub(request):
+    """``/playground/``: one card per library, then one per embedded tool."""
+    runtime = size_label(runtime_bytes())
+    cards = []
+    # Plain Python first (the others build on it), then the rest by title.
+    libraries = sorted(
+        load_libraries(),
+        key=lambda x: (x.slug != "python", x.title.lower()),
+    )
+    for library in libraries:
+        meta = f"{len(library.examples)} examples"
+        if library.needs_cdn:
+            meta += " · loads Python from a CDN"
+        elif runtime:
+            meta += f" · first run downloads {runtime}"
+        cards.append(
+            {
+                "title": library.title,
+                "description": library.description,
+                "path": library.path,
+                "kind": "Editor",
+                "meta": meta,
+                "cta": f"Open {library.title}",
+            },
+        )
+    cards.extend(
+        {
+            "title": tool.title,
+            "description": tool.description,
+            "path": tool.path,
+            "kind": tool.kind,
+            "meta": f"Runs in your browser · embedded from {urlparse(tool.src).netloc}",
+            "cta": f"Open {tool.title}",
+        }
+        for tool in EMBEDDED_TOOLS
+    )
+    full = [("Home", "/"), ("Playground", "/playground/")]
+    ctx = {
+        "cards": cards,
+        "seo_title": "Python Playground: Python, NumPy, pandas and Jupyter online",
+        "seo_description": (
+            "Free in-browser playgrounds for Python, NumPy and pandas, plus a full "
+            "JupyterLab notebook. Nothing to install, nothing graded, nothing saved."
+        ),
+        "trail": full[:-1],
+        "current": "Playground",
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "playground/hub.html", ctx)
+
+
+def library_or_tool(request, slug):
+    """An embedded tool's page, else the library editor (404 for neither)."""
+    tool = get_tool(slug)
+    if tool is not None:
+        return tool_page(request, tool)
+    return library_page(request, slug)
+
+
+def tool_page(request, tool):
+    full = [("Home", "/"), ("Playground", "/playground/"), (tool.title, tool.path)]
+    ctx = {
+        "tool": tool,
+        "seo_title": f"{tool.title}: run it in your browser",
+        "seo_description": tool.description,
+        "trail": full[:-1],
+        "current": tool.title,
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "playground/embed.html", ctx)
+
+
 def library_page(request, slug):
     library = get_library(slug)
     if library is None:
         raise Http404
-    full = [("Home", "/"), (f"{library.title} Playground", library.path)]
+    full = [
+        ("Home", "/"),
+        ("Playground", "/playground/"),
+        (f"{library.title} Playground", library.path),
+    ]
     ctx = {
         "library": library,
         "size_label": "" if library.needs_cdn else size_label(runtime_bytes()),
         "needs_cdn": library.needs_cdn,
         "pyodide_cdn_url": PYODIDE_CDN_URL,
         "libraries": load_libraries(),
+        "tools": EMBEDDED_TOOLS,
         "hash_max": hashcodec.MAX_ENCODED_CHARS,
         "runtime_payload": {
             "packages": list(library.packages),

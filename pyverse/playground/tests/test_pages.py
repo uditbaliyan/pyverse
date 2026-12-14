@@ -67,9 +67,11 @@ def test_sitemap_lists_the_page():
 
     sitemap = SITEMAPS["playground"]()
     assert [sitemap.location(item) for item in sitemap.items()] == [
+        "/playground/",
         "/playground/numpy/",
         "/playground/pandas/",
         "/playground/python/",
+        "/playground/jupyterlite/",
     ]
 
 

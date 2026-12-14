@@ -1,0 +1,114 @@
+uid = "quiz:c-programming-expressions"
+slug = "c-programming-expressions"
+subject = "c-programming"
+title = "Expressions"
+quiz_type = "mcq"
+instructions = "C Programming: 6 multiple-choice questions. Source: https://www.indiabix.com/c-programming/expressions/"
+
+[[questions]]
+uid = "mcq:c-programming-expressions-11f3c1c9"
+text = "Which of the following is the correct order of evaluation for the below expression? z = x + y * z / 4 % 2 - 1"
+explanation = "C uses left associativity for evaluating expressions to break a tie between two operators having same precedence."
+
+[[questions.choices]]
+text = "* / % + - ="
+is_correct = true
+
+[[questions.choices]]
+text = "= * / % + -"
+
+[[questions.choices]]
+text = "/ * % - + ="
+
+[[questions.choices]]
+text = "* % / - + ="
+
+[[questions]]
+uid = "mcq:c-programming-expressions-f405e656"
+text = "Which of the following correctly shows the hierarchy of arithmetic operations in C?"
+explanation = "Simply called as BODMAS (Bracket of Division, Multiplication, Addition and Subtraction). How Do I Remember ? BODMAS ! B - Brackets first O - Orders (ie Powers and Square Roots, etc.) DM - Division and Multiplication (left-to-right) AS - Addition and Subtraction (left-to-right)"
+
+[[questions.choices]]
+text = "/ + * -"
+
+[[questions.choices]]
+text = "* - / +"
+
+[[questions.choices]]
+text = "+ - / *"
+
+[[questions.choices]]
+text = "/ * + -"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-expressions-b61d6441"
+text = "Which of the following is the correct usage of conditional operators used in C?"
+explanation = "Option A: assignment statements are always return in paranthesis in the case of conditional operator. It should be a>b? (c=30):(c=40); Option B: it is syntatically wrong. Option D: syntatically wrong, it should be return(a>b ? a:b); Option C: it uses nested conditional operator, this is logic for finding greatest number out of three numbers."
+
+[[questions.choices]]
+text = "a>b ? c=30 : c=40;"
+
+[[questions.choices]]
+text = "a>b ? c=30;"
+
+[[questions.choices]]
+text = "max = a>b ? a>c?a:c:b>c?b:c"
+is_correct = true
+
+[[questions.choices]]
+text = "return (a>b)?(a:b)"
+
+[[questions]]
+uid = "mcq:c-programming-expressions-86d8a8c3"
+text = "Which of the following is the correct order if calling functions in the below code? a = f1(23, 14) * f2(12/4) + f3();"
+explanation = "Here, Multiplication will happen before the addition, but in which order the functions would be called is undefined. In an arithmetic expression the parenthesis tell the compiler which operands go with which operators but do not force the compiler to evaluate everything within the parenthesis first."
+
+[[questions.choices]]
+text = "f1, f2, f3"
+
+[[questions.choices]]
+text = "f3, f2, f1"
+
+[[questions.choices]]
+text = "Order may vary from compiler to compiler"
+is_correct = true
+
+[[questions.choices]]
+text = "None of above"
+
+[[questions]]
+uid = "mcq:c-programming-expressions-8aa504a5"
+text = "Which of the following are unary operators in C? 1. ! 2. sizeof 3. ~ 4. &&"
+explanation = "An operation with only one operand is called unary operation. Unary operators : ! Logical NOT operator. ~ bitwise NOT operator. sizeof Size-of operator. && Logical AND is a logical operator. Therefore, 1, 2, 3 are unary operators."
+
+[[questions.choices]]
+text = "1, 2"
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 4"
+
+[[questions.choices]]
+text = "1, 2, 3"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-expressions-5814b1ff"
+text = "In which order do the following gets evaluated 1. Relational 2. Arithmetic 3. Logical 4. Assignment"
+explanation = "2. Arithmetic operators: *, /, %, +, - 1. Relational operators: >, <, >=, <=, ==, != 3. Logical operators : !, &&, || 4. Assignment operators: ="
+
+[[questions.choices]]
+text = "2134"
+is_correct = true
+
+[[questions.choices]]
+text = "1234"
+
+[[questions.choices]]
+text = "4321"
+
+[[questions.choices]]
+text = "3214"

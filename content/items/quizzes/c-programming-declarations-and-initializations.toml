@@ -1,0 +1,204 @@
+uid = "quiz:c-programming-declarations-and-initializations"
+slug = "c-programming-declarations-and-initializations"
+subject = "c-programming"
+title = "Declarations and Initializations"
+quiz_type = "mcq"
+instructions = "C Programming: 11 multiple-choice questions. Source: https://www.indiabix.com/c-programming/declarations-and-initializations/"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-6b342c13"
+text = "Which of the following statements should be used to obtain a remainder after dividing 3.14 by 2.1 ?"
+explanation = "fmod(x,y) - Calculates x modulo y, the remainder of x/y. This function is the same as the modulus operator. But fmod() performs floating point divisions. Example : #include <stdio.h> #include <math.h> int main () { printf (\"fmod of 3.14/2.1 is %lf\\n\", fmod (3.14,2.1) ); return 0; } Output : fmod of 3.14/2.1 is 1.040000"
+
+[[questions.choices]]
+text = "rem = 3.14 % 2.1;"
+
+[[questions.choices]]
+text = "rem = modf(3.14, 2.1);"
+
+[[questions.choices]]
+text = "rem = fmod(3.14, 2.1);"
+is_correct = true
+
+[[questions.choices]]
+text = "Remainder cannot be obtain in floating point division."
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-3accb434"
+text = "What are the types of linkages?"
+explanation = "External Linkage-> means global, non-static variables and functions. Internal Linkage-> means static variables and functions with file scope. None Linkage-> means Local variables."
+
+[[questions.choices]]
+text = "Internal and External"
+
+[[questions.choices]]
+text = "External, Internal and None"
+is_correct = true
+
+[[questions.choices]]
+text = "External and None"
+
+[[questions.choices]]
+text = "Internal"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-199e65e1"
+text = "Which of the following special symbol allowed in a variable name?"
+explanation = "Variable names in C are made up of letters (upper and lower case) and digits. The underscore character (\"_\") is also permitted. Names must not begin with a digit. Examples of valid (but not very descriptive) C variable names: => foo => Bar => BAZ => foo_bar => _foo42 => _ => QuUx"
+
+[[questions.choices]]
+text = "* (asterisk)"
+
+[[questions.choices]]
+text = "| (pipeline)"
+
+[[questions.choices]]
+text = "- (hyphen)"
+
+[[questions.choices]]
+text = "_ (underscore)"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-0bbf0014"
+text = "Is there any difference between following declarations? 1 : extern int fun(); 2 : int fun();"
+explanation = "extern int fun(); declaration in C is to indicate the existence of a global function and it is defined externally to the current module or in another file. int fun(); declaration in C is to indicate the existence of a function inside the current module or in the same file."
+
+[[questions.choices]]
+text = "Both are identical"
+
+[[questions.choices]]
+text = "No difference, except extern int fun(); is probably in another file"
+is_correct = true
+
+[[questions.choices]]
+text = "int fun(); is overrided with extern int fun();"
+
+[[questions.choices]]
+text = "None of these"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-6316aba1"
+text = "How would you round off a value from 1.66 to 2.0?"
+explanation = "/* Example for ceil() and floor() functions: */ #include<stdio.h> #include<math.h> int main() { printf(\"\\n Result : %f\" , ceil(1.44) ); printf(\"\\n Result : %f\" , ceil(1.66) ); printf(\"\\n Result : %f\" , floor(1.44) ); printf(\"\\n Result : %f\" , floor(1.66) ); return 0; } // Output: // Result : 2.000000 // Result : 2.000000 // Result : 1.000000 // Result : 1.000000"
+
+[[questions.choices]]
+text = "ceil(1.66)"
+is_correct = true
+
+[[questions.choices]]
+text = "floor(1.66)"
+
+[[questions.choices]]
+text = "roundup(1.66)"
+
+[[questions.choices]]
+text = "roundto(1.66)"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-a3e84d26"
+text = "By default a real number is treated as a"
+explanation = "In computing, 'real number' often refers to non-complex floating-point numbers. It include both rational numbers, such as 42 and 3/4, and irrational numbers such as pi = 3.14159265... When the accuracy of the floating point number is insufficient, we can use the double to define the number. The double is same as float but with longer precision and takes double space (8 bytes) than float . To extend the precision further we can use long double which occupies 10 bytes of memory space."
+
+[[questions.choices]]
+text = "float"
+
+[[questions.choices]]
+text = "double"
+is_correct = true
+
+[[questions.choices]]
+text = "long double"
+
+[[questions.choices]]
+text = "far double"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-4d75fb25"
+text = "Which of the following is not user defined data type? 1 : struct book { char name[10]; float price; int pages; }; 2 : long int l = 2.35; 3 : enum day {Sun, Mon, Tue, Wed};"
+explanation = "C data types classification are Primary data types int char float double void Secondary data types (or) User-defined data type Array Pointer Structure Union Enum So, clearly long int l = 2.35; is not User-defined data type. (i.e. long int l = 2.35; is the answer.)"
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "2"
+is_correct = true
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "Both 1 and 2"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-81cb7f55"
+text = "Is the following statement a declaration or definition? extern int i;"
+explanation = "Declaring is the way a programmer tells the compiler to expect a particular type, be it a variable, class/struct/union type, a function type (prototype) or a particular object instance. (ie. extern int i ) Declaration never reserves any space for the variable or instance in the program's memory; it simply a \"hint\" to the compiler that a use of the variable or instance is expected in the program. This hinting is technically called \"forward reference\"."
+
+[[questions.choices]]
+text = "Declaration"
+is_correct = true
+
+[[questions.choices]]
+text = "Definition"
+
+[[questions.choices]]
+text = "Function"
+
+[[questions.choices]]
+text = "Error"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-a0e396d0"
+text = "Identify which of the following are declarations 1 : extern int x; 2 : float square ( float x ) { ... } 3 : double pow(double, double);"
+explanation = "extern int x; - is an external variable declaration. double pow(double, double); - is a function prototype declaration. Therefore, 1 and 3 are declarations. 2 is definition."
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "2"
+
+[[questions.choices]]
+text = "1 and 3"
+is_correct = true
+
+[[questions.choices]]
+text = "3"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-f1ee31a5"
+text = "In the following program where is the variable a getting defined and where it is getting declared? #include<stdio.h> int main() { extern int a; printf(\"%d\\n\", a); return 0; } int a=20;"
+explanation = "- During declaration we tell the datatype of the Variable. - During definition the value is initialized."
+
+[[questions.choices]]
+text = "extern int a is declaration, int a = 20 is the definition"
+is_correct = true
+
+[[questions.choices]]
+text = "int a = 20 is declaration, extern int a is the definition"
+
+[[questions.choices]]
+text = "int a = 20 is definition, a is not defined"
+
+[[questions.choices]]
+text = "a is declared, a is not defined"
+
+[[questions]]
+uid = "mcq:c-programming-declarations-and-initializations-3c678b22"
+text = "When we mention the prototype of a function?"
+explanation = "A function prototype in C or C++ is a declaration of a function that omits the function body but does specify the function's name, argument types and return type. While a function definition specifies what a function does, a function prototype can be thought of as specifying its interface."
+
+[[questions.choices]]
+text = "Defining"
+
+[[questions.choices]]
+text = "Declaring"
+is_correct = true
+
+[[questions.choices]]
+text = "Prototyping"
+
+[[questions.choices]]
+text = "Calling"

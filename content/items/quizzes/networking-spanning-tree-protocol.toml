@@ -1,0 +1,294 @@
+uid = "quiz:networking-spanning-tree-protocol"
+slug = "networking-spanning-tree-protocol"
+subject = "networking"
+title = "Spanning Tree Protocol"
+quiz_type = "mcq"
+instructions = "Networking: 16 multiple-choice questions. Source: https://www.indiabix.com/networking/spanning-tree-protocol/"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-a41ed0d6"
+text = "What is the purpose of Spanning Tree Protocol in a switched LAN?"
+explanation = "The Spanning Tree Protocol (STP) was designed to stop layer 2 loops. All Cisco switches have the STP on by default."
+
+[[questions.choices]]
+text = "To provide a mechanism for network monitoring in switched environments"
+
+[[questions.choices]]
+text = "To prevent routing loops in networks with redundant paths"
+
+[[questions.choices]]
+text = "To prevent switching loops in networks with redundant switched paths"
+is_correct = true
+
+[[questions.choices]]
+text = "To manage the VLAN database across multiple switches"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-f6cec5e8"
+text = "Which statement describes a spanning-tree network that has converged?"
+explanation = "Convergence occurs when all ports on bridges and switches have transitioned to either the forwarding or blocking states. No data is forwarded until convergence is complete. Before data can be forwarded again, all devices must be updated."
+
+[[questions.choices]]
+text = "All switch and bridge ports are in the forwarding state."
+
+[[questions.choices]]
+text = "All switch and bridge ports are assigned as either root or designated ports."
+
+[[questions.choices]]
+text = "All switch and bridge ports are in either the forwarding or blocking state."
+is_correct = true
+
+[[questions.choices]]
+text = "All switch and bridge ports are either blocking or looping."
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-38bcee4c"
+text = "What does a switch do when a frame is received on an interface and the destination hardware address is unknown or not in the filter table?"
+explanation = "Switches flood all frames that have an unknown destination address. If a device answers the frame, the switch will update the MAC address table to reflect the location of the device."
+
+[[questions.choices]]
+text = "Forwards the switch to the first available link"
+
+[[questions.choices]]
+text = "Drops the frame"
+
+[[questions.choices]]
+text = "Floods the network with the frame looking for the device"
+is_correct = true
+
+[[questions.choices]]
+text = "Sends back a message to the originating station asking for a name resolution"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-eb69377a"
+text = "In which circumstance are multiple copies of the same unicast frame likely to be transmitted in a switched LAN?"
+explanation = "If the Spanning Tree Protocol is not running on your switches and you connect them together with redundant links, you will have broadcast storms and multiple frame copies."
+
+[[questions.choices]]
+text = "During high-traffic periods"
+
+[[questions.choices]]
+text = "After broken links are reestablished"
+
+[[questions.choices]]
+text = "When upper-layer protocols require high reliability"
+
+[[questions.choices]]
+text = "In an improperly implemented redundant topology"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-9e3f04e4"
+text = "If you want to disable STP on a port connected to a server, which command would you use?"
+explanation = "If you have a server or other devices connected into your switch that you're totally sure won't create a switching loop if STP is disabled, you can use something called portfast on these ports. Using it means the port won't spend the usual 50 seconds to come up while STP is converging."
+
+[[questions.choices]]
+text = "disable spanning-tree"
+
+[[questions.choices]]
+text = "spanning-tree off"
+
+[[questions.choices]]
+text = "spanning-tree security"
+
+[[questions.choices]]
+text = "spanning-tree portfast"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-5aa2a5e2"
+text = "Which of the following statement is true?"
+explanation = "Switches break up collision domains, and routers break up broadcast domains."
+
+[[questions.choices]]
+text = "A switch creates a single collision domain and a single broadcast domain. A router creates a single collision domain."
+
+[[questions.choices]]
+text = "A switch creates separate collision domains but one broadcast domain. A router provides a separate broadcast domain."
+is_correct = true
+
+[[questions.choices]]
+text = "A switch creates a single collision domain and separate broadcast domains. A router provides a separate broadcast domain as well."
+
+[[questions.choices]]
+text = "A switch creates separate collision domains and separate broadcast domains. A router provides separate collision domains."
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-c326f4e7"
+text = "You have two switches connected together with two crossover cables for redundancy, and STP is disabled. Which of the following will happen between the switches?"
+explanation = "If spanning tree is disabled on a switch and you have redundant links to another switch, broadcast storms will occur, among other possible problems."
+
+[[questions.choices]]
+text = "The routing tables on the switches will not update."
+
+[[questions.choices]]
+text = "The MAC forward/filter table will not update on the switch."
+
+[[questions.choices]]
+text = "Broadcast storms will occur on the switched network."
+is_correct = true
+
+[[questions.choices]]
+text = "The switches will automatically load-balance between the two links."
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-8d1cef78"
+text = "Layer 2 switching provides which of the following? Hardware-based bridging (ASIC) Wire speed Low latency Low cost"
+explanation = "Switches, unlike bridges, are hardware based. Cisco says its switches are wire speed and provide low latency, and I guess they are low cost compared to their prices in the 1990s."
+
+[[questions.choices]]
+text = "1 and 3"
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "1, 2 and 4"
+
+[[questions.choices]]
+text = "All of the above"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-890c70e6"
+text = "Your switch has a port status LED that is alternating between green and amber. What could this indicate?"
+explanation = "When you connect to a switch port, at first the link lights are orange/amber, and then they turn green, indicating normal operation. If the link light is blinking, you have a problem."
+
+[[questions.choices]]
+text = "The port is experiencing errors."
+is_correct = true
+
+[[questions.choices]]
+text = "The port is shut down."
+
+[[questions.choices]]
+text = "The port is in STP blocking mode."
+
+[[questions.choices]]
+text = "Nothing; this is normal."
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-2909338d"
+text = "You want to run the new 802.1w on your switches. Which of the following would enable this protocol?"
+explanation = "802.1w is the also called Rapid Spanning Tree Protocol. It is not enabled by default on Cisco switches, but it is a better STP to run since it has all the fixes that the Cisco extensions provide with 802.1d."
+
+[[questions.choices]]
+text = "Switch(config)# spanning-tree mode rapid-pvst"
+is_correct = true
+
+[[questions.choices]]
+text = "Switch# spanning-tree mode rapid-pvst"
+
+[[questions.choices]]
+text = "Switch(config)# spanning-tree mode 802.1w"
+
+[[questions.choices]]
+text = "Switch# spanning-tree mode 802.1w"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-528ab1db"
+text = "Which of the following is a layer 2 protocol used to maintain a loop-free network?"
+explanation = "The Spanning Tree Protocol is used to stop switching loops in a switched network with redundant paths."
+
+[[questions.choices]]
+text = "VTP"
+
+[[questions.choices]]
+text = "STP"
+is_correct = true
+
+[[questions.choices]]
+text = "RIP"
+
+[[questions.choices]]
+text = "CDP"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-7cb9f027"
+text = "You need to allow one host to be permitted to attach dynamically to each switch interface. Which two commands must you configure on your catalyst switch to meet this policy? Switch(config-if)# ip access-group 10 Switch(config-if)# switchport port-security maximum 1 Switch(config)# access-list 10 permit ip host 1 Switch(config-if)# switchport port-security violation shutdown Switch(config)# mac-address-table secure"
+explanation = "The switchport port-security is an important command, and it's super easy with the CNA; however, from the CLI, you can set the maximum number of MAC addresses allowed into the port, and then set the penalty if this maximum has been passed."
+
+[[questions.choices]]
+text = "1 and 3"
+
+[[questions.choices]]
+text = "2 and 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3 and 5"
+
+[[questions.choices]]
+text = "4 and 5"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-af8a59c6"
+text = "What command will display the forward/filter table?"
+explanation = "The command show mac address-table displays the forward/filter table on the switch."
+
+[[questions.choices]]
+text = "show mac filter"
+
+[[questions.choices]]
+text = "show run"
+
+[[questions.choices]]
+text = "show mac address-table"
+is_correct = true
+
+[[questions.choices]]
+text = "show mac filter-table"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-9d5256f2"
+text = "If a switch receives a frame and the source MAC address is not in the MAC address table but the destination address is, what will the switch do with the frame?"
+explanation = "Since the source MAC address is not in the MAC address table, the switch will add the source address and the port it is connected to into the MAC address table and then forward the frame to the outgoing port."
+
+[[questions.choices]]
+text = "Discard it and send an error message back to the originating host"
+
+[[questions.choices]]
+text = "Flood the network with the frame"
+
+[[questions.choices]]
+text = "Add the source address and port to the MAC address table and forward the frame out the destination port"
+is_correct = true
+
+[[questions.choices]]
+text = "Add the destination to the MAC address table and then forward the frame"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-6c940c51"
+text = "What is the result of segmenting a network with a bridge (switch)? It increases the number of collision domains. It decreases the number of collision domains. It increases the number of broadcast domains. It decreases the number of broadcast domains. It makes smaller collision domains. It makes larger collision domains."
+explanation = "Bridges break up collision domains, which would increase the number of collision domains in a network and also make smaller collision domains."
+
+[[questions.choices]]
+text = "1 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3 and 5"
+
+[[questions.choices]]
+text = "3, 4 and 6"
+
+[[questions.choices]]
+text = "1, 3 and 6"
+
+[[questions]]
+uid = "mcq:networking-spanning-tree-protocol-ad630a47"
+text = "What are the distinct functions of layer 2 switching that increase available bandwidth on the network? Address learning Routing Forwarding and filtering Creating network loops Loop avoidance IP addressing"
+explanation = "Layer 2 features include address learning, forwarding and filtering of the network, and loop avoidance."
+
+[[questions.choices]]
+text = "1, 3 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 4 and 6"
+
+[[questions.choices]]
+text = "2 and 6"
+
+[[questions.choices]]
+text = "3 and 5"

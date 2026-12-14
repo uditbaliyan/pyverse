@@ -1,0 +1,78 @@
+uid = "quiz:c-programming-memory-allocation"
+slug = "c-programming-memory-allocation"
+subject = "c-programming"
+title = "Memory Allocation"
+quiz_type = "mcq"
+instructions = "C Programming: 4 multiple-choice questions. Source: https://www.indiabix.com/c-programming/memory-allocation/"
+
+[[questions]]
+uid = "mcq:c-programming-memory-allocation-d3ae0854"
+text = "Which header file should be included to use functions like malloc() and calloc() ?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "memory.h"
+
+[[questions.choices]]
+text = "stdlib.h"
+is_correct = true
+
+[[questions.choices]]
+text = "string.h"
+
+[[questions.choices]]
+text = "dos.h"
+
+[[questions]]
+uid = "mcq:c-programming-memory-allocation-5c04223c"
+text = "What function should be used to free the memory allocated by calloc() ?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "dealloc();"
+
+[[questions.choices]]
+text = "malloc(variable_name, 0)"
+
+[[questions.choices]]
+text = "free();"
+is_correct = true
+
+[[questions.choices]]
+text = "memalloc(variable_name, 0)"
+
+[[questions]]
+uid = "mcq:c-programming-memory-allocation-1b03c919"
+text = "How will you free the memory allocated by the following program? #include<stdio.h> #include<stdlib.h> #define MAXROW 3 #define MAXCOL 4 int main() { int **p, i, j; p = (int **) malloc(MAXROW * sizeof(int*)); return 0; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "memfree(int p);"
+
+[[questions.choices]]
+text = "dealloc(p);"
+
+[[questions.choices]]
+text = "malloc(p, 0);"
+
+[[questions.choices]]
+text = "free(p);"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-memory-allocation-588299ae"
+text = "Specify the 2 library functions to dynamically allocate memory?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "malloc() and memalloc()"
+
+[[questions.choices]]
+text = "alloc() and memalloc()"
+
+[[questions.choices]]
+text = "malloc() and calloc()"
+is_correct = true
+
+[[questions.choices]]
+text = "memalloc() and faralloc()"

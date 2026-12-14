@@ -1,0 +1,312 @@
+uid = "quiz:c-sharp-programming-constructors"
+slug = "c-sharp-programming-constructors"
+subject = "c-sharp-programming"
+title = "Constructors"
+quiz_type = "mcq"
+instructions = "C# Programming: 18 multiple-choice questions. Source: https://www.indiabix.com/c-sharp-programming/constructors/"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-1b605251"
+text = "Which of the following statements is correct?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "A constructor can be used to set default values and limit instantiation."
+is_correct = true
+
+[[questions.choices]]
+text = "C# provides a copy constructor."
+
+[[questions.choices]]
+text = "Destructors are used with classes as well as structures."
+
+[[questions.choices]]
+text = "A class can have more than one destructor."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-c79b1170"
+text = "Which of the following statements is correct about the C#.NET code snippet given below? namespace IndiabixConsoleApplication { class Sample { public int func() { return 1; } public Single func() { return 2.4f ; } } class Program { static void Main(string[ ] args) { Sample s1 = new Sample(); int i; i = s1.func(); Single j; j = s1.func(); } } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "func() is a valid overloaded function."
+
+[[questions.choices]]
+text = "Overloading works only in case of subroutines and not in case of functions."
+
+[[questions.choices]]
+text = "func() cannot be considered overloaded because: return value cannot be used to distinguish between two overloaded functions."
+is_correct = true
+
+[[questions.choices]]
+text = "The call to i = s1.func() will assign 1 to i ."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-3d1a9f29"
+text = "Which of the following ways to create an object of the Sample class given below will work correctly? class Sample { int i; Single j; double k; public Sample (int ii, Single jj, double kk) { i = ii; j = jj; k = kk; } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Sample s1 = new Sample();"
+
+[[questions.choices]]
+text = "Sample s1 = new Sample(10);"
+
+[[questions.choices]]
+text = "Sample s2 = new Sample(10, 1.2f);"
+
+[[questions.choices]]
+text = "Sample s3 = new Sample(10, 1.2f, 2.4);"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-f3d01674"
+text = "Which of the following statements are correct about static functions? Static functions can access only static data. Static functions cannot call instance functions. It is necessary to initialize static data. Instance functions can call static functions and access static data. this reference is passed to static functions."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 2, 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3, 5"
+
+[[questions.choices]]
+text = "3, 4"
+
+[[questions.choices]]
+text = "4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-603195ca"
+text = "Which of the following statements is correct about constructors?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "If we provide a one-argument constructor then the compiler still provides a zero-argument constructor."
+
+[[questions.choices]]
+text = "Static constructors can use optional arguments."
+
+[[questions.choices]]
+text = "Overloaded constructors cannot use optional arguments."
+
+[[questions.choices]]
+text = "If we do not provide a constructor, then the compiler provides a zero-argument constructor."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-696ccf67"
+text = "Which of the following is the correct way to define the constructor(s) of the Sample class if we are to create objects as per the C#.NET code snippet given below? Sample s1 = new Sample(); Sample s2 = new Sample(9, 5.6f);"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "public Sample() { i = 0; j = 0.0f; } public Sample (int ii, Single jj) { i = ii; j = jj; }"
+is_correct = true
+
+[[questions.choices]]
+text = "public Sample (Optional int ii = 0, Optional Single jj = 0.0f) { i = ii; j = jj; }"
+
+[[questions.choices]]
+text = "public Sample (int ii, Single jj) { i = ii; j = jj; }"
+
+[[questions.choices]]
+text = "Sample s;"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-1e9153f5"
+text = "In which of the following should the methods of a class differ if they are to be treated as overloaded methods? Type of arguments Return type of methods Number of arguments Names of methods Order of arguments"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "2, 4"
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "1, 3, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-a005b1a2"
+text = "Can static procedures access instance data?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Yes"
+
+[[questions.choices]]
+text = "No"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-1e7d3113"
+text = "Which of the following statements are correct about constructors in C#.NET? Constructors cannot be overloaded. Constructors always have the name same as the name of the class. Constructors are never called explicitly. Constructors never return any value. Constructors allocate space for the object in memory."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3, 5"
+
+[[questions.choices]]
+text = "2, 3, 4"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-184caa2f"
+text = "How many times can a constructor be called during lifetime of the object?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "As many times as we call it."
+
+[[questions.choices]]
+text = "Only once."
+is_correct = true
+
+[[questions.choices]]
+text = "Depends upon a Project Setting made in Visual Studio.NET."
+
+[[questions.choices]]
+text = "Any number of times before the object gets garbage collected."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-1a2c17c4"
+text = "Is it possible to invoke Garbage Collector explicitly?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Yes"
+is_correct = true
+
+[[questions.choices]]
+text = "No"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-f8d4153a"
+text = "Which of the following statements are correct about the C#.NET code snippet given below? class Sample { static int i; int j; public void proc1() { i = 11; j = 22; } public static void proc2() { i = 1; j = 2; } static Sample() { i = 0; j = 0; } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "i cannot be initialized in proc1() ."
+
+[[questions.choices]]
+text = "proc1() can initialize i as well as j ."
+is_correct = true
+
+[[questions.choices]]
+text = "j can be initialized in proc2() ."
+
+[[questions.choices]]
+text = "The constructor can never be declared as static ."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-eb3c8803"
+text = "Which of the following statements is correct?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "There is one garbage collector per program running in memory."
+
+[[questions.choices]]
+text = "There is one common garbage collector for all programs."
+is_correct = true
+
+[[questions.choices]]
+text = "An object is destroyed by the garbage collector when only one reference refers to it."
+
+[[questions.choices]]
+text = "We have to specifically run the garbage collector after executing Visual Studio.NET."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-10ba62f6"
+text = "Is it possible for you to prevent an object from being created by using zero argument constructor?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Yes"
+is_correct = true
+
+[[questions.choices]]
+text = "No"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-0d7d19c8"
+text = "Which of the following statements are correct about static functions?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Static functions are invoked using objects of a class."
+
+[[questions.choices]]
+text = "Static functions can access static data as well as instance data."
+
+[[questions.choices]]
+text = "Static functions are outside the class scope."
+
+[[questions.choices]]
+text = "Static functions are invoked using class."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-f94253cf"
+text = "What will be the output of the C#.NET code snippet given below? namespace IndiabixConsoleApplication { class Sample { static Sample() { Console.Write(\"Sample class \"); } public static void Bix1() { Console.Write(\"Bix1 method \"); } } class MyProgram { static void Main(string[ ] args) { Sample.Bix1(); } } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Sample class Bix1 method"
+is_correct = true
+
+[[questions.choices]]
+text = "Bix1 method"
+
+[[questions.choices]]
+text = "Sample class"
+
+[[questions.choices]]
+text = "Bix1 method Sample class"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-5ee4169b"
+text = "Which of the following statements is correct about constructors in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "A constructor cannot be declared as private ."
+
+[[questions.choices]]
+text = "A constructor cannot be overloaded."
+
+[[questions.choices]]
+text = "A constructor can be a static constructor."
+is_correct = true
+
+[[questions.choices]]
+text = "A constructor cannot access static data."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-constructors-206d0078"
+text = "What will be the output of the C#.NET code snippet given below? namespace IndiabixConsoleApplication { class Sample { public static void fun1() { Console.WriteLine(\"Bix1 method\"); } public void fun2() { fun1(); Console.WriteLine(\"Bix2 method\"); } public void fun2(int i) { Console.WriteLine(i); fun2(); } } class MyProgram { static void Main(string[ ] args) { Sample s = new Sample(); Sample.fun1(); s.fun2(123); } } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Bix1 method 123 Bixl method Bix2 method"
+is_correct = true
+
+[[questions.choices]]
+text = "Bix1 method 123 Bix2 method"
+
+[[questions.choices]]
+text = "Bix2 method 123 Bix2 method Bixl method"
+
+[[questions.choices]]
+text = "Bixl method 123"

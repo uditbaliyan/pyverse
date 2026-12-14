@@ -1,16 +1,15 @@
-/* Home page behaviour: the terminal Game Boy, the square-dot easter egg and the
+/* Home page behaviour: the live-trace screen, the square-dot easter egg and the
  * aliasing figure.
  *
- * Progressive enhancement throughout. The template ships a static frame inside
- * [data-device-screen], an inert square and Game Boy buttons, and hidden
- * controls; this script brings them to life. With no JS the page is simply the
- * still version.
+ * Progressive enhancement throughout. The screen starts on a "PYVERSE" splash
+ * and a <noscript> rule swaps in a still code frame for visitors without JS;
+ * the controls are hidden until this script runs. With no JS the page is simply
+ * the still version.
  *
- *   Screen    a line-by-line trace, one step every ~1s while on screen
- *   Controls  Back / Next line / Pause / Next program (the .pvh-ctl row) and
- *             the Game Boy's own buttons: left red = back, right red = next,
- *             left grey pill = play / pause
- *   Egg       pressing the red square after "VERSE" prints hello, world on the
+ *   Screen    boots for ~1s, then a line-by-line trace, one step every ~1s
+ *             while on screen
+ *   Controls  Back / Next line / Pause / Next program (the .pvh-ctl row)
+ *   Egg       pressing the red square after "Verse" prints hello, world on the
  *             screen, drops confetti in the five colours and shows a toast
  *   Figure    the b = a / b = a.copy() toggle in the Labs section
  *
@@ -91,6 +90,8 @@
   var visible = true;
   var timer = null;
   var eggTimer = null;
+  var booting = true;
+  var bootTimer = null;
 
   var titleEl = document.querySelector("[data-device-title]");
   var stepEl = document.querySelector("[data-device-step]");
@@ -121,6 +122,7 @@
     var s = p.steps[si];
     var frag = document.createDocumentFragment();
 
+    screen.className = "pvh-lcd";
     frag.appendChild(el("div", "hd", ">>> trace(" + p.name + ")"));
     var code = el("div", "code");
     p.code.forEach(function (line, i) {
@@ -153,7 +155,7 @@
 
   function tick() {
     window.clearTimeout(timer);
-    if (!playing || !visible || document.hidden) return;
+    if (booting || !playing || !visible || document.hidden) return;
     var last = si === PROGS[pi].steps.length - 1;
     timer = window.setTimeout(function () {
       if (last) {
@@ -170,7 +172,6 @@
   var ctl = document.querySelector(".pvh-ctl");
   var hint = document.querySelector(".pvh-hint");
   var playBtn = document.querySelector('.pvh-ctl [data-k="play"]');
-  var gbPlay = document.querySelector('[data-device-btn="play"]');
 
   function setPlaying(v) {
     playing = v;
@@ -178,16 +179,12 @@
       playBtn.setAttribute("aria-pressed", String(v));
       playBtn.textContent = v ? "Pause" : "Play";
     }
-    if (gbPlay) {
-      gbPlay.setAttribute("aria-pressed", String(v));
-      gbPlay.setAttribute("aria-label", v ? "Pause trace" : "Play trace");
-      gbPlay.setAttribute("data-state", v ? "playing" : "paused");
-    }
     tick();
   }
 
   function press(kind) {
     window.clearTimeout(eggTimer);
+    if (booting) startTrace();
     if (kind === "play") { setPlaying(!playing); return; }
     if (kind === "next") go(1);
     else if (kind === "back") go(-1);
@@ -219,15 +216,6 @@
     });
   }
 
-  var gb = { prev: "back", next: "next" };
-  Array.prototype.forEach.call(document.querySelectorAll("[data-device-btn]"), function (b) {
-    var k = b.getAttribute("data-device-btn");
-    if (k === "play") {
-      activate(b, playing ? "Pause trace" : "Play trace", function () { press("play"); });
-    } else if (gb[k]) {
-      activate(b, k === "prev" ? "Previous step" : "Next step", function () { press(gb[k]); });
-    }
-  });
   setPlaying(playing);
 
   /* Only run while on screen and the tab is in front. */
@@ -254,6 +242,7 @@
     code.appendChild(el("div", "ln", "Now go run something. "));
     frag.appendChild(code);
     frag.appendChild(status("output", "hello, world"));
+    screen.className = "pvh-lcd";
     screen.replaceChildren(frag);
     chrome("Easter egg", "found it", 1);
     screen.setAttribute("data-step", "egg");
@@ -276,6 +265,8 @@
   if (egg) {
     activate(egg, "Surprise", function () {
       window.clearTimeout(eggTimer);
+      window.clearTimeout(bootTimer);
+      booting = false;
       setPlaying(false);
       drawHello();
       if (!reduce) confetti();
@@ -311,6 +302,16 @@
     });
   });
 
-  draw();
-  tick();
+  /* ── boot: the splash, then the first program ── */
+  function startTrace() {
+    window.clearTimeout(bootTimer);
+    booting = false;
+    draw();
+  }
+
+  if (reduce) {
+    startTrace();
+  } else {
+    bootTimer = window.setTimeout(function () { startTrace(); tick(); }, 1100);
+  }
 })();

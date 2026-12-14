@@ -1,0 +1,60 @@
+uid = "quiz:c-programming-arrays"
+slug = "c-programming-arrays"
+subject = "c-programming"
+title = "Arrays"
+quiz_type = "mcq"
+instructions = "C Programming: 3 multiple-choice questions. Source: https://www.indiabix.com/c-programming/arrays/"
+
+[[questions]]
+uid = "mcq:c-programming-arrays-bb6fb0fc"
+text = "What will happen if in a C program you assign a value to an array element whose subscript exceeds the size of array?"
+explanation = "If the index of the array size is exceeded, the program will crash. Hence \"option c\" is the correct answer. But the modern compilers will take care of this kind of errors. Example : Run the below program, it will crash in Windows (TurboC Compiler) #include<stdio.h> int main() { int arr[2]; arr[3]=10; printf(\"%d\",arr[3]); return 0; } Since C is a compiler dependent language, it may give different outputs at different platforms. We have given the Turbo-C Compiler (Windows) output. Please try the above programs in Windows (Turbo-C Compiler) and Linux (GCC Compiler), you will understand the difference better."
+
+[[questions.choices]]
+text = "The element will be set to 0."
+
+[[questions.choices]]
+text = "The compiler would report an error."
+
+[[questions.choices]]
+text = "The program may crash if some important data gets overwritten."
+is_correct = true
+
+[[questions.choices]]
+text = "The array size would appropriately grow."
+
+[[questions]]
+uid = "mcq:c-programming-arrays-7293a0c9"
+text = "What does the following declaration mean? int (*ptr)[10];"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "ptr is array of pointers to 10 integers"
+
+[[questions.choices]]
+text = "ptr is a pointer to an array of 10 integers"
+is_correct = true
+
+[[questions.choices]]
+text = "ptr is an array of 10 integers"
+
+[[questions.choices]]
+text = "ptr is an pointer to array"
+
+[[questions]]
+uid = "mcq:c-programming-arrays-4f1f4204"
+text = "In C, if you pass an array as an argument to a function, what actually gets passed?"
+explanation = "The statement 'C' is correct. When we pass an array as a funtion argument, the base address of the array will be passed."
+
+[[questions.choices]]
+text = "Value of elements in array"
+
+[[questions.choices]]
+text = "First element of the array"
+
+[[questions.choices]]
+text = "Base address of the array"
+is_correct = true
+
+[[questions.choices]]
+text = "Address of the last element of array"

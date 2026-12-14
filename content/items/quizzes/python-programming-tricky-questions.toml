@@ -1,0 +1,816 @@
+uid = "quiz:python-programming-tricky-questions"
+slug = "python-programming-tricky-questions"
+subject = "python-programming"
+title = "Tricky Questions"
+quiz_type = "mcq"
+instructions = "Python Programming: 45 multiple-choice questions. Source: https://www.indiabix.com/python-programming/tricky-questions/"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-9be399fb"
+text = "What is the output of the following Python code? def mystery_function(x): return x if x > 0 else mystery_function(-x) result = mystery_function(-5) print(result)"
+explanation = "The mystery_function recursively calls itself with the absolute value of the input until the input is greater than 0. Therefore, mystery_function(-5) returns mystery_function(5) , resulting in the output 5."
+
+[[questions.choices]]
+text = "-5"
+
+[[questions.choices]]
+text = "5"
+is_correct = true
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "This code will result in an infinite loop."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-b9843750"
+text = "What is the value of result after executing the following Python code? my_list = [1, 2, 3, 4, 5] result = my_list[::2]"
+explanation = "The slicing notation my_list[::2] extracts elements with a step of 2, starting from index 0. Therefore, it includes elements at indices 0, 2, and 4, resulting in the list [1, 3, 5]."
+
+[[questions.choices]]
+text = "[1, 3, 5]"
+is_correct = true
+
+[[questions.choices]]
+text = "[2, 4]"
+
+[[questions.choices]]
+text = "[5, 3, 1]"
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-5c96d505"
+text = "What will be the output of the following Python code? x = 5 y = 2 result = x // y"
+explanation = "The // operator performs integer division in Python, discarding any remainder. Therefore, 5 // 2 results in 2."
+
+[[questions.choices]]
+text = "2.5"
+
+[[questions.choices]]
+text = "2"
+is_correct = true
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "2.0"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-5af1a880"
+text = "What is the correct way to check if a key is present in a dictionary? my_dict = {'name': 'John', 'age': 25} key_to_check = 'age'"
+explanation = "The correct way to check if a key is present in a dictionary is to use the in keyword directly on the dictionary."
+
+[[questions.choices]]
+text = "if key_to_check in my_dict.keys():"
+
+[[questions.choices]]
+text = "if key_to_check in my_dict:"
+is_correct = true
+
+[[questions.choices]]
+text = "if my_dict.contains(key_to_check):"
+
+[[questions.choices]]
+text = "if my_dict.exists(key_to_check):"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-2b94f15f"
+text = "What will be the output of the following Python code? x = [1, 2, 3] y = x y[0] = 10 print(x)"
+explanation = "Both x and y reference the same list object. Therefore, modifying y also modifies x , resulting in the output [10, 2, 3] ."
+
+[[questions.choices]]
+text = "[10, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[10, 2, 3] (but with a warning)"
+
+[[questions.choices]]
+text = "[1, 2, 3] (but with a warning)"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-c2463f56"
+text = "What will be the output of the following Python code? def outer_function(x): def inner_function(): return x + 1 return inner_function closure = outer_function(5) result = closure() print(result)"
+explanation = "The inner_function is a closure that \"remembers\" the value of x from its enclosing scope. When closure() is called, it returns 5 + 1 , resulting in the output 6 ."
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "6"
+is_correct = true
+
+[[questions.choices]]
+text = "11"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-7c586714"
+text = "What is the output of the following Python code? def mysterious_function(a, b=[]): b.append(a) return b result1 = mysterious_function(1) result2 = mysterious_function(2) result3 = mysterious_function(3) print(result1 + result2 + result3)"
+explanation = "The mysterious_function appends the value of a to the list b and returns b . In the code, result1 is [1] , result2 is [1, 2] , and result3 is [1, 2, 3] . When print(result1 + result2 + result3) is executed, it concatenates the three lists, resulting in [1, 2, 3, 1, 2, 3, 1, 2, 3] . Therefore, the output of the code is [1, 2, 3, 1, 2, 3, 1, 2, 3] ."
+
+[[questions.choices]]
+text = "[1, 2, 3, 1, 2, 3, 1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[1, 2, 3, 3, 3, 3, 3, 3, 3]"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-6dd0c9a5"
+text = "What will be the output of the following Python code? def power(x, n=2): return x ** n result1 = power(2) result2 = power(2, 3) print(result1 + result2)"
+explanation = "The code defines a function called power that calculates the power of a number using the ** operator. In the code, result1 is the result of calling power(2) , which calculates 2 raised to the power of 2, resulting in 4. Similarly, result2 is the result of calling power(2, 3) , which calculates 2 raised to the power of 3, resulting in 8. The expression result1 + result2 calculates the sum of result1 and result2, resulting in 4 + 8 = 12. Finally, 12 is printed to the console as the output of the code."
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "16"
+
+[[questions.choices]]
+text = "12"
+is_correct = true
+
+[[questions.choices]]
+text = "64"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-254cdf1e"
+text = "What is the output of the following Python code? my_list = [1, 2, 3, 4] result = [x if x % 2 == 0 else -x for x in my_list] print(result)"
+explanation = "List comprehension is used to create a new list where even numbers are unchanged, and odd numbers are negated."
+
+[[questions.choices]]
+text = "[1, -2, 3, -4]"
+
+[[questions.choices]]
+text = "[-1, 2, -3, 4]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, -2, -3, -4]"
+
+[[questions.choices]]
+text = "[1, -2, 3, 4]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-3fd57364"
+text = "Consider the following Python code: class CustomError(Exception): def __init__(self, message): super().__init__(message) raise CustomError(\"An example custom error.\") What will happen when this code is executed?"
+explanation = "The code raises a custom error of type CustomError with the specified message."
+
+[[questions.choices]]
+text = "The code will run without any errors."
+
+[[questions.choices]]
+text = "The code will result in a TypeError ."
+
+[[questions.choices]]
+text = "The code will result in a NameError ."
+
+[[questions.choices]]
+text = "The code will raise a custom error of type CustomError ."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-e8785472"
+text = "What is the output of the following Python code? def modify_list(my_list): my_list[0] = 5 original_list = [1, 2, 3] modify_list(original_list.copy()) print(original_list)"
+explanation = "The modify_list function modifies a copy of the list, not the original list."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[5, 2, 3]"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "[1, 2, 3, 5]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-d71d4a12"
+text = "What will be the output of the following Python code? def func(x, y, z): return x + y * z result = func(1, 2, 3) print(result)"
+explanation = "The multiplication has higher precedence than addition, so the result is 1 + (2 * 3) = 7."
+
+[[questions.choices]]
+text = "9"
+
+[[questions.choices]]
+text = "7"
+is_correct = true
+
+[[questions.choices]]
+text = "8"
+
+[[questions.choices]]
+text = "1"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-38799f02"
+text = "What is the output of the following Python code? x = 5 y = x if x > 10 else x/2 print(y)"
+explanation = "The ternary conditional expression sets y to x if x > 10 , otherwise it sets y to x/2 ."
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "2.5"
+is_correct = true
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-0d09f8a4"
+text = "Consider the following Python code: def some_function(*args, **kwargs): return args, kwargs result = some_function(1, 2, a=3, b=4) print(result) What will be the value of result ?"
+explanation = "The function collects positional arguments in a tuple ( args ) and keyword arguments in a dictionary { kwargs }."
+
+[[questions.choices]]
+text = "((1, 2), {'a': 3, 'b': 4})"
+is_correct = true
+
+[[questions.choices]]
+text = "([1, 2], {'a': 3, 'b': 4})"
+
+[[questions.choices]]
+text = "((1, 2), ('a': 3, 'b': 4))"
+
+[[questions.choices]]
+text = "([1, 2], ('a': 3, 'b': 4))"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-ebbe820b"
+text = "What is the output of the following Python code? x = [1, 2, 3] y = x + [4, 5] z = x.extend([4, 5]) print(x, y, z)"
+explanation = "x is a list with values [1, 2, 3] . y is the result of concatenating x with [4, 5] . z is the result of extending x with [4, 5] , but it returns None . The values of x , y , and z are printed. Thus, the output is [1, 2, 3, 4, 5] [1, 2, 3, 4, 5] None ."
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5] [1, 2, 3, 4, 5] None"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3] [1, 2, 3, 4, 5] None"
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5] [1, 2, 3] None"
+
+[[questions.choices]]
+text = "[1, 2, 3] [1, 2, 3] None"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-e45ab9af"
+text = "What will be the output of the following Python code? def outer_func(x): def inner_func(): return x + 1 return inner_func closure1 = outer_func(5) closure2 = outer_func(10) print(closure1() + closure2())"
+explanation = "Each closure captures the value of x from its own outer function call, resulting in 6 + 11 = 17."
+
+[[questions.choices]]
+text = "11"
+
+[[questions.choices]]
+text = "16"
+
+[[questions.choices]]
+text = "17"
+is_correct = true
+
+[[questions.choices]]
+text = "6"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-49512625"
+text = "What is the output of the following Python code? result = 1.0 - 0.1 - 0.1 - 0.1 - 0.1 - 0.1 print(result)"
+explanation = "Floating-point arithmetic may result in small precision errors, and the actual result is approximately 0.5."
+
+[[questions.choices]]
+text = "0.5000000000000001"
+is_correct = true
+
+[[questions.choices]]
+text = "0.6"
+
+[[questions.choices]]
+text = "0.4"
+
+[[questions.choices]]
+text = "0.0"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-eb965a4a"
+text = "Consider the following Python code: class CustomClass: def __init__(self, value): self.value = value def __eq__(self, other): return self.value == other.value obj1 = CustomClass(10) obj2 = CustomClass(10) result = obj1 == obj2 print(result) What will be the value of result ?"
+explanation = "The custom __eq__ method is defined to compare the value attribute of the objects."
+
+[[questions.choices]]
+text = "True"
+is_correct = true
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "This code will result in an infinite loop."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-7ad244b9"
+text = "What is the output of the following Python code? a = [1, 2, 3] b = a[:] a[0] = 10 print(b)"
+explanation = "Slicing creates a new copy of the list, so modifying a does not affect b ."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[10, 2, 3]"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "[10, 2, 3] (but with a warning)"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-d2c0d149"
+text = "What will be the output of the following Python code? x = 0.1 y = 0.2 result = x + y print(result)"
+explanation = "Floating-point arithmetic may result in small precision errors, and the actual result is approximately 0.30000000000000004."
+
+[[questions.choices]]
+text = "0.3"
+
+[[questions.choices]]
+text = "0.30000000000000004"
+is_correct = true
+
+[[questions.choices]]
+text = "0.2"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-b5e62ea3"
+text = "What is the purpose of the is keyword in Python?"
+explanation = "The is keyword checks if two objects refer to the same memory location."
+
+[[questions.choices]]
+text = "It is used to compare values for equality."
+
+[[questions.choices]]
+text = "It is used to compare object identity."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to create instances of a class."
+
+[[questions.choices]]
+text = "It is used to define conditional statements."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-6d97144c"
+text = "What is the output of the following Python code? def some_function(x, y, z): return x + y ** z result = some_function(x=1, y=2, z=3) print(result)"
+explanation = "The exponent has higher precedence than addition, so the result is 1 + (2 ** 3) = 9."
+
+[[questions.choices]]
+text = "9"
+is_correct = true
+
+[[questions.choices]]
+text = "7"
+
+[[questions.choices]]
+text = "8"
+
+[[questions.choices]]
+text = "1"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-f7573435"
+text = "What is the output of the following Python code? x = 5 y = 2 result = x / y print(result)"
+explanation = "Division (/) in Python 3 returns a floating-point result."
+
+[[questions.choices]]
+text = "2.5"
+is_correct = true
+
+[[questions.choices]]
+text = "2"
+
+[[questions.choices]]
+text = "2.0"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-abda9675"
+text = "What will be the output of the following Python code? string1 = \"Python\" string2 = \"Python\" result = string1 is string2 print(result)"
+explanation = "String interning in Python makes identical string literals refer to the same memory location."
+
+[[questions.choices]]
+text = "True"
+is_correct = true
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "Undefined"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-00097792"
+text = "What will be the output of the following Python code? def func(x): x += 1 return x x = 5 result = func(x) print(x, result)"
+explanation = "The function modifies its local copy of x , and the global x remains unchanged."
+
+[[questions.choices]]
+text = "5 6"
+is_correct = true
+
+[[questions.choices]]
+text = "6 6"
+
+[[questions.choices]]
+text = "5 5"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-6833f8c1"
+text = "Consider the following Python code: class CustomClass: def __init__(self, value): self.__value = value def get_value(self): return self.__value obj = CustomClass(42) result = obj.get_value() print(result) What will be the value of result ?"
+explanation = "The private attribute __value is accessed through the public method get_value ."
+
+[[questions.choices]]
+text = "42"
+is_correct = true
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-36c0d71e"
+text = "What is the output of the following Python code? def func(x, y=[]): y.append(x) return y result1 = func(1) result2 = func(2) print(result1 + result2)"
+explanation = "The code defines a function called func that takes two parameters: x and y . The default value for y is an empty list [] . Inside the func function, the value of x is appended to the list y using the append() method. Then, the modified y list is returned. In the code, result1 is assigned the result of calling func(1) . Since y is not provided as an argument, it uses the default value of [] . Therefore, result1 is [1] . Similarly, result2 is assigned the result of calling func(2) . Again, y is not provided as an argument, so it uses the default value of [] . However, since the default value is a mutable object (a list), it retains its state from previous function calls. Therefore, result2 is [1, 2] . When result1 + result2 is evaluated, it concatenates the two lists, resulting in [1, 2, 1, 2] . Finally, [1, 2, 1, 2] is printed to the console as the output of the code."
+
+[[questions.choices]]
+text = "[1, 2]"
+
+[[questions.choices]]
+text = "[1, 2, 1, 2]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 2]"
+
+[[questions.choices]]
+text = "[1, 2, 1, 2, 2]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-41c97d49"
+text = "What will be the output of the following Python code? class Parent: def __init__(self, x): self.x = x class Child(Parent): def __init__(self, x, y): super().__init__(x) self.y = y obj = Child(10, 20) result = obj.x + obj.y print(result)"
+explanation = "The child class Child initializes both x and y , and the result is the sum of these attributes."
+
+[[questions.choices]]
+text = "30"
+is_correct = true
+
+[[questions.choices]]
+text = "20"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "10"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-ef3bce42"
+text = "What is the output of the following Python code? x = [1, 2, 3, 4, 5] result = x[-2:-1] print(result)"
+explanation = "Slicing with indices -2:-1 returns a list containing the element at index -2 (counting from the end)."
+
+[[questions.choices]]
+text = "[4]"
+is_correct = true
+
+[[questions.choices]]
+text = "[5]"
+
+[[questions.choices]]
+text = "[3, 4]"
+
+[[questions.choices]]
+text = "[4, 5]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-8f60fb1c"
+text = "Consider the following Python code: def my_generator(): yield 1 yield 2 yield 3 result = list(my_generator()) print(result) What will be the output of this code?"
+explanation = "The generator function is converted to a list using the list() constructor."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "(1, 2, 3)"
+
+[[questions.choices]]
+text = "{1, 2, 3}"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-561958b8"
+text = "What is the output of the following Python code? def modify_list(my_list): my_list = [0, 1, 2] original_list = [1, 2, 3] modify_list(original_list) print(original_list)"
+explanation = "The function reassigns my_list to a new list, but it does not modify the original list outside the function."
+
+[[questions.choices]]
+text = "[0, 1, 2]"
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-d8f95cf6"
+text = "What will be the output of the following Python code? x = \"Python\" y = x.lower() z = x.upper() result = y + z print(result)"
+explanation = "The lower() method makes the string lowercase, and upper() makes it uppercase."
+
+[[questions.choices]]
+text = "\"PythonPYTHON\""
+
+[[questions.choices]]
+text = "\"pythonPYTHON\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"pythonPYTHONpython\""
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-0de71d05"
+text = "What is the output of the following Python code? x = 3 y = 2 result = x ** y print(result)"
+explanation = "The double asterisk (**) is the exponentiation operator, and 3 raised to the power of 2 is 9."
+
+[[questions.choices]]
+text = "6"
+
+[[questions.choices]]
+text = "8"
+
+[[questions.choices]]
+text = "9"
+is_correct = true
+
+[[questions.choices]]
+text = "1"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-fc7d9090"
+text = "What is the output of the following Python code? x = [1, 2, 3] y = x y[0] = 10 print(x)"
+explanation = "y is assigned a reference to the same list as x , so modifying y also modifies x ."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[10, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[10, 2, 3] (but with a warning)"
+
+[[questions.choices]]
+text = "[1, 2, 3, 10]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-c925d599"
+text = "What will be the output of the following Python code? string1 = \"Python\" string2 = string1 string2 += \" is great\" result = string1 + string2 print(result)"
+explanation = "Immutable strings, when concatenated, create a new string."
+
+[[questions.choices]]
+text = "\"Python is greatPython is great\""
+
+[[questions.choices]]
+text = "\"PythonPython is great\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"Python is great is great\""
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-b838edf7"
+text = "What is the output of the following Python code? x = 5 y = x if x > 10 else x/2 print(y)"
+explanation = "The ternary conditional expression sets y to x if x > 10 , otherwise it sets y to x/2 ."
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "2.5"
+is_correct = true
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-9d39ef2b"
+text = "What is the output of the following Python code? x = [1, 2, 3] y = x[:] y[0] = 10 print(x)"
+explanation = "Slicing with [:] creates a new copy of the list, so modifying y does not affect x ."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[10, 2, 3]"
+
+[[questions.choices]]
+text = "[10, 2, 3] (but with a warning)"
+
+[[questions.choices]]
+text = "[1, 2, 3, 10]"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-00a114f9"
+text = "What will be the output of the following Python code? class MyClass: x = 10 obj = MyClass() obj.x += 5 result = obj.x print(result)"
+explanation = "The attribute x is incremented by 5 using the instance obj ."
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "15"
+is_correct = true
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-52d2edbf"
+text = "What is the output of the following Python code? x = 2 y = 3 result = x * y ** x print(result)"
+explanation = "Exponentiation (**), performed before multiplication, results in 3 ** 2, and then multiplied by 2."
+
+[[questions.choices]]
+text = "12"
+
+[[questions.choices]]
+text = "18"
+is_correct = true
+
+[[questions.choices]]
+text = "24"
+
+[[questions.choices]]
+text = "8"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-a5d9999a"
+text = "Consider the following Python code: def my_decorator(func): def wrapper(*args, **kwargs): result = func(*args, **kwargs) return result * 2 return wrapper @my_decorator def my_function(x): return x + 1 result = my_function(5) print(result) What will be the value of result ?"
+explanation = "The decorator multiplies the result of the function by 2."
+
+[[questions.choices]]
+text = "6"
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "12"
+is_correct = true
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-dd58eedf"
+text = "What is the output of the following Python code? a = [1, 2, 3] b = a a = a + [4, 5] print(b)"
+explanation = "The concatenation creates a new list, and b still refers to the original list."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5]"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5] (but with a warning)"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-e7e5fb37"
+text = "What will be the output of the following Python code? class Parent: def __init__(self, x): self.x = x class Child(Parent): def __init__(self, x, y): super().__init__(x) self.y = y obj = Child(10, 20) result = obj.x * obj.y print(result)"
+explanation = "The child class Child initializes x and y , and the result is the product of these attributes."
+
+[[questions.choices]]
+text = "30"
+
+[[questions.choices]]
+text = "200"
+is_correct = true
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions.choices]]
+text = "10"
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-80530aad"
+text = "Consider the following Python code: def my_generator(): for i in range(5): yield i * 2 result = list(my_generator()) print(result) What will be the output of this code?"
+explanation = "The generator yields values multiplied by 2 in the range [0, 2, 4, 6, 8]."
+
+[[questions.choices]]
+text = "[0, 2, 4, 6, 8]"
+is_correct = true
+
+[[questions.choices]]
+text = "[0, 1, 4, 9, 16]"
+
+[[questions.choices]]
+text = "[0, 2, 4, 8, 16]"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-7e451fd6"
+text = "What is the output of the following Python code? x = [1, 2, 3] y = x x += [4, 5] print(y)"
+explanation = "The += operator modifies the list in-place, and y reflects this change."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5] (but with a warning)"
+
+[[questions.choices]]
+text = "This code will result in an error."
+
+[[questions]]
+uid = "mcq:python-programming-tricky-questions-ebad7b45"
+text = "What will be the output of the following Python code? class MyClass: x = 10 obj1 = MyClass() obj2 = MyClass() obj1.x += 5 result = obj2.x print(result)"
+explanation = "The code defines a class called MyClass with a class variable x set to 10. obj1 and obj2 are both instances of the MyClass class. When obj1.x += 5 is executed, it modifies the x attribute of obj1 by adding 5 to its current value. Since obj1 does not have its own x attribute, it accesses the class variable x and performs the addition. As a result, obj1.x becomes 15. When result = obj2.x is executed, it assigns the value of obj2.x to the variable result . Since obj2 does not have its own x attribute, it also accesses the class variable x . Therefore, result is 10 . Finally, 10 is printed to the console as the output of the code."
+
+[[questions.choices]]
+text = "10"
+is_correct = true
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "15"
+
+[[questions.choices]]
+text = "This code will result in an error."

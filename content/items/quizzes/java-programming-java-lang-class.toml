@@ -1,0 +1,78 @@
+uid = "quiz:java-programming-java-lang-class"
+slug = "java-programming-java-lang-class"
+subject = "java-programming"
+title = "Java.lang Class"
+quiz_type = "mcq"
+instructions = "Java Programming: 4 multiple-choice questions. Source: https://www.indiabix.com/java-programming/java-lang-class/"
+
+[[questions]]
+uid = "mcq:java-programming-java-lang-class-6e62a7b7"
+text = "What is the value of \"d\" after this line of code has been executed? double d = Math.round ( 2.5 + Math.random() );"
+explanation = "The Math.random() method returns a number greater than or equal to 0 and less than 1 . Since we can then be sure that the sum of that number and 2.5 will be greater than or equal to 2.5 and less than 3.5 , we can be sure that Math.round() will round that number to 3 . So Option B is the answer."
+
+[[questions.choices]]
+text = "2"
+
+[[questions.choices]]
+text = "3"
+is_correct = true
+
+[[questions.choices]]
+text = "4"
+
+[[questions.choices]]
+text = "2.5"
+
+[[questions]]
+uid = "mcq:java-programming-java-lang-class-571d2cb0"
+text = "Which of the following would compile without error?"
+explanation = "The return value of the Math.abs() method is always the same as the type of the parameter passed into that method. In the case of A , an integer is passed in and so the result is also an integer which is fine for assignment to \" int a \". The values used in B, C & D respectively are a double , a float and a long. The compiler will complain about a possible loss of precision if we try to assign the results to an \" int \"."
+
+[[questions.choices]]
+text = "int a = Math.abs(-5);"
+is_correct = true
+
+[[questions.choices]]
+text = "int b = Math.abs(5.0);"
+
+[[questions.choices]]
+text = "int c = Math.abs(5.5F);"
+
+[[questions.choices]]
+text = "int d = Math.abs(5L);"
+
+[[questions]]
+uid = "mcq:java-programming-java-lang-class-c996cb86"
+text = "Which of the following are valid calls to Math.max ? Math.max(1,4) Math.max(2.3, 5) Math.max(1, 3, 5, 7) Math.max(-1.5, -2.8f)"
+explanation = "(1), (2), and (4) are correct. The max() method is overloaded to take two arguments of type int , long , float , or double . (3) is incorrect because the max() method only takes two arguments."
+
+[[questions.choices]]
+text = "1, 2 and 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3 and 4"
+
+[[questions.choices]]
+text = "1, 2 and 3"
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions]]
+uid = "mcq:java-programming-java-lang-class-9f6e9c49"
+text = "public class Myfile { public static void main (String[] args) { String biz = args[1]; String baz = args[2]; String rip = args[3]; System.out.println(\"Arg is \" + rip); } } Select how you would start the program to cause it to print: Arg is 2"
+explanation = "Arguments start at array element 0 so the fourth arguement must be 2 to produce the correct output."
+
+[[questions.choices]]
+text = "java Myfile 222"
+
+[[questions.choices]]
+text = "java Myfile 1 2 2 3 4"
+
+[[questions.choices]]
+text = "java Myfile 1 3 2 2"
+is_correct = true
+
+[[questions.choices]]
+text = "java Myfile 0 1 2 3"

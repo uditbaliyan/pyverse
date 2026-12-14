@@ -1,0 +1,132 @@
+uid = "quiz:java-programming-inner-classes"
+slug = "java-programming-inner-classes"
+subject = "java-programming"
+title = "Inner Classes"
+quiz_type = "mcq"
+instructions = "Java Programming: 7 multiple-choice questions. Source: https://www.indiabix.com/java-programming/inner-classes/"
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-33908798"
+text = "Which is true about an anonymous inner class?"
+explanation = "Option C is correct because the syntax of an anonymous inner class allows for only one named type after the new, and that type must be either a single interface (in which case the anonymous class implements that one interface) or a single class (in which case the anonymous class extends that one class). Option A, B, D, and E are all incorrect because they don't follow the syntax rules described in the response for answer Option C."
+
+[[questions.choices]]
+text = "It can extend exactly one class and implement exactly one interface."
+
+[[questions.choices]]
+text = "It can extend exactly one class and can implement multiple interfaces."
+
+[[questions.choices]]
+text = "It can extend exactly one class or implement exactly one interface."
+is_correct = true
+
+[[questions.choices]]
+text = "It can implement multiple interfaces regardless of whether it also extends a class."
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-ed7744f6"
+text = "class Boo { Boo(String s) { } Boo() { } } class Bar extends Boo { Bar() { } Bar(String s) {super(s);} void zoo() { // insert code here } } which one create an anonymous inner class from within class Bar?"
+explanation = "Option B is correct because anonymous inner classes are no different from any other class when it comes to polymorphism. That means you are always allowed to declare a reference variable of the superclass type and have that reference variable refer to an instance of a subclass type, which in this case is an anonymous subclass of Bar . Since Bar is a subclass of Boo , it all works. Option A is incorrect because it passes an int to the Boo constructor, and there is no matching constructor in the Boo class. Option C is incorrect because it violates the rules of polymorphismâ€”you cannot refer to a superclass type using a reference variable declared as the subclass type. The superclass is not guaranteed to have everything the subclass has. Option D uses incorrect syntax."
+
+[[questions.choices]]
+text = "Boo f = new Boo(24) { };"
+
+[[questions.choices]]
+text = "Boo f = new Bar() { };"
+is_correct = true
+
+[[questions.choices]]
+text = "Bar f = new Boo(String s) { };"
+
+[[questions.choices]]
+text = "Boo f = new Boo.Bar(String s) { };"
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-863c9afb"
+text = "Which is true about a method-local inner class?"
+explanation = "Option B is correct because a method-local inner class can be abstract , although it means a subclass of the inner class must be created if the abstract class is to be used (so an abstract method-local inner class is probably not useful). Option A is incorrect because a method-local inner class does not have to be declared final (although it is legal to do so). C and D are incorrect because a method-local inner class cannot be made public (remember-you cannot mark any local variables as public ), or static ."
+
+[[questions.choices]]
+text = "It must be marked final."
+
+[[questions.choices]]
+text = "It can be marked abstract."
+is_correct = true
+
+[[questions.choices]]
+text = "It can be marked public."
+
+[[questions.choices]]
+text = "It can be marked static."
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-fc421e25"
+text = "Which statement is true about a static nested class?"
+explanation = "Option B is correct because a static nested class is not tied to an instance of the enclosing class, and thus can't access the nonstatic members of the class (just as a static method can't access nonstatic members of a class). Option A is incorrect because static nested classes do not need (and can't use) a reference to an instance of the enclosing class. Option C is incorrect because static nested classes can declare and define nonstatic members. Option D is wrong because it just is. There's no rule that says an inner or nested class has to extend anything."
+
+[[questions.choices]]
+text = "You must have a reference to an instance of the enclosing class in order to instantiate it."
+
+[[questions.choices]]
+text = "It does not have access to nonstatic members of the enclosing class."
+is_correct = true
+
+[[questions.choices]]
+text = "It's variables and methods must be static ."
+
+[[questions.choices]]
+text = "It must extend the enclosing class."
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-b6019577"
+text = "Which constructs an anonymous inner class instance?"
+explanation = "D is correct. It defines an anonymous inner class instance, which also means it creates an instance of that new anonymous class at the same time. The anonymous class is an implementer of the Runnable interface, so it must override the run() method of Runnable . A is incorrect because it doesn't override the run() method, so it violates the rules of interface implementation. B and C use incorrect syntax."
+
+[[questions.choices]]
+text = "Runnable r = new Runnable() { };"
+
+[[questions.choices]]
+text = "Runnable r = new Runnable(public void run() { });"
+
+[[questions.choices]]
+text = "Runnable r = new Runnable { public void run(){}};"
+
+[[questions.choices]]
+text = "System.out.println(new Runnable() {public void run() { }});"
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-e4bf64ea"
+text = "class Foo { class Bar{ } } class Test { public static void main (String [] args) { Foo f = new Foo(); /* Line 10: Missing statement ? */ } } which statement, inserted at line 10, creates an instance of Bar ?"
+explanation = "Option B is correct because the syntax is correct-using both names (the enclosing class and the inner class) in the reference declaration, then using a reference to the enclosing class to invoke new on the inner class. Option A, C and D all use incorrect syntax. A is incorrect because it doesn't use a reference to the enclosing class, and also because it includes both names in the new. C is incorrect because it doesn't use the enclosing class name in the reference variable declaration, and because the new syntax is wrong. D is incorrect because it doesn't use the enclosing class name in the reference variable declaration."
+
+[[questions.choices]]
+text = "Foo.Bar b = new Foo.Bar();"
+
+[[questions.choices]]
+text = "Foo.Bar b = f.new Bar();"
+is_correct = true
+
+[[questions.choices]]
+text = "Bar b = new f.Bar();"
+
+[[questions.choices]]
+text = "Bar b = f.new Bar();"
+
+[[questions]]
+uid = "mcq:java-programming-inner-classes-e8b8a040"
+text = "public class MyOuter { public static class MyInner { public static void foo() { } } } which statement, if placed in a class other than MyOuter or MyInner , instantiates an instance of the nested class?"
+explanation = "MyInner is a static nested class, so it must be instantiated using the fully-scoped name of MyOuter.MyInner . Option B is incorrect because it doesn't use the enclosing name in the new. Option C is incorrect because it uses incorrect syntax. When you instantiate a nested class by invoking new on an instance of the enclosing class, you do not use the enclosing name. The difference between Option A and C is that Option C is calling new on an instance of the enclosing class rather than just new by itself. Option D is incorrect because it doesn't use the enclosing class name in the variable declaration."
+
+[[questions.choices]]
+text = "MyOuter.MyInner m = new MyOuter.MyInner();"
+is_correct = true
+
+[[questions.choices]]
+text = "MyOuter.MyInner mi = new MyInner();"
+
+[[questions.choices]]
+text = "MyOuter m = new MyOuter(); MyOuter.MyInner mi = m.new MyOuter.MyInner();"
+
+[[questions.choices]]
+text = "MyInner mi = new MyOuter.MyInner();"

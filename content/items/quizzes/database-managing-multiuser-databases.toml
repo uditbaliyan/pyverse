@@ -1,0 +1,366 @@
+uid = "quiz:database-managing-multiuser-databases"
+slug = "database-managing-multiuser-databases"
+subject = "database"
+title = "Managing Multiuser Databases"
+quiz_type = "mcq"
+instructions = "Database: 20 multiple-choice questions. Source: https://www.indiabix.com/database/managing-multiuser-databases/"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-47a5c51b"
+text = "Locks placed by command are called ________ ."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "implicit locks"
+
+[[questions.choices]]
+text = "explicit locks"
+is_correct = true
+
+[[questions.choices]]
+text = "exclusive locks"
+
+[[questions.choices]]
+text = "shared locks"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-529e051f"
+text = "Which of the following locks the item from change but not from read?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Implicit lock"
+
+[[questions.choices]]
+text = "Explicit lock"
+
+[[questions.choices]]
+text = "Exclusive lock"
+
+[[questions.choices]]
+text = "Shared lock"
+is_correct = true
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-9e2e38f1"
+text = "Which of the following occurs when a transaction rereads data and finds new rows that were inserted by a command transaction since the prior read?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Nonrepeatable read"
+
+[[questions.choices]]
+text = "Phantom read"
+is_correct = true
+
+[[questions.choices]]
+text = "Dirty read"
+
+[[questions.choices]]
+text = "Consistent read"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-0056f9e9"
+text = "A transaction for which all committed changes are permanent is called:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "atomic."
+
+[[questions.choices]]
+text = "consistent."
+
+[[questions.choices]]
+text = "isolated."
+
+[[questions.choices]]
+text = "durable."
+is_correct = true
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-3ef57726"
+text = "In this instance, dirty reads are disallowed, while nonrepeatable reads and phantom reads are allowed."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Read committed"
+is_correct = true
+
+[[questions.choices]]
+text = "Read uncommitted"
+
+[[questions.choices]]
+text = "Repeatable read"
+
+[[questions.choices]]
+text = "Serializable"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-7082a00c"
+text = "Which of the following occurs when a transaction rereads data it has previously read and finds modification or deletions caused by a committed transaction?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Nonrepeatable read"
+is_correct = true
+
+[[questions.choices]]
+text = "Phantom read"
+
+[[questions.choices]]
+text = "Dirty read"
+
+[[questions.choices]]
+text = "Consistent read"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-83520483"
+text = "The advantage of optimistic locking is that:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "the lock is obtained only after the transaction has processed."
+is_correct = true
+
+[[questions.choices]]
+text = "the lock is obtained before the transaction has processed."
+
+[[questions.choices]]
+text = "the lock never needs to be obtained."
+
+[[questions.choices]]
+text = "transactions that are best suited are those with a lot of activity."
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-d1b2a1e5"
+text = "Which of the following refers to a cursor type that when the cursor is opened, a primary key value is saved for each row in the recordset; when the application accesses a row, the key is used to fetch the current values of the row?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Forward only"
+
+[[questions.choices]]
+text = "Static"
+
+[[questions.choices]]
+text = "Keyset"
+is_correct = true
+
+[[questions.choices]]
+text = "Dynamic"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-b3e1889f"
+text = "Which of the following refers to a cursor type where changes of any type and from any source are visible?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Forward only"
+
+[[questions.choices]]
+text = "Static"
+
+[[questions.choices]]
+text = "Keyset"
+
+[[questions.choices]]
+text = "Dynamic"
+is_correct = true
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-c1e0abf3"
+text = "Which of the following disallows both dirty reads and nonrepeatable reads, but allows phantom reads?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Read committed"
+
+[[questions.choices]]
+text = "Read uncommitted"
+
+[[questions.choices]]
+text = "Repeatable read"
+is_correct = true
+
+[[questions.choices]]
+text = "Serializable"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-dd55dfc9"
+text = "Dirty read, nonrepeatable, and phantom reads are not possible in this instance."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Read committed"
+
+[[questions.choices]]
+text = "Read uncommitted"
+
+[[questions.choices]]
+text = "Repeatable read"
+
+[[questions.choices]]
+text = "Serializable"
+is_correct = true
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-eb3fdb5b"
+text = "A transaction in which either all of the database actions occur or none of them do is called:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "atomic."
+is_correct = true
+
+[[questions.choices]]
+text = "consistent."
+
+[[questions.choices]]
+text = "isolated."
+
+[[questions.choices]]
+text = "durable."
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-271ef6a9"
+text = "A cursor type in which the application can only move forward through the recordset is called:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "forward only."
+is_correct = true
+
+[[questions.choices]]
+text = "static."
+
+[[questions.choices]]
+text = "keyset."
+
+[[questions.choices]]
+text = "dynamic."
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-1f3227d8"
+text = "Which of the following occurs when one transaction reads a changed record that has not been committed to the database?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Nonrepeatable read"
+
+[[questions.choices]]
+text = "Phantom read"
+
+[[questions.choices]]
+text = "Dirty read"
+is_correct = true
+
+[[questions.choices]]
+text = "Consistent read"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-e4fa2e7d"
+text = "Which of the following allows dirty reads, nonrepeatable reads and phantom reads to occur?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Read committed"
+
+[[questions.choices]]
+text = "Read uncommitted"
+is_correct = true
+
+[[questions.choices]]
+text = "Repeatable read"
+
+[[questions.choices]]
+text = "Serializable"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-420911f4"
+text = "Which of the following locks the item from access of any type?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Implicit lock"
+
+[[questions.choices]]
+text = "Explicit lock"
+
+[[questions.choices]]
+text = "Exclusive lock"
+is_correct = true
+
+[[questions.choices]]
+text = "Shared lock"
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-18a741c3"
+text = "The size of a lock is called:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "implicit lock."
+
+[[questions.choices]]
+text = "lock granularity."
+is_correct = true
+
+[[questions.choices]]
+text = "exclusive lock."
+
+[[questions.choices]]
+text = "shared lock."
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-25a3f2f8"
+text = "A cursor type in which the application sees the data as they were at the time the cursor was opened is called:"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "forward only."
+
+[[questions.choices]]
+text = "static."
+is_correct = true
+
+[[questions.choices]]
+text = "keyset."
+
+[[questions.choices]]
+text = "dynamic."
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-369cddaa"
+text = "What is the overall responsibility of the DBA?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Facilitate the development and use of the database"
+
+[[questions.choices]]
+text = "Create and populate tables"
+
+[[questions.choices]]
+text = "Development, operation, and maintenance of the database and its applications"
+
+[[questions.choices]]
+text = "Both the first and third answers above are correct."
+is_correct = true
+
+[[questions]]
+uid = "mcq:database-managing-multiuser-databases-8328affc"
+text = "Locks placed by the DBMS are called ________ ."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "implicit locks"
+is_correct = true
+
+[[questions.choices]]
+text = "explicit locks"
+
+[[questions.choices]]
+text = "exclusive locks"
+
+[[questions.choices]]
+text = "shared locks"

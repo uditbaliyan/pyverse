@@ -1,0 +1,816 @@
+uid = "quiz:python-programming-sets"
+slug = "python-programming-sets"
+subject = "python-programming"
+title = "Sets"
+quiz_type = "mcq"
+instructions = "Python Programming: 45 multiple-choice questions. Source: https://www.indiabix.com/python-programming/sets/"
+
+[[questions]]
+uid = "mcq:python-programming-sets-cb86cca5"
+text = "What is the result of the expression set('python') ?"
+explanation = "The set() constructor converts a string into a set of its characters."
+
+[[questions.choices]]
+text = "{'p', 'y', 't', 'h', 'o', 'n'}"
+is_correct = true
+
+[[questions.choices]]
+text = "('p', 'y', 't', 'h', 'o', 'n')"
+
+[[questions.choices]]
+text = "['p', 'y', 't', 'h', 'o', 'n']"
+
+[[questions.choices]]
+text = "('python')"
+
+[[questions]]
+uid = "mcq:python-programming-sets-853c0fd7"
+text = "Which method is used to add an element to a set?"
+explanation = "The add() method is used to add a single element to a set."
+
+[[questions.choices]]
+text = "set.append(element)"
+
+[[questions.choices]]
+text = "set.insert(element)"
+
+[[questions.choices]]
+text = "set.add(element)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.update(element)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-2ca19090"
+text = "What is the purpose of the set.remove(element) method?"
+explanation = "The remove() method removes the specified element from the set."
+
+[[questions.choices]]
+text = "Removes the specified element from the set."
+is_correct = true
+
+[[questions.choices]]
+text = "Removes the last element from the set."
+
+[[questions.choices]]
+text = "Removes all occurrences of the specified element."
+
+[[questions.choices]]
+text = "Raises a TypeError since sets are immutable."
+
+[[questions]]
+uid = "mcq:python-programming-sets-cc01a896"
+text = "How can you find the intersection of two sets?"
+explanation = "The intersection() method is used to find the common elements between two sets."
+
+[[questions.choices]]
+text = "set1.join(set2)"
+
+[[questions.choices]]
+text = "set1 & set2"
+
+[[questions.choices]]
+text = "set1.intersect(set2)"
+
+[[questions.choices]]
+text = "set1.intersection(set2)"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-45e471a7"
+text = "Which of the following statements about sets in Python is not correct?"
+explanation = "Sets in Python do not allow duplicate elements."
+
+[[questions.choices]]
+text = "Elements within a set are unordered."
+
+[[questions.choices]]
+text = "Sets can contain duplicate elements."
+is_correct = true
+
+[[questions.choices]]
+text = "Sets can not be accessed using indices."
+
+[[questions.choices]]
+text = "Sets are mutable."
+
+[[questions]]
+uid = "mcq:python-programming-sets-3e54d197"
+text = "How do you create an empty set?"
+explanation = "An empty set can be created using the set() constructor."
+
+[[questions.choices]]
+text = "empty_set = set()"
+is_correct = true
+
+[[questions.choices]]
+text = "empty_set = {}"
+
+[[questions.choices]]
+text = "empty_set = set([])"
+
+[[questions.choices]]
+text = "empty_set = set('')"
+
+[[questions]]
+uid = "mcq:python-programming-sets-580f8dc4"
+text = "Which of the following methods is used to remove and return an arbitrary element from a set?"
+explanation = "The pop() method removes and returns an arbitrary element from the set."
+
+[[questions.choices]]
+text = "set.remove(element)"
+
+[[questions.choices]]
+text = "set.discard(element)"
+
+[[questions.choices]]
+text = "set.pop()"
+is_correct = true
+
+[[questions.choices]]
+text = "set.delete(element)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-b71d9ba9"
+text = "What is the result of the expression set([1, 2, 2, 3, 4, 4, 5]) ?"
+explanation = "A set automatically removes duplicate elements, resulting in {1, 2, 3, 4, 5}."
+
+[[questions.choices]]
+text = "{1, 2, 3, 4, 5}"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5]"
+
+[[questions.choices]]
+text = "set([1, 2, 3, 4, 5])"
+
+[[questions.choices]]
+text = "({1, 2, 2, 3, 4, 4, 5})"
+
+[[questions]]
+uid = "mcq:python-programming-sets-a348bb10"
+text = "Which of the following methods is used to check if a set is a subset of another set?"
+explanation = "The issubset() method is used to check if a set is a subset of another set."
+
+[[questions.choices]]
+text = "set.is_subset(other_set)"
+
+[[questions.choices]]
+text = "set.contains(other_set)"
+
+[[questions.choices]]
+text = "set.issubset(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.subset(other_set)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-88d9204a"
+text = "What is the purpose of the set.update(iterable) method?"
+explanation = "The update() method is used to add elements to the set."
+
+[[questions.choices]]
+text = "Adds elements to the set."
+is_correct = true
+
+[[questions.choices]]
+text = "Removes elements from the set."
+
+[[questions.choices]]
+text = "Updates the set with elements from another set."
+
+[[questions.choices]]
+text = "Raises a TypeError since sets are immutable."
+
+[[questions]]
+uid = "mcq:python-programming-sets-e258b05d"
+text = "Which method is used to remove all elements from a set?"
+explanation = "The clear() method is used to remove all elements from a set."
+
+[[questions.choices]]
+text = "set.clear()"
+is_correct = true
+
+[[questions.choices]]
+text = "set.remove_all()"
+
+[[questions.choices]]
+text = "set.delete_all()"
+
+[[questions.choices]]
+text = "set.empty()"
+
+[[questions]]
+uid = "mcq:python-programming-sets-7fe89e02"
+text = "What is the result of the expression set('programming') | set('python') ?"
+explanation = "The '|' operator performs the union of two sets, combining unique elements."
+
+[[questions.choices]]
+text = "{'p', 'r', 'o', 'g', 'a', 'm', 'i', 'n'}"
+
+[[questions.choices]]
+text = "{'p', 'r', 'o', 'g', 'a', 'm', 'i', 'n', 'y', 't', 'h'}"
+is_correct = true
+
+[[questions.choices]]
+text = "['p', 'r', 'o', 'g', 'a', 'm', 'i', 'n']"
+
+[[questions.choices]]
+text = "('programming', 'python')"
+
+[[questions]]
+uid = "mcq:python-programming-sets-e439846f"
+text = "How can you check if two sets have no elements in common?"
+explanation = "The isdisjoint() method checks if two sets have no elements in common."
+
+[[questions.choices]]
+text = "set.is_not_common(other_set)"
+
+[[questions.choices]]
+text = "set.not_common(other_set)"
+
+[[questions.choices]]
+text = "set.isdisjoint(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.disjoint(other_set)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-16b0f672"
+text = "What is the purpose of the set.symmetric_difference(other_set) method?"
+explanation = "The symmetric_difference() method returns the elements that are unique to each set."
+
+[[questions.choices]]
+text = "Returns the common elements between two sets."
+
+[[questions.choices]]
+text = "Returns the union of two sets."
+
+[[questions.choices]]
+text = "Returns the difference between two sets."
+
+[[questions.choices]]
+text = "Returns the symmetric difference between two sets."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-81de4d05"
+text = "What does the frozenset() function do?"
+explanation = "The frozenset() function is used to create an immutable set in Python."
+
+[[questions.choices]]
+text = "Creates an immutable set."
+is_correct = true
+
+[[questions.choices]]
+text = "Creates an empty set."
+
+[[questions.choices]]
+text = "Converts a set to a list."
+
+[[questions.choices]]
+text = "Creates a frozen set with specified elements."
+
+[[questions]]
+uid = "mcq:python-programming-sets-9e80b00e"
+text = "How do you find the difference between two sets?"
+explanation = "The difference() method is used to find the difference between two sets."
+
+[[questions.choices]]
+text = "set.difference(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.subtract(other_set)"
+
+[[questions.choices]]
+text = "set.diff(other_set)"
+
+[[questions.choices]]
+text = "set.diffother_set"
+
+[[questions]]
+uid = "mcq:python-programming-sets-134fdd76"
+text = "What is the result of the expression set('python').intersection(set('java')) ?"
+explanation = "The intersection() method finds common elements, and in this case, there are none."
+
+[[questions.choices]]
+text = "set()"
+is_correct = true
+
+[[questions.choices]]
+text = "{'a'}"
+
+[[questions.choices]]
+text = "{'p'}"
+
+[[questions.choices]]
+text = "{'j', 'a', 'v'}"
+
+[[questions]]
+uid = "mcq:python-programming-sets-448bda06"
+text = "What is the purpose of the set.discard(element) method?"
+explanation = "The discard() method removes the specified element from the set, if present."
+
+[[questions.choices]]
+text = "Removes the specified element from the set."
+is_correct = true
+
+[[questions.choices]]
+text = "Removes the last element from the set."
+
+[[questions.choices]]
+text = "Removes all occurrences of the specified element."
+
+[[questions.choices]]
+text = "Raises a TypeError since sets are immutable."
+
+[[questions]]
+uid = "mcq:python-programming-sets-adfd38fd"
+text = "Which method is used to find the union of two sets?"
+explanation = "The union() method is used to find the union of two sets."
+
+[[questions.choices]]
+text = "set.combine(other_set)"
+
+[[questions.choices]]
+text = "set.union(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.merge(other_set)"
+
+[[questions.choices]]
+text = "set.join(other_set)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-958a7d1b"
+text = "Which of the following statements about frozensets in Python is correct?"
+explanation = "Frozensets are immutable and can be used as dictionary keys or elements of other sets."
+
+[[questions.choices]]
+text = "Frozensets are mutable."
+
+[[questions.choices]]
+text = "Frozensets can be used as dictionary keys."
+is_correct = true
+
+[[questions.choices]]
+text = "Frozensets can be modified after creation."
+
+[[questions.choices]]
+text = "Frozensets support element removal using the remove() method."
+
+[[questions]]
+uid = "mcq:python-programming-sets-81db54ac"
+text = "What does the set.symmetric_difference_update(other_set) method do?"
+explanation = "The symmetric_difference_update() method modifies the set with elements unique to each set."
+
+[[questions.choices]]
+text = "Updates the set with elements from another set."
+
+[[questions.choices]]
+text = "Removes elements common to both sets."
+
+[[questions.choices]]
+text = "Returns the symmetric difference between two sets."
+
+[[questions.choices]]
+text = "Modifies the set with elements unique to each set."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-973a145e"
+text = "What is the result of the expression len(set(\"python\")) ?"
+explanation = "The set(\"python\") creates a set of unique characters, and the length is 6."
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "6"
+is_correct = true
+
+[[questions.choices]]
+text = "7"
+
+[[questions.choices]]
+text = "Raises a TypeError"
+
+[[questions]]
+uid = "mcq:python-programming-sets-98f41621"
+text = "Which method is used to update a set with elements from another set or iterable?"
+explanation = "The update() method is used to update a set with elements from another set or iterable."
+
+[[questions.choices]]
+text = "set.merge(other_set)"
+
+[[questions.choices]]
+text = "set.append(other_set)"
+
+[[questions.choices]]
+text = "set.update(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.combine(other_set)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-a73a1bfd"
+text = "What is the result of the expression set([1, 2, 3]) & set([2, 3, 4]) ?"
+explanation = "The '&' operator performs the intersection of two sets, giving elements common to both sets."
+
+[[questions.choices]]
+text = "{1, 2, 3, 4}"
+
+[[questions.choices]]
+text = "{2, 3}"
+is_correct = true
+
+[[questions.choices]]
+text = "{}"
+
+[[questions.choices]]
+text = "{1, 4}"
+
+[[questions]]
+uid = "mcq:python-programming-sets-feb05a38"
+text = "Which method is used to remove and return the last element from a set?"
+explanation = "The pop() method removes and returns an arbitrary element, which is the last element in a set."
+
+[[questions.choices]]
+text = "set.pop()"
+is_correct = true
+
+[[questions.choices]]
+text = "set.remove_last()"
+
+[[questions.choices]]
+text = "set.delete_last()"
+
+[[questions.choices]]
+text = "set.discard_last()"
+
+[[questions]]
+uid = "mcq:python-programming-sets-f15aece4"
+text = "What is the purpose of the set.isdisjoint(other_set) method?"
+explanation = "The isdisjoint() method checks if two sets have no elements in common."
+
+[[questions.choices]]
+text = "Checks if two sets are equal."
+
+[[questions.choices]]
+text = "Checks if two sets have no elements in common."
+is_correct = true
+
+[[questions.choices]]
+text = "Checks if one set is a subset of another."
+
+[[questions.choices]]
+text = "Checks if one set is a superset of another."
+
+[[questions]]
+uid = "mcq:python-programming-sets-68110983"
+text = "What is the result of the expression set('abc') ^ set('cde') ?"
+explanation = "The '^' operator performs the symmetric difference, giving elements that are unique to each set."
+
+[[questions.choices]]
+text = "{'a', 'b', 'c', 'd', 'e'}"
+
+[[questions.choices]]
+text = "{'a', 'b'}"
+
+[[questions.choices]]
+text = "{'c'}"
+
+[[questions.choices]]
+text = "{'a', 'b', 'd', 'e'}"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-03269739"
+text = "What is the result of the expression set('programming') - set('python') ?"
+explanation = "The '-' operator performs the set difference, giving elements that are in the first set but not in the second."
+
+[[questions.choices]]
+text = "{'r', 'g', 'a', 'm', 'i'}"
+is_correct = true
+
+[[questions.choices]]
+text = "{'p', 'y', 't'}"
+
+[[questions.choices]]
+text = "{'r', 'o', 'm', 'i', 'n'}"
+
+[[questions.choices]]
+text = "{'p', 'r', 'o', 'g', 'a', 'm', 'i', 'n'}"
+
+[[questions]]
+uid = "mcq:python-programming-sets-5bd0edee"
+text = "Which method is used to check if a set is equal to another set?"
+explanation = "The '==' operator is used to check if two sets are equal."
+
+[[questions.choices]]
+text = "set.is_equal(other_set)"
+
+[[questions.choices]]
+text = "set.equals(other_set)"
+
+[[questions.choices]]
+text = "set.is_equal_to(other_set)"
+
+[[questions.choices]]
+text = "set == other_set"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-d9562c88"
+text = "What is the purpose of the set.add(element) method?"
+explanation = "The add() method is used to add an element to the set."
+
+[[questions.choices]]
+text = "Adds an element to the end of the set."
+
+[[questions.choices]]
+text = "Adds an element to the specified index in the set."
+
+[[questions.choices]]
+text = "Adds an element to the beginning of the set."
+
+[[questions.choices]]
+text = "Adds an element to the set."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-440de1e0"
+text = "Which method is used to find the intersection of multiple sets?"
+explanation = "The intersection_update() method is used to find the intersection of multiple sets."
+
+[[questions.choices]]
+text = "set.intersect_all()"
+
+[[questions.choices]]
+text = "set.intersection_update()"
+is_correct = true
+
+[[questions.choices]]
+text = "set.intersect()"
+
+[[questions.choices]]
+text = "set.intersect_many()"
+
+[[questions]]
+uid = "mcq:python-programming-sets-e55c2713"
+text = "How do you remove a specific element from a set without raising an error if the element is not present?"
+explanation = "The discard() method removes a specific element without raising an error if the element is not present."
+
+[[questions.choices]]
+text = "set.delete(element)"
+
+[[questions.choices]]
+text = "set.remove(element)"
+
+[[questions.choices]]
+text = "set.discard(element)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.exclude(element)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-535cfc60"
+text = "What is the purpose of the set.copy() method?"
+explanation = "The copy() method creates a shallow copy of the set."
+
+[[questions.choices]]
+text = "Creates a shallow copy of the set."
+is_correct = true
+
+[[questions.choices]]
+text = "Creates a deep copy of the set."
+
+[[questions.choices]]
+text = "Creates an identical copy of the set."
+
+[[questions.choices]]
+text = "Creates a reversed copy of the set."
+
+[[questions]]
+uid = "mcq:python-programming-sets-b832e085"
+text = "What is the result of the expression len(set()) ?"
+explanation = "An empty set has a length of 0."
+
+[[questions.choices]]
+text = "0"
+is_correct = true
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "Raises a TypeError"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-sets-ef6d0f18"
+text = "What does the set.union(other_set) method do?"
+explanation = "The union() method combines two sets and removes duplicate elements."
+
+[[questions.choices]]
+text = "Finds the common elements between two sets."
+
+[[questions.choices]]
+text = "Combines two sets and removes duplicate elements."
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the elements that are unique to each set."
+
+[[questions.choices]]
+text = "Checks if two sets are equal."
+
+[[questions]]
+uid = "mcq:python-programming-sets-2a6121fb"
+text = "What is the result of the expression set('python').isdisjoint(set('java')) ?"
+explanation = "The isdisjoint() method returns True if two sets have no elements in common."
+
+[[questions.choices]]
+text = "True"
+is_correct = true
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "Raises a TypeError"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-sets-726bb615"
+text = "How do you find the elements common to multiple sets?"
+explanation = "The intersection() method with the asterisk (*) operator is used to find common elements in multiple sets."
+
+[[questions.choices]]
+text = "set.intersection_all()"
+
+[[questions.choices]]
+text = "set.common()"
+
+[[questions.choices]]
+text = "set.common_elements()"
+
+[[questions.choices]]
+text = "set.intersection(*sets)"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-a546add6"
+text = "Which method is used to remove a specific element from a set, raising an error if the element is not present?"
+explanation = "The remove() method removes a specific element, raising an error if the element is not present."
+
+[[questions.choices]]
+text = "set.remove(element)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.discard(element)"
+
+[[questions.choices]]
+text = "set.exclude(element)"
+
+[[questions.choices]]
+text = "set.delete(element)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-8a0b1ac2"
+text = "What is the result of the expression set('python') | set('java') ?"
+explanation = "The '|' operator performs the union of two sets, combining unique elements."
+
+[[questions.choices]]
+text = "{'p', 'y', 't', 'h', 'o', 'n', 'j'}"
+
+[[questions.choices]]
+text = "{'p', 'y', 't', 'h', 'o', 'n'}"
+
+[[questions.choices]]
+text = "{'j', 'a', 'v'}"
+
+[[questions.choices]]
+text = "{'j', 'p', 't', 'o', 'h', 'n', 'a', 'y', 'v'}"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-sets-08b1fe62"
+text = "What is the purpose of the set.symmetric_difference(other_set) method?"
+explanation = "The symmetric_difference() method returns the elements that are unique to each set."
+
+[[questions.choices]]
+text = "Returns the common elements between two sets."
+
+[[questions.choices]]
+text = "Returns the elements that are unique to each set."
+is_correct = true
+
+[[questions.choices]]
+text = "Checks if two sets are equal."
+
+[[questions.choices]]
+text = "Combines two sets and removes duplicate elements."
+
+[[questions]]
+uid = "mcq:python-programming-sets-c9e39f35"
+text = "What is the result of the expression set([1, 2, 3, 4]).intersection(set([3, 4, 5, 6])) ?"
+explanation = "The intersection() method finds the common elements between two sets."
+
+[[questions.choices]]
+text = "{3, 4}"
+is_correct = true
+
+[[questions.choices]]
+text = "{}"
+
+[[questions.choices]]
+text = "{1, 2, 3, 4, 5, 6}"
+
+[[questions.choices]]
+text = "{1, 2}"
+
+[[questions]]
+uid = "mcq:python-programming-sets-58f11353"
+text = "Which method is used to remove and return an arbitrary element from a set?"
+explanation = "The pop() method removes and returns an arbitrary element from a set."
+
+[[questions.choices]]
+text = "set.pop()"
+is_correct = true
+
+[[questions.choices]]
+text = "set.remove()"
+
+[[questions.choices]]
+text = "set.extract()"
+
+[[questions.choices]]
+text = "set.take()"
+
+[[questions]]
+uid = "mcq:python-programming-sets-c8933f5e"
+text = "How do you find the elements that are unique to each set?"
+explanation = "The symmetric_difference() method returns elements that are unique to each set."
+
+[[questions.choices]]
+text = "set.symmetric_difference(other_set)"
+is_correct = true
+
+[[questions.choices]]
+text = "set.difference(other_set)"
+
+[[questions.choices]]
+text = "set.unique_elements(other_set)"
+
+[[questions.choices]]
+text = "set.unique_difference(other_set)"
+
+[[questions]]
+uid = "mcq:python-programming-sets-84e12a32"
+text = "What does the set.symmetric_difference_update(other_set) method do?"
+explanation = "The symmetric_difference_update() method updates the set with elements unique to the other set."
+
+[[questions.choices]]
+text = "Updates the set with common elements."
+
+[[questions.choices]]
+text = "Removes common elements from the set."
+
+[[questions.choices]]
+text = "Updates the set with elements unique to the other set."
+is_correct = true
+
+[[questions.choices]]
+text = "Returns a new set with the common elements."
+
+[[questions]]
+uid = "mcq:python-programming-sets-430ef7cf"
+text = "How do you convert a list into a set?"
+explanation = "The set() constructor can be used to convert a list into a set."
+
+[[questions.choices]]
+text = "set(list_variable)"
+is_correct = true
+
+[[questions.choices]]
+text = "list_variable.to_set()"
+
+[[questions.choices]]
+text = "list_variable.as_set()"
+
+[[questions.choices]]
+text = "convert_set(list_variable)"

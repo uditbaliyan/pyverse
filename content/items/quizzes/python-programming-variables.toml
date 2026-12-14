@@ -1,0 +1,654 @@
+uid = "quiz:python-programming-variables"
+slug = "python-programming-variables"
+subject = "python-programming"
+title = "Variables"
+quiz_type = "mcq"
+instructions = "Python Programming: 36 multiple-choice questions. Source: https://www.indiabix.com/python-programming/variables/"
+
+[[questions]]
+uid = "mcq:python-programming-variables-fba77ccd"
+text = "What is a variable?"
+explanation = "In Python, a variable is a named representation of a memory location that is used to store a value, such as a number, string, or boolean. By assigning a value to a variable, you can easily refer to that value later in your code."
+
+[[questions.choices]]
+text = "An object that holds True by default"
+
+[[questions.choices]]
+text = "A value that is stored in a memory location"
+
+[[questions.choices]]
+text = "A named location in memory that stores a value"
+is_correct = true
+
+[[questions.choices]]
+text = "A method called implicitly while accessing the attributes of an object"
+
+[[questions]]
+uid = "mcq:python-programming-variables-86f6dc99"
+text = "Which of the following is not a valid variable name?"
+explanation = "In Python, variable names must begin with a letter or an underscore, and can be followed by any combination of letters, underscores, and numbers. Here are some examples of valid variable names in Python: my_var MyVar _myVar MyVar123 age x25 india_bix_com Here are some examples of invalid variable names in Python: 2myvar my-var my var food+nonfood Variable names in Python must start with a letter or an underscore. They can contain letters, numbers, and underscores. They cannot start with a number or contain any spaces."
+
+[[questions.choices]]
+text = "my_variable"
+
+[[questions.choices]]
+text = "123_variable"
+is_correct = true
+
+[[questions.choices]]
+text = "_my_variable"
+
+[[questions.choices]]
+text = "MY_VARIABLE"
+
+[[questions]]
+uid = "mcq:python-programming-variables-080ec3d5"
+text = "Which data type is assigned to a variable that contains a string?"
+explanation = "In Python, the str data type is used to represent strings of text. Strings are immutable sequences of Unicode characters. They are denoted by single quotes ('), double quotes (\"), or triple quotes (''' or \"\"\") and can contain any Unicode character. Here are some examples of strings in Python: 'Hello, IndiaBIX!' \"This is a string.\" '''This is a multiline string.'''"
+
+[[questions.choices]]
+text = "byte"
+
+[[questions.choices]]
+text = "char"
+
+[[questions.choices]]
+text = "str"
+is_correct = true
+
+[[questions.choices]]
+text = "text"
+
+[[questions]]
+uid = "mcq:python-programming-variables-63f9160c"
+text = "Which of the following is the correct way to assign a value of 5 to a variable called 'x'?"
+explanation = "In Python, you can assign a value to a variable using the equal sign = . The variable name comes first, followed by the value to be assigned."
+
+[[questions.choices]]
+text = "x = 5"
+is_correct = true
+
+[[questions.choices]]
+text = "int x = 5"
+
+[[questions.choices]]
+text = "var x = 5"
+
+[[questions.choices]]
+text = "def x = 5"
+
+[[questions]]
+uid = "mcq:python-programming-variables-771cbaf0"
+text = "What happens when you assign a new value to an existing variable?"
+explanation = "In Python, when you assign a new value to an existing variable, the variable may or may not use the same memory location, depending on the type of the new value and whether it is mutable or immutable. For immutable types such as int, float, and str, a new memory location is typically created for the new value, and the variable is updated to reference this new memory location. For mutable types such as list, dict, and set, the memory location could remain the same if the size of the data does not change. However, if the size of the data changes, a new memory location may be allocated to store the updated value. In the case of the string variable in the example: my_string = \"Hello\" print(my_string) # Output: Hello my_string = \"World\" print(my_string) # Output: World The string variable my_string would reference a new memory location after being reassigned to \"World\" because strings are immutable in Python."
+
+[[questions.choices]]
+text = "The old value is replaced with the new value in the same memory location"
+
+[[questions.choices]]
+text = "The variable is assinged to a new memory location that holds the new value"
+
+[[questions.choices]]
+text = "The variable may or may not use the same memory location that holds the new value"
+is_correct = true
+
+[[questions.choices]]
+text = "Python returns an error message and stops running the code"
+
+[[questions]]
+uid = "mcq:python-programming-variables-65db5d43"
+text = "Which of the following is not a valid data type?"
+explanation = "In Python, the decimal data type is not built-in but can be imported from the decimal module. The other data types listed ( int , float , and str ) are built-in data types in Python. from decimal import Decimal # Using the Decimal data type to perform precise arithmetic x = Decimal('10.5') y = Decimal('3') result = x / y print(result) # Output: 3.500000000000000000000000000"
+
+[[questions.choices]]
+text = "int"
+
+[[questions.choices]]
+text = "float"
+
+[[questions.choices]]
+text = "decimal"
+is_correct = true
+
+[[questions.choices]]
+text = "str"
+
+[[questions]]
+uid = "mcq:python-programming-variables-2d34821b"
+text = "What is the value of x after executing the following code? x = 5 x = \"IndiaBIX\""
+explanation = "In Python, variables can be assigned to different data types. When a variable is assigned to a new value, the old value is overwritten with the new value. In this case, the variable x is first assigned to the integer 5 , but is then reassigned to the string \"IndiaBIX\" ."
+
+[[questions.choices]]
+text = "5"
+
+[[questions.choices]]
+text = "\"IndiaBIX\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"5\""
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-62a63661"
+text = "Which of the following is a valid way to concatenate two strings?"
+explanation = "In Python, the + operator is used to concatenate two strings. For example, \"Hello, \" + \"IndiaBIX\" would result in the string \"Hello, IndiaBIX\" ."
+
+[[questions.choices]]
+text = "str1 . str2"
+
+[[questions.choices]]
+text = "str1 + str2"
+is_correct = true
+
+[[questions.choices]]
+text = "str1 * str2"
+
+[[questions.choices]]
+text = "str1 | str2"
+
+[[questions]]
+uid = "mcq:python-programming-variables-061a58a4"
+text = "What is the output of the following code: x = 10; y = 3 z = x % y print(z)"
+explanation = "In Python, the % operator is used to calculate the remainder of a division operation. In this case, 10 divided by 3 has a remainder of 1, which is stored in the variable z and printed to the console. Python does not usually use explicit line-ending characters; the parser can almost always figure out where a statement ends from the positioning of newlines. However, Python's syntax allows you to use a semicolon to end a statement instead, which allows you to place multiple statements on a single line."
+
+[[questions.choices]]
+text = "1"
+is_correct = true
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "9"
+
+[[questions.choices]]
+text = "Results an error due to the semicolon ( ; ) ."
+
+[[questions]]
+uid = "mcq:python-programming-variables-a8f91b29"
+text = "Which of the following is true about Python variable names?"
+explanation = "In Python, variable names are case-sensitive, which means that my_variable and My_Variable are two different variable names. Variable names can be any length and can contain letters, numbers, and underscores, but cannot begin with a number and cannot contain special characters like @ or $."
+
+[[questions.choices]]
+text = "Variable names are case-sensitive"
+is_correct = true
+
+[[questions.choices]]
+text = "Variable names cannot be longer than 32 characters"
+
+[[questions.choices]]
+text = "Variable names can contain special characters like @ or $"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-f392f69c"
+text = "What is the value of x after executing the following code: x = [1, 2, 3] y = x x[0] = 4 print(y)"
+explanation = "In Python, when a list is assigned to a variable, the variable holds a reference to the list rather than a copy of the list. In this case, the variable y holds a reference to the same list as x . When x[0] is changed to 4 , the list is modified and both x and y reflect this change."
+
+[[questions.choices]]
+text = "[4, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[4, 2, 2]"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-b2f7ff44"
+text = "Which of the following is a valid way to create an empty list?"
+explanation = "In Python, you can create an empty list using the following ways: # Using square brackets: my_list = [] #Using the list() constructor: my_list = list() Both of these methods will create an empty list in Python."
+
+[[questions.choices]]
+text = "my_list = []"
+is_correct = true
+
+[[questions.choices]]
+text = "my_list = lst()"
+
+[[questions.choices]]
+text = "my_list = {}"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-5ef00f9e"
+text = "What is the difference between a global variable and a local variable?"
+explanation = "In Python, a global variable is a variable that is defined outside of any function and can be accessed from anywhere in the code. A local variable, on the other hand, is a variable that is defined within a function and can only be accessed within that function. Global variables exist throughout the entire program's execution, while local variables are created when a function is called and are destroyed when the function completes. Therefore, global variables have a longer lifespan than local variables."
+
+[[questions.choices]]
+text = "Global variables have a shorter lifespan than local variables."
+
+[[questions.choices]]
+text = "Global variables can only be accessed within a specific function, while local variables can be accessed anywhere in the code."
+
+[[questions.choices]]
+text = "Global variables can be accessed anywhere in the code, while local variables can only be accessed within a specific function."
+is_correct = true
+
+[[questions.choices]]
+text = "There is no difference between a global variable and a local variable."
+
+[[questions]]
+uid = "mcq:python-programming-variables-336023df"
+text = "Which of the following is a valid way to access the last item in a list called my_list ?"
+explanation = "In Python, negative indices can be used to access elements from the end of a list. An index of -1 refers to the last item in the list, -2 refers to the second-to-last item, and so on. So my_list[-1] would access the last item in the list."
+
+[[questions.choices]]
+text = "my_list.last"
+
+[[questions.choices]]
+text = "my_list[-1]"
+is_correct = true
+
+[[questions.choices]]
+text = "my_list[0]"
+
+[[questions.choices]]
+text = "my_list[len(my_list)]"
+
+[[questions]]
+uid = "mcq:python-programming-variables-3688a165"
+text = "What is the value of x after executing the following code: x = 10 x += 5 x *= 2 print(x)"
+explanation = "In Python, the += operator is used to add a value to a variable, and the *= operator is used to multiply a variable by a value. In this case, x starts at 10, then 5 is added to it to make it 15, and then it is multiplied by 2 to make it 30. The final value of x is 30."
+
+[[questions.choices]]
+text = "15"
+
+[[questions.choices]]
+text = "25"
+
+[[questions.choices]]
+text = "30"
+is_correct = true
+
+[[questions.choices]]
+text = "125"
+
+[[questions]]
+uid = "mcq:python-programming-variables-b95b310c"
+text = "What is the output of the following code: x = \"Hello\" y = \"IndiaBIX\" print(y + x)"
+explanation = "In Python, the + operator can be used to concatenate strings. In this case, the variables x and y hold the strings \"Hello\" and \"IndiaBIX\" , respectively. When they are concatenated with the + operator, the result y+x is \"IndiaBIXHello\" ."
+
+[[questions.choices]]
+text = "IndiaBIXHello"
+is_correct = true
+
+[[questions.choices]]
+text = "IndiaBIX Hello"
+
+[[questions.choices]]
+text = "HelloIndiaBIX"
+
+[[questions.choices]]
+text = "Hello IndiaBIX"
+
+[[questions]]
+uid = "mcq:python-programming-variables-26e02763"
+text = "What is the value of y after executing the following code: x = [1, 2, 3] y = x x = [4, 5, 6] print(y)"
+explanation = "In this code, the variable x is initially assigned a list containing the values 1, 2, and 3. The variable y is then assigned the same list that x holds a reference to. However, when x is reassigned a new list containing the values 4, 5, and 6, y still holds a reference to the original list [1, 2, 3] . So when y is printed to the console, it prints [1, 2, 3] ."
+
+[[questions.choices]]
+text = "[4, 5, 6]"
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5, 6]"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-18616eee"
+text = "Which of the following is a valid way to check if a value is in a list called my_list ?"
+explanation = "In Python, the in and not in operators can be used to check if a value is or is not in a list, respectively."
+
+[[questions.choices]]
+text = "if my_value in my_list"
+is_correct = true
+
+[[questions.choices]]
+text = "if my_list[ my_value ]"
+
+[[questions.choices]]
+text = "if my_value in my_list == True"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-becc3407"
+text = "What is the output of the following code: my_list = [1, 2, 3] my_list[1] = 4 print(my_list)"
+explanation = "In this code, the variable my_list is initially assigned a list containing the values 1, 2, and 3. The second element of the list (which has an index of 1) is then changed to 4 using the assignment operator = . When my_list is printed to the console, it shows the modified list [1, 4, 3] ."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[1, 4, 3]"
+is_correct = true
+
+[[questions.choices]]
+text = "[4, 2, 3]"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-17f80abc"
+text = "What is the output of the following code: my_string = \"hello\" my_string[1] = \"a\" print(my_string)"
+explanation = "In Python, strings are immutable, which means their individual characters cannot be modified once they're created. Attempting to change a character of a string using the index operator [ ] results in a TypeError."
+
+[[questions.choices]]
+text = "hello"
+
+[[questions.choices]]
+text = "hallo"
+
+[[questions.choices]]
+text = "An error is raised"
+is_correct = true
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-04d98015"
+text = "Which of the following statements about Python variables is true?"
+explanation = "Python is a dynamically typed language. In Python, a variable's type is inferred from the value it's assigned. A variable's scope is determined by where it's defined in the code. For example: a, b, c = 1, 2, 3 This statement assigns the values 1 , 2 , and 3 to the variables a , b , and c , respectively. You can also assign the same value to multiple variables in one line: a = b = c = \"Orange\" This statement assigns the value \"Orange\" to the variables a , b , and c . If you have a collection of values in a list, tuple, etc. Python allows you to extract the values into variables. This is called unpacking. For example: fruits = [\"apple\", \"banana\", \"cherry\"] a, b, c = fruits This statement extracts the values \"apple\" , \"banana\" , and \"cherry\" from the list fruits and assigns them to the variables a , b , and c , respectively."
+
+[[questions.choices]]
+text = "Python is a statically typed language."
+
+[[questions.choices]]
+text = "A variable must be declared with a type before it can be used."
+
+[[questions.choices]]
+text = "Python allows multiple assignments in a single line."
+is_correct = true
+
+[[questions.choices]]
+text = "A variable's scope is determined by the type of data it holds."
+
+[[questions]]
+uid = "mcq:python-programming-variables-72cf0ba7"
+text = "What is the output of the following code: x = 10 y = 5 x, y = y, x print(x, y)"
+explanation = "In this code, two variables x and y are assigned the values 10 and 5 respectively. The third line swaps the values of the variables using the tuple packing and unpacking technique. When the variables are printed to the console, the output is 5 10."
+
+[[questions.choices]]
+text = "5 10"
+is_correct = true
+
+[[questions.choices]]
+text = "10 5"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-30af29cc"
+text = "Which of the following is true about global variables?"
+explanation = "Global variables are defined outside of any function, and can be accessed and modified from anywhere in the code. However, it's generally not recommended to use global variables extensively, as they can make the code harder to understand and debug."
+
+[[questions.choices]]
+text = "They can only be accessed within a function."
+
+[[questions.choices]]
+text = "They can be accessed and modified anywhere in the code."
+is_correct = true
+
+[[questions.choices]]
+text = "They can be accessed but can't be modified anywhere in the code."
+
+[[questions.choices]]
+text = "They can be accessed anywhere in the code, but can only be modified within a function."
+
+[[questions]]
+uid = "mcq:python-programming-variables-14789e5e"
+text = "Which of the following statements about Python constants is true?"
+explanation = "Python doesn't have a built-in constant type, unlike some other programming languages. Conventionally, constants in Python are defined using all uppercase letters to indicate that their values should not be changed, but this is only a convention and not enforced by the language."
+
+[[questions.choices]]
+text = "They are variables whose values cannot be changed."
+
+[[questions.choices]]
+text = "They are defined using the const keyword."
+
+[[questions.choices]]
+text = "Python doesn't have a built-in constant type."
+is_correct = true
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-903d3c51"
+text = "What is the output of the following code: my_dict = {'a': 1, 'b': 2, 'c': 3} del my_dict['b'] print(my_dict)"
+explanation = "In this code, a dictionary my_dict is defined with three key-value pairs. The second line uses the del statement to remove the key-value pair with the key 'b' from the dictionary. When the dictionary is printed to the console, it shows the modified dictionary {'a': 1, 'c': 3} ."
+
+[[questions.choices]]
+text = "{'a': 1}"
+
+[[questions.choices]]
+text = "{'a': 1, 'c': 3}"
+is_correct = true
+
+[[questions.choices]]
+text = "{'a': 1, 'b': 2, 'c': 3}"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-938e9db0"
+text = "Which of the following is a valid way to convert a string '10' to an integer?"
+explanation = "int('10') is the correct way to convert a string to an integer in Python. '10'.toint() is not a valid method for converting a string to an integer; instead, it will raise an AttributeError. integer('10', base=10) is also not a valid way to convert a string to an integer, it will raise a NameError: name 'integer' is not defined ."
+
+[[questions.choices]]
+text = "int('10')"
+is_correct = true
+
+[[questions.choices]]
+text = "'10'.toint()"
+
+[[questions.choices]]
+text = "integer('10', base=10)"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-466e7515"
+text = "What is the output of the following code: my_list = [1, 2, 3, 4] my_list[1:3] = [5, 6] print(my_list)"
+explanation = "In this code, a list my_list is defined with four elements. The second line uses slice assignment to replace the second and third elements of the list with the new list [5, 6] . When the modified list is printed to the console, the output is [1, 5, 6, 4] ."
+
+[[questions.choices]]
+text = "[1, 2, 3, 4]"
+
+[[questions.choices]]
+text = "[1, 5, 6, 4]"
+is_correct = true
+
+[[questions.choices]]
+text = "[1, 2, 5, 6, 4]"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-76ac035e"
+text = "Which of the following is NOT a valid way to declare a tuple?"
+explanation = "my_tuple = tuple(1, 2, 3) is not a valid way to declare a tuple in Python. Instead, you can use my_tuple = 1, 2, 3 or my_tuple = (1, 2, 3) to create a tuple directly, or use the tuple() function to convert another iterable (like a list) into a tuple. For example: my_tuple = tuple([1, 2, 3])"
+
+[[questions.choices]]
+text = "my_tuple = 1, 2, 3"
+
+[[questions.choices]]
+text = "my_tuple = (1, 2, 3)"
+
+[[questions.choices]]
+text = "my_tuple = tuple(1, 2, 3)"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above are valid"
+
+[[questions]]
+uid = "mcq:python-programming-variables-2ca59d3c"
+text = "What is the output of the following code: x = 5 y = x x = 10 print(y)"
+explanation = "In this code, a variable x is assigned the value 5, and a variable y is assigned the same value by copying the value of x . The value of x is then changed to 10, but the value of y remains unchanged at 5. When the value of y is printed to the console, the output is 5."
+
+[[questions.choices]]
+text = "5"
+is_correct = true
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:python-programming-variables-43306fcd"
+text = "Which of the following is true about the pass statement?"
+explanation = "The pass statement in Python is used as a placeholder for code that has not been implemented yet. It is a keyword that creates an empty code block and does nothing. It is commonly used when defining functions, loops, and conditional statements that will be filled in later."
+
+[[questions.choices]]
+text = "It is a keyword used to create empty code blocks."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to terminate a loop or a function."
+
+[[questions.choices]]
+text = "It is used to raise an exception."
+
+[[questions.choices]]
+text = "It is not a valid keyword in Python."
+
+[[questions]]
+uid = "mcq:python-programming-variables-b4390af4"
+text = "What is the output of the following code: my_dict = {\"a\": 1, \"b\": 2} my_dict[\"c\"] = 3 print(my_dict)"
+explanation = "In this code, a dictionary my_dict is defined with two key-value pairs. The second line adds a new key \"c\" with the value 3 to the dictionary. When the modified dictionary is printed to the console, the output is {\"a\": 1, \"b\": 2, \"c\": 3} ."
+
+[[questions.choices]]
+text = "{\"a\": 1, \"b\": 2}"
+
+[[questions.choices]]
+text = "{\"a\": 1, \"b\": 2, \"c\": 3}"
+is_correct = true
+
+[[questions.choices]]
+text = "{\"c\": 3}"
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-f25eba2d"
+text = "What is the output of the following code: my_string = \"hello world\" print(my_string[1:8:2])"
+explanation = "In this code, a string my_string is defined with the value \"hello world\" . The second line uses slice notation to select every second character from the substring starting at index 1 and ending at index 8. The expression my_string[1:8:2] selects the characters with the following indices: 1, 3, 5, and 7, which correspond to \"el o\" in the string \"hello world\" . The resulting substring is \"el o\" , which is then printed to the console."
+
+[[questions.choices]]
+text = "eoo"
+
+[[questions.choices]]
+text = "el o"
+is_correct = true
+
+[[questions.choices]]
+text = "elwrd"
+
+[[questions.choices]]
+text = "hlowr"
+
+[[questions]]
+uid = "mcq:python-programming-variables-ffc68635"
+text = "Which of the following is a valid way to delete a key-value pair from a dictionary?"
+explanation = "The del keyword can be used to remove a key-value pair from a dictionary. To delete the pair with key \"key\", you can use the syntax del my_dict[\"key\"] . Other methods for removing key-value pairs from a dictionary include using the pop() method or the clear() method. 1. Using the pop() method: my_dict.pop(\"key\") This method removes the key and returns its value. If the key is not found, a specified default value is returned, or a KeyError is raised. 2. Using the clear() method: my_dict = {\"a\": 1, \"b\": 2, \"c\": 3} my_dict.clear() print(my_dict) # Output: {} It does not delete individual key-value pairs, but rather empties the entire dictionary."
+
+[[questions.choices]]
+text = "my_dict.delete(\"key\")"
+
+[[questions.choices]]
+text = "del my_dict[\"key\"]"
+is_correct = true
+
+[[questions.choices]]
+text = "my_dict.del(\"key\")"
+
+[[questions.choices]]
+text = "All of the above are valid"
+
+[[questions]]
+uid = "mcq:python-programming-variables-c1c13ef7"
+text = "What is the output of the following code: my_list = [1, 2, 3] my_list.append([4, 5]) print(my_list)"
+explanation = "In this code, a list my_list is defined with the values [1, 2, 3] . The second line appends the list [4, 5] to my_list . When the modified list is printed to the console, the output is [1, 2, 3, [4, 5]] ."
+
+[[questions.choices]]
+text = "[1, 2, 3]"
+
+[[questions.choices]]
+text = "[1, 2, 3, 4, 5]"
+
+[[questions.choices]]
+text = "[1, 2, 3, [4, 5]]"
+is_correct = true
+
+[[questions.choices]]
+text = "An error is raised"
+
+[[questions]]
+uid = "mcq:python-programming-variables-8996261f"
+text = "What is the output of the following code: my_dict = {\"a\": 1, \"b\": 2} del my_dict[\"c\"] print(my_dict)"
+explanation = "The given code attempts to delete the key \"c\" from the dictionary my_dict . However, since \"c\" is not a valid key in the dictionary, the del my_dict[\"c\"] operation will raise a KeyError. Therefore, the output of the code will be a KeyError: Traceback (most recent call last): File \"example.py\", line 2, in del my_dict[\"c\"] KeyError: 'c'"
+
+[[questions.choices]]
+text = "{\"a\": 1, \"b\": 2}"
+
+[[questions.choices]]
+text = "{\"a\": 1, \"b\": 2, \"c\": None}"
+
+[[questions.choices]]
+text = "{\"a\": 1, \"b\": 2, \"c\": undefined}"
+
+[[questions.choices]]
+text = "An error is raised"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-variables-8c27fb1a"
+text = "What is the output of the following code: my_tuple = (1, 2, 3) my_tuple[0] = 4 print(my_tuple)"
+explanation = "In the given code, the tuple my_tuple is created with the values (1, 2, 3) . However, the subsequent attempt to modify the first element of the tuple using the assignment my_tuple[0] = 4 will result in an error. Tuples in Python are immutable, meaning their elements cannot be modified after the tuple is created. Therefore, the code will raise a TypeError when trying to modify the tuple. The output of the code will be: TypeError: 'tuple' object does not support item assignment"
+
+[[questions.choices]]
+text = "(1, 2, 3)"
+
+[[questions.choices]]
+text = "(4, 2, 3)"
+
+[[questions.choices]]
+text = "An error is raised"
+is_correct = true
+
+[[questions.choices]]
+text = "None of the above"

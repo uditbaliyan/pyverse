@@ -1,0 +1,168 @@
+uid = "quiz:c-sharp-programming-generics"
+slug = "c-sharp-programming-generics"
+subject = "c-sharp-programming"
+title = "Generics"
+quiz_type = "mcq"
+instructions = "C# Programming: 9 multiple-choice questions. Source: https://www.indiabix.com/c-sharp-programming/generics/"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-6652f120"
+text = "Which one of the following classes are present System.Collections.Generic namespace? Stack Tree SortedDictionary SortedArray"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1 and 2 only"
+
+[[questions.choices]]
+text = "2 and 4 only"
+
+[[questions.choices]]
+text = "1 and 3 only"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-9d8d0a8f"
+text = "For the code snippet shown below, which of the following statements are valid? public class Generic<T> { public T Field; public void TestSub() { T i = Field + 1; } } class MyProgram { static void Main(string[] args) { Generic<int> gen = new Generic<int>(); gen.TestSub(); } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Addition will produce result 1."
+
+[[questions.choices]]
+text = "Result of addition is system-dependent."
+
+[[questions.choices]]
+text = "Program will generate run-time exception."
+
+[[questions.choices]]
+text = "Compiler will report an error: Operator '+' is not defined for types T and int ."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-7370f546"
+text = "Which of the following statements are valid about generics in .NET Framework? Generics is a language feature. We can create a generic class, however, we cannot create a generic interface in C#.NET. Generics delegates are not allowed in C#.NET. Generics are useful in collection classes in .NET framework. None of the above"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1 and 2 Only"
+
+[[questions.choices]]
+text = "1, 2 and 3 Only"
+
+[[questions.choices]]
+text = "1 and 4 Only"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-aafd975c"
+text = "Which of the following statements is valid about generic procedures in C#.NET?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "All procedures in a Generic class are generic."
+
+[[questions.choices]]
+text = "Only those procedures labeled as Generic are generic."
+
+[[questions.choices]]
+text = "Generic procedures can take at the most one generic parameter."
+
+[[questions.choices]]
+text = "Generic procedures must take at least one type parameter."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-026e534a"
+text = "For the code snippet shown below, which of the following statements are valid? public class TestIndiaBix { public void TestSub<M> (M arg) { Console.Write(arg); } } class MyProgram { static void Main(string[] args) { TestIndiaBix bix = new TestIndiaBix(); bix.TestSub(\"IndiaBIX \"); bix.TestSub(4.2f); } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Program will compile and on execution will print: IndiaBIX 4.2"
+is_correct = true
+
+[[questions.choices]]
+text = "A non generic class Hello cannot have generic subroutine."
+
+[[questions.choices]]
+text = "Compiler will generate an error."
+
+[[questions.choices]]
+text = "Program will generate a run-time exception."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-3064ab69"
+text = "For the code snippet given below, which of the following statements is valid? public class Generic<T> { public T Field; } class Program { static void Main(string[ ] args) { Generic<String> g = new Generic<String>(); g.Field = \"Hello\"; Console.WriteLine(g.Field); } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "It will print string \" Hello \" on the console."
+is_correct = true
+
+[[questions.choices]]
+text = "Name Generic cannot be used as a class name because it's a keyword."
+
+[[questions.choices]]
+text = "Compiler will give an error."
+
+[[questions.choices]]
+text = "Member Field of class Generic is not accessible directly."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-26e94477"
+text = "For the code snippet given below, which of the following statements are valid? public class MyContainer<T> where T: IComparabte { // Insert code here } Class MyContainer requires that it's type argument must implement IComparabte interface. Type argument of class MyContainer must be IComparabte . Compiler will report an error for this block of code. This requirement on type argument is called as constraint."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1 and 2 Only"
+
+[[questions.choices]]
+text = "1, 2 and 3 Only"
+
+[[questions.choices]]
+text = "1 and 4 Only"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-2b1549ea"
+text = "For the code snippet given below, which of the following statements are valid? public class MyContainer<T> where T: class, IComparable { //Insert code here } Class MyContainer requires that it's type argument must implement IComparable interface. Compiler will report an error for this block of code. There are multiple constraints on type argument to MyContainer class. Class MyContainer requires that its type argument must be a reference type and it must implement IComparable interface."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1 and 2 Only"
+
+[[questions.choices]]
+text = "3 and 4 Only"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 3 Only"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-generics-ba92ffde"
+text = "Which of the following statements is valid about advantages of generics?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Generics shift the burden of type safety to the programmer rather than compiler."
+
+[[questions.choices]]
+text = "Generics require use of explicit type casting."
+
+[[questions.choices]]
+text = "Generics provide type safety without the overhead of multiple implementations."
+is_correct = true
+
+[[questions.choices]]
+text = "Generics eliminate the possibility of run-time errors."

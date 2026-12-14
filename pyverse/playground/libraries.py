@@ -207,6 +207,48 @@ def get_library(slug: str) -> Library | None:
     return next((x for x in load_libraries() if x.slug == slug), None)
 
 
+@dataclass(frozen=True)
+class EmbeddedTool:
+    """A third-party in-browser tool shown inside our page (no runtime of ours)."""
+
+    slug: str
+    title: str
+    description: str
+    kind: str
+    src: str  # the iframe address, also offered as "open in a new tab"
+
+    @property
+    def path(self) -> str:
+        return f"/playground/{self.slug}/"
+
+
+#: Tools embedded as-is. JupyterLite is the real JupyterLab running in the browser
+#: (WebAssembly, no server). Add another entry and it gets a card, a page, a sitemap
+#: entry and a freeze seed. Check that the host allows framing before adding one.
+EMBEDDED_TOOLS: tuple[EmbeddedTool, ...] = (
+    EmbeddedTool(
+        slug="jupyterlite",
+        title="JupyterLite",
+        description=(
+            "The full JupyterLab notebook, running entirely in your browser. "
+            "No install, no server, nothing saved to an account."
+        ),
+        kind="Notebook",
+        src="https://jupyterlite.github.io/demo/lab/index.html",
+    ),
+)
+
+
+def get_tool(slug: str) -> EmbeddedTool | None:
+    return next((t for t in EMBEDDED_TOOLS if t.slug == slug), None)
+
+
 def sitemap_entries() -> list[tuple[str, None]]:
-    """``(path, lastmod)`` per library. No lastmod: the files carry no real date."""
-    return [(library.path, None) for library in load_libraries()]
+    """``(path, lastmod)``: the hub, every library and every embedded tool.
+
+    No lastmod: the files carry no real date.
+    """
+    paths = ["/playground/"]
+    paths += [library.path for library in load_libraries()]
+    paths += [tool.path for tool in EMBEDDED_TOOLS]
+    return [(path, None) for path in paths]

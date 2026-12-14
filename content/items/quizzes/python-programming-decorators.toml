@@ -1,0 +1,636 @@
+uid = "quiz:python-programming-decorators"
+slug = "python-programming-decorators"
+subject = "python-programming"
+title = "Decorators"
+quiz_type = "mcq"
+instructions = "Python Programming: 35 multiple-choice questions. Source: https://www.indiabix.com/python-programming/decorators/"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-7bc528e7"
+text = "How does the @property decorator differ from regular methods in a Python class?"
+explanation = "The @property decorator is used to define read-only properties in a class. It allows you to access a method as an attribute without the need for explicit getter methods. However, it doesn't provide a setter method, making the property read-only."
+
+[[questions.choices]]
+text = "It defines a read-only property without a setter method"
+is_correct = true
+
+[[questions.choices]]
+text = "It marks a method as a class method"
+
+[[questions.choices]]
+text = "It is used to create private methods"
+
+[[questions.choices]]
+text = "It enables dynamic method invocation"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-d66f007b"
+text = "Which of the following decorators is used to cache the result of a function to improve performance?"
+explanation = "The @functools.lru_cache decorator is used to cache the result of a function with the least recently used (LRU) strategy, improving the performance by avoiding redundant calculations."
+
+[[questions.choices]]
+text = "@staticmethod"
+
+[[questions.choices]]
+text = "@property"
+
+[[questions.choices]]
+text = "@functools.lru_cache"
+is_correct = true
+
+[[questions.choices]]
+text = "@classmethod"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-026fefa9"
+text = "What does the @wraps decorator do?"
+explanation = "The @wraps decorator is used to preserve the original metadata of a function, including its name, docstring, and other attributes, when creating a wrapper or decorator."
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Provides a way to document and maintain the original function's metadata"
+is_correct = true
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Indicates a method is an instance method"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-8681e355"
+text = "Which built-in decorator is used to enforce that a function is only called once?"
+explanation = "The @functools.singledispatch decorator is used to define a single-dispatch generic function, ensuring that the function is only called once for a particular type."
+
+[[questions.choices]]
+text = "@staticmethod"
+
+[[questions.choices]]
+text = "@functools.lru_cache"
+
+[[questions.choices]]
+text = "@functools.singledispatch"
+is_correct = true
+
+[[questions.choices]]
+text = "@functools.singledispatchmethod"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-fd3998b8"
+text = "What happens when you use the @classmethod decorator on a method in a Python class?"
+explanation = "The @classmethod decorator is used to convert a method into a class method, allowing it to access and modify class-level attributes, rather than instance-level attributes."
+
+[[questions.choices]]
+text = "Marks the method as a static method"
+
+[[questions.choices]]
+text = "Converts the method to a class method"
+is_correct = true
+
+[[questions.choices]]
+text = "Indicates the method is an instance method"
+
+[[questions.choices]]
+text = "Decorates the method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-88b30363"
+text = "Which decorator can be used to measure the execution time of a Python function?"
+explanation = "There is no built-in @functools.timer decorator in Python, but a custom timer decorator can be created using external libraries or by measuring time manually."
+
+[[questions.choices]]
+text = "@functools.lru_cache"
+
+[[questions.choices]]
+text = "@functools.singledispatch"
+
+[[questions.choices]]
+text = "@functools.wraps"
+
+[[questions.choices]]
+text = "@functools.timer"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-decorators-70237643"
+text = "What is the primary purpose of the @functools.singledispatch decorator?"
+explanation = "The @functools.singledispatch decorator in Python is used to enable function overloading based on the type of the first argument."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables function overloading based on argument types"
+is_correct = true
+
+[[questions.choices]]
+text = "Indicates a method is an instance method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-70cd1b81"
+text = "Which decorator is used to ensure that a function is only executed after a certain condition is met?"
+explanation = "There is no built-in @functools.singledispatchmethod decorator in Python, but a custom decorator can be created to execute a function based on a specified condition."
+
+[[questions.choices]]
+text = "@functools.lru_cache"
+
+[[questions.choices]]
+text = "@functools.wraps"
+
+[[questions.choices]]
+text = "@functools.singledispatch"
+
+[[questions.choices]]
+text = "@functools.singledispatchmethod"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-decorators-1bd9463f"
+text = "How can you create a decorator that takes arguments?"
+explanation = "To create a decorator that takes arguments, you can define a higher-order function that returns the actual decorator based on the provided arguments."
+
+[[questions.choices]]
+text = "Using the @staticmethod decorator"
+
+[[questions.choices]]
+text = "Using the @functools.wraps decorator"
+
+[[questions.choices]]
+text = "By defining a higher-order function that returns the actual decorator"
+is_correct = true
+
+[[questions.choices]]
+text = "By using the @classmethod decorator"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-2a83a027"
+text = "When using the @functools.lru_cache decorator, what is the purpose of the maxsize parameter?"
+explanation = "The maxsize parameter in the @functools.lru_cache decorator specifies the maximum number of entries to be stored in the cache. Once this limit is reached, older entries are evicted."
+
+[[questions.choices]]
+text = "Sets the maximum number of cache entries"
+is_correct = true
+
+[[questions.choices]]
+text = "Controls the cache eviction policy"
+
+[[questions.choices]]
+text = "Determines the cache timeout duration"
+
+[[questions.choices]]
+text = "Specifies the maximum recursion depth for caching"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-5dbdf957"
+text = "What is the primary purpose of the @contextmanager decorator?"
+explanation = "The @contextmanager decorator is used to create a context manager, allowing resource allocation and deallocation to be managed using the with statement."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Creates a context manager for resource management"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-a199ef5f"
+text = "Which decorator is commonly used for memoization in Python and can be applied to instance methods?"
+explanation = "The @functools.lru_cache decorator is commonly used for memoization, caching the results of function calls to improve performance. It can be applied to instance methods as well."
+
+[[questions.choices]]
+text = "@staticmethod"
+
+[[questions.choices]]
+text = "@functools.lru_cache"
+is_correct = true
+
+[[questions.choices]]
+text = "@classmethod"
+
+[[questions.choices]]
+text = "@property"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-eb0cc40b"
+text = "What does the @staticmethod decorator do when applied to a method inside a class?"
+explanation = "The @staticmethod decorator is used to mark a method as a static method within a class, indicating that it belongs to the class and not to an instance."
+
+[[questions.choices]]
+text = "Converts the method to a class method"
+
+[[questions.choices]]
+text = "Marks the method as a static method"
+is_correct = true
+
+[[questions.choices]]
+text = "Indicates the method is an instance method"
+
+[[questions.choices]]
+text = "Decorates the method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-1773e453"
+text = "Which decorator is used to declare abstract methods in a Python class?"
+explanation = "The @abstractmethod decorator is used to declare abstract methods in an abstract base class, indicating that concrete subclasses must implement these methods."
+
+[[questions.choices]]
+text = "@abstractmethod"
+is_correct = true
+
+[[questions.choices]]
+text = "@staticmethod"
+
+[[questions.choices]]
+text = "@classmethod"
+
+[[questions.choices]]
+text = "@property"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-830ac8e4"
+text = "How does the @staticmethod decorator differ from the @classmethod decorator?"
+explanation = "@staticmethod allows a method to be called on both instances and the class itself, while @classmethod is specifically for class-level attribute access and can only be called on instances."
+
+[[questions.choices]]
+text = "@staticmethod is used for dynamic method invocation, while @classmethod is used for class-level attribute access."
+
+[[questions.choices]]
+text = "@staticmethod can be called on instances and the class itself, while @classmethod is only callable on instances."
+is_correct = true
+
+[[questions.choices]]
+text = "@staticmethod is used to convert a method to a class method, while @classmethod is used to mark a method as a static method."
+
+[[questions.choices]]
+text = "@staticmethod is used to indicate a method is an instance method, while @classmethod is used for dynamic method invocation."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-703319e8"
+text = "Which decorator is commonly used for retrying a function with a specified delay in case of failure?"
+explanation = "There is no built-in @functools.retry decorator in Python, but custom decorators can be created for retrying a function with a specified delay in case of failure."
+
+[[questions.choices]]
+text = "@functools.retry"
+is_correct = true
+
+[[questions.choices]]
+text = "@functools.retry_on_fail"
+
+[[questions.choices]]
+text = "@functools.retriable"
+
+[[questions.choices]]
+text = "@functools.retry_with_delay"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-6e98d9c6"
+text = "How does the @property decorator differ from the @staticmethod decorator?"
+explanation = "@property is used to define read-only properties without the need for explicit getter methods. @staticmethod is used to mark a method as a static method within a class."
+
+[[questions.choices]]
+text = "@property is used for dynamic property access, while @staticmethod is used for class-level attribute access."
+
+[[questions.choices]]
+text = "@property is used to define read-only properties, while @staticmethod is used to convert a method to a class method."
+is_correct = true
+
+[[questions.choices]]
+text = "@property is used for dynamic method invocation, while @staticmethod is used to indicate a method is an instance method."
+
+[[questions.choices]]
+text = "@property is used to convert a method to a class method, while @staticmethod is used for dynamic method invocation."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-75089496"
+text = "Which decorator is commonly used for rate-limiting function calls?"
+explanation = "There is no built-in @functools.ratelimit decorator in Python, but custom decorators can be created for rate-limiting function calls."
+
+[[questions.choices]]
+text = "@functools.ratelimit"
+is_correct = true
+
+[[questions.choices]]
+text = "@functools.limitrate"
+
+[[questions.choices]]
+text = "@functools.ratelimiter"
+
+[[questions.choices]]
+text = "@functools.limitcalls"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-5936fbfa"
+text = "What is the purpose of the @functools.lru_cache decorator's typed parameter?"
+explanation = "The @functools.lru_cache decorator's typed parameter, when set to True , uses a different cache for each distinct data type, preventing collisions between values of different types."
+
+[[questions.choices]]
+text = "It enforces strong typing for the cached values."
+
+[[questions.choices]]
+text = "It uses a different cache for each data type."
+is_correct = true
+
+[[questions.choices]]
+text = "It enables caching for functions with different argument types."
+
+[[questions.choices]]
+text = "It specifies the maximum size of the cache."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-014b54bf"
+text = "What is the primary purpose of the @functools.total_ordering decorator?"
+explanation = "The @functools.total_ordering decorator is used to automatically generate rich comparison methods (e.g., __eq__ , __lt__ ) based on a minimal set of comparison methods provided in the class. @functools.total_ordering class MyClass: def __init__(self, value): self.value = value def __eq__(self, other): return self.value == other.value def __lt__(self, other): return self.value < other.value"
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables automatic generation of rich comparison methods"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-0b4ddcfe"
+text = "What is the purpose of the @functools.retry decorator?"
+explanation = "The @functools.retry decorator is used to retry a function with a specified delay in case of failure. @functools.retry(max_retries=3, delay=2) def unstable_function(): # Function implementation"
+
+[[questions.choices]]
+text = "Retries a function with a specified delay in case of failure"
+is_correct = true
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions.choices]]
+text = "Provides a way to document and maintain the original function's metadata"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-e1d339a9"
+text = "What is the purpose of the @functools.singledispatchmethod decorator?"
+explanation = "The @functools.singledispatchmethod decorator in Python is used to enable function overloading based on the type of the first argument within a class."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables function overloading based on argument types"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-9956b82d"
+text = "What does the @functools.cached_property decorator do when applied to a method inside a class?"
+explanation = "The @functools.cached_property decorator caches the result of a method and returns the cached value on subsequent calls."
+
+[[questions.choices]]
+text = "Converts the method to a class method"
+
+[[questions.choices]]
+text = "Marks the method as a static method"
+
+[[questions.choices]]
+text = "Caches the result of the method and returns the cached value"
+is_correct = true
+
+[[questions.choices]]
+text = "Decorates the method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-e3ec0f25"
+text = "How does the @functools.singledispatch decorator differ from @functools.singledispatchmethod ?"
+explanation = "@functools.singledispatch is used for functions, providing a mechanism for function overloading based on argument types, while @functools.singledispatchmethod serves the same purpose but is specifically designed for methods within a class."
+
+[[questions.choices]]
+text = "@functools.singledispatch is used for functions, while @functools.singledispatchmethod is used for methods."
+is_correct = true
+
+[[questions.choices]]
+text = "@functools.singledispatch is used for static methods, while @functools.singledispatchmethod is used for instance methods."
+
+[[questions.choices]]
+text = "@functools.singledispatch is used for class-level attribute access, while @functools.singledispatchmethod is used for dynamic method invocation."
+
+[[questions.choices]]
+text = "There is no difference; they serve the same purpose."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-d283846a"
+text = "What is the primary purpose of the @functools.cached_property decorator?"
+explanation = "The @functools.cached_property decorator is used to cache the result of a method and return the cached value on subsequent calls, improving performance by avoiding redundant computations."
+
+[[questions.choices]]
+text = "Caches the results of function calls to improve performance"
+is_correct = true
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Declares an abstract method in a Python class"
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-6abf2f58"
+text = "What is the primary purpose of the @contextlib.contextmanager decorator?"
+explanation = "The @contextlib.contextmanager decorator is used to define a generator-based context manager, enabling the use of the 'with' statement for resource management."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables the use of the 'with' statement for resource management"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-02f46f82"
+text = "What does the @functools.cmp_to_key decorator do?"
+explanation = "The @functools.cmp_to_key decorator is used to convert an old-style comparison function to a key function, making it compatible with functions that require a key for comparison."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables the use of the 'with' statement for resource management"
+
+[[questions.choices]]
+text = "Converts an old-style comparison function to a key function"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-83d39979"
+text = "What is the primary purpose of the @functools.cached_property decorator?"
+explanation = "The @functools.cached_property decorator is used to cache the result of a method and return the cached value on subsequent calls, improving performance by avoiding redundant computations."
+
+[[questions.choices]]
+text = "Caches the results of function calls to improve performance"
+is_correct = true
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Declares an abstract method in a Python class"
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-6fab4355"
+text = "How does the @functools.partialmethod decorator differ from @functools.partial ?"
+explanation = "@functools.partialmethod is specifically designed for methods in a class, allowing for partial application of arguments, while @functools.partial is used for functions in general."
+
+[[questions.choices]]
+text = "@functools.partialmethod is applied to methods, while @functools.partial is applied to functions."
+is_correct = true
+
+[[questions.choices]]
+text = "@functools.partialmethod is used for class-level attribute access."
+
+[[questions.choices]]
+text = "@functools.partialmethod is used for dynamic method invocation."
+
+[[questions.choices]]
+text = "@functools.partialmethod is used to create partially-applied functions with fixed arguments."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-37626efe"
+text = "How does the @contextlib.asynccontextmanager decorator differ from @contextlib.contextmanager ?"
+explanation = "@contextlib.asynccontextmanager is specifically designed for creating asynchronous context managers, allowing the use of the 'async with' statement."
+
+[[questions.choices]]
+text = "@contextlib.asynccontextmanager is used for asynchronous context managers."
+is_correct = true
+
+[[questions.choices]]
+text = "@contextlib.asynccontextmanager is used for synchronous context managers."
+
+[[questions.choices]]
+text = "There is no difference; they serve the same purpose."
+
+[[questions.choices]]
+text = "@contextlib.contextmanager is used for decorators."
+
+[[questions]]
+uid = "mcq:python-programming-decorators-a6d240c6"
+text = "What is the purpose of the @contextlib.asynccontextmanager decorator?"
+explanation = "The @contextlib.asynccontextmanager decorator is used for creating asynchronous context managers, enabling the use of the 'async with' statement in asynchronous code."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Enables the use of the 'with' statement for resource management in asynchronous code"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-815d1114"
+text = "What is the primary use case for the @contextlib.suppress decorator?"
+explanation = "The @contextlib.suppress decorator is used to suppress specified exceptions within a context, allowing the code to continue execution even if those exceptions are raised."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Suppresses specified exceptions within a context"
+is_correct = true
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-9932b7bc"
+text = "What is the purpose of the @functools.lru_cache decorator's maxsize parameter?"
+explanation = "The @functools.lru_cache decorator's maxsize parameter controls the maximum number of function calls to be cached."
+
+[[questions.choices]]
+text = "The maximum number of unique arguments to be cached"
+
+[[questions.choices]]
+text = "The maximum size of the cache in bytes"
+
+[[questions.choices]]
+text = "The maximum number of function calls to be cached"
+is_correct = true
+
+[[questions.choices]]
+text = "The maximum number of distinct values to be cached"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-1c66ada5"
+text = "What is the primary use case for the @contextlib.ExitStack ?"
+explanation = "The @contextlib.ExitStack is used for managing a stack of cleanup callbacks, making it useful for managing resources within a context."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Manages a stack of cleanup callbacks for managing resources"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"
+
+[[questions]]
+uid = "mcq:python-programming-decorators-7442e9ad"
+text = "What is the primary use case for the @contextlib.redirect_stdout decorator?"
+explanation = "The @contextlib.redirect_stdout decorator is used to redirect standard output to a specified file or file-like object within a context."
+
+[[questions.choices]]
+text = "Converts a method to a class method"
+
+[[questions.choices]]
+text = "Redirects standard output to a specified file or file-like object"
+is_correct = true
+
+[[questions.choices]]
+text = "Marks a method as a static method"
+
+[[questions.choices]]
+text = "Decorates a method with dynamic behavior"

@@ -1,0 +1,150 @@
+uid = "quiz:java-programming-garbage-collections"
+slug = "java-programming-garbage-collections"
+subject = "java-programming"
+title = "Garbage Collections"
+quiz_type = "mcq"
+instructions = "Java Programming: 8 multiple-choice questions. Source: https://www.indiabix.com/java-programming/garbage-collections/"
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-99af1aa9"
+text = "void start() { A a = new A(); B b = new B(); a.s(b); b = null; /* Line 5 */ a = null; /* Line 6 */ System.out.println(\"start completed\"); /* Line 7 */ } When is the B object, created in line 3, eligible for garbage collection?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "after line 5"
+
+[[questions.choices]]
+text = "after line 6"
+
+[[questions.choices]]
+text = "after line 7"
+
+[[questions.choices]]
+text = "There is no way to be absolutely certain."
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-0478dde9"
+text = "class HappyGarbage01 { public static void main(String args[]) { HappyGarbage01 h = new HappyGarbage01(); h.methodA(); /* Line 6 */ } Object methodA() { Object obj1 = new Object(); Object [] obj2 = new Object[1]; obj2[0] = obj1; obj1 = null; return obj2[0]; } } Where will be the most chance of the garbage collector being invoked?"
+explanation = "Option D is correct. Garbage collection takes place after the method has returned its reference to the object. The method returns to line 6, there is no reference to store the return value. so garbage collection takes place after line 6. Option A is wrong. Because the reference to obj1 is stored in obj2[0] . The Object obj1 still exists on the heap and can be accessed by an active thread through the reference stored in obj2[0] . Option B is wrong. Because it is only one of the references to the object obj1 , the other reference is maintained in obj2[0] . Option C is wrong. The garbage collector will not be called here because a reference to the object is being maintained and returned in obj2[0] ."
+
+[[questions.choices]]
+text = "After line 9"
+
+[[questions.choices]]
+text = "After line 10"
+
+[[questions.choices]]
+text = "After line 11"
+
+[[questions.choices]]
+text = "Garbage collector never invoked in methodA()"
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-7357c39e"
+text = "class Bar { } class Test { Bar doBar() { Bar b = new Bar(); /* Line 6 */ return b; /* Line 7 */ } public static void main (String args[]) { Test t = new Test(); /* Line 11 */ Bar newBar = t.doBar(); /* Line 12 */ System.out.println(\"newBar\"); newBar = new Bar(); /* Line 14 */ System.out.println(\"finishing\"); /* Line 15 */ } } At what point is the Bar object, created on line 6, eligible for garbage collection?"
+explanation = "Option B is correct. All references to the Bar object created on line 6 are destroyed when a new reference to a new Bar object is assigned to the variable newBar on line 14. Therefore the Bar object, created on line 6, is eligible for garbage collection after line 14. Option A is wrong. This actually protects the object from garbage collection. Option C is wrong. Because the reference in the doBar() method is returned on line 7 and is stored in newBar on line 12. This preserver the object created on line 6. Option D is wrong. Not applicable because the object is eligible for garbage collection after line 14."
+
+[[questions.choices]]
+text = "after line 12"
+
+[[questions.choices]]
+text = "after line 14"
+is_correct = true
+
+[[questions.choices]]
+text = "after line 7, when doBar() completes"
+
+[[questions.choices]]
+text = "after line 15, when main() completes"
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-7f8e0862"
+text = "class Test { private Demo d; void start() { d = new Demo(); this.takeDemo(d); /* Line 7 */ } /* Line 8 */ void takeDemo(Demo demo) { demo = null; demo = new Demo(); } } When is the Demo object eligible for garbage collection?"
+explanation = "Option D is correct. By a process of elimination. Option A is wrong. The variable d is a member of the Test class and is never directly set to null. Option B is wrong. A copy of the variable d is set to null and not the actual variable d . Option C is wrong. The variable d exists outside the start() method (it is a class member). So, when the start() method finishes the variable d still holds a reference."
+
+[[questions.choices]]
+text = "After line 7"
+
+[[questions.choices]]
+text = "After line 8"
+
+[[questions.choices]]
+text = "After the start() method completes"
+
+[[questions.choices]]
+text = "When the instance running this code is made eligible for garbage collection."
+is_correct = true
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-6cab244e"
+text = "public class X { public static void main(String [] args) { X x = new X(); X x2 = m1(x); /* Line 6 */ X x4 = new X(); x2 = x4; /* Line 8 */ doComplexStuff(); } static X m1(X mx) { mx = new X(); return mx; } } After line 8 runs. how many objects are eligible for garbage collection?"
+explanation = "By the time line 8 has run, the only object without a reference is the one generated as a result of line 6. Remember that \"Java is pass by value,\" so the reference variable x is not affected by the m1() method. Ref: http://www.javaworld.com/javaworld/javaqa/2000-05/03-qa-0526-pass.html"
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "1"
+is_correct = true
+
+[[questions.choices]]
+text = "2"
+
+[[questions.choices]]
+text = "3"
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-1035e878"
+text = "public Object m() { Object o = new Float(3.14F); Object [] oa = new Object[l]; oa[0] = o; /* Line 5 */ o = null; /* Line 6 */ oa[0] = null; /* Line 7 */ return o; /* Line 8 */ } When is the Float object, created in line 3, eligible for garbage collection?"
+explanation = "Option A is wrong. This simply copies the object reference into the array. Option B is wrong. The reference o is set to null, but, oa[0] still maintains the reference to the Float object. Option C is correct. The thread of execution will then not have access to the object."
+
+[[questions.choices]]
+text = "just after line 5"
+
+[[questions.choices]]
+text = "just after line 6"
+
+[[questions.choices]]
+text = "just after line 7"
+is_correct = true
+
+[[questions.choices]]
+text = "just after line 8"
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-73200153"
+text = "class X2 { public X2 x; public static void main(String [] args) { X2 x2 = new X2(); /* Line 6 */ X2 x3 = new X2(); /* Line 7 */ x2.x = x3; x3.x = x2; x2 = new X2(); x3 = x2; /* Line 11 */ doComplexStuff(); } } after line 11 runs, how many objects are eligible for garbage collection?"
+explanation = "This is an example of the islands of isolated objects. By the time line 11 has run, the objects instantiated in lines 6 and 7 are referring to each other, but no live thread can reach either of them."
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "2"
+is_correct = true
+
+[[questions.choices]]
+text = "3"
+
+[[questions]]
+uid = "mcq:java-programming-garbage-collections-41210045"
+text = "What allows the programmer to destroy an object x?"
+explanation = "Option D is correct. When an object is no longer referenced, it may be reclaimed by the garbage collector. If an object declares a finalizer, the finalizer is executed before the object is reclaimed to give the object a last chance to clean up resources that would not otherwise be released. When a class is no longer needed, it may be unloaded. Option A is wrong. I found 4 delete() methods in all of the Java class structure. They are: delete() - Method in class java.io.File : Deletes the file or directory denoted by this abstract pathname. delete(int, int) - Method in class java.lang.StringBuffer : Removes the characters in a substring of this StringBuffer . delete(int, int) - Method in interface javax.accessibility.AccessibleEditableText : Deletes the text between two indices delete(int, int) - Method in class : javax.swing.text.JTextComponent.AccessibleJTextComponent ; Deletes the text between two indices None of these destroy the object to which they belong. Option B is wrong. I found 19 finalize() methods. The most interesting, from this questions point of view, was the finalize() method in class java.lang.Object which is called by the garbage collector on an object when garbage collection determines that there are no more references to the object. This method does not destroy the object to which it belongs. Option C is wrong. But it is interesting. The Runtime class has many methods, two of which are: getRuntime() - Returns the runtime object associated with the current Java application. gc() - Runs the garbage collector. Calling this method suggests that the Java virtual machine expend effort toward recycling unused objects in order to make the memory they currently occupy available for quick reuse. When control returns from the method call, the virtual machine has made its best effort to recycle all discarded objects. Interesting as this is, it doesn't destroy the object."
+
+[[questions.choices]]
+text = "x.delete()"
+
+[[questions.choices]]
+text = "x.finalize()"
+
+[[questions.choices]]
+text = "Runtime.getRuntime().gc()"
+
+[[questions.choices]]
+text = "Only the garbage collection system can destroy an object."
+is_correct = true

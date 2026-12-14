@@ -1,0 +1,132 @@
+uid = "quiz:c-programming-strings"
+slug = "c-programming-strings"
+subject = "c-programming"
+title = "Strings"
+quiz_type = "mcq"
+instructions = "C Programming: 7 multiple-choice questions. Source: https://www.indiabix.com/c-programming/strings/"
+
+[[questions]]
+uid = "mcq:c-programming-strings-77c11bdc"
+text = "Which of the following function sets first n characters of a string to a given character?"
+explanation = "Declaration : char *strnset(char *s, int ch, size_t n); Sets the first n characters of s to ch #include <stdio.h> #include <string.h> int main(void) { char *string = \"abcdefghijklmnopqrstuvwxyz\"; char letter = 'x'; printf(\"string before strnset: %s\\n\", string); strnset(string, letter, 13); printf(\"string after strnset: %s\\n\", string); return 0; } Output : string before strnset: abcdefghijklmnopqrstuvwxyz string after strnset: xxxxxxxxxxxxxnopqrstuvwxyz"
+
+[[questions.choices]]
+text = "strinit()"
+
+[[questions.choices]]
+text = "strnset()"
+is_correct = true
+
+[[questions.choices]]
+text = "strset()"
+
+[[questions.choices]]
+text = "strcset()"
+
+[[questions]]
+uid = "mcq:c-programming-strings-fbde91ec"
+text = "If the two strings are identical, then strcmp() function returns"
+explanation = "Declaration : strcmp(const char *s1, const char*s2); The strcmp return an int value that is if s1 < s2 returns a value < 0 if s1 == s2 returns 0 if s1 > s2 returns a value > 0"
+
+[[questions.choices]]
+text = "-1"
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "0"
+is_correct = true
+
+[[questions.choices]]
+text = "Yes"
+
+[[questions]]
+uid = "mcq:c-programming-strings-068f93da"
+text = "How will you print \\n on the screen?"
+explanation = "The statement printf(\"\\\\n\"); prints '\\n' on the screen."
+
+[[questions.choices]]
+text = "printf(\"\\n\");"
+
+[[questions.choices]]
+text = "echo \"\\\\n\";"
+
+[[questions.choices]]
+text = "printf('\\n');"
+
+[[questions.choices]]
+text = "printf(\"\\\\n\");"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-strings-4b4c1089"
+text = "The library function used to find the last occurrence of a character in a string is"
+explanation = "Declaration : char *strrchr(const char *s, int c); It scans a string s in the reverse direction, looking for a specific character c . Example : #include <string.h> #include <stdio.h> int main(void) { char text[] = \"I learn through IndiaBIX.com\"; char *ptr, c = 'i'; ptr = strrchr(text, c); if (ptr) printf(\"The position of '%c' is: %d\\n\", c, ptr-text); else printf(\"The character was not found\\n\"); return 0; } Output : The position of 'i' is: 19"
+
+[[questions.choices]]
+text = "strnstr()"
+
+[[questions.choices]]
+text = "laststr()"
+
+[[questions.choices]]
+text = "strrchr()"
+is_correct = true
+
+[[questions.choices]]
+text = "strstr()"
+
+[[questions]]
+uid = "mcq:c-programming-strings-e5bcdc64"
+text = "Which of the following function is used to find the first occurrence of a given string in another string?"
+explanation = "The function strstr() Finds the first occurrence of a substring in another string Declaration : char *strstr(const char *s1, const char *s2); Return Value : On success, strstr returns a pointer to the element in s1 where s2 begins (points to s2 in s1 ). On error (if s2 does not occur in s1 ), strstr returns null. Example : #include <stdio.h> #include <string.h> int main(void) { char *str1 = \"IndiaBIX\", *str2 = \"ia\", *ptr; ptr = strstr(str1, str2); printf(\"The substring is: %s\\n\", ptr); return 0; } Output : The substring is: iaBIX"
+
+[[questions.choices]]
+text = "strchr()"
+
+[[questions.choices]]
+text = "strrchr()"
+
+[[questions.choices]]
+text = "strstr()"
+is_correct = true
+
+[[questions.choices]]
+text = "strnset()"
+
+[[questions]]
+uid = "mcq:c-programming-strings-9af18eab"
+text = "Which of the following function is more appropriate for reading in a multi-word string?"
+explanation = "gets(); collects a string of characters terminated by a new line from the standard input stream stdin #include <stdio.h> int main(void) { char string[80]; printf(\"Enter a string:\"); gets(string); printf(\"The string input was: %s\\n\", string); return 0; } Output : Enter a string: IndiaBIX The string input was: IndiaBIX"
+
+[[questions.choices]]
+text = "printf();"
+
+[[questions.choices]]
+text = "scanf();"
+
+[[questions.choices]]
+text = "gets();"
+is_correct = true
+
+[[questions.choices]]
+text = "puts();"
+
+[[questions]]
+uid = "mcq:c-programming-strings-5173be18"
+text = "Which of the following function is correct that finds the length of a string?"
+explanation = "Option A is the correct function to find the length of given string. Example : #include<stdio.h> int xstrlen(char *s) { int length=0; while(*s!='\\0') { length++; s++; } return (length); } int main() { char d[] = \"IndiaBIX\"; printf(\"Length = %d\\n\", xstrlen(d)); return 0; } Output : Length = 8"
+
+[[questions.choices]]
+text = "int xstrlen(char *s) { int length=0; while(*s!='\\0') { length++; s++; } return (length); }"
+is_correct = true
+
+[[questions.choices]]
+text = "int xstrlen(char s) { int length=0; while(*s!='\\0') length++; s++; return (length); }"
+
+[[questions.choices]]
+text = "int xstrlen(char *s) { int length=0; while(*s!='\\0') length++; return (length); }"
+
+[[questions.choices]]
+text = "int xstrlen(char *s) { int length=0; while(*s!='\\0') s++; return (length); }"

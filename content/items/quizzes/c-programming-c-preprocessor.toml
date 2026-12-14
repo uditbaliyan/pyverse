@@ -1,0 +1,42 @@
+uid = "quiz:c-programming-c-preprocessor"
+slug = "c-programming-c-preprocessor"
+subject = "c-programming"
+title = "C Preprocessor"
+quiz_type = "mcq"
+instructions = "C Programming: 2 multiple-choice questions. Source: https://www.indiabix.com/c-programming/c-preprocessor/"
+
+[[questions]]
+uid = "mcq:c-programming-c-preprocessor-b16e65f7"
+text = "What will the SWAP macro in the following program be expanded to on preprocessing? will the code compile? #include<stdio.h> #define SWAP(a, b, c)(c t; t=a, a=b, b=t) int main() { int x=10, y=20; SWAP(x, y, int); printf(\"%d %d\\n\", x, y); return 0; }"
+explanation = "The code won't compile since declaration of t cannot occur within parenthesis."
+
+[[questions.choices]]
+text = "It compiles"
+
+[[questions.choices]]
+text = "Compiles with an warning"
+
+[[questions.choices]]
+text = "Not compile"
+is_correct = true
+
+[[questions.choices]]
+text = "Compiles and print nothing"
+
+[[questions]]
+uid = "mcq:c-programming-c-preprocessor-58765953"
+text = "In which stage the following code #include<stdio.h> gets replaced by the contents of the file stdio.h"
+explanation = "The preprocessor replaces the line #include <stdio.h> with the system header file of that name. More precisely, the entire text of the file 'stdio.h' replaces the #include directive."
+
+[[questions.choices]]
+text = "During editing"
+
+[[questions.choices]]
+text = "During linking"
+
+[[questions.choices]]
+text = "During execution"
+
+[[questions.choices]]
+text = "During preprocessing"
+is_correct = true

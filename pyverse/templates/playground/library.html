@@ -110,6 +110,7 @@ first Run, and only then does the browser fetch Pyodide.
         <a href="{{ lib.path }}"
            {% if lib.slug == library.slug %}aria-current="page"{% endif %}>{{ lib.title }}</a>
       {% endfor %}
+      {% for tool in tools %}<a href="{{ tool.path }}">{{ tool.title }}</a>{% endfor %}
     </nav>
     <h1 class="mt-5 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ library.title }} Playground</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ library.description }}</p>

@@ -1,0 +1,138 @@
+uid = "quiz:c-programming-library-functions"
+slug = "c-programming-library-functions"
+subject = "c-programming"
+title = "Library Functions"
+quiz_type = "mcq"
+instructions = "C Programming: 8 multiple-choice questions. Source: https://www.indiabix.com/c-programming/library-functions/"
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-a4c7f4d7"
+text = "What will the function rewind() do?"
+explanation = "rewind() takes the file pointer to the beginning of the file. so that the next I/O operation will take place at the beginning of the file. Example: rewind(FilePointer);"
+
+[[questions.choices]]
+text = "Reposition the file pointer to a character reverse."
+
+[[questions.choices]]
+text = "Reposition the file pointer stream to end of file."
+
+[[questions.choices]]
+text = "Reposition the file pointer to begining of that line."
+
+[[questions.choices]]
+text = "Reposition the file pointer to begining of file."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-8a49eb61"
+text = "Input/output function prototypes and macros are defined in which header file?"
+explanation = "stdio.h , which stands for \"standard input/output header\", is the header in the C standard library that contains macro definitions, constants, and declarations of functions and types used for various standard input and output operations."
+
+[[questions.choices]]
+text = "conio.h"
+
+[[questions.choices]]
+text = "stdlib.h"
+
+[[questions.choices]]
+text = "stdio.h"
+is_correct = true
+
+[[questions.choices]]
+text = "dos.h"
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-3eb2ff0f"
+text = "Which standard library function will you use to find the last occurance of a character in a string in C?"
+explanation = "strrchr() returns a pointer to the last occurrence of character in a string. Example : #include <stdio.h> #include <string.h> int main() { char str[30] = \"12345678910111213\"; printf(\"The last position of '2' is %d.\\n\", strrchr(str, '2') - str); return 0; } Output : The last position of '2' is 14."
+
+[[questions.choices]]
+text = "strnchar()"
+
+[[questions.choices]]
+text = "strchar()"
+
+[[questions.choices]]
+text = "strrchar()"
+
+[[questions.choices]]
+text = "strrchr()"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-9c4501f4"
+text = "What is stderr ?"
+explanation = "The standard error(stderr) stream is the default destination for error messages and other diagnostic warnings. Like stdout, it is usually also directed to the output device of the standard console (generally, the screen)."
+
+[[questions.choices]]
+text = "standard error"
+
+[[questions.choices]]
+text = "standard error types"
+
+[[questions.choices]]
+text = "standard error streams"
+is_correct = true
+
+[[questions.choices]]
+text = "standard error definitions"
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-0e4d6bf4"
+text = "Does there any function exist to convert the int or float to a string ?"
+explanation = "1. itoa() converts an integer to a string. 2. ltoa() converts a long to a string. 3. ultoa() converts an unsigned long to a string. 4. sprintf() sends formatted output to a string, so it can be used to convert any type of values to string type. #include<stdio.h> #include<stdlib.h> int main(void) { int num1 = 12345; float num2 = 5.12; char str1[20]; char str2[20]; itoa(num1, str1, 10); /* 10 radix value */ printf(\"integer = %d string = %s \\n\", num1, str1); sprintf(str2, \"%f\", num2); printf(\"float = %f string = %s\", num2, str2); return 0; } // Output: // integer = 12345 string = 12345 // float = 5.120000 string = 5.120000"
+
+[[questions.choices]]
+text = "Yes"
+is_correct = true
+
+[[questions.choices]]
+text = "No"
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-ad243047"
+text = "What is the purpose of fflush() function."
+explanation = "\"fflush()\" flush any buffered output associated with filename, which is either a file opened for writing or a shell command for redirecting output to a pipe or coprocess. Example: fflush(FilePointer); fflush(NULL); flushes all streams."
+
+[[questions.choices]]
+text = "flushes all streams and specified streams."
+is_correct = true
+
+[[questions.choices]]
+text = "flushes only specified stream."
+
+[[questions.choices]]
+text = "flushes input/output buffer."
+
+[[questions.choices]]
+text = "flushes file buffer."
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-5fb19e15"
+text = "Can you use the fprintf() to display the output on the screen?"
+explanation = "Do like this fprintf(stdout, \"%s %d %f\", str, i, a);"
+
+[[questions.choices]]
+text = "Yes"
+is_correct = true
+
+[[questions.choices]]
+text = "No"
+
+[[questions]]
+uid = "mcq:c-programming-library-functions-a409e2c1"
+text = "What will the function randomize() do in Turbo C under DOS?"
+explanation = "The randomize() function initializes the random number generator with a random value based on time. You can try the sample program given below in Turbo-C, it may not work as expected in other compilers. /* Prints a random number in the range 0 to 99 */ #include <stdlib.h> #include <stdio.h> #include <time.h> int main(void) { randomize(); printf(\"Random number in the 0-99 range: %d\\n\", random (100)); return 0; }"
+
+[[questions.choices]]
+text = "returns a random number."
+
+[[questions.choices]]
+text = "returns a random number generator in the specified range."
+
+[[questions.choices]]
+text = "returns a random number generator with a random value based on time."
+is_correct = true
+
+[[questions.choices]]
+text = "return a random number with a given seed value."

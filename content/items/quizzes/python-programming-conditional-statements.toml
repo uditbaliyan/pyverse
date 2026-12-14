@@ -1,0 +1,600 @@
+uid = "quiz:python-programming-conditional-statements"
+slug = "python-programming-conditional-statements"
+subject = "python-programming"
+title = "Conditional Statements"
+quiz_type = "mcq"
+instructions = "Python Programming: 33 multiple-choice questions. Source: https://www.indiabix.com/python-programming/conditional-statements/"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-b836d282"
+text = "What is the purpose of the if statement?"
+explanation = "The if statement is used to make decisions in Python. It allows you to execute a block of code if a certain condition is true."
+
+[[questions.choices]]
+text = "To declare a variable"
+
+[[questions.choices]]
+text = "To define a function"
+
+[[questions.choices]]
+text = "To control the flow of a program based on a condition"
+is_correct = true
+
+[[questions.choices]]
+text = "To create a loop"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-edf4faa9"
+text = "Which keyword is used to introduce the else block in an if-else statement?"
+explanation = "In an if-else statement, the else keyword is used to define the block of code that should be executed if the condition in the if statement is false."
+
+[[questions.choices]]
+text = "elif"
+
+[[questions.choices]]
+text = "else"
+is_correct = true
+
+[[questions.choices]]
+text = "then"
+
+[[questions.choices]]
+text = "or"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-77af6c96"
+text = "What will be the output of the following code? x = 10 y = 5 if x > y: print(\"x is greater\") else: print(\"y is greater\")"
+explanation = "The code compares the values of x and y using the > (greater than) operator. Since x is greater than y , the code inside the if block will be executed, printing \"x is greater.\""
+
+[[questions.choices]]
+text = "x is greater"
+is_correct = true
+
+[[questions.choices]]
+text = "y is greater"
+
+[[questions.choices]]
+text = "No output"
+
+[[questions.choices]]
+text = "Syntax Error"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-f0041843"
+text = "Which of the following is the correct syntax for an if statement with multiple conditions?"
+explanation = "The correct syntax for an if statement with multiple conditions is to use elif (short for \"else if\") for subsequent conditions after the initial if statement. Option A is also a valid syntax for handling multiple conditions, but it doesn't ensure mutual exclusivity between the conditions. In this case, both code blocks would execute if both condition1 and condition2 are true."
+
+[[questions.choices]]
+text = "if condition1: # code block if condition2: # code block"
+
+[[questions.choices]]
+text = "if condition1: # code block elif condition2: # code block"
+is_correct = true
+
+[[questions.choices]]
+text = "if condition1: # code block else if condition2: # code block"
+
+[[questions.choices]]
+text = "if condition1: # code block else condition2: # code block"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-2a1cc382"
+text = "What will happen if the following code is executed? temperature = 25 if temperature > 30: print(\"It's hot!\") elif temperature > 20: print(\"It's warm.\") else: print(\"It's cool.\")"
+explanation = "The code checks multiple conditions using if and elif . Since temperature is 25, it satisfies the second condition ( temperature > 20 ), and the corresponding code block inside the elif will be executed, printing \"It's warm.\""
+
+[[questions.choices]]
+text = "It will print \"It's hot!\""
+
+[[questions.choices]]
+text = "It will print \"It's warm.\""
+is_correct = true
+
+[[questions.choices]]
+text = "It will print \"It's cool.\""
+
+[[questions.choices]]
+text = "It will print nothing (no output)"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-d71e83b8"
+text = "Which logical operator is used to combine multiple conditions in an if statement?"
+explanation = "The and keyword is used as the logical AND operator to combine multiple conditions in an if statement. Both conditions must be true for the combined condition to be true."
+
+[[questions.choices]]
+text = "&&"
+
+[[questions.choices]]
+text = "||"
+
+[[questions.choices]]
+text = "and"
+is_correct = true
+
+[[questions.choices]]
+text = "in"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-373d2ed3"
+text = "What will be the output of the following code? num = 0 if num > 0: print(\"Positive\") elif num < 0: print(\"Negative\") else: print(\"Zero\")"
+explanation = "The code checks if num is greater than 0, less than 0, or equal to 0. Since num is 0, the code inside the else block will be executed, printing \"Zero.\""
+
+[[questions.choices]]
+text = "Positive"
+
+[[questions.choices]]
+text = "Negative"
+
+[[questions.choices]]
+text = "Zero"
+is_correct = true
+
+[[questions.choices]]
+text = "No output"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-eaabab34"
+text = "In Python, how can you represent the logical NOT operator in an if statement?"
+explanation = "The not keyword is used as the logical NOT operator in Python. It is used to negate the truth value of a condition. The != operator in Python is used for inequality comparison, not for logical negation. It checks if two values are not equal to each other. It's not used directly to represent logical NOT in an if statement."
+
+[[questions.choices]]
+text = "!="
+
+[[questions.choices]]
+text = "not"
+is_correct = true
+
+[[questions.choices]]
+text = "<>"
+
+[[questions.choices]]
+text = "nor"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-b6d2052b"
+text = "Which comparison operator is used to check for equality?"
+explanation = "The double equals ( == ) operator is used to check if two values are equal in Python."
+
+[[questions.choices]]
+text = "="
+
+[[questions.choices]]
+text = "=="
+is_correct = true
+
+[[questions.choices]]
+text = "==="
+
+[[questions.choices]]
+text = "equals"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-7b60b931"
+text = "What does the in keyword check in Python conditional statements?"
+explanation = "The in keyword is used to test if a value is a member of a sequence or collection, such as a list or a string."
+
+[[questions.choices]]
+text = "Object identity"
+
+[[questions.choices]]
+text = "Membership in a sequence or collection"
+is_correct = true
+
+[[questions.choices]]
+text = "Inequality"
+
+[[questions.choices]]
+text = "Division"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-d750c749"
+text = "Which of the following statements is used for handling exceptions?"
+explanation = "The try-except statement is used for exception handling in Python. Code within the try block is executed, and if an exception occurs, it can be caught and handled in the except block. try: # code that might raise an exception except SomeException: # code to handle the exception"
+
+[[questions.choices]]
+text = "try-case"
+
+[[questions.choices]]
+text = "for-in"
+
+[[questions.choices]]
+text = "while-break"
+
+[[questions.choices]]
+text = "try-except"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-acd69fc3"
+text = "What does the continue statement do in a loop?"
+explanation = "The continue statement is used to skip the remaining code in the current iteration of a loop and move on to the next iteration."
+
+[[questions.choices]]
+text = "Exits the loop"
+
+[[questions.choices]]
+text = "Skips the remaining code in the loop and moves to the next iteration"
+is_correct = true
+
+[[questions.choices]]
+text = "Repeats the loop indefinitely"
+
+[[questions.choices]]
+text = "Skips the remaining code and exits the loop"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-4ff012a2"
+text = "How can you combine multiple conditions using the logical OR operator?"
+explanation = "The or keyword is used as the logical OR operator to combine multiple conditions in an if statement. At least one of the conditions must be true for the combined condition to be true."
+
+[[questions.choices]]
+text = "||"
+
+[[questions.choices]]
+text = "or"
+is_correct = true
+
+[[questions.choices]]
+text = "&&"
+
+[[questions.choices]]
+text = "and"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-45a957e4"
+text = "What is the purpose of the assert statement?"
+explanation = "The assert statement is used to test if a given condition is true, and if not, it raises an AssertionError with an optional error message."
+
+[[questions.choices]]
+text = "To handle exceptions"
+
+[[questions.choices]]
+text = "To display the current status of the program"
+
+[[questions.choices]]
+text = "To assign None value to an existing object in memory"
+
+[[questions.choices]]
+text = "To check if a condition is true, and if not, raise an AssertionError"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-3055c7a9"
+text = "What is the output of the following code? value = None if value: print(\"Value is None\") else: print(\"Value is not None\")"
+explanation = "In this code, the condition if value: checks whether value evaluates to True . Since value is None , which is considered falsy in Python, the condition evaluates to False . Therefore, the code block under the else statement gets executed, printing \"Value is not None\"."
+
+[[questions.choices]]
+text = "Value is None"
+
+[[questions.choices]]
+text = "Value is not None"
+is_correct = true
+
+[[questions.choices]]
+text = "Error"
+
+[[questions.choices]]
+text = "No output"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-5c00de8d"
+text = "Which keyword is used to exit a loop prematurely?"
+explanation = "The break statement is used to exit a loop prematurely in Python, regardless of the loop's condition."
+
+[[questions.choices]]
+text = "end"
+
+[[questions.choices]]
+text = "finish"
+
+[[questions.choices]]
+text = "exit"
+
+[[questions.choices]]
+text = "break"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-c6f09019"
+text = "What does the pass statement do in an if block?"
+explanation = "The pass statement in an if block is used as a placeholder for an empty code block, ensuring there is no syntax error."
+
+[[questions.choices]]
+text = "Skips the current iteration of a loop"
+
+[[questions.choices]]
+text = "Raises an exception"
+
+[[questions.choices]]
+text = "Terminates the program"
+
+[[questions.choices]]
+text = "Serves as a placeholder for empty code block"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-5e210e07"
+text = "Which of the following is used to compare both value and type?"
+explanation = "The is keyword is used for object identity, checking if two variables refer to the same object in memory. It compares both value and type."
+
+[[questions.choices]]
+text = "==="
+
+[[questions.choices]]
+text = "is"
+is_correct = true
+
+[[questions.choices]]
+text = "equals"
+
+[[questions.choices]]
+text = "in"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-9c5447dd"
+text = "What is the purpose of the finally block in a try-except-finally statement?"
+explanation = "The finally block is used to define code that will be executed no matter what, whether an exception occurs in the try block or not. This block is typically used for cleanup operations, such as closing files or releasing resources, that should be executed regardless of whether an exception was raised within the try block or not. It ensures that certain actions are performed even if an exception occurs and is caught by an except block, or if no exception occurs at all."
+
+[[questions.choices]]
+text = "To handle exceptions"
+
+[[questions.choices]]
+text = "To define the main body of the code"
+
+[[questions.choices]]
+text = "To always execute code, whether an exception occurs or not"
+is_correct = true
+
+[[questions.choices]]
+text = "To terminate the program"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-18d18778"
+text = "Which of the following statements is used to raise a custom exception?"
+explanation = "The raise statement is used to raise a custom exception in Python. You can use it to trigger a specific exception with a custom error message."
+
+[[questions.choices]]
+text = "assert"
+
+[[questions.choices]]
+text = "throw"
+
+[[questions.choices]]
+text = "raise"
+is_correct = true
+
+[[questions.choices]]
+text = "custom"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-6e0d9ec5"
+text = "What will be the output of the following code? number = 15 result = \"Even\" if number % 2 == 0 else \"Odd\" print(result)"
+explanation = "The code uses a conditional expression ( if-else shorthand) to determine if number is even or odd. In this case, it is odd, so the result is \"Odd.\""
+
+[[questions.choices]]
+text = "Even"
+
+[[questions.choices]]
+text = "Odd"
+is_correct = true
+
+[[questions.choices]]
+text = "Error"
+
+[[questions.choices]]
+text = "No output"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-2f7a94e0"
+text = "How can you iterate over both the index and the elements of a list in a for loop?"
+explanation = "The enumerate() function is used to iterate over both the index and the elements of a list in a for loop."
+
+[[questions.choices]]
+text = "Using for i in range(len(my_list))"
+
+[[questions.choices]]
+text = "Using for element in my_list"
+
+[[questions.choices]]
+text = "Using for i, element in enumerate(my_list)"
+is_correct = true
+
+[[questions.choices]]
+text = "Using for i, element in range(len(my_list))"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-e596a73a"
+text = "Which of the following is the correct syntax for a while loop?"
+explanation = "The correct syntax for a while loop in Python is to use the while keyword followed by a condition."
+
+[[questions.choices]]
+text = "while condition: # code block"
+is_correct = true
+
+[[questions.choices]]
+text = "while (condition) # code block"
+
+[[questions.choices]]
+text = "do while condition: # code block"
+
+[[questions.choices]]
+text = "for condition in while: # code block"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-07d686ee"
+text = "What does the else block in a try-except-else statement execute?"
+explanation = "The else block in a try-except-else statement contains code that will be executed if no exception occurs in the try block. Here's an example to illustrate: try: # Code that might raise an exception result = 10 / 2 except ZeroDivisionError: # Handle specific exception types, if they occur print(\"Error: Division by zero!\") else: # Execute if no exception occurs in the try block print(\"No exception occurred.\") print(\"Result:\", result) # Output: # No exception occurred. # Result: 5.0 In this example, if no exception is raised while performing the division operation in the try block, the else block will execute, printing \"No exception occurred.\" and then printing the result of the division operation. If an exception occurs, the else block will be skipped, and the program will proceed to the except block."
+
+[[questions.choices]]
+text = "It always executes, regardless of whether an exception occurs or not."
+
+[[questions.choices]]
+text = "It executes only if an exception is raised in the try block."
+
+[[questions.choices]]
+text = "It executes only if no exception is raised in the try block."
+is_correct = true
+
+[[questions.choices]]
+text = "It handles specific exceptions raised in the try block."
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-44c70b49"
+text = "What is the purpose of the is keyword?"
+explanation = "The is keyword in Python is used to test if two variables refer to the same object in memory, checking object identity."
+
+[[questions.choices]]
+text = "Checks for equality"
+
+[[questions.choices]]
+text = "Checks for inequality"
+
+[[questions.choices]]
+text = "Tests object identity"
+is_correct = true
+
+[[questions.choices]]
+text = "Performs mathematical operations"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-c8c8e922"
+text = "Which of the following is the correct syntax for a nested if statement?"
+explanation = "The correct syntax for a nested if statement is to use multiple if statements inside each other."
+
+[[questions.choices]]
+text = "if condition1: if condition2: # code block"
+is_correct = true
+
+[[questions.choices]]
+text = "if condition1: else: # code block"
+
+[[questions.choices]]
+text = "if condition1: elif condition2: # code block"
+
+[[questions.choices]]
+text = "if condition1: then condition2: # code block"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-5bcb5fec"
+text = "What does the with statement in Python primarily facilitate?"
+explanation = "The with statement in Python is primarily used for file handling and resource management. It ensures that resources are properly managed, and it simplifies the code for tasks like file handling."
+
+[[questions.choices]]
+text = "Exception handling"
+
+[[questions.choices]]
+text = "File handling and resource management"
+is_correct = true
+
+[[questions.choices]]
+text = "Loop control"
+
+[[questions.choices]]
+text = "Conditional statements"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-affabd83"
+text = "What will be the output of the following code? value = True result = \"Yes\" if value else \"No\" print(result)"
+explanation = "The code uses a conditional expression to assign \"Yes\" to the variable result if value is True , otherwise it assigns \"No.\""
+
+[[questions.choices]]
+text = "Yes"
+is_correct = true
+
+[[questions.choices]]
+text = "No"
+
+[[questions.choices]]
+text = "True"
+
+[[questions.choices]]
+text = "False"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-73ed69c4"
+text = "Which built-in function is used to check the type of an object?"
+explanation = "The type() function is used to check the type of an object in Python."
+
+[[questions.choices]]
+text = "typeof()"
+
+[[questions.choices]]
+text = "type()"
+is_correct = true
+
+[[questions.choices]]
+text = "otype()"
+
+[[questions.choices]]
+text = "istypeof()"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-29bcd0ed"
+text = "What does the elif statement stand for?"
+explanation = "The elif statement is short for \"else if\" and is used to check additional conditions after the initial if statement."
+
+[[questions.choices]]
+text = "Else If"
+is_correct = true
+
+[[questions.choices]]
+text = "End Loop If"
+
+[[questions.choices]]
+text = "Execute Last If"
+
+[[questions.choices]]
+text = "Exit Loop If"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-8560ba3d"
+text = "What will be the output of the following code? num = 0 if num: print(\"Non-zero\") else: print(\"Zero\")"
+explanation = "The condition if num checks if num is truthy. Since num is 0, which is falsy, the code inside the else block is executed, printing \"Zero.\""
+
+[[questions.choices]]
+text = "Non-zero"
+
+[[questions.choices]]
+text = "Zero"
+is_correct = true
+
+[[questions.choices]]
+text = "Error"
+
+[[questions.choices]]
+text = "No output"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-dcf52db0"
+text = "Which of the following is the correct way to handle multiple exceptions in a try-except block?"
+explanation = "The correct syntax is to use a tuple in the except clause to handle multiple exceptions."
+
+[[questions.choices]]
+text = "try: # code block except Exception1: # handle Exception1 except Exception2: # handle Exception2"
+
+[[questions.choices]]
+text = "try: # code block except Exception1, Exception2: # handle exceptions"
+
+[[questions.choices]]
+text = "try: # code block except (Exception1, Exception2): # handle exceptions"
+is_correct = true
+
+[[questions.choices]]
+text = "try: # code block catch Exception1: # handle Exception1 catch Exception2: # handle Exception2"
+
+[[questions]]
+uid = "mcq:python-programming-conditional-statements-be58661b"
+text = "How can you check if a key exists in a dictionary?"
+explanation = "The in keyword is used to check if a key exists in a dictionary in Python."
+
+[[questions.choices]]
+text = "Using if key in dict"
+is_correct = true
+
+[[questions.choices]]
+text = "Using if exists(dict[key])"
+
+[[questions.choices]]
+text = "Using if contains(dict, key)"
+
+[[questions.choices]]
+text = "Using if key: dict"

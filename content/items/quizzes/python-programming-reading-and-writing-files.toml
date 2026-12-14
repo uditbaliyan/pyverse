@@ -1,0 +1,1860 @@
+uid = "quiz:python-programming-reading-and-writing-files"
+slug = "python-programming-reading-and-writing-files"
+subject = "python-programming"
+title = "Reading and Writing Files"
+quiz_type = "mcq"
+instructions = "Python Programming: 103 multiple-choice questions. Source: https://www.indiabix.com/python-programming/reading-and-writing-files/"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-af6f5ed3"
+text = "How can you open a file named \"example.txt\" in Python for reading?"
+explanation = "To open a file for reading, you should use the mode \"r\" in the open() function."
+
+[[questions.choices]]
+text = "open(\"example.txt\", \"w\")"
+
+[[questions.choices]]
+text = "open(\"example.txt\", \"r\")"
+is_correct = true
+
+[[questions.choices]]
+text = "open(\"example.txt\", \"a\")"
+
+[[questions.choices]]
+text = "open(\"example.txt\", \"x\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-d92264eb"
+text = "How can you read the entire contents of a file named \"data.txt\" into a string?"
+explanation = "Using the read() method on the file object reads the entire contents of the file into a string."
+
+[[questions.choices]]
+text = "content = read_file(\"data.txt\")"
+
+[[questions.choices]]
+text = "content = open(\"data.txt\").read()"
+is_correct = true
+
+[[questions.choices]]
+text = "content = file.read(\"data.txt\")"
+
+[[questions.choices]]
+text = "content = open_file(\"data.txt\", \"r\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6703d3db"
+text = "What is the purpose of the write() method when used with a file object?"
+explanation = "The write() method is used to write data to a file in Python."
+
+[[questions.choices]]
+text = "To create a new file"
+
+[[questions.choices]]
+text = "To read the contents of a file"
+
+[[questions.choices]]
+text = "To write data to a file"
+is_correct = true
+
+[[questions.choices]]
+text = "To close a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b456f552"
+text = "How can you close a file in Python after performing operations on it?"
+explanation = "To close a file in Python, you should use the close() method on the file object."
+
+[[questions.choices]]
+text = "file.close()"
+is_correct = true
+
+[[questions.choices]]
+text = "close_file(file)"
+
+[[questions.choices]]
+text = "file.end()"
+
+[[questions.choices]]
+text = "end_file(file)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-4a3bdada"
+text = "In Python, what does the with statement provide when working with files?"
+explanation = "The with statement is used for efficient file handling and automatically closes the file when the block is exited."
+
+[[questions.choices]]
+text = "It opens a file in write mode"
+
+[[questions.choices]]
+text = "It automatically closes the file after operations"
+is_correct = true
+
+[[questions.choices]]
+text = "It reads the contents of a file"
+
+[[questions.choices]]
+text = "It appends data to a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b4de7e16"
+text = "What is the purpose of the seek() method when working with files?"
+explanation = "The seek() method is used to move the file cursor to a specified position in the file."
+
+[[questions.choices]]
+text = "To check if a file exists"
+
+[[questions.choices]]
+text = "To move the file cursor to a specific position"
+is_correct = true
+
+[[questions.choices]]
+text = "To read the contents of a file"
+
+[[questions.choices]]
+text = "To close a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3954578f"
+text = "Which of the following modes is used to open a file in Python for both reading and writing?"
+explanation = "The mode \"r+\" allows both reading and writing operations on a file."
+
+[[questions.choices]]
+text = "\"r\""
+
+[[questions.choices]]
+text = "\"w\""
+
+[[questions.choices]]
+text = "\"a\""
+
+[[questions.choices]]
+text = "\"r+\""
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-c32ad8ef"
+text = "What does the readline() method do in Python when working with files?"
+explanation = "The readline() method is used to read a single line from the file."
+
+[[questions.choices]]
+text = "Reads the entire contents of the file"
+
+[[questions.choices]]
+text = "Reads one line from the file"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the first character of the file"
+
+[[questions.choices]]
+text = "Reads the last line of the file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-7eccf473"
+text = "How can you write a list of strings to a file named \"output.txt\"?"
+explanation = "The writelines() method is used to write a list of strings to a file in Python."
+
+[[questions.choices]]
+text = "write_file(\"output.txt\", [\"line1\", \"line2\", \"line3\"])"
+
+[[questions.choices]]
+text = "file.write([\"line1\", \"line2\", \"line3\"])"
+
+[[questions.choices]]
+text = "write_lines(\"output.txt\", [\"line1\", \"line2\", \"line3\"])"
+
+[[questions.choices]]
+text = "with open(\"output.txt\", \"w\") as file: file.writelines([\"line1\", \"line2\", \"line3\"])"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-8a476831"
+text = "How can you check if a file named \"data.txt\" exists in a directory using Python?"
+explanation = "The os.path.exists() function checks if a file exists in a directory."
+
+[[questions.choices]]
+text = "file_exists(\"data.txt\")"
+
+[[questions.choices]]
+text = "if not exists(\"data.txt\"):"
+
+[[questions.choices]]
+text = "os.path.exists(\"data.txt\")"
+is_correct = true
+
+[[questions.choices]]
+text = "if \"data.txt\" in os.listdir():"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-8df6b483"
+text = "In Python, what is the purpose of the tell() method when working with files?"
+explanation = "The tell() method returns the current position of the file cursor."
+
+[[questions.choices]]
+text = "To check if a file is readable"
+
+[[questions.choices]]
+text = "To get the current position of the file cursor"
+is_correct = true
+
+[[questions.choices]]
+text = "To retrieve the total number of characters in a file"
+
+[[questions.choices]]
+text = "To close a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f93cc3a8"
+text = "What happens if you open a file using the mode \"a\" ?"
+explanation = "The \"a\" mode opens the file for appending, and the file cursor is positioned at the end."
+
+[[questions.choices]]
+text = "The file is opened for reading"
+
+[[questions.choices]]
+text = "The file is opened for writing, starting from the beginning"
+
+[[questions.choices]]
+text = "The file is opened for appending, starting from the end"
+is_correct = true
+
+[[questions.choices]]
+text = "The file is opened for both reading and writing"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-8bca25be"
+text = "How can you read and print the first 3 lines of a file named \"sample.txt\"?"
+explanation = "Using a for loop with readline() to read and print the first 3 lines."
+
+[[questions.choices]]
+text = "lines = open(\"sample.txt\").readlines()[:3] for line in lines: print(line)"
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: for i in range(3): print(file.readline())"
+is_correct = true
+
+[[questions.choices]]
+text = "contents = read_lines(\"sample.txt\", 3) print(contents)"
+
+[[questions.choices]]
+text = "first_three_lines(\"sample.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-53af3344"
+text = "What does the flush() method do when working with files?"
+explanation = "The flush() method ensures that any buffered data is written to the file."
+
+[[questions.choices]]
+text = "Writes the file contents to the console"
+
+[[questions.choices]]
+text = "Clears the contents of the file"
+
+[[questions.choices]]
+text = "Flushes the internal buffer, ensuring data is written to the file"
+is_correct = true
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b7e2a052"
+text = "How can you copy the contents of one file, \"source.txt\", to another file, \"destination.txt\"?"
+explanation = "Opening both files and using write() to copy the contents from source to destination."
+
+[[questions.choices]]
+text = "copy_file(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "with open(\"destination.txt\", \"w\") as dest: dest.write(open(\"source.txt\").read())"
+is_correct = true
+
+[[questions.choices]]
+text = "file_copy(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "copy_contents(\"source.txt\", \"destination.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-29308e30"
+text = "What is the purpose of the os.remove() function?"
+explanation = "The os.remove() function is used to delete a file in Python."
+
+[[questions.choices]]
+text = "To check if a file exists"
+
+[[questions.choices]]
+text = "To remove a directory"
+
+[[questions.choices]]
+text = "To delete a file"
+is_correct = true
+
+[[questions.choices]]
+text = "To rename a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-99f0bdea"
+text = "How can you read and print only the even-numbered lines from a file named \"numbers.txt\"?"
+explanation = "Using list slicing to select even-numbered lines and then printing them."
+
+[[questions.choices]]
+text = "even_lines = open(\"numbers.txt\").readlines()[1::2] for line in even_lines: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "with open(\"numbers.txt\", \"r\") as file: lines = file.readlines() for i in range(1, len(lines), 2): print(lines[i])"
+
+[[questions.choices]]
+text = "even_numbers(\"numbers.txt\")"
+
+[[questions.choices]]
+text = "read_even(\"numbers.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-e96b8d9f"
+text = "Which method is used to check if a file object is in a valid state?"
+explanation = "The closed() method checks if a file object is in a valid state (closed or not)."
+
+[[questions.choices]]
+text = "validate()"
+
+[[questions.choices]]
+text = "check()"
+
+[[questions.choices]]
+text = "is_valid()"
+
+[[questions.choices]]
+text = "closed()"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-a45e0e39"
+text = "What is the purpose of the truncate() method when working with files?"
+explanation = "The truncate() method is used to remove all contents of the file from the current position."
+
+[[questions.choices]]
+text = "To remove all contents of the file"
+is_correct = true
+
+[[questions.choices]]
+text = "To shorten the file name"
+
+[[questions.choices]]
+text = "To create a new file"
+
+[[questions.choices]]
+text = "To split the file into multiple parts"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3d8b5f6c"
+text = "How can you write a dictionary to a file named \"data.json\" in JSON format?"
+explanation = "Using json.dump() to write a dictionary to a JSON file."
+
+[[questions.choices]]
+text = "write_json(\"data.json\", {\"key\": \"value\"})"
+
+[[questions.choices]]
+text = "json.write(\"data.json\", {\"key\": \"value\"})"
+
+[[questions.choices]]
+text = "with open(\"data.json\", \"w\") as file: json.dump({\"key\": \"value\"}, file)"
+is_correct = true
+
+[[questions.choices]]
+text = "file.write_json(\"data.json\", {\"key\": \"value\"})"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b7ead059"
+text = "What is the purpose of the os.path.join() function in Python when working with file paths?"
+explanation = "os.path.join() is used to concatenate multiple file paths and create a valid path."
+
+[[questions.choices]]
+text = "To create a new file"
+
+[[questions.choices]]
+text = "To concatenate multiple file paths"
+is_correct = true
+
+[[questions.choices]]
+text = "To check if a file exists"
+
+[[questions.choices]]
+text = "To rename a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-ea8bf233"
+text = "How can you read the content of a binary file named \"binary_data.dat\"?"
+explanation = "To read the content of a binary file, the file should be opened with mode \"rb\"."
+
+[[questions.choices]]
+text = "content = open(\"binary_data.dat\").read()"
+
+[[questions.choices]]
+text = "content = open(\"binary_data.dat\", \"rb\").read()"
+is_correct = true
+
+[[questions.choices]]
+text = "content = read_binary(\"binary_data.dat\")"
+
+[[questions.choices]]
+text = "content = open_binary(\"binary_data.dat\").read()"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-cb1e10dd"
+text = "What is the purpose of the shutil.copy() function?"
+explanation = "shutil.copy() is used to copy the contents of a file to another location."
+
+[[questions.choices]]
+text = "To move a file"
+
+[[questions.choices]]
+text = "To copy the contents of a file"
+is_correct = true
+
+[[questions.choices]]
+text = "To create a new file"
+
+[[questions.choices]]
+text = "To remove a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-aadc79d1"
+text = "How can you read and print only the lines containing the word \"Python\" from a file named \"text.txt\"?"
+explanation = "Using a for loop to iterate through the lines and printing lines containing \"Python\"."
+
+[[questions.choices]]
+text = "lines = open(\"text.txt\").readlines() for line in lines: if \"Python\" in line: print(line)"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: for line in file: if \"Python\" in line: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_python_lines(\"text.txt\")"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.read(\"Python\"))"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-d0e25a49"
+text = "What does the os.path.isfile() function check?"
+explanation = "os.path.isfile() checks if a path points to a regular file (not a directory)."
+
+[[questions.choices]]
+text = "Checks if a path exists"
+
+[[questions.choices]]
+text = "Checks if a file is a binary file"
+
+[[questions.choices]]
+text = "Checks if a file is empty"
+
+[[questions.choices]]
+text = "Checks if a path points to a regular file"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-cfe38c73"
+text = "How can you append the string \"new content\" to an existing file named \"existing_file.txt\"?"
+explanation = "The mode \"a\" in open() is used for appending content to an existing file."
+
+[[questions.choices]]
+text = "open(\"existing_file.txt\", \"a\").write(\"new content\")"
+is_correct = true
+
+[[questions.choices]]
+text = "open(\"existing_file.txt\", \"w\").write(\"new content\")"
+
+[[questions.choices]]
+text = "append_content(\"existing_file.txt\", \"new content\")"
+
+[[questions.choices]]
+text = "with open(\"existing_file.txt\", \"a\") as file: file.append(\"new content\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-34c66d14"
+text = "What does the os.path.getsize() function return?"
+explanation = "os.path.getsize() returns the size of a file in bytes."
+
+[[questions.choices]]
+text = "Returns the creation time of a file"
+
+[[questions.choices]]
+text = "Returns the file extension"
+
+[[questions.choices]]
+text = "Returns the size of a file in bytes"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the number of lines in a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-24b5e359"
+text = "How can you read and print the last 5 lines from a file named \"log.txt\"?"
+explanation = "Using readlines() and list slicing to get the last 5 lines."
+
+[[questions.choices]]
+text = "with open(\"log.txt\", \"r\") as file: lines = file.readlines() for line in lines[-5:]: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "last_five_lines(\"log.txt\")"
+
+[[questions.choices]]
+text = "with open(\"log.txt\", \"r\") as file: print(file.read()[-5:])"
+
+[[questions.choices]]
+text = "lines = open(\"log.txt\").readlines()[-5:] for line in lines: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-2e526ab4"
+text = "What is the purpose of the os.path.abspath() function?"
+explanation = "os.path.abspath() returns the absolute path of a file."
+
+[[questions.choices]]
+text = "Returns the file's absolute path"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the file's relative path"
+
+[[questions.choices]]
+text = "Returns the file's base name"
+
+[[questions.choices]]
+text = "Returns the file's directory name"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-4bbd2881"
+text = "How can you check if a file named \"data.csv\" is empty?"
+explanation = "Using os.path.getsize() to check if the file size is 0, indicating an empty file."
+
+[[questions.choices]]
+text = "if not is_empty(\"data.csv\"):"
+
+[[questions.choices]]
+text = "if get_size(\"data.csv\") == 0:"
+
+[[questions.choices]]
+text = "if file_empty(\"data.csv\"):"
+
+[[questions.choices]]
+text = "if os.path.getsize(\"data.csv\") == 0:"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3f501c3e"
+text = "How can you read and print the first 10 characters from a file named \"sample.txt\"?"
+explanation = "Using read(10) to read and print the first 10 characters of the file."
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: print(file.read(10))"
+is_correct = true
+
+[[questions.choices]]
+text = "first_ten_chars(\"sample.txt\")"
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: print(file.readline(10))"
+
+[[questions.choices]]
+text = "chars = open(\"sample.txt\").read(10) print(chars)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-7b8d727a"
+text = "What is the purpose of the os.rename() function?"
+explanation = "os.rename() is used to rename a file or directory in Python."
+
+[[questions.choices]]
+text = "To remove a file"
+
+[[questions.choices]]
+text = "To rename a file or directory"
+is_correct = true
+
+[[questions.choices]]
+text = "To copy a file"
+
+[[questions.choices]]
+text = "To check if a file exists"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-826cf052"
+text = "How can you read and print only the lines that start with \"Error:\" from a log file named \"logfile.txt\"?"
+explanation = "Using startswith() to filter and print lines starting with \"Error:\"."
+
+[[questions.choices]]
+text = "lines = open(\"logfile.txt\").readlines() for line in lines: if line.startswith(\"Error:\"): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_error_lines(\"logfile.txt\")"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: print(file.read(\"Error:\"))"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: for line in file: if \"Error:\" in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-fd3d1f20"
+text = "What is the purpose of the shutil.move() function?"
+explanation = "shutil.move() is used to move a file or directory to a different location."
+
+[[questions.choices]]
+text = "To move a file or directory to a different location"
+is_correct = true
+
+[[questions.choices]]
+text = "To copy the contents of a file"
+
+[[questions.choices]]
+text = "To remove a file"
+
+[[questions.choices]]
+text = "To check if a file is empty"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-98fd8aa3"
+text = "How can you determine the number of lines in a file named \"data.txt\"?"
+explanation = "Using readlines() and len() to count the number of lines in the file."
+
+[[questions.choices]]
+text = "lines = count_lines(\"data.txt\") print(lines)"
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: lines = len(file.readlines()) print(lines)"
+is_correct = true
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: lines = file.linecount() print(lines)"
+
+[[questions.choices]]
+text = "if lines_exist(\"data.txt\"): print(line_count(\"data.txt\"))"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-760d520c"
+text = "What is the purpose of the os.path.isdir() function?"
+explanation = "os.path.isdir() checks if a path points to a directory."
+
+[[questions.choices]]
+text = "Checks if a file exists"
+
+[[questions.choices]]
+text = "Checks if a path is a regular file"
+
+[[questions.choices]]
+text = "Checks if a path points to a directory"
+is_correct = true
+
+[[questions.choices]]
+text = "Checks if a file is empty"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f2816bbe"
+text = "How can you write a list of dictionaries to a CSV file named \"data.csv\"?"
+explanation = "Using a context manager to open the file and writing a list of dictionaries to a CSV file."
+
+[[questions.choices]]
+text = "write_csv(\"data.csv\", [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+
+[[questions.choices]]
+text = "with open(\"data.csv\", \"w\") as file: write_csv(file, [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+is_correct = true
+
+[[questions.choices]]
+text = "csv.write(\"data.csv\", [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+
+[[questions.choices]]
+text = "with open(\"data.csv\", \"w\") as file: csv.writer(file).writerow([{\"key1\", \"value1\"}, {\"key2\", \"value2\"}])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6202afe8"
+text = "What does the file.tell() method return?"
+explanation = "The tell() method returns the current position of the file cursor."
+
+[[questions.choices]]
+text = "Returns the file's absolute path"
+
+[[questions.choices]]
+text = "Returns the size of a file in bytes"
+
+[[questions.choices]]
+text = "Returns the current position of the file cursor"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the file's creation time"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f93851c1"
+text = "How can you create a new directory named \"my_directory\"?"
+explanation = "The os.mkdir() function is used to create a new directory in Python."
+
+[[questions.choices]]
+text = "os.newdir(\"my_directory\")"
+
+[[questions.choices]]
+text = "os.create_dir(\"my_directory\")"
+
+[[questions.choices]]
+text = "os.mkdir(\"my_directory\")"
+is_correct = true
+
+[[questions.choices]]
+text = "new_directory(\"my_directory\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-288717ee"
+text = "How can you read and print the lines containing numbers from a file named \"text.txt\"?"
+explanation = "Using any() and isdigit() to filter and print lines containing numbers."
+
+[[questions.choices]]
+text = "lines = open(\"text.txt\").readlines() for line in lines: if any(char.isdigit() for char in line): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "read_numeric_lines(\"text.txt\")"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.read(\"\\d+\"))"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: for line in file: if line.isdigit(): print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-d4b3f20d"
+text = "What is the purpose of the os.path.basename() function?"
+explanation = "os.path.basename() returns the base name of a file or directory."
+
+[[questions.choices]]
+text = "Returns the base name of a file or directory"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the absolute path of a file"
+
+[[questions.choices]]
+text = "Checks if a path is a regular file"
+
+[[questions.choices]]
+text = "Deletes a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-ebad6c52"
+text = "How can you read and print only the lines longer than 20 characters from a file named \"data.txt\"?"
+explanation = "Using len() to filter and print lines longer than 20 characters."
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: lines = file.readlines() for line in lines: if len(line) > 20: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_long_lines(\"data.txt\", 20)"
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: print(file.read(20))"
+
+[[questions.choices]]
+text = "lines = open(\"data.txt\").readlines() for line in lines: if line.length() > 20: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-27eaa2bb"
+text = "What does the shutil.rmtree() function do?"
+explanation = "shutil.rmtree() removes a directory and its contents recursively."
+
+[[questions.choices]]
+text = "Removes a file"
+
+[[questions.choices]]
+text = "Removes a directory and its contents"
+is_correct = true
+
+[[questions.choices]]
+text = "Renames a file"
+
+[[questions.choices]]
+text = "Copies a directory"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-13179553"
+text = "How can you copy a file named \"source.txt\" to a new location and rename it as \"destination.txt\"?"
+explanation = "Using shutil.copy() to copy and rename a file."
+
+[[questions.choices]]
+text = "copy_file(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "shutil.copy(\"source.txt\", \"destination.txt\")"
+is_correct = true
+
+[[questions.choices]]
+text = "with open(\"destination.txt\", \"w\") as dest: dest.write(open(\"source.txt\").read())"
+
+[[questions.choices]]
+text = "rename_file(\"source.txt\", \"destination.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-e9d17128"
+text = "How can you check if a file named \"config.ini\" exists?"
+explanation = "Using exists() to check if a file exists."
+
+[[questions.choices]]
+text = "if isfile(\"config.ini\"):"
+
+[[questions.choices]]
+text = "if exists(\"config.ini\"):"
+is_correct = true
+
+[[questions.choices]]
+text = "if file_exists(\"config.ini\"):"
+
+[[questions.choices]]
+text = "if os.path.file_exists(\"config.ini\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-636a578f"
+text = "How can you read and print the lines that end with \"!\" from a file named \"text.txt\"?"
+explanation = "Using endswith() to filter and print lines ending with \"!\"."
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: lines = file.readlines() for line in lines: if line.endswith(\"!\"): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_lines_with_end(\"text.txt\", \"!\")"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.read(\"!\"))"
+
+[[questions.choices]]
+text = "lines = open(\"text.txt\").readlines() for line in lines: if line.end() == \"!\": print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6c00275a"
+text = "What does the os.path.getctime() function return?"
+explanation = "os.path.getctime() returns the creation time of a file."
+
+[[questions.choices]]
+text = "Returns the file's creation time"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the file's size in bytes"
+
+[[questions.choices]]
+text = "Returns the file's absolute path"
+
+[[questions.choices]]
+text = "Returns the file's modification time"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f74bda10"
+text = "How can you write a list of strings to a file named \"output.txt\"?"
+explanation = "Using a context manager to open the file and writing a list of strings."
+
+[[questions.choices]]
+text = "write_list(\"output.txt\", [\"string1\", \"string2\"])"
+
+[[questions.choices]]
+text = "with open(\"output.txt\", \"w\") as file: write_lines(file, [\"string1\", \"string2\"])"
+is_correct = true
+
+[[questions.choices]]
+text = "file.write_strings(\"output.txt\", [\"string1\", \"string2\"])"
+
+[[questions.choices]]
+text = "with open(\"output.txt\", \"w\") as file: file.write([\"string1\", \"string2\"])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-c14efc3d"
+text = "How can you check if a file named \"data.xml\" is a valid XML file?"
+explanation = "Checking if a file has an XML extension to determine if it's a valid XML file."
+
+[[questions.choices]]
+text = "if is_valid_xml(\"data.xml\"):"
+
+[[questions.choices]]
+text = "if is_xml_file(\"data.xml\"):"
+is_correct = true
+
+[[questions.choices]]
+text = "if validate_xml(\"data.xml\"):"
+
+[[questions.choices]]
+text = "if os.path.isxml(\"data.xml\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-7974f2a4"
+text = "How can you read and print the lines containing both \"Python\" and \"programming\" from a file named \"code.txt\"?"
+explanation = "Using in to check for both \"Python\" and \"programming\" in each line."
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: lines = file.readlines() for line in lines: if \"Python\" in line and \"programming\" in line: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_python_programming_lines(\"code.txt\")"
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: print(file.read(\"Python programming\"))"
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: for line in file: if \"Python\" in line: print(line) elif \"programming\" in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-79d727ef"
+text = "What is the purpose of the file.flush() method?"
+explanation = "file.flush() writes the buffered data to the file."
+
+[[questions.choices]]
+text = "Writes the buffered data to the file"
+is_correct = true
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Reads the file content"
+
+[[questions.choices]]
+text = "Moves the file cursor to the beginning"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-35768ee9"
+text = "How can you append a list of numbers to a binary file named \"data.bin\"?"
+explanation = "Using open() in binary write mode and bytes() to write a list of numbers to a binary file."
+
+[[questions.choices]]
+text = "with open(\"data.bin\", \"wb\") as file: numbers = [1, 2, 3, 4, 5] file.write(bytes(numbers))"
+is_correct = true
+
+[[questions.choices]]
+text = "append_binary(\"data.bin\", [1, 2, 3, 4, 5])"
+
+[[questions.choices]]
+text = "with open(\"data.bin\", \"ab\") as file: numbers = [1, 2, 3, 4, 5] file.write(numbers)"
+
+[[questions.choices]]
+text = "binary_append(\"data.bin\", [1, 2, 3, 4, 5])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-5585d9af"
+text = "What does the os.path.splitext() function return?"
+explanation = "os.path.splitext() returns the file's extension."
+
+[[questions.choices]]
+text = "Returns the file's extension"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the file's base name"
+
+[[questions.choices]]
+text = "Returns the file's absolute path"
+
+[[questions.choices]]
+text = "Returns the file's creation time"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-83dfe712"
+text = "How can you read and print the lines from a file named \"book.txt\" in reverse order?"
+explanation = "Using reversed() to iterate through lines in reverse order."
+
+[[questions.choices]]
+text = "with open(\"book.txt\", \"r\") as file: lines = file.readlines() for line in reversed(lines): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_reverse_lines(\"book.txt\")"
+
+[[questions.choices]]
+text = "with open(\"book.txt\", \"r\") as file: print(file.read()[::-1])"
+
+[[questions.choices]]
+text = "with open(\"book.txt\", \"r\") as file: lines = file.readlines() for line in lines.reverse(): print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-8a5cbc2b"
+text = "How can you copy the contents of a file named \"source.txt\" to another file named \"destination.txt\"?"
+explanation = "Using a context manager to open both files and writing the content of \"source.txt\" to \"destination.txt\"."
+
+[[questions.choices]]
+text = "shutil.move(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "copy_file(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "with open(\"destination.txt\", \"w\") as dest: dest.write(open(\"source.txt\").read())"
+is_correct = true
+
+[[questions.choices]]
+text = "rename_file(\"source.txt\", \"destination.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-a6f60807"
+text = "What does the os.path.join() function do?"
+explanation = "os.path.join() joins two paths into a single path."
+
+[[questions.choices]]
+text = "Joins two paths into a single path"
+is_correct = true
+
+[[questions.choices]]
+text = "Checks if a path is a regular file"
+
+[[questions.choices]]
+text = "Returns the base name of a file or directory"
+
+[[questions.choices]]
+text = "Moves a file to a different directory"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b0248b92"
+text = "How can you read and print the lines with odd line numbers from a file named \"numbers.txt\"?"
+explanation = "Using the index to identify odd line numbers and printing corresponding lines."
+
+[[questions.choices]]
+text = "with open(\"numbers.txt\", \"r\") as file: lines = file.readlines() for i in range(len(lines)): if i % 2 != 0: print(lines[i])"
+is_correct = true
+
+[[questions.choices]]
+text = "print_odd_lines(\"numbers.txt\")"
+
+[[questions.choices]]
+text = "with open(\"numbers.txt\", \"r\") as file: print(file.read(2))"
+
+[[questions.choices]]
+text = "with open(\"numbers.txt\", \"r\") as file: for line in file: if line.number() % 2 != 0: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b4475f23"
+text = "What is the purpose of the file.truncate() method?"
+explanation = "file.truncate() truncates the file at the current position."
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Truncates the file at the current position"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the file content"
+
+[[questions.choices]]
+text = "Writes the buffered data to the file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-76f04ae2"
+text = "How can you write a dictionary to a JSON file named \"config.json\"?"
+explanation = "Using open() in write mode and json.dump() to write a dictionary to a JSON file."
+
+[[questions.choices]]
+text = "write_json(\"config.json\", {\"key\": \"value\"})"
+
+[[questions.choices]]
+text = "with open(\"config.json\", \"w\") as file: write_json(file, {\"key\": \"value\"})"
+
+[[questions.choices]]
+text = "json.write(\"config.json\", {\"key\": \"value\"})"
+
+[[questions.choices]]
+text = "with open(\"config.json\", \"w\") as file: json.dump({\"key\": \"value\"}, file)"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-a529a742"
+text = "How can you remove a file named \"data.txt\"?"
+explanation = "Using os.remove() to remove a file in Python."
+
+[[questions.choices]]
+text = "remove_file(\"data.txt\")"
+
+[[questions.choices]]
+text = "os.remove(\"data.txt\")"
+is_correct = true
+
+[[questions.choices]]
+text = "delete_file(\"data.txt\")"
+
+[[questions.choices]]
+text = "file.delete(\"data.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-d9389b35"
+text = "What does the file.seek() method do?"
+explanation = "file.seek() moves the file cursor to a specified position."
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Moves the file cursor to a specified position"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the file content"
+
+[[questions.choices]]
+text = "Truncates the file at the current position"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6f96cb87"
+text = "How can you read and print the last 10 lines from a file named \"log.txt\"?"
+explanation = "Using list slicing to get the last 10 lines and printing them."
+
+[[questions.choices]]
+text = "with open(\"log.txt\", \"r\") as file: lines = file.readlines() for line in lines[-10:]: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_last_lines(\"log.txt\", 10)"
+
+[[questions.choices]]
+text = "with open(\"log.txt\", \"r\") as file: print(file.tail(10))"
+
+[[questions.choices]]
+text = "with open(\"log.txt\", \"r\") as file: for line in file: if line.number() > len(file) - 10: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f5cdeeac"
+text = "What is the purpose of the file.writelines() method?"
+explanation = "file.writelines() writes a list of strings to a file."
+
+[[questions.choices]]
+text = "Writes a list of strings to a file"
+is_correct = true
+
+[[questions.choices]]
+text = "Writes the buffered data to the file"
+
+[[questions.choices]]
+text = "Writes a list of dictionaries to a file"
+
+[[questions.choices]]
+text = "Writes a list of numbers to a file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-29980db1"
+text = "How can you create a new text file named \"new_file.txt\" and write the text \"Hello, World!\" to it?"
+explanation = "Using a context manager to open the file and writing the text to it."
+
+[[questions.choices]]
+text = "new_file(\"new_file.txt\", \"Hello, World!\")"
+
+[[questions.choices]]
+text = "with open(\"new_file.txt\", \"w\") as file: write_text(file, \"Hello, World!\")"
+
+[[questions.choices]]
+text = "text.write(\"new_file.txt\", \"Hello, World!\")"
+
+[[questions.choices]]
+text = "with open(\"new_file.txt\", \"w\") as file: file.write(\"Hello, World!\")"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-5dcef4ff"
+text = "How can you check if a file named \"data.csv\" is a valid CSV file?"
+explanation = "Checking if a file has a CSV extension to determine if it's a valid CSV file."
+
+[[questions.choices]]
+text = "if is_valid_csv(\"data.csv\"):"
+
+[[questions.choices]]
+text = "if is_csv_file(\"data.csv\"):"
+is_correct = true
+
+[[questions.choices]]
+text = "if validate_csv(\"data.csv\"):"
+
+[[questions.choices]]
+text = "if os.path.iscsv(\"data.csv\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-0272949b"
+text = "What is the purpose of the file.readable() method?"
+explanation = "file.readable() checks if the file is open for reading."
+
+[[questions.choices]]
+text = "Checks if the file is open for reading"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the file content"
+
+[[questions.choices]]
+text = "Checks if the file is a readable text file"
+
+[[questions.choices]]
+text = "Reads the file in binary mode"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-c0dd79c9"
+text = "How can you read and print the lines containing the word \"Python\" in a case-insensitive manner from a file named \"code.txt\"?"
+explanation = "Using line.lower() to make the comparison case-insensitive."
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: lines = file.readlines() for line in lines: if \"Python\" in line.lower(): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_python_lines(\"code.txt\")"
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: print(file.read(\"Python\"))"
+
+[[questions.choices]]
+text = "with open(\"code.txt\", \"r\") as file: for line in file: if \"Python\".casefold() in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-bac74540"
+text = "What does the shutil.copy2() function do?"
+explanation = "shutil.copy2() copies a file and preserves its metadata."
+
+[[questions.choices]]
+text = "Copies a file and preserves its metadata"
+is_correct = true
+
+[[questions.choices]]
+text = "Copies a file and renames it"
+
+[[questions.choices]]
+text = "Moves a file to a different directory"
+
+[[questions.choices]]
+text = "Copies a directory and its contents"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f0c15156"
+text = "How can you read and print the lines containing at least three digits from a file named \"text.txt\"?"
+explanation = "Using sum(c.isdigit() for c in line) to count digits in each line."
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: lines = file.readlines() for line in lines: if sum(c.isdigit() for c in line) >= 3: print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_lines_with_digits(\"text.txt\", 3)"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.read(\"\\d{3,}\"))"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: for line in file: if line.count('\\d') >= 3: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-e3a736e5"
+text = "How can you write a list of dictionaries to a CSV file named \"data.csv\"?"
+explanation = "Using a context manager to open the file and csv.writer() to write a list of dictionaries to a CSV file."
+
+[[questions.choices]]
+text = "write_csv(\"data.csv\", [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+
+[[questions.choices]]
+text = "with open(\"data.csv\", \"w\") as file: write_csv(file, [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+is_correct = true
+
+[[questions.choices]]
+text = "csv.write(\"data.csv\", [{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+
+[[questions.choices]]
+text = "with open(\"data.csv\", \"w\") as file: csv.writer(file).write([{\"key1\": \"value1\"}, {\"key2\": \"value2\"}])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6e9ee8eb"
+text = "What does the file.mode attribute represent?"
+explanation = "file.mode represents the file's access mode."
+
+[[questions.choices]]
+text = "Represents the file's size in bytes"
+
+[[questions.choices]]
+text = "Represents the file's modification time"
+
+[[questions.choices]]
+text = "Represents the file's access mode (read, write, etc.)"
+is_correct = true
+
+[[questions.choices]]
+text = "Represents the file's creation time"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-ec6b8998"
+text = "How can you read and print the lines containing the word \"error\" (case-insensitive) from a log file named \"error.log\"?"
+explanation = "Using line.lower() to make the comparison case-insensitive."
+
+[[questions.choices]]
+text = "with open(\"error.log\", \"r\") as file: lines = file.readlines() for line in lines: if \"error\" in line.lower(): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_error_lines(\"error.log\")"
+
+[[questions.choices]]
+text = "with open(\"error.log\", \"r\") as file: print(file.read(\"error\"))"
+
+[[questions.choices]]
+text = "with open(\"error.log\", \"r\") as file: for line in file: if \"error\".casefold() in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-7164aa38"
+text = "What does the file.isatty() method check for?"
+explanation = "file.isatty() checks if the file is connected to a terminal device."
+
+[[questions.choices]]
+text = "Checks if the file is a text file"
+
+[[questions.choices]]
+text = "Checks if the file is open for reading"
+
+[[questions.choices]]
+text = "Checks if the file is a binary file"
+
+[[questions.choices]]
+text = "Checks if the file is connected to a terminal device"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-547292c5"
+text = "How can you write a list of tuples to a binary file named \"data.bin\"?"
+explanation = "Using open() in binary write mode and pickle.dumps() to write a list of tuples to a binary file."
+
+[[questions.choices]]
+text = "with open(\"data.bin\", \"wb\") as file: tuples = [(1, 'a'), (2, 'b'), (3, 'c')] file.write(pickle.dumps(tuples))"
+is_correct = true
+
+[[questions.choices]]
+text = "binary_write(\"data.bin\", [(1, 'a'), (2, 'b'), (3, 'c')])"
+
+[[questions.choices]]
+text = "with open(\"data.bin\", \"ab\") as file: tuples = [(1, 'a'), (2, 'b'), (3, 'c')] file.write(tuples)"
+
+[[questions.choices]]
+text = "write_binary(\"data.bin\", [(1, 'a'), (2, 'b'), (3, 'c')])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-a0844a7c"
+text = "How can you check if a file named \"output.txt\" is empty?"
+explanation = "Using os.path.getsize() to check if the file size is 0, indicating an empty file."
+
+[[questions.choices]]
+text = "if is_empty(\"output.txt\"):"
+
+[[questions.choices]]
+text = "if os.path.getsize(\"output.txt\") == 0:"
+is_correct = true
+
+[[questions.choices]]
+text = "if file.isempty(\"output.txt\"):"
+
+[[questions.choices]]
+text = "if check_empty(\"output.txt\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-0c070c1a"
+text = "What does the file.encoding attribute represent?"
+explanation = "file.encoding represents the file's encoding."
+
+[[questions.choices]]
+text = "Represents the file's access mode"
+
+[[questions.choices]]
+text = "Represents the file's size in bytes"
+
+[[questions.choices]]
+text = "Represents the file's encoding (character set)"
+is_correct = true
+
+[[questions.choices]]
+text = "Represents the file's creation time"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-c8b77eda"
+text = "How can you read and print the lines containing the word \"success\" or \"failure\" from a log file named \"logfile.txt\"?"
+explanation = "Using line.lower() to make the comparison case-insensitive."
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: lines = file.readlines() for line in lines: if \"success\" in line.lower() or \"failure\" in line.lower(): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_log_lines(\"logfile.txt\", [\"success\", \"failure\"])"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: print(file.read(\"success\" or \"failure\"))"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: for line in file: if \"success\".casefold() in line or \"failure\".casefold() in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-9e980cee"
+text = "What does the file.fileno() method return?"
+explanation = "file.fileno() returns the file's file descriptor."
+
+[[questions.choices]]
+text = "Returns the file's size in bytes"
+
+[[questions.choices]]
+text = "Returns the file's access mode"
+
+[[questions.choices]]
+text = "Returns the file's file descriptor"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the file's encoding"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-d55ed74c"
+text = "How can you read and print the lines containing only alphabetic characters from a file named \"textfile.txt\"?"
+explanation = "Using line.isalpha() to check if the line contains only alphabetic characters."
+
+[[questions.choices]]
+text = "with open(\"textfile.txt\", \"r\") as file: lines = file.readlines() for line in lines: if line.isalpha(): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_alpha_lines(\"textfile.txt\")"
+
+[[questions.choices]]
+text = "with open(\"textfile.txt\", \"r\") as file: print(file.read(\"[a-zA-Z]\"))"
+
+[[questions.choices]]
+text = "with open(\"textfile.txt\", \"r\") as file: for line in file: if line.isalphabetic(): print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3e65f9d2"
+text = "How can you copy the contents of a file named \"source.txt\" to another file named \"destination.txt\" while preserving the original file's metadata?"
+explanation = "Using shutil.copy() to copy the file contents and preserve metadata."
+
+[[questions.choices]]
+text = "shutil.copy(\"source.txt\", \"destination.txt\")"
+is_correct = true
+
+[[questions.choices]]
+text = "copy_with_metadata(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "with open(\"destination.txt\", \"w\") as dest: dest.write(open(\"source.txt\").read()) os.utime(\"destination.txt\", os.path.getatime(\"source.txt\"), os.path.getmtime(\"source.txt\"))"
+
+[[questions.choices]]
+text = "duplicate_file(\"source.txt\", \"destination.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-79d727ef"
+text = "What is the purpose of the file.flush() method?"
+explanation = "file.flush() flushes the internal buffer to the file."
+
+[[questions.choices]]
+text = "Flushes the internal buffer to the file"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the file content"
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Moves the file cursor to the beginning"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-bd4a20b4"
+text = "How can you append the text \"Additional content\" to an existing file named \"existing.txt\"?"
+explanation = "Using open() in append mode to add content to an existing file."
+
+[[questions.choices]]
+text = "with open(\"existing.txt\", \"a\") as file: file.write(\"Additional content\")"
+is_correct = true
+
+[[questions.choices]]
+text = "append_text(\"existing.txt\", \"Additional content\")"
+
+[[questions.choices]]
+text = "with open(\"existing.txt\", \"w\") as file: file.append(\"Additional content\")"
+
+[[questions.choices]]
+text = "with open(\"existing.txt\", \"a\") as file: file.append(\"Additional content\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-fefd8dbd"
+text = "What does the file.readline() method do?"
+explanation = "file.readline() reads the next line from the file."
+
+[[questions.choices]]
+text = "Reads the entire file content"
+
+[[questions.choices]]
+text = "Reads a specific line from the file"
+
+[[questions.choices]]
+text = "Reads the last line of the file"
+
+[[questions.choices]]
+text = "Reads the next line from the file"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-b7873302"
+text = "How can you check if a file named \"data.txt\" exists in the current directory?"
+explanation = "Using os.path.isfile() to check if the path refers to a regular file."
+
+[[questions.choices]]
+text = "if check_exists(\"data.txt\"):"
+
+[[questions.choices]]
+text = "if file.exists(\"data.txt\"):"
+
+[[questions.choices]]
+text = "if os.path.isfile(\"data.txt\"):"
+is_correct = true
+
+[[questions.choices]]
+text = "if is_file(\"data.txt\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-486bec6a"
+text = "What is the purpose of the file.truncate() method?"
+explanation = "file.truncate() truncates the file at the current position."
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Removes specified characters from the file"
+
+[[questions.choices]]
+text = "Changes the file's access mode"
+
+[[questions.choices]]
+text = "Truncates the file at the current position"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-c1001164"
+text = "How can you read and print the first 5 characters from a file named \"sample.txt\"?"
+explanation = "Using file.read(5) to read the first 5 characters."
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: print(file.read(5))"
+is_correct = true
+
+[[questions.choices]]
+text = "print_first_characters(\"sample.txt\", 5)"
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: print(file.readline(5))"
+
+[[questions.choices]]
+text = "with open(\"sample.txt\", \"r\") as file: print(file.read(1, 5))"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-06f3b614"
+text = "What does the os.path.abspath() function do?"
+explanation = "os.path.abspath() returns the absolute path of the current working directory."
+
+[[questions.choices]]
+text = "Returns the absolute path of the current working directory"
+is_correct = true
+
+[[questions.choices]]
+text = "Returns the relative path of the specified file"
+
+[[questions.choices]]
+text = "Returns the absolute path of the specified file"
+
+[[questions.choices]]
+text = "Checks if a file exists in the current directory"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-e3ff61f8"
+text = "How can you write a list of strings to a text file named \"output.txt\" in Python, with each string on a new line?"
+explanation = "Using \"\\n\".join(strings) to join the strings with newline characters."
+
+[[questions.choices]]
+text = "with open(\"output.txt\", \"w\") as file: strings = [\"Hello\", \"World\", \"Python\"] file.write(\"\\n\".join(strings))"
+is_correct = true
+
+[[questions.choices]]
+text = "write_lines(\"output.txt\", [\"Hello\", \"World\", \"Python\"])"
+
+[[questions.choices]]
+text = "text.write(\"output.txt\", [\"Hello\", \"World\", \"Python\"])"
+
+[[questions.choices]]
+text = "with open(\"output.txt\", \"w\") as file: file.writelines([\"Hello\", \"World\", \"Python\"])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f7373cbe"
+text = "What does the shutil.rmtree() function do?"
+explanation = "shutil.rmtree() removes a directory and its contents."
+
+[[questions.choices]]
+text = "Removes a file"
+
+[[questions.choices]]
+text = "Removes a directory and its contents"
+is_correct = true
+
+[[questions.choices]]
+text = "Renames a directory"
+
+[[questions.choices]]
+text = "Copies a directory and its contents"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-909ac69e"
+text = "What does the file.writelines() method do?"
+explanation = "file.writelines() writes multiple lines to the file from a list."
+
+[[questions.choices]]
+text = "Writes a single line to the file"
+
+[[questions.choices]]
+text = "Writes multiple lines to the file from a list"
+is_correct = true
+
+[[questions.choices]]
+text = "Writes the entire content of another file"
+
+[[questions.choices]]
+text = "Writes a specific number of characters to the file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-f4b14f97"
+text = "How can you read and print the last 3 lines from a file named \"data.txt\"?"
+explanation = "Using lines[-3:] to get the last 3 lines from the list of lines."
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: lines = file.readlines() print(lines[-3:])"
+is_correct = true
+
+[[questions.choices]]
+text = "print_last_lines(\"data.txt\", 3)"
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: print(file.read(-3))"
+
+[[questions.choices]]
+text = "with open(\"data.txt\", \"r\") as file: for line in file: print(line[-3:])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-aa84fd3b"
+text = "What does the file.seek() method do?"
+explanation = "file.seek() moves the file cursor to a specified position."
+
+[[questions.choices]]
+text = "Moves the file cursor to a specified position"
+is_correct = true
+
+[[questions.choices]]
+text = "Reads the entire file content"
+
+[[questions.choices]]
+text = "Closes the file"
+
+[[questions.choices]]
+text = "Moves the file cursor to the beginning"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-ec2d6188"
+text = "How can you check if a file named \"output.txt\" is writable?"
+explanation = "Using os.access() with the os.W_OK flag to check if the file is writable."
+
+[[questions.choices]]
+text = "if is_writable(\"output.txt\"):"
+
+[[questions.choices]]
+text = "if file.can_write(\"output.txt\"):"
+
+[[questions.choices]]
+text = "if os.access(\"output.txt\", os.W_OK):"
+is_correct = true
+
+[[questions.choices]]
+text = "if check_writable(\"output.txt\"):"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-2ed3b408"
+text = "What is the purpose of the file.mode attribute?"
+explanation = "file.mode represents the file's access mode."
+
+[[questions.choices]]
+text = "Represents the file's modification time"
+
+[[questions.choices]]
+text = "Represents the file's size in bytes"
+
+[[questions.choices]]
+text = "Represents the file's access mode (read, write, etc.)"
+is_correct = true
+
+[[questions.choices]]
+text = "Represents the file's encoding (character set)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3a42f03f"
+text = "How can you write a dictionary to a JSON file named \"data.json\"?"
+explanation = "Using json.dump() to write a dictionary to a JSON file."
+
+[[questions.choices]]
+text = "with open(\"data.json\", \"w\") as file: json.dump(my_dict, file)"
+is_correct = true
+
+[[questions.choices]]
+text = "write_json(\"data.json\", my_dict)"
+
+[[questions.choices]]
+text = "with open(\"data.json\", \"w\") as file: file.write(json.dumps(my_dict))"
+
+[[questions.choices]]
+text = "write_to_json(\"data.json\", my_dict)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-3e743542"
+text = "What does the file.is_closed attribute check for?"
+explanation = "file.is_closed checks if the file is closed."
+
+[[questions.choices]]
+text = "Checks if the file is open for reading"
+
+[[questions.choices]]
+text = "Checks if the file is a binary file"
+
+[[questions.choices]]
+text = "Checks if the file is a text file"
+
+[[questions.choices]]
+text = "Checks if the file is closed"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-30faae9c"
+text = "How can you read and print the contents of a binary file named \"binary.dat\"?"
+explanation = "Using open() in binary read mode to read and print the binary content."
+
+[[questions.choices]]
+text = "with open(\"binary.dat\", \"rb\") as file: print(file.read())"
+is_correct = true
+
+[[questions.choices]]
+text = "print_binary_content(\"binary.dat\")"
+
+[[questions.choices]]
+text = "with open(\"binary.dat\", \"r\") as file: print(file.read())"
+
+[[questions.choices]]
+text = "with open(\"binary.dat\", \"rb\") as file: print(file.readlines())"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-1e059721"
+text = "How can you copy the contents of a text file named \"source.txt\" to another text file named \"destination.txt\"?"
+explanation = "Using with statement to open both files and copy the content."
+
+[[questions.choices]]
+text = "with open(\"source.txt\", \"r\") as source, open(\"destination.txt\", \"w\") as dest: dest.write(source.read())"
+is_correct = true
+
+[[questions.choices]]
+text = "copy_text_file(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "shutil.copyfile(\"source.txt\", \"destination.txt\")"
+
+[[questions.choices]]
+text = "duplicate_content(\"source.txt\", \"destination.txt\")"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-6300319a"
+text = "What does the file.tell() method return?"
+explanation = "file.tell() returns the current file cursor position."
+
+[[questions.choices]]
+text = "Returns the file's access mode"
+
+[[questions.choices]]
+text = "Returns the file's size in bytes"
+
+[[questions.choices]]
+text = "Returns the file's file descriptor"
+
+[[questions.choices]]
+text = "Returns the current file cursor position"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-dbcdfa0f"
+text = "How can you read and print the first word from each line in a file named \"text.txt\"?"
+explanation = "Using line.split()[0] to get the first word from each line."
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: for line in file: print(line.split()[0])"
+is_correct = true
+
+[[questions.choices]]
+text = "print_first_words(\"text.txt\")"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.readline().split()[0])"
+
+[[questions.choices]]
+text = "with open(\"text.txt\", \"r\") as file: print(file.read(1).split()[0])"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-7ff7b888"
+text = "What does the file.writelines(lines) method do?"
+explanation = "file.writelines(lines) writes multiple lines to the file from a list."
+
+[[questions.choices]]
+text = "Writes a single line to the file"
+
+[[questions.choices]]
+text = "Writes multiple lines to the file from a list"
+is_correct = true
+
+[[questions.choices]]
+text = "Writes the entire content of another file"
+
+[[questions.choices]]
+text = "Writes a specific number of characters to the file"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-ce998762"
+text = "How can you read and print the lines containing the word \"error\" from a log file named \"logfile.txt\"?"
+explanation = "Using line.lower() to make the comparison case-insensitive."
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: lines = file.readlines() for line in lines: if \"error\" in line.lower(): print(line)"
+is_correct = true
+
+[[questions.choices]]
+text = "print_error_lines(\"logfile.txt\")"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: print(file.read(\"error\"))"
+
+[[questions.choices]]
+text = "with open(\"logfile.txt\", \"r\") as file: for line in file: if \"error\".casefold() in line: print(line)"
+
+[[questions]]
+uid = "mcq:python-programming-reading-and-writing-files-9e904e08"
+text = "How can you create a new directory named \"data_folder\" in the current working directory?"
+explanation = "Using os.mkdir() to create a new directory."
+
+[[questions.choices]]
+text = "os.mkdir(\"data_folder\")"
+is_correct = true
+
+[[questions.choices]]
+text = "create_directory(\"data_folder\")"
+
+[[questions.choices]]
+text = "shutil.new_dir(\"data_folder\")"
+
+[[questions.choices]]
+text = "os.create_folder(\"data_folder\")"

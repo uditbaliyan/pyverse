@@ -1,0 +1,180 @@
+uid = "quiz:c-programming-input-output"
+slug = "c-programming-input-output"
+subject = "c-programming"
+title = "Input / Output"
+quiz_type = "mcq"
+instructions = "C Programming: 10 multiple-choice questions. Source: https://www.indiabix.com/c-programming/input-output/"
+
+[[questions]]
+uid = "mcq:c-programming-input-output-0381a2e2"
+text = "In a file contains the line \"I am a boy\\r\\n\" then on reading this line into the array str using fgets() . What will str contain?"
+explanation = "Declaration : char *fgets(char *s, int n, FILE *stream); fgets reads characters from stream into the string s . It stops when it reads either n - 1 characters or a newline character, whichever comes first. Therefore, the string str contain \"I am a boy\\n\\0\""
+
+[[questions.choices]]
+text = "\"I am a boy\\r\\n\\0\""
+
+[[questions.choices]]
+text = "\"I am a boy\\r\\0\""
+
+[[questions.choices]]
+text = "\"I am a boy\\n\\0\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"I am a boy\""
+
+[[questions]]
+uid = "mcq:c-programming-input-output-cb26222f"
+text = "What is the purpose of \"rb\" in fopen() function used below in the code? FILE *fp; fp = fopen(\"source.txt\", \"rb\");"
+explanation = "The file source.txt will be opened in the binary mode."
+
+[[questions.choices]]
+text = "open \"source.txt\" in binary mode for reading"
+is_correct = true
+
+[[questions.choices]]
+text = "open \"source.txt\" in binary mode for reading and writing"
+
+[[questions.choices]]
+text = "Create a new file \"source.txt\" for reading and writing"
+
+[[questions.choices]]
+text = "None of above"
+
+[[questions]]
+uid = "mcq:c-programming-input-output-ae7311f1"
+text = "What does fp point to in the program ? #include<stdio.h> int main() { FILE *fp; fp=fopen(\"trial\", \"r\"); return 0; }"
+explanation = "The fp is a structure which contains a char pointer which points to the first character of a file."
+
+[[questions.choices]]
+text = "The first character in the file"
+
+[[questions.choices]]
+text = "A structure which contains a char pointer which points to the first character of a file."
+is_correct = true
+
+[[questions.choices]]
+text = "The name of the file."
+
+[[questions.choices]]
+text = "The last character in the file."
+
+[[questions]]
+uid = "mcq:c-programming-input-output-0bbc40db"
+text = "Which of the following operations can be performed on the file \"NOTES.TXT\" using the below code? FILE *fp; fp = fopen(\"NOTES.TXT\", \"r+\");"
+explanation = "r+ Open an existing file for update (reading and writing)."
+
+[[questions.choices]]
+text = "Reading"
+
+[[questions.choices]]
+text = "Writing"
+
+[[questions.choices]]
+text = "Appending"
+
+[[questions.choices]]
+text = "Read and Write"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-input-output-aa0269e0"
+text = "To print out a and b given below, which of the following printf() statement will you use? #include<stdio.h> float a=3.14; double b=3.14;"
+explanation = "To print a float value, %f is used as format specifier. To print a double value, %lf is used as format specifier. Therefore, the answer is printf(\"%f %lf\", a, b);"
+
+[[questions.choices]]
+text = "printf(\"%f %lf\", a, b);"
+is_correct = true
+
+[[questions.choices]]
+text = "printf(\"%Lf %f\", a, b);"
+
+[[questions.choices]]
+text = "printf(\"%Lf %Lf\", a, b);"
+
+[[questions.choices]]
+text = "printf(\"%f %Lf\", a, b);"
+
+[[questions]]
+uid = "mcq:c-programming-input-output-ca7e86fc"
+text = "Which files will get closed through the fclose() in the following program? #include<stdio.h> int main() { FILE *fs, *ft, *fp; fp = fopen(\"A.C\", \"r\"); fs = fopen(\"B.C\", \"r\"); ft = fopen(\"C.C\", \"r\"); fclose(fp, fs, ft); return 0; }"
+explanation = "Extra parameter in call to fclose()."
+
+[[questions.choices]]
+text = "\"A.C\" \"B.C\" \"C.C\""
+
+[[questions.choices]]
+text = "\"B.C\" \"C.C\""
+
+[[questions.choices]]
+text = "\"A.C\""
+
+[[questions.choices]]
+text = "Error in fclose()"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-input-output-5b155ae6"
+text = "On executing the below program what will be the contents of 'target.txt' file if the source file contains a line \"To err is human\"? #include<stdio.h> int main() { int i, fss; char ch, source[20] = \"source.txt\", target[20]=\"target.txt\", t; FILE *fs, *ft; fs = fopen(source, \"r\"); ft = fopen(target, \"w\"); while(1) { ch=getc(fs); if(ch==EOF) break; else { fseek(fs, 4L, SEEK_CUR); fputc(ch, ft); } } return 0; }"
+explanation = "The file source.txt is opened in read mode and target.txt is opened in write mode. The file source.txt contains \"To err is human\". Inside the while loop, ch=getc(fs); The first character('T') of the source.txt is stored in variable ch and it's checked for EOF . if(ch==EOF) If EOF (End of file) is true, the loop breaks and program execution stops. If not EOF encountered, fseek(fs, 4L, SEEK_CUR); the file pointer advances 4 character from the current position. Hence the file pointer is in 5th character of file source.txt . fputc(ch, ft); It writes the character 'T' stored in variable ch to target.txt . The while loop runs three times and it write the character 1st and 5th and 11th characters (\"Trh\") in the target.txt file."
+
+[[questions.choices]]
+text = "r n"
+
+[[questions.choices]]
+text = "Trh"
+is_correct = true
+
+[[questions.choices]]
+text = "err"
+
+[[questions.choices]]
+text = "None of above"
+
+[[questions]]
+uid = "mcq:c-programming-input-output-41ce6cbe"
+text = "To scan a and b given below, which of the following scanf() statement will you use? #include<stdio.h> float a; double b;"
+explanation = "To scan a float value, %f is used as format specifier. To scan a double value, %lf is used as format specifier. Therefore, the answer is scanf(\"%f %lf\", &a, &b);"
+
+[[questions.choices]]
+text = "scanf(\"%f %f\", &a, &b);"
+
+[[questions.choices]]
+text = "scanf(\"%Lf %Lf\", &a, &b);"
+
+[[questions.choices]]
+text = "scanf(\"%f %Lf\", &a, &b);"
+
+[[questions.choices]]
+text = "scanf(\"%f %lf\", &a, &b);"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-input-output-f83e0b07"
+text = "Out of fgets() and gets() which function is safe to use?"
+explanation = "Because, In fgets() we can specify the size of the buffer into which the string supplied will be stored."
+
+[[questions.choices]]
+text = "gets()"
+
+[[questions.choices]]
+text = "fgets()"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-input-output-65d3cfc2"
+text = "Consider the following program and what will be content of t ? #include<stdio.h> int main() { FILE *fp; int t; fp = fopen(\"DUMMY.C\", \"w\"); t = fileno(fp); printf(\"%d\\n\", t); return 0; }"
+explanation = "fp = fopen(\"DUMMY.C\", \"w\"); A file DUMMY.C is opened in write mode and returns the file pointer to fp t = fileno(fp); returns the handle for the fp stream and it stored in the variable t printf(\"%d\\n\", t); It prints the handle number."
+
+[[questions.choices]]
+text = "size of \"DUMMY.C\" file"
+
+[[questions.choices]]
+text = "The handle associated with \"DUMMY.C\" file"
+is_correct = true
+
+[[questions.choices]]
+text = "Garbage value"
+
+[[questions.choices]]
+text = "Error in fileno()"

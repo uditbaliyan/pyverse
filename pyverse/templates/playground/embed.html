@@ -1,0 +1,37 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/playground/<tool>/` for an EmbeddedTool: the third-party tool in an iframe, with a
+plain link to open it on its own host (some browsers or networks block frames).
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+  <link rel="stylesheet" href="{% static 'css/playground-hub.css' %}" />
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pgh pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <h1 class="mt-5 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ tool.title }}</h1>
+    <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ tool.description }}</p>
+    <div class="pgh-frame-bar">
+      <span>If it does not load here,
+        <a href="{{ tool.src }}" target="_blank" rel="noopener">open {{ tool.title }} in a new tab</a>.</span>
+      <a href="/playground/">All playgrounds</a>
+    </div>
+    <iframe class="pgh-frame"
+            src="{{ tool.src }}"
+            title="{{ tool.title }}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            allow="clipboard-read; clipboard-write"></iframe>
+  </div>
+{% endblock content %}

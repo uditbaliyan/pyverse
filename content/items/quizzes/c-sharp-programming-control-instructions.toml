@@ -1,0 +1,384 @@
+uid = "quiz:c-sharp-programming-control-instructions"
+slug = "c-sharp-programming-control-instructions"
+subject = "c-sharp-programming"
+title = "Control Instructions"
+quiz_type = "mcq"
+instructions = "C# Programming: 21 multiple-choice questions. Source: https://www.indiabix.com/c-sharp-programming/control-instructions/"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-6a338b3e"
+text = "What does the following C#.NET code snippet will print? int i = 0, j = 0; label: i++; j+=i; if (i < 10) { Console.Write(i +\" \"); goto label; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Prints 1 to 9"
+is_correct = true
+
+[[questions.choices]]
+text = "Prints 0 to 8"
+
+[[questions.choices]]
+text = "Prints 2 to 8"
+
+[[questions.choices]]
+text = "Prints 2 to 9"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-9e97653f"
+text = "Which of the following is the correct output for the C#.NET program given below? int i = 20 ; for( ; ; ) { Console.Write(i + \" \"); if (i >= -10) i -= 4; else break; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "20 16 12 84 0 -4 -8"
+
+[[questions.choices]]
+text = "20 16 12 8 4 0"
+
+[[questions.choices]]
+text = "20 16 12 8 4 0 -4 -8 -12"
+is_correct = true
+
+[[questions.choices]]
+text = "16 12 8 4 0"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-a90860a0"
+text = "Which of the following statements is correct?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "It is not possible to extend the if statement to handle multiple conditions using the else-if arrangement."
+
+[[questions.choices]]
+text = "The switch statement can include any number of case instances with two case statements having the same value."
+
+[[questions.choices]]
+text = "A jump statement such as a break is required after each case block excluding the last block if it is a default statement."
+
+[[questions.choices]]
+text = "The if statement selects a statement for execution based on the value of a Boolean expression."
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-c14db1ea"
+text = "What is the output of the C#.NET code snippet given below? namespace IndiabixConsoleApplication { public enum color { red, green, blue }; class SampleProgram { static void Main (string[ ] args) { color c = color.blue; switch (c) { case color.red: Console.WriteLine(color.red); break; case color.green: Console.WriteLine(color.green); break; case color.blue: Console.WriteLine(color.blue); break; } } } }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "red"
+
+[[questions.choices]]
+text = "blue"
+is_correct = true
+
+[[questions.choices]]
+text = "0"
+
+[[questions.choices]]
+text = "1"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-d46c1458"
+text = "Which of the following is the correct way to rewrite the following C#.NET code snippet given below? int i = 0; do { Console.WriteLine(i); i+ = 1; } while (i <= 10);"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "int i = 0; do { Console.WriteLine(i); } until (i <= 10);"
+
+[[questions.choices]]
+text = "int i; for (i = 0; i <= 10 ; i++) Console.WriteLine(i);"
+is_correct = true
+
+[[questions.choices]]
+text = "int i = 0; while (i <= 11) { Console.WriteLine(i); i += 1; }"
+
+[[questions.choices]]
+text = "int i = 0; do while ( i <= 10) { Console.WriteLine(i); i += 1; }"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-5ca468cd"
+text = "What will be the output of the C#.NET code snippet given below? int val; for (val = -5; val <= 5; val++) { switch (val) { case 0: Console.Write (\"India\"); break; } if (val > 0) Console.Write (\"B\"); else if (val < 0) Console.Write (\"X\"); }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "XXXXXIndia"
+
+[[questions.choices]]
+text = "IndiaBBBBB"
+
+[[questions.choices]]
+text = "XXXXXIndiaBBBBB"
+is_correct = true
+
+[[questions.choices]]
+text = "BBBBBIndiaXXXXX"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-5a650d75"
+text = "What will be the output of the C#.NET code snippet given below? char ch = Convert.ToChar ('a' | 'b' | 'c'); switch (ch) { case 'A': case 'a': Console.WriteLine (\"case A | case a\"); break; case 'B': case 'b': Console.WriteLine (\"case B | case b\"); break; case 'C': case 'c': case 'D': case 'd': Console.WriteLine (\"case D | case d\"); break; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "case A | case a"
+
+[[questions.choices]]
+text = "case B | case b"
+
+[[questions.choices]]
+text = "case D | case d"
+is_correct = true
+
+[[questions.choices]]
+text = "Compile Error"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-76a5f068"
+text = "Which of the following is the incorrect form of Decision Control instruction?"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "if (Condition1) {// Some statement}"
+
+[[questions.choices]]
+text = "if (Condition1) {// Some statement} else {// Some statement}"
+
+[[questions.choices]]
+text = "if (Condition1) {// Some statement} else {// Some statement} else if ( Condition2){//Some statement}"
+is_correct = true
+
+[[questions.choices]]
+text = "if ( Condition1 ) {// Some statement} else if ( Condition2 ) {// Some statement} else {// Some statement}"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-dabe2081"
+text = "Which of the following code snippets are the correct way to determine whether a is Odd or Even? int a; String res; if (a % 2 == 0) res = \"Even\"; else res = \"Odd\"; int a; String res; if (a Mod 2 == 0) res = \"Even\"; else res = \"Odd\"; int a; Console.WriteLine(a Mod 2 == 0 ? \"Even\": \"Odd\"); int a; String res; a % 2 == 0 ? res = \"Even\" : res = \"Odd\"; Console.WriteLine(res);"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "1 Only"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3"
+
+[[questions.choices]]
+text = "4 Only"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-7008466b"
+text = "Which of the following can be used to terminate a while loop and transfer control outside the loop? exit while continue exit statement break goto"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 4"
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "4, 5"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-56397a40"
+text = "The C#.NET code snippet given below generates ____ numbers series as output? int i = 1, j = 1, val; while (i < 25) { Console.Write(j + \" \"); val = i + j; j = i; i = val; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Prime"
+
+[[questions.choices]]
+text = "Fibonacci"
+is_correct = true
+
+[[questions.choices]]
+text = "Palindrome"
+
+[[questions.choices]]
+text = "Odd"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-ef6f0aa3"
+text = "Which of the following statements are correct about the C#.NET code snippet given below? if (age > 18 && no < 11) a = 25; The condition no < 11 will be evaluated only if age > 18 evaluates to True . The statement a = 25 will get executed if any one condition is True . The condition no < 11 will be evaluated only if age > 18 evaluates to False . The statement a = 25 will get executed if both the conditions are True . && is known as a short circuiting logical operator."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 3"
+
+[[questions.choices]]
+text = "2, 5"
+
+[[questions.choices]]
+text = "1, 4, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-1b52821d"
+text = "Which of the following statements are correct? A switch statement can act on numerical as well as Boolean types. A switch statement can act on characters , strings and enumerations types. We cannot declare variables within a case statement if it is not enclosed by { } . The foreach statement is used to iterate through the collection to get the desired information and should be used to change the contents of the collection to avoid unpredictable side effects. All of the expressions of the for statement are not optional."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 2"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3"
+
+[[questions.choices]]
+text = "3, 5"
+
+[[questions.choices]]
+text = "4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-ffe4022d"
+text = "What will be the output of the C#.NET code snippet given below? int i = 2, j = i; if (Convert.ToBoolean((i | j & 5) & (j - 25 * 1))) Console.WriteLine(1); else Console.WriteLine(0);"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "0"
+is_correct = true
+
+[[questions.choices]]
+text = "1"
+
+[[questions.choices]]
+text = "Compile Error"
+
+[[questions.choices]]
+text = "Run time Error"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-7f457e52"
+text = "Which of the following statements is correct about the C#.NET code snippet given below? switch (id) { case 6: grp = \"Grp B\"; break; case 13: grp = \"Grp D\"; break; case 1: grp = \"Grp A\"; break; case ls > 20: grp = \"Grp E\"; break ; case Else: grp = \"Grp F\"; break; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Compiler will report an error in case ls > 20 as well as in case Else ."
+is_correct = true
+
+[[questions.choices]]
+text = "There is no error in this switch case statement."
+
+[[questions.choices]]
+text = "Compiler will report an error only in case Else ."
+
+[[questions.choices]]
+text = "Compiler will report an error as there is no default case."
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-1920ce24"
+text = "Which of the following is another way to rewrite the code snippet given below? int a = 1, b = 2, c = 0; if (a < b) c = a;"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "int a = 1, b = 2, c = 0; c = a < b ? a : 0;"
+is_correct = true
+
+[[questions.choices]]
+text = "int a = 1, b = 2, c = 0; a < b ? c = a : c = 0;"
+
+[[questions.choices]]
+text = "int a = 1, b = 2, c = 0; a < b ? c = a : c = 0 ? 0 : 0;"
+
+[[questions.choices]]
+text = "int a = 1, b = 2, c = 0; a < b ? return (c): return (0);"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-b1cd3281"
+text = "Which of the following statements are correct? The switch statement is a control statement that handles multiple selections and enumerations by passing control to one of the case statements within its body. The goto statement passes control to the next iteration of the enclosing iteration statement in which it appears. Branching is performed using jump statements which cause an immediate transfer of the program control. A common use of continue is to transfer control to a specific switch-case label or the default label in a switch statement. The do statement executes a statement or a block of statements enclosed in {} repeatedly until a specified expression evaluates to false ."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 2, 4"
+
+[[questions.choices]]
+text = "1, 3, 5"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3, 4"
+
+[[questions.choices]]
+text = "3, 4, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-45209d9a"
+text = "Which of the following statements are correct about the C#.NET code snippet given below? if (age > 18 || no < 11) a = 25; The condition no < 11 will get evaluated only if age > 18 evaluates to False . The condition no < 11 will get evaluated if age > 18 evaluates to True . The statement a = 25 will get evaluated if any one one of the two conditions is True . || is known as a short circuiting logical operator. The statement a = 25 will get evaluated only if both the conditions are True ."
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1, 4, 5"
+
+[[questions.choices]]
+text = "2, 4"
+
+[[questions.choices]]
+text = "1, 3, 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3, 5"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-af28fa41"
+text = "What will be the output of the code snippet given below? int i; for(i = 0; i<=10; i++) { if(i == 4) { Console.Write(i + \" \"); continue; } else if (i != 4) Console.Write(i + \" \"); else break; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "1 2 3 4 5 6 7 8 9 10"
+
+[[questions.choices]]
+text = "1 2 3 4"
+
+[[questions.choices]]
+text = "0 1 2 3 4 5 6 7 8 9 10"
+is_correct = true
+
+[[questions.choices]]
+text = "4 5 6 7 8 9 10"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-44382f58"
+text = "Which of the following loop correctly prints the elements of the array? char[ ] arr = new char[ ] {'k', 'i','C', 'i','t'} ;"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "do { Console.WriteLine((char) i); } while (int i = 0; i < arr; i++);"
+
+[[questions.choices]]
+text = "foreach (int i in arr) { Console.WriteLine((char) i); }"
+is_correct = true
+
+[[questions.choices]]
+text = "for (int i = 0; i < arr; i++) { Console.WriteLine((char) i); }"
+
+[[questions.choices]]
+text = "while (int i = 0; i < arr; i++) { Console.WriteLine((char) i); }"
+
+[[questions]]
+uid = "mcq:c-sharp-programming-control-instructions-f49f9f8d"
+text = "Which of the following statements is correct about the C#.NET code snippet given below? int i, j, id = 0; switch (id) { case i: Console.WriteLine(\"I am in Case i\"); break; case j: Console.WriteLine(\"I am in Case j\"); break; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "The compiler will report case i and case j as errors since variables cannot be used in cases."
+is_correct = true
+
+[[questions.choices]]
+text = "Compiler will report an error since there is no default case in the switch case statement."
+
+[[questions.choices]]
+text = "The code snippet prints the result as \"I am in Case i\"\"."
+
+[[questions.choices]]
+text = "The code snippet prints the result as \"I am in Case j\"."

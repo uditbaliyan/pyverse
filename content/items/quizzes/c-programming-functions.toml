@@ -1,0 +1,60 @@
+uid = "quiz:c-programming-functions"
+slug = "c-programming-functions"
+subject = "c-programming"
+title = "Functions"
+quiz_type = "mcq"
+instructions = "C Programming: 3 multiple-choice questions. Source: https://www.indiabix.com/c-programming/functions/"
+
+[[questions]]
+uid = "mcq:c-programming-functions-c3b22017"
+text = "The keyword used to transfer control from a function back to the calling function is"
+explanation = "The keyword return is used to transfer control from a function back to the calling function. Example : #include<stdio.h> int add(int, int); /* Function prototype */ int main() { int a = 4, b = 3, c; c = add(a, b); printf(\"c = %d\\n\", c); return 0; } int add(int a, int b) { /* returns the value and control back to main() function */ return (a+b); } Output : c = 7"
+
+[[questions.choices]]
+text = "switch"
+
+[[questions.choices]]
+text = "goto"
+
+[[questions.choices]]
+text = "go back"
+
+[[questions.choices]]
+text = "return"
+is_correct = true
+
+[[questions]]
+uid = "mcq:c-programming-functions-c31eb181"
+text = "What is the notation for following functions? 1. int f(int a, float b) { /* Some code */ } 2. int f(a, b) int a; float b; { /* Some code */ }"
+explanation = "KR Notation means Kernighan and Ritche Notation."
+
+[[questions.choices]]
+text = "1. KR Notation 2. ANSI Notation"
+
+[[questions.choices]]
+text = "1. Pre ANSI C Notation 2. KR Notation"
+
+[[questions.choices]]
+text = "1. ANSI Notation 2. KR Notation"
+is_correct = true
+
+[[questions.choices]]
+text = "1. ANSI Notation 2. Pre ANSI Notation"
+
+[[questions]]
+uid = "mcq:c-programming-functions-28590580"
+text = "How many times the program will print \"IndiaBIX\" ? #include<stdio.h> int main() { printf(\"IndiaBIX\"); main(); return 0; }"
+explanation = "A call stack or function stack is used for several related purposes, but the main reason for having one is to keep track of the point to which each active subroutine should return control when it finishes executing. A stack overflow occurs when too much memory is used on the call stack. Here function main() is called repeatedly and its return address is stored in the stack. After stack memory is full. It shows stack overflow error."
+
+[[questions.choices]]
+text = "Infinite times"
+
+[[questions.choices]]
+text = "32767 times"
+
+[[questions.choices]]
+text = "65535 times"
+
+[[questions.choices]]
+text = "Till stack overflows"
+is_correct = true

@@ -1,0 +1,312 @@
+uid = "quiz:networking-wide-area-networks"
+slug = "networking-wide-area-networks"
+subject = "networking"
+title = "Wide Area Networks"
+quiz_type = "mcq"
+instructions = "Networking: 17 multiple-choice questions. Source: https://www.indiabix.com/networking/wide-area-networks/"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-bd028f8a"
+text = "When setting up Frame Relay for point-to-point subinterfaces, which of the following must not be configured?"
+explanation = "It is very important to remember when studying the CCNA exam objectives, and when configuring Frame Relay with point-to-point subinterfaces, that you do not put an IP address on the physical interface."
+
+[[questions.choices]]
+text = "The Frame Relay encapsulation on the physical interface"
+
+[[questions.choices]]
+text = "The local DLCI on each subinterface"
+
+[[questions.choices]]
+text = "An IP address on the physical interface"
+is_correct = true
+
+[[questions.choices]]
+text = "The subinterface type as point-to-point"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-a37c55cb"
+text = "Which command will display the CHAP authentication process as it occurs between two routers in the network?"
+explanation = "The command debug ppp authentication will show you the authentication process that PPP uses between point-to-point connections."
+
+[[questions.choices]]
+text = "show chap authentication"
+
+[[questions.choices]]
+text = "show interface serial 0"
+
+[[questions.choices]]
+text = "debug ppp authentication"
+is_correct = true
+
+[[questions.choices]]
+text = "debug chap authentication"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-0eef989a"
+text = "The Acme Corporation is implementing dial-up services to enable remote-office employees to connect to the local network. The company uses multiple routed protocols, needs authentication of users connecting to the network, and since some calls will be long distance, needs callback support. Which of the following protocols is the best choice for these remote services?"
+explanation = "PPP is your only option, as HDLC and Frame Relay do not support these types of business requirements. PPP provides dynamic addressing, authentication using PAP or CHAP, and callback services."
+
+[[questions.choices]]
+text = "802.1"
+
+[[questions.choices]]
+text = "Frame Relay"
+
+[[questions.choices]]
+text = "HDLC"
+
+[[questions.choices]]
+text = "PPP"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-615f27cc"
+text = "You need to configure a router for a Frame Relay connection to a non-Cisco router. Which of the following commands will prepare the WAN interface of the router for this connection?"
+explanation = "If you have a Cisco router on one side of a Frame Relay network and a non-Cisco router on the other side, you would need to use the Frame Relay encapsulation type of IETF. The default is Cisco encapsulation, which means that a Cisco router must be on both sides of the Frame Relay network."
+
+[[questions.choices]]
+text = "Router(config-if)# encapsulation frame-relay q933a"
+
+[[questions.choices]]
+text = "Router(config-if)# encapsulation frame-relay ansi"
+
+[[questions.choices]]
+text = "Router(config-if)# encapsulation frame-relay ietf"
+is_correct = true
+
+[[questions.choices]]
+text = "Router(config-if)# encapsulation frame-relay cisco"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-cae46729"
+text = "Which WAN encapsulations can be configured on an asynchronous serial connection? PPP ATM HDLC SDLC Frame Relay"
+explanation = "Please do not freak out because ATM is an answer to this question. ATM is not covered in depth on the CCNA exam. PPP is mostly used for dial-up (async) services, but ATM could be used as well, though it typically is not used anymore since PPP is so efficient."
+
+[[questions.choices]]
+text = "1 and 2"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "3, 4 and 5"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-786ba05e"
+text = "Which encapsulations can be configured on a serial interface? Ethernet Token Ring HDLC Frame Relay PPP"
+explanation = "Ethernet and Token Ring are LAN technologies and cannot be configured on a serial interface. PPP, HDLC, and Frame Relay are layer 2 WAN technologies that are typically configured on a serial interface."
+
+[[questions.choices]]
+text = "1 and 4"
+
+[[questions.choices]]
+text = "2 only"
+
+[[questions.choices]]
+text = "3, 4 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-5163563a"
+text = "Suppose that you have a customer who has a central HQ and six branch offices. They anticipate adding six more branches in the near future. They wish to implement a WAN technology that will allow the branches to economically connect to HQ and you have no free ports on the HQ router. Which of the following would you recommend?"
+explanation = "The key is \"there are no free ports\" on your router. Only Frame Relay can provide a connection to multiple locations with one interface, and in an economical manner no less."
+
+[[questions.choices]]
+text = "PPP"
+
+[[questions.choices]]
+text = "HDLC"
+
+[[questions.choices]]
+text = "Frame Relay"
+is_correct = true
+
+[[questions.choices]]
+text = "ISDN"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-6c866d2c"
+text = "Which of the following command options are displayed when you use the Router# show frame-relay ? command? dlci neighbors lmi pvc map"
+explanation = "The show frame-relay ? command provides many options, but the options available in this question are lmi , pvc , and map ."
+
+[[questions.choices]]
+text = "1 only"
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "3, 4 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-22cf8c71"
+text = "In which of the following technologies is the term HFC used?"
+explanation = "In a modern network, hybrid fibre-coaxial (HFC) is a telecommunications industry term for a network that incorporates both optical fiber and coaxial cable to create a broadband network."
+
+[[questions.choices]]
+text = "DSL"
+
+[[questions.choices]]
+text = "PPPoE"
+
+[[questions.choices]]
+text = "Frame Relay"
+
+[[questions.choices]]
+text = "Dedicated T1"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-eed8c3b5"
+text = "A default Frame Relay WAN is classified as what type of physical network?"
+explanation = "Frame Relay, by default, is a non-broadcast multi-access (NBMA) network, which means that broadcasts, such as RIP updates, will not be forwarded across the link by default."
+
+[[questions.choices]]
+text = "Point-to-point"
+
+[[questions.choices]]
+text = "Broadcast multi-access"
+
+[[questions.choices]]
+text = "Non-broadcast multi-access"
+is_correct = true
+
+[[questions.choices]]
+text = "Non-broadcast multipoint"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-8637ca4d"
+text = "Which of the following describes the creation of private networks across the Internet, enabling privacy and tunneling of non-TCP/IP protocols?"
+explanation = "A allows the creation of private networks across the Internet, enabling privacy and tunneling of non-TCP/IP protocols. A VPN can be set up across any type of link."
+
+[[questions.choices]]
+text = "HDLC"
+
+[[questions.choices]]
+text = "Cable"
+
+[[questions.choices]]
+text = "VPN"
+is_correct = true
+
+[[questions.choices]]
+text = "IPSec"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-c379497c"
+text = "Which of the following describes an industry-wide standard suite of protocols and algorithms that allows for secure data transmission over an IP-based network that functions at the layer 3 Network layer of the OSI model?"
+explanation = "IPSec is an industry-wide standard suite of protocols and algorithms that allows for secure data transmission over an IP-based network that functions at the layer 3 Network layer of the OSI model."
+
+[[questions.choices]]
+text = "HDLC"
+
+[[questions.choices]]
+text = "Cable"
+
+[[questions.choices]]
+text = "VPN"
+
+[[questions.choices]]
+text = "IPSec"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-09d556d7"
+text = "Which of the following uses ATM as the Data Link layer protocol that's terminated at what's known as the DSLAM?"
+explanation = "ATM is the Data-Link layer protocol that's typically used over the DSL layer 1 connection from the CPE and terminated at what's known as the DSLAM-an ATM switch that contains DSL interface cards, or ATU-Cs."
+
+[[questions.choices]]
+text = "DSL"
+is_correct = true
+
+[[questions.choices]]
+text = "PPPoE"
+
+[[questions.choices]]
+text = "Frame Relay"
+
+[[questions.choices]]
+text = "Dedicated T1"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-2878b13b"
+text = "When a router is connected to a Frame Relay WAN link using a serial DTE interface, how is the clock rate determined?"
+explanation = "Clocking on a serial interface is always provided by the CSU/DSU (DCE device). However, if you do not have a CSU/DSU in your nonproduction test environment, then you need to supply clocking with the clock rate command on the serial interface of the router with the DCE cable attached."
+
+[[questions.choices]]
+text = "Supplied by the CSU/DSU"
+is_correct = true
+
+[[questions.choices]]
+text = "By the far end router"
+
+[[questions.choices]]
+text = "By the clock rate command"
+
+[[questions.choices]]
+text = "By the Physical layer bit stream timing"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-8b0dca5f"
+text = "Which command is required for connectivity in a Frame Relay network if Inverse ARP is not operational?"
+explanation = "If you have a router in your Frame Relay network that does not support IARP, you must create Frame Relay maps on your router, which provide known DLCI-to-IP address mappings."
+
+[[questions.choices]]
+text = "frame-relay arp"
+
+[[questions.choices]]
+text = "frame-relay map"
+is_correct = true
+
+[[questions.choices]]
+text = "frame-relay interface-dci"
+
+[[questions.choices]]
+text = "frame-relay lmi-type"
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-01093ade"
+text = "How should a router that is being used in a Frame Relay network be configured to keep split horizon issues from preventing routing updates?"
+explanation = "If you have a serial port configured with multiple DLCIs connected to multiple remote sites, split horizon rules, stop route updates received on an interface from being sent out the same interface. By creating subinterfaces for each PVC, you can avoid the split horizon issues when using Frame Relay."
+
+[[questions.choices]]
+text = "Configure a separate subinterface for each PVC with a unique DLCI and subnet assigned to the subinterface."
+is_correct = true
+
+[[questions.choices]]
+text = "Configure each Frame Relay circuit as a point-to-point line to support multicast and broadcast traffic."
+
+[[questions.choices]]
+text = "Configure many subinterfaces in the same subnet."
+
+[[questions.choices]]
+text = "Configure a single subinterface to establish multiple PVC connections to multiple remote router interfaces."
+
+[[questions]]
+uid = "mcq:networking-wide-area-networks-85cb2670"
+text = "Which of the following encapsulates PPP frames in Ethernet frames and uses common PPP features like authentication, encryption, and compression?"
+explanation = "PPPoE encapsulates PPP frames in Ethernet frames and uses common PPP features like authentication, encryption, and compression. PPPoA is used for ATM."
+
+[[questions.choices]]
+text = "PPP"
+
+[[questions.choices]]
+text = "PPPoA"
+
+[[questions.choices]]
+text = "PPPoE"
+is_correct = true
+
+[[questions.choices]]
+text = "Token Ring"

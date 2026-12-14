@@ -1,0 +1,546 @@
+uid = "quiz:python-programming-objects"
+slug = "python-programming-objects"
+subject = "python-programming"
+title = "Objects"
+quiz_type = "mcq"
+instructions = "Python Programming: 30 multiple-choice questions. Source: https://www.indiabix.com/python-programming/objects/"
+
+[[questions]]
+uid = "mcq:python-programming-objects-042df9f3"
+text = "Which of the following is the correct way to create an object?"
+explanation = "In Python, objects are created using the object() constructor."
+
+[[questions.choices]]
+text = "new Object()"
+
+[[questions.choices]]
+text = "Object.create()"
+
+[[questions.choices]]
+text = "obj = object()"
+is_correct = true
+
+[[questions.choices]]
+text = "obj = Object()"
+
+[[questions]]
+uid = "mcq:python-programming-objects-02833555"
+text = "What is the purpose of the __init__ method in a Python class?"
+explanation = "The __init__ method is used to initialize the attributes of a class when a new object is created."
+
+[[questions.choices]]
+text = "To initialize the class object"
+is_correct = true
+
+[[questions.choices]]
+text = "To define the class attributes"
+
+[[questions.choices]]
+text = "To create a new instance of the class"
+
+[[questions.choices]]
+text = "To destroy the class object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-29043c82"
+text = "What is the role of the self parameter in Python class methods?"
+explanation = "The self parameter in class methods refers to the instance of the class on which the method is called."
+
+[[questions.choices]]
+text = "It represents the class itself"
+
+[[questions.choices]]
+text = "It is used to create a new instance of the class"
+
+[[questions.choices]]
+text = "It refers to the current object instance"
+is_correct = true
+
+[[questions.choices]]
+text = "It initializes the class attributes"
+
+[[questions]]
+uid = "mcq:python-programming-objects-ec9e6a01"
+text = "In Python, how can you access the attributes of an object?"
+explanation = "The attributes of an object in Python are accessed using the dot notation: object.attribute ."
+
+[[questions.choices]]
+text = "Using the object.attributes syntax"
+
+[[questions.choices]]
+text = "Using the object[attribute] syntax"
+
+[[questions.choices]]
+text = "Using the object.attribute syntax"
+is_correct = true
+
+[[questions.choices]]
+text = "Using the get(object, attribute) function"
+
+[[questions]]
+uid = "mcq:python-programming-objects-63b2f7ab"
+text = "What happens when you call the del statement on an object's attribute?"
+explanation = "The del statement removes an attribute from an object in Python."
+
+[[questions.choices]]
+text = "The entire object is deleted"
+
+[[questions.choices]]
+text = "The attribute is set to None"
+
+[[questions.choices]]
+text = "The attribute is removed from the object"
+is_correct = true
+
+[[questions.choices]]
+text = "The attribute is set to its default value"
+
+[[questions]]
+uid = "mcq:python-programming-objects-c36d2ee8"
+text = "Consider the following Python code: class Circle: def __init__(self, radius): self.radius = radius def calculate_area(self): return 3.14 * self.radius * self.radius How would you create an instance of the Circle class with a radius of 5?"
+explanation = "The correct way to create an instance of the Circle class with a radius of 5 is to use the constructor and pass the value as a named argument."
+
+[[questions.choices]]
+text = "circle_instance = Circle.create(5)"
+
+[[questions.choices]]
+text = "circle_instance = Circle(radius=5)"
+is_correct = true
+
+[[questions.choices]]
+text = "circle_instance = new Circle(5)"
+
+[[questions.choices]]
+text = "circle_instance = Circle(5)"
+
+[[questions]]
+uid = "mcq:python-programming-objects-b7b486f1"
+text = "Which method is automatically called when an object is created?"
+explanation = "The __init__ method is automatically called when an object is created in Python, allowing you to initialize the object's attributes."
+
+[[questions.choices]]
+text = "__new__"
+
+[[questions.choices]]
+text = "__create__"
+
+[[questions.choices]]
+text = "__init__"
+is_correct = true
+
+[[questions.choices]]
+text = "__construct__"
+
+[[questions]]
+uid = "mcq:python-programming-objects-d023e7f2"
+text = "Consider the following Python code: class BankAccount: def __init__(self, balance): self.balance = balance def withdraw(self, amount): if amount <= self.balance: self.balance -= amount return True else: return False What does the withdraw method return if the withdrawal is successful?"
+explanation = "The withdraw method returns True if the withdrawal is successful, indicating that the amount was deducted from the balance."
+
+[[questions.choices]]
+text = "True"
+is_correct = true
+
+[[questions.choices]]
+text = "False"
+
+[[questions.choices]]
+text = "The updated balance"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-ef70916d"
+text = "In Python, what is the purpose of the __str__ method in a class?"
+explanation = "The __str__ method is used to define a human-readable string representation of the object when the str() function is called."
+
+[[questions.choices]]
+text = "To convert the object to a string representation"
+is_correct = true
+
+[[questions.choices]]
+text = "To create a new instance of the class"
+
+[[questions.choices]]
+text = "To define class attributes"
+
+[[questions.choices]]
+text = "To delete the class object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-1695895d"
+text = "Consider the following Python code: class Student: def __init__(self, name, age): self.name = name self.age = age def birthday(self): self.age += 1 If you create an instance of the Student class called john with age 20 and then call john.birthday() , what will be the updated age?"
+explanation = "The birthday method increments the age attribute by 1, so after calling john.birthday() , the updated age will be 21."
+
+[[questions.choices]]
+text = "20"
+
+[[questions.choices]]
+text = "21"
+is_correct = true
+
+[[questions.choices]]
+text = "19"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-43a0b89d"
+text = "Consider the following Python code: class Rectangle: def __init__(self, length, width): self.length = length self.width = width def calculate_perimeter(self): return 2 * (self.length + self.width) If you create an instance of the `Rectangle` class called `my_rectangle` with length 4 and width 6, what will be the result of calling my_rectangle.calculate_perimeter() ?"
+explanation = "The calculate_perimeter method calculates the perimeter of the rectangle using the formula 2 * (length + width). For the given instance, it would be 2 * (4 + 6) = 20."
+
+[[questions.choices]]
+text = "10"
+
+[[questions.choices]]
+text = "20"
+is_correct = true
+
+[[questions.choices]]
+text = "24"
+
+[[questions.choices]]
+text = "30"
+
+[[questions]]
+uid = "mcq:python-programming-objects-0b2aae66"
+text = "What is the primary purpose of the __str__ method in Python classes?"
+explanation = "The __str__ method is used to define the string representation of an object. It is automatically called when the str() function is invoked on the object."
+
+[[questions.choices]]
+text = "To create a string representation of the object"
+is_correct = true
+
+[[questions.choices]]
+text = "To compare objects for equality"
+
+[[questions.choices]]
+text = "To initialize the object's attributes"
+
+[[questions.choices]]
+text = "To perform object serialization"
+
+[[questions]]
+uid = "mcq:python-programming-objects-2f26d4e7"
+text = "Consider the following Python code: class BankAccount: def __init__(self, balance): self.balance = balance def deposit(self, amount): self.balance += amount return self.balance If you create an instance of the `BankAccount` class called my_account with an initial balance of 100 and then call my_account.deposit(50) , what will be the updated balance?"
+explanation = "The deposit method adds the specified amount to the balance. In this case, it would be 100 + 50 = 150."
+
+[[questions.choices]]
+text = "150"
+is_correct = true
+
+[[questions.choices]]
+text = "100"
+
+[[questions.choices]]
+text = "50"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-9f36cf21"
+text = "In Python, what is the purpose of the __del__ method in a class?"
+explanation = "The __del__ method is called when an object is about to be destroyed. It can be used to perform cleanup operations before the object is deleted."
+
+[[questions.choices]]
+text = "To create a new instance of the class"
+
+[[questions.choices]]
+text = "To destroy the class object"
+is_correct = true
+
+[[questions.choices]]
+text = "To define class attributes"
+
+[[questions.choices]]
+text = "To delete a specific attribute"
+
+[[questions]]
+uid = "mcq:python-programming-objects-e33426f2"
+text = "Consider the following Python code: class Temperature: def __init__(self, celsius): self.celsius = celsius def to_fahrenheit(self): return (self.celsius * 9/5) + 32 If you create an instance of the `Temperature` class called my_temp with a Celsius value of 25 and then call my_temp.to_fahrenheit() , what will be the result?"
+explanation = "The to_fahrenheit method converts Celsius to Fahrenheit using the formula (Celsius * 9/5) + 32. For the given instance, it would be (25 * 9/5) + 32 = 77."
+
+[[questions.choices]]
+text = "32"
+
+[[questions.choices]]
+text = "77"
+is_correct = true
+
+[[questions.choices]]
+text = "25"
+
+[[questions.choices]]
+text = "57.2"
+
+[[questions]]
+uid = "mcq:python-programming-objects-6fed6855"
+text = "Consider the following Python code: class Person: def __init__(self, name, age): self.name = name self.age = age def celebrate_birthday(self): self.age += 1 If you create an instance of the `Person` class called john with age 30 and then call john.celebrate_birthday() , what will be the updated age?"
+explanation = "The celebrate_birthday method increments the age attribute by 1, so after calling john.celebrate_birthday() , the updated age will be 31."
+
+[[questions.choices]]
+text = "30"
+
+[[questions.choices]]
+text = "31"
+is_correct = true
+
+[[questions.choices]]
+text = "29"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-d3a24758"
+text = "What is the purpose of the __len__ method in Python classes?"
+explanation = "The __len__ method is used to define the length of an object when the len() function is called."
+
+[[questions.choices]]
+text = "To calculate the length of an object"
+is_correct = true
+
+[[questions.choices]]
+text = "To create a new instance of the class"
+
+[[questions.choices]]
+text = "To define class attributes"
+
+[[questions.choices]]
+text = "To delete the class object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-6454fdb2"
+text = "Consider the following Python code: class Square: def __init__(self, side_length): self.side_length = side_length def calculate_area(self): return self.side_length ** 2 If you create an instance of the `Square` class called small_square with a side length of 3, what will be the result of calling small_square.calculate_area() ?"
+explanation = "The calculate_area method calculates the area of the square using the formula side_length ** 2. For the given instance, it would be 3 ** 2 = 9."
+
+[[questions.choices]]
+text = "6"
+
+[[questions.choices]]
+text = "9"
+is_correct = true
+
+[[questions.choices]]
+text = "12"
+
+[[questions.choices]]
+text = "27"
+
+[[questions]]
+uid = "mcq:python-programming-objects-360b0a6d"
+text = "In Python, what is the purpose of the __eq__ method in a class?"
+explanation = "The __eq__ method is used to define the equality comparison between two objects when the == operator is used."
+
+[[questions.choices]]
+text = "To check if two objects are equal"
+is_correct = true
+
+[[questions.choices]]
+text = "To create a new instance of the class"
+
+[[questions.choices]]
+text = "To define class attributes"
+
+[[questions.choices]]
+text = "To delete a specific attribute"
+
+[[questions]]
+uid = "mcq:python-programming-objects-b9e45fd8"
+text = "Consider the following Python code: class Product: def __init__(self, name, price): self.name = name self.price = price def apply_discount(self, discount_percentage): discounted_price = self.price * (1 - discount_percentage / 100) return discounted_price If you create an instance of the `Product` class called laptop with a price of 1000 and then call laptop.apply_discount(20) , what will be the discounted price?"
+explanation = "The apply_discount method calculates the discounted price based on the given discount percentage. For the given instance, it would be 1000 * (1 - 20/100) = 800."
+
+[[questions.choices]]
+text = "800"
+is_correct = true
+
+[[questions.choices]]
+text = "900"
+
+[[questions.choices]]
+text = "1000"
+
+[[questions.choices]]
+text = "1200"
+
+[[questions]]
+uid = "mcq:python-programming-objects-37170560"
+text = "Consider the following Python code: class Animal: def __init__(self, species, legs): self.species = species self.legs = legs def sound(self): return \"Unknown sound\" If you create an instance of the `Animal` class called dog with species \"Dog\" and legs 4, what will be the result of calling dog.sound() ?"
+explanation = "The sound method returns \"Unknown sound\" by default. It can be overridden in derived classes to provide specific sound implementations."
+
+[[questions.choices]]
+text = "\"Meow\""
+
+[[questions.choices]]
+text = "\"Woof\""
+
+[[questions.choices]]
+text = "\"Unknown sound\""
+is_correct = true
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-149c519c"
+text = "What does the __repr__ method in Python classes typically represent?"
+explanation = "The __repr__ method is used to define the string representation of an object. It is called by the repr() function and is typically used for debugging and development."
+
+[[questions.choices]]
+text = "String representation for print()"
+is_correct = true
+
+[[questions.choices]]
+text = "Length of the object"
+
+[[questions.choices]]
+text = "Equality comparison"
+
+[[questions.choices]]
+text = "Object serialization"
+
+[[questions]]
+uid = "mcq:python-programming-objects-5c19d4c0"
+text = "Consider the following Python code: class Circle: def __init__(self, radius): self.radius = radius def calculate_circumference(self): return 2 * 3.14 * self.radius If you create an instance of the `Circle` class called small_circle with a radius of 2, what will be the result of calling small_circle.calculate_circumference() ?"
+explanation = "The calculate_circumference method calculates the circumference of the circle using the formula 2 * 3.14 * radius. For the given instance, it would be 2 * 3.14 * 2 = 12.56."
+
+[[questions.choices]]
+text = "6.28"
+
+[[questions.choices]]
+text = "12.56"
+is_correct = true
+
+[[questions.choices]]
+text = "18.84"
+
+[[questions.choices]]
+text = "25.12"
+
+[[questions]]
+uid = "mcq:python-programming-objects-33d37d8a"
+text = "In Python, what is the purpose of the __hash__ method in a class?"
+explanation = "The __hash__ method is used to define the hash value for an object. It is called by functions like hash() ."
+
+[[questions.choices]]
+text = "To create a hash value for the object"
+is_correct = true
+
+[[questions.choices]]
+text = "To check if two objects are equal"
+
+[[questions.choices]]
+text = "To delete the class object"
+
+[[questions.choices]]
+text = "To serialize the object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-e2dc3aa4"
+text = "Consider the following Python code: class Employee: def __init__(self, name, salary): self.name = name self.salary = salary def give_raise(self, amount): self.salary += amount If you create an instance of the `Employee` class called john with a salary of 50000 and then call john.give_raise(5000) , what will be the updated salary?"
+explanation = "The give_raise method increases the salary attribute by the specified amount. In this case, it would be 50000 + 5000 = 55000."
+
+[[questions.choices]]
+text = "55000"
+is_correct = true
+
+[[questions.choices]]
+text = "5000"
+
+[[questions.choices]]
+text = "45000"
+
+[[questions.choices]]
+text = "None"
+
+[[questions]]
+uid = "mcq:python-programming-objects-e7bc1b5a"
+text = "Consider the following Python code: class Vehicle: def __init__(self, brand, model): self.brand = brand self.model = model def display_info(self): return f\"{self.brand} {self.model}\" If you create an instance of the `Vehicle` class called car with brand \"Toyota\" and model \"Camry\", what will be the result of calling car.display_info() ?"
+explanation = "The display_info method returns a string combining the brand and model attributes."
+
+[[questions.choices]]
+text = "\"Toyota Camry\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"Camry Toyota\""
+
+[[questions.choices]]
+text = "\"Toyota\""
+
+[[questions.choices]]
+text = "\"Camry\""
+
+[[questions]]
+uid = "mcq:python-programming-objects-c885bd43"
+text = "What is the purpose of the __contains__ method in Python classes?"
+explanation = "The __contains__ method is used to check if a specified element is present in the object. It is called by functions like in ."
+
+[[questions.choices]]
+text = "To check if an element is present"
+is_correct = true
+
+[[questions.choices]]
+text = "To calculate the length of an object"
+
+[[questions.choices]]
+text = "To define class attributes"
+
+[[questions.choices]]
+text = "To delete the class object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-56548a95"
+text = "Consider the following Python code: class Book: def __init__(self, title, author): self.title = title self.author = author def __str__(self): return f\"{self.title} by {self.author}\" If you create an instance of the `Book` class called my_book with title \"The Great Gatsby\" and author \"F. Scott Fitzgerald\", what will be the result of calling str(my_book) ?"
+explanation = "The __str__ method provides a human-readable string representation of the object, and calling str(my_book) returns the specified format."
+
+[[questions.choices]]
+text = "\"The Great Gatsby F. Scott Fitzgerald\""
+
+[[questions.choices]]
+text = "\"F. Scott Fitzgerald The Great Gatsby\""
+
+[[questions.choices]]
+text = "\"The Great Gatsby by F. Scott Fitzgerald\""
+is_correct = true
+
+[[questions.choices]]
+text = "\"F. Scott Fitzgerald by The Great Gatsby\""
+
+[[questions]]
+uid = "mcq:python-programming-objects-0abf759f"
+text = "In Python, what is the purpose of the __iter__ method in a class?"
+explanation = "The __iter__ method is used to define how an object should behave when used in an iteration context, such as with a for loop."
+
+[[questions.choices]]
+text = "To define iteration behavior"
+is_correct = true
+
+[[questions.choices]]
+text = "To calculate the length of an object"
+
+[[questions.choices]]
+text = "To delete the class object"
+
+[[questions.choices]]
+text = "To serialize the object"
+
+[[questions]]
+uid = "mcq:python-programming-objects-a7c23616"
+text = "Consider the following Python code: class Point: def __init__(self, x, y): self.x = x self.y = y def distance_from_origin(self): return (self.x ** 2 + self.y ** 2) ** 0.5 If you create an instance of the `Point` class called p with coordinates (3, 4), what will be the result of calling p.distance_from_origin() ?"
+explanation = "The distance_from_origin method calculates the distance of the point from the origin using the distance formula."
+
+[[questions.choices]]
+text = "7"
+
+[[questions.choices]]
+text = "25"
+
+[[questions.choices]]
+text = "5"
+is_correct = true
+
+[[questions.choices]]
+text = "10"

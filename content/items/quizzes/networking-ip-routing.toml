@@ -1,0 +1,312 @@
+uid = "quiz:networking-ip-routing"
+slug = "networking-ip-routing"
+subject = "networking"
+title = "IP Routing"
+quiz_type = "mcq"
+instructions = "Networking: 17 multiple-choice questions. Source: https://www.indiabix.com/networking/ip-routing/"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-7def3051"
+text = "Which of the following statements are true regarding the command ip route 172.16.4.0 255.255.255.0 192.168.4.2 ? The command is used to establish a static route. The default administrative distance is used. The command is used to configure the default route. The subnet mask for the source address is 255.255.255.0."
+explanation = "Although answer D almost seems right, it is not; the mask is the mask used on the remote network, not the source network. Since there is no number at the end of the static route, it is using the default administrative distance of 1."
+
+[[questions.choices]]
+text = "1 and 2"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-c309d8ae"
+text = "Which command displays RIP routing updates?"
+explanation = "The debug ip rip command is used to show the Internet Protocol (IP) Routing Information Protocol (RIP) updates being sent and received on the router."
+
+[[questions.choices]]
+text = "show ip route"
+
+[[questions.choices]]
+text = "debug ip rip"
+is_correct = true
+
+[[questions.choices]]
+text = "show protocols"
+
+[[questions.choices]]
+text = "debug ip route"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-8623000e"
+text = "Which statement is true regarding classless routing protocols? The use of discontiguous networks is not allowed. The use of variable length subnet masks is permitted. RIPv1 is a classless routing protocol. IGRP supports classless routing within the same autonomous system. RIPv2 supports classless routing."
+explanation = "Classful routing means that all hosts in the internetwork use the same mask. Classless routing means that you can use Variable Length Subnet Masks (VLSMs) and can also support discontiguous networking."
+
+[[questions.choices]]
+text = "1, 3 and 5"
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions.choices]]
+text = "2 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-f50f18fe"
+text = "You have the following routing table. Which of the following networks will not be placed in the neighbor routing table? R 192.168.30.0/24 [120/1] via 192.168.40.1, 00:00:12, Serial0 C 192.168.40.0/24 is directly connected, Serial0 172.16.0.0/24 is subnetted, 1 subnets C 172.16.30.0 is directly connected, Loopback0 R 192.168.20.0/24 [120/1] via 192.168.40.1, 00:00:12, Serial0 R 10.0.0.0/8 [120/15] via 192.168.40.1, 00:00:07, Serial0 C 192.168.50.0/24 is directly connected, Ethernet0"
+explanation = "The network 10.0.0.0 cannot be placed in the next router's routing table because it already is at 15 hops. One more hop would make the route 16 hops, and that is not valid in RIP networking."
+
+[[questions.choices]]
+text = "172.16.30.0"
+
+[[questions.choices]]
+text = "192.168.30.0"
+
+[[questions.choices]]
+text = "10.0.0.0"
+is_correct = true
+
+[[questions.choices]]
+text = "All of them will be placed in the neighbor routing table."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-0cca0d87"
+text = "What is split horizon?"
+explanation = "A split horizon will not advertise a route back to the same router it learned the route from."
+
+[[questions.choices]]
+text = "Information about a route should not be sent back in the direction from which the original update came."
+is_correct = true
+
+[[questions.choices]]
+text = "It splits the traffic when you have a large bus (horizon) physical network."
+
+[[questions.choices]]
+text = "It holds the regular updates from broadcasting to a downed link."
+
+[[questions.choices]]
+text = "It prevents regular update messages from reinstating a route that has gone down."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-6ceffe14"
+text = "What command is used to stop RIP routing updates from exiting out an interface but still allow the interface to receive RIP route updates?"
+explanation = "The (config-router)#passive-interface command stops updates from being sent out an interface, but route updates are still received."
+
+[[questions.choices]]
+text = "Router(config-if)# no routing"
+
+[[questions.choices]]
+text = "Router(config-if)# passive-interface"
+
+[[questions.choices]]
+text = "Router(config-router)# passive-interface s0"
+is_correct = true
+
+[[questions.choices]]
+text = "Router(config-router)# no routing updates"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-eb336fde"
+text = "Two connected routers are configured with RIP routing. What will be the result when a router receives a routing update that contains a higher-cost path to a network already in its routing table?"
+explanation = "When a routing update is received by a router, the router first checks the administrative distance (AD) and always chooses the route with the lowest AD. However, if two routes are received and they both have the same AD, then the router will choose the one route with the lowest metrics, or in RIP's case, hop count."
+
+[[questions.choices]]
+text = "The updated information will be added to the existing routing table."
+
+[[questions.choices]]
+text = "The update will be ignored and no further action will occur."
+is_correct = true
+
+[[questions.choices]]
+text = "The updated information will replace the existing routing table entry."
+
+[[questions.choices]]
+text = "The existing routing table entry will be deleted from the routing table and all routers will exchange routing updates to reach convergence."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-db42750e"
+text = "You type debug ip rip on your router console and see that 172.16.10.0 is being advertised to you with a metric of 16. What does this mean?"
+explanation = "You cannot have 16 hops on a RIP network by default. If you receive a route advertised with a metric of 16, this means it is inaccessible."
+
+[[questions.choices]]
+text = "The route is 16 hops away."
+
+[[questions.choices]]
+text = "The route has a delay of 16 microseconds."
+
+[[questions.choices]]
+text = "The route is inaccessible."
+is_correct = true
+
+[[questions.choices]]
+text = "The route is queued at 16 messages a second."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-e566ac26"
+text = "The Corporate router receives an IP packet with a source IP address of 192.168.214.20 and a destination address of 192.168.22.3. Looking at the output from the Corporate router, what will the router do with this packet? Corp#sh ip route [output cut] R 192.168.215.0 [120/2] via 192.168.20.2, 00:00:23, Serial0/0 R 192.168.115.0 [120/1] via 192.168.20.2, 00:00:23, Serial0/0 R 192.168.30.0 [120/1] via 192.168.20.2, 00:00:23, Serial0/0 C 192.168.20.0 is directly connected, Serial0/0 C 192.168.214.0 is directly connected, FastEthernet0/0"
+explanation = "Since the routing table shows no route to the 192.168.22.0 network, the router will discard the packet and send an ICMP destination unreachable message out interface FastEthernet 0/0, which is the source LAN where the packet originated from."
+
+[[questions.choices]]
+text = "The packet will be discarded."
+is_correct = true
+
+[[questions.choices]]
+text = "The packet will be routed out the S0/0 interface."
+
+[[questions.choices]]
+text = "The router will broadcast looking for the destination."
+
+[[questions.choices]]
+text = "The packet will be routed out the Fa0/0 interface."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-d3852c77"
+text = "If your routing table has a static, a RIP, and an IGRP route to the same network, which route will be used to route packets by default?"
+explanation = "Static routes have an administrative distance of 1 by default. Unless you change this, a static route will always be used over any other found route. IGRP has an administrative distance of 100, and RIP has an administrative distance of 120, by default."
+
+[[questions.choices]]
+text = "Any available route"
+
+[[questions.choices]]
+text = "RIP route"
+
+[[questions.choices]]
+text = "Static route"
+is_correct = true
+
+[[questions.choices]]
+text = "IGRP route"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-b72d4949"
+text = "What is route poisoning?"
+explanation = "Another way to avoid problems caused by inconsistent updates and to stop network loops is route poisoning. When a network goes down, the distance-vector routing protocol initiates route poisoning by advertising the network with a metric of 16, or unreachable (sometimes referred to as infinite)."
+
+[[questions.choices]]
+text = "It sends back the protocol received from a router as a poison pill, which stops the regular updates."
+
+[[questions.choices]]
+text = "It is information received from a router that can't be sent back to the originating router."
+
+[[questions.choices]]
+text = "It prevents regular update messages from reinstating a route that has just come up."
+
+[[questions.choices]]
+text = "It describes when a router sets the metric for a downed link to infinity."
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ip-routing-9ffea061"
+text = "Which of the following is true regarding RIPv2?"
+explanation = "RIPv2 is pretty much just like RIPv1. It has the same administrative distance and timers and is configured just like RIPv1."
+
+[[questions.choices]]
+text = "It has a lower administrative distance than RIPv1."
+
+[[questions.choices]]
+text = "It converges faster than RIPv1."
+
+[[questions.choices]]
+text = "It has the same timers as RIPv1."
+is_correct = true
+
+[[questions.choices]]
+text = "It is harder to configure than RIPv1."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-57db188f"
+text = "A network administrator views the output from the show ip route command. A network that is advertised by both RIP and IGRP appears in the routing table flagged as an IGRP route. Why is the RIP route to this network not used in the routing table?"
+explanation = "RIP has an administrative distance (AD) of 120, while IGRP has an administrative distance of 100, so the router will discard any route with a higher AD than 100."
+
+[[questions.choices]]
+text = "IGRP has a faster update timer."
+
+[[questions.choices]]
+text = "IGRP has a lower administrative distance."
+is_correct = true
+
+[[questions.choices]]
+text = "RIP has a higher metric value for that route."
+
+[[questions.choices]]
+text = "The IGRP route has fewer hops."
+
+[[questions]]
+uid = "mcq:networking-ip-routing-c6458387"
+text = "What does RIPv2 use to prevent routing loops? CIDR Split horizon Authentication Classless masking Holddown timers"
+explanation = "RIPv2 uses the same timers and loop-avoidance schemes as RIPv1. Split horizon is used to stop an update from being sent out the same interface it was received on. Holddown timers allow time for a network to become stable in the case of a flapping link."
+
+[[questions.choices]]
+text = "1 and 3"
+
+[[questions.choices]]
+text = "2, 3 and 5"
+
+[[questions.choices]]
+text = "2 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-11ae2d7a"
+text = "Which two of the following are true regarding the distance-vector and link-state routing protocols? Link state sends its complete routing table out all active interfaces on periodic time intervals. Distance vector sends its complete routing table out all active interfaces on periodic time intervals. Link state sends updates containing the state of its own links to all routers in the internetwork. Distance vector sends updates containing the state of its own links to all routers in the internetwork."
+explanation = "The distance-vector routing protocol sends its complete routing table out all active interfaces at periodic time intervals. Link-state routing protocols send updates containing the state of its own links to all routers in the internetwork."
+
+[[questions.choices]]
+text = "1 only"
+
+[[questions.choices]]
+text = "3 only"
+
+[[questions.choices]]
+text = "2 and 3 only"
+is_correct = true
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-37d1d418"
+text = "IGRP uses which of the following as default parameters for finding the best path to a remote network? Hop count MTU Cumulative interface delay STP Path bandwidth value"
+explanation = "IGRP uses bandwidth and delay of the line, by default, to determine the best path to a remote network. Delay of the line can sometimes be called the cumulative interface delay."
+
+[[questions.choices]]
+text = "1 and 3"
+
+[[questions.choices]]
+text = "3 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3 and 5"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-ip-routing-588c91c4"
+text = "Network 206.143.5.0 was assigned to the Acme Company to connect to its ISP. The administrator of Acme would like to configure one router with the commands to access the Internet. Which commands could be configured on the Gateway router to allow Internet access to the entire network? Gateway(config)# ip route 0.0.0.0 0.0.0.0 206.143.5.2 Gateway(config)# router rip Gateway(config-router)# network 206.143.5.0 Gateway(config-router)# network 206.143.5.0 default"
+explanation = "There are actually three different ways to configure the same default route, but only two are shown in the answer. First, you can set a default route with the 0.0.0.0 0.0.0.0 mask and then specify the next hop, as in option A. Or you can use 0.0.0.0 0.0.0.0 and use the exit interface instead of the next hop. Finally, you can use option D with the ip default-network command."
+
+[[questions.choices]]
+text = "1 only"
+
+[[questions.choices]]
+text = "3 only"
+
+[[questions.choices]]
+text = "1, 2 and 4"
+
+[[questions.choices]]
+text = "1 and 4"
+is_correct = true

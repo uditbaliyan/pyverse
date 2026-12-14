@@ -1,0 +1,366 @@
+uid = "quiz:networking-managing-a-cisco-internetwork"
+slug = "networking-managing-a-cisco-internetwork"
+subject = "networking"
+title = "Managing a Cisco Internetwork"
+quiz_type = "mcq"
+instructions = "Networking: 20 multiple-choice questions. Source: https://www.indiabix.com/networking/managing-a-cisco-internetwork/"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-56f19d84"
+text = "You have your laptop directly connected into a router's Ethernet port. Which of the following are among the requirements for the copy flash tftp command to be successful? TFTP server software must be running on the router. TFTP server software must be running on your laptop. The Ethernet cable connecting the laptop directly into the router's Ethernet port must be a straight-through cable. The laptop must be on the same subnet as the router's Ethernet interface. The copy flash tftp command must be supplied the IP address of the laptop."
+explanation = "Before you back up an IOS image to a laptop directly connected to a router's Ethernet port, make sure the TFTP server software is running on your laptop, that the Ethernet cable is a \"crossover,\" and that the laptop is in the same subnet as the router's Ethernet port, and then you can use the copy flash tftp command from your laptop."
+
+[[questions.choices]]
+text = "1, 3 and 4"
+
+[[questions.choices]]
+text = "2, 4 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3 and 5 only"
+
+[[questions.choices]]
+text = "5 only"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-bd2c4e9a"
+text = "What information is displayed by the show hosts command? Temporary DNS entries The names of the routers created using the hostname command The IP addresses of workstations allowed to access the router Permanent name-to-address mappings created using the ip host command The length of time a host has been connected to the router via Telnet"
+explanation = "The show hosts command provides information on temporary DNS entries and permanent name-to-address mappings created using the ip host command."
+
+[[questions.choices]]
+text = "1, 2 and 3"
+
+[[questions.choices]]
+text = "1 and 4"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 4, and 5"
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-fc860cb2"
+text = "You are unsuccessful in telnetting into a remote device. What could the problem be? IP addresses are incorrect. Access control list is filtering Telnet. There is a defective serial cable. The VTY password is missing."
+explanation = "The best answers, the ones you need to remember, are that either an access control list is filtering the Telnet session or the VTY password is not set on the remote device."
+
+[[questions.choices]]
+text = "1 only"
+
+[[questions.choices]]
+text = "3 only"
+
+[[questions.choices]]
+text = "2 and 4 only"
+is_correct = true
+
+[[questions.choices]]
+text = "All of the above"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-1e5b8d6f"
+text = "Which three commands can be used to check LAN connectivity problems on a router? show interfaces show ip route tracert ping dns lookups"
+explanation = "The tracert command is a Windows command and will not work on a router! A router uses the traceroute command."
+
+[[questions.choices]]
+text = "1 ,2 and 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 5"
+
+[[questions.choices]]
+text = "3 and 5"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-1dfa218f"
+text = "If you want to have more than one Telnet session open at the same time, what keystroke combination would you use?"
+explanation = "To keep open one or more Telnet sessions, use the Ctrl+Shift+6 and then X keystroke combination."
+
+[[questions.choices]]
+text = "Tab+Spacebar"
+
+[[questions.choices]]
+text = "Ctrl+X, then 6"
+
+[[questions.choices]]
+text = "Ctrl+Shift+X, then 6"
+
+[[questions.choices]]
+text = "Ctrl+Shift+6, then X"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-f9adcacb"
+text = "Which command will copy the IOS to a backup host on your network?"
+explanation = "To copy the IOS to a backup host, which is stored in flash memory by default, use the copy flash tftp command."
+
+[[questions.choices]]
+text = "transfer IOS to 172.16.10.1"
+
+[[questions.choices]]
+text = "copy run start"
+
+[[questions.choices]]
+text = "copy start tftp"
+
+[[questions.choices]]
+text = "copy flash tftp"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-5fb0ca1d"
+text = "Which command loads a new version of the Cisco IOS into a router?"
+explanation = "The command copy tftp flash will allow you to copy a new IOS into flash memory on your router."
+
+[[questions.choices]]
+text = "copy flash ftp"
+
+[[questions.choices]]
+text = "copy ftp flash"
+
+[[questions.choices]]
+text = "copy flash tftp"
+
+[[questions.choices]]
+text = "copy tftp flash"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-cbe5f7d4"
+text = "You are troubleshooting a connectivity problem in your corporate network and want to isolate the problem. You suspect that a router on the route to an unreachable network is at fault. What IOS user exec command should you issue?"
+explanation = "The command traceroute (trace for short), which can be issued from user mode or privileged mode, is used to find the path a packet takes through an internetwork and will also show you where the packet stops because of an error on a router."
+
+[[questions.choices]]
+text = "Router> ping"
+
+[[questions.choices]]
+text = "Router> trace"
+is_correct = true
+
+[[questions.choices]]
+text = "Router> show ip route"
+
+[[questions.choices]]
+text = "Router> show interface"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-658f7b7e"
+text = "The configuration register setting of 0x2102 provides what function to a router?"
+explanation = "The default configuration setting of 0x2102 tells the router to look in NVRAM for the boot sequence."
+
+[[questions.choices]]
+text = "Tells the router to boot into ROM monitor mode"
+
+[[questions.choices]]
+text = "Provides password recovery"
+
+[[questions.choices]]
+text = "Tells the router to look in NVRAM for the boot sequence"
+is_correct = true
+
+[[questions.choices]]
+text = "Boots the IOS from a TFTP server"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-67de78f6"
+text = "You telnet to a router and make your necessary changes; now you want to end the Telnet session. What command do you type in?"
+explanation = "Since the question never mentioned anything about a suspended session, you can assume that the Telnet session is still open, and you would just type exit to close the session."
+
+[[questions.choices]]
+text = "close"
+
+[[questions.choices]]
+text = "disable"
+
+[[questions.choices]]
+text = "disconnect"
+
+[[questions.choices]]
+text = "exit"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-61514b86"
+text = "Which command displays the configuration register setting?"
+explanation = "The show version command provides you with the current configuration register setting."
+
+[[questions.choices]]
+text = "show ip route"
+
+[[questions.choices]]
+text = "show boot version"
+
+[[questions.choices]]
+text = "show version"
+is_correct = true
+
+[[questions.choices]]
+text = "show flash"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-56b4f0fd"
+text = "What should the configuration register value be after you successfully complete the password recovery procedure and return the router to normal operation?"
+explanation = "All Cisco routers have a default configuration register setting of 0x2102 , which tells the router to load the IOS from flash memory and the configuration from NVRAM."
+
+[[questions.choices]]
+text = "0x2100"
+
+[[questions.choices]]
+text = "0x2101"
+
+[[questions.choices]]
+text = "0x2102"
+is_correct = true
+
+[[questions.choices]]
+text = "0x2142"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-25e12104"
+text = "You telnet into a remote device and type debug ip rip , but no output from the debug command is seen. What could the problem be?"
+explanation = "To see console messages through your Telnet session, you must enter the terminal monitor command."
+
+[[questions.choices]]
+text = "You must type the show ip rip command first."
+
+[[questions.choices]]
+text = "IP addressing on the network is incorrect."
+
+[[questions.choices]]
+text = "You must use the terminal monitor command."
+is_correct = true
+
+[[questions.choices]]
+text = "Debug output is sent only to the console."
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-76a55e07"
+text = "What does the command o/r 0x2142 provide?"
+explanation = "The default configuration setting is 0x2102 , which tells the router to load the IOS from flash and the configuration from NVRAM. 0x2142 tells the router to bypass the configuration in NVRAM so that you can perform password recovery."
+
+[[questions.choices]]
+text = "It is used to restart the router."
+
+[[questions.choices]]
+text = "It is used to bypass the configuration in NVRAM."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to enter ROM Monitor mode."
+
+[[questions.choices]]
+text = "It is used to view the lost password."
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-ebff9e9b"
+text = "You save the configuration on a router with the copy running-config startup-config command and reboot the router. The router, however, comes up with a blank configuration. What can the problem be?"
+explanation = "If you save a configuration and reload the router and it comes up either in setup mode or as a blank configuration, chances are you have the configuration register setting incorrect."
+
+[[questions.choices]]
+text = "You didn't boot the router with the correct command."
+
+[[questions.choices]]
+text = "NVRAM is corrupted."
+
+[[questions.choices]]
+text = "The configuration register setting is incorrect."
+is_correct = true
+
+[[questions.choices]]
+text = "The newly upgraded IOS is not compatible with the hardware of the router."
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-86c40f97"
+text = "The corporate office sends you a new router to connect, but upon connecting the console cable, you see that there is already a configuration on the router. What should be done before a new configuration is entered in the router?"
+explanation = "Before you start to configure the router, you should erase the NVRAM with the erase startup-config command and then reload the router using the reload command."
+
+[[questions.choices]]
+text = "RAM should be erased and the router restarted."
+
+[[questions.choices]]
+text = "Flash should be erased and the router restarted."
+
+[[questions.choices]]
+text = "NVRAM should be erased and the router restarted."
+is_correct = true
+
+[[questions.choices]]
+text = "The new configuration should be entered and saved."
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-8623b38c"
+text = "Which command will show you the IOS version running on your router?"
+explanation = "The best answer is show version , which shows you the IOS file running currently on your router. The show flash command shows you the contents of flash memory, not which file is running."
+
+[[questions.choices]]
+text = "sh IOS"
+
+[[questions.choices]]
+text = "sh flash"
+
+[[questions.choices]]
+text = "sh version"
+is_correct = true
+
+[[questions.choices]]
+text = "sh running-config"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-21e94c9f"
+text = "You need to gather the IP address of a remote switch that is located in Hawaii. What can you do to find the address?"
+explanation = "Although option A is certainly the \"best\" answer, unfortunately option D will work just fine and your boss would probably prefer you to use the show cdp neighbors detail command."
+
+[[questions.choices]]
+text = "Issue the show ip arp command on the router connected to the switch."
+
+[[questions.choices]]
+text = "Issue the show ip route command on the router connected to the switch."
+
+[[questions.choices]]
+text = "Issue the show cdp neighbor command on the router connected to the switch."
+
+[[questions.choices]]
+text = "Issue the show cdp neighbors detail command on the router connected to the switch."
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-50a2bac9"
+text = "A network administrator wants to upgrade the IOS of a router without removing the image currently installed. What command will display the amount of memory consumed by the current IOS image and indicate whether there is enough room available to hold both the current and new images?"
+explanation = "The show flash command will provide you with the current IOS name and size and the size of flash memory."
+
+[[questions.choices]]
+text = "show version"
+
+[[questions.choices]]
+text = "show flash"
+is_correct = true
+
+[[questions.choices]]
+text = "show memory"
+
+[[questions.choices]]
+text = "show buffers"
+
+[[questions]]
+uid = "mcq:networking-managing-a-cisco-internetwork-eb5dc86e"
+text = "You copy a configuration from a network host to a router's RAM. The configuration looks correct, yet it is not working at all. What could the problem be?"
+explanation = "Since the configuration looks correct, you probably didn't screw up the copy job. However, when you perform a copy from a network host to a router, the interfaces are automatically shut down and need to be manually enabled with the no shutdown command."
+
+[[questions.choices]]
+text = "You copied the wrong configuration into RAM."
+
+[[questions.choices]]
+text = "You copied the configuration into flash memory instead."
+
+[[questions.choices]]
+text = "The copy did not override the shutdown command in running-config."
+is_correct = true
+
+[[questions.choices]]
+text = "The IOS became corrupted after the copy command was initiated."

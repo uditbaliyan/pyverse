@@ -1,0 +1,276 @@
+uid = "quiz:java-programming-threads"
+slug = "java-programming-threads"
+subject = "java-programming"
+title = "Threads"
+quiz_type = "mcq"
+instructions = "Java Programming: 15 multiple-choice questions. Source: https://www.indiabix.com/java-programming/threads/"
+
+[[questions]]
+uid = "mcq:java-programming-threads-1a03be6a"
+text = "What is the name of the method used to start a thread execution?"
+explanation = "Option B is Correct. The start() method causes this thread to begin execution; the Java Virtual Machine calls the run method of this thread. Option A is wrong. There is no init() method in the Thread class. Option C is wrong. The run() method of a thread is like the main() method to an application. Starting the thread causes the object's run method to be called in that separately executing thread. Option D is wrong. The resume() method is deprecated. It resumes a suspended thread."
+
+[[questions.choices]]
+text = "init();"
+
+[[questions.choices]]
+text = "start();"
+is_correct = true
+
+[[questions.choices]]
+text = "run();"
+
+[[questions.choices]]
+text = "resume();"
+
+[[questions]]
+uid = "mcq:java-programming-threads-ad3128f3"
+text = "Which two are valid constructors for Thread? Thread(Runnable r, String name) Thread() Thread(int priority) Thread(Runnable r, ThreadGroup g) Thread(Runnable r, int priority)"
+explanation = "(1) and (2) are both valid constructors for Thread . (3), (4), and (5) are not legal Thread constructors, although (4) is close. If you reverse the arguments in (4), you'd have a valid constructor."
+
+[[questions.choices]]
+text = "1 and 3"
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "1 and 2"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 5"
+
+[[questions]]
+uid = "mcq:java-programming-threads-e9d6f9ad"
+text = "Which three are methods of the Object class? notify(); notifyAll(); isInterrupted(); synchronized(); interrupt(); wait(long msecs); sleep(long msecs); yield();"
+explanation = "(1), (2), and (6) are correct. They are all related to the list of threads waiting on the specified object. (3), (5), (7), and (8) are incorrect answers. The methods isInterrupted() and interrupt() are instance methods of Thread . The methods sleep() and yield() are static methods of Thread . D is incorrect because synchronized is a keyword and the synchronized() construct is part of the Java language."
+
+[[questions.choices]]
+text = "1, 2, 4"
+
+[[questions.choices]]
+text = "2, 4, 5"
+
+[[questions.choices]]
+text = "1, 2, 6"
+is_correct = true
+
+[[questions.choices]]
+text = "2, 3, 4"
+
+[[questions]]
+uid = "mcq:java-programming-threads-bc5d524e"
+text = "class X implements Runnable { public static void main(String args[]) { /* Missing code? */ } public void run() {} } Which of the following line of code is suitable to start a thread ?"
+explanation = "Option C is suitable to start a thread."
+
+[[questions.choices]]
+text = "Thread t = new Thread(X);"
+
+[[questions.choices]]
+text = "Thread t = new Thread(X); t.start();"
+
+[[questions.choices]]
+text = "X run = new X(); Thread t = new Thread(run); t.start();"
+is_correct = true
+
+[[questions.choices]]
+text = "Thread t = new Thread(); x.run();"
+
+[[questions]]
+uid = "mcq:java-programming-threads-d225e94f"
+text = "Which cannot directly cause a thread to stop executing?"
+explanation = "Option C is correct. notify() - wakes up a single thread that is waiting on this object's monitor."
+
+[[questions.choices]]
+text = "Calling the SetPriority() method on a Thread object."
+
+[[questions.choices]]
+text = "Calling the wait() method on an object."
+
+[[questions.choices]]
+text = "Calling notify() method on an object."
+is_correct = true
+
+[[questions.choices]]
+text = "Calling read() method on an InputStream object."
+
+[[questions]]
+uid = "mcq:java-programming-threads-53930c85"
+text = "Which two of the following methods are defined in class Thread? start() wait() notify() run() terminate()"
+explanation = "(1) and (4). Only start() and run() are defined by the Thread class. (2) and (3) are incorrect because they are methods of the Object class. (5) is incorrect because there's no such method in any thread-related class."
+
+[[questions.choices]]
+text = "1 and 4"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 3"
+
+[[questions.choices]]
+text = "3 and 4"
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions]]
+uid = "mcq:java-programming-threads-cae4866f"
+text = "Which three guarantee that a thread will leave the running state? yield() wait() notify() notifyAll() sleep(1000) aLiveThread.join() Thread.killThread()"
+explanation = "(2) is correct because wait() always causes the current thread to go into the object's wait pool. (5) is correct because sleep() will always pause the currently running thread for at least the duration specified in the sleep argument (unless an interrupted exception is thrown). (6) is correct because, assuming that the thread you're calling join() on is alive, the thread calling join() will immediately block until the thread you're calling join() on is no longer alive. (1) is wrong, but tempting. The yield() method is not guaranteed to cause a thread to leave the running state, although if there are runnable threads of the same priority as the currently running thread, then the current thread will probably leave the running state. (3) and (4) are incorrect because they don't cause the thread invoking them to leave the running state. (7) is wrong because there's no such method."
+
+[[questions.choices]]
+text = "1, 2 and 4"
+
+[[questions.choices]]
+text = "2, 5 and 6"
+is_correct = true
+
+[[questions.choices]]
+text = "3, 4 and 7"
+
+[[questions.choices]]
+text = "4, 5 and 7"
+
+[[questions]]
+uid = "mcq:java-programming-threads-6457f9f4"
+text = "Which of the following will directly stop the execution of a Thread?"
+explanation = "Option A is correct. wait() causes the current thread to wait until another thread invokes the notify() method or the notifyAll() method for this object. Option B is wrong. notify() - wakes up a single thread that is waiting on this object's monitor. Option C is wrong. notifyAll() - wakes up all threads that are waiting on this object's monitor. Option D is wrong. Typically, releasing a lock means the thread holding the lock (in other words, the thread currently in the synchronized method) exits the synchronized method. At that point, the lock is free until some other thread enters a synchronized method on that object. Does entering/exiting synchronized code mean that the thread execution stops? Not necessarily because the thread can still run code that is not synchronized. I think the word directly in the question gives us a clue. Exiting synchronized code does not directly stop the execution of a thread."
+
+[[questions.choices]]
+text = "wait()"
+is_correct = true
+
+[[questions.choices]]
+text = "notify()"
+
+[[questions.choices]]
+text = "notifyall()"
+
+[[questions.choices]]
+text = "exits synchronized code"
+
+[[questions]]
+uid = "mcq:java-programming-threads-f93a79e6"
+text = "Which method must be defined by a class implementing the java.lang.Runnable interface?"
+explanation = "Option B is correct because in an interface all methods are abstract by default therefore they must be overridden by the implementing class. The Runnable interface only contains 1 method, the void run() method therefore it must be implemented. Option A and D are incorrect because they are narrowing the access privileges i.e. package(default) access is narrower than public access. Option C is not method in the Runnable interface therefore it is incorrect."
+
+[[questions.choices]]
+text = "void run()"
+
+[[questions.choices]]
+text = "public void run()"
+is_correct = true
+
+[[questions.choices]]
+text = "public void start()"
+
+[[questions.choices]]
+text = "void run(int priority)"
+
+[[questions]]
+uid = "mcq:java-programming-threads-3bb7172b"
+text = "Which will contain the body of the thread?"
+explanation = "Option A is Correct. The run() method to a thread is like the main() method to an application. Starting the thread causes the object's run method to be called in that separately executing thread. Option B is wrong. The start() method causes this thread to begin execution; the Java Virtual Machine calls the run method of this thread. Option C is wrong. The stop() method is deprecated. It forces the thread to stop executing. Option D is wrong. Is the main entry point for an application."
+
+[[questions.choices]]
+text = "run();"
+is_correct = true
+
+[[questions.choices]]
+text = "start();"
+
+[[questions.choices]]
+text = "stop();"
+
+[[questions.choices]]
+text = "main();"
+
+[[questions]]
+uid = "mcq:java-programming-threads-b07c18ef"
+text = "Which method registers a thread in a thread scheduler?"
+explanation = "Option C is correct. The start() method causes this thread to begin execution; the Java Virtual Machine calls the run method of this thread. Option A is wrong. The run() method of a thread is like the main() method to an application. Starting the thread causes the object's run method to be called in that separately executing thread. Option B is wrong. There is no construct() method in the Thread class. Option D is wrong. There is no register() method in the Thread class."
+
+[[questions.choices]]
+text = "run();"
+
+[[questions.choices]]
+text = "construct();"
+
+[[questions.choices]]
+text = "start();"
+is_correct = true
+
+[[questions.choices]]
+text = "register();"
+
+[[questions]]
+uid = "mcq:java-programming-threads-d9f3308b"
+text = "Assume the following method is properly synchronized and called from a thread A on an object B: wait(2000); After calling this method, when will the thread A become a candidate to get another turn at the CPU?"
+explanation = "Option A. Either of the two events (notification or wait time expiration) will make the thread become a candidate for running again. Option B is incorrect because a waiting thread will not return to runnable when the lock is released, unless a notification occurs. Option C is incorrect because the thread will become a candidate immediately after notification, not two seconds afterwards. Option D is also incorrect because a thread will not come out of a waiting pool just because a lock has been released."
+
+[[questions.choices]]
+text = "After thread A is notified, or after two seconds."
+is_correct = true
+
+[[questions.choices]]
+text = "After the lock on B is released, or after two seconds."
+
+[[questions.choices]]
+text = "Two seconds after thread A is notified."
+
+[[questions.choices]]
+text = "Two seconds after lock B is released."
+
+[[questions]]
+uid = "mcq:java-programming-threads-b5b4af3b"
+text = "Which of the following will not directly cause a thread to stop?"
+explanation = "Option A is correct. notify() - wakes up a single thread that is waiting on this object's monitor. Option B is wrong. wait() causes the current thread to wait until another thread invokes the notify() method or the notifyAll() method for this object. Option C is wrong. Methods of the InputStream class block until input data is available, the end of the stream is detected, or an exception is thrown. Blocking means that a thread may stop until certain conditions are met. Option D is wrong. sleep() - Causes the currently executing thread to sleep (temporarily cease execution) for a specified number of milliseconds. The thread does not lose ownership of any monitors."
+
+[[questions.choices]]
+text = "notify()"
+is_correct = true
+
+[[questions.choices]]
+text = "wait()"
+
+[[questions.choices]]
+text = "InputStream access"
+
+[[questions.choices]]
+text = "sleep()"
+
+[[questions]]
+uid = "mcq:java-programming-threads-4d04164f"
+text = "Which class or interface defines the wait() , notify() ,and notifyAll() methods?"
+explanation = "The Object class defines these thread-specific methods. Option B, C, and D are incorrect because they do not define these methods. And yes, the Java API does define a class called Class , though you do not need to know it for the exam."
+
+[[questions.choices]]
+text = "Object"
+is_correct = true
+
+[[questions.choices]]
+text = "Thread"
+
+[[questions.choices]]
+text = "Runnable"
+
+[[questions.choices]]
+text = "Class"
+
+[[questions]]
+uid = "mcq:java-programming-threads-0e2b628c"
+text = "public class MyRunnable implements Runnable { public void run() { // some code here } } which of these will create and start this thread?"
+explanation = "Because the class implements Runnable , an instance of it has to be passed to the Thread constructor, and then the instance of the Thread has to be started. A is incorrect. There is no constructor like this for Runnable because Runnable is an interface, and it is illegal to pass a class or interface name to any constructor. B is incorrect for the same reason; you can't pass a class or interface name to any constructor. D is incorrect because MyRunnable doesn't have a start() method, and the only start() method that can start a thread of execution is the start() in the Thread class."
+
+[[questions.choices]]
+text = "new Runnable(MyRunnable).start();"
+
+[[questions.choices]]
+text = "new Thread(MyRunnable).run();"
+
+[[questions.choices]]
+text = "new Thread(new MyRunnable()).start();"
+is_correct = true
+
+[[questions.choices]]
+text = "new MyRunnable().start();"

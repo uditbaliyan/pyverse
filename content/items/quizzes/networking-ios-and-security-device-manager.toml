@@ -1,0 +1,348 @@
+uid = "quiz:networking-ios-and-security-device-manager"
+slug = "networking-ios-and-security-device-manager"
+subject = "networking"
+title = "IOS and Security Device Manager"
+quiz_type = "mcq"
+instructions = "Networking: 19 multiple-choice questions. Source: https://www.indiabix.com/networking/ios-and-security-device-manager/"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-1d136586"
+text = "Which of the following commands sets the secret password to Cisco?"
+explanation = "The enable secret password is case sensitive, so the second option is wrong. To set the enable secret <password> , use the enable secret <password> command from global configuration mode."
+
+[[questions.choices]]
+text = "enable secret password Cisco"
+
+[[questions.choices]]
+text = "enable secret cisco"
+
+[[questions.choices]]
+text = "enable secret Cisco"
+is_correct = true
+
+[[questions.choices]]
+text = "enable password Cisco"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-f2c62842"
+text = "You type the following command into the router and receive the following output: Router#show serial 0/0 ^ % Invalid input detected at '^' marker. Why was this error message displayed?"
+explanation = "You can view the interface statistics from user mode, but the command is show interface serial 0/0 ."
+
+[[questions.choices]]
+text = "You need to be in privileged mode."
+
+[[questions.choices]]
+text = "You cannot have a space between serial and 0/0."
+
+[[questions.choices]]
+text = "The router does not have a serial0/0 interface."
+
+[[questions.choices]]
+text = "Part of the command is missing."
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-17e4e03b"
+text = "Which of the following commands will display the current IP addressing and the layer 1 and 2 status of an interface? show version show protocols show interfaces show controllers show ip interface"
+explanation = "The commands show protocols , show interfaces , and show ip interface will show you the layer 1 and 2 status and the IP addresses of your router's interfaces."
+
+[[questions.choices]]
+text = "1, 2 and 4"
+
+[[questions.choices]]
+text = "2, 3 and 5"
+is_correct = true
+
+[[questions.choices]]
+text = "3 and 4 only"
+
+[[questions.choices]]
+text = "None of the above"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-a565d059"
+text = "You type show running-config and get this output: [output cut] Line console 0 Exec-timeout 1 35 Password BIXPASSWD Login [output cut] What do the two numbers following the exec-timeout command mean?"
+explanation = "The exec-timeout command is set in minutes and seconds."
+
+[[questions.choices]]
+text = "If no command has been typed in 35 seconds, the console connection will be closed."
+
+[[questions.choices]]
+text = "If no router activity has been detected in 1 hour and 35 minutes, the console will be locked out."
+
+[[questions.choices]]
+text = "If no commands have been typed in 1 minute and 35 seconds, the console connection will be closed."
+is_correct = true
+
+[[questions.choices]]
+text = "If you're connected to the router by a Telnet connection, input must be detected within 1 minute and 35 seconds or the connection will be closed."
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-c02cb7b5"
+text = "What layer of the OSI model would you assume the problem is in if you type show interface serial 1 and receive the following message? \"Serial1 is down, line protocol is down.\""
+explanation = "If you see that a serial interface and the protocol are both down, then you have a Physical layer problem. If you see serial1 is up , line protocol is down , then you are not receiving (Data Link) keepalives from the remote end."
+
+[[questions.choices]]
+text = "Physical layer"
+is_correct = true
+
+[[questions.choices]]
+text = "Data Link layer"
+
+[[questions.choices]]
+text = "Network layer"
+
+[[questions.choices]]
+text = "None. It is a router problem."
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-3ffd8d46"
+text = "Which of the following commands displays the configurable parameters and statistics of all interfaces on a router?"
+explanation = "With the show interfaces command, you can view the configurable parameters, get statistics for the interfaces on the router, verify if the interfaces are shut down, and see the IP address of each interface."
+
+[[questions.choices]]
+text = "show running-config"
+
+[[questions.choices]]
+text = "show startup-config"
+
+[[questions.choices]]
+text = "show interfaces"
+is_correct = true
+
+[[questions.choices]]
+text = "show versions"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-51bfbc24"
+text = "Which of the following commands will configure all the default VTY ports on a router?"
+explanation = "From global configuration mode, use the line vty 0 4 command to set all five default VTY lines."
+
+[[questions.choices]]
+text = "Router#line vty 0 4"
+
+[[questions.choices]]
+text = "Router(config)#line vty 0 4"
+is_correct = true
+
+[[questions.choices]]
+text = "Router(config-if)#line console 0"
+
+[[questions.choices]]
+text = "Router(config)#line vty all"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-680a981e"
+text = "You need to find the broadcast address used on a LAN on your router. What command will you type into the router from user mode to find the broadcast address?"
+explanation = "The command show ip protocols will actually show you the broadcast address for each interface - too bad it isn't a possible answer. Your best answer is show interfaces , which will provide the IP address and mask for each interface."
+
+[[questions.choices]]
+text = "show running-config"
+
+[[questions.choices]]
+text = "show startup-config"
+
+[[questions.choices]]
+text = "show interfaces"
+is_correct = true
+
+[[questions.choices]]
+text = "show protocols"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-1cb7944a"
+text = "Which command will delete the contents of NVRAM on a router?"
+explanation = "The erase startup-config command erases the contents of NVRAM and will put you in setup mode if the router is restarted."
+
+[[questions.choices]]
+text = "delete NVRAM"
+
+[[questions.choices]]
+text = "delete startup-config"
+
+[[questions.choices]]
+text = "erase NVRAM"
+
+[[questions.choices]]
+text = "erase start"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-83426038"
+text = "What keystroke will terminate setup mode?"
+explanation = "You can exit setup mode at any time by using the keystroke Ctrl+C ."
+
+[[questions.choices]]
+text = "Ctrl+Z"
+
+[[questions.choices]]
+text = "Ctrl+^"
+
+[[questions.choices]]
+text = "Ctrl+C"
+is_correct = true
+
+[[questions.choices]]
+text = "Ctrl+Shift+^"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-d04adcdf"
+text = "What command do you type to save the configuration stored in RAM to NVRAM?"
+explanation = "To copy the running-config to NVRAM so that it will be used if the router is restarted, use the copy running-config startup-config command ( copy run start for short)."
+
+[[questions.choices]]
+text = "Router(config)#copy current to starting"
+
+[[questions.choices]]
+text = "Router#copy starting to running"
+
+[[questions.choices]]
+text = "Router(config)#copy running-config startup-config"
+
+[[questions.choices]]
+text = "Router#copy run startup"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-12a965ee"
+text = "You type Router#sh ru and receive an % ambiguous command error. Why did you receive this message?"
+explanation = "The % ambiguous command error means that there is more then one possible command that starts with ru . Use a question mark to find the correct command."
+
+[[questions.choices]]
+text = "The command requires additional options or parameters."
+
+[[questions.choices]]
+text = "There is more than one show command that starts with the letters ru ."
+is_correct = true
+
+[[questions.choices]]
+text = "There is no show command that starts with ru ."
+
+[[questions.choices]]
+text = "The command is being executed from the wrong router mode."
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-c819d8b3"
+text = "If you wanted administrators to see a message when logging into the router, which command would you use?"
+explanation = "The typical banner is a message of the day (MOTD) and is set by using the global configuration mode command banner motd ."
+
+[[questions.choices]]
+text = "message banner motd"
+
+[[questions.choices]]
+text = "banner message motd"
+
+[[questions.choices]]
+text = "banner motd"
+is_correct = true
+
+[[questions.choices]]
+text = "message motd"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-7f81990d"
+text = "How many simultaneous Telnet sessions does a Cisco router support by default?"
+explanation = "Cisco routers, if they do not have the Enterprise edition of the IOS, will default to 5 simultaneous Telnet sessions."
+
+[[questions.choices]]
+text = "2"
+
+[[questions.choices]]
+text = "3"
+
+[[questions.choices]]
+text = "4"
+
+[[questions.choices]]
+text = "5"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-6df1cef7"
+text = "You set the console password, but when you display the configuration, the password doesn't show up; it looks like this: [output cut] Line console 0 Exec-timeout 1 44 Password 7098C0BQR Login [output cut] What cause the password to be stored like this?"
+explanation = "The command service password-encryption , from global configuration mode, will encrypt the passwords."
+
+[[questions.choices]]
+text = "encrypt password"
+
+[[questions.choices]]
+text = "service password-encryption"
+is_correct = true
+
+[[questions.choices]]
+text = "service-password-encryption"
+
+[[questions.choices]]
+text = "exec-timeout 1 35"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-7f072d86"
+text = "Which command will show you whether a DTE or a DCE cable is plugged into serial 0?"
+explanation = "The show controllers serial 0 command will show you whether either a DTE or DCE cable is connected to the interface. If it is a DCE connection, you need to add clocking with the clock rate command."
+
+[[questions.choices]]
+text = "sh int s0"
+
+[[questions.choices]]
+text = "sh int serial 0"
+
+[[questions.choices]]
+text = "show controllers serial 0"
+is_correct = true
+
+[[questions.choices]]
+text = "show serial 0 controllers"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-15e03fb7"
+text = "You want to totally reinitialize the router and replace the current running-config with the current startup-config. What command will you use?"
+explanation = "To completely replace the running-config with the startup-config, you must reload the router. Note : You may have picked option C, which isn't a bad answer. Remember, though, it doesn't replace the configuration, it appends it."
+
+[[questions.choices]]
+text = "replace run start"
+
+[[questions.choices]]
+text = "copy run start"
+
+[[questions.choices]]
+text = "copy start run"
+
+[[questions.choices]]
+text = "reload"
+is_correct = true
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-20080929"
+text = "If you delete the contents of NVRAM and reboot the router, what mode will you be in?"
+explanation = "If you delete the startup-config and reload the router, the router will automatically enter setup mode. You can also type setup from privileged mode at any time."
+
+[[questions.choices]]
+text = "Privileged mode"
+
+[[questions.choices]]
+text = "Global mode"
+
+[[questions.choices]]
+text = "Setup mode"
+is_correct = true
+
+[[questions.choices]]
+text = "NVRAM loaded mode"
+
+[[questions]]
+uid = "mcq:networking-ios-and-security-device-manager-e1716350"
+text = "What is the problem with an interface if you type show interface serial 0 and receive the following message? \"Serial0 is administratively down, line protocol is down.\""
+explanation = "If an interface is shut down, the show interface command will show the interface as administratively shut down. (It is possible that no cable is attached, but you can't tell that from this message.)"
+
+[[questions.choices]]
+text = "The keepalives are different times."
+
+[[questions.choices]]
+text = "The administrator has the interface shut down."
+is_correct = true
+
+[[questions.choices]]
+text = "The administrator is pinging from the interface."
+
+[[questions.choices]]
+text = "No cable is attached."

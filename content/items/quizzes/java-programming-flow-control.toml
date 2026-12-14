@@ -1,0 +1,78 @@
+uid = "quiz:java-programming-flow-control"
+slug = "java-programming-flow-control"
+subject = "java-programming"
+title = "Flow Control"
+quiz_type = "mcq"
+instructions = "Java Programming: 4 multiple-choice questions. Source: https://www.indiabix.com/java-programming/flow-control/"
+
+[[questions]]
+uid = "mcq:java-programming-flow-control-76add76a"
+text = "public void foo( boolean a, boolean b) { if( a ) { System.out.println(\"A\"); /* Line 5 */ } else if(a && b) /* Line 7 */ { System.out.println( \"A && B\"); } else /* Line 11 */ { if ( !b ) { System.out.println( \"notB\") ; } else { System.out.println( \"ELSE\" ) ; } } }"
+explanation = "Option C is correct. The output is \" ELSE \". Only when a is false do the output lines after 11 get some chance of executing. Option A is wrong. The output is \" A \". When a is true, irrespective of the value of b , only the line 5 output will be executed. The condition at line 7 will never be evaluated (when a is true it will always be trapped by the line 12 condition) therefore the output will never be \"A && B\". Option B is wrong. The output is \" A \". When a is true, irrespective of the value of b , only the line 5 output will be executed. Option D is wrong. The output is \" notB \"."
+
+[[questions.choices]]
+text = "If a is true and b is true then the output is \" A && B \""
+
+[[questions.choices]]
+text = "If a is true and b is false then the output is \" notB \""
+
+[[questions.choices]]
+text = "If a is false and b is true then the output is \" ELSE \""
+is_correct = true
+
+[[questions.choices]]
+text = "If a is false and b is false then the output is \" ELSE \""
+
+[[questions]]
+uid = "mcq:java-programming-flow-control-95d664cc"
+text = "switch(x) { default: System.out.println(\"Hello\"); } Which two are acceptable types for x? byte long char float Short Long"
+explanation = "Switch statements are based on integer expressions and since both bytes and chars can implicitly be widened to an integer, these can also be used. Also shorts can be used. Short and Long are wrapper classes and reference types can not be used as variables."
+
+[[questions.choices]]
+text = "1 and 3"
+is_correct = true
+
+[[questions.choices]]
+text = "2 and 4"
+
+[[questions.choices]]
+text = "3 and 5"
+
+[[questions.choices]]
+text = "4 and 6"
+
+[[questions]]
+uid = "mcq:java-programming-flow-control-75700a3a"
+text = "public void test(int x) { int odd = 1; if(odd) /* Line 4 */ { System.out.println(\"odd\"); } else { System.out.println(\"even\"); } } Which statement is true?"
+explanation = "The compiler will complain because of incompatible types (line 4), the if expects a boolean but it gets an integer."
+
+[[questions.choices]]
+text = "Compilation fails."
+is_correct = true
+
+[[questions.choices]]
+text = "\"odd\" will always be output."
+
+[[questions.choices]]
+text = "\"even\" will always be output."
+
+[[questions.choices]]
+text = "\"odd\" will be output for odd values of x, and \"even\" for even values."
+
+[[questions]]
+uid = "mcq:java-programming-flow-control-5df3028d"
+text = "public class While { public void loop() { int x= 0; while ( 1 ) /* Line 6 */ { System.out.print(\"x plus one is \" + (x + 1)); /* Line 8 */ } } } Which statement is true?"
+explanation = "Using the integer 1 in the while statement, or any other looping or conditional construct for that matter, will result in a compiler error. This is old C Program syntax, not valid Java. A, B and C are incorrect because line 1 is valid (Java is case sensitive so While is a valid class name). Line 8 is also valid because an equation may be placed in a String operation as shown."
+
+[[questions.choices]]
+text = "There is a syntax error on line 1."
+
+[[questions.choices]]
+text = "There are syntax errors on lines 1 and 6."
+
+[[questions.choices]]
+text = "There are syntax errors on lines 1, 6, and 8."
+
+[[questions.choices]]
+text = "There is a syntax error on line 6."
+is_correct = true

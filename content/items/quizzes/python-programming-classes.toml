@@ -1,0 +1,816 @@
+uid = "quiz:python-programming-classes"
+slug = "python-programming-classes"
+subject = "python-programming"
+title = "Classes"
+quiz_type = "mcq"
+instructions = "Python Programming: 45 multiple-choice questions. Source: https://www.indiabix.com/python-programming/classes/"
+
+[[questions]]
+uid = "mcq:python-programming-classes-0a44a23d"
+text = "What is the purpose of the __init__ method in a Python class?"
+explanation = "The __init__ method is a special method in Python classes that is automatically called when an object is created. It is used to initialize the object's attributes or perform any other setup needed for the object."
+
+[[questions.choices]]
+text = "It is used to initialize the class variables."
+
+[[questions.choices]]
+text = "It is a reserved method for object initialization."
+is_correct = true
+
+[[questions.choices]]
+text = "It defines the constructor of the class."
+
+[[questions.choices]]
+text = "It is required for defining instance methods."
+
+[[questions]]
+uid = "mcq:python-programming-classes-663c9a52"
+text = "In Python, what does the term self refer to in a class method?"
+explanation = "In Python, the term self is a convention used to represent the instance of the class. It is the first parameter in the method definition and refers to the instance on which the method is called."
+
+[[questions.choices]]
+text = "It represents the instance of the class."
+is_correct = true
+
+[[questions.choices]]
+text = "It refers to the superclass object."
+
+[[questions.choices]]
+text = "It is a keyword for defining class variables."
+
+[[questions.choices]]
+text = "It is used for static method declaration."
+
+[[questions]]
+uid = "mcq:python-programming-classes-42a106c0"
+text = "How can you create a class variable?"
+explanation = "Class variables in Python are declared outside any method in the class and are shared by all instances of the class. They are typically defined with the static keyword."
+
+[[questions.choices]]
+text = "Define it inside a method with the keyword var ."
+
+[[questions.choices]]
+text = "Declare it outside any method in the class with the keyword static ."
+is_correct = true
+
+[[questions.choices]]
+text = "Use the self keyword inside a method."
+
+[[questions.choices]]
+text = "Define it inside the constructor using __init__ ."
+
+[[questions]]
+uid = "mcq:python-programming-classes-9c908ea6"
+text = "What is the purpose of the __str__ method?"
+explanation = "The __str__ method is called when the str() function is used on an object. It is used to provide a human-readable string representation of the object."
+
+[[questions.choices]]
+text = "It converts an object to a string representation."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to define a string variable in a class."
+
+[[questions.choices]]
+text = "It represents the string type in Python."
+
+[[questions.choices]]
+text = "It is required for string concatenation."
+
+[[questions]]
+uid = "mcq:python-programming-classes-fa2d0d59"
+text = "How can you inherit a class?"
+explanation = "In Python, class inheritance is achieved by placing the name of the parent class in parentheses after the name of the child class. This creates a relationship where the child class inherits attributes and methods from the parent class."
+
+[[questions.choices]]
+text = "Using the inherit keyword."
+
+[[questions.choices]]
+text = "By using the extends keyword."
+
+[[questions.choices]]
+text = "Using the inherits keyword."
+
+[[questions.choices]]
+text = "By placing the parent class name in parentheses after the child class name."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-217662d8"
+text = "What is the purpose of the @classmethod decorator?"
+explanation = "The @classmethod decorator in Python is used to define a class method. A class method takes the class as its first parameter, conventionally named cls , allowing it to access and modify class-level attributes."
+
+[[questions.choices]]
+text = "It defines a class method that can be called on an instance."
+
+[[questions.choices]]
+text = "It is used to create a static method in a class."
+
+[[questions.choices]]
+text = "It marks a method as abstract and must be implemented in derived classes."
+
+[[questions.choices]]
+text = "It indicates a method that takes the class as its first parameter."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-5454f47b"
+text = "What is the purpose of the @staticmethod decorator?"
+explanation = "The @staticmethod decorator is used to define a static method in a class. Static methods are not bound to an instance and can be called on the class itself without creating an object."
+
+[[questions.choices]]
+text = "It is used to define a method that only operates on instance variables."
+
+[[questions.choices]]
+text = "It indicates a method that can be called without creating an instance of the class."
+is_correct = true
+
+[[questions.choices]]
+text = "It marks a method as private and inaccessible from outside the class."
+
+[[questions.choices]]
+text = "It specifies a method that cannot be overridden in derived classes."
+
+[[questions]]
+uid = "mcq:python-programming-classes-413948fe"
+text = "In Python, what is the purpose of the super() function within a subclass method?"
+explanation = "The super() function is used in a subclass to call a method or constructor from its superclass. It is commonly used within the constructor ( __init__ ) to invoke the constructor of the parent class."
+
+[[questions.choices]]
+text = "It calls the constructor of the superclass."
+is_correct = true
+
+[[questions.choices]]
+text = "It returns the superclass object."
+
+[[questions.choices]]
+text = "It initializes the subclass attributes."
+
+[[questions.choices]]
+text = "It creates a copy of the superclass."
+
+[[questions]]
+uid = "mcq:python-programming-classes-8cabbd83"
+text = "What is encapsulation in the context of object-oriented programming?"
+explanation = "Encapsulation is one of the pillars of object-oriented programming and involves bundling the data (attributes) and the methods that operate on the data into a single unit. It helps in hiding the internal implementation details of an object and exposing only what is essential."
+
+[[questions.choices]]
+text = "It refers to the process of creating an instance of a class."
+
+[[questions.choices]]
+text = "It is the mechanism of bundling the data and the methods that operate on the data."
+is_correct = true
+
+[[questions.choices]]
+text = "It signifies the inheritance hierarchy of classes."
+
+[[questions.choices]]
+text = "It is the process of hiding the implementation details of an object and exposing only what is necessary."
+
+[[questions]]
+uid = "mcq:python-programming-classes-060de8c3"
+text = "What is the purpose of the __del__ method?"
+explanation = "The __del__ method is a special method in Python classes that is called when an object is about to be destroyed and its memory is released. It is often used to perform cleanup operations before an object is removed from memory."
+
+[[questions.choices]]
+text = "It is called when an object is created."
+
+[[questions.choices]]
+text = "It is used to delete a class variable."
+
+[[questions.choices]]
+text = "It is called when an object is about to be destroyed and its memory released."
+is_correct = true
+
+[[questions.choices]]
+text = "It defines the destructor of the class."
+
+[[questions]]
+uid = "mcq:python-programming-classes-2118e6e5"
+text = "What is the purpose of the @property decorator?"
+explanation = "The @property decorator is used to define a getter method for a class attribute. It allows the method to be accessed like an attribute without using parentheses."
+
+[[questions.choices]]
+text = "It defines a property of a class that can be accessed using dot notation."
+
+[[questions.choices]]
+text = "It marks a method as a getter for a class attribute."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to create an instance variable in a class."
+
+[[questions.choices]]
+text = "It indicates a method that can only be accessed by the class itself."
+
+[[questions]]
+uid = "mcq:python-programming-classes-de4ae11f"
+text = "In Python, what is the purpose of the __slots__ attribute in a class?"
+explanation = "The __slots__ attribute in a class is used to explicitly declare a list of allowed attributes for instances of the class. It can help in saving memory by preventing the creation of additional instance attributes."
+
+[[questions.choices]]
+text = "It specifies the names of class methods."
+
+[[questions.choices]]
+text = "It defines the list of attributes that instances of the class can have."
+is_correct = true
+
+[[questions.choices]]
+text = "It indicates the inheritance hierarchy of the class."
+
+[[questions.choices]]
+text = "It is used to declare static variables in a class."
+
+[[questions]]
+uid = "mcq:python-programming-classes-97b997f2"
+text = "What is the purpose of the @abstractmethod decorator?"
+explanation = "The @abstractmethod decorator is used to define abstract methods in an abstract class. Any concrete subclass must implement these abstract methods."
+
+[[questions.choices]]
+text = "It creates an abstract class in Python."
+
+[[questions.choices]]
+text = "It indicates a method that must be implemented by any concrete (non-abstract) subclass."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to define a method that cannot be overridden."
+
+[[questions.choices]]
+text = "It marks a method as private and inaccessible from outside the class."
+
+[[questions]]
+uid = "mcq:python-programming-classes-ddf58749"
+text = "What is the purpose of the isinstance() function?"
+explanation = "The isinstance() function is used to check if a variable is an instance of a specified class or a tuple of classes. It returns True if the object is an instance of any of the given classes."
+
+[[questions.choices]]
+text = "It checks if a variable is an instance of a specified class."
+is_correct = true
+
+[[questions.choices]]
+text = "It determines if an object has a particular attribute."
+
+[[questions.choices]]
+text = "It checks if two objects are of the same type."
+
+[[questions.choices]]
+text = "It verifies if an object is iterable."
+
+[[questions]]
+uid = "mcq:python-programming-classes-602cdcc4"
+text = "What is the primary purpose of the __doc__ attribute?"
+explanation = "The __doc__ attribute in Python is used to access the documentation string (docstring) associated with a module, class, or function. It provides information about the purpose and usage of the code."
+
+[[questions.choices]]
+text = "It stores the documentation string for a module, class, or function."
+is_correct = true
+
+[[questions.choices]]
+text = "It is used to access the private documentation of a class."
+
+[[questions.choices]]
+text = "It indicates the default values of the class attributes."
+
+[[questions.choices]]
+text = "It defines the documentation for a class constructor."
+
+[[questions]]
+uid = "mcq:python-programming-classes-59c42663"
+text = "What does the term \"polymorphism\" mean in the context of object-oriented programming?"
+explanation = "Polymorphism in object-oriented programming allows objects of different classes to be treated as objects of a common base class. It enables code to work with objects of various types through a common interface."
+
+[[questions.choices]]
+text = "It refers to the ability of a class to inherit from multiple classes."
+
+[[questions.choices]]
+text = "It signifies the encapsulation of data and methods within a class."
+
+[[questions.choices]]
+text = "It is the ability of different classes to be used interchangeably."
+is_correct = true
+
+[[questions.choices]]
+text = "It defines the hierarchy of classes in a program."
+
+[[questions]]
+uid = "mcq:python-programming-classes-09a7268c"
+text = "In Python, what is the purpose of the @classmethod decorator in a subclass?"
+explanation = "The @classmethod decorator in a subclass is used to define a class method that is specific to the subclass. It can be called on the class and is aware of the subclass."
+
+[[questions.choices]]
+text = "It creates a static method in the subclass."
+
+[[questions.choices]]
+text = "It defines a class method specific to the subclass."
+is_correct = true
+
+[[questions.choices]]
+text = "It indicates a method that takes both the class and instance as parameters."
+
+[[questions.choices]]
+text = "It allows the subclass to override the method in the superclass."
+
+[[questions]]
+uid = "mcq:python-programming-classes-60f960bc"
+text = "What is the purpose of the __eq__ method?"
+explanation = "The __eq__ method is called when an object is compared for equality using the == operator. It allows customizing the behavior of equality checks for objects."
+
+[[questions.choices]]
+text = "It is called when an object is equal to another object using the == operator."
+is_correct = true
+
+[[questions.choices]]
+text = "It defines the equality check for class attributes."
+
+[[questions.choices]]
+text = "It is used to compare the memory addresses of two objects."
+
+[[questions.choices]]
+text = "It signifies the end of an object's lifecycle."
+
+[[questions]]
+uid = "mcq:python-programming-classes-08095ab4"
+text = "What is the purpose of the __len__ method?"
+explanation = "The __len__ method is used to define the behavior of the len() function on an object. It is commonly implemented for objects that represent sequences, allowing the determination of their length."
+
+[[questions.choices]]
+text = "It is called when an object is created."
+
+[[questions.choices]]
+text = "It defines the length of a string attribute in a class."
+
+[[questions.choices]]
+text = "It is used to calculate the length of an object, typically for sequences."
+is_correct = true
+
+[[questions.choices]]
+text = "It signifies the length of an object's lifecycle."
+
+[[questions]]
+uid = "mcq:python-programming-classes-4b9637da"
+text = "In Python, what is the purpose of the __iter__ method in a class?"
+explanation = "The __iter__ method is used to initialize an iterator for a class. It should return an object that implements the __next__ method, allowing the class to be used in a for loop."
+
+[[questions.choices]]
+text = "It initializes an iterator for the class."
+is_correct = true
+
+[[questions.choices]]
+text = "It defines the behavior of the class when used in a loop."
+
+[[questions.choices]]
+text = "It is called when an object is instantiated."
+
+[[questions.choices]]
+text = "It indicates the inheritance hierarchy of the class."
+
+[[questions]]
+uid = "mcq:python-programming-classes-a440fbfd"
+text = "Consider the following Python code: class Animal: def speak(self): return \"Animal speaks\" class Dog(Animal): def speak(self): return \"Dog barks\" What is the concept illustrated in this code?"
+explanation = "The code demonstrates the concept of inheritance, where the `Dog` class inherits from the `Animal` class, acquiring its methods and attributes."
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions]]
+uid = "mcq:python-programming-classes-9c2b02db"
+text = "Consider the following Python code: class Shape: def area(self): pass class Rectangle(Shape): def __init__(self, length, width): self.length = length self.width = width def area(self): return self.length * self.width What principle of object-oriented programming is applied here?"
+explanation = "The code illustrates the principle of inheritance, where the `Rectangle` class inherits from the `Shape` class and provides a specific implementation of the `area` method."
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-49ebd757"
+text = "Consider the following Python code: class Car: def __init__(self, brand): self.brand = brand class ElectricCar(Car): def __init__(self, brand, battery_capacity): super().__init__(brand) self.battery_capacity = battery_capacity What is the purpose of using `super().__init__(brand)` in the `ElectricCar` class?"
+explanation = "`super().__init__(brand)` is used to call the constructor of the superclass (`Car` class) to initialize the `brand` attribute."
+
+[[questions.choices]]
+text = "It initializes the battery capacity."
+
+[[questions.choices]]
+text = "It calls the constructor of the superclass to set the brand attribute."
+is_correct = true
+
+[[questions.choices]]
+text = "It creates an instance of the `Car` class."
+
+[[questions.choices]]
+text = "It defines the constructor for the `ElectricCar` class."
+
+[[questions]]
+uid = "mcq:python-programming-classes-e2cf3457"
+text = "Consider the following Python code: class Circle: def __init__(self, radius): self.radius = radius def area(self): return 3.14 * self.radius**2 class ColoredCircle(Circle): def __init__(self, radius, color): super().__init__(radius) self.color = color What concept of object-oriented programming is exemplified in this code?"
+explanation = "The code demonstrates the concept of inheritance, where the `ColoredCircle` class inherits from the `Circle` class, acquiring its methods and attributes."
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-5bcd96f9"
+text = "Consider the following Python code: class BankAccount: def __init__(self, balance): self.balance = balance def withdraw(self, amount): self.balance -= amount class SavingsAccount(BankAccount): def __init__(self, balance, interest_rate): super().__init__(balance) self.interest_rate = interest_rate def add_interest(self): self.balance += self.balance * self.interest_rate Which object-oriented principle is evident in the code?"
+explanation = "The code illustrates the concept of inheritance, where the `SavingsAccount` class inherits from the `BankAccount` class, inheriting its attributes and methods."
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions]]
+uid = "mcq:python-programming-classes-34cdb543"
+text = "Consider the following Python code: class Vehicle: def __init__(self, brand): self.brand = brand class Car(Vehicle): def __init__(self, brand, model): super().__init__(brand) self.model = model What concept of object-oriented programming is demonstrated in this code?"
+explanation = "The code illustrates the concept of inheritance, where the `Car` class inherits from the `Vehicle` class, inheriting its attributes and methods."
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions]]
+uid = "mcq:python-programming-classes-f876763b"
+text = "Consider the following Python code: class Employee: def __init__(self, name, salary): self.name = name self.salary = salary def display_info(self): return f\"{self.name} earns {self.salary} per month.\" class Manager(Employee): def __init__(self, name, salary, team_size): super().__init__(name, salary) self.team_size = team_size Which object-oriented principle is applied in this code?"
+explanation = "The code demonstrates the concept of inheritance, where the `Manager` class inherits from the `Employee` class, inheriting its attributes and methods."
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions]]
+uid = "mcq:python-programming-classes-4ded0e28"
+text = "Consider the following Python code: class Shape: def area(self): pass class Triangle(Shape): def __init__(self, base, height): self.base = base self.height = height def area(self): return 0.5 * self.base * self.height What principle of object-oriented programming is applied here?"
+explanation = "The code exemplifies the principle of inheritance, where the `Triangle` class inherits from the `Shape` class and provides a specific implementation of the `area` method."
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-a33208e7"
+text = "Consider the following Python code: class Fruit: def __init__(self, color): self.color = color class Apple(Fruit): def __init__(self, color, variety): super().__init__(color) self.variety = variety What is the purpose of `super().__init__(color)` in the `Apple` class?"
+explanation = "`super().__init__(color)` is used to call the constructor of the superclass (`Fruit` class) to initialize the `color` attribute of the `Apple` class."
+
+[[questions.choices]]
+text = "It initializes the color attribute of the Apple class."
+
+[[questions.choices]]
+text = "It defines the constructor for the Apple class."
+
+[[questions.choices]]
+text = "It creates an instance of the Fruit class."
+
+[[questions.choices]]
+text = "It calls the constructor of the superclass to set the color attribute."
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-f73e859c"
+text = "Consider the following Python code: class Book: def __init__(self, title, author): self.title = title self.author = author class EBook(Book): def __init__(self, title, author, format_type): super().__init__(title, author) self.format_type = format_type What object-oriented principle is evident in this code?"
+explanation = "The code illustrates the concept of inheritance, where the `EBook` class inherits from the `Book` class, inheriting its attributes and methods."
+
+[[questions.choices]]
+text = "Polymorphism"
+
+[[questions.choices]]
+text = "Encapsulation"
+
+[[questions.choices]]
+text = "Inheritance"
+is_correct = true
+
+[[questions.choices]]
+text = "Abstraction"
+
+[[questions]]
+uid = "mcq:python-programming-classes-4b109058"
+text = "Consider the following Python code: class Animal: def __init__(self, species): self.species = species class Dog(Animal): def __init__(self, species, breed): super().__init__(species) self.breed = breed # Create an instance of the Dog class my_dog = Dog(\"Canine\", \"Labrador\") # Access and print attributes print(my_dog.species) print(my_dog.breed) What will be the output of the code?"
+explanation = "The code creates an instance of the `Dog` class, initializes its attributes, and then prints the values of the `species` and `breed` attributes."
+
+[[questions.choices]]
+text = "Canine \\n Labrador"
+is_correct = true
+
+[[questions.choices]]
+text = "Labrador \\n Canine"
+
+[[questions.choices]]
+text = "Canine"
+
+[[questions.choices]]
+text = "Labrador"
+
+[[questions]]
+uid = "mcq:python-programming-classes-4ff50e0c"
+text = "Consider the following Python code: class Shape: def __init__(self, name): self.name = name def display_info(self): print(f\"I am a {self.name}\") class Circle(Shape): def __init__(self, name, radius): super().__init__(name) self.radius = radius def display_info(self): super().display_info() print(f\"My radius is {self.radius}\") # Create an instance of the Circle class my_circle = Circle(\"Circle\", 5) # Call the display_info method my_circle.display_info() What will be the output of the code?"
+explanation = "The code creates an instance of the `Circle` class, which overrides the `display_info` method. The output includes messages from both the superclass (`Shape`) and the subclass (`Circle`)."
+
+[[questions.choices]]
+text = "I am a Circle \\n My radius is 5"
+is_correct = true
+
+[[questions.choices]]
+text = "My radius is 5 \\n I am a Circle"
+
+[[questions.choices]]
+text = "I am a Circle"
+
+[[questions.choices]]
+text = "My radius is 5"
+
+[[questions]]
+uid = "mcq:python-programming-classes-da606dc2"
+text = "Consider the following Python code: class Car: def __init__(self, brand, model): self.brand = brand self.model = model def display_info(self): print(f\"{self.brand} {self.model}\") class ElectricCar(Car): def __init__(self, brand, model, battery_capacity): super().__init__(brand, model) self.battery_capacity = battery_capacity def display_info(self): super().display_info() print(f\"Battery Capacity: {self.battery_capacity} kWh\") # Create an instance of the ElectricCar class my_electric_car = ElectricCar(\"Tesla\", \"Model S\", 100) # Call the display_info method my_electric_car.display_info() What will be the output of the code?"
+explanation = "The code creates an instance of the `ElectricCar` class, which overrides the `display_info` method. The output includes messages from both the superclass (`Car`) and the subclass (`ElectricCar`)."
+
+[[questions.choices]]
+text = "Tesla Model S \\n Battery Capacity: 100 kWh"
+is_correct = true
+
+[[questions.choices]]
+text = "Battery Capacity: 100 kWh \\n Tesla Model S"
+
+[[questions.choices]]
+text = "Tesla Model S"
+
+[[questions.choices]]
+text = "Battery Capacity: 100 kWh"
+
+[[questions]]
+uid = "mcq:python-programming-classes-4b9a604c"
+text = "Consider the following Python code: class Book: def __init__(self, title, author): self.title = title self.author = author class EBook(Book): def __init__(self, title, author, format_type): super().__init__(title, author) self.format_type = format_type # Create an instance of the EBook class my_ebook = EBook(\"Python Basics\", \"John Doe\", \"PDF\") # Access and print attributes print(my_ebook.title) print(my_ebook.author) print(my_ebook.format_type) What will be the output of the code?"
+explanation = "The code creates an instance of the `EBook` class and prints the values of its attributes (`title`, `author`, `format_type`)."
+
+[[questions.choices]]
+text = "Python Basics \\n John Doe \\n PDF"
+is_correct = true
+
+[[questions.choices]]
+text = "PDF \\n Python Basics \\n John Doe"
+
+[[questions.choices]]
+text = "Python Basics \\n PDF \\n John Doe"
+
+[[questions.choices]]
+text = "John Doe \\n Python Basics \\n PDF"
+
+[[questions]]
+uid = "mcq:python-programming-classes-31229384"
+text = "Consider the following Python code: class Animal: def __init__(self, species): self.species = species class Fish(Animal): def swim(self): print(f\"{self.species} is swimming\") # Create an instance of the Fish class my_fish = Fish(\"Goldfish\") # Call the swim method my_fish.swim() What will be the output of the code?"
+explanation = "The code creates an instance of the `Fish` class and calls the `swim` method, which prints the message \"{species} is swimming.\""
+
+[[questions.choices]]
+text = "Goldfish is swimming"
+is_correct = true
+
+[[questions.choices]]
+text = "Fish is swimming"
+
+[[questions.choices]]
+text = "Goldfish"
+
+[[questions.choices]]
+text = "Goldfish is moving"
+
+[[questions]]
+uid = "mcq:python-programming-classes-7ee09efd"
+text = "Consider the following Python code: class Shape: def __init__(self, name): self.name = name def display_info(self): print(f\"I am a {self.name}\") class Square(Shape): def __init__(self, name, side_length): super().__init__(name) self.side_length = side_length def display_info(self): super().display_info() print(f\"My side length is {self.side_length}\") # Create an instance of the Square class my_square = Square(\"Square\", 4) # Call the display_info method my_square.display_info() What will be the output of the code?"
+explanation = "The code creates an instance of the `Square` class, which overrides the `display_info` method. The output includes messages from both the superclass (`Shape`) and the subclass (`Square`)."
+
+[[questions.choices]]
+text = "I am a Square \\n My side length is 4"
+is_correct = true
+
+[[questions.choices]]
+text = "My side length is 4 \\n I am a Square"
+
+[[questions.choices]]
+text = "I am a Square"
+
+[[questions.choices]]
+text = "My side length is 4"
+
+[[questions]]
+uid = "mcq:python-programming-classes-de4b28ae"
+text = "Consider the following Python code: class Vehicle: def __init__(self, brand): self.brand = brand def start_engine(self): print(f\"The {self.brand} engine is starting\") class ElectricCar(Vehicle): def __init__(self, brand, battery_capacity): super().__init__(brand) self.battery_capacity = battery_capacity def start_engine(self): print(f\"The electric car with {self.battery_capacity} kWh battery is starting\") # Create an instance of the ElectricCar class my_electric_car = ElectricCar(\"Tesla\", 75) # Call the start_engine method my_electric_car.start_engine() What will be the output of the code?"
+explanation = "The code creates an instance of the `ElectricCar` class, which overrides the `start_engine` method. The output reflects the overridden method in the subclass."
+
+[[questions.choices]]
+text = "The electric car with 75 kWh battery is starting"
+is_correct = true
+
+[[questions.choices]]
+text = "The Tesla engine is starting"
+
+[[questions.choices]]
+text = "The electric car is starting"
+
+[[questions.choices]]
+text = "The Tesla with 75 kWh battery engine is starting"
+
+[[questions]]
+uid = "mcq:python-programming-classes-a3e10e2f"
+text = "Consider the following Python code: class Person: def __init__(self, name, age): self.name = name self.age = age class Student(Person): def __init__(self, name, age, student_id): super().__init__(name, age) self.student_id = student_id # Create an instance of the Student class my_student = Student(\"Alice\", 20, \"S12345\") # Access and print attributes print(my_student.name) print(my_student.age) print(my_student.student_id) What will be the output of the code?"
+explanation = "The code creates an instance of the `Student` class and prints the values of its attributes (`name`, `age`, `student_id`)."
+
+[[questions.choices]]
+text = "Alice \\n 20 \\n S12345"
+is_correct = true
+
+[[questions.choices]]
+text = "S12345 \\n Alice \\n 20"
+
+[[questions.choices]]
+text = "Alice \\n S12345 \\n 20"
+
+[[questions.choices]]
+text = "20 \\n Alice \\n S12345"
+
+[[questions]]
+uid = "mcq:python-programming-classes-6087d339"
+text = "Consider the following Python code: class Animal: def __init__(self, species): self.species = species class Bird(Animal): def __init__(self, species, wingspan): super().__init__(species) self.wingspan = wingspan # Create an instance of the Bird class my_bird = Bird(\"Eagle\", 2.5) # Access and print attributes print(my_bird.species) print(my_bird.wingspan) What will be the output of the code?"
+explanation = "The code creates an instance of the `Bird` class and prints the values of its attributes (`species`, `wingspan`)."
+
+[[questions.choices]]
+text = "Eagle \\n 2.5"
+is_correct = true
+
+[[questions.choices]]
+text = "2.5 \\n Eagle"
+
+[[questions.choices]]
+text = "Eagle"
+
+[[questions.choices]]
+text = "2.5"
+
+[[questions]]
+uid = "mcq:python-programming-classes-1f1b7254"
+text = "Consider the following Python code: class CoffeeShop: def __init__(self, name): self.name = name class EspressoBar(CoffeeShop): def __init__(self, name, serves_alcohol): super().__init__(name) self.serves_alcohol = serves_alcohol # Create an instance of the EspressoBar class my_espresso_bar = EspressoBar(\"Java Junction\", False) # Access and print attributes print(my_espresso_bar.name) print(my_espresso_bar.serves_alcohol) What will be the output of the code?"
+explanation = "The code creates an instance of the `EspressoBar` class and prints the values of its attributes (`name`, `serves_alcohol`)."
+
+[[questions.choices]]
+text = "Java Junction \\n False"
+is_correct = true
+
+[[questions.choices]]
+text = "False \\n Java Junction"
+
+[[questions.choices]]
+text = "Java Junction"
+
+[[questions.choices]]
+text = "False"
+
+[[questions]]
+uid = "mcq:python-programming-classes-ce75f2d2"
+text = "Consider the following Python code: class Car: def __init__(self, make, model, year): self.make = make self.model = model self.year = year # Create an instance of the Car class my_car = Car(\"Toyota\", \"Camry\", 2022) # What does the 'my_car' instance represent?"
+explanation = "The 'my_car' instance represents a specific car object with the make \"Toyota,\" model \"Camry,\" and year 2022."
+
+[[questions.choices]]
+text = "Car class"
+
+[[questions.choices]]
+text = "Toyota class"
+
+[[questions.choices]]
+text = "Camry class"
+
+[[questions.choices]]
+text = "An individual car object"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-8473bbb0"
+text = "Consider the following Python code: class Book: def __init__(self, title, author): self.title = title self.author = author # Create an instance of the Book class my_book = Book(\"Python Programming\", \"John Doe\") # What does the 'my_book' instance represent?"
+explanation = "The 'my_book' instance represents a specific book object with the title \"Python Programming\" and author \"John Doe.\""
+
+[[questions.choices]]
+text = "Book class"
+
+[[questions.choices]]
+text = "Python Programming class"
+
+[[questions.choices]]
+text = "John Doe class"
+
+[[questions.choices]]
+text = "An individual book object"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-37c05bc4"
+text = "Consider the following Python code: class Rectangle: def __init__(self, length, width): self.length = length self.width = width def calculate_area(self): return self.length * self.width # Create an instance of the Rectangle class my_rectangle = Rectangle(5, 8) # What does the 'my_rectangle.calculate_area()' represent?"
+explanation = "'my_rectangle.calculate_area()' represents the calculated area of the specific rectangle object."
+
+[[questions.choices]]
+text = "The Rectangle class"
+
+[[questions.choices]]
+text = "The area of a rectangle"
+is_correct = true
+
+[[questions.choices]]
+text = "A specific length of a rectangle"
+
+[[questions.choices]]
+text = "An individual rectangle object"
+
+[[questions]]
+uid = "mcq:python-programming-classes-db282fcc"
+text = "Consider the following Python code: class Animal: def __init__(self, species): self.species = species # Create an instance of the Animal class my_animal = Animal(\"Lion\") # What does the 'my_animal.species' represent?"
+explanation = "'my_animal.species' represents the specific species attribute of the individual animal object."
+
+[[questions.choices]]
+text = "Animal class"
+
+[[questions.choices]]
+text = "Lion class"
+
+[[questions.choices]]
+text = "An individual animal object"
+
+[[questions.choices]]
+text = "A specific species of animal"
+is_correct = true
+
+[[questions]]
+uid = "mcq:python-programming-classes-56f79cb3"
+text = "Consider the following Python code: class Laptop: def __init__(self, brand, model): self.brand = brand self.model = model # Create an instance of the Laptop class my_laptop = Laptop(\"Dell\", \"XPS 13\") # What does the 'my_laptop.brand' represent?"
+explanation = "'my_laptop.brand' represents the specific brand attribute of the individual laptop object."
+
+[[questions.choices]]
+text = "Laptop class"
+
+[[questions.choices]]
+text = "Dell class"
+is_correct = true
+
+[[questions.choices]]
+text = "XPS 13 class"
+
+[[questions.choices]]
+text = "An individual laptop object"

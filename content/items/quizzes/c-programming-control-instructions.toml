@@ -1,0 +1,96 @@
+uid = "quiz:c-programming-control-instructions"
+slug = "c-programming-control-instructions"
+subject = "c-programming"
+title = "Control Instructions"
+quiz_type = "mcq"
+instructions = "C Programming: 5 multiple-choice questions. Source: https://www.indiabix.com/c-programming/control-instructions/"
+
+[[questions]]
+uid = "mcq:c-programming-control-instructions-a7c324f1"
+text = "How many times \"IndiaBIX\" is get printed? #include<stdio.h> int main() { int x; for(x=-1; x<=10; x++) { if(x < 5) continue; else break; printf(\"IndiaBIX\"); } return 0; }"
+explanation = "No answer description is available. Let's discuss."
+
+[[questions.choices]]
+text = "Infinite times"
+
+[[questions.choices]]
+text = "11 times"
+
+[[questions.choices]]
+text = "0 times"
+is_correct = true
+
+[[questions.choices]]
+text = "10 times"
+
+[[questions]]
+uid = "mcq:c-programming-control-instructions-cde5204b"
+text = "How many times the while loop will get executed if a short int is 2 byte wide? #include<stdio.h> int main() { int j=1; while(j <= 255) { printf(\"%c %d\\n\", j, j); j++; } return 0; }"
+explanation = "The while(j <= 255) loop will get executed 255 times. The size short int(2 byte wide) does not affect the while() loop."
+
+[[questions.choices]]
+text = "Infinite times"
+
+[[questions.choices]]
+text = "255 times"
+is_correct = true
+
+[[questions.choices]]
+text = "256 times"
+
+[[questions.choices]]
+text = "254 times"
+
+[[questions]]
+uid = "mcq:c-programming-control-instructions-cf6396b2"
+text = "Which of the following is not logical operator?"
+explanation = "Bitwise operators : & is a Bitwise AND operator. Logical operators : && is a Logical AND operator. || is a Logical OR operator. ! is a NOT operator. So, ' & ' is not a Logical operator."
+
+[[questions.choices]]
+text = "&"
+is_correct = true
+
+[[questions.choices]]
+text = "&&"
+
+[[questions.choices]]
+text = "||"
+
+[[questions.choices]]
+text = "!"
+
+[[questions]]
+uid = "mcq:c-programming-control-instructions-38b28a34"
+text = "In mathematics and computer programming, which is the correct order of mathematical operators ?"
+explanation = "Simply called as BODMAS (Brackets, Order, Division, Multiplication, Addition and Subtraction). Mnemonics are often used to help students remember the rules, but the rules taught by the use of acronyms can be misleading. In the United States the acronym PEMDAS is common. It stands for Parentheses, Exponents, Multiplication, Division, Addition, Subtraction. In other English speaking countries, Parentheses may be called Brackets, or symbols of inclusion and Exponentiation may be called either Indices, Powers or Orders, and since multiplication and division are of equal precedence, M and D are often interchanged, leading to such acronyms as BEDMAS, BIDMAS, BODMAS, BERDMAS, PERDMAS, and BPODMAS. For more info: http://en.wikipedia.org/wiki/Order_of_operations"
+
+[[questions.choices]]
+text = "Addition, Subtraction, Multiplication, Division"
+
+[[questions.choices]]
+text = "Division, Multiplication, Addition, Subtraction"
+is_correct = true
+
+[[questions.choices]]
+text = "Multiplication, Addition, Division, Subtraction"
+
+[[questions.choices]]
+text = "Addition, Division, Modulus, Subtraction"
+
+[[questions]]
+uid = "mcq:c-programming-control-instructions-091da744"
+text = "Which of the following cannot be checked in a switch-case statement?"
+explanation = "The switch/case statement in the c language is defined by the language specification to use an int value, so you can not use a float value. switch( expression ) { case constant-expression1: statements 1; case constant-expression2: statements 2; case constant-expression3: statements3 ; ... ... default : statements 4; } The value of the ' expression ' in a switch-case statement must be an integer, char, short, long. Float and double are not allowed."
+
+[[questions.choices]]
+text = "Character"
+
+[[questions.choices]]
+text = "Integer"
+
+[[questions.choices]]
+text = "Float"
+is_correct = true
+
+[[questions.choices]]
+text = "enum"
