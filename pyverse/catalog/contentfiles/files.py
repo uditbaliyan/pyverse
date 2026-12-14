@@ -86,6 +86,11 @@ def _check(kind, obj, path, where, scope: _Scope):
         if hasattr(obj, fname):
             _check_terms(obj, fname, where, tree)
     if kind == "quiz":
+        from pyverse.quiz.models import Quiz  # noqa: PLC0415
+
+        limit = Quiz._meta.get_field("slug").max_length  # noqa: SLF001
+        if len(obj.slug) > limit:
+            errors.append(f"{where}: slug is {len(obj.slug)} characters; the limit is {limit}")
         for q in obj.questions:
             _check_question(obj, q, where, scope)
     if kind == "problem" and not obj.test_cases:

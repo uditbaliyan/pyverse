@@ -170,7 +170,10 @@ def test_rerun_is_idempotent_and_accumulates(tmp_path, sandbox):
     assert text.count("# >>> indiabix subjects") == 1
     assert "arithmetic-aptitude/area" in text
     assert "arithmetic-aptitude/alligation-or-mixture" in text
-    assert text.count("quiz:arithmetic-aptitude-") == TWO
+    # the sandbox mapping is a copy of the real one, so count these two entries
+    # (each exactly once), not everything the committed file already registers
+    for uid in ("area", "alligation-or-mixture"):
+        assert text.count(f'"quiz:arithmetic-aptitude-{uid}" =') == 1
     assert indiabix_subjects(mapping) >= {"arithmetic-aptitude/area"}
 
 

@@ -30,7 +30,9 @@ class QuestionType(models.TextChoices):
 
 class Quiz(ItemIdentity, ClusterableModel):
     title = models.CharField(max_length=255)
-    slug = models.SlugField(unique=True)
+    # 100, not the SlugField default of 50: slugs are <area>-<sub-topic> from the
+    # question-bank import and run to ~70 characters.
+    slug = models.SlugField(max_length=100, unique=True)
     instructions = models.TextField(blank=True)
     pass_percentage = models.PositiveSmallIntegerField(default=70)
     randomize_questions = models.BooleanField(default=False)

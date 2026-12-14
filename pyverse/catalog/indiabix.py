@@ -245,15 +245,24 @@ def _existing(text: str, begin: str, end: str) -> dict:
     return tomllib.loads(body)
 
 
-def update_mapping(text: str, built: list[Built]) -> str:
-    """Return the mapping file with both generated blocks merged with `built`."""
+def update_mapping(
+    text: str,
+    built: list[Built],
+    registered: frozenset[str] = frozenset(),
+) -> str:
+    """Return the mapping file with both generated blocks merged with `built`.
+
+    `registered` are subject paths declared by hand elsewhere in the file: their
+    quizzes still get a ``[quiz]`` entry, but no second ``[[subject]]`` row.
+    """
     prev = _existing(text, SUB_BEGIN, SUB_END)
     titles = {s["path"]: s["title"] for s in prev.get("subject", [])}
     quizzes = dict(_existing(text, QUIZ_BEGIN, QUIZ_END))
     for b in built:
         area, _, _sub = b.path.partition("/")
-        titles[area] = b.area_title
-        titles[b.path] = b.subject_title
+        if area not in registered and b.path not in registered:
+            titles[area] = b.area_title
+            titles[b.path] = b.subject_title
         quizzes[b.quiz.uid] = b.path
 
     areas = sorted((p for p in titles if "/" not in p), key=lambda p: titles[p].lower())

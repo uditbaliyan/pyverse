@@ -1,6 +1,6 @@
 uid = "quiz:python-programming-generators"
 slug = "python-programming-generators"
-subject = "python-programming"
+subject = "python-programming/generators"
 title = "Generators"
 quiz_type = "mcq"
 instructions = "Python Programming: 99 multiple-choice questions. Source: https://www.indiabix.com/python-programming/generators/"
@@ -1086,7 +1086,7 @@ text = "It stops the generator after one iteration"
 text = "It interleaves values from different generators"
 
 [[questions]]
-uid = "mcq:python-programming-generators-723c8837"
+uid = "mcq:python-programming-generators-723c8837-2"
 text = "How does the generator.throw(StopIteration) method affect a running generator?"
 explanation = "generator.throw(StopIteration) stops the generator and raises a StopIteration exception. However, using raise StopIteration directly is preferred. def my_generator(): try: while True: yield 1 except StopIteration: print(\"Generator stopped\") gen = my_generator() next(gen) gen.throw(StopIteration)"
 
@@ -1122,7 +1122,7 @@ is_correct = true
 text = "It raises a GeneratorExit exception"
 
 [[questions]]
-uid = "mcq:python-programming-generators-99494332"
+uid = "mcq:python-programming-generators-99494332-2"
 text = "What is the purpose of the itertools.groupby() function when used with generators?"
 explanation = "itertools.groupby() groups consecutive equal elements from the generator based on a key function. import itertools def my_generator(): yield 1 yield 1 yield 2 yield 3 yield 3 grouped_generator = itertools.groupby(my_generator()) for key, group in grouped_generator: print(f\"Key: {key}, Group: {list(group)}\")"
 
