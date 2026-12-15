@@ -9,6 +9,7 @@ import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
+from pyverse.catalog import practice
 from pyverse.catalog.tests.practice_world import build_world
 
 pytestmark = pytest.mark.django_db
@@ -132,7 +133,8 @@ def test_single_page_topic_has_no_pager(world, client):
 # ── quiz topic pages ──────────────────────────────────────────────────────
 
 
-def test_quiz_pages_play_four_questions_in_place(world, client):
+def test_quiz_pages_play_four_questions_in_place(world, client, monkeypatch):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     p1 = html(client, "/quiz/basics/strings/")
     assert p1.count("data-qitem") == 4
     assert "drill-quiz.js" in p1
@@ -142,7 +144,8 @@ def test_quiz_pages_play_four_questions_in_place(world, client):
     assert get(client, "/quiz/basics/strings/page/4/").status_code == 404
 
 
-def test_quiz_questions_are_grouped_under_their_quiz_title(world, client):
+def test_quiz_questions_are_grouped_under_their_quiz_title(world, client, monkeypatch):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     p1 = html(client, "/quiz/basics/strings/")
     p2 = html(client, "/quiz/basics/strings/page/2/")
     assert re.findall(r"<h2[^>]*>(.*?)</h2>", p1) == ["More Strings"]
@@ -264,7 +267,10 @@ def test_legacy_problem_index_json_survives_an_empty_difficulty(world, client):
     assert data["v"] == 1
 
 
-def test_quiz_pager_links_are_named_by_aria_label_not_a_bare_page_word(world, client):
+def test_quiz_pager_links_are_named_by_aria_label_not_a_bare_page_word(
+    world, client, monkeypatch
+):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     page = html(client, "/quiz/basics/strings/")
     assert 'aria-label="Page 2"' in page
     assert 'aria-current="page"' in page

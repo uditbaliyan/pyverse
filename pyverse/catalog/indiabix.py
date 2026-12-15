@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from dataclasses import field
 from typing import TYPE_CHECKING
 
+from pyverse.catalog.contentfiles import pointers
 from pyverse.catalog.contentfiles import schema
 from pyverse.catalog.contentfiles.export import render
 from pyverse.catalog.models import RESERVED_SUBJECT_SLUGS
@@ -126,6 +127,8 @@ def _problem(record) -> str:
     for key in ("main_category", "sub_topic", "question_text"):
         if not isinstance(record[key], str) or not record[key].strip():
             return f"{key} is empty or not text"
+    if pointers.is_pointer_only(record["question_text"]):
+        return pointers.MESSAGE
     return _options_problem(record)
 
 
@@ -264,7 +267,47 @@ def update_mapping(
             titles[area] = b.area_title
             titles[b.path] = b.subject_title
         quizzes[b.quiz.uid] = b.path
+    return _render_blocks(text, titles, quizzes)
 
+
+def prune_mapping(
+    text: str,
+    removed: dict[str, str],
+    keep_subjects: frozenset[str] = frozenset(),
+) -> str:
+    """Return the mapping file without the generated rows of deleted quizzes.
+
+    The generated blocks are merge-only (``update_mapping`` never removes
+    anything), so a deleted quiz file leaves its ``[quiz]`` line behind and, when
+    it was the last quiz of its sub-topic, a ``[[subject]]`` row too. `removed`
+    maps each deleted quiz uid to its subject path. Those ``[quiz]`` lines go;
+    then each of those subjects goes unless a remaining quiz maps to it or it is
+    in `keep_subjects` (paths another item file still uses); an area goes when
+    it was left with no sub-topic. Only rows that belonged to a deleted quiz are
+    touched, and running it again changes nothing.
+    """
+    prev = _existing(text, SUB_BEGIN, SUB_END)
+    titles = {s["path"]: s["title"] for s in prev.get("subject", [])}
+    quizzes = {
+        uid: path
+        for uid, path in _existing(text, QUIZ_BEGIN, QUIZ_END).items()
+        if uid not in removed
+    }
+    live = set(quizzes.values()) | set(keep_subjects)
+    for path in sorted(set(removed.values())):
+        if path in titles and path not in live:
+            del titles[path]
+        area = path.partition("/")[0]
+        if (
+            area in titles
+            and area not in live
+            and not any(p.startswith(area + "/") for p in titles)
+        ):
+            del titles[area]
+    return _render_blocks(text, titles, quizzes)
+
+
+def _render_blocks(text: str, titles: dict, quizzes: dict) -> str:
     areas = sorted((p for p in titles if "/" not in p), key=lambda p: titles[p].lower())
     sub_lines = [SUB_BEGIN]
     for a, area in enumerate(areas):
@@ -359,4 +402,4 @@ def run(
     return report
 
 
-__all__ = ["Report", "build", "run", "slugify", "update_mapping"]
+__all__ = ["Report", "build", "prune_mapping", "run", "slugify", "update_mapping"]

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from dataclasses import field
 from pathlib import Path
 
+from pyverse.catalog.contentfiles import pointers
 from pyverse.catalog.contentfiles import schema
 from pyverse.catalog.contentfiles import vocab
 
@@ -107,6 +108,16 @@ def _check_terms(obj, fname, where, tree) -> None:
             tree.errors.append(f"{where}: unknown {_AXIS[fname]} term {name!r}")
 
 
+def _unanswerable(q) -> list[str]:
+    """Problems that make a question impossible to answer from what is stored."""
+    out = []
+    if pointers.has_blank_choice(q.choices):
+        out.append(pointers.BLANK_MESSAGE)
+    if pointers.is_pointer_only(q.text):
+        out.append(pointers.MESSAGE)
+    return out
+
+
 def _check_question(quiz, q, where, scope: _Scope) -> None:
     tree, subjects, seen = scope.tree, scope.subjects, scope.seen
     errors = tree.errors
@@ -116,6 +127,7 @@ def _check_question(quiz, q, where, scope: _Scope) -> None:
         errors.append(f"{label}: uid must start with 'mcq:{quiz.slug}-'")
     if q.subject and q.subject not in subjects:
         errors.append(f"{label}: unknown subject {q.subject!r}")
+    errors.extend(f"{label}: {msg}" for msg in _unanswerable(q))
     if q.type == "true_false":
         if q.correct_bool is None:
             errors.append(f"{label}: a true/false question needs correct_bool")

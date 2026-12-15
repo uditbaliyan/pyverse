@@ -6,6 +6,7 @@ from http import HTTPStatus
 import pytest
 from wagtail.models import Site
 
+from pyverse.catalog import practice
 from pyverse.catalog.tests.practice_world import build_world
 from pyverse.crawl import crawl
 from pyverse.topics.models import PracticeHubPage
@@ -31,7 +32,8 @@ def locs(client):
     ]
 
 
-def test_sitemap_contains_every_new_page_exactly_once(world, client):
+def test_sitemap_contains_every_new_page_exactly_once(world, client, monkeypatch):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     found = locs(client)
     expected = {
         "/practice/",

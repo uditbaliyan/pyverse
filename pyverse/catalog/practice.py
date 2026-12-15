@@ -53,9 +53,9 @@ BLURBS = {
 
 #: Rows per topic page. Problems are never paged: one page per topic, filtered in
 #: the browser (``static/js/problem-filter.js``), so a topic is one URL however
-#: large it grows. Quiz questions are played in place, 4 to a page.
+#: large it grows. Quiz questions are played in place, 12 to a page.
 PROBLEMS_UNPAGED = 100_000
-PAGE_SIZE = {PROBLEMS: PROBLEMS_UNPAGED, QUIZ: 4}
+PAGE_SIZE = {PROBLEMS: PROBLEMS_UNPAGED, QUIZ: 12}
 #: Badge tone per difficulty (text is always shown too: never colour alone).
 DIFFICULTY_TONES = {"easy": "ok", "medium": "warn", "hard": "err"}
 #: Topic chips on a Practice door.

@@ -153,7 +153,14 @@ def test_missing_difficulty_is_empty_not_invented(world):
     assert row["difficulty_label"] == ""
 
 
-def test_quiz_pages_are_four_questions_grouped_by_quiz_title(world):
+def test_quiz_pages_default_to_a_dozen_questions(world):
+    size = practice.PAGE_SIZE["quiz"]
+    assert 10 <= size <= 15  # noqa: PLR2004
+    assert practice.page_of("quiz", "basics", "strings", 1).pages == 1
+
+
+def test_quiz_pages_are_grouped_by_quiz_title(world, monkeypatch):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     p1 = practice.page_of("quiz", "basics", "strings", 1)
     assert (p1.pages, p1.total) == (3, 9)
     assert len(p1.rows) == practice.PAGE_SIZE["quiz"] == 4  # noqa: PLR2004
@@ -219,7 +226,8 @@ def test_seo_titles_carry_the_page_number(world):
     assert practice.seo_for("quiz", topic, 2)[0].endswith("(Page 2)")
 
 
-def test_sitemap_lists_every_page_once_and_no_empty_topic(world):
+def test_sitemap_lists_every_page_once_and_no_empty_topic(world, monkeypatch):
+    monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     paths = [p for p, _ in practice.sitemap_entries()]
     assert len(paths) == len(set(paths))
     assert {"/practice/", "/problems/", "/quiz/"} <= set(paths)
