@@ -47,7 +47,7 @@ shows up on the Landing, Sheets and Tracks.
     .qz-code {
       font-family: var(--mono);
       font-size: 12.5px;
-      color: #a8b5c8;
+      color: #e8ecf3;
       background: var(--bg0);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -342,6 +342,19 @@ shows up on the Landing, Sheets and Tracks.
         return buttons;
       }
 
+      // The server highlights the code (escaped HTML, tok-* classes); fall back
+      // to plain text if a payload has no code_html. tabindex lets keyboard
+      // users scroll a long line.
+      function codeBlock(question) {
+        const pre = el("pre", "qz-code code-block");
+        const code = el("code");
+        if (question.code_html) code.innerHTML = question.code_html;
+        else code.textContent = question.code_snippet;
+        pre.appendChild(code);
+        pre.tabIndex = 0;
+        return pre;
+      }
+
       function render() {
         answered = false;
         stage.innerHTML = "";
@@ -353,7 +366,7 @@ shows up on the Landing, Sheets and Tracks.
 
         const card = el("div");
         card.appendChild(el("div", "qz-q", question.text));
-        if (question.code_snippet) card.appendChild(el("pre", "qz-code", question.code_snippet));
+        if (question.code_snippet) card.appendChild(codeBlock(question));
 
         const choices = el("div", "qz-choices");
         questionButtons(question).forEach((button) => choices.appendChild(button));

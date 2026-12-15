@@ -10,6 +10,7 @@ from wagtail.admin.panels import InlinePanel
 from wagtail.models import Orderable
 
 from pyverse.catalog.models import ItemIdentity
+from pyverse.common.highlight import highlight_block
 from pyverse.taxonomy import Difficulty
 
 
@@ -181,12 +182,25 @@ class Question(Orderable, ItemIdentity, ClusterableModel):
         InlinePanel("choices", label="Choices (MCQ only)"),
     ]
 
+    @property
+    def code_html(self):
+        """The snippet as escaped, syntax-highlighted HTML (Python), or ``""``.
+
+        Highlighted on the server (pygments, ``tok-*`` classes from
+        ``code-highlight.css``), so no highlighter ships to the browser. The
+        markup is escaped by pygments and safe to inject as HTML.
+        """
+        if not self.code_snippet:
+            return ""
+        return highlight_block(self.code_snippet, "python")
+
     def to_json_dict(self):
         return {
             "id": self.uid,
             "type": self.question_type,
             "text": self.text,
             "code_snippet": self.code_snippet,
+            "code_html": str(self.code_html),
             "explanation": self.explanation,
             "points": self.points,
             "correct_bool": self.correct_bool

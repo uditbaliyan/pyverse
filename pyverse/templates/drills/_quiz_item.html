@@ -10,7 +10,7 @@
     <span class="pv-parsons__meta">{{ question.quiz.title }}</span>
   </header>
   <p class="pv-q__text">{{ question.text }}</p>
-  {% if question.code_snippet %}<pre class="pv-parsons__out"><code>{{ question.code_snippet }}</code></pre>{% endif %}
+  {% if question.code_snippet %}<pre class="pv-parsons__out code-block" tabindex="0"><code>{{ question.code_html }}</code></pre>{% endif %}
   <div class="pv-q__opts"
        role="group"
        aria-label="Answer options for question {{ number }}">
