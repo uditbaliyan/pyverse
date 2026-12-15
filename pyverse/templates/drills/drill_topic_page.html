@@ -18,14 +18,16 @@ Puzzle text is placed with textContent in the script, never as markup.
     <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ page.title }}</h1>
     {% if page.intro and current == 1 %}<p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ page.intro }}</p>{% endif %}
     <p class="mt-4 font-mono text-[12px] text-muted">
-      {{ total }} {% if kind == "quiz" %}question{% else %}puzzle{% endif %}{{ total|pluralize }} · page {{ current }} of {{ page_links|length }}
+      {{ total }} {% if is_choice_kind %}question{% else %}puzzle{% endif %}{{ total|pluralize }} · page {{ current }} of {{ page_links|length }}
       · <span data-page-progress
        data-store="{{ store }}"
-       data-slugs="{% if kind == "quiz" %}{% for q in items %}{{ q.uid }}{% if not forloop.last %},{% endif %}{% endfor %}{% else %}{% for p in items %}{{ p.slug }}{% if not forloop.last %},{% endif %}{% endfor %}{% endif %}">0 solved on this page</span>
+       data-slugs="{% if is_choice_kind %}{% for q in items %}{{ q.uid }}{% if not forloop.last %},{% endif %}{% endfor %}{% else %}{% for p in items %}{{ p.slug }}{% if not forloop.last %},{% endif %}{% endfor %}{% endif %}">0 solved on this page</span>
     </p>
     {% for item in items %}
       {% if kind == "quiz" %}
         {% include "drills/_quiz_item.html" with question=item number=forloop.counter|add:offset %}
+      {% elif is_choice_kind %}
+        {% include "drills/_problem_item.html" with question=item number=forloop.counter|add:offset %}
       {% else %}
         {% include "drills/_parsons_item.html" with problem=item number=forloop.counter|add:offset %}
       {% endif %}
@@ -45,7 +47,7 @@ Puzzle text is placed with textContent in the script, never as markup.
   </div>
 {% endblock content %}
 {% block extra_js %}
-  {% if kind == "quiz" %}
+  {% if is_choice_kind %}
     <script src="{% static 'js/progress-shim.js' %}"
             data-map="{% static 'data/legacy-progress-map.json' %}"
             defer></script>

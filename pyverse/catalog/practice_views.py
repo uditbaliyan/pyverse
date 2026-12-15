@@ -49,10 +49,19 @@ def _chrome(request, kind=None, topic=None, page=1):
 
 def home(request):
     """``/practice/``: two doors (Problems, Quiz) and a "Continue" strip."""
+    from pyverse.drills.models import DrillTypePage  # noqa: PLC0415
+    from pyverse.drills.problemquiz import KINDS  # noqa: PLC0415
+
     ctx = {
         **_chrome(request),
         "doors": practice.doors(),
         "continue_topics": practice.continue_data(),
+        # Parsons / Black Box / Predict: a secondary strip like Notebooks, not a
+        # third door.
+        "drill_types": DrillTypePage.objects.live()
+        .public()
+        .filter(kind__in=[DrillTypePage.Kind.PARSONS, *KINDS])
+        .order_by("title"),
     }
     return render(request, "catalog/practice/home.html", ctx)
 

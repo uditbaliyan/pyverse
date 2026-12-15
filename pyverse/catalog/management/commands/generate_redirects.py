@@ -9,6 +9,8 @@ Pure file work: no database. Rules, in order:
   than one hop. A stub with no matching problem is reported and left to the
   Wagtail redirect row that already serves it.
 
+* ``/drills/parsons/...`` -> ``/practice/parsons/...`` for every baseline URL of
+  that shape (the Parsons drills moved under Practice);
 * the retired Question Bank and ``/problems/subject/<path>/`` URL space, derived
   from ``content/items`` by ``catalog.legacy_urls`` (see its docstring for the
   old shapes and their new homes).
@@ -50,6 +52,11 @@ def build_rules(urls: list[str], stub_paths: list[str], counts=None):
             rules.append(rd.Redirect(old, f"/problems/{slug}/"))
         elif not _PROBLEM.match(old):
             unmatched.append(old)
+    rules += [
+        rd.Redirect(url, url.replace("/drills/parsons/", "/practice/parsons/", 1))
+        for url in urls
+        if url.startswith("/drills/parsons/")
+    ]
     if counts:
         rules += [rd.Redirect(*pair) for pair in legacy_urls.legacy_rules(counts)]
     return sorted(rules, key=lambda r: r.source), unmatched

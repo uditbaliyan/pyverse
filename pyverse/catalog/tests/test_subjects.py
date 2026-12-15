@@ -1,3 +1,4 @@
+import re
 import textwrap
 from pathlib import Path
 
@@ -10,14 +11,33 @@ from pyverse.catalog.models import Subject
 from pyverse.catalog.subject_mapping import MappingError
 from pyverse.catalog.subject_mapping import load_mapping
 from pyverse.catalog.subject_mapping import upsert_subjects
+from pyverse.drills.seed_data import PROBLEM_DRILL_SUBJECTS
 
 ROOT = Path(__file__).resolve().parents[3]
 PROPOSAL = ROOT / "docs" / "restructure" / "subject-mapping.toml"
 
 
 def write(tmp_path, text):
+    """Write a mapping file. ``seed_drills`` also creates the Black Box / Predict
+    topic pages, which these hand-written files are not about, so any
+    ``[drill_topic]`` table gets them mapped to the file's first subject."""
+    text = textwrap.dedent(text)
+    first = re.search(r'^\s*path = "([^"]+)"', text, re.MULTILINE)
+    if first and re.search(r"^\s*\[drill_topic\]\n", text, re.MULTILINE):
+        extra = "".join(
+            f'"practice/{kind}/{path.replace("/", "-")}" = "{first.group(1)}"\n'
+            for kind in ("blackbox", "predict", "parsons")
+            for path in PROBLEM_DRILL_SUBJECTS
+        )
+        text = re.sub(
+            r"^(\s*\[drill_topic\]\n)",
+            lambda m: m.group(1) + extra,
+            text,
+            count=1,
+            flags=re.MULTILINE,
+        )
     f = tmp_path / "m.toml"
-    f.write_text(textwrap.dedent(text), encoding="utf-8")
+    f.write_text(text, encoding="utf-8")
     return f
 
 
@@ -118,6 +138,17 @@ def seeded(db):
     return hub
 
 
+def test_committed_mapping_covers_every_seeded_drill_page(seeded):
+    from pyverse.catalog.subject_mapping import page_key  # noqa: PLC0415
+    from pyverse.drills.models import DrillTopicPage  # noqa: PLC0415
+
+    mapped = load_mapping(PROPOSAL).pages["drill_topic"]
+    keys = {page_key(p) for p in DrillTopicPage.objects.all()}
+    assert keys - set(mapped) == set()  # every seeded page maps to a subject
+    assert any(k.startswith("practice/blackbox/") for k in keys)
+    assert any(k.startswith("practice/predict/") for k in keys)
+
+
 def test_apply_fails_loudly_on_unmapped_and_writes_nothing(seeded, tmp_path):
     from pyverse.coding.models import CodingProblem  # noqa: PLC0415
     from pyverse.topics.models import PracticeTopicPage  # noqa: PLC0415
@@ -130,8 +161,8 @@ def test_apply_fails_loudly_on_unmapped_and_writes_nothing(seeded, tmp_path):
         path = "dsa"
         title = "DSA"
         [drill_topic]
-        "drills/parsons/control-flow-and-loops" = "dsa"
-        "drills/parsons/comprehensions" = "dsa"
+        "practice/parsons/control-flow-and-loops" = "dsa"
+        "practice/parsons/comprehensions" = "dsa"
         "drills/quiz/python-basics" = "dsa"
         """,
     )
@@ -162,8 +193,8 @@ def test_apply_assigns_items_and_is_idempotent(seeded, tmp_path):
         path = "basics/quizzes"
         title = "Quizzes"
         [drill_topic]
-        "drills/parsons/control-flow-and-loops" = "basics/loops"
-        "drills/parsons/comprehensions" = "basics/loops"
+        "practice/parsons/control-flow-and-loops" = "basics/loops"
+        "practice/parsons/comprehensions" = "basics/loops"
         "drills/quiz/python-basics" = "basics/quizzes"
         """,
     )
@@ -202,8 +233,8 @@ def test_dry_run_writes_nothing(seeded, tmp_path):
         path = "basics"
         title = "Basics"
         [drill_topic]
-        "drills/parsons/control-flow-and-loops" = "basics"
-        "drills/parsons/comprehensions" = "basics"
+        "practice/parsons/control-flow-and-loops" = "basics"
+        "practice/parsons/comprehensions" = "basics"
         "drills/quiz/python-basics" = "basics"
         """,
     )
@@ -228,8 +259,8 @@ def test_conflicting_quiz_topics_need_an_override(seeded, tmp_path):
         [practice_topic]
         "practice/stack" = "a"
         [drill_topic]
-        "drills/parsons/control-flow-and-loops" = "a"
-        "drills/parsons/comprehensions" = "a"
+        "practice/parsons/control-flow-and-loops" = "a"
+        "practice/parsons/comprehensions" = "a"
         "drills/quiz/python-basics" = "b"
         """
     with pytest.raises(CommandError, match="add a \\[quiz\\] override"):
@@ -254,8 +285,8 @@ def test_empty_lms_table_leaves_topic_pages_unmapped(seeded, tmp_path):
         path = "a"
         title = "A"
         [drill_topic]
-        "drills/parsons/control-flow-and-loops" = "a"
-        "drills/parsons/comprehensions" = "a"
+        "practice/parsons/control-flow-and-loops" = "a"
+        "practice/parsons/comprehensions" = "a"
         "drills/quiz/python-basics" = "a"
         """,
     )

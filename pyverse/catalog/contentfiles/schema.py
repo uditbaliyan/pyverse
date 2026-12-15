@@ -138,7 +138,8 @@ class Puzzle:
     uid: str = _f(required=True)
     slug: str = _f(required=True)
     subject: str = _f(required=True)
-    topic: str = _f(required=True)  # DrillTopicPage page key, e.g. drills/parsons/loops
+    # DrillTopicPage page key, e.g. practice/parsons/loops
+    topic: str = _f(required=True)
     title: str = _f(required=True)
     difficulty: str = _f("easy", choices=DIFFICULTIES)
     position: int = 0

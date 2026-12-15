@@ -237,6 +237,45 @@ PUZZLES = [
     },
 ]
 
+# Parsons / Black Box / Predict topics: one per subject that holds coding problems.
+# Their items are built from those problems at render time (``problemquiz``,
+# ``problemparsons``), so only the topic pages are seeded. Key = subject path;
+# the topic slug is the path with "/" -> "-". The pages live under Practice
+# (/practice/<type>/<topic>/); ``subject-mapping.toml`` points each at its subject.
+PROBLEM_DRILL_SUBJECTS = {
+    "python-basics/warm-up": "Warm-up",
+    "python-basics/numbers": "Numbers",
+    "python-basics/strings": "Strings",
+    "python-basics/lists": "Lists & Arrays",
+    "python-basics/matrices": "Grids & Matrices",
+    "python-basics/pattern-printing": "Pattern Printing",
+    "dsa/arrays-and-hashing": "Arrays & Hashing",
+    "dsa/two-pointers": "Two Pointers",
+    "dsa/sliding-window": "Sliding Window",
+    "dsa/stack": "Stack",
+    "dsa/binary-search": "Binary Search",
+    "dsa/linked-lists": "Linked Lists",
+    "dsa/sorting": "Sorting",
+    "dsa/recursion": "Recursion",
+    "dsa/backtracking": "Backtracking",
+    "dsa/bit-manipulation": "Bit Manipulation",
+}
+
+PROBLEM_DRILL_TYPES = {
+    "parsons": (
+        "Parsons Puzzles",
+        "Arrange shuffled lines of code, with the right indentation, into a working program.",
+    ),
+    "blackbox": (
+        "Black Box",
+        "Study a few input and output pairs, then name the function that produced them.",
+    ),
+    "predict": (
+        "Predict the Output",
+        "Read a working solution and pick what it returns for the given input.",
+    ),
+}
+
 QUIZ_TOPICS = {
     "python-basics": "Python Basics",
 }

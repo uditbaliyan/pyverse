@@ -33,7 +33,11 @@ class PracticeHubPage(RoutablePageMixin, Page):
     ]
 
     parent_page_types = ["home.HomePage"]
-    subpage_types = ["topics.PracticeTopicPage", "topics.SheetsIndexPage"]
+    subpage_types = [
+        "topics.PracticeTopicPage",
+        "topics.SheetsIndexPage",
+        "drills.DrillTypePage",
+    ]
 
     class Meta:
         verbose_name = "Practice Hub Page"

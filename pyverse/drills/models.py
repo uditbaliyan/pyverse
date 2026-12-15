@@ -26,6 +26,8 @@ from wagtail.models import Page
 
 from pyverse.catalog.models import ItemIdentity
 from pyverse.drills import parsons
+from pyverse.drills import problemparsons
+from pyverse.drills import problemquiz
 from pyverse.home.models import SEOFields
 from pyverse.taxonomy import DIFFICULTY_RANK
 from pyverse.taxonomy import Difficulty
@@ -33,6 +35,10 @@ from pyverse.taxonomy import Difficulty
 STORES = {
     "parsons": "pv:parsons:solved",
     "quiz": "pv:drillquiz:solved",
+    # Derived from coding problems; same click-an-option mechanics as the quiz,
+    # so they share its progress store (their uids are kind-prefixed).
+    "blackbox": "pv:drillquiz:solved",
+    "predict": "pv:drillquiz:solved",
 }
 
 
@@ -56,17 +62,22 @@ class DrillsHubPage(SEOFields, Page):
 
 
 class DrillTypePage(SEOFields, Page):
-    """`/drills/<type>/` — the topic groups of one question type."""
+    """`/drills/<type>/` or `/practice/<type>/` — the topic groups of one question type."""
 
     class Kind(models.TextChoices):
         PARSONS = "parsons", "Parsons (arrange the lines)"
         QUIZ = "quiz", "Quiz (multiple choice, true / false)"
+        BLACKBOX = "blackbox", "Black Box (name the function from its input/output)"
+        PREDICT = "predict", "Predict the output (read the code, pick the result)"
 
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.PARSONS)
     intro = models.TextField(blank=True)
 
     content_panels = [*Page.content_panels, FieldPanel("kind"), FieldPanel("intro")]
-    parent_page_types = ["drills.DrillsHubPage"]
+    # Parsons, Black Box and Predict sit directly under Practice
+    # (/practice/parsons/...), beside problems and quizzes; the Quiz drills stay
+    # under /drills/.
+    parent_page_types = ["drills.DrillsHubPage", "topics.PracticeHubPage"]
     subpage_types = ["drills.DrillTopicPage"]
 
     class Meta:
@@ -75,7 +86,9 @@ class DrillTypePage(SEOFields, Page):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         topics = list(self.get_children().live().public().specific())
-        context["item_noun"] = "question" if self.kind == self.Kind.QUIZ else "puzzle"
+        context["item_noun"] = (
+            "puzzle" if self.kind == self.Kind.PARSONS else "question"
+        )
         context["topics"] = [
             {
                 "page": t,
@@ -115,13 +128,48 @@ class DrillTopicPage(RoutablePageMixin, SEOFields, Page):
         return self.get_parent().specific.kind
 
     @property
+    def is_choice_kind(self) -> bool:
+        """True when items are answered by clicking an option (everything but
+        Parsons), so the page loads ``drill-quiz.js`` and the quiz markup."""
+        return self.kind != DrillTypePage.Kind.PARSONS
+
+    @property
     def progress_store(self) -> str:
         """localStorage key the browser records solved items under."""
         return STORES[self.kind]
 
+    def subject_problems(self) -> list:
+        """The published coding problems of this topic's subject, easiest first."""
+        if self.subject_id is None:
+            return []
+        from pyverse.coding.models import CodingProblem  # noqa: PLC0415
+
+        return list(
+            CodingProblem.objects.filter(
+                subject_id=self.subject_id,
+                status="published",
+            ).order_by(DIFFICULTY_RANK, "id"),
+        )
+
+    def problem_items(self) -> list[problemquiz.DrillQuestion]:
+        """Black Box / Predict questions built from this topic's coding problems.
+
+        The topic's ``subject`` picks the problems, so no problem is assigned
+        by hand and no content is duplicated; ``problemquiz`` does the rest.
+        """
+        problems = self.subject_problems()
+        if len(problems) < problemquiz.MIN_POOL:
+            return []
+        return problemquiz.build(self.kind, problems)
+
     def items(self):
-        """Every item of this topic in display order: Parsons puzzles, or the
-        questions of the quizzes assigned to it. Items have no pages of their own."""
+        """Every item of this topic in display order: Parsons puzzles (authored
+        ones, then one derived from each coding problem of the topic's subject),
+        the questions of the quizzes assigned to it, or (Black Box / Predict)
+        questions derived from its subject's problems. Items have no pages of
+        their own."""
+        if self.kind in problemquiz.KINDS:
+            return self.problem_items()
         if self.kind == DrillTypePage.Kind.QUIZ:
             from pyverse.quiz.models import Question  # noqa: PLC0415
 
@@ -131,19 +179,20 @@ class DrillTopicPage(RoutablePageMixin, SEOFields, Page):
                 .prefetch_related("choices")
                 .order_by("quiz__id", "sort_order", "id")
             )
-        return self.parsons_problems.filter(status="published").order_by(
+        authored = self.parsons_problems.filter(status="published").order_by(
             "position",
             DIFFICULTY_RANK,
             "id",
         )
+        return [*authored, *problemparsons.build(self.subject_problems())]
 
     def item_count(self) -> int:
-        return self.items().count()
+        return len(self.items())
 
     def item_slugs(self) -> list[str]:
         """Stable per-item ids in display order; the browser matches them against
         saved progress (puzzles' slugs, questions' uids)."""
-        if self.kind == DrillTypePage.Kind.QUIZ:
+        if self.is_choice_kind:  # quiz questions and derived questions both have a uid
             return [q.uid for q in self.items()]
         return [p.slug for p in self.items()]
 
@@ -166,6 +215,7 @@ class DrillTopicPage(RoutablePageMixin, SEOFields, Page):
             raise Http404 from exc
         context["items"] = list(current.object_list)
         context["kind"] = self.kind
+        context["is_choice_kind"] = self.is_choice_kind
         context["store"] = self.progress_store
         context["total"] = paginator.count
         context["current"] = number

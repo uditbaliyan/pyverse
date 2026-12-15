@@ -60,8 +60,11 @@ def test_every_baseline_url_is_unchanged_or_in_the_table():
     assert moved, "no baseline URL is redirected"
     # no baseline URL is the target of another redirect (no chains)
     assert not set(table.values()) & set(table)
-    # every move is one of the two known shapes, to the one canonical URL
+    # every move is one of the known shapes, to the one canonical URL
     for old in moved:
+        if old.startswith("/drills/parsons/"):  # Parsons drills moved under Practice
+            assert table[old] == old.replace("/drills/", "/practice/", 1)
+            continue
         if old.startswith("/problems/subject/"):  # retired landing -> topic page
             assert table[old].startswith("/problems/")
             continue
