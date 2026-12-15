@@ -2,11 +2,36 @@
 
 from __future__ import annotations
 
+from urllib.parse import quote
+
 from django.http import Http404
 from django.shortcuts import render
+from django.templatetags.static import static
 
 from pyverse.catalog.views import _breadcrumbs
 from pyverse.notebooks import data
+
+# The JupyterLite site built by utility/build_jupyterlite.py (not committed).
+LAB = "jupyterlite/lab/index.html"
+START_HERE = "Start here.ipynb"
+
+
+def sheets(request):
+    """`/practice/sheets/`: a real JupyterLab in the browser holding the sheets."""
+    full = [("Home", "/"), ("Practice", "/practice/"), ("Sheets", "/practice/sheets/")]
+    ctx = {
+        "lab_url": f"{static(LAB)}?path={quote(START_HERE)}",
+        "seo_title": "Sheets: practice notebooks in a real Jupyter, in your browser",
+        "seo_description": (
+            "110 classic coding challenges as real Jupyter notebooks, with unit "
+            "tests and reference solutions. Python runs in your browser; nothing "
+            "to install."
+        ),
+        "trail": full[:-1],
+        "current": "Sheets",
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "notebooks/sheets.html", ctx)
 
 
 def index(request):

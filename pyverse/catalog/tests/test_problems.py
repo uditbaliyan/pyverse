@@ -25,6 +25,8 @@ BYTES_PER_PROBLEM = 130
 PROBLEMS = 3
 SLACK = 20  # a longer number in the intro sentence
 
+COMMITTED_SHEETS_DIR = sheets_mod.SHEETS_DIR  # before the autouse fixture redirects it
+
 
 def status(client, url):
     return client.get(url).status_code
@@ -263,15 +265,14 @@ def test_retired_problem_in_a_sheet_fails(world, sheet_dir):
 
 def test_committed_sheets_are_valid():
     """Whatever is in catalog/sheets/ parses with the strict schema."""
-    for path in sheets_mod.SHEETS_DIR.glob("*.toml"):
-        sheets_mod.load_sheets(
-            {
-                line.strip(' ",[]')
-                for line in path.read_text().splitlines()
-                if "problem:" in line
-            },
-            sheets_mod.SHEETS_DIR,
-        )
+    paths = list(COMMITTED_SHEETS_DIR.glob("*.toml"))
+    uids = {
+        line.strip(' ",[]')
+        for path in paths
+        for line in path.read_text().splitlines()
+        if "problem:" in line
+    }
+    sheets_mod.load_sheets(uids, COMMITTED_SHEETS_DIR)
 
 
 def test_reserved_problem_slug_is_rejected(world):

@@ -210,6 +210,8 @@ markers = [
 ]
 minversion = "9.0"
 python_files = [ "tests.py", "test_*.py" ]
+# jupyterlite/files holds the upstream challenges' own test_*.py helpers (generated).
+norecursedirs = [ "jupyterlite", "node_modules", ".*" ]
 
 [tool.coverage]
 # ==== Coverage ====

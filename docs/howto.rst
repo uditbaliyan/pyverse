@@ -56,6 +56,33 @@ Still on a CDN: Tailwind play CDN, Alpine, Mermaid, Lucide and Google Fonts.
 PyScript is no longer used by any page: Practice, Labs and lesson notebooks all run
 Python in the Web Worker (see below).
 
+Building the sheets (JupyterLite)
+---------------------------------
+
+``/practice/sheets/`` frames a real JupyterLab that runs Python in the browser
+(JupyterLite + Pyodide) with the 110 challenges of
+`interactive-coding-challenges <https://github.com/donnemartin/interactive-coding-challenges>`_
+(Apache-2.0) as the *unchanged* upstream notebooks, helpers and unit tests. Like the
+vendored assets, the build is gitignored; the page renders without it but the frame
+is empty and ``manage.py check`` warns (``pyverse.W002``).
+
+``make jupyterlite`` (or ``uv run python utility/build_jupyterlite.py``) builds it into
+``pyverse/static/jupyterlite/`` (about 45 MB). It needs network the first time and
+caches the downloads in ``jupyterlite/.cache/``. ``--check`` verifies the output,
+offline. Every input is pinned by a constant at the top of the script:
+
+* JupyterLite and its Pyodide kernel (run through ``uv run --with``; no change to
+  ``uv.lock``), the Pyodide version (sha256 checked, trimmed to the ~20 MB the kernel
+  needs) and the upstream commit ``ICC_SHA``. Nothing is loaded from a CDN at runtime.
+* ``jupyterlite/jupyter-lite.json`` holds the app settings. Notebooks of your own go in
+  ``jupyterlite/overlay/`` and are copied next to the upstream ones.
+* To update the upstream notebooks, change ``ICC_SHA`` and re-run
+  ``import_icc_notebooks`` so ``/notebooks/`` and the *Start here* index agree.
+
+Edits a learner makes are kept in that browser's storage only. The kernel reads the
+helper files (``%run ../linked_list/linked_list.py``) through a service worker, so the
+page needs https or ``localhost``.
+
 Browser smoke test
 ------------------
 

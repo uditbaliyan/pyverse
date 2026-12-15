@@ -20,6 +20,22 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 
 ## Session log
 
+### 2026-12-15 — Sheets as a real JupyterLite (`/practice/sheets/`)
+
+- **What:** `/practice/sheets/` (was the Wagtail `SheetsIndexPage`) now frames a real
+  JupyterLab running on Pyodide, with the upstream interactive-coding-challenges
+  notebooks (110 challenge + solution pairs, verbatim) in its file browser and a
+  generated `Start here.ipynb` index. `/problems/list/` keeps the TOML problem sheets.
+- **How:** `utility/build_jupyterlite.py` (pinned, gitignored output in
+  `static/jupyterlite/`, same pattern as `vendor_assets.py`); Pyodide 0.27.7 trimmed
+  from 388 MB to ~20 MB; `comm` wheel bundled so the kernel never calls PyPI;
+  `PyverseStaticStorage` leaves `jupyterlite/` unhashed in production; system check
+  `pyverse.W002` and a crawl hint when the build is missing.
+- **Gotchas:** doit keeps task state in `jupyterlite/.jupyterlite.doit.db` (the script
+  deletes it, or a rebuilt output silently misses the config merge); `%run ../x.py`
+  needs the kernel's drive mount, which needs the service worker (https/localhost).
+  A few upstream notebooks hotlink Wikimedia images; offline they show alt text.
+
 ### 2026-12-12 — Notebook challenges (`/notebooks/`)
 
 - **What:** a notebook-style learning page per problem, imported from

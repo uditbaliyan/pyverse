@@ -25,3 +25,17 @@ def test_an_empty_file_counts_as_missing(monkeypatch, tmp_path):
     empty.write_text("")
     monkeypatch.setattr(checks, "_expected_files", lambda: [empty])
     assert len(checks.vendored_assets_present(None)) == 1
+
+
+def test_jupyterlite_check_stays_quiet_when_the_build_exists(monkeypatch, tmp_path):
+    present = tmp_path / "index.html"
+    present.write_text("x")
+    monkeypatch.setattr(checks, "_jupyterlite_files", lambda: [present])
+    assert checks.jupyterlite_present(None) == []
+
+
+def test_jupyterlite_check_warns_with_the_fix(monkeypatch, tmp_path):
+    monkeypatch.setattr(checks, "_jupyterlite_files", lambda: [tmp_path / "index.html"])
+    (warning,) = checks.jupyterlite_present(None)
+    assert warning.id == "pyverse.W002"
+    assert "build_jupyterlite.py" in warning.hint

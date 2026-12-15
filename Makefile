@@ -1,4 +1,4 @@
-.PHONY: setup vendor tailwind test build-site check-site fresh-db
+.PHONY: setup vendor jupyterlite tailwind test build-site check-site fresh-db
 
 setup:
 	uv sync --locked
@@ -6,6 +6,11 @@ setup:
 
 vendor:
 	uv run python utility/vendor_assets.py
+
+# JupyterLab in the browser for /practice/sheets/ (output gitignored; needs network
+# once, ~1 min). Not part of `make test`: the page renders without it.
+jupyterlite:
+	uv run python utility/build_jupyterlite.py
 
 # django-tailwind uses a standalone binary (no Node). The output is gitignored,
 # and the export fails (by design) if any page links a stylesheet that is absent.

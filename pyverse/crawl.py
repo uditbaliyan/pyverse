@@ -169,6 +169,8 @@ def _static_hint(rel: str) -> str:
         return " — run `python manage.py tailwind build` first"
     if rel.startswith("vendor/"):
         return " — run `python utility/vendor_assets.py` first"
+    if rel.startswith("jupyterlite/"):
+        return " — run `python utility/build_jupyterlite.py` first"
     return ""
 
 
