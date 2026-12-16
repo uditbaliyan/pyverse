@@ -10,9 +10,11 @@
   "slug": "coin-change-ways",
   "solution": "def change_ways(n, coins):\n    arr = [1] + [0] * n\n    for coin in coins:\n        for i in range(coin, n + 1):\n            arr[i] += arr[i - coin]\n    return 0 if n == 0 else arr[n]",
   "source": {
+    "challenge": "coin_change_ways_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/coin_change_ways",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "coin_change_ways_solution.ipynb"
   },
   "starter": "def change_ways(n, coins):\n    # TODO: Implement me\n    return n",
   "test": "import unittest\n\n\nclass Challenge(unittest.TestCase):\n\n    def test_coin_change_ways(self,solution):\n        self.assertEqual(solution(0, [1, 2]), 0)\n        self.assertEqual(solution(100, [1, 2, 3]), 884)\n        self.assertEqual(solution(1000, range(1, 101)), \n                     15658181104580771094597751280645)\n        print('Success: test_coin_change_ways')\n\n\ndef main():\n    test = Challenge()\n    test.test_coin_change_ways(change_ways)\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "matrix-mult",
   "solution": "class Matrix(object):\n\n    def __init__(self, first, second):\n        self.first = first\n        self.second = second\n\nimport sys\n\n\nclass MatrixMultiplicationCost(object):\n\n    def find_min_cost(self, matrices):\n        if matrices is None:\n            raise TypeError('matrices cannot be None')\n        if not matrices:\n            return 0\n        size = len(matrices)\n        T = [[0] * size for _ in range(size)]\n        for offset in range(1, size):\n            for i in range(size-offset):\n                j = i + offset\n                min_cost = sys.maxsize\n                for k in range(i, j):\n                    cost = (T[i][k] + T[k+1][j] +\n                            matrices[i].first *\n                            matrices[k].second *\n                            matrices[j].second)\n                    if cost < min_cost:\n                        min_cost = cost\n                T[i][j] = min_cost\n        return T[0][size-1]",
   "source": {
+    "challenge": "find_min_cost_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/matrix_mult",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "find_min_cost_solution.ipynb"
   },
   "starter": "class Matrix(object):\n\n    def __init__(self, first, second):\n        self.first = first\n        self.second = second\n\nclass MatrixMultiplicationCost(object):\n\n    def find_min_cost(self, matrices):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestMatrixMultiplicationCost(unittest.TestCase):\n\n    def test_find_min_cost(self):\n        matrix_mult_cost = MatrixMultiplicationCost()\n        self.assertRaises(TypeError, matrix_mult_cost.find_min_cost, None)\n        self.assertEqual(matrix_mult_cost.find_min_cost([]), 0)\n        matrices = [Matrix(2, 3),\n                    Matrix(3, 6),\n                    Matrix(6, 4),\n                    Matrix(4, 5)]\n        expected_cost = 124\n        self.assertEqual(matrix_mult_cost.find_min_cost(matrices), expected_cost)\n        print('Success: test_find_min_cost')\n\n\ndef main():\n    test = TestMatrixMultiplicationCost()\n    test.test_find_min_cost()\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "pairwise-swap",
   "solution": "class Bits(object):\n\n    def pairwise_swap(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num == 0 or num == 1:\n            return num\n        odd = (num & int('1010101010101010', base=2)) >> 1\n        even = (num & int('0101010101010101', base=2)) << 1\n        return odd | even",
   "source": {
+    "challenge": "pairwise_swap_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "bit_manipulation/pairwise_swap",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "pairwise_swap_solution.ipynb"
   },
   "starter": "class Bits(object):\n\n    def pairwise_swap(self, num):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestBits(unittest.TestCase):\n\n    def test_pairwise_swap(self):\n        bits = Bits()\n        self.assertEqual(bits.pairwise_swap(0), 0)\n        self.assertEqual(bits.pairwise_swap(1), 1)\n        num = int('0000100111110110', base=2)\n        expected = int('0000011011111001', base=2)\n        self.assertEqual(bits.pairwise_swap(num), expected)\n        self.assertRaises(TypeError, bits.pairwise_swap, None)\n        \n        print('Success: test_pairwise_swap')\n\n\ndef main():\n    test = TestBits()\n    test.test_pairwise_swap()\n\n\nif __name__ == '__main__':\n    main()\n",

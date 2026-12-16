@@ -10,9 +10,11 @@
   "slug": "rotation",
   "solution": "class Rotation(object):\n\n    def is_substring(self, s1, s2):\n        return s1 in s2\n\n    def is_rotation(self, s1, s2):\n        if s1 is None or s2 is None:\n            return False\n        if len(s1) != len(s2):\n            return False\n        return self.is_substring(s1, s2 + s2)",
   "source": {
+    "challenge": "rotation_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "arrays_strings/rotation",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "rotation_solution.ipynb"
   },
   "starter": "class Rotation(object):\n\n    def is_substring(self, s1, s2):\n        # TODO: Implement me\n        pass\n\n    def is_rotation(self, s1, s2):\n        # TODO: Implement me\n        # Call is_substring only once\n        pass",
   "test": "import unittest\n\n\nclass TestRotation(unittest.TestCase):\n\n    def test_rotation(self):\n        rotation = Rotation()\n        self.assertEqual(rotation.is_rotation('o', 'oo'), False)\n        self.assertEqual(rotation.is_rotation(None, 'foo'), False)\n        self.assertEqual(rotation.is_rotation('', 'foo'), False)\n        self.assertEqual(rotation.is_rotation('', ''), True)\n        self.assertEqual(rotation.is_rotation('foobarbaz', 'barbazfoo'), True)\n        print('Success: test_rotation')\n\n\ndef main():\n    test = TestRotation()\n    test.test_rotation()\n\n\nif __name__ == '__main__':\n    main()\n",

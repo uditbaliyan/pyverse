@@ -10,9 +10,11 @@
   "slug": "radix-sort",
   "solution": "class RadixSort(object):\n\n    def sort(self, array, base=10):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if not array:\n            return []\n        max_element = max(array)\n        max_digits = len(str(abs(max_element)))\n        curr_array = array\n        for digit in range(max_digits):\n            buckets = [[] for _ in range(base)]\n            for item in curr_array:\n                buckets[(item//(base**digit))%base].append(item)\n            curr_array = []\n            for bucket in buckets:\n                curr_array.extend(bucket)\n        return curr_array",
   "source": {
+    "challenge": "radix_sort_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "sorting_searching/radix_sort",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "radix_sort_solution.ipynb"
   },
   "starter": "class RadixSort(object):\n\n    def sort(self, array, base=10):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestRadixSort(unittest.TestCase):\n\n    def test_sort(self):\n        radix_sort = RadixSort()\n        self.assertRaises(TypeError, radix_sort.sort, None)\n        self.assertEqual(radix_sort.sort([]), [])\n        array = [128, 256, 164, 8, 2, 148, 212, 242, 244]\n        expected = [2, 8, 128, 148, 164, 212, 242, 244, 256]\n        self.assertEqual(radix_sort.sort(array), expected)\n        print('Success: test_sort')\n\n\ndef main():\n    test = TestRadixSort()\n    test.test_sort()\n\n\nif __name__ == '__main__':\n    main()\n",

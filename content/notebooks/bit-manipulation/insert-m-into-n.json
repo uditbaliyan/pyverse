@@ -10,9 +10,11 @@
   "slug": "insert-m-into-n",
   "solution": "class Bits(object):\n\n    def insert_m_into_n(self, m, n, i, j):\n        if None in (m, n, i, j):\n            raise TypeError('Argument cannot be None')\n        if i < 0 or j < 0:\n            raise ValueError('Index cannot be negative')\n        left_mask = -1 << (j + 1)\n        right_mask = (1 << i) - 1\n        n_mask = left_mask | right_mask\n        # Clear bits from j to i, inclusive\n        n_cleared = n & n_mask\n        # Shift m into place before inserting it into n\n        m_mask = m << i\n        return n_cleared | m_mask",
   "source": {
+    "challenge": "insert_m_into_n_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "bit_manipulation/insert_m_into_n",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "insert_m_into_n_solution.ipynb"
   },
   "starter": "class Bits(object):\n\n    def insert_m_into_n(self, m, n, i, j):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestBit(unittest.TestCase):\n\n    def test_insert_m_into_n(self):\n        n = int('0000010000111101', base=2)\n        m = int('0000000000010011', base=2)\n        expected = int('0000010001001101', base=2)\n        bits = Bits()\n        self.assertEqual(bits.insert_m_into_n(m, n, i=2, j=6), expected)\n        print('Success: test_insert_m_into_n')\n\n\ndef main():\n    test = TestBit()\n    test.test_insert_m_into_n()\n\n\nif __name__ == '__main__':\n    main()\n",

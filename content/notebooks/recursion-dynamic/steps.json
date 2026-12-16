@@ -10,9 +10,11 @@
   "slug": "steps",
   "solution": "class Steps(object):\n\n    def count_ways(self, num_steps):\n        if num_steps is None or num_steps < 0:\n            raise TypeError('num_steps cannot be None or negative')\n        cache = {}\n        return self._count_ways(num_steps, cache)\n\n    def _count_ways(self, num_steps, cache):\n        if num_steps < 0:\n            return 0\n        if num_steps == 0:\n            return 1\n        if num_steps in cache:\n            return cache[num_steps]\n        cache[num_steps] = (self._count_ways(num_steps-1, cache) +\n                            self._count_ways(num_steps-2, cache) +\n                            self._count_ways(num_steps-3, cache))\n        return cache[num_steps]",
   "source": {
+    "challenge": "steps_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/steps",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "steps_solution.ipynb"
   },
   "starter": "class Steps(object):\n\n    def count_ways(self, num_steps):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestSteps(unittest.TestCase):\n\n    def test_steps(self):\n        steps = Steps()\n        self.assertRaises(TypeError, steps.count_ways, None)\n        self.assertRaises(TypeError, steps.count_ways, -1)\n        self.assertEqual(steps.count_ways(0), 1)\n        self.assertEqual(steps.count_ways(1), 1)\n        self.assertEqual(steps.count_ways(2), 2)\n        self.assertEqual(steps.count_ways(3), 4)\n        self.assertEqual(steps.count_ways(4), 7)\n        self.assertEqual(steps.count_ways(10), 274)\n        print('Success: test_steps')\n\n\ndef main():\n    test = TestSteps()\n    test.test_steps()\n\n\nif __name__ == '__main__':\n    main()\n",

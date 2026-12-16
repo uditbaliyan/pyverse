@@ -10,9 +10,11 @@
   "slug": "invert-tree",
   "solution": "class InverseBst(Bst):\n\n    def invert_tree(self):\n        if self.root is None:\n            raise TypeError('root cannot be None')\n        return self._invert_tree(self.root)\n\n    def _invert_tree(self, root):\n        if root is None:\n            return\n        self._invert_tree(root.left)\n        self._invert_tree(root.right)\n        root.left, root.right = root.right, root.left\n        return root",
   "source": {
+    "challenge": "invert_tree_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/invert_tree",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "invert_tree_solution.ipynb"
   },
   "starter": "class InverseBst(Bst):\n\n    def invert_tree(self):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestInvertTree(unittest.TestCase):\n\n    def test_invert_tree(self):\n        root = Node(5)\n        bst = InverseBst(root)\n        node2 = bst.insert(2)\n        node3 = bst.insert(3)\n        node1 = bst.insert(1)\n        node7 = bst.insert(7)\n        node6 = bst.insert(6)\n        node9 = bst.insert(9)\n        result = bst.invert_tree()\n        self.assertEqual(result, root)\n        self.assertEqual(result.left, node7)\n        self.assertEqual(result.right, node2)\n        self.assertEqual(result.left.left, node9)\n        self.assertEqual(result.left.right, node6)\n        self.assertEqual(result.right.left, node3)\n        self.assertEqual(result.right.right, node1)\n        print('Success: test_invert_tree')\n\n\ndef main():\n    test = TestInvertTree()\n    test.test_invert_tree()\n\n\nif __name__ == '__main__':\n    main()\n",

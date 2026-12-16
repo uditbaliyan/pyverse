@@ -10,9 +10,11 @@
   "slug": "add-digits",
   "solution": "class Solution(object):\n\n    def add_digits(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num < 0:\n            raise ValueError('num cannot be negative')\n        digits = []\n        while num != 0:\n            digits.append(num % 10)\n            num //= 10\n        digits_sum = sum(digits)\n        if digits_sum >= 10:\n            return self.add_digits(digits_sum)\n        else:\n            return digits_sum\n\n    def add_digits_optimized(self, num):\n        if num is None:\n            raise TypeError('num cannot be None')\n        if num < 0:\n            raise ValueError('num cannot be negative')\n        if num == 0:\n            return 0\n        elif num % 9 == 0:\n            return 9\n        else:\n            return num % 9",
   "source": {
+    "challenge": "add_digits_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "math_probability/add_digits",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "add_digits_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def add_digits(self, val):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestAddDigits(unittest.TestCase):\n\n    def test_add_digits(self, func):\n        self.assertRaises(TypeError, func, None)\n        self.assertRaises(ValueError, func, -1)\n        self.assertEqual(func(0), 0)\n        self.assertEqual(func(9), 9)\n        self.assertEqual(func(138), 3)\n        self.assertEqual(func(65536), 7) \n        print('Success: test_add_digits')\n\n\ndef main():\n    test = TestAddDigits()\n    solution = Solution()\n    test.test_add_digits(solution.add_digits)\n    try:\n        test.test_add_digits(solution.add_digits_optimized)\n    except NameError:\n        # Alternate solutions are only defined\n        # in the solutions file\n        pass\n\n\nif __name__ == '__main__':\n    main()\n",

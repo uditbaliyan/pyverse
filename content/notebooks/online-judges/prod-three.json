@@ -10,9 +10,11 @@
   "slug": "prod-three",
   "solution": "class Solution(object):\n\n    def max_prod_three_nlogn(self, array):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if len(array) < 3:\n            raise ValueError('array must have 3 or more ints')\n        array.sort()\n        product = 1\n        for item in array[-3:]:\n            product *= item\n        return product\n\n    def max_prod_three(self, array):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if len(array) < 3:\n            raise ValueError('array must have 3 or more ints')\n        curr_max_prod_three = array[0] * array[1] * array[2]\n        max_prod_two = array[0] * array[1]\n        min_prod_two = array[0] * array[1]\n        max_num = max(array[0], array[1])\n        min_num = min(array[0], array[1])\n        for i in range(2, len(array)):\n            curr_max_prod_three = max(curr_max_prod_three,\n                                      max_prod_two * array[i],\n                                      min_prod_two * array[i])\n            max_prod_two = max(max_prod_two,\n                               max_num * array[i],\n                               min_num * array[i])\n            min_prod_two = min(min_prod_two,\n                               max_num * array[i],\n                               min_num * array[i])\n            max_num = max(max_num, array[i])\n            min_num = min(min_num, array[i])\n        return curr_max_prod_three",
   "source": {
+    "challenge": "prod_three_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/prod_three",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "prod_three_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def max_prod_three(self, array):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestProdThree(unittest.TestCase):\n\n    def test_prod_three(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.max_prod_three, None)\n        self.assertRaises(ValueError, solution.max_prod_three, [1, 2])\n        self.assertEqual(solution.max_prod_three([5, -2, 3]), -30)\n        self.assertEqual(solution.max_prod_three([5, -2, 3, 1, -1, 4]), 60)\n        print('Success: test_prod_three')\n\n\ndef main():\n    test = TestProdThree()\n    test.test_prod_three()\n\n\nif __name__ == '__main__':\n    main()\n",

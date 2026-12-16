@@ -10,9 +10,11 @@
   "slug": "merge-ranges",
   "solution": "class Solution(object):\n\n    def merge_ranges(self, array):\n        if array is None:\n            raise TypeError('array cannot be None')\n        if not array:\n            return array\n        sorted_array = sorted(array)\n        merged_array = [sorted_array[0]]\n        for index, item in enumerate(sorted_array):\n            if index == 0:\n                continue\n            start_prev, end_prev = merged_array[-1]\n            start_curr, end_curr = item\n            if end_prev < start_curr:\n                # No overlap, add the entry\n                merged_array.append(item)\n            else:\n                # Overlap, update the previous entry's end value\n                merged_array[-1] = (start_prev, max(end_prev, end_curr))\n        return merged_array",
   "source": {
+    "challenge": "merge_ranges_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/merge_ranges",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "merge_ranges_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def merge_ranges(self, array):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestMergeRanges(unittest.TestCase):\n\n    def test_merge_ranges(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.merge_ranges, None)\n        self.assertEqual(solution.merge_ranges([]), [])\n        array = [(2, 3), (7, 9)]\n        expected = [(2, 3), (7, 9)]\n        self.assertEqual(solution.merge_ranges(array), expected)\n        array = [(3, 5), (2, 3), (7, 9), (8, 10)]\n        expected = [(2, 5), (7, 10)]\n        self.assertEqual(solution.merge_ranges(array), expected)\n        array = [(2, 3), (3, 5), (7, 9), (8, 10), (1, 11)]\n        expected = [(1, 11)]\n        self.assertEqual(solution.merge_ranges(array), expected)\n        print('Success: test_merge_ranges')\n\n\ndef main():\n    test = TestMergeRanges()\n    test.test_merge_ranges()\n\n\nif __name__ == '__main__':\n    main()\n",

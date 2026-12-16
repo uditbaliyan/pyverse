@@ -54,7 +54,7 @@ def vendored_assets_present(app_configs, **kwargs):
 
 @register()
 def jupyterlite_present(app_configs, **kwargs):
-    """/practice/sheets/ frames a JupyterLite build that is not committed either."""
+    """/notebooks/lab/ frames a JupyterLite build that is not committed either."""
     if not JUPYTERLITE_SCRIPT.is_file():
         return []
     missing = [
@@ -64,7 +64,7 @@ def jupyterlite_present(app_configs, **kwargs):
         return []
     return [
         CheckWarning(
-            "The JupyterLite build is missing, so /practice/sheets/ will show an "
+            "The JupyterLite build is missing, so /notebooks/lab/ will show an "
             "empty frame (e.g. " + missing[0].name + ").",
             hint="Run: uv run python utility/build_jupyterlite.py (needs network once)",
             id="pyverse.W002",

@@ -10,9 +10,11 @@
   "slug": "coin-change-min",
   "solution": "import sys\n\n\nclass CoinChanger(object):\n\n    def make_change(self, coins, total):\n        if coins is None or total is None:\n            raise TypeError('coins or total cannot be None')\n        if not coins or total == 0:\n            return 0\n        cache = {}\n        return self._make_change(coins, total, cache)\n\n    def _make_change(self, coins, total, cache):\n        if total == 0:\n            return 0\n        if total in cache:\n            return cache[total]\n        min_ways = sys.maxsize\n        for coin in coins:\n            if total - coin < 0:\n                continue\n            ways = self._make_change(coins, total - coin, cache)\n            if ways < min_ways:\n                min_ways = ways\n        cache[total] = min_ways + 1\n        return cache[total]",
   "source": {
+    "challenge": "coin_change_min_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/coin_change_min",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "coin_change_min_solution.ipynb"
   },
   "starter": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestCoinChange(unittest.TestCase):\n\n    def test_coin_change(self):\n        coin_changer = CoinChanger()\n        self.assertRaises(TypeError, coin_changer.make_change, None, None)\n        self.assertEqual(coin_changer.make_change([], 0), 0)\n        self.assertEqual(coin_changer.make_change([1, 2, 3], 5), 2)\n        self.assertEqual(coin_changer.make_change([3, 2, 1], 5), 2)\n        self.assertEqual(coin_changer.make_change([3, 2, 1], 8), 3)\n        print('Success: test_coin_change')\n\n\ndef main():\n    test = TestCoinChange()\n    test.test_coin_change()\n\n\nif __name__ == '__main__':\n    main()\n",

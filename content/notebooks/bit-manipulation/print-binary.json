@@ -10,9 +10,11 @@
   "slug": "print-binary",
   "solution": "from __future__ import division\n\n\nclass Bits(object):\n\n    MAX_BITS = 32\n\n    def print_binary(self, num):\n        if num is None or num >= 1 or num <= 0:\n            return 'ERROR'\n        result = ['0', '.']\n        fraction = 0.5\n        while num:\n            if num >= fraction:\n                result.append('1')\n                num -= fraction\n            else:\n                result.append('0')\n            if len(result) > self.MAX_BITS:\n                return 'ERROR'\n            fraction /= 2\n        return ''.join(result)",
   "source": {
+    "challenge": "print_binary_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "bit_manipulation/print_binary",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "print_binary_solution.ipynb"
   },
   "starter": "class Bits(object):\n\n    def print_binary(self, num):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestBits(unittest.TestCase):\n\n    def test_print_binary(self):\n        bit = Bits()\n        self.assertEqual(bit.print_binary(None), 'ERROR')\n        self.assertEqual(bit.print_binary(0), 'ERROR')\n        self.assertEqual(bit.print_binary(1), 'ERROR')\n        num = 0.625\n        expected = '0.101'\n        self.assertEqual(bit.print_binary(num), expected)\n        num = 0.987654321\n        self.assertEqual(bit.print_binary(num), 'ERROR')\n        print('Success: test_print_binary')\n\n\ndef main():\n    test = TestBits()\n    test.test_print_binary()\n\n\nif __name__ == '__main__':\n    main()\n",

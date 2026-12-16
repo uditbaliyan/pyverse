@@ -10,9 +10,11 @@
   "slug": "str-diff",
   "solution": "class Solution(object):\n\n    def find_diff(self, s, t):\n        if s is None or t is None:\n            raise TypeError('s or t cannot be None')\n        seen = {}\n        for char in s:\n            if char in seen:\n                seen[char] += 1\n            else:\n                seen[char] = 1\n        for char in t:\n            try:\n                seen[char] -= 1\n            except KeyError:\n                return char\n            if seen[char] < 0:\n                return char\n        return None",
   "source": {
+    "challenge": "str_diff_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/str_diff",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "str_diff_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def find_diff(self, s, t):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestFindDiff(unittest.TestCase):\n\n    def test_find_diff(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.find_diff, None)\n        self.assertEqual(solution.find_diff('aaabbcdd', 'abdbacade'), 'e')\n        print('Success: test_find_diff')\n\n\ndef main():\n    test = TestFindDiff()\n    test.test_find_diff()\n\n\nif __name__ == '__main__':\n    main()\n",

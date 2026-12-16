@@ -131,7 +131,7 @@ jobs:
           key: jupyterlite-${{ hashFiles('utility/build_jupyterlite.py') }}
 
       - name: Build the sheets (JupyterLite)
-        # /practice/sheets/ frames static/jupyterlite/, which is gitignored build
+        # /notebooks/lab/ frames static/jupyterlite/, which is gitignored build
         # output; without it the export crawler fails on the missing file.
         run: uv run python utility/build_jupyterlite.py
 

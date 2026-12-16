@@ -10,9 +10,11 @@
   "slug": "power-two",
   "solution": "class Solution(object):\n\n    def is_power_of_two(self, n):\n        if n is None:\n            raise TypeError('n cannot be None')\n        if n <= 0:\n            return False\n        return (n & (n - 1)) == 0",
   "source": {
+    "challenge": "power_two_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "math_probability/power_two",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "power_two_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def is_power_of_two(self, val):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_is_power_of_two(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.is_power_of_two, None)\n        self.assertEqual(solution.is_power_of_two(0), False)\n        self.assertEqual(solution.is_power_of_two(1), True)\n        self.assertEqual(solution.is_power_of_two(2), True)\n        self.assertEqual(solution.is_power_of_two(15), False)\n        self.assertEqual(solution.is_power_of_two(16), True)\n        print('Success: test_is_power_of_two')\n\n\ndef main():\n    test = TestSolution()\n    test.test_is_power_of_two()\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "fibonacci",
   "solution": "class Math(object):\n\n    def fib_iterative(self, n):\n        a = 0\n        b = 1\n        for _ in range(n):\n            a, b = b, a + b\n        return a\n\n    def fib_recursive(self, n):\n        if n == 0 or n == 1:\n            return n\n        else:\n            return self.fib_recursive(n-1) + self.fib_recursive(n-2)\n\n    def fib_dynamic(self, n):\n        cache = {}\n        return self._fib_dynamic(n, cache)\n\n    def _fib_dynamic(self, n, cache):\n        if n == 0 or n == 1:\n            return n\n        if n in cache:\n            return cache[n]\n        cache[n] = self._fib_dynamic(n-1, cache) + self._fib_dynamic(n-2, cache)\n        return cache[n]",
   "source": {
+    "challenge": "fibonacci_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/fibonacci",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "fibonacci_solution.ipynb"
   },
   "starter": "class Math(object):\n\n    def fib_iterative(self, n):\n        # TODO: Implement me\n        pass\n\n    def fib_recursive(self, n):\n        # TODO: Implement me\n        pass\n\n    def fib_dynamic(self, n):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestFib(unittest.TestCase):\n\n    def test_fib(self, func):\n        result = []\n        expected = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n        for i in range(len(expected)):\n            result.append(func(i))\n        self.assertEqual(result, expected)\n        print('Success: test_fib')\n\n\ndef main():\n    test = TestFib()\n    math = Math()\n    test.test_fib(math.fib_recursive)\n    test.test_fib(math.fib_dynamic)\n    test.test_fib(math.fib_iterative)\n\n\nif __name__ == '__main__':\n    main()\n",

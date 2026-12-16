@@ -10,9 +10,11 @@
   "slug": "compress",
   "solution": "class CompressString(object):\n\n    def compress(self, string):\n        if string is None or not string:\n            return string\n        result = ''\n        prev_char = string[0]\n        count = 0\n        for char in string:\n            if char == prev_char:\n                count += 1\n            else:\n                result += self._calc_partial_result(prev_char, count)\n                prev_char = char\n                count = 1\n        result += self._calc_partial_result(prev_char, count)\n        return result if len(result) < len(string) else string\n\n    def _calc_partial_result(self, prev_char, count):\n        return prev_char + (str(count) if count > 1 else '')",
   "source": {
+    "challenge": "compress_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "arrays_strings/compress",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "compress_solution.ipynb"
   },
   "starter": "class CompressString(object):\n\n    def compress(self, string):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestCompress(unittest.TestCase):\n\n    def test_compress(self, func):\n        self.assertEqual(func(None), None)\n        self.assertEqual(func(''), '')\n        self.assertEqual(func('AABBCC'), 'AABBCC')\n        self.assertEqual(func('AAABCCDDDDE'), 'A3BC2D4E')\n        self.assertEqual(func('BAAACCDDDD'), 'BA3C2D4')\n        self.assertEqual(func('AAABAACCDDDD'), 'A3BA2C2D4')\n        print('Success: test_compress')\n\n\ndef main():\n    test = TestCompress()\n    compress_string = CompressString()\n    test.test_compress(compress_string.compress)\n\n\nif __name__ == '__main__':\n    main()\n",

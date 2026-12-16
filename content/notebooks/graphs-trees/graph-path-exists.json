@@ -10,9 +10,11 @@
   "slug": "graph-path-exists",
   "solution": "from collections import deque\n\n\nclass GraphPathExists(Graph):\n\n    def path_exists(self, start, end):\n        if start is None or end is None:\n            return False\n        if start is end:\n            return True\n        queue = deque()\n        queue.append(start)\n        start.visit_state = State.visited\n        while queue:\n            node = queue.popleft()\n            if node is end:\n                return True\n            for adj_node in node.adj_nodes.values():\n                if adj_node.visit_state == State.unvisited:\n                    queue.append(adj_node)\n                    adj_node.visit_state = State.visited\n        return False",
   "source": {
+    "challenge": "path_exists_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/graph_path_exists",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "path_exists_solution.ipynb"
   },
   "starter": "class GraphPathExists(Graph):\n\n    def path_exists(self, start, end):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestPathExists(unittest.TestCase):\n\n    def test_path_exists(self):\n        nodes = []\n        graph = GraphPathExists()\n        for id in range(0, 6):\n            nodes.append(graph.add_node(id))\n        graph.add_edge(0, 1, 5)\n        graph.add_edge(0, 4, 3)\n        graph.add_edge(0, 5, 2)\n        graph.add_edge(1, 3, 5)\n        graph.add_edge(1, 4, 4)\n        graph.add_edge(2, 1, 6)\n        graph.add_edge(3, 2, 7)\n        graph.add_edge(3, 4, 8)\n\n        self.assertEqual(graph.path_exists(nodes[0], nodes[2]), True)\n        self.assertEqual(graph.path_exists(nodes[0], nodes[0]), True)\n        self.assertEqual(graph.path_exists(nodes[4], nodes[5]), False)\n\n        print('Success: test_path_exists')\n\n\ndef main():\n    test = TestPathExists()\n    test.test_path_exists()\n\n\nif __name__ == '__main__':\n    main()\n",

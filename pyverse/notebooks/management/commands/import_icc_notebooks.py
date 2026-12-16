@@ -134,8 +134,10 @@ def _repair_starter(text: str) -> str:
 
 
 def convert(folder: Path, chapter: str, order: int) -> dict:  # noqa: C901
-    challenge = _cells(next(folder.glob("*challenge.ipynb")))
-    solution = _cells(next(folder.glob("*solution.ipynb")))
+    challenge_file = next(folder.glob("*challenge.ipynb"))
+    solution_file = next(folder.glob("*solution.ipynb"))
+    challenge = _cells(challenge_file)
+    solution = _cells(solution_file)
     name = folder.name
     title = next(
         re.search(r"## Problem:\s*(.+)", _src(c)).group(1).strip()
@@ -181,7 +183,15 @@ def convert(folder: Path, chapter: str, order: int) -> dict:  # noqa: C901
         "starter": _repair_starter("\n\n".join(_definitions(challenge))),
         "test": test_file.read_text(encoding="utf-8"),
         "solution": "\n\n".join(_definitions(solution)),
-        "source": {"repo": REPO, "path": f"{chapter}/{name}", "license": "Apache-2.0"},
+        "source": {
+            "repo": REPO,
+            "path": f"{chapter}/{name}",
+            "license": "Apache-2.0",
+            # The real notebook files (not always `<folder>_challenge.ipynb`): the
+            # JupyterLite deep links on the challenge page use them.
+            "challenge": challenge_file.name,
+            "solution": solution_file.name,
+        },
     }
 
 

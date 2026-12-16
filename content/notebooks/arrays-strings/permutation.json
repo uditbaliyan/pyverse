@@ -10,9 +10,11 @@
   "slug": "permutation",
   "solution": "class Permutations(object):\n\n    def is_permutation(self, str1, str2):\n        if str1 is None or str2 is None:\n            return False\n        return sorted(str1) == sorted(str2)\n\nfrom collections import defaultdict\n\n\nclass PermutationsAlt(object):\n\n    def is_permutation(self, str1, str2):\n        if str1 is None or str2 is None:\n            return False\n        if len(str1) != len(str2):\n            return False\n        unique_counts1 = defaultdict(int)\n        unique_counts2 = defaultdict(int)\n        for char in str1:\n            unique_counts1[char] += 1\n        for char in str2:\n            unique_counts2[char] += 1\n        return unique_counts1 == unique_counts2",
   "source": {
+    "challenge": "permutation_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "arrays_strings/permutation",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "permutation_solution.ipynb"
   },
   "starter": "class Permutations(object):\n\n    def is_permutation(self, str1, str2):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestPermutation(unittest.TestCase):\n\n    def test_permutation(self, func):\n        self.assertEqual(func(None, 'foo'), False)\n        self.assertEqual(func('', 'foo'), False)\n        self.assertEqual(func('Nib', 'bin'), False)\n        self.assertEqual(func('act', 'cat'), True)\n        self.assertEqual(func('a ct', 'ca t'), True)\n        self.assertEqual(func('dog', 'doggo'), False)\n        print('Success: test_permutation')\n\n\ndef main():\n    test = TestPermutation()\n    permutations = Permutations()\n    test.test_permutation(permutations.is_permutation)\n    try:\n        permutations_alt = PermutationsAlt()\n        test.test_permutation(permutations_alt.is_permutation)\n    except NameError:\n        # Alternate solutions are only defined\n        # in the solutions file\n        pass\n\n\nif __name__ == '__main__':\n    main()\n",

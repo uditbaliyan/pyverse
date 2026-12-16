@@ -10,9 +10,11 @@
   "slug": "knapsack-unbounded",
   "solution": "class Item(object):\n\n    def __init__(self, label, value, weight):\n        self.label = label\n        self.value = value\n        self.weight = weight\n\n    def __repr__(self):\n        return self.label + ' v:' + str(self.value) + ' w:' + str(self.weight)\n\nclass Knapsack(object):\n\n    def fill_knapsack(self, items, total_weight):\n        if items is None or total_weight is None:\n            raise TypeError('items or total_weight cannot be None')\n        if not items or total_weight == 0:\n            return 0\n        num_rows = len(items)\n        num_cols = total_weight + 1\n        T = [0] * (num_cols)\n        for i in range(num_rows):\n            for j in range(num_cols):\n                if j >= items[i].weight:\n                    T[j] = max(items[i].value + T[j - items[i].weight],\n                               T[j])\n        return T[-1]",
   "source": {
+    "challenge": "knapsack_unbounded_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/knapsack_unbounded",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "knapsack_unbounded_solution.ipynb"
   },
   "starter": "class Item(object):\n\n    def __init__(self, label, value, weight):\n        self.label = label\n        self.value = value\n        self.weight = weight\n\n    def __repr__(self):\n        return self.label + ' v:' + str(self.value) + ' w:' + str(self.weight)\n\nclass Knapsack(object):\n\n    def fill_knapsack(self, input_items, total_weight):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestKnapsack(unittest.TestCase):\n\n    def test_knapsack(self):\n        knapsack = Knapsack()\n        self.assertRaises(TypeError, knapsack.fill_knapsack, None, None)\n        self.assertEqual(knapsack.fill_knapsack(0, 0), 0)\n        items = []\n        items.append(Item(label='a', value=1, weight=1))\n        items.append(Item(label='b', value=3, weight=2))\n        items.append(Item(label='c', value=7, weight=4))\n        total_weight = 8\n        expected_value = 14\n        results = knapsack.fill_knapsack(items, total_weight)\n        total_weight = 7\n        expected_value = 11\n        results = knapsack.fill_knapsack(items, total_weight)\n        self.assertEqual(results, expected_value)\n        print('Success: test_knapsack')\n\ndef main():\n    test = TestKnapsack()\n    test.test_knapsack()\n\n\nif __name__ == '__main__':\n    main()\n",

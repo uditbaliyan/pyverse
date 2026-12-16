@@ -10,9 +10,11 @@
   "slug": "tree-height",
   "solution": "class BstHeight(Bst):\n\n    def height(self, node):\n        if node is None:\n            return 0\n        return 1 + max(self.height(node.left),\n                       self.height(node.right))",
   "source": {
+    "challenge": "height_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/tree_height",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "height_solution.ipynb"
   },
   "starter": "class BstHeight(Bst):\n\n    def height(self, node):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestHeight(unittest.TestCase):\n\n    def test_height(self):\n        bst = BstHeight(Node(5))\n        self.assertEqual(bst.height(bst.root), 1)\n        bst.insert(2)\n        bst.insert(8)\n        bst.insert(1)\n        bst.insert(3)\n        self.assertEqual(bst.height(bst.root), 3)\n\n        print('Success: test_height')\n\n\ndef main():\n    test = TestHeight()\n    test.test_height()\n\n\nif __name__ == '__main__':\n    main()\n",

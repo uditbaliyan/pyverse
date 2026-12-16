@@ -10,9 +10,11 @@
   "slug": "search-sorted-matrix",
   "solution": "class SortedMatrix(object):\n\n    def find_val(self, matrix, val):\n        if matrix is None or val is None:\n            raise TypeError('matrix and val cannot be None')\n        row = 0\n        col = len(matrix[0]) - 1\n        while row < len(matrix) and col >= 0:\n            if matrix[row][col] == val:\n                return (row, col)\n            elif matrix[row][col] > val:\n                col -= 1\n            else:\n                row += 1\n        return None",
   "source": {
+    "challenge": "search_sorted_matrix_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "sorting_searching/search_sorted_matrix",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "search_sorted_matrix_solution.ipynb"
   },
   "starter": "class SortedMatrix(object):\n\n    def find_val(self, matrix, val):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestSortedMatrix(unittest.TestCase):\n\n    def test_find_val(self):\n        matrix = [[20, 40, 63, 80],\n                  [30, 50, 80, 90],\n                  [40, 60, 110, 110],\n                  [50, 65, 105, 150]]\n        sorted_matrix = SortedMatrix()\n        self.assertRaises(TypeError, sorted_matrix.find_val, None, None)\n        self.assertEqual(sorted_matrix.find_val(matrix, 1000), None)\n        self.assertEqual(sorted_matrix.find_val(matrix, 60), (2, 1))\n        print('Success: test_find_val')\n\n\ndef main():\n    test = TestSortedMatrix()\n    test.test_find_val()\n\n\nif __name__ == '__main__':\n    main()\n",

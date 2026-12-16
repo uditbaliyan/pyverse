@@ -10,9 +10,11 @@
   "slug": "generate-primes",
   "solution": "import math\n\n\nclass PrimeGenerator(object):\n\n    def generate_primes(self, max_num):\n        if max_num is None:\n            raise TypeError('max_num cannot be None')\n        array = [True] * max_num\n        array[0] = False\n        array[1] = False\n        prime = 2\n        while prime <= math.sqrt(max_num):\n            self._cross_off(array, prime)\n            prime = self._next_prime(array, prime)\n        return array\n\n    def _cross_off(self, array, prime):\n        for index in range(prime*prime, len(array), prime):\n            # Start with prime*prime because if we have a k*prime\n            # where k < prime, this value would have already been\n            # previously crossed off\n            array[index] = False\n\n    def _next_prime(self, array, prime):\n        next = prime + 1\n        while next < len(array) and not array[next]:\n            next += 1\n        return next",
   "source": {
+    "challenge": "check_prime_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "math_probability/generate_primes",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "check_prime_solution.ipynb"
   },
   "starter": "class PrimeGenerator(object):\n\n    def generate_primes(self, max_num):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestMath(unittest.TestCase):\n\n    def test_generate_primes(self):\n        prime_generator = PrimeGenerator()\n        self.assertRaises(TypeError, prime_generator.generate_primes, None)\n        self.assertRaises(TypeError, prime_generator.generate_primes, 98.6)\n        self.assertEqual(prime_generator.generate_primes(20), [False, False, True, \n                                                           True, False, True, \n                                                           False, True, False, \n                                                           False, False, True, \n                                                           False, True, False, \n                                                           False, False, True, \n                                                           False, True])\n        print('Success: generate_primes')\n\n\ndef main():\n    test = TestMath()\n    test.test_generate_primes()\n\n\nif __name__ == '__main__':\n    main()\n",

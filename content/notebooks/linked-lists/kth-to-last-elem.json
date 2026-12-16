@@ -10,9 +10,11 @@
   "slug": "kth-to-last-elem",
   "solution": "class MyLinkedList(LinkedList):\n\n    def kth_to_last_elem(self, k):\n        if self.head is None:\n            return None\n        fast = self.head\n        slow = self.head\n\n        # Give fast a headstart, incrementing it\n        # once for k = 1, twice for k = 2, etc\n        for _ in range(k):\n            fast = fast.next\n            # If k >= num elements, return None\n            if fast is None:\n                return None\n\n        # Increment both pointers until fast reaches the end\n        while fast.next is not None:\n            fast = fast.next\n            slow = slow.next\n        return slow.data",
   "source": {
+    "challenge": "kth_to_last_elem_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "linked_lists/kth_to_last_elem",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "kth_to_last_elem_solution.ipynb"
   },
   "starter": "class MyLinkedList(LinkedList):\n\n    def kth_to_last_elem(self, k):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass Test(unittest.TestCase):\n\n    def test_kth_to_last_elem(self):\n        print('Test: Empty list')\n        linked_list = MyLinkedList(None)\n        self.assertEqual(linked_list.kth_to_last_elem(0), None)\n\n        print('Test: k >= len(list)')\n        self.assertEqual(linked_list.kth_to_last_elem(100), None)\n\n        print('Test: One element, k = 0')\n        head = Node(2)\n        linked_list = MyLinkedList(head)\n        self.assertEqual(linked_list.kth_to_last_elem(0), 2)\n\n        print('Test: General case')\n        linked_list.insert_to_front(1)\n        linked_list.insert_to_front(3)\n        linked_list.insert_to_front(5)\n        linked_list.insert_to_front(7)\n        self.assertEqual(linked_list.kth_to_last_elem(2), 3)\n\n        print('Success: test_kth_to_last_elem')\n\n\ndef main():\n    test = Test()\n    test.test_kth_to_last_elem()\n\n\nif __name__ == '__main__':\n    main()\n",

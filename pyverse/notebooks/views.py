@@ -18,25 +18,33 @@ LAB = "jupyterlite/lab/index.html"
 START_HERE = "Start here.ipynb"
 
 
-def sheets(request):
-    """`/practice/sheets/`: a real JupyterLab in the browser holding the sheets."""
-    full = [("Home", "/"), ("Practice", "/practice/"), ("Sheets", "/practice/sheets/")]
+def lab_url(path: str | None = None) -> str:
+    """The JupyterLite app, optionally opened on one file (``chapter/dir/x.ipynb``)."""
+    return f"{static(LAB)}?path={quote(path or START_HERE)}"
+
+
+def lab(request):
+    """`/notebooks/lab/`: the challenges as real notebooks in JupyterLab."""
+    full = [
+        ("Home", "/"),
+        ("Notebook Challenges", data.BASE),
+        ("Jupyter", f"{data.BASE}lab/"),
+    ]
     ctx = {
-        "lab_url": f"{static(LAB)}?path={quote(START_HERE)}",
-        "seo_title": "Sheets: practice notebooks in a real Jupyter, in your browser",
+        "lab_url": lab_url(),
+        "seo_title": "Notebook challenges in a real Jupyter, in your browser",
         "seo_description": (
-            "110 classic coding challenges as real Jupyter notebooks, with unit "
-            "tests and reference solutions. Python runs in your browser; nothing "
-            "to install."
+            "The notebook challenges as real Jupyter notebooks, with unit tests and "
+            "reference solutions. Python runs in your browser; nothing to install."
         ),
         "trail": full[:-1],
-        "current": "Sheets",
+        "current": "Jupyter",
         "breadcrumb_ld": _breadcrumbs(request, full),
         # The frame is always rendered (the export crawler then fails loudly on a
         # missing build); in development a visible hint beats a blank rectangle.
         "build_hint": settings.DEBUG and finders.find(LAB) is None,
     }
-    return render(request, "notebooks/sheets.html", ctx)
+    return render(request, "notebooks/lab.html", ctx)
 
 
 def index(request):
@@ -53,6 +61,8 @@ def index(request):
         "trail": full[:-1],
         "current": "Notebook Challenges",
         "breadcrumb_ld": _breadcrumbs(request, full),
+        "lab_page": f"{data.BASE}lab/",
+        "lab_full": lab_url(),
     }
     return render(request, "notebooks/index.html", ctx)
 
@@ -82,6 +92,11 @@ def challenge(request, chapter, slug):
             "test": item.test,
             "solution": item.solution,
         },
+        # The same challenge as real notebook files in JupyterLite (new tab).
+        "jupyter_challenge": lab_url(
+            f"{item.source['path']}/{item.source['challenge']}",
+        ),
+        "jupyter_solution": lab_url(f"{item.source['path']}/{item.source['solution']}"),
         "seo_title": f"{item.name}: {item.chapter_title} notebook challenge",
         "seo_description": item.title,
         "trail": full[:-1],

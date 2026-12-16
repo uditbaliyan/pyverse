@@ -10,9 +10,11 @@
   "slug": "bst-validate",
   "solution": "import sys\n\n\nclass BstValidate(Bst):\n\n    def validate(self):\n        if self.root is None:\n            raise TypeError('No root node')\n        return self._validate(self.root)\n\n    def _validate(self, node, minimum=-sys.maxsize, maximum=sys.maxsize):\n        if node is None:\n            return True\n        if node.data <= minimum or node.data > maximum:\n            return False\n        if not self._validate(node.left, minimum, node.data):\n            return False\n        if not self._validate(node.right, node.data, maximum):\n            return False\n        return True",
   "source": {
+    "challenge": "bst_validate_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/bst_validate",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "bst_validate_solution.ipynb"
   },
   "starter": "class BstValidate(Bst):\n\n    def validate(self):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestBstValidate(unittest.TestCase):\n\n    def test_bst_validate_empty(self):\n        bst = BstValidate(None)\n        bst.validate()\n\n    def test_bst_validate(self):\n        bst = BstValidate(Node(5))\n        bst.insert(8)\n        bst.insert(5)\n        bst.insert(6)\n        bst.insert(4)\n        bst.insert(7)\n        self.assertEqual(bst.validate(), True)\n\n        bst = BstValidate(Node(5))\n        left = Node(5)\n        right = Node(8)\n        invalid = Node(20)\n        bst.root.left = left\n        bst.root.right = right\n        bst.root.left.right = invalid\n        self.assertEqual(bst.validate(), False)\n\n        print('Success: test_bst_validate')\n\n\ndef main():\n    test = TestBstValidate()\n    test.assertRaises(TypeError, test.test_bst_validate_empty)\n    test.test_bst_validate()\n\n\nif __name__ == '__main__':\n    main()\n",

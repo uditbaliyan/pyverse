@@ -20,21 +20,33 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 
 ## Session log
 
-### 2026-12-15 — Sheets as a real JupyterLite (`/practice/sheets/`)
+### 2026-12-15 — Sheets page + the notebooks in a real Jupyter
 
-- **What:** `/practice/sheets/` (was the Wagtail `SheetsIndexPage`) now frames a real
-  JupyterLab running on Pyodide, with the upstream interactive-coding-challenges
-  notebooks (110 challenge + solution pairs, verbatim) in its file browser and a
-  generated `Start here.ipynb` index. The TOML problem sheets stay at `/problems/list/<slug>/` (listed on `/problems/`).
+Two separate things (they were first built as one by mistake):
+
+- **Sheets** is its own navbar item (`/sheets/`, after Practice). It lists every curated
+  sheet with its questions in order: the famous lists (Blind 75, NeetCode 150, Grind 75,
+  Striver SDE + A2Z, Love Babbar 450) first, then the beginner sheets. Each sheet keeps
+  its own page at `/problems/list/<slug>/`; those pages light up Sheets, not Practice
+  (`_SECTION_PREFIXES`). The sheet files are `pyverse/catalog/sheets/*.toml`.
+- **Notebooks in Jupyter** is part of Practice → Notebooks: `/notebooks/lab/` frames a
+  real JupyterLab (JupyterLite + Pyodide) with the upstream notebooks (110 challenge +
+  solution pairs, verbatim) and a generated `Start here.ipynb`; `/notebooks/` offers it,
+  and every challenge page has "Open in Jupyter" links that open that challenge's real
+  `.ipynb`. The importer records the real filenames (`source.challenge`/`source.solution`;
+  19 of 110 are not `<folder>_challenge.ipynb`). The HTML challenge pages stay.
 - **How:** `utility/build_jupyterlite.py` (pinned, gitignored output in
-  `static/jupyterlite/`, same pattern as `vendor_assets.py`); Pyodide 0.27.7 trimmed
-  from 388 MB to ~20 MB; `comm` wheel bundled so the kernel never calls PyPI;
-  `PyverseStaticStorage` leaves `jupyterlite/` unhashed in production; system check
-  `pyverse.W002` and a crawl hint when the build is missing.
+  `static/jupyterlite/`, same pattern as `vendor_assets.py`; `make jupyterlite`);
+  Pyodide 0.27.7 trimmed from 388 MB to ~20 MB; `comm` wheel bundled so the kernel never
+  calls PyPI; `PyverseStaticStorage` leaves `jupyterlite/` unhashed in production; system
+  check `pyverse.W002` and a crawl hint when the build is missing; CI builds it and now
+  runs `load_content_files` like `CONTENT_STEPS` (sheets name published problems).
 - **Gotchas:** doit keeps task state in `jupyterlite/.jupyterlite.doit.db` (the script
   deletes it, or a rebuilt output silently misses the config merge); `%run ../x.py`
-  needs the kernel's drive mount, which needs the service worker (https/localhost).
-  A few upstream notebooks hotlink Wikimedia images; offline they show alt text.
+  needs the kernel's drive mount, which needs the service worker (https/localhost); a
+  sheet naming an unpublished problem raises `SheetError` on every problem page (the DB
+  must have all content: `make fresh-db`); the committed sheets are redirected away from
+  the tests by an autouse fixture. A few upstream notebooks hotlink Wikimedia images.
 
 ### 2026-12-12 — Notebook challenges (`/notebooks/`)
 

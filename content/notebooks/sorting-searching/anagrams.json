@@ -10,9 +10,11 @@
   "slug": "anagrams",
   "solution": "from collections import OrderedDict\n\n\nclass Anagram(object):\n\n    def group_anagrams(self, items):\n        if items is None:\n            raise TypeError('items cannot be None')\n        if not items:\n            return items\n        anagram_map = OrderedDict()\n        for item in items:\n            # Use a tuple, which is hashable and\n            # serves as the key in anagram_map\n            sorted_chars = tuple(sorted(item))\n            if sorted_chars in anagram_map:\n                anagram_map[sorted_chars].append(item)\n            else:\n                anagram_map[sorted_chars] = [item]\n        result = []\n        for value in anagram_map.values():\n            result.extend(value)\n        return result",
   "source": {
+    "challenge": "anagrams_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "sorting_searching/anagrams",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "anagrams_solution.ipynb"
   },
   "starter": "from collections import OrderedDict\n\n\nclass Anagram(object):\n\n    def group_anagrams(self, items):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestAnagrams(unittest.TestCase):\n\n    def test_group_anagrams(self):\n        anagram = Anagram()\n        self.assertRaises(TypeError, anagram.group_anagrams, None)\n        data = ['ram', 'act', 'arm', 'bat', 'cat', 'tab']\n        expected = ['ram', 'arm', 'act', 'cat', 'bat', 'tab']\n        self.assertEqual(anagram.group_anagrams(data), expected)\n\n        print('Success: test_group_anagrams')\n\n\ndef main():\n    test = TestAnagrams()\n    test.test_group_anagrams()\n\n\nif __name__ == '__main__':\n    main()\n",

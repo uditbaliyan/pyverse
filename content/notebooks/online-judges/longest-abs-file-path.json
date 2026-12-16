@@ -10,9 +10,11 @@
   "slug": "longest-abs-file-path",
   "solution": "class Solution(object):\n\n    def length_longest_path(self, file_system):\n        if file_system is None:\n            raise TypeError('file_system cannot be None')\n        max_len = 0\n        path_len = {0: 0}\n        for line in file_system.splitlines():\n            name = line.lstrip('\\t')\n            depth = len(line) - len(name)\n            if '.' in name:\n                max_len = max(max_len, path_len[depth] + len(name))\n            else:\n                path_len[depth + 1] = path_len[depth] + len(name) + 1\n        return max_len",
   "source": {
+    "challenge": "longest_path_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/longest_abs_file_path",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "longest_path_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def length_longest_path(self, file_system):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestSolution(unittest.TestCase):\n\n    def test_length_longest_path(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.length_longest_path, None)\n        self.assertEqual(solution.length_longest_path(''), 0)\n        file_system = 'dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\t\\tsubsubdir1\\n\\tsubdir2\\n\\t\\tsubsubdir2\\n\\t\\t\\tfile2.ext'\n        expected = 32\n        self.assertEqual(solution.length_longest_path(file_system), expected)\n        print('Success: test_length_longest_path')\n\n\ndef main():\n    test = TestSolution()\n    test.test_length_longest_path()\n\n\nif __name__ == '__main__':\n    main()\n",

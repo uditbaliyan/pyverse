@@ -10,9 +10,11 @@
   "slug": "longest-inc-subseq",
   "solution": "class Subsequence(object):\n\n    def longest_inc_subseq(self, seq):\n        if seq is None:\n            raise TypeError('seq cannot be None')\n        if not seq:\n            return []\n        temp = [1] * len(seq)\n        prev = [None] * len(seq)\n        for r in range(1, len(seq)):\n            for l in range(r):\n                if seq[l] < seq[r]:\n                    if temp[r] < temp[l] + 1:\n                        temp[r] = temp[l] + 1\n                        prev[r] = l\n        max_val = 0\n        max_index = -1\n        results = []\n        for index, value in enumerate(temp):\n            if value > max_val:\n                max_val = value\n                max_index = index\n        curr_index = max_index\n        while curr_index is not None:\n            results.append(seq[curr_index])\n            curr_index = prev[curr_index]\n        return results[::-1]",
   "source": {
+    "challenge": "longest_inc_subseq_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/longest_inc_subseq",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "longest_inc_subseq_solution.ipynb"
   },
   "starter": "class Subsequence(object):\n\n    def longest_inc_subseq(self, seq):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestLongestIncreasingSubseq(unittest.TestCase):\n\n    def test_longest_increasing_subseq(self):\n        subseq = Subsequence()\n        self.assertRaises(TypeError, subseq.longest_inc_subseq, None)\n        self.assertEqual(subseq.longest_inc_subseq([]), [])\n        seq = [3, 4, -1, 0, 6, 2, 3]\n        expected = [-1, 0, 2, 3]\n        self.assertEqual(subseq.longest_inc_subseq(seq), expected)\n        print('Success: test_longest_increasing_subseq')\n\n\ndef main():\n    test = TestLongestIncreasingSubseq()\n    test.test_longest_increasing_subseq()\n\n\nif __name__ == '__main__':\n    main()\n",

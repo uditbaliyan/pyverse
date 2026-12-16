@@ -10,9 +10,11 @@
   "slug": "str-diff",
   "solution": "class Solution(object):\n\n    def find_diff(self, str1, str2):\n        if str1 is None or str2 is None:\n            raise TypeError('str1 or str2 cannot be None')\n        seen = {}\n        for char in str1:\n            if char in seen:\n                seen[char] += 1\n            else:\n                seen[char] = 1\n        for char in str2:\n            try:\n                seen[char] -= 1\n            except KeyError:\n                return char\n            if seen[char] < 0:\n                return char\n        for char, count in seen.items():\n            return char\n\n    def find_diff_xor(self, str1, str2):\n        if str1 is None or str2 is None:\n            raise TypeError('str1 or str2 cannot be None')\n        result = 0\n        for char in str1:\n            result ^= ord(char)\n        for char in str2:\n            result ^= ord(char)\n        return chr(result)",
   "source": {
+    "challenge": "str_diff_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "arrays_strings/str_diff",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "str_diff_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def find_diff(self, str1, str2):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestFindDiff(unittest.TestCase):\n\n    def test_find_diff(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.find_diff, None)\n        self.assertEqual(solution.find_diff('ab', 'aab'), 'a')\n        self.assertEqual(solution.find_diff('aab', 'ab'), 'a')\n        self.assertEqual(solution.find_diff('abcd', 'abcde'), 'e')\n        self.assertEqual(solution.find_diff('aaabbcdd', 'abdbacade'), 'e')\n        self.assertEqual(solution.find_diff_xor('ab', 'aab'), 'a')\n        self.assertEqual(solution.find_diff_xor('aab', 'ab'), 'a')\n        self.assertEqual(solution.find_diff_xor('abcd', 'abcde'), 'e')\n        self.assertEqual(solution.find_diff_xor('aaabbcdd', 'abdbacade'), 'e')\n        print('Success: test_find_diff')\n\n\ndef main():\n    test = TestFindDiff()\n    test.test_find_diff()\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "sort-stack",
   "solution": "class MyStack(Stack):\n\n    def sort(self):\n        buff = MyStack()\n        while not self.is_empty():\n            temp = self.pop()\n            if buff.is_empty() or temp >= buff.peek():\n                buff.push(temp)\n            else:\n                while not buff.is_empty() and temp < buff.peek():\n                    self.push(buff.pop())\n                buff.push(temp)\n        return buff\n\nclass MyStackSimplified(Stack):\n\n    def sort(self):\n        buff = MyStack()\n        while not self.is_empty():\n            temp = self.pop()\n            while not buff.is_empty() and temp < buff.peek():\n                self.push(buff.pop())\n            buff.push(temp)\n        return buff",
   "source": {
+    "challenge": "sort_stack_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "stacks_queues/sort_stack",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "sort_stack_solution.ipynb"
   },
   "starter": "class MyStack(Stack):\n\n    def sort(self):\n        # TODO: Implement me\n        pass",
   "test": "from random import randint\nimport unittest\n\n\nclass TestSortStack(unittest.TestCase):\n\n    def get_sorted_stack(self, stack, numbers):\n        for x in numbers:\n            stack.push(x)\n        sorted_stack = stack.sort()\n        return sorted_stack\n\n    def test_sort_stack(self, stack):\n        print('Test: Empty stack')\n        sorted_stack = self.get_sorted_stack(stack, [])\n        self.assertEqual(sorted_stack.pop(), None)\n\n        print('Test: One element stack')\n        sorted_stack = self.get_sorted_stack(stack, [1])\n        self.assertEqual(sorted_stack.pop(), 1)\n\n        print('Test: Two or more element stack (general case)')\n        num_items = 10\n        numbers = [randint(0, 10) for x in range(num_items)]\n        sorted_stack = self.get_sorted_stack(stack, numbers)\n        sorted_numbers = []\n        for _ in range(num_items):\n            sorted_numbers.append(sorted_stack.pop())\n        self.assertEqual(sorted_numbers, sorted(numbers, reverse=True))\n\n        print('Success: test_sort_stack')\n\n\ndef main():\n    test = TestSortStack()\n    test.test_sort_stack(MyStack())\n    test.test_sort_stack(MyStackSimplified())\n\n\nif __name__ == '__main__':\n    main()\n",

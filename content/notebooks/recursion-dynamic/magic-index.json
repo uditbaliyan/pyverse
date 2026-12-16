@@ -10,9 +10,11 @@
   "slug": "magic-index",
   "solution": "from __future__ import division\n\n\nclass MagicIndex(object):\n\n    def find_magic_index(self, array):\n        if array is None or not array:\n            return -1\n        return self._find_magic_index(array, 0, len(array) - 1)\n\n    def _find_magic_index(self, array, start, end):\n        if end < start or start < 0 or end >= len(array):\n            return -1\n        mid = (start + end) // 2\n        if mid == array[mid]:\n            return mid\n        left_end = min(mid - 1, array[mid])\n        left_result = self._find_magic_index(array, start, end=left_end)\n        if left_result != -1:\n            return left_result\n        right_start = max(mid + 1, array[mid])\n        right_result = self._find_magic_index(array, start=right_start, end=end)\n        if right_result != -1:\n            return right_result\n        return -1",
   "source": {
+    "challenge": "magic_index_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/magic_index",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "magic_index_solution.ipynb"
   },
   "starter": "class MagicIndex(object):\n\n    def find_magic_index(self, array):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestFindMagicIndex(unittest.TestCase):\n\n    def test_find_magic_index(self):\n        magic_index = MagicIndex()\n        self.assertEqual(magic_index.find_magic_index(None), -1)\n        self.assertEqual(magic_index.find_magic_index([]), -1)\n        array = [-4, -2, 2, 6, 6, 6, 6, 10]\n        self.assertEqual(magic_index.find_magic_index(array), 2)\n        array = [-4, -2, 1, 6, 6, 6, 6, 10]\n        self.assertEqual(magic_index.find_magic_index(array), 6)\n        array = [-4, -2, 1, 6, 6, 6, 7, 10]\n        self.assertEqual(magic_index.find_magic_index(array), -1)\n        print('Success: test_find_magic')\n\n\ndef main():\n    test = TestFindMagicIndex()\n    test.test_find_magic_index()\n\n\nif __name__ == '__main__':\n    main()\n",

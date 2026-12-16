@@ -10,9 +10,11 @@
   "slug": "check-balance",
   "solution": "class BstBalance(Bst):\n\n    def _check_balance(self, node):\n        if node is None:\n            return 0\n        left_height = self._check_balance(node.left)\n        if left_height == -1:\n            return -1\n        right_height = self._check_balance(node.right)\n        if right_height == -1:\n            return -1\n        diff = abs(left_height - right_height)\n        if diff > 1:\n            return -1\n        return 1 + max(left_height, right_height)\n\n    def check_balance(self):\n        if self.root is None:\n            raise TypeError('root cannot be None')\n        height = self._check_balance(self.root)\n        return height != -1",
   "source": {
+    "challenge": "check_balance_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/check_balance",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "check_balance_solution.ipynb"
   },
   "starter": "class BstBalance(Bst):\n\n    def check_balance(self):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestCheckBalance(unittest.TestCase):\n\n    def test_check_balance_empty(self):\n        bst = BstBalance(None)\n        bst.check_balance()\n\n    def test_check_balance(self):\n        bst = BstBalance(Node(5))\n        self.assertEqual(bst.check_balance(), True)\n\n        bst.insert(3)\n        bst.insert(8)\n        bst.insert(1)\n        bst.insert(4)\n        self.assertEqual(bst.check_balance(), True)\n\n        bst = BstBalance(Node(5))\n        bst.insert(3)\n        bst.insert(8)\n        bst.insert(9)\n        bst.insert(10)\n        self.assertEqual(bst.check_balance(), False)\n\n        bst = BstBalance(Node(3))\n        bst.insert(2)\n        bst.insert(1)\n        bst.insert(5)\n        bst.insert(4)\n        bst.insert(6)\n        bst.insert(7)\n        self.assertEqual(bst.check_balance(), True)\n\n        print('Success: test_check_balance')\n\n\ndef main():\n    test = TestCheckBalance()\n    test.assertRaises(TypeError, test.test_check_balance_empty)\n    test.test_check_balance()\n\n\nif __name__ == '__main__':\n    main()\n",

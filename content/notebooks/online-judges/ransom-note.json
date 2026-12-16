@@ -10,9 +10,11 @@
   "slug": "ransom-note",
   "solution": "class Solution(object):\n\n    def match_note_to_magazine(self, ransom_note, magazine):\n        if ransom_note is None or magazine is None:\n            raise TypeError('ransom_note or magazine cannot be None')\n        seen_chars = {}\n        for char in magazine:\n            if char in seen_chars:\n                seen_chars[char] += 1\n            else:\n                seen_chars[char] = 1\n        for char in ransom_note:\n            try:\n                seen_chars[char] -= 1\n            except KeyError:\n                return False\n            if seen_chars[char] < 0:\n                return False\n        return True",
   "source": {
+    "challenge": "ransom_note_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/ransom_note",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "ransom_note_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def match_note_to_magazine(self, ransom_note, magazine):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestRansomNote(unittest.TestCase):\n\n    def test_ransom_note(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.match_note_to_magazine, None, None)\n        self.assertEqual(solution.match_note_to_magazine('', ''), True)\n        self.assertEqual(solution.match_note_to_magazine('a', 'b'), False)\n        self.assertEqual(solution.match_note_to_magazine('aa', 'ab'), False)\n        self.assertEqual(solution.match_note_to_magazine('aa', 'aab'), True)\n        print('Success: test_ransom_note')\n\n\ndef main():\n    test = TestRansomNote()\n    test.test_ransom_note()\n\n\nif __name__ == '__main__':\n    main()\n",

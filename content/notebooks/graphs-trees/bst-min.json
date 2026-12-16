@@ -10,9 +10,11 @@
   "slug": "bst-min",
   "solution": "from __future__ import division\n\n\nclass MinBst(object):\n\n    def create_min_bst(self, array):\n        if array is None:\n            return\n        return self._create_min_bst(array, 0, len(array) - 1)\n\n    def _create_min_bst(self, array, start, end):\n        if end < start:\n            return None\n        mid = (start + end) // 2\n        node = Node(array[mid])\n        node.left = self._create_min_bst(array, start, mid - 1)\n        node.right = self._create_min_bst(array, mid + 1, end)\n        return node",
   "source": {
+    "challenge": "bst_min_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/bst_min",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "bst_min_solution.ipynb"
   },
   "starter": "class MinBst(object):\n\n    def create_min_bst(self, array):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\ndef height(node):\n    if node is None:\n        return 0\n    return 1 + max(height(node.left),\n                   height(node.right))\n\n\nclass TestBstMin(unittest.TestCase):\n\n    def test_bst_min(self):\n        min_bst = MinBst()\n        array = [0, 1, 2, 3, 4, 5, 6]\n        root = min_bst.create_min_bst(array)\n        self.assertEqual(height(root), 3)\n\n        min_bst = MinBst()\n        array = [0, 1, 2, 3, 4, 5, 6, 7]\n        root = min_bst.create_min_bst(array)\n        self.assertEqual(height(root), 4)\n\n        print('Success: test_bst_min')\n\n\ndef main():\n    test = TestBstMin()\n    test.test_bst_min()\n\n\nif __name__ == '__main__':\n    main()\n",

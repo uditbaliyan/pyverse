@@ -1,5 +1,5 @@
 # ruff: noqa: INP001
-"""Build the JupyterLite site served at /practice/sheets/ (pyverse/static/jupyterlite/).
+"""Build the JupyterLite site served at /notebooks/lab/ (pyverse/static/jupyterlite/).
 
     uv run python utility/build_jupyterlite.py          # fetch + build (network)
     uv run python utility/build_jupyterlite.py --check  # verify the output, offline
@@ -140,7 +140,7 @@ def start_here_notebook(contents: Path, challenges: list[dict]) -> dict:
 
     cells = [
         md(
-            "# PyVerse Sheets\n\n"
+            "# PyVerse Notebooks\n\n"
             "A real Jupyter environment that runs in your browser: Python is "
             "executed locally (Pyodide), nothing is sent to a server.\n\n"
             "Pick a challenge below. The **challenge** notebook has the problem, "

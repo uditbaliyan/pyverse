@@ -111,6 +111,11 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
       {{ challenge.name }}<span id="nb-solved" class="nb-solved" hidden>solved</span>
     </h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ challenge.title }}</p>
+    <p class="mt-3 font-mono text-[12px] text-muted">
+      Open in Jupyter:
+      <a class="underline underline-offset-4" href="{{ jupyter_challenge }}" target="_blank" rel="noopener">challenge notebook</a> ·
+      <a class="underline underline-offset-4" href="{{ jupyter_solution }}" target="_blank" rel="noopener">solution notebook</a>
+    </p>
     {# The HTML below was sanitised (nh3) when the challenge was imported. #}
     <section class="nb-prose mt-6 max-w-[65ch]" aria-labelledby="nb-constraints">
       <h2 id="nb-constraints" class="font-black text-[20px] tracking-tight">Constraints</h2>

@@ -59,7 +59,7 @@ Python in the Web Worker (see below).
 Building the sheets (JupyterLite)
 ---------------------------------
 
-``/practice/sheets/`` frames a real JupyterLab that runs Python in the browser
+``/notebooks/lab/`` (Practice → Notebooks) frames a real JupyterLab that runs Python in the browser
 (JupyterLite + Pyodide) with the 110 challenges of
 `interactive-coding-challenges <https://github.com/donnemartin/interactive-coding-challenges>`_
 (Apache-2.0) as the *unchanged* upstream notebooks, helpers and unit tests. Like the

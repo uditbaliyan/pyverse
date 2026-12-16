@@ -10,9 +10,11 @@
   "slug": "tree-level-lists",
   "solution": "class BstLevelLists(Bst):\n\n    def create_level_lists(self):\n        if self.root is None:\n            return\n        results = []\n        current = []\n        parents = []\n        current.append(self.root)\n        while current:\n            results.append(current)\n            parents = list(current)\n            current = []\n            for parent in parents:\n                if parent.left is not None:\n                    current.append(parent.left)\n                if parent.right is not None:\n                    current.append(parent.right)\n        return results",
   "source": {
+    "challenge": "tree_level_lists_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "graphs_trees/tree_level_lists",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "tree_level_lists_solution.ipynb"
   },
   "starter": "class BstLevelLists(Bst):\n\n    def create_level_lists(self):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestTreeLevelLists(unittest.TestCase):\n\n    def test_tree_level_lists(self):\n        bst = BstLevelLists(Node(5))\n        bst.insert(3)\n        bst.insert(8)\n        bst.insert(2)\n        bst.insert(4)\n        bst.insert(1)\n        bst.insert(7)\n        bst.insert(6)\n        bst.insert(9)\n        bst.insert(10)\n        bst.insert(11)\n\n        levels = bst.create_level_lists()\n        results_list = []\n        for level in levels:\n            results = Results()\n            for node in level:\n                results.add_result(node)\n            results_list.append(results)\n\n        self.assertEqual(str(results_list[0]), '[5]')\n        self.assertEqual(str(results_list[1]), '[3, 8]')\n        self.assertEqual(str(results_list[2]), '[2, 4, 7, 9]')\n        self.assertEqual(str(results_list[3]), '[1, 6, 10]')\n        self.assertEqual(str(results_list[4]), '[11]')\n\n        print('Success: test_tree_level_lists')\n\n\ndef main():\n    test = TestTreeLevelLists()\n    test.test_tree_level_lists()\n\n\nif __name__ == '__main__':\n    main()\n",

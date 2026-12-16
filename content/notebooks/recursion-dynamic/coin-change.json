@@ -10,9 +10,11 @@
   "slug": "coin-change",
   "solution": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        if coins is None or total is None:\n            return None\n        if not coins or total == 0:\n            return 0\n        coins = [0] + coins\n        num_rows = len(coins)\n        num_cols = total + 1\n        T = [[None] * num_cols for _ in range(num_rows)]\n        for i in range(num_rows):\n            for j in range(num_cols):\n                if i == 0:\n                    T[i][j] = 0\n                    continue\n                if j == 0:\n                    T[i][j] = 1\n                    continue\n                if coins[i] <= j:\n                    T[i][j] = T[i - 1][j] + T[i][j - coins[i]]\n                else:\n                    T[i][j] = T[i - 1][j]\n        return T[num_rows - 1][num_cols - 1]",
   "source": {
+    "challenge": "coin_change_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "recursion_dynamic/coin_change",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "coin_change_solution.ipynb"
   },
   "starter": "class CoinChanger(object):\n\n    def make_change(self, coins, total):\n        # TODO: Implement me\n        return n",
   "test": "import unittest\n\n\nclass Challenge(unittest.TestCase):\n\n    def test_coin_change(self):\n        coin_changer = CoinChanger()\n        self.assertEqual(coin_changer.make_change([1, 2], 0), 0)\n        self.assertEqual(coin_changer.make_change([1, 2, 3], 5), 5)\n        self.assertEqual(coin_changer.make_change([1, 5, 25, 50], 10), 3)\n        print('Success: test_coin_change')\n\n\ndef main():\n    test = Challenge()\n    test.test_coin_change()\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "delete-mid",
   "solution": "class MyLinkedList(LinkedList):\n\n    def delete_node(self, node):\n        if node is None:\n            return\n        if node.next is None:\n            node.data = None\n        else:\n            node.data = node.next.data\n            node.next = node.next.next",
   "source": {
+    "challenge": "delete_mid_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "linked_lists/delete_mid",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "delete_mid_solution.ipynb"
   },
   "starter": "class MyLinkedList(LinkedList):\n\n    def delete_node(self, node):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestDeleteNode(unittest.TestCase):\n\n    def test_delete_node(self):\n        print('Test: Empty list, null node to delete')\n        linked_list = MyLinkedList(None)\n        linked_list.delete_node(None)\n        self.assertEqual(linked_list.get_all_data(), [])\n\n        print('Test: One node')\n        head = Node(2)\n        linked_list = MyLinkedList(head)\n        linked_list.delete_node(head)\n        self.assertEqual(linked_list.get_all_data(), [None])\n\n        print('Test: Multiple nodes')\n        linked_list = MyLinkedList(None)\n        node0 = linked_list.insert_to_front(2)\n        node1 = linked_list.insert_to_front(3)\n        node2 = linked_list.insert_to_front(4)\n        node3 = linked_list.insert_to_front(1)\n        linked_list.delete_node(node1)\n        self.assertEqual(linked_list.get_all_data(), [1, 4, 2])\n\n        print('Test: Multiple nodes, delete last element')\n        linked_list = MyLinkedList(None)\n        node0 = linked_list.insert_to_front(2)\n        node1 = linked_list.insert_to_front(3)\n        node2 = linked_list.insert_to_front(4)\n        node3 = linked_list.insert_to_front(1)\n        linked_list.delete_node(node0)\n        self.assertEqual(linked_list.get_all_data(), [1, 4, 3, None])\n\n        print('Success: test_delete_node')\n\n\ndef main():\n    test = TestDeleteNode()\n    test.test_delete_node()\n\n\nif __name__ == '__main__':\n    main()\n",

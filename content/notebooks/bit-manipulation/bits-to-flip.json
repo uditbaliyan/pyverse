@@ -10,9 +10,11 @@
   "slug": "bits-to-flip",
   "solution": "class Bits(object):\n\n    def bits_to_flip(self, a, b):\n        if a is None or b is None:\n            raise TypeError('a or b cannot be None')\n        count = 0\n        c = a ^ b\n        while c:\n            count += c & 1\n            c >>= 1\n        return count",
   "source": {
+    "challenge": "bits_to_flip_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "bit_manipulation/bits_to_flip",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "bits_to_flip_solution.ipynb"
   },
   "starter": "class Bits(object):\n\n    def bits_to_flip(self, a, b):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestBits(unittest.TestCase):\n\n    def test_bits_to_flip(self):\n        bits = Bits()\n        a = int('11101', base=2)\n        b = int('01111', base=2)\n        expected = 2\n        self.assertEqual(bits.bits_to_flip(a, b), expected)\n        print('Success: test_bits_to_flip')\n\n\ndef main():\n    test = TestBits()\n    test.test_bits_to_flip()\n\n\nif __name__ == '__main__':\n    main()\n",

@@ -10,9 +10,11 @@
   "slug": "sum-two",
   "solution": "class Solution(object):\n\n    def sum_two(self, a, b):\n        if a is None or b is None:\n            raise TypeError('a or b cannot be None')\n        result = a ^ b;\n        carry = (a&b) << 1\n        if carry != 0:\n            return self.sum_two(result, carry)\n        return result;",
   "source": {
+    "challenge": "sum_two_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "math_probability/sum_two",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "sum_two_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def sum_two(self, val):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestSumTwo(unittest.TestCase):\n\n    def test_sum_two(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.sum_two, None)\n        self.assertEqual(solution.sum_two(5, 7), 12)\n        self.assertEqual(solution.sum_two(-5, -7), -12)\n        self.assertEqual(solution.sum_two(5, -7), -2)\n        print('Success: test_sum_two')\n\n\ndef main():\n    test = TestSumTwo()\n    test.test_sum_two()\n\n\nif __name__ == '__main__':\n    main()\n",

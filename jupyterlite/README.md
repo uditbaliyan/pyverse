@@ -1,6 +1,6 @@
 # jupyterlite/
 
-Inputs for the JupyterLab served at `/practice/sheets/`. See *Building the sheets* in
+Inputs for the JupyterLab served at `/notebooks/lab/`. See *Building the sheets* in
 `docs/howto.rst`.
 
 - `jupyter-lite.json`: app settings (committed).

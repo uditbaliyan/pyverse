@@ -10,9 +10,11 @@
   "slug": "insertion-sort",
   "solution": "class InsertionSort(object):\n\n    def sort(self, data):\n        if data is None:\n            raise TypeError('data cannot be None')\n        if len(data) < 2:\n            return data\n        for r in range(1, len(data)):\n            for l in range(r):\n                if data[r] < data[l]:\n                    temp = data[r]\n                    data[l+1:r+1] = data[l:r]\n                    data[l] = temp\n        return data",
   "source": {
+    "challenge": "insertion_sort_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "sorting_searching/insertion_sort",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "insertion_sort_solution.ipynb"
   },
   "starter": "class InsertionSort(object):\n\n    def sort(self, data):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestInsertionSort(unittest.TestCase):\n\n    def test_insertion_sort(self):\n        insertion_sort = InsertionSort()\n\n        print('None input')\n        self.assertRaises(TypeError, insertion_sort.sort, None)\n\n        print('Empty input')\n        self.assertEqual(insertion_sort.sort([]), [])\n\n        print('One element')\n        self.assertEqual(insertion_sort.sort([5]), [5])\n\n        print('Two or more elements')\n        data = [5, 1, 7, 2, 6, -3, 5, 7, -1]\n        self.assertEqual(insertion_sort.sort(data), sorted(data))\n\n        print('Success: test_insertion_sort')\n\n\ndef main():\n    test = TestInsertionSort()\n    test.test_insertion_sort()\n\n\nif __name__ == '__main__':\n    main()\n",

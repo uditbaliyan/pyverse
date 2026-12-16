@@ -10,9 +10,11 @@
   "slug": "two-sum",
   "solution": "class Solution(object):\n\n    def two_sum(self, nums, target):\n        if nums is None or target is None:\n            raise TypeError('nums or target cannot be None')\n        if not nums:\n            raise ValueError('nums cannot be empty')\n        cache = {}\n        for index, num in enumerate(nums):\n            cache_target = target - num\n            if num in cache:\n                return [cache[num], index]\n            else:\n                cache[cache_target] = index\n        return None",
   "source": {
+    "challenge": "two_sum_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "arrays_strings/two_sum",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "two_sum_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def two_sum(self, nums, val):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestTwoSum(unittest.TestCase):\n\n    def test_two_sum(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.two_sum, None, None)\n        self.assertRaises(ValueError, solution.two_sum, [], 0)\n        target = 7\n        nums = [1, 3, 2, -7, 5]\n        expected = [2, 4]\n        self.assertEqual(solution.two_sum(nums, target), expected)\n        print('Success: test_two_sum')\n\n\ndef main():\n    test = TestTwoSum()\n    test.test_two_sum()\n\n\nif __name__ == '__main__':\n    main()\n",

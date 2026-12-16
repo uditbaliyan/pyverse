@@ -10,9 +10,11 @@
   "slug": "island-perimeter",
   "solution": "class Solution(object):\n\n    def island_perimeter(self, grid):\n        if grid is None:\n            raise TypeError('grid cannot be None')\n        sides = 0\n        num_rows = len(grid)\n        num_cols = len(grid[0])\n        for i in range(num_rows):\n            for j in range(num_cols):\n                if grid[i][j] == 1:\n                    # Check left\n                    if j == 0 or grid[i][j - 1] == 0:\n                        sides += 1\n                    # Check right\n                    if j == num_cols - 1 or grid[i][j + 1] == 0:\n                        sides += 1\n                    # Check up\n                    if i == 0 or grid[i - 1][j] == 0:\n                        sides += 1\n                    # Check down\n                    if i == num_rows - 1 or grid[i + 1][j] == 0:\n                        sides += 1\n        return sides",
   "source": {
+    "challenge": "island_perimeter_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "online_judges/island_perimeter",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "island_perimeter_solution.ipynb"
   },
   "starter": "class Solution(object):\n\n    def island_perimeter(self, grid):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestIslandPerimeter(unittest.TestCase):\n\n    def test_island_perimeter(self):\n        solution = Solution()\n        self.assertRaises(TypeError, solution.island_perimeter, None)\n        data = [[1, 0]]\n        expected = 4\n        self.assertEqual(solution.island_perimeter(data), expected)\n        data = [[0, 1, 0, 0],\n                [1, 1, 1, 0],\n                [0, 1, 0, 0],\n                [1, 1, 0, 0]]\n        expected = 16\n        self.assertEqual(solution.island_perimeter(data), expected)\n        print('Success: test_island_perimeter')\n\n\ndef main():\n    test = TestIslandPerimeter()\n    test.test_island_perimeter()\n\n\nif __name__ == '__main__':\n    main()\n",

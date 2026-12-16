@@ -10,9 +10,11 @@
   "slug": "quick-sort",
   "solution": "from __future__ import division\n\n\nclass QuickSort(object):\n\n    def sort(self, data):\n        if data is None:\n            raise TypeError('data cannot be None')\n        return self._sort(data)\n\n    def _sort(self, data):\n        if len(data) < 2:\n            return data\n        equal = []\n        left = []\n        right = []\n        pivot_index = len(data) // 2\n        pivot_value = data[pivot_index]\n        # Build the left and right partitions\n        for item in data:\n            if item == pivot_value:\n                equal.append(item)\n            elif item < pivot_value:\n                left.append(item)\n            else:\n                right.append(item)\n        # Recursively apply quick_sort\n        left_ = self._sort(left)\n        right_ = self._sort(right)\n        return left_ + equal + right_",
   "source": {
+    "challenge": "quick_sort_challenge.ipynb",
     "license": "Apache-2.0",
     "path": "sorting_searching/quick_sort",
-    "repo": "donnemartin/interactive-coding-challenges"
+    "repo": "donnemartin/interactive-coding-challenges",
+    "solution": "quick_sort_solution.ipynb"
   },
   "starter": "class QuickSort(object):\n\n    def sort(self, data):\n        # TODO: Implement me\n        pass",
   "test": "import unittest\n\n\nclass TestQuickSort(unittest.TestCase):\n\n    def test_quick_sort(self):\n        quick_sort = QuickSort()\n\n        print('None input')\n        self.assertRaises(TypeError, quick_sort.sort, None)\n\n        print('Empty input')\n        self.assertEqual(quick_sort.sort([]), [])\n\n        print('One element')\n        self.assertEqual(quick_sort.sort([5]), [5])\n\n        print('Two or more elements')\n        data = [5, 1, 7, 2, 6, -3, 5, 7, -1]\n        self.assertEqual(quick_sort.sort(data), sorted(data))\n\n        print('Success: test_quick_sort\\n')\n\n\ndef main():\n    test = TestQuickSort()\n    test.test_quick_sort()\n\n\nif __name__ == '__main__':\n    main()\n",
