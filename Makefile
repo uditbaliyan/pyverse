@@ -1,4 +1,4 @@
-.PHONY: setup vendor jupyterlite tailwind test build-site check-site fresh-db
+.PHONY: setup vendor jupyterlite jupyterlite-rebuild tailwind test build-site check-site fresh-db
 
 setup:
 	uv sync --locked
@@ -8,8 +8,12 @@ vendor:
 	uv run python utility/vendor_assets.py
 
 # JupyterLab in the browser for /practice/sheets/ (output gitignored; needs network
-# once, ~1 min). Not part of `make test`: the page renders without it.
+# once, ~2 min). Only builds when the output is missing; `make jupyterlite-rebuild`
+# forces it. Not part of `make test`; `make build-site` needs it (the page frames it).
 jupyterlite:
+	uv run python utility/build_jupyterlite.py --if-missing
+
+jupyterlite-rebuild:
 	uv run python utility/build_jupyterlite.py
 
 # django-tailwind uses a standalone binary (no Node). The output is gitignored,
@@ -52,7 +56,7 @@ else
 PREPARE_DB = uv run python manage.py migrate && uv run python manage.py apply_subject_mapping && uv run python manage.py rebuild_content_index
 endif
 
-build-site: vendor tailwind
+build-site: vendor tailwind jupyterlite
 	DJANGO_SETTINGS_MODULE=config.settings.distill \
 	DATABASE_URL=sqlite:///$(CURDIR)/$(DB) \
 	PYVERSE_CANONICAL_BASE_URL=$${PYVERSE_CANONICAL_BASE_URL:-https://pyverse.com} \

@@ -3,6 +3,7 @@
 
     uv run python utility/build_jupyterlite.py          # fetch + build (network)
     uv run python utility/build_jupyterlite.py --check  # verify the output, offline
+    uv run python utility/build_jupyterlite.py --if-missing  # build only when needed
 
 A real JupyterLab running in the browser on Pyodide, with the 110 challenges of
 https://github.com/donnemartin/interactive-coding-challenges (Apache-2.0) in its
@@ -383,6 +384,11 @@ def main() -> None:
         action="store_true",
         help="verify the output, offline",
     )
+    parser.add_argument(
+        "--if-missing",
+        action="store_true",
+        help="build only when the output is missing or incomplete",
+    )
     args = parser.parse_args()
     if args.check:
         problems = check()
@@ -392,6 +398,9 @@ def main() -> None:
                 + "\nRun: uv run python utility/build_jupyterlite.py",
             )
         print("jupyterlite output is complete")  # noqa: T201
+        return
+    if args.if_missing and not check():
+        print("jupyterlite output is up to date")  # noqa: T201
         return
     try:
         import jupyterlite_core  # noqa: F401, PLC0415

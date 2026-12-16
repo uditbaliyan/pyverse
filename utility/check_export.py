@@ -150,7 +150,13 @@ def main(site: str, min_pages: int = 0, *, content_checks: bool = False) -> int:
         print(f"{site}: not a directory")  # noqa: T201
         return 2
     errors: list[str] = []
-    pages = list(root.rglob("*.html"))
+    # static/jupyterlite/ is a third-party app (JupyterLab), not site pages: it has
+    # no <main>, its own relative layout and `lab/index.html`-style entry points.
+    pages = [
+        p
+        for p in root.rglob("*.html")
+        if p.relative_to(root).parts[:2] != ("static", "jupyterlite")
+    ]
     if len(pages) < min_pages:
         errors.append(
             f"export has {len(pages)} HTML pages, expected at least {min_pages}"

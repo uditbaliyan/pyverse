@@ -124,6 +124,17 @@ jobs:
       - name: Fetch vendored browser assets
         run: uv run python utility/vendor_assets.py
 
+      - name: Cache the JupyterLite downloads (Pyodide, upstream notebooks)
+        uses: actions/cache@v4
+        with:
+          path: jupyterlite/.cache
+          key: jupyterlite-${{ hashFiles('utility/build_jupyterlite.py') }}
+
+      - name: Build the sheets (JupyterLite)
+        # /practice/sheets/ frames static/jupyterlite/, which is gitignored build
+        # output; without it the export crawler fails on the missing file.
+        run: uv run python utility/build_jupyterlite.py
+
       - name: Build Tailwind stylesheet
         # pyverse/theme/static/css/dist/styles.css is gitignored build output;
         # without it base.html links a stylesheet that does not exist (the
@@ -137,6 +148,7 @@ jobs:
           uv run python manage.py load_content
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
+          uv run python manage.py load_content_files
           uv run python manage.py rebuild_content_index
           uv run python manage.py apply_navigation
           uv run python manage.py distill-local _site --collectstatic --force
@@ -201,6 +213,7 @@ jobs:
           uv run python manage.py load_content
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
+          uv run python manage.py load_content_files
           uv run python manage.py rebuild_content_index
           uv run python manage.py apply_navigation
           nohup uv run python manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1 &
