@@ -25,7 +25,7 @@ Django notes` get overwritten in place. `README.md` (deploy notes) and `docs/`
 - **What:** `/practice/sheets/` (was the Wagtail `SheetsIndexPage`) now frames a real
   JupyterLab running on Pyodide, with the upstream interactive-coding-challenges
   notebooks (110 challenge + solution pairs, verbatim) in its file browser and a
-  generated `Start here.ipynb` index. `/problems/list/` keeps the TOML problem sheets.
+  generated `Start here.ipynb` index. The TOML problem sheets stay at `/problems/list/<slug>/` (listed on `/problems/`).
 - **How:** `utility/build_jupyterlite.py` (pinned, gitignored output in
   `static/jupyterlite/`, same pattern as `vendor_assets.py`); Pyodide 0.27.7 trimmed
   from 388 MB to ~20 MB; `comm` wheel bundled so the kernel never calls PyPI;

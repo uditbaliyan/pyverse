@@ -39,8 +39,15 @@ notebook challenges in its file browser. The site is built by
     <p class="mt-2">
       <a href="{{ lab_url }}" target="_blank" rel="noopener">Open full screen</a> ·
       <a href="/notebooks/">Read-only notebook pages</a> ·
-      <a href="/problems/list/">Problem sheets</a>
+      <a href="/problems/">Problem sheets</a>
     </p>
+    {% if build_hint %}
+      <p class="mt-3 border border-red p-3" role="alert">
+        The JupyterLite build is missing, so the frame below is empty. Run
+        <code>make jupyterlite</code> (or <code>uv run python utility/build_jupyterlite.py</code>)
+        and reload. Only shown while <code>DEBUG</code> is on.
+      </p>
+    {% endif %}
     <iframe class="sheets-lab" src="{{ lab_url }}" title="PyVerse sheets: JupyterLab" loading="lazy"></iframe>
     <noscript>
       <p class="mt-3">The sheets run Python in your browser, so they need JavaScript. The

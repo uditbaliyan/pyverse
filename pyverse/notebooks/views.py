@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from urllib.parse import quote
 
+from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.http import Http404
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -30,6 +32,9 @@ def sheets(request):
         "trail": full[:-1],
         "current": "Sheets",
         "breadcrumb_ld": _breadcrumbs(request, full),
+        # The frame is always rendered (the export crawler then fails loudly on a
+        # missing build); in development a visible hint beats a blank rectangle.
+        "build_hint": settings.DEBUG and finders.find(LAB) is None,
     }
     return render(request, "notebooks/sheets.html", ctx)
 
