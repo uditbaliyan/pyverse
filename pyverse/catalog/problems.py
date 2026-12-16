@@ -195,7 +195,7 @@ def build_index(directory: Directory) -> str:
 def landing_paths(directory: Directory | None = None) -> list[str]:
     """Every URL the directory owns: the page, its index and all landing pages."""
     d = directory or load()
-    paths = ["/problems/", "/problems/index.json"]
+    paths = ["/problems/", "/problems/index.json", "/sheets/"]
     paths += [
         f"/problems/difficulty/{diff}/"
         for diff in DIFFICULTIES

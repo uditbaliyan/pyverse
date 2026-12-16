@@ -48,6 +48,7 @@ urlpatterns = [
     # the Wagtail PracticeHubPage that used to own this URL.
     path("practice/", practice_views.home, name="practice"),
     path("problems/index.json", pv.index_json, name="problems-index"),
+    path("sheets/", pv.sheets_index, name="sheets"),
     path(
         "problems/difficulty/<str:difficulty>/",
         pv.by_difficulty,

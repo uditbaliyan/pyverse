@@ -18,6 +18,7 @@ _SECTION_TONES = (
     ("/practice", 2),
     ("/problems", 2),
     ("/quiz", 2),
+    ("/sheets", 2),
     ("/notebooks", 2),
     ("/question-bank", 2),  # retired: only ever a redirect now
     ("/playground", 3),
@@ -43,6 +44,8 @@ def section_tone(url):
 #: keep it marked current.
 _SECTION_PREFIXES = {
     "/practice/": ("/practice/", "/problems/", "/quiz/", "/notebooks/"),
+    # Sheet pages live under /problems/list/ but belong to Sheets, not Practice.
+    "/sheets/": ("/sheets/", "/problems/list/"),
 }
 
 
@@ -56,14 +59,24 @@ def _is_active(path, url):
     return path == url or any(path.startswith(p) for p in prefixes)
 
 
+def _match_length(path, url):
+    """How specifically `path` matches the section of nav item `url` (0: not at all)."""
+    prefixes = _SECTION_PREFIXES.get(url, (url,))
+    return max((len(p) for p in prefixes if path == p or path.startswith(p)), default=0)
+
+
 def site_nav(request):
     settings_obj = SiteSettings.for_request(request)
     rows = list(settings_obj.nav_items.all())
 
-    # A path inside /practice/sheets/ matches both the Practice and the Sheets
-    # item; only the most specific one may claim to be the current section.
-    matches = [row.url for row in rows if _is_active(request.path, row.url)]
-    current = max(matches, key=len) if matches else None
+    # /problems/list/<sheet>/ is inside both the Practice door and the Sheets item;
+    # the item whose prefix matches the path most specifically is the current one.
+    matches = [
+        (_match_length(request.path, row.url), row.url)
+        for row in rows
+        if _is_active(request.path, row.url)
+    ]
+    current = max(matches)[1] if matches else None
 
     items = [
         {

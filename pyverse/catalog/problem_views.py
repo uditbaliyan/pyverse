@@ -224,3 +224,43 @@ def by_sheet(request, slug):
         f"{blurb} Solve these in order.",
         sheet.title,
     )
+
+
+#: The well-known interview lists come first on /sheets/, in this order.
+FAMOUS_SHEETS = (
+    "blind-75",
+    "neetcode-150",
+    "grind-75",
+    "striver-sde-sheet",
+    "striver-a2z",
+    "love-babbar-450",
+)
+
+
+def sheets_index(request):
+    """`/sheets/`: every curated sheet with its questions, in the sheet's own order."""
+    d = pb.load()
+    by_uid = {r.uid: r for r in d.rows}
+    entries = {s.slug: (s, [by_uid[u] for u in s.uids]) for s in d.sheets}
+    famous = [entries.pop(slug) for slug in FAMOUS_SHEETS if slug in entries]
+    groups = [
+        (title, items)
+        for title, items in (
+            ("Famous interview sheets", famous),
+            ("Beginner and practice sheets", list(entries.values())),
+        )
+        if items
+    ]
+    full = [("Home", "/"), ("Sheets", "/sheets/")]
+    ctx = {
+        "groups": groups,
+        "seo_title": "Sheets: Blind 75, NeetCode 150, Striver, beginner problem lists",
+        "seo_description": (
+            "Curated Python problem sheets, in order: Blind 75, NeetCode 150, "
+            "Grind 75, Striver SDE and A2Z, Love Babbar 450, and beginner sheets."
+        ),
+        "trail": full[:-1],
+        "current": "Sheets",
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "catalog/sheets_index.html", ctx)

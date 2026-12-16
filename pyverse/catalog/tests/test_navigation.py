@@ -16,6 +16,7 @@ def test_navigation_file_has_the_agreed_labels_in_order():
     assert labels == [
         "Courses",
         "Practice",
+        "Sheets",
         "Playground",
         "Blog",
     ]
@@ -52,7 +53,13 @@ def test_apply_navigation_is_idempotent(tmp_path):
     assert NavItem.objects.filter(label="Old").exists()
     call_command("apply_navigation")
     rows = [(r.label, r.url) for r in site_settings.nav_items.all()]
-    assert [r[0] for r in rows] == ["Courses", "Practice", "Playground", "Blog"]
+    assert [r[0] for r in rows] == [
+        "Courses",
+        "Practice",
+        "Sheets",
+        "Playground",
+        "Blog",
+    ]
     assert dict(rows)["Practice"] == "/practice/"
     assert rows[-1] == ("Blog", "/python/")
     assert not NavItem.objects.filter(label="Old").exists()

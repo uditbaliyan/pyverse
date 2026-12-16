@@ -280,3 +280,38 @@ def test_reserved_problem_slug_is_rejected(world):
     call_command("rebuild_content_index")
     with pytest.raises(pb.VocabularyError, match="collide"):
         pb.load()
+
+
+def test_sheets_page_lists_each_sheet_and_its_questions_in_order(
+    world, client, sheet_dir,
+):
+    write(
+        sheet_dir,
+        "warmup.toml",
+        'title = "Warm-up"\ndescription = "Start here."\n'
+        'uids = ["problem:valid-parens", "problem:two-sum"]\n',
+    )
+    write(
+        sheet_dir,
+        "blind-75.toml",
+        'title = "Blind 75"\nuids = ["problem:merge-sort"]\n',
+    )
+    html = client.get("/sheets/").content.decode()
+    assert 'href="#warmup"' in html  # the jump list
+    start = html.index('id="warmup"')
+    assert html.index(">Valid Parens</a>", start) < html.index(">Two Sum</a>", start)
+    assert 'href="/problems/list/warmup/"' in html  # each sheet also has its own page
+    # the famous sheets come first, whatever the file names sort to
+    assert html.index("Famous interview sheets") < html.index("Beginner and practice")
+    assert html.index('id="blind-75"') < html.index('id="warmup"')
+
+
+def test_sheets_page_is_a_page_even_with_no_sheets(client, sheet_dir):
+    response = client.get("/sheets/")
+    assert response.status_code == HTTPStatus.OK
+    assert "No sheets yet" in response.content.decode()
+
+
+def test_sheets_page_is_in_the_sitemap_and_exported_paths(world):
+    assert "/sheets/" in pb.landing_paths()
+    assert "/sheets/" in {u for u, _ in pb.sitemap_entries()}
