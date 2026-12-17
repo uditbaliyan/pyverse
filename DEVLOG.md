@@ -29,6 +29,11 @@ Two separate things (they were first built as one by mistake):
   Striver SDE + A2Z, Love Babbar 450) first, then the beginner sheets. Each sheet keeps
   its own page at `/problems/list/<slug>/`; those pages light up Sheets, not Practice
   (`_SECTION_PREFIXES`). The sheet files are `pyverse/catalog/sheets/*.toml`.
+  `/sheets/` is just cards (the playground's `pgh-*` card style + `sheets.css`); a card opens
+  the sheet page: questions with level, topic, Practice and Video. Video = a curated
+  `[videos]` link from the sheet file, else a YouTube search for title + `channel`; there is no
+  per-question video data anywhere, so none is invented. Solved state comes from
+  `PyverseProgress` (`sheets.js`).
 - **Notebooks in Jupyter** is part of Practice → Notebooks: `/notebooks/lab/` frames a
   real JupyterLab (JupyterLite + Pyodide) with the upstream notebooks (110 challenge +
   solution pairs, verbatim) and a generated `Start here.ipynb`; `/notebooks/` offers it,

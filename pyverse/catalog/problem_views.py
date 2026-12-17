@@ -210,20 +210,37 @@ def by_pattern(request, slug):
 
 
 def by_sheet(request, slug):
+    """`/problems/list/<slug>/`: one sheet, each question with practice and video."""
     d = pb.load()
     sheet = next((s for s in d.sheets if s.slug == slug), None)
     if sheet is None:
         raise Http404
     by_uid = {r.uid: r for r in d.rows}
-    rows = [by_uid[u] for u in sheet.uids]  # the sheet's own order
-    blurb = sheet.description or f"A curated list of {len(rows)} problems."
-    return _landing(
-        request,
-        rows,
-        sheet.title,
-        f"{blurb} Solve these in order.",
-        sheet.title,
-    )
+    items = []
+    for n, uid in enumerate(sheet.uids, 1):  # the sheet's own order
+        row = by_uid[uid]
+        video, is_search = sheet.video_for(uid, row.title)
+        items.append(
+            {"n": n, "row": row, "video": video, "video_is_search": is_search},
+        )
+    full = [
+        ("Home", "/"),
+        ("Sheets", "/sheets/"),
+        (sheet.title, f"/problems/list/{slug}/"),
+    ]
+    ctx = {
+        "sheet": sheet,
+        "kind": _kind(sheet),
+        "items": items,
+        "stats": _stats([i["row"] for i in items]),
+        "slugs": ",".join(i["row"].slug for i in items),
+        "seo_title": f"{sheet.title}: {len(items)} questions with practice and videos",
+        "seo_description": f"{sheet.description} Practice every question online.",
+        "trail": full[:-1],
+        "current": sheet.title,
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "catalog/sheet_detail.html", ctx)
 
 
 #: The well-known interview lists come first on /sheets/, in this order.
@@ -237,17 +254,45 @@ FAMOUS_SHEETS = (
 )
 
 
+def _kind(sheet) -> str:
+    return "Interview sheet" if sheet.slug in FAMOUS_SHEETS else "Beginner sheet"
+
+
+def _stats(rows) -> dict:
+    counts = {"easy": 0, "medium": 0, "hard": 0}
+    for row in rows:
+        if row.difficulty in counts:
+            counts[row.difficulty] += 1
+    return {"total": len(rows), **counts}
+
+
 def sheets_index(request):
-    """`/sheets/`: every curated sheet with its questions, in the sheet's own order."""
+    """`/sheets/`: one card per sheet (the playground's cards)."""
     d = pb.load()
     by_uid = {r.uid: r for r in d.rows}
-    entries = {s.slug: (s, [by_uid[u] for u in s.uids]) for s in d.sheets}
-    famous = [entries.pop(slug) for slug in FAMOUS_SHEETS if slug in entries]
+    cards = {}
+    for sheet in d.sheets:
+        rows = [by_uid[u] for u in sheet.uids]
+        stats = _stats(rows)
+        cards[sheet.slug] = {
+            "slug": sheet.slug,
+            "title": sheet.title,
+            "description": sheet.description,
+            "kind": _kind(sheet),
+            "path": f"/problems/list/{sheet.slug}/",
+            "total": stats["total"],
+            "meta": (
+                f"{stats['total']} questions · {stats['easy']} easy · "
+                f"{stats['medium']} medium · {stats['hard']} hard"
+            ),
+            "slugs": ",".join(r.slug for r in rows),
+        }
+    famous = [cards.pop(slug) for slug in FAMOUS_SHEETS if slug in cards]
     groups = [
         (title, items)
         for title, items in (
-            ("Famous interview sheets", famous),
-            ("Beginner and practice sheets", list(entries.values())),
+            ("Interview sheets", famous),
+            ("Beginner sheets", list(cards.values())),
         )
         if items
     ]

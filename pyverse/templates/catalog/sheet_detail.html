@@ -1,0 +1,83 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/problems/list/<slug>/`: one sheet. Every question in the sheet's own order with its level,
+topic, a Practice link (the canonical `/problems/<slug>/` page) and a Video link: a curated
+YouTube link from the sheet file, else a YouTube search for the question and the sheet's channel.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+  <link rel="stylesheet" href="{% static 'css/playground-hub.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/sheets.css' %}" />
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pgh pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <header class="pgh-head">
+      <p class="pgh-eyebrow">{{ kind }}</p>
+      <h1 class="pgh-title sh-title">{{ sheet.title }}</h1>
+      {% if sheet.description %}<p class="pgh-lede">{{ sheet.description }}</p>{% endif %}
+      <p class="pgh-meta sh-stats">
+        {{ stats.total }} questions · {{ stats.easy }} easy · {{ stats.medium }} medium · {{ stats.hard }} hard
+        <span class="sh-summary" hidden> · <b></b> solved</span>
+      </p>
+      {% if sheet.links %}
+        <ul class="sh-links">
+          {% for label, url in sheet.links %}
+            <li><a class="sh-btn" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label }} ↗</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </header>
+    <div class="sh-tablewrap">
+      <table class="sh-table" data-sheet-questions="{{ slugs }}">
+        <caption class="sh-sr">Questions in {{ sheet.title }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Question</th>
+            <th scope="col">Level</th>
+            <th scope="col" class="sh-topic">Topic</th>
+            <th scope="col">Practice</th>
+            <th scope="col">Video</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr data-slug="{{ item.row.slug }}">
+              <td class="sh-n">{{ item.n }}</td>
+              <td>
+                <span class="sh-mark" aria-hidden="true"></span>
+                <a class="sh-name" href="{{ item.row.url }}">{{ item.row.title }}</a>
+              </td>
+              <td><span class="sh-level sh-{{ item.row.difficulty }}">{{ item.row.difficulty|capfirst }}</span></td>
+              <td class="sh-topic">{{ item.row.subject_title }}</td>
+              <td><a class="sh-btn" href="{{ item.row.url }}">Practice</a></td>
+              <td>
+                <a class="sh-btn sh-video"
+                   href="{{ item.video }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   {% if item.video_is_search %}title="Searches YouTube{% if sheet.channel %} for {{ sheet.channel }}{% endif %}"{% endif %}>▶ {% if item.video_is_search %}Find video{% else %}Watch{% endif %}</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="pgh-meta sh-back"><a href="/sheets/">← All sheets</a></p>
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
+  <script src="{% static 'js/sheets.js' %}" defer></script>
+{% endblock extra_js %}

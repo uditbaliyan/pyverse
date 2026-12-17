@@ -1,11 +1,11 @@
 {% extends "home/base_.html" %}
 
-{% load seo_tags %}
+{% load seo_tags static %}
 
 {% comment %}
-`/sheets/`: every curated sheet with its questions, in the sheet's own order. Plain
-static HTML, one row per problem linking to its canonical `/problems/<slug>/` page.
-Each sheet also has a page of its own at `/problems/list/<slug>/`.
+`/sheets/`: one card per sheet, in the playground's card style (playground-hub.css). A card
+links to the sheet's own page, `/problems/list/<slug>/`, which lists the questions with
+their practice and video links. Cards are plain links; progress is added by sheets.js.
 {% endcomment %}
 {% block head_meta %}
   {% seo_meta title=seo_title description=seo_description as seo %}
@@ -16,48 +16,45 @@ Each sheet also has a page of its own at `/problems/list/<slug>/`.
   <script type="application/ld+json">
     {{ breadcrumb_ld|safe }}
   </script>
+  <link rel="stylesheet" href="{% static 'css/playground-hub.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/sheets.css' %}" />
 {% endblock extra_head %}
 {% block content %}
-  <div class="page-container pt-7 pb-[90px]">
+  <div class="page-container pgh pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">Sheets</h1>
-    <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">
-      Curated problem lists, each in the order it is meant to be solved. Pick a sheet and work down it.
-      Every question opens its own practice page.
-    </p>
-    {% for title, items in groups %}
-      <h2 class="mt-8 font-black text-[22px] tracking-tight">{{ title }}</h2>
-      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-        {% for sheet, rows in items %}
-          <li><a class="underline underline-offset-4" href="#{{ sheet.slug }}">{{ sheet.title }}</a>
-            <span class="font-mono text-[12px] text-muted">{{ rows|length }}</span></li>
+    <header class="pgh-head">
+      <p class="pgh-eyebrow">Solve them in order</p>
+      <h1 class="pgh-title">Sheets</h1>
+      <p class="pgh-lede">
+        Curated problem lists, each in the order it is meant to be solved. Open a sheet to see its
+        questions, practice each one in your browser, and watch a video walkthrough.
+      </p>
+    </header>
+    {% for title, cards in groups %}
+      <h2 class="sh-group">{{ title }}</h2>
+      <ul class="pgh-grid sh-grid">
+        {% for card in cards %}
+          <li>
+            <a class="pgh-card" href="{{ card.path }}" data-sheet-slugs="{{ card.slugs }}">
+              <p class="pgh-kind">{{ card.kind }}</p>
+              <h3 class="pgh-name">{{ card.title }}</h3>
+              <p class="pgh-desc">{{ card.description }}</p>
+              <p class="pgh-meta">{{ card.meta }}</p>
+              <p class="pgh-meta sh-progress" hidden>
+                <span class="sh-bar"><i></i></span>
+                <span class="sh-count"></span>
+              </p>
+              <span class="pgh-cta">Open sheet →</span>
+            </a>
+          </li>
         {% endfor %}
       </ul>
     {% empty %}
-      <p class="mt-8 text-body-txt">No sheets yet.</p>
-    {% endfor %}
-    {% for title, items in groups %}
-      {% for sheet, rows in items %}
-        <section class="mt-10" id="{{ sheet.slug }}">
-          <h2 class="font-black text-[22px] tracking-tight">{{ sheet.title }}
-            <span class="font-mono text-[12px] font-normal text-muted">{{ rows|length }} questions</span></h2>
-          {% if sheet.description %}
-            <p class="mt-2 max-w-[65ch] text-body-txt leading-relaxed">{{ sheet.description }}</p>
-          {% endif %}
-          <p class="mt-1 font-mono text-[12px]">
-            <a class="underline underline-offset-4"
-               href="{% url 'catalog:problems-sheet' sheet.slug %}">Open as its own page</a>
-          </p>
-          <ol class="mt-4 grid gap-1">
-            {% for row in rows %}
-              <li>
-                <a class="font-bold underline underline-offset-4" href="{{ row.url }}">{{ row.title }}</a>
-                <span class="font-mono text-[12px] text-muted">{{ row.difficulty|capfirst }} · {{ row.subject_title }}</span>
-              </li>
-            {% endfor %}
-          </ol>
-        </section>
-      {% endfor %}
+      <p class="pgh-lede">No sheets yet.</p>
     {% endfor %}
   </div>
 {% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
+  <script src="{% static 'js/sheets.js' %}" defer></script>
+{% endblock extra_js %}

@@ -282,7 +282,7 @@ def test_reserved_problem_slug_is_rejected(world):
         pb.load()
 
 
-def test_sheets_page_lists_each_sheet_and_its_questions_in_order(
+def test_sheets_page_shows_a_card_per_sheet_and_no_questions(
     world, client, sheet_dir,
 ):
     write(
@@ -297,13 +297,37 @@ def test_sheets_page_lists_each_sheet_and_its_questions_in_order(
         'title = "Blind 75"\nuids = ["problem:merge-sort"]\n',
     )
     html = client.get("/sheets/").content.decode()
-    assert 'href="#warmup"' in html  # the jump list
-    start = html.index('id="warmup"')
-    assert html.index(">Valid Parens</a>", start) < html.index(">Two Sum</a>", start)
-    assert 'href="/problems/list/warmup/"' in html  # each sheet also has its own page
+    cards = html.count('class="pgh-card"')  # the playground's card style
+    assert cards == len(pb.load().sheets)
+    assert 'href="/problems/list/warmup/"' in html
+    assert 'href="/problems/list/blind-75/"' in html
+    assert "2 questions · 1 easy · 1 medium · 0 hard" in html
+    assert "Two Sum" not in html  # questions live on the sheet's own page
     # the famous sheets come first, whatever the file names sort to
-    assert html.index("Famous interview sheets") < html.index("Beginner and practice")
-    assert html.index('id="blind-75"') < html.index('id="warmup"')
+    assert html.index("Interview sheets") < html.index("Beginner sheets")
+    assert html.index("Blind 75") < html.index("Warm-up")
+
+
+def test_sheet_page_lists_questions_in_order_with_practice_and_video(
+    world, client, sheet_dir,
+):
+    write(
+        sheet_dir,
+        "warmup.toml",
+        'title = "Warm-up"\ndescription = "Start here."\nchannel = "NeetCode"\n'
+        'uids = ["problem:valid-parens", "problem:two-sum"]\n'
+        '[[links]]\nlabel = "The list"\nurl = "https://example.org/list"\n'
+        '[videos]\n"problem:two-sum" = "https://www.youtube.com/watch?v=abc123"\n',
+    )
+    html = client.get("/problems/list/warmup/").content.decode()
+    assert html.index("Valid Parens") < html.index("Two Sum")
+    assert 'href="/problems/two-sum/"' in html  # practice
+    # the curated video wins; the other question falls back to a YouTube search
+    assert 'href="https://www.youtube.com/watch?v=abc123"' in html
+    assert "results?search_query=Valid+Parens+NeetCode" in html
+    assert 'rel="noopener noreferrer"' in html
+    assert 'href="https://example.org/list"' in html  # the sheet's resource link
+    assert 'href="/sheets/"' in html  # back to the cards
 
 
 def test_sheets_page_is_a_page_even_with_no_sheets(client, sheet_dir):
