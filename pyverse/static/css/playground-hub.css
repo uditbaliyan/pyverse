@@ -2,18 +2,18 @@
  * playground/hub.html and playground/embed.html. Same poster language as the
  * home page: hard 2px edges, 6px colour rule, 4px offset shadow. No url(). */
 .pgh {
-  --pgh-ink: #1c1b19;
-  --pgh-paper: #f4ead8;
-  --pgh-paper-2: #ebe0c8;
-  --pgh-mud: #6b6253;
+  --pgh-ink: var(--color-ink);
+  --pgh-paper: var(--color-bg);
+  --pgh-paper-2: var(--color-bg-2);
+  --pgh-mud: var(--color-muted);
   --pgh-tones: #b81e4a, #f08a00, #2f9e6a, #2f6fb0, #f2c500;
   --page-max: 1240px;
 }
 .pgh-head { padding: clamp(20px, 4vw, 48px) 0 clamp(20px, 3vw, 36px); }
-.pgh-eyebrow { margin: 0 0 12px; color: var(--pgh-mud); font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+.pgh-eyebrow { margin: 0 0 12px; color: var(--pgh-mud); font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
 .pgh-title {
   margin: 0;
-  font: 900 clamp(56px, 11vw, 132px) / 0.82 var(--pv-display, system-ui);
+  font: 900 clamp(56px, 11vw, 132px) / 0.82 var(--font-display);
   font-stretch: 62%;
   letter-spacing: -0.03em;
   color: var(--pgh-ink);
@@ -28,57 +28,6 @@
   padding: 0;
   list-style: none;
 }
-.pgh-card {
-  --tone: var(--pgh-ink);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 2px solid var(--pgh-ink);
-  border-top: 8px solid var(--tone);
-  background: var(--pgh-paper);
-  box-shadow: 4px 4px 0 var(--pgh-ink);
-  color: var(--pgh-ink);
-  text-decoration: none;
-  transition: translate 80ms, box-shadow 80ms;
-}
-.pgh-card:hover { translate: 2px 2px; box-shadow: 2px 2px 0 var(--pgh-ink); }
-.pgh-card:active { translate: 4px 4px; box-shadow: none; }
-.pgh-card:focus-visible { outline: 3px solid var(--tone); outline-offset: 4px; }
-.pgh-card > * { padding-inline: 20px; }
-.pgh-kind {
-  margin: 0;
-  padding-top: 16px;
-  color: var(--pgh-mud);
-  font: 600 12px/1 var(--font-mono, ui-monospace, monospace);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.pgh-name {
-  margin: 8px 0 0;
-  font: 900 clamp(34px, 4vw, 48px) / 0.95 var(--pv-display, system-ui);
-  font-stretch: 70%;
-  letter-spacing: -0.02em;
-}
-.pgh-desc { flex: 1; margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
-.pgh-meta { margin: 14px 0 0; color: var(--pgh-mud); font: 400 12px/1.5 var(--font-mono, ui-monospace, monospace); }
-.pgh-cta {
-  display: block;
-  margin-top: 16px;
-  padding-block: 12px;
-  border-top: 2px solid var(--pgh-ink);
-  background: var(--pgh-ink);
-  color: var(--pgh-paper);
-  font: 700 14px/1 var(--pv-display, system-ui);
-}
-.pgh-card:hover .pgh-cta { background: var(--tone); color: #fff; }
-.pgh-grid > li:nth-child(1) .pgh-card { --tone: #b81e4a; }
-.pgh-grid > li:nth-child(2) .pgh-card { --tone: #f08a00; }
-.pgh-grid > li:nth-child(3) .pgh-card { --tone: #2f9e6a; }
-.pgh-grid > li:nth-child(4) .pgh-card { --tone: #2f6fb0; }
-.pgh-grid > li:nth-child(5) .pgh-card { --tone: #f2c500; }
-/* The yellow tone fails contrast with white text, so its hover keeps dark ink. */
-.pgh-grid > li:nth-child(5) .pgh-card:hover .pgh-cta { color: var(--pgh-ink); }
-
 /* Embedded tool page */
 .pgh-frame-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 20px 0 10px; font-size: 14px; }
 .pgh-frame-bar a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
@@ -88,7 +37,6 @@
   height: min(80vh, 900px);
   min-height: 420px;
   border: 2px solid var(--pgh-ink);
-  background: #fff;
+  background: var(--color-bg);
   box-shadow: 6px 6px 0 var(--pgh-ink);
 }
-@media (prefers-reduced-motion: reduce) { .pgh-card { transition: none; } }

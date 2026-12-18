@@ -19,12 +19,12 @@
 
 :root {
   /* The five-hue series from the poster. Red is the site's own red. */
-  --pop-1: #c62828; /* red    */
+  --pop-1: var(--color-red);
   --pop-2: #f08a00; /* orange */
   --pop-3: #f2c500; /* yellow */
   --pop-4: #2f9e6a; /* green  */
   --pop-5: #2f6fb0; /* blue   */
-  --pop-ink: #1a1a1a;
+  --pop-ink: var(--color-ink);
   /* The current section's colour (set from the active nav item, see below). */
   --pop: var(--pop-1);
   --pop-rule: linear-gradient(
@@ -78,11 +78,11 @@
  * 5 About blue. The tone is a colour plus a text colour that stays readable
  * on it (cream on red and blue, ink on the lighter three).
  */
-.nav-tone-1 { --tone: var(--pop-1); --tone-ink: #f5eeda; }
+.nav-tone-1 { --tone: var(--pop-1); --tone-ink: var(--color-bg); }
 .nav-tone-2 { --tone: var(--pop-2); --tone-ink: var(--pop-ink); }
 .nav-tone-3 { --tone: var(--pop-3); --tone-ink: var(--pop-ink); }
 .nav-tone-4 { --tone: var(--pop-4); --tone-ink: var(--pop-ink); }
-.nav-tone-5 { --tone: var(--pop-5); --tone-ink: #f5eeda; }
+.nav-tone-5 { --tone: var(--pop-5); --tone-ink: var(--color-bg); }
 
 /* Hover: the section's own colour instead of black. */
 header nav a[class*="nav-tone-"]:not(.nav-active):hover,
@@ -133,6 +133,11 @@ a.card::before {
 :is(.pv-tile, a.card):nth-child(5n + 3) { --tile: var(--pop-3); }
 :is(.pv-tile, a.card):nth-child(5n + 4) { --tile: var(--pop-4); }
 :is(.pv-tile, a.card):nth-child(5n + 5) { --tile: var(--pop-5); }
+/* Cards wrapped in list items take the colour of their item. */
+li:nth-child(5n + 2) > a.card { --tile: var(--pop-2); }
+li:nth-child(5n + 3) > a.card { --tile: var(--pop-3); }
+li:nth-child(5n + 4) > a.card { --tile: var(--pop-4); }
+li:nth-child(5n + 5) > a.card { --tile: var(--pop-5); }
 
 /* Quiz cards: `.pe-card` (practice-engine.css) overrides the border, radius and
  * padding their markup asks for (3px ink, square, 18px), so they sat thin and
@@ -144,21 +149,13 @@ a.card::before {
 }
 .pe-card.pv-tile { padding: 24px 18px 18px; }
 
-/* Course cards with no image: tint the cover with the tile colour. */
-a.card .pv-cover { background-color: color-mix(in srgb, var(--tile) 32%, #f5eeda); }
-a.card .pv-cover > div {
-  font-size: 72px;
-  color: var(--pop-ink);
-  text-shadow: 4px 4px 0 var(--tile);
-}
-
 /* ── Difficulty ───────────────────────────────────────────────────────────
  * Easy green, medium orange, hard red. Text colour is picked for contrast
  * against each fill, and the word itself is always shown.
  */
 .pv-diff-easy   { background-color: var(--pop-4); color: var(--pop-ink); }
 .pv-diff-medium { background-color: var(--pop-2); color: var(--pop-ink); }
-.pv-diff-hard   { background-color: var(--pop-1); color: #f5eeda; }
+.pv-diff-hard   { background-color: var(--pop-1); color: var(--color-bg); }
 
 /* A small square before the label (Labs index), for text that stays on cream. */
 .pv-dot::before {
@@ -181,13 +178,14 @@ a.card .pv-cover > div {
  * its own badge). Specificity beats practice-engine.css regardless of order. */
 .pe-engine.pe-on-light .pe-badge.diff-easy   { background: var(--pop-4); color: var(--pop-ink); border-color: var(--pop-ink); }
 .pe-engine.pe-on-light .pe-badge.diff-medium { background: var(--pop-2); color: var(--pop-ink); border-color: var(--pop-ink); }
-.pe-engine.pe-on-light .pe-badge.diff-hard   { background: var(--pop-1); color: #f5eeda;        border-color: var(--pop-ink); }
+.pe-engine.pe-on-light .pe-badge.diff-hard   { background: var(--pop-1); color: var(--color-bg);        border-color: var(--pop-ink); }
 
 /* ── Buttons: the poster's hard-shadow press ──────────────────────────────
  * Normal and large buttons only. Small, ghost and disabled ones stay flat so
  * dense toolbars and filter chips don't grow shadows.
  */
 .btn:not(.btn-sm):not(.btn-ghost):not(:disabled):not([aria-disabled="true"]),
+a.card,
 .pv-press {
   box-shadow: 3px 3px 0 var(--pop-ink);
   transition:
@@ -198,17 +196,20 @@ a.card .pv-cover > div {
     color 150ms ease;
 }
 .btn:not(.btn-sm):not(.btn-ghost):not(:disabled):not([aria-disabled="true"]):hover,
+a.card:hover,
 .pv-press:hover {
   translate: 2px 2px;
   box-shadow: 1px 1px 0 var(--pop-ink);
 }
 .btn:not(.btn-sm):not(.btn-ghost):not(:disabled):not([aria-disabled="true"]):active,
+a.card:active,
 .pv-press:active {
   translate: 3px 3px;
   box-shadow: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .btn,
+  a.card,
   .pv-press { transition: none; }
 }
 
@@ -231,7 +232,7 @@ a.card .pv-cover > div {
 }
 .rich-text:not(.pv-body) h3 { font-size: 18px; }
 .rich-text:not(.pv-body) h4 {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -278,7 +279,7 @@ a.card .pv-cover > div {
  * beats Tailwind's `text-[#F5EEDA]` on red buttons inside light practice
  * pages: the Sheet "Resume" button read dark-on-red (~3:1). Restore cream.
  */
-.pe-engine.pe-on-light a.bg-red { color: #f5eeda; }
+.pe-engine.pe-on-light a.bg-red { color: var(--color-bg); }
 
 /* ═══ Type and brand ═════════════════════════════════════════════════════
  * Archivo is a variable font with a width axis; the poster sets its display
@@ -287,16 +288,11 @@ a.card .pv-cover > div {
  * load, the stack falls back to Inter and `font-stretch` is simply ignored,
  * which is exactly how headings looked before.
  */
-:root {
-  --pv-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Page titles, section headings and card titles. The dark practice console
- * keeps its own type. */
+/* Page titles, section headings and card titles. */
 h1.font-black:not(.pe-console *),
 h2.font-black:not(.pe-console *),
 h3.font-black:not(.pe-console *) {
-  font-family: var(--pv-display);
+  font-family: var(--font-display);
   letter-spacing: -0.01em;
 }
 h1.font-black:not(.pe-console *) { font-stretch: 76%; letter-spacing: -0.02em; }
@@ -307,7 +303,7 @@ h3.font-black:not(.pe-console *) { font-stretch: 88%; }
  * period. The square is drawn, not typed, so it stays crisp at any size and
  * can be pressed in the hero. */
 .pv-wordmark {
-  font-family: var(--pv-display);
+  font-family: var(--font-display);
   font-size: 1.2em;
   font-weight: 900;
   font-stretch: 80%;

@@ -16,7 +16,7 @@ def test_hub_has_a_card_for_every_library_and_tool(client):
     response = client.get("/playground/")
     assert response.status_code == HTTPStatus.OK
     html = response.content.decode()
-    hrefs = re.findall(r'<a class="pgh-card" href="([^"]+)"', html)
+    hrefs = re.findall(r'<a class="card[^"]*" href="([^"]+)"', html)
     libs = sorted(load_libraries(), key=lambda x: (x.slug != "python", x.title.lower()))
     expected = [lib.path for lib in libs] + [t.path for t in EMBEDDED_TOOLS]
     assert hrefs == expected

@@ -62,7 +62,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .pe-app ::-webkit-scrollbar-thumb {
       background: var(--bg4);
-      border-radius: 2px;
+      border-radius: 0;
     }
 
     .pe-app .hidden {
@@ -106,9 +106,9 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       align-items: center;
       gap: 7px;
       padding: 3px 10px;
-      border: 1px solid #1a1a1a;
-      background: #f5eeda;
-      color: #3a3529;
+      border: 1px solid var(--color-ink);
+      background: var(--color-bg);
+      color: var(--color-body-txt);
       text-transform: none;
       letter-spacing: .02em;
       white-space: nowrap;
@@ -117,18 +117,18 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .pe-runtime .sdot {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
-      background: #f0a140;
+      border-radius: 0;
+      background: var(--amber);
       flex-shrink: 0;
     }
 
     .pe-runtime .sdot.ready {
-      background: #3dd68c;
+      background: var(--green);
       animation: none;
     }
 
     .pe-runtime .sdot.failed {
-      background: #f26d6d;
+      background: var(--red);
     }
 
     @keyframes blink {
@@ -173,7 +173,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .tbtn {
       padding: 9px 15px;
-      font-family: var(--sans);
+      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
       color: var(--text2);
@@ -209,7 +209,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       display: inline-flex;
       align-items: center;
       padding: 2px 9px;
-      border-radius: 999px;
+      border-radius: 0;
       font-size: 11px;
       font-weight: 600;
       margin-left: 8px;
@@ -236,7 +236,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .sig {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--text1);
       margin-left: 10px;
@@ -259,27 +259,27 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .ptext code,
     code.ic {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11.5px;
       background: var(--bg3);
       color: var(--accent);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: 0;
       border: 1px solid var(--border);
     }
 
     .ex {
       background: var(--bg2);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 0;
       padding: 12px 14px;
       margin-bottom: 10px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
     }
 
     .ex-lbl {
-      font-family: var(--sans);
+      font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 600;
       color: var(--text2);
@@ -315,7 +315,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .ci {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text1);
       line-height: 2;
@@ -324,13 +324,13 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .hint-item {
       border: 1px solid var(--border);
       background: var(--bg2);
-      border-radius: 9px;
+      border-radius: 0;
       padding: 12px 14px;
       margin-bottom: 9px;
     }
 
     .hint-tier {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .07em;
@@ -349,7 +349,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .hint-locked {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text2);
     }
@@ -360,7 +360,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .eapproach {
       padding: 13px 15px;
-      border-radius: 9px;
+      border-radius: 0;
       border: 1px solid var(--border);
       background: var(--bg2);
       margin-bottom: 11px;
@@ -395,10 +395,10 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .ctag {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11px;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 0;
       border: 1px solid var(--border);
     }
 
@@ -418,7 +418,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       font-size: 10px;
       font-weight: 600;
       padding: 1px 7px;
-      border-radius: 999px;
+      border-radius: 0;
       background: var(--accent-dim);
       color: var(--accent);
       border: 1px solid rgba(124, 106, 247, .2);
@@ -429,18 +429,18 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .sol-block {
       background: var(--bg0);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 0;
       padding: 16px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.85;
       overflow-x: auto;
-      color: #a8b5c8;
+      color: var(--text1);
       white-space: pre;
     }
 
     .sub-empty {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text2);
       font-style: italic;
@@ -451,7 +451,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       align-items: center;
       justify-content: space-between;
       padding: 9px 13px;
-      border-radius: 8px;
+      border-radius: 0;
       border: 1px solid var(--border);
       background: var(--bg2);
       margin-bottom: 7px;
@@ -474,11 +474,11 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .sbadge {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 600;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 0;
       letter-spacing: .04em;
     }
 
@@ -501,13 +501,13 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .stime {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text2);
     }
 
     .slat {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text1);
       font-weight: 500;
@@ -520,12 +520,12 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
-      border-radius: 999px;
+      border-radius: 0;
       background: var(--accent);
-      color: #fff;
+      color: var(--color-ink);
       font-size: 9px;
       font-weight: 700;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       margin-left: 5px;
     }
 
@@ -549,7 +549,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .lang-tag {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text2);
       display: flex;
@@ -560,8 +560,8 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .ldot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
-      background: #4b8bbe;
+      border-radius: 0;
+      background: var(--blue);
     }
 
     .eactions {
@@ -575,8 +575,8 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
       align-items: center;
       gap: 5px;
       padding: 5px 13px;
-      border-radius: 6px;
-      font-family: var(--sans);
+      border-radius: 0;
+      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -615,12 +615,12 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .btn-run:hover {
       background: var(--green-dim);
-      border-color: rgba(61, 214, 140, .4);
+      border-color: color-mix(in srgb, var(--green) 40%, transparent);
     }
 
     .btn-acc {
       background: var(--accent);
-      color: #fff;
+      color: var(--color-ink);
       box-shadow: 0 0 18px rgba(124, 106, 247, .28);
     }
 
@@ -643,7 +643,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .CodeMirror {
       flex: 1;
       height: 100% !important;
-      font-family: var(--mono) !important;
+      font-family: var(--font-mono) !important;
       font-size: 13px !important;
       background: var(--bg0) !important;
       color: var(--text0) !important;
@@ -687,16 +687,16 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .CodeMirror-matchingbracket {
       color: var(--green) !important;
-      background: rgba(61, 214, 140, 0.15) !important;
+      background: color-mix(in srgb, var(--green) 15%, transparent) !important;
       outline: 1px solid rgba(61, 214, 140, 0.4) !important;
     }
 
     .cm-keyword {
-      color: #c792ea !important;
+      color: #ff8a7a !important;
     }
 
     .cm-builtin {
-      color: #82aaff !important;
+      color: #86bcff !important;
     }
 
     .cm-def {
@@ -717,7 +717,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .cm-string,
     .cm-string-2 {
-      color: #f07178 !important;
+      color: #ff8a7a !important;
     }
 
     .cm-comment {
@@ -763,7 +763,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
 
     .btbtn {
       padding: 8px 14px;
-      font-family: var(--sans);
+      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
       color: var(--text2);
@@ -804,7 +804,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .plbl {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text2);
       font-weight: 500;
@@ -815,9 +815,9 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .pinput {
       background: var(--bg0);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 0;
       padding: 7px 10px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--amber);
       outline: none;
@@ -835,7 +835,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     .terminal {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text1);
       line-height: 1.8;
@@ -872,14 +872,14 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .mcard {
       background: var(--bg0);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 0;
       padding: 9px 11px;
     }
 
     .mlbl {
       font-size: 10px;
       color: var(--text2);
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: .05em;
       margin-bottom: 3px;
@@ -888,7 +888,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     .mval {
       font-size: 17px;
       font-weight: 700;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
     }
 
     .mval.g {
@@ -921,12 +921,12 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
     }
 
     kbd {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text2);
       background: var(--bg3);
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 0;
       padding: 1px 4px;
     }
 

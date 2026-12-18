@@ -26,7 +26,7 @@ YouTube link from the sheet file, else a YouTube search for the question and the
       <p class="pgh-eyebrow">{{ kind }}</p>
       <h1 class="pgh-title sh-title">{{ sheet.title }}</h1>
       {% if sheet.description %}<p class="pgh-lede">{{ sheet.description }}</p>{% endif %}
-      <p class="pgh-meta sh-stats">
+      <p class="card-meta sh-stats">
         {{ stats.total }} questions · {{ stats.easy }} easy · {{ stats.medium }} medium · {{ stats.hard }} hard
         <span class="sh-summary" hidden> · <b></b> solved</span>
       </p>
@@ -74,7 +74,7 @@ YouTube link from the sheet file, else a YouTube search for the question and the
         </tbody>
       </table>
     </div>
-    <p class="pgh-meta sh-back"><a href="/sheets/">← All sheets</a></p>
+    <p class="card-meta sh-back"><a href="/sheets/">← All sheets</a></p>
   </div>
 {% endblock content %}
 {% block extra_js %}

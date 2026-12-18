@@ -23,7 +23,7 @@ Canonical is the request path (page N is its own page); the title carries "Page 
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ subject.title }}</h1>
+    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">{{ subject.title }}</h1>
     {% if subject.description and page_number == 1 %}<p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ subject.description }}</p>{% endif %}
     <nav class="pv-pager" aria-label="Sections">
       {% for t in tabs %}

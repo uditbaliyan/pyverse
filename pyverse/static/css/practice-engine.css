@@ -17,9 +17,9 @@
 .pe-console {
   display: flex;
   flex-direction: column;
-  border: 3px solid #1a1a1a;
-  background: #1a1a1a;
-  box-shadow: 4px 4px 0 0 #1a1a1a;
+  border: 3px solid var(--color-ink);
+  background: var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
   overflow: hidden;
 }
 .pe-console-bar {
@@ -28,13 +28,13 @@
   justify-content: space-between;
   gap: 12px;
   padding: 8px 14px;
-  background: #d6cebd;
-  border-bottom: 3px solid #1a1a1a;
-  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  background: var(--color-device);
+  border-bottom: 3px solid var(--color-ink);
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #6b6355;
+  color: var(--color-body-txt);
 }
 
 /* ── Engine tokens on a light page ────────────────────────────────────
@@ -50,58 +50,58 @@
   min-height: 0;
 }
 /* The site palette, re-pointed onto the engine tokens. This used to ride on
- * Tailwind arbitrary-property classes (`[--bg0:#F5EEDA]` …) that only beat
+ * Tailwind arbitrary-property classes (`[--bg0:var(--color-bg)]` …) that only beat
  * `.pe-engine` when Tailwind's stylesheet happened to land after this file:
  * with the other order the whole block went near-black with white text on
  * cream cards. Two classes outrank `.pe-engine` whatever the load order. */
 .pe-engine.pe-on-light {
-  --bg0: #f5eeda; --bg1: #f5eeda; --bg2: #ede6d2; --bg3: #d6cebd; --bg4: #d6cebd;
-  --border: rgba(26, 26, 26, 0.15); --border-hi: #1a1a1a;
-  --text0: #1a1a1a; --text1: #3a3529; --text2: #6b6355;
-  --accent: #c62828; --accent-dim: rgba(198, 40, 40, 0.12);
-  --green: #3d4f2f; --green-dim: rgba(200, 213, 185, 0.55);
-  --red: #c62828; --red-dim: rgba(198, 40, 40, 0.12);
-  --amber: #6b6355; --amber-dim: rgba(214, 206, 189, 0.7);
-  --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+  --bg0: var(--color-bg); --bg1: var(--color-bg); --bg2: var(--color-bg-2); --bg3: var(--color-device); --bg4: var(--color-device);
+  --border: rgba(26, 26, 26, 0.15); --border-hi: var(--color-ink);
+  --text0: var(--color-ink); --text1: var(--color-body-txt); --text2: var(--color-muted);
+  --accent: var(--color-red); --accent-dim: rgba(198, 40, 40, 0.12);
+  --green: var(--color-screen-dk); --green-dim: rgba(200, 213, 185, 0.55);
+  --red: var(--color-red); --red-dim: rgba(198, 40, 40, 0.12);
+  --amber: var(--color-muted); --amber-dim: rgba(214, 206, 189, 0.7);
   background: transparent;
-  color: #1a1a1a;
-  font-family: var(--sans);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   min-height: 0;
 }
 .pe-on-light .pe-dot { background: rgba(26, 26, 26, 0.12); }
-.pe-on-light .pe-dot.on { background: #c62828; }
+.pe-on-light .pe-dot.on { background: var(--color-red); }
 
 .pe-engine {
-  --bg0: #0d0f14;
-  --bg1: #12151c;
-  --bg2: #181c25;
-  --bg3: #1e2330;
-  --bg4: #252b3b;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-hi: rgba(255, 255, 255, 0.13);
-  --text0: #e8ecf5;
-  --text1: #9ba3bc;
-  --text2: #4e5670;
-  --accent: #7c6af7;
-  --accent-dim: rgba(124, 106, 247, 0.14);
-  --green: #3dd68c;
-  --green-dim: rgba(61, 214, 140, 0.11);
-  --red: #f26d6d;
-  --red-dim: rgba(242, 109, 109, 0.11);
-  --amber: #f0a140;
-  --amber-dim: rgba(240, 161, 64, 0.11);
-  --blue: #5aacf7;
-  --mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
-  --sans: "Syne", system-ui, sans-serif;
+  /* The dark console uses the site's own ink and cream: surfaces are ink with a
+     little cream mixed in, text is cream, and the accent and status colours are
+     the light tints of the status tokens. --text2 is >= 4.5:1 on --bg0..--bg4. */
+  --bg0: var(--color-ink);
+  --bg1: color-mix(in srgb, var(--color-bg) 4%, var(--color-ink));
+  --bg2: color-mix(in srgb, var(--color-bg) 8%, var(--color-ink));
+  --bg3: color-mix(in srgb, var(--color-bg) 13%, var(--color-ink));
+  --bg4: color-mix(in srgb, var(--color-bg) 20%, var(--color-ink));
+  --border: color-mix(in srgb, var(--color-bg) 14%, transparent);
+  --border-hi: color-mix(in srgb, var(--color-bg) 28%, transparent);
+  --text0: var(--color-bg);
+  --text1: var(--color-device);
+  --text2: color-mix(in srgb, var(--color-bg) 72%, var(--color-ink));
+  --accent: var(--color-screen);
+  --accent-dim: color-mix(in srgb, var(--color-screen) 16%, transparent);
+  --green: var(--color-ok-bg);
+  --green-dim: color-mix(in srgb, var(--color-ok-bg) 14%, transparent);
+  --red: var(--color-err-bg);
+  --red-dim: color-mix(in srgb, var(--color-err-bg) 14%, transparent);
+  --amber: var(--color-warn-bg);
+  --amber-dim: color-mix(in srgb, var(--color-warn-bg) 14%, transparent);
+  --blue: var(--color-info-bg);
 
   background: var(--bg0);
   color: var(--text0);
-  font-family: var(--sans);
+  font-family: var(--font-sans);
   min-height: 100vh;
 }
 .pe-engine ::-webkit-scrollbar { width: 6px; height: 6px; }
 .pe-engine ::-webkit-scrollbar-track { background: transparent; }
-.pe-engine ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+.pe-engine ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 0; }
 .pe-engine a { color: inherit; text-decoration: none; }
 .pe-hidden { display: none !important; }
 
@@ -113,20 +113,20 @@
 }
 .pe-logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; }
 .pe-logo-icon {
-  width: 24px; height: 24px; background: var(--accent); border-radius: 5px;
+  width: 24px; height: 24px; background: var(--accent); border-radius: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 900; color: #fff;
+  font-size: 12px; font-weight: 900; color: var(--color-ink);
 }
 .pe-logo-sep { color: var(--text2); font-weight: 400; font-size: 13px; }
-.pe-nav { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 12px; }
+.pe-nav { display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 12px; }
 .pe-nav a { color: var(--text2); }
 .pe-nav a:hover, .pe-nav a[aria-current="page"] { color: var(--text0); }
 .pe-status-pill {
   display: flex; align-items: center; gap: 7px; padding: 4px 12px;
-  border-radius: 999px; border: 1px solid var(--border); background: var(--bg2);
-  font-family: var(--mono); font-size: 11px; color: var(--text1);
+  border-radius: 0; border: 1px solid var(--border); background: var(--bg2);
+  font-family: var(--font-mono); font-size: 11px; color: var(--text1);
 }
-.pe-sdot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+.pe-sdot { width: 6px; height: 6px; border-radius: 0; background: var(--amber); flex-shrink: 0; }
 .pe-sdot.ready { background: var(--green); animation: none; }
 .pe-sdot.failed { background: var(--red); }
 @keyframes pe-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.22; } }
@@ -134,7 +134,7 @@
 
 /* ── shell ──────────────────────────────────────────────────────────── */
 .pe-page { max-width: 1180px; margin: 0 auto; padding: 26px 20px 70px; }
-.pe-path { font-family: var(--mono); font-size: 11px; color: var(--text2); margin-bottom: 12px; }
+.pe-path { font-family: var(--font-mono); font-size: 11px; color: var(--text2); margin-bottom: 12px; }
 .pe-path a:hover { color: var(--text1); }
 .pe-sep { margin: 0 0.35rem; opacity: 0.5; }
 .pe-h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; }
@@ -147,56 +147,56 @@
   gap: 10px; margin-bottom: 18px;
 }
 .pe-stat {
-  background: var(--bg2); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 0; padding: 12px 14px;
 }
 .pe-stat-lbl {
-  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
   letter-spacing: 0.07em; color: var(--text2); margin-bottom: 6px;
 }
-.pe-stat-val { font-family: var(--mono); font-size: 22px; font-weight: 700; }
+.pe-stat-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
 .pe-stat-val.green { color: var(--green); }
 .pe-stat-val.amber { color: var(--amber); }
 .pe-stat-val.red { color: var(--red); }
 .pe-stat-val.accent { color: var(--accent); }
-.pe-stat-note { font-family: var(--mono); font-size: 10.5px; color: var(--text2); margin-top: 4px; }
+.pe-stat-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--text2); margin-top: 4px; }
 
 /* ── filter bar ─────────────────────────────────────────────────────── */
 .pe-filters {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: end;
-  background: var(--bg1); border: 1px solid var(--border); border-radius: 9px;
+  background: var(--bg1); border: 1px solid var(--border); border-radius: 0;
   padding: 12px 14px; margin-bottom: 14px;
 }
 .pe-field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1 1 150px; }
 .pe-field > label {
-  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
   letter-spacing: 0.06em; color: var(--text2);
 }
 .pe-input, .pe-select {
-  background: var(--bg0); border: 1px solid var(--border); border-radius: 6px;
-  padding: 7px 10px; font-family: var(--mono); font-size: 12px; color: var(--text0);
+  background: var(--bg0); border: 1px solid var(--border); border-radius: 0;
+  padding: 7px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--text0);
   outline: none; width: 100%;
 }
 .pe-input:focus, .pe-select:focus { border-color: var(--accent); }
 .pe-input:focus-visible, .pe-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pe-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .pe-chip {
-  font-family: var(--mono); font-size: 11px; padding: 5px 11px; cursor: pointer;
-  border-radius: 999px; border: 1px solid var(--border); background: var(--bg2);
+  font-family: var(--font-mono); font-size: 11px; padding: 5px 11px; cursor: pointer;
+  border-radius: 0; border: 1px solid var(--border); background: var(--bg2);
   color: var(--text1);
 }
 .pe-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--text0); background: var(--accent-dim); }
 .pe-chip:hover { color: var(--text0); }
 .pe-clear {
-  font-family: var(--mono); font-size: 11px; padding: 6px 12px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 11px; padding: 6px 12px; border-radius: 0;
   border: 1px solid var(--border-hi); background: var(--bg3); color: var(--text1); cursor: pointer;
 }
 .pe-clear:hover { color: var(--text0); background: var(--bg4); }
 
 /* ── problem table ──────────────────────────────────────────────────── */
-.pe-table-wrap { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--bg1); }
+.pe-table-wrap { border: 1px solid var(--border); border-radius: 0; overflow: hidden; background: var(--bg1); }
 .pe-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .pe-table th {
-  text-align: left; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
+  text-align: left; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
   letter-spacing: 0.06em; color: var(--text2); font-weight: 500;
   padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--bg2);
   white-space: nowrap;
@@ -209,36 +209,36 @@
 .pe-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .pe-table tbody tr:last-child td { border-bottom: none; }
 .pe-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
-.pe-num { font-family: var(--mono); font-size: 11.5px; color: var(--text2); }
+.pe-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--text2); }
 .pe-rowlink { font-weight: 600; }
 .pe-rowlink:hover { color: var(--accent); }
-.pe-status { font-family: var(--mono); font-size: 13px; width: 26px; }
+.pe-status { font-family: var(--font-mono); font-size: 13px; width: 26px; }
 .pe-status[data-status="solved"] { color: var(--green); }
 .pe-status[data-status="attempted"] { color: var(--amber); }
 .pe-status[data-status="todo"] { color: var(--text2); }
 .pe-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 .pe-tag {
-  font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 0;
   border: 1px solid var(--border); color: var(--text1);
 }
 .pe-tag.more { color: var(--text2); }
 .pe-empty {
-  font-family: var(--mono); font-size: 12.5px; color: var(--text2);
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--text2);
   padding: 22px 14px; text-align: center;
 }
-.pe-count-line { font-family: var(--mono); font-size: 11px; color: var(--text2); margin: 10px 2px 0; }
+.pe-count-line { font-family: var(--font-mono); font-size: 11px; color: var(--text2); margin: 10px 2px 0; }
 
 /* ── badges ─────────────────────────────────────────────────────────── */
 .pe-badge {
-  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 0;
   font-size: 11px; font-weight: 600; border: 1px solid var(--border-hi);
-  font-family: var(--sans); white-space: nowrap;
+  font-family: var(--font-sans); white-space: nowrap;
 }
 .pe-badge.diff-easy { background: var(--green-dim); color: var(--green); border-color: rgba(61, 214, 140, 0.2); }
 .pe-badge.diff-medium { background: var(--amber-dim); color: var(--amber); border-color: rgba(240, 161, 64, 0.2); }
 .pe-badge.diff-hard { background: var(--red-dim); color: var(--red); border-color: rgba(242, 109, 109, 0.2); }
 .pe-pill {
-  font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 0;
   background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(124, 106, 247, 0.2);
 }
 
@@ -246,7 +246,7 @@
 .pe-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .pe-card {
   display: block; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 9px; padding: 14px 15px; transition: border-color 0.14s, transform 0.14s;
+  border-radius: 0; padding: 14px 15px; transition: border-color 0.14s, transform 0.14s;
 }
 .pe-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
 .pe-card-title { font-size: 14.5px; font-weight: 600; margin-bottom: 5px; }
@@ -258,32 +258,32 @@
 .pe-rowtitle { flex: 1; }
 .pe-card-note { font-size: 12.5px; color: var(--text1); line-height: 1.65; margin-bottom: 10px; }
 .pe-card-note :is(p, ul, ol) { margin: 0 0 0.6em; }
-.pe-card-meta { font-family: var(--mono); font-size: 11px; color: var(--text2); display: flex; gap: 10px; flex-wrap: wrap; }
+.pe-card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text2); display: flex; gap: 10px; flex-wrap: wrap; }
 .pe-dots { display: flex; gap: 3px; margin-top: 10px; }
-.pe-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--bg4); }
+.pe-dot { width: 9px; height: 9px; border-radius: 0; background: var(--bg4); }
 .pe-dot.on { background: var(--accent); }
-.pe-bar { height: 4px; border-radius: 2px; background: var(--bg4); overflow: hidden; margin-top: 8px; }
+.pe-bar { height: 4px; border-radius: 0; background: var(--bg4); overflow: hidden; margin-top: 8px; }
 .pe-bar > span { display: block; height: 100%; background: var(--accent); }
 .pe-ring {
-  --pct: 0; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  --pct: 0; width: 40px; height: 40px; border-radius: 0; flex-shrink: 0;
   background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--bg4) 0);
   display: grid; place-items: center;
 }
 .pe-ring::after {
-  content: attr(data-label); width: 30px; height: 30px; border-radius: 50%;
+  content: attr(data-label); width: 30px; height: 30px; border-radius: 0;
   background: var(--bg2); display: grid; place-items: center;
-  font-family: var(--mono); font-size: 9.5px; color: var(--text1);
+  font-family: var(--font-mono); font-size: 9.5px; color: var(--text1);
 }
 
 /* ── trees (sheets + tracks) ────────────────────────────────────────── */
-.pe-tree { border: 1px solid var(--border); border-radius: 9px; background: var(--bg1); overflow: hidden; }
+.pe-tree { border: 1px solid var(--border); border-radius: 0; background: var(--bg1); overflow: hidden; }
 .pe-tree-head {
   display: flex; align-items: center; gap: 10px; padding: 11px 13px;
   background: var(--bg2); border-bottom: 1px solid var(--border); cursor: pointer;
   font-weight: 600; font-size: 13.5px;
 }
-.pe-tree-head .pe-caret { font-family: var(--mono); color: var(--text2); width: 12px; }
-.pe-tree-head .pe-count-pill { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--text2); }
+.pe-tree-head .pe-caret { font-family: var(--font-mono); color: var(--text2); width: 12px; }
+.pe-tree-head .pe-count-pill { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text2); }
 .pe-tree-body { display: block; }
 .pe-tree-body.collapsed { display: none; }
 .pe-row {
@@ -297,33 +297,33 @@
 
 /* ── buttons (shared) ───────────────────────────────────────────────── */
 .pe-btn {
-  display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 6px;
-  font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 0;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
   border: 1px solid var(--border-hi); background: var(--bg3); color: var(--text1);
   transition: all 0.12s; white-space: nowrap;
 }
 .pe-btn:hover:not(:disabled) { background: var(--bg4); color: var(--text0); }
 .pe-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .pe-btn.run { color: var(--green); border-color: rgba(61, 214, 140, 0.22); }
-.pe-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pe-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--color-ink); }
 .pe-btn.primary:hover { filter: brightness(1.1); }
 
 /* ── metrics + terminal (problem page + anything reporting a run) ───── */
 .pe-mrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--border); }
-.pe-mcard { background: var(--bg0); border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; }
-.pe-mlbl { font-size: 10px; color: var(--text2); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
-.pe-mval { font-size: 16px; font-weight: 700; font-family: var(--mono); }
+.pe-mcard { background: var(--bg0); border: 1px solid var(--border); border-radius: 0; padding: 9px 11px; }
+.pe-mlbl { font-size: 10px; color: var(--text2); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.pe-mval { font-size: 16px; font-weight: 700; font-family: var(--font-mono); }
 .pe-mval.g { color: var(--green); }
 .pe-mval.p { color: var(--accent); }
 .pe-mval.r { color: var(--red); }
 .pe-mval.a { color: var(--amber); }
-.pe-terminal { font-family: var(--mono); font-size: 12px; color: var(--text1); line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+.pe-terminal { font-family: var(--font-mono); font-size: 12px; color: var(--text1); line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
 .pe-terminal .tg { color: var(--green); }
 .pe-terminal .tr { color: var(--red); }
 .pe-terminal .ta { color: var(--amber); }
 .pe-terminal .td { color: var(--text2); }
 .pe-inline-code, .pe-engine code {
-  font-family: var(--mono); font-size: 11.5px; background: var(--bg3); color: var(--accent);
-  padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 11.5px; background: var(--bg3); color: var(--accent);
+  padding: 1px 5px; border-radius: 0; border: 1px solid var(--border);
 }
-.pe-kbd { font-family: var(--mono); font-size: 10px; color: var(--text2); background: var(--bg3); border: 1px solid var(--border); border-radius: 3px; padding: 1px 4px; }
+.pe-kbd { font-family: var(--font-mono); font-size: 10px; color: var(--text2); background: var(--bg3); border: 1px solid var(--border); border-radius: 0; padding: 1px 4px; }

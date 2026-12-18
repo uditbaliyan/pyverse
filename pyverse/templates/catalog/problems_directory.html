@@ -21,7 +21,7 @@ exist. The "Browse" links below are plain HTML for crawlers and no-JS readers.
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">Problems</h1>
+    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">Problems</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">
       {{ total }} problem{{ total|pluralize }}. Filter by difficulty, subject, pattern, technique, company or sheet.
     </p>
@@ -38,7 +38,7 @@ exist. The "Browse" links below are plain HTML for crawlers and no-JS readers.
          aria-live="polite"></p>
       <ol id="pd-list" class="mt-3 grid gap-1">
       </ol>
-      <button id="pd-more" type="button" class="pv-pager__btn mt-4" hidden>Show more</button>
+      <button id="pd-more" type="button" class="btn btn-secondary mt-4" hidden>Show more</button>
       <noscript>
         <p class="mt-4 text-body-txt">The filters need JavaScript. Use the lists below instead.</p>
       </noscript>

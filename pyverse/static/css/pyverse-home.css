@@ -3,7 +3,7 @@
  * Loaded only by home/home_page.html (via its `extra_head` block). Plain CSS
  * on purpose, like pyverse-pop.css, so it works without rebuilding Tailwind;
  * it reuses that file's `.nav-tone-N` classes (which set --tone) and
- * --pv-display. No url() references.
+ * --font-display. No url() references.
  *
  * The hero is the poster design from the reference page (pyverse-home.html),
  * ported rule for rule: same sizes, same shadows, same boot splash.
@@ -11,7 +11,7 @@
 
 /* ── Palette ─────────────────────────────────────────────────────────────
  * The poster's own colours, scoped to the home page body. The rest of the site
- * keeps its red (#c62828, --pop-1 in pyverse-pop.css); the poster's is a
+ * keeps its red (var(--color-red), --pop-1 in pyverse-pop.css); the poster's is a
  * crimson. To adopt it site-wide, move the --pop-* lines below into :root of
  * pyverse-pop.css (and --color-red in theme/static_src/src/styles.css). */
 .pvh-page {
@@ -20,13 +20,12 @@
   --pop-3: #f2c500;
   --pop-4: #2f9e6a;
   --pop-5: #2f6fb0;
-  --pop-ink: #1c1b19;
-  --paper: #f4ead8;
-  --paper-2: #ebe0c8;
-  --mud: #6b6253;
-  --sage: #c9d4b4;
-  --lcd-ink: #26311f;
-  --mono: "IBM Plex Mono", var(--font-mono, "JetBrains Mono"), ui-monospace, Menlo, monospace;
+  --pop-ink: var(--color-ink);
+  --paper: var(--color-bg);
+  --paper-2: var(--color-bg-2);
+  --mud: var(--color-muted);
+  --sage: var(--color-screen);
+  --lcd-ink: var(--color-screen-dk);
   --edge: 2px;
   --shadow: 4px 4px 0 var(--pop-ink);
   /* thickness of the coloured rule above each section */
@@ -42,7 +41,7 @@
   gap: clamp(20px, 3vw, 44px);
   align-items: center;
   padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 4vw, 48px);
-  font: 400 17px/1.55 var(--pv-display);
+  font: 400 17px/1.55 var(--font-display);
 }
 /* No side text: the tab is not rendered, so the copy takes the first track. */
 .pvh-hero:not(:has(.pvh-tab)) { grid-template-columns: minmax(0, 1fr) minmax(320px, 520px); }
@@ -56,7 +55,7 @@
   padding: 22px 12px;
   background: var(--pop-ink);
   color: var(--paper);
-  font: 500 13px/1 var(--mono);
+  font: 500 13px/1 var(--font-mono);
   letter-spacing: 0.14em;
   white-space: nowrap;
   writing-mode: vertical-rl;
@@ -67,7 +66,7 @@
 .pvh-title {
   margin: 0;
   color: var(--pop-ink);
-  font-family: var(--pv-display);
+  font-family: var(--font-display);
   font-size: clamp(96px, 15vw, 208px);
   font-weight: 900;
   font-stretch: 62%;
@@ -104,7 +103,7 @@
 .pvh-fine {
   margin: 22px 0 0;
   color: var(--mud);
-  font: 400 13px/1.5 var(--mono);
+  font: 400 13px/1.5 var(--font-mono);
 }
 
 /* ── The unit: a flat live-trace screen ───────────────────────────────── */
@@ -112,9 +111,9 @@
 
 .pvh-scr {
   border: 2px solid var(--pop-ink);
-  background: #1f1e1c;
+  background: var(--color-ink);
   box-shadow: 8px 8px 0 var(--pop-ink);
-  color: #efe6d2;
+  color: var(--color-bg);
 }
 .pvh-bar {
   display: flex;
@@ -124,7 +123,7 @@
   border-bottom: 2px solid var(--pop-ink);
   background: var(--paper-2);
   color: var(--pop-ink);
-  font: 600 12px/1 var(--mono);
+  font: 600 12px/1 var(--font-mono);
 }
 /* The colour strip is a progress line: a dark cover slides over the rule. */
 .pvh-sp { height: 6px; background: var(--pop-rule); }
@@ -141,13 +140,13 @@
   height: 258px;
   padding: 16px 18px;
   overflow: hidden;
-  font: 500 13px/1.6 var(--mono);
+  font: 500 13px/1.6 var(--font-mono);
 }
 .pvh-lcd .hd { margin-bottom: 8px; color: #9d9484; white-space: nowrap; }
 .pvh-lcd .code { flex: 1; }
 .pvh-lcd .ln { margin: 0 -6px; padding: 0 6px; white-space: pre; }
 /* The line Python is running right now (white on crimson is 6.6:1). */
-.pvh-lcd .ln.on { background: var(--pop-1); color: #fff; }
+.pvh-lcd .ln.on { background: var(--pop-1); color: var(--color-bg); }
 .pvh-lcd .st {
   margin-top: 2px;
   padding-top: 7px;
@@ -166,7 +165,7 @@
 .pvh-lcd.boot {
   align-items: center;
   justify-content: center;
-  font: 900 44px/1 var(--pv-display);
+  font: 900 44px/1 var(--font-display);
   font-stretch: 62%;
   letter-spacing: 0.02em;
 }
@@ -182,7 +181,7 @@
   border: 2px solid var(--pop-ink);
   background: var(--paper);
   color: var(--pop-ink);
-  font: 700 13px/1 var(--pv-display);
+  font: 700 13px/1 var(--font-display);
   cursor: pointer;
 }
 .pvh-ctl button:hover { background: var(--paper-2); }
@@ -190,7 +189,7 @@
 .pvh-hint {
   margin: 14px 0 0;
   color: #4a4338;
-  font: 400 12px/1.5 var(--mono);
+  font: 400 12px/1.5 var(--font-mono);
 }
 .pvh-hint[hidden] { display: none; }
 .pvh-hint b { color: var(--pop-ink); font-weight: 600; }
@@ -224,7 +223,7 @@
   padding-top: 10px;
   border-top: 14px solid var(--tone, var(--pop-ink));
   color: var(--pop-ink);
-  font: 800 18px/1 var(--pv-display);
+  font: 800 18px/1 var(--font-display);
   font-stretch: 85%;
   text-decoration: none;
 }
@@ -234,7 +233,7 @@
   display: block;
   margin-top: 6px;
   color: var(--mud);
-  font: 400 12px/1.4 var(--mono);
+  font: 400 12px/1.4 var(--font-mono);
 }
 @media (max-width: 560px) {
   .pvh-rail small { display: none; }
@@ -255,7 +254,7 @@
 .pvh-sec[data-c="5"] { --tone: var(--pop-5); }
 .pvh-sec > h2 {
   margin: 0 0 8px;
-  font-family: var(--pv-display);
+  font-family: var(--font-display);
   font-size: clamp(30px, 4vw, 46px);
   font-weight: 800;
   font-stretch: 80%;
@@ -279,7 +278,7 @@
 }
 .pvh-card h3 {
   margin: 12px 0 8px;
-  font-family: var(--pv-display);
+  font-family: var(--font-display);
   font-size: 30px;
   font-weight: 900;
   font-stretch: 75%;
@@ -293,7 +292,7 @@
 .pvh-pill {
   padding: 4px 8px;
   border: 1.5px solid var(--pop-ink);
-  font: 500 12px/1.2 var(--mono);
+  font: 500 12px/1.2 var(--font-mono);
 }
 .pvh-pill.on { background: var(--sage); }
 .pvh-pill.nx { border-style: dashed; color: var(--mud); }
@@ -315,7 +314,7 @@
 .pvh-lessons a:hover { text-decoration: underline; }
 .pvh-lessons i {
   color: var(--mud);
-  font: 500 12px/1.7 var(--mono);
+  font: 500 12px/1.7 var(--font-mono);
   font-style: normal;
   white-space: nowrap;
 }
@@ -331,33 +330,33 @@
   background: var(--paper);
   box-shadow: var(--shadow);
   color: var(--pop-ink);
-  font: 700 15px/1 var(--pv-display);
+  font: 700 15px/1 var(--font-display);
   text-decoration: none;
   transition: translate 80ms, box-shadow 80ms;
 }
 .pvh-page .pvh-btn:hover { translate: 2px 2px; box-shadow: 2px 2px 0 var(--pop-ink); }
 .pvh-page .pvh-btn:active { translate: 4px 4px; box-shadow: none; }
-.pvh-btn.red { background: var(--pop-1); color: #fff; }
+.pvh-btn.red { background: var(--pop-1); color: var(--color-bg); }
 
 /* Dark code panels ("terminal" cards) */
 .pvh-case {
   min-width: 0;
   border: var(--edge) solid var(--pop-ink);
   box-shadow: var(--shadow);
-  background: #1f1e1c;
-  color: #efe6d2;
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 .pvh-case .lab {
   padding: 8px 16px;
   background: #34312d;
   color: #cfc6b2;
-  font: 500 12px/1 var(--mono);
+  font: 500 12px/1 var(--font-mono);
 }
 .pvh-case pre {
   margin: 0;
   padding: 16px;
   overflow-x: auto;
-  font: 400 13px/1.6 var(--mono);
+  font: 400 13px/1.6 var(--font-mono);
 }
 .pvh-case .k { color: #e8a09c; }
 .pvh-case .g { color: #a8cfa0; }
@@ -366,7 +365,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 11px 16px;
-  font: 600 13px/1.3 var(--mono);
+  font: 600 13px/1.3 var(--font-mono);
 }
 .pvh-case.ok .res { background: var(--sage); color: var(--lcd-ink); }
 
@@ -376,7 +375,7 @@
   gap: 8px;
   align-items: center;
   margin: 0 0 20px;
-  font: 500 13px/1 var(--mono);
+  font: 500 13px/1 var(--font-mono);
 }
 .pvh-tb {
   width: 100%;
@@ -392,7 +391,7 @@
   border-bottom: 1.5px solid var(--pop-ink);
   text-align: left;
 }
-.pvh-tb th { background: var(--paper); font: 600 12px/1 var(--mono); }
+.pvh-tb th { background: var(--paper); font: 600 12px/1 var(--font-mono); }
 .pvh-tb a { color: inherit; font-weight: 600; text-decoration: none; }
 .pvh-tb a:hover { text-decoration: underline; }
 /* Level pill; the fill comes from .pv-diff-easy/medium/hard (pyverse-pop.css). */
@@ -400,8 +399,8 @@
   display: inline-block;
   padding: 2px 9px;
   border: 1.5px solid var(--pop-ink);
-  border-radius: 99px;
-  font: 600 12px/1.4 var(--mono);
+  border-radius: 0;
+  font: 600 12px/1.4 var(--font-mono);
 }
 
 /* Labs: the aliasing figure */
@@ -412,7 +411,7 @@
   background: var(--paper-2);
 }
 .pvh-fig svg { display: block; width: 100%; height: auto; }
-.pvh-fig text { fill: var(--pop-ink); font: 600 14px var(--mono); }
+.pvh-fig text { fill: var(--pop-ink); font: 600 14px var(--font-mono); }
 .pvh-fig text.nm { fill: var(--paper); }
 .pvh-fig .box { fill: var(--pop-3); stroke: var(--pop-ink); stroke-width: 2; }
 .pvh-fig line { stroke: var(--pop-ink); stroke-width: 2.5; }
@@ -426,11 +425,11 @@
   border: 2px solid var(--pop-ink);
   background: var(--paper);
   color: var(--pop-ink);
-  font: 600 13px/1 var(--mono);
+  font: 600 13px/1 var(--font-mono);
   cursor: pointer;
 }
 .pvh-fig .sw button[aria-pressed="true"] { background: var(--pop-ink); color: var(--paper); }
-.pvh-fig .cap { margin: 12px 0 0; font: 500 13px/1.4 var(--mono); }
+.pvh-fig .cap { margin: 12px 0 0; font: 500 13px/1.4 var(--font-mono); }
 .pvh-fig .sw[hidden] { display: none; }
 
 /* Python */
@@ -447,7 +446,7 @@
   padding: 8px 10px;
   background: var(--pop-ink);
   color: var(--paper);
-  font: 400 12px/1.5 var(--mono);
+  font: 400 12px/1.5 var(--font-mono);
   overflow-wrap: anywhere;
 }
 @media (max-width: 1000px) { .pvh-use { grid-template-columns: repeat(2, 1fr); } }
@@ -474,7 +473,7 @@
   padding: 12px 18px;
   background: var(--pop-ink);
   color: var(--paper);
-  font: 500 14px/1 var(--mono);
+  font: 500 14px/1 var(--font-mono);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 20px);

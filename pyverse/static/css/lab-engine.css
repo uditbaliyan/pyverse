@@ -19,20 +19,20 @@
 
 /* ── status pill, on the device bar (cream) ─────────────────────────── */
 .lab-status {
-  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
-  color: #1a1a1a;
+  color: var(--color-ink);
   border: 1px solid rgba(26, 26, 26, 0.28);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 2px 9px;
   background: rgba(255, 255, 255, 0.45);
   white-space: nowrap;
   text-transform: none;
 }
-.lab-status.ok { color: #15803d; border-color: rgba(21, 128, 61, 0.4); }
-.lab-status.busy { color: #b45309; border-color: rgba(180, 83, 9, 0.4); }
-.lab-status.err { color: #c62828; border-color: rgba(198, 40, 40, 0.4); }
+.lab-status.ok { color: var(--color-ok); border-color: color-mix(in srgb, var(--color-ok) 40%, transparent); }
+.lab-status.busy { color: var(--color-warn); border-color: color-mix(in srgb, var(--color-warn) 40%, transparent); }
+.lab-status.err { color: var(--color-err); border-color: color-mix(in srgb, var(--color-err) 40%, transparent); }
 
 /* ── shell ──────────────────────────────────────────────────────────── */
 .lab-main {
@@ -55,7 +55,7 @@
   gap: 10px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--border);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text2);
   text-transform: uppercase;
@@ -74,7 +74,7 @@
   height: 100%;
   background: var(--bg0);
   color: var(--text0);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.7;
 }
@@ -82,14 +82,15 @@
 .lab-editor pre.CodeMirror-line,
 .lab-editor pre.CodeMirror-line-like { padding: 0 14px; }
 
-/* CodeMirror 5 ships a light "default" theme (white gutter, #e8f2ff active
+/* Syntax colours match code-highlight.css (the site-wide code palette).
+   CodeMirror 5 ships a light "default" theme (white gutter, #e8f2ff active
  * line, dark-on-light tokens). The engine is a dark surface, so re-point the
  * pieces that show on it at the engine tokens. */
 .lab-editor .CodeMirror-gutters {
   background: var(--bg1);
   border-right: 1px solid var(--border);
 }
-.lab-editor .CodeMirror-linenumber { color: #5d6584; padding: 0 10px 0 12px; }
+.lab-editor .CodeMirror-linenumber { color: var(--text2); padding: 0 10px 0 12px; }
 .lab-editor .CodeMirror-activeline-gutter { background: var(--accent-dim); }
 .lab-editor .CodeMirror-activeline-gutter .CodeMirror-linenumber { color: var(--text0); }
 .lab-editor .CodeMirror-activeline-background {
@@ -98,7 +99,7 @@
 }
 .lab-editor .CodeMirror-cursor { border-left: 2px solid var(--text0); }
 .lab-editor .CodeMirror-selected,
-.lab-editor .CodeMirror-focused .CodeMirror-selected { background: rgba(124, 106, 247, 0.3); }
+.lab-editor .CodeMirror-focused .CodeMirror-selected { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 .lab-editor div.CodeMirror span.CodeMirror-matchingbracket {
   color: var(--green);
   background: var(--green-dim);
@@ -108,18 +109,18 @@
   background: var(--red-dim);
 }
 /* token palette tuned for --bg0 */
-.lab-editor .cm-s-default .cm-keyword { color: #c792ea; }
-.lab-editor .cm-s-default .cm-atom { color: #f78c6c; }
+.lab-editor .cm-s-default .cm-keyword { color: #ff8a7a; }
+.lab-editor .cm-s-default .cm-atom { color: #f2b560; }
 .lab-editor .cm-s-default .cm-number { color: var(--amber); }
-.lab-editor .cm-s-default .cm-def { color: #82aaff; }
+.lab-editor .cm-s-default .cm-def { color: #86bcff; }
 .lab-editor .cm-s-default .cm-variable { color: var(--text0); }
-.lab-editor .cm-s-default .cm-variable-2 { color: #7fdbca; }
+.lab-editor .cm-s-default .cm-variable-2 { color: #7fd8d0; }
 .lab-editor .cm-s-default .cm-variable-3,
 .lab-editor .cm-s-default .cm-type { color: var(--green); }
 .lab-editor .cm-s-default .cm-builtin { color: var(--blue); }
 .lab-editor .cm-s-default .cm-string,
 .lab-editor .cm-s-default .cm-string-2 { color: var(--green); }
-.lab-editor .cm-s-default .cm-comment { color: #6b7390; font-style: italic; }
+.lab-editor .cm-s-default .cm-comment { color: #a39a85; font-style: italic; }
 .lab-editor .cm-s-default .cm-operator,
 .lab-editor .cm-s-default .cm-punctuation { color: var(--text1); }
 .lab-editor .cm-s-default .cm-bracket { color: var(--text1); }
@@ -132,7 +133,7 @@
   padding: 12px 14px;
   background: var(--bg0);
   color: var(--text0);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.65;
   resize: none;
@@ -151,7 +152,7 @@
   flex-shrink: 0;
 }
 .lab-hint {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text2);
 }
@@ -163,7 +164,7 @@
   overflow: auto;
 }
 .lab-watch h2 {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -188,12 +189,12 @@
   flex-shrink: 0;
 }
 .lab-tab {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text1);
   background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 5px 12px;
   cursor: pointer;
 }
@@ -217,7 +218,7 @@
 .lab-line {
   display: flex;
   gap: 10px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.7;
   padding: 0 14px;
@@ -257,7 +258,7 @@
 }
 .lab-side-block.grow { flex: 1; }
 .lab-side-title {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -266,11 +267,11 @@
 }
 .lab-badge {
   display: inline-block;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text0);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 2px 9px;
   margin: 0 5px 5px 0;
 }
@@ -280,24 +281,24 @@
   display: flex;
   gap: 8px;
   align-items: baseline;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.6;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .lab-var.changed { background: var(--green-dim); }
-.lab-var-name { color: var(--info, #5aacf7); flex-shrink: 0; }
+.lab-var-name { color: var(--info, var(--blue)); flex-shrink: 0; }
 .lab-var-value {
   color: var(--text0);
   word-break: break-all;
   white-space: pre-wrap;
 }
-.lab-empty { font-size: 12px; color: var(--text2); font-family: var(--mono); }
+.lab-empty { font-size: 12px; color: var(--text2); font-family: var(--font-mono); }
 .lab-source:empty::before,
 #lab-vars:empty::before {
   display: block;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text2);
 }
@@ -305,7 +306,7 @@
 #lab-vars:empty::before { content: "no variables yet"; }
 .lab-stdout {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.6;
   color: var(--text0);
@@ -315,12 +316,12 @@
   overflow: auto;
 }
 .lab-error {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--red);
   background: var(--red-dim);
   border: 1px solid var(--red-dim);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 7px 9px;
   margin-top: 8px;
 }
@@ -350,7 +351,7 @@
 }
 .lab-graph text {
   fill: var(--text0) !important;
-  font-family: var(--mono) !important;
+  font-family: var(--font-mono) !important;
   font-size: 10px !important;
 }
 .lab-graph .edge path,
@@ -368,11 +369,11 @@
 .lab-zoom button {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg2);
   color: var(--text1);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   cursor: pointer;
 }
@@ -390,12 +391,12 @@
   flex-wrap: wrap;
 }
 .lab-btn {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text0);
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 5px 11px;
   cursor: pointer;
 }
@@ -404,12 +405,12 @@
 .lab-btn-run {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--color-ink);
   font-weight: 600;
   padding: 6px 16px;
 }
 .lab-step {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text1);
   margin-left: auto;
@@ -418,7 +419,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text2);
 }
@@ -449,7 +450,7 @@
   height: 10px;
   border: 0;
   padding: 0;
-  border-radius: 2px;
+  border-radius: 0;
   opacity: 0.35;
   cursor: pointer;
 }

@@ -21,7 +21,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
   <style>
     .nb-cell {
       margin-top: 1rem;
-      border: 1px solid rgba(128, 128, 128, .5);
+      border: 3px solid var(--color-ink);
     }
 
     .nb-head {
@@ -30,8 +30,8 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
       gap: .5rem;
       align-items: center;
       padding: .4rem .7rem;
-      border-bottom: 1px solid rgba(128, 128, 128, .5);
-      font: 12px ui-monospace, monospace;
+      border-bottom: 2px solid var(--color-ink);
+      font: 12px var(--font-mono);
     }
 
     .nb-head .grow {
@@ -42,7 +42,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
     .nb-cell .CodeMirror {
       width: 100%;
       height: 14rem;
-      font: 14px/1.5 ui-monospace, monospace;
+      font: 14px/1.5 var(--font-mono);
     }
 
     .nb-src {
@@ -50,7 +50,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
       padding: .75rem;
       overflow: auto;
       max-height: 22rem;
-      font: 13px/1.5 ui-monospace, monospace;
+      font: 13px/1.5 var(--font-mono);
       white-space: pre;
     }
 
@@ -58,8 +58,8 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
       display: none;
       margin: 0;
       padding: .75rem;
-      border-top: 1px solid rgba(128, 128, 128, .5);
-      font: 13px/1.45 ui-monospace, monospace;
+      border-top: 2px solid var(--color-ink);
+      font: 13px/1.45 var(--font-mono);
       white-space: pre-wrap;
       max-height: 20rem;
       overflow: auto;
@@ -87,18 +87,18 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
     }
 
     .nb-prose code {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
     }
 
     .nb-gate {
       margin-top: 1rem;
       padding: .8rem 1rem;
-      border: 1px dashed rgba(128, 128, 128, .6);
+      border: 2px dashed var(--color-muted);
     }
 
     .nb-solved {
       margin-left: .5rem;
-      font: 12px ui-monospace, monospace;
+      font: 12px var(--font-mono);
       border: 1px solid currentColor;
       padding: .1rem .5rem;
     }
@@ -107,7 +107,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">
+    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">
       {{ challenge.name }}<span id="nb-solved" class="nb-solved" hidden>solved</span>
     </h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ challenge.title }}</p>
@@ -126,7 +126,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
     <section class="mt-6 max-w-[65ch]" aria-labelledby="nb-algo">
       <h2 id="nb-algo" class="font-black text-[20px] tracking-tight">Algorithm</h2>
       <div class="nb-gate">
-        <button id="nb-algo-btn" type="button" class="pv-pager__btn">Stuck? Show the algorithm notes</button>
+        <button id="nb-algo-btn" type="button" class="btn btn-secondary">Stuck? Show the algorithm notes</button>
         <div id="nb-algo-body" class="nb-prose mt-3" hidden>{{ challenge.algorithm_html|safe }}</div>
       </div>
     </section>
@@ -140,8 +140,8 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
         <b>[2]</b> your code
         <span class="grow"></span>
         <span id="nb-status" class="text-muted" role="status" aria-live="polite">Loading Python…</span>
-        <button id="nb-reset" type="button" class="pv-pager__btn">Reset</button>
-        <button id="nb-run" type="button" class="pv-pager__btn" disabled>Run</button>
+        <button id="nb-reset" type="button" class="btn btn-secondary">Reset</button>
+        <button id="nb-run" type="button" class="btn" disabled>Run</button>
       </div>
       <label class="sr-only" for="nb-code">Your code</label>
       <textarea id="nb-code" spellcheck="false" autocomplete="off">{{ challenge.starter }}</textarea>
@@ -156,7 +156,7 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
       <div class="nb-head">
         <b>[3]</b> unit test (read-only)
         <span class="grow"></span>
-        <button id="nb-test" type="button" class="pv-pager__btn" disabled>Run tests</button>
+        <button id="nb-test" type="button" class="btn" disabled>Run tests</button>
       </div>
       <pre class="nb-src" id="nb-test-src">{{ challenge.test }}</pre>
       <pre id="nb-out-test"
@@ -167,12 +167,12 @@ lessons, called through PyverseRuntime.notebook(). Markup carries no inline scri
     <h2 class="mt-8 font-black text-[20px] tracking-tight">Solution</h2>
     <div class="nb-gate" id="nb-gate">
       <p class="text-body-txt">Try it first. The reference solution stays hidden until you ask.</p>
-      <button id="nb-reveal" type="button" class="pv-pager__btn mt-2">Reveal the reference solution</button>
+      <button id="nb-reveal" type="button" class="btn btn-secondary mt-2">Reveal the reference solution</button>
     </div>
     <div class="nb-cell" id="nb-solution-cell" hidden>
       <div class="nb-head">
         <b>reference</b><span class="grow"></span>
-        <button id="nb-use" type="button" class="pv-pager__btn">Copy into my cell</button>
+        <button id="nb-use" type="button" class="btn btn-secondary">Copy into my cell</button>
       </div>
       <pre class="nb-src" id="nb-solution"></pre>
     </div>

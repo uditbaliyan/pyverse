@@ -15,7 +15,7 @@
   "use strict";
 
   var VIZ_URL = "https://cdn.jsdelivr.net/npm/@viz-js/viz@3.11.0/lib/viz-standalone.js";
-  var FUNC_COLORS = ["#7c6af7", "#3dd68c", "#5aacf7", "#f0a140", "#f26d6d", "#c94090", "#0aabbc", "#9ba3bc"];
+  var FUNC_COLORS = ["#c8d5b9", "#f6e3b0", "#f4d6d2", "#d8e4ee", "#f2c500", "#f08a00", "#7fd8d0", "#d6cebd"];
 
   var root = document.getElementById("lab-root");
   if (!root) return;
@@ -468,9 +468,9 @@
 
     return (
       'digraph lab {\n' +
-      '  graph [bgcolor="transparent", rankdir="LR", nodesep="0.4", ranksep="0.8", fontname="JetBrains Mono", fontcolor="#9ba3bc"];\n' +
-      '  node [shape="record", style="filled,rounded", fillcolor="#181c25", color="#252b3b", fontname="JetBrains Mono", fontsize="10", fontcolor="#e8ecf5", margin="0.14,0.07"];\n' +
-      '  edge [color="#5aacf7", arrowsize="0.7", fontname="JetBrains Mono", fontsize="9", fontcolor="#9ba3bc"];\n  ' +
+      '  graph [bgcolor="transparent", rankdir="LR", nodesep="0.4", ranksep="0.8", fontname="JetBrains Mono", fontcolor="#d6cebd"];\n' +
+      '  node [shape="record", style="filled,rounded", fillcolor="#2c2b29", color="#3d3c39", fontname="JetBrains Mono", fontsize="10", fontcolor="#f5eeda", margin="0.14,0.07"];\n' +
+      '  edge [color="#c8d5b9", arrowsize="0.7", fontname="JetBrains Mono", fontsize="9", fontcolor="#d6cebd"];\n  ' +
       lines.join("\n  ") +
       "\n}\n"
     );

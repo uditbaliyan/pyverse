@@ -31,12 +31,12 @@ playground/libraries.py. Cards are plain links, so this page needs no JavaScript
     <ul class="pgh-grid">
       {% for card in cards %}
         <li>
-          <a class="pgh-card" href="{{ card.path }}">
-            <p class="pgh-kind">{{ card.kind }}</p>
-            <h2 class="pgh-name">{{ card.title }}</h2>
-            <p class="pgh-desc">{{ card.description }}</p>
-            <p class="pgh-meta">{{ card.meta }}</p>
-            <span class="pgh-cta">{{ card.cta }} →</span>
+          <a class="card group no-underline" href="{{ card.path }}">
+            <p class="card-eyebrow mt-2">{{ card.kind }}</p>
+            <h2 class="card-title">{{ card.title }}</h2>
+            <p class="card-desc">{{ card.description }}</p>
+            <p class="card-meta">{{ card.meta }}</p>
+            <span class="card-cta">{{ card.cta }} →</span>
           </a>
         </li>
       {% endfor %}

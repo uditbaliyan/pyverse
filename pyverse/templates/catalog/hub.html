@@ -21,15 +21,15 @@ Two views of the same data (by subject, by kind); without JavaScript both show.
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">Question Bank</h1>
+    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">Question Bank</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">Questions, puzzles and problems, grouped by subject.</p>
     <div class="mt-6 flex gap-2" data-qb-toggle hidden>
       <button type="button"
-              class="pv-pager__btn"
+              class="btn btn-secondary"
               data-view="subject"
               aria-pressed="true">By subject</button>
       <button type="button"
-              class="pv-pager__btn"
+              class="btn btn-secondary"
               data-view="kind"
               aria-pressed="false">By kind</button>
     </div>

@@ -297,7 +297,7 @@ def test_sheets_page_shows_a_card_per_sheet_and_no_questions(
         'title = "Blind 75"\nuids = ["problem:merge-sort"]\n',
     )
     html = client.get("/sheets/").content.decode()
-    cards = html.count('class="pgh-card"')  # the playground's card style
+    cards = html.count('class="card group no-underline"')  # the shared link card
     assert cards == len(pb.load().sheets)
     assert 'href="/problems/list/warmup/"' in html
     assert 'href="/problems/list/blind-75/"' in html

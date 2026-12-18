@@ -29,7 +29,7 @@ notebook-challenge.js, which marks the ones the learner has solved (localStorage
       display: block;
       height: 100%;
       padding: .7rem .9rem;
-      border: 1px solid rgba(128, 128, 128, .5);
+      border: 3px solid var(--color-ink);
       color: inherit;
       text-decoration: none;
     }
@@ -58,7 +58,7 @@ notebook-challenge.js, which marks the ones the learner has solved (localStorage
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
-    <h1 class="mt-2 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">Notebook Challenges</h1>
+    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">Notebook Challenges</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">
       Classic interview problems laid out like a notebook: read the problem, write code in a cell, run the unit test, then check the reference solution. Python runs in your browser.
     </p>

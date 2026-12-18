@@ -1,33 +1,23 @@
 {% load wagtailimages_tags %}
 
-{% comment %}A course as a card. Same .card as every other card on the site.{% endcomment %}
+{% comment %}A course as a card: the same `.card` + card-* parts as every link card on the site.{% endcomment %}
 <a href="{{ course.url }}"
-   class="card group !p-0 no-underline"
+   class="card group no-underline"
    data-course
    data-difficulty="{{ course.difficulty }}"
    data-type="{{ course.course_type }}"
    data-free="{{ course.is_free|yesno:'1,0' }}">
-  <div class="pv-cover aspect-video overflow-hidden border-b-[3px] border-ink bg-device">
-    {% if course.hero_image %}
+  {% if course.hero_image %}
+    <div class="-mx-5 -mt-5 mb-4 aspect-video overflow-hidden border-b-[3px] border-ink bg-device">
       {% image course.hero_image width-600 class="h-full w-full object-cover" alt="" %}
-    {% else %}
-      <div class="flex h-full items-center justify-center font-black text-4xl text-ink/30"
-           aria-hidden="true">{{ course.title|slice:":1" }}</div>
-    {% endif %}
-  </div>
-  <div class="flex flex-1 flex-col p-4">
-    <div class="mb-2 flex flex-wrap gap-1.5">
-      {% include "components/badge.html" with label=course.get_course_type_display %}
-      {% include "components/badge.html" with label=course.get_difficulty_display %}
-      {% if course.is_free %}
-        {% include "components/badge.html" with label="Free" tone="ok" %}
-      {% endif %}
     </div>
-    <h3 class="font-black text-lg leading-tight tracking-tight text-ink group-hover:underline">{{ course.title }}</h3>
-    {% if course.summary %}<p class="mt-1.5 line-clamp-2 text-sm text-body-txt">{{ course.summary }}</p>{% endif %}
-    <p class="mt-auto pt-3 font-mono text-xs text-muted">
-      {% if course.language %}{{ course.language }} ·{% endif %}
-      {{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }} · {{ course.estimated_hours }}h
-    </p>
-  </div>
+  {% endif %}
+  <p class="card-eyebrow {% if not course.hero_image %}mt-2{% endif %}">{{ course.get_course_type_display }} · {{ course.get_difficulty_display }}{% if course.is_free %} · Free{% endif %}</p>
+  <h3 class="card-title">{{ course.title }}</h3>
+  {% if course.summary %}<p class="card-desc line-clamp-3">{{ course.summary }}</p>{% else %}<span class="flex-1"></span>{% endif %}
+  <p class="card-meta">
+    {% if course.language %}{{ course.language }} ·{% endif %}
+    {{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }} · {{ course.estimated_hours }}h
+  </p>
+  <span class="card-cta">Open course →</span>
 </a>

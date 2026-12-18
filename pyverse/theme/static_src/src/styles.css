@@ -52,11 +52,13 @@
   /* type: Inter + JetBrains Mono are loaded once in base.html */
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Headlines and card titles. Archivo is loaded once in base.html, with the
+     width axis; before this it lived as a per-file `--pv-display` variable. */
+  --font-display: Archivo, Inter, ui-sans-serif, system-ui, sans-serif;
 
   /* hard-offset shadows: the site's "device" look */
   --shadow-device: 4px 4px 0 0 var(--color-ink);
   --shadow-card: 3px 3px 0 0 var(--color-ink);
-  --shadow-card-h: 5px 5px 0 0 var(--color-ink);
 }
 
 :root {
@@ -116,6 +118,13 @@ nav a[aria-current="page"] {
     outline-offset: 3px;
   }
 
+  /* CodeMirror keeps focus in a hidden textarea, so the editor box itself
+     carries the same ring as every other focus target. */
+  .CodeMirror-focused {
+    outline: 3px solid var(--color-red);
+    outline-offset: 3px;
+  }
+
   /* Honour the OS "reduce motion" setting. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -135,7 +144,7 @@ nav a[aria-current="page"] {
      components/button.html emits these classes; hand-written, JS-hooked
      buttons and the allauth `btn btn-primary` markup use them directly. */
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-ink bg-ink px-4 font-mono text-[13px] font-bold whitespace-nowrap text-bg no-underline transition-colors hover:border-red hover:bg-red active:translate-y-px;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-ink bg-ink px-4 font-mono text-[13px] font-bold whitespace-nowrap text-bg no-underline [transition-property:color,background-color,border-color] hover:border-red hover:bg-red active:translate-y-px;
   }
   .btn-secondary {
     @apply bg-bg text-ink hover:border-ink hover:bg-ink hover:text-bg;
@@ -325,8 +334,30 @@ nav a[aria-current="page"] {
   .card {
     @apply flex h-full flex-col border-[3px] border-ink bg-bg-2 p-5 shadow-card;
   }
-  a.card {
-    @apply transition-shadow hover:shadow-card-h;
+  /* Hover/active press for `a.card` lives with `.pv-press` in pyverse-pop.css. */
+
+  /* Card parts: the structure of the playground card, used by every link card
+     (courses, topics, playground tools). The coloured stripe on top comes from
+     `a.card::before` in pyverse-pop.css. */
+  .card-eyebrow {
+    @apply font-mono text-xs font-semibold tracking-[0.14em] text-body-txt uppercase;
+  }
+  .card-title {
+    @apply mt-2 font-display font-black leading-[0.98] tracking-tight text-ink;
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-stretch: 70%;
+  }
+  .card-desc {
+    @apply mt-3 flex-1 text-base leading-normal text-body-txt;
+  }
+  .card-meta {
+    @apply mt-3.5 font-mono text-xs leading-normal text-body-txt;
+  }
+  .card-cta {
+    @apply -mx-5 -mb-5 mt-4 block border-t-[3px] border-ink bg-ink px-5 py-3 text-sm font-bold text-bg transition-colors;
+  }
+  a.card:hover .card-cta {
+    @apply bg-red;
   }
 
   /* Wagtail rich text: brutalist list style (was an inline <style> in base_) */

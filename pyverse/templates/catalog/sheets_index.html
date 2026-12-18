@@ -35,16 +35,16 @@ their practice and video links. Cards are plain links; progress is added by shee
       <ul class="pgh-grid sh-grid">
         {% for card in cards %}
           <li>
-            <a class="pgh-card" href="{{ card.path }}" data-sheet-slugs="{{ card.slugs }}">
-              <p class="pgh-kind">{{ card.kind }}</p>
-              <h3 class="pgh-name">{{ card.title }}</h3>
-              <p class="pgh-desc">{{ card.description }}</p>
-              <p class="pgh-meta">{{ card.meta }}</p>
-              <p class="pgh-meta sh-progress" hidden>
+            <a class="card group no-underline" href="{{ card.path }}" data-sheet-slugs="{{ card.slugs }}">
+              <p class="card-eyebrow mt-2">{{ card.kind }}</p>
+              <h3 class="card-title">{{ card.title }}</h3>
+              <p class="card-desc">{{ card.description }}</p>
+              <p class="card-meta">{{ card.meta }}</p>
+              <p class="card-meta sh-progress" hidden>
                 <span class="sh-bar"><i></i></span>
                 <span class="sh-count"></span>
               </p>
-              <span class="pgh-cta">Open sheet →</span>
+              <span class="card-cta">Open sheet →</span>
             </a>
           </li>
         {% endfor %}

@@ -26,22 +26,22 @@ first Run, and only then does the browser fetch Pyodide.
       flex-wrap: wrap;
       gap: 4px;
       margin-top: 1.25rem;
-      border-bottom: 3px solid #1c1b19;
+      border-bottom: 3px solid var(--color-ink);
     }
 
     .gym-tabs a {
       padding: .6rem 1.1rem;
-      font: 700 14px/1 var(--font-sans, system-ui);
+      font: 700 14px/1 var(--font-sans);
       text-decoration: none;
-      border: 3px solid #1c1b19;
+      border: 3px solid var(--color-ink);
       border-bottom: 0;
-      background: #ebe0c8;
-      color: #1c1b19;
+      background: var(--color-bg-2);
+      color: var(--color-ink);
     }
 
     .gym-tabs a[aria-current="page"] {
-      background: #1c1b19;
-      color: #f4ead8;
+      background: var(--color-ink);
+      color: var(--color-bg);
     }
 
     .pg-toolbar {
@@ -52,26 +52,24 @@ first Run, and only then does the browser fetch Pyodide.
       margin-top: 1rem;
     }
 
-    .pg-toolbar select,
-    .pg-share input {
-      min-height: 2.75rem;
-      padding: 0 .5rem;
-      border: 1px solid rgba(128, 128, 128, .5);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-    }
-
     .pg-editor .CodeMirror {
       height: 22rem;
-      border: 1px solid rgba(128, 128, 128, .5);
+      border: 3px solid var(--color-ink);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-mono);
       font-size: 14px;
+    }
+
+    .pg-editor .CodeMirror-gutters {
+      border-right: 2px solid var(--color-ink);
+      background: var(--color-bg-2);
     }
 
     .pg-editor textarea {
       width: 100%;
       height: 22rem;
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
     }
 
     .pg-out {
@@ -80,14 +78,14 @@ first Run, and only then does the browser fetch Pyodide.
       overflow: auto;
       margin-top: .75rem;
       padding: .75rem;
-      border: 1px solid rgba(128, 128, 128, .5);
-      font-family: ui-monospace, monospace;
+      border: 3px solid var(--color-ink);
+      font-family: var(--font-mono);
       font-size: 14px;
       white-space: pre-wrap;
     }
 
     .pg-out[data-status="ERROR"] {
-      border-color: #c0392b;
+      border-color: var(--color-err);
     }
 
     .pg-share {
@@ -112,7 +110,7 @@ first Run, and only then does the browser fetch Pyodide.
       {% endfor %}
       {% for tool in tools %}<a href="{{ tool.path }}">{{ tool.title }}</a>{% endfor %}
     </nav>
-    <h1 class="mt-5 font-black text-[clamp(28px,4.5vw,48px)] leading-[0.98] tracking-tighter">{{ library.title }} Playground</h1>
+    <h1 class="mt-5 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">{{ library.title }} Playground</h1>
     <p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ library.description }}</p>
     <p id="pg-notice"
        class="mt-3 max-w-[65ch] font-mono text-[12px] text-muted">
@@ -128,16 +126,16 @@ first Run, and only then does the browser fetch Pyodide.
          data-pyodide-src="{% if needs_cdn %}{{ pyodide_cdn_url }}{% else %}{% static 'vendor/pyodide/0.27.7/pyodide.js' %}{% endif %}">
       <div class="pg-toolbar">
         <label class="sr-only" for="pg-examples">Examples</label>
-        <select id="pg-examples">
+        <select id="pg-examples" class="form-select !w-auto">
           <option value="">Load an example…</option>
         </select>
-        <button id="pg-run" type="button" class="pv-pager__btn">Run</button>
+        <button id="pg-run" type="button" class="btn">Run</button>
         <button id="pg-trace"
                 type="button"
-                class="pv-pager__btn"
+                class="btn btn-secondary"
                 title="Step through the program line by line">Trace</button>
-        <button id="pg-share" type="button" class="pv-pager__btn">Share link</button>
-        <button id="pg-clear" type="button" class="pv-pager__btn">Clear</button>
+        <button id="pg-share" type="button" class="btn btn-secondary">Share link</button>
+        <button id="pg-clear" type="button" class="btn btn-secondary">Clear</button>
         <span id="pg-status"
               class="font-mono text-[12px] text-muted"
               role="status"
@@ -145,7 +143,7 @@ first Run, and only then does the browser fetch Pyodide.
       </div>
       <div id="pg-share-row" class="pg-share" hidden>
         <label class="sr-only" for="pg-share-url">Link to this code</label>
-        <input id="pg-share-url" type="text" readonly />
+        <input id="pg-share-url" type="text" readonly class="form-control" />
       </div>
       <div class="pg-editor mt-3">
         <label class="sr-only" for="pg-code">Code</label>
