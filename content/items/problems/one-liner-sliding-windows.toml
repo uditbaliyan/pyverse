@@ -44,16 +44,26 @@ text = "<p><code>[items[i:i + n] for i in range(len(items) - n + 1)]</code> (a n
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Nested loops that copy n items for every start.</p>"
+description = "<p>For each start position, copy out the next <code>n</code> items as a window. When the list is shorter than <code>n</code> the range of starts is empty, so the result is empty.</p>"
 time_complexity = "O(n·k)"
 space_complexity = "O(n·k)"
+code = '''
+def sliding_windows(items: list[int], n: int) -> list[list[int]]:
+    windows = []
+    for start in range(len(items) - n + 1):
+        window = items[start : start + n]
+        windows.append(window)
+    return windows
+'''
+pythonic = "<p>A negative argument to <code>range</code> simply yields nothing, so a short list needs no special case, and the slice <code>items[start : start + n]</code> copies exactly one window.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>The same idea as a comprehension: one slice per valid start position, with <code>range(len(items) - n + 1)</code> giving the starts.</p>"
 time_complexity = "O(n·k)"
 space_complexity = "O(n·k)"
 is_optimal = true
+pythonic = "<p><code>items[i:i + n]</code> slices each window, and the loop-and-append is replaced by a list comprehension, which is the idiom whenever a loop just collects one value per iteration.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4], 2"

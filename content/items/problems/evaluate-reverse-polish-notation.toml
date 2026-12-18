@@ -59,10 +59,31 @@ text = "<p>Pop the right operand first, then the left. Use <code>int(left / righ
 
 [[approaches]]
 name = "Stack of operands"
-description = "<p>Numbers are pushed; operators pop two values and push one.</p>"
+description = "<p>Scan the tokens left to right. A number is pushed on the stack. An operator pops the two most recent operands (the right one first), applies the operation and pushes the result. The answer is the single value left on the stack. Division must truncate toward zero, so use <code>int(left / right)</code> rather than <code>//</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from operator import add, mul, sub
+
+def eval_rpn(tokens: list[str]) -> int:
+    ops = {
+        "+": add,
+        "-": sub,
+        "*": mul,
+        "/": lambda left, right: int(left / right),
+    }
+    stack = []
+    for token in tokens:
+        if token in ops:
+            right = stack.pop()
+            left = stack.pop()
+            stack.append(ops[token](left, right))
+        else:
+            stack.append(int(token))
+    return stack[0]
+'''
+pythonic = "<p>The reference chooses the operation with an if/elif ladder. A dictionary from token to function turns that into data: <code>ops[token](left, right)</code> looks up and calls the operation, and <code>token in ops</code> replaces the set of operator strings. The <code>operator</code> module supplies <code>add</code>, <code>sub</code> and <code>mul</code> as functions.</p>"
 
 [[trace_notes]]
 line = 5

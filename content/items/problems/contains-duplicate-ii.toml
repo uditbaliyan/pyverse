@@ -53,16 +53,22 @@ text = "<p>At index <code>i</code>, if the value is in the dict and <code>i - la
 
 [[approaches]]
 name = "Check every pair"
-description = "<p>Compare each index with the next <code>k</code> indices.</p>"
+description = "<p>Compare each element with the next <code>k</code> elements and report a match. Each element looks ahead at most <code>k</code> positions, so the total is O(n · k).</p>"
 time_complexity = "O(n·k)"
 space_complexity = "O(1)"
+code = '''
+def contains_nearby_duplicate(nums: list[int], k: int) -> bool:
+    return any(a == b for i, a in enumerate(nums) for b in nums[i + 1 : i + k + 1])
+'''
+pythonic = "<p><code>any(...)</code> stops at the first match, and the slice <code>nums[i + 1 : i + k + 1]</code> is exactly the window of the next <code>k</code> elements, so no inner index is needed.</p>"
 
 [[approaches]]
 name = "Last-seen dictionary"
-description = "<p>Only the most recent occurrence can be the closest, so one index per value is enough.</p>"
+description = "<p>Remember only the most recent index of each value. If a value was seen before, its latest previous position is the closest one, so a single distance check decides it; then overwrite that value's stored index.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>enumerate(nums)</code> provides the index and value together. <code>value in last_seen</code> is an O(1) dictionary membership test, and <code>return True</code> inside the loop exits at the first hit.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 1], 3"

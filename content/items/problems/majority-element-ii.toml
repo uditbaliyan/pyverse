@@ -63,16 +63,46 @@ text = "<p>The candidates are only possible answers: count each one at the end t
 
 [[approaches]]
 name = "Hash map count"
-description = "<p>Count every value with a dictionary.</p>"
+description = "<p>Count every value in a dictionary and keep those whose count exceeds a third of the length, in ascending order. Simple and O(n), but it needs a counter entry for every distinct value.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def majority_element_ii(nums: list[int]) -> list[int]:
+    threshold = len(nums) // 3
+    return sorted(value for value, count in Counter(nums).items() if count > threshold)
+'''
+pythonic = "<p><code>Counter(nums).items()</code> yields (value, count) pairs that the generator unpacks directly, and <code>sorted(...)</code> turns the result into the ascending list the problem asks for.</p>"
 
 [[approaches]]
 name = "Extended Boyer-Moore"
-description = "<p>Two candidates, then verify.</p>"
+description = "<p>At most two values can appear more than n/3 times, so keep two candidates with counters, as in Boyer–Moore voting: a matching value raises its counter, a free slot adopts the value, and any other value lowers both counters. A final count verifies the survivors, because the voting only proposes candidates.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def majority_element_ii(nums: list[int]) -> list[int]:
+    cand1 = cand2 = None
+    cnt1 = cnt2 = 0
+    for x in nums:
+        if x == cand1:
+            cnt1 += 1
+        elif x == cand2:
+            cnt2 += 1
+        elif cnt1 == 0:
+            cand1, cnt1 = x, 1
+        elif cnt2 == 0:
+            cand2, cnt2 = x, 1
+        else:
+            cnt1 -= 1
+            cnt2 -= 1
+    threshold = len(nums) // 3
+    return sorted(
+        c for c in (cand1, cand2) if c is not None and nums.count(c) > threshold
+    )
+'''
+pythonic = "<p><code>cand1 = cand2 = None</code> and <code>cnt1 = cnt2 = 0</code> start both slots with chained assignments. The reference verifies with a loop that only appends; the Pythonic version folds that loop and the <code>sorted</code> call into one generator expression, and <code>is not None</code> is the right test for \"a candidate exists\".</p>"
 
 [[trace_notes]]
 line = 14

@@ -39,16 +39,27 @@ text = "<p>Turn the tuples into lists: <code>[list(c) for c in zip(*pairs)]</cod
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Two lists and one loop.</p>"
+description = "<p>Prepare two empty lists and loop over the pairs, putting the number in one and the letter in the other.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def unzip_pairs(pairs: list[tuple[int, str]]) -> list[list]:
+    numbers = []
+    letters = []
+    for number, letter in pairs:
+        numbers.append(number)
+        letters.append(letter)
+    return [numbers, letters]
+'''
+pythonic = "<p><code>for number, letter in pairs</code> unpacks each tuple in the loop header, so the pair is never indexed.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Unpacking the pairs into <code>zip</code> with <code>*</code> regroups them by position: all first items together, then all second items. That is the transposition of the list of pairs, and each group becomes a list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>zip(*pairs)</code> is the inverse of <code>zip</code>: it turns a list of pairs into one tuple per position, and the comprehension <code>[list(column) for column in ...]</code> converts each tuple to a list.</p>"
 
 [[test_cases]]
 input = "[(1, 'a'), (2, 'b'), (3, 'c')]"

@@ -46,16 +46,26 @@ text = "<p>Append <code>\" \" * row + \"*\" * (n - row)</code>.</p>"
 
 [[approaches]]
 name = "Spaces then stars"
-description = "<p>Compute both counts from the row index.</p>"
+description = "<p>Row <code>row</code> has <code>row</code> leading spaces followed by <code>n - row</code> stars, so both counts follow directly from the row index.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def inverted_star_triangle(n: int) -> list[str]:
+    return [" " * row + "*" * (n - row) for row in range(n)]
+'''
+pythonic = "<p>The reference loop only appends one string per iteration, which is the shape of a list comprehension. <code>\" \" * row + \"*\" * (n - row)</code> builds each row by string repetition.</p>"
 
 [[approaches]]
 name = "Right-justify"
-description = "<p>Build the stars and use <code>str.rjust(n)</code>.</p>"
+description = "<p>Build only the stars for each row and let <code>str.rjust(n)</code> pad them on the left to width <code>n</code>, which right-aligns the triangle without computing the spaces yourself.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def inverted_star_triangle(n: int) -> list[str]:
+    return [("*" * (n - row)).rjust(n) for row in range(n)]
+'''
+pythonic = "<p><code>rjust(n)</code> is the string method for right-alignment, so the padding is expressed as \"width n\" instead of arithmetic on the row index.</p>"
 
 [[trace_notes]]
 line = 4

@@ -48,16 +48,31 @@ text = "<p>Now the problem is to count the 1 bits of that XOR value.</p>"
 
 [[approaches]]
 name = "Compare bit by bit"
-description = "<p>Shift both numbers and compare the lowest bits each time.</p>"
+description = "<p>Compare the two numbers one bit at a time: look at the lowest bit of each, count a flip if they differ, then shift both right. Stop when both are 0.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
+code = '''
+def min_bit_flips(start: int, goal: int) -> int:
+    flips = 0
+    while start or goal:
+        flips += (start ^ goal) & 1
+        start >>= 1
+        goal >>= 1
+    return flips
+'''
+pythonic = "<p><code>while start or goal:</code> relies on 0 being falsy, and <code>(start ^ goal) &amp; 1</code> is 1 when the lowest bits differ, so it can be added to <code>flips</code> without a branch. <code>start &gt;&gt;= 1</code> shifts in place.</p>"
 
 [[approaches]]
 name = "XOR then count set bits"
-description = "<p>XOR marks every differing bit; counting them gives the answer.</p>"
+description = "<p>XOR the two numbers: a 1 appears in exactly the positions where they differ. The number of flips is the number of 1 bits in that XOR.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def min_bit_flips(start: int, goal: int) -> int:
+    return (start ^ goal).bit_count()
+'''
+pythonic = "<p>The reference counts the bits of the XOR with a shifting loop. <code>int.bit_count()</code> (Python 3.10+) is the built-in way to count set bits, so the loop becomes a single method call.</p>"
 
 [[trace_notes]]
 line = 5

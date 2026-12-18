@@ -57,16 +57,30 @@ text = "<p>After exploring a choice, remove it from the path again so the next c
 
 [[approaches]]
 name = "Try every multiset"
-description = "<p>Enumerate multisets of candidates up to the target and filter by sum.</p>"
+description = "<p>Enumerate every multiset of candidates up to the longest one that could still reach the target, and keep those that sum to it. It works for small inputs, but the number of multisets explodes as the target grows.</p>"
 time_complexity = "O(too large)"
 space_complexity = "O(target)"
+code = '''
+from itertools import combinations_with_replacement
+
+def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
+    longest = target // min(candidates)
+    return [
+        list(combo)
+        for size in range(1, longest + 1)
+        for combo in combinations_with_replacement(candidates, size)
+        if sum(combo) == target
+    ]
+'''
+pythonic = "<p><code>combinations_with_replacement</code> is made for \"any number of copies of each item\", and it keeps the candidates in their original order, which is the output order the problem asks for.</p>"
 
 [[approaches]]
 name = "Backtracking with a start index"
-description = "<p>Never move backwards in the list, so each combination is built in one order only.</p>"
+description = "<p>Choose candidates left to right and never step backwards: after taking <code>candidates[i]</code>, recurse from the same <code>i</code> (reuse allowed) and not from an earlier index. Each combination is therefore built in just one order, and a candidate larger than the remainder is skipped.</p>"
 time_complexity = "O(2^target)"
 space_complexity = "O(target)"
 is_optimal = true
+pythonic = "<p><code>path[:]</code> snapshots the finished combination, and the <code>append</code> / recurse / <code>pop</code> triple undoes each choice. Passing <code>i</code> (not <code>i + 1</code>) in the recursive call is what allows reusing a number.</p>"
 
 [[trace_notes]]
 line = 12

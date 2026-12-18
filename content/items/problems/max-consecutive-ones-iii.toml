@@ -50,16 +50,43 @@ text = "<p>When the zero count goes above k, move the left edge forward until it
 
 [[approaches]]
 name = "Check every window"
-description = "<p>Count the zeros in every pair (start, end).</p>"
+description = "<p>Try every start. From it, extend the end while counting zeros and stop once the zero count passes <code>k</code>; the best window length wins. Each start can scan far, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def longest_ones(nums: list[int], k: int) -> int:
+    best = 0
+    for start in range(len(nums)):
+        zeros = 0
+        for end, x in enumerate(nums[start:], start):
+            zeros += x == 0
+            if zeros > k:
+                break
+            best = max(best, end - start + 1)
+    return best
+'''
+pythonic = "<p><code>enumerate(nums[start:], start)</code> numbers the items from <code>start</code>, so <code>end</code> is a real index. <code>zeros += x == 0</code> adds the boolean as 1 or 0, which avoids an <code>if</code>.</p>"
 
 [[approaches]]
 name = "Variable-size window"
-description = "<p>Each element enters and leaves the window at most once.</p>"
+description = "<p>Slide a window that holds at most <code>k</code> zeros. Extend the right edge every step; when the window has too many zeros, advance the left edge past one zero. Each element enters and leaves once, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def longest_ones(nums: list[int], k: int) -> int:
+    left = 0
+    zeros = 0
+    best = 0
+    for right, num in enumerate(nums):
+        zeros += num == 0
+        while zeros > k:
+            zeros -= nums[left] == 0
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+pythonic = "<p>The reference uses <code>range(len(nums))</code> and reads <code>nums[right]</code>; <code>enumerate(nums)</code> gives the index and the value together. Adding a comparison result such as <code>num == 0</code> to a counter works because a bool counts as 1 or 0.</p>"
 
 [[trace_notes]]
 line = 8

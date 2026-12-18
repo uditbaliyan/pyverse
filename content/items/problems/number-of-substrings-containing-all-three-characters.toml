@@ -44,16 +44,27 @@ text = "<p>The number of valid starts for this end is the minimum of the three l
 
 [[approaches]]
 name = "Check every substring"
-description = "<p>Test each substring for the three letters.</p>"
+description = "<p>Look at every substring of length 3 or more and count those whose letter set contains <code>a</code>, <code>b</code> and <code>c</code>. About n²/2 substrings, each with a set built from it.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def count_abc_substrings(s: str) -> int:
+    wanted = {"a", "b", "c"}
+    return sum(
+        wanted <= set(s[i:j])
+        for i in range(len(s))
+        for j in range(i + 3, len(s) + 1)
+    )
+'''
+pythonic = "<p><code>wanted &lt;= set(s[i:j])</code> is a subset test written as an operator, and summing the booleans counts the matching substrings with no counter variable.</p>"
 
 [[approaches]]
 name = "Last seen positions"
-description = "<p>Each end index adds min(last positions) + 1 valid substrings.</p>"
+description = "<p>Remember the last position of each letter. A substring ending at <code>i</code> contains all three letters when it starts at or before the earliest of those last positions, so there are <code>min(last.values()) + 1</code> valid starts. Add that for every end. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>last.values()</code> is a live view of the three positions, so <code>min(last.values())</code> finds the earliest without building a list. Starting every letter at -1 makes the count 0 until all three have appeared.</p>"
 
 [[trace_notes]]
 line = 6

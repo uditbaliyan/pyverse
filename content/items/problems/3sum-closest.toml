@@ -58,16 +58,25 @@ text = "<p>If the total is below the target move <code>left</code> right; if abo
 
 [[approaches]]
 name = "All triples"
-description = "<p>Check every combination of three.</p>"
+description = "<p>Try every set of three numbers and keep the sum nearest to <code>target</code>. It is obviously correct, but it looks at about n³/6 triples, which is far too slow once <code>nums</code> has a few hundred elements.</p>"
 time_complexity = "O(n³)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def three_sum_closest(nums: list[int], target: int) -> int:
+    sums = (sum(triple) for triple in combinations(nums, 3))
+    return min(sums, key=lambda total: abs(total - target))
+'''
+pythonic = "<p><code>itertools.combinations(nums, 3)</code> replaces three nested index loops and can never pair an element with itself. <code>min(..., key=...)</code> picks the sum with the smallest distance, so there is no best-so-far variable to keep in sync.</p>"
 
 [[approaches]]
 name = "Sort + two pointers"
-description = "<p>Fix one value and close in on the target with two pointers.</p>"
+description = "<p>Sort once, then fix <code>nums[i]</code> and sweep <code>left</code> and <code>right</code> inward over the rest. If the total is too small only moving <code>left</code> can raise it, and if it is too big only moving <code>right</code> can lower it, so every pair that cannot help is skipped. An exact hit can return at once.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>left, right = i + 1, len(nums) - 1</code> sets both pointers in one tuple assignment. <code>sorted(nums)</code> returns a new list instead of reordering the caller's input, so the function has no side effects.</p>"
 
 [[test_cases]]
 input = "[-1, 2, 1, -4], 1"

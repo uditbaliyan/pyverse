@@ -45,16 +45,28 @@ text = "<p>Append the candidate when <code>all(candidate % p != 0 for p in prime
 
 [[approaches]]
 name = "Test every smaller number"
-description = "<p>Check candidate against all d below it.</p>"
+description = "<p>Take candidates 2, 3, 4, ... and test each against every smaller number from 2 upwards; a candidate with no divisor below it is prime. Stop when <code>n</code> primes are collected, then add them. Each test scans far more numbers than it needs to.</p>"
 time_complexity = "O(p_n^2)"
 space_complexity = "O(n)"
+code = '''
+def sum_first_primes(n: int) -> int:
+    primes = []
+    candidate = 2
+    while len(primes) < n:
+        if all(candidate % d for d in range(2, candidate)):
+            primes.append(candidate)
+        candidate += 1
+    return sum(primes)
+'''
+pythonic = "<p><code>all(candidate % d for d in range(2, candidate))</code> reads \"no <code>d</code> divides the candidate\", because a non-zero remainder is truthy and <code>all</code> of an empty range is true, which is why 2 counts as prime.</p>"
 
 [[approaches]]
 name = "Test against known primes"
-description = "<p>A composite always has a smaller prime factor already in the list.</p>"
+description = "<p>A composite number always has a prime factor smaller than itself, and every smaller prime is already in the list. So test a candidate only against the primes found so far; the list grows into the answer.</p>"
 time_complexity = "O(n * p_n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>all(candidate % p != 0 for p in primes)</code> tests against just the known primes and stops at the first divisor. The primes are kept in a list and <code>sum(primes)</code> adds them at the end.</p>"
 
 [[trace_notes]]
 line = 5

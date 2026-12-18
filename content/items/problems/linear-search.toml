@@ -46,10 +46,18 @@ text = "<p>Return as soon as you find a match; only return -1 after the loop has
 
 [[approaches]]
 name = "Scan from the left"
-description = "<p>Check every element until a match.</p>"
+description = "<p>Check the elements one at a time from the left and return the position of the first match, or -1 when the end is reached without one. It uses no assumptions about order, so it works on any list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def linear_search(nums: list[int], target: int) -> int:
+    for i, value in enumerate(nums):
+        if value == target:
+            return i
+    return -1
+'''
+pythonic = "<p><code>for i in range(len(nums))</code> followed by <code>nums[i]</code> is the habit to unlearn. <code>enumerate(nums)</code> hands over the index and the value together, so there is no indexing and no chance of an off-by-one in the range.</p>"
 
 [[trace_notes]]
 line = 3

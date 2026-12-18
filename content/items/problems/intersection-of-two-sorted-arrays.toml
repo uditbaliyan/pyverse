@@ -50,16 +50,24 @@ text = "<p>Stop as soon as either list is exhausted.</p>"
 
 [[approaches]]
 name = "Counter intersection"
-description = "<p>Count both lists and take min counts.</p>"
+description = "<p>Count both lists and keep, for each value, the smaller of its two counts; <code>Counter</code>'s <code>&amp;</code> does exactly that. It ignores that the lists are sorted and uses O(n + m) extra memory.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(n + m)"
+code = '''
+from collections import Counter
+
+def intersection_sorted(a: list[int], b: list[int]) -> list[int]:
+    return sorted((Counter(a) & Counter(b)).elements())
+'''
+pythonic = "<p><code>&amp;</code> on two Counters is multiset intersection, and <code>.elements()</code> repeats each value by its count. <code>sorted(...)</code> restores ascending order, because the elements come out grouped by first appearance.</p>"
 
 [[approaches]]
 name = "Two pointers"
-description = "<p>Walk both sorted lists together.</p>"
+description = "<p>Both lists are sorted, so keep one index in each. Advance the index pointing at the smaller value; when the values are equal, record it and advance both. Each element is visited once, so O(n + m) time with no extra memory beyond the output.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(1) beyond the output"
 is_optimal = true
+pythonic = "<p><code>i = j = 0</code> starts both pointers with one chained assignment, and the <code>while i &lt; len(a) and j &lt; len(b)</code> condition ends as soon as either list is exhausted. Comparisons <code>a[i] &lt; b[j]</code> and <code>a[i] &gt; b[j]</code> plus <code>else</code> cover all three cases.</p>"
 
 [[trace_notes]]
 line = 11

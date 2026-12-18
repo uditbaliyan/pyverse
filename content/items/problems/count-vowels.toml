@@ -48,16 +48,22 @@ text = "<p>Keep the vowels in a <code>set</code> and add 1 to a counter whenever
 
 [[approaches]]
 name = "Loop with a counter"
-description = "<p>Lower-case the string and add 1 for every character in a set of vowels.</p>"
+description = "<p>Lower-case the string once, then add 1 for every character that belongs to the vowel set. Set membership is O(1), so the pass is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>set(\"aeiou\")</code> makes the membership test O(1), and <code>s.lower()</code> normalises case once so the loop needs no <code>or</code> for capitals. <code>for char in s.lower()</code> iterates characters directly.</p>"
 
 [[approaches]]
 name = "Generator and sum"
-description = "<code>sum(char in vowels for char in s.lower())</code> does the same thing in one line."
+description = "<p>The loop is just \"count the characters that are vowels\", and <code>sum</code> over a generator expresses that directly.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def count_vowels(s: str) -> int:
+    return sum(char in "aeiou" for char in s.lower())
+'''
+pythonic = "<p><code>char in \"aeiou\"</code> evaluates to a bool, and and a bool counts as 1, so <code>sum(...)</code> counts matches with no counter variable and no branch. For a five-letter set a string scan is as fast as a set lookup.</p>"
 
 [[trace_notes]]
 line = 4

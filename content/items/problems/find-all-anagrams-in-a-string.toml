@@ -57,16 +57,24 @@ text = "<p>When the arrays are equal the window ends at <code>i</code>, so it st
 
 [[approaches]]
 name = "Sort every window"
-description = "<p>Sort each substring of length <code>len(p)</code>.</p>"
+description = "<p>Slide a window of length <code>len(p)</code> across <code>s</code>, sort each window's letters and compare with the sorted letters of <code>p</code>. Every window is re-sorted from scratch, so the cost is O(n · m log m).</p>"
 time_complexity = "O(n · m log m)"
 space_complexity = "O(m)"
+code = '''
+def find_anagrams(s: str, p: str) -> list[int]:
+    target = sorted(p)
+    size = len(p)
+    return [i for i in range(len(s) - size + 1) if sorted(s[i : i + size]) == target]
+'''
+pythonic = "<p>Two lists compare equal with <code>==</code> when they hold the same items in the same order, so comparing the sorted window with <code>target</code> is the whole anagram test. The result is a list comprehension with a filter.</p>"
 
 [[approaches]]
 name = "Sliding count array"
-description = "<p>Slide and compare 26 counters.</p>"
+description = "<p>Anagrams have identical letter counts. Keep a count array for <code>p</code> and one for the current window; adding the letter that enters the window and removing the one that leaves updates it in O(1), and comparing two arrays of 26 numbers is constant time too.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Lists compare element by element, so <code>window == need</code> checks all 26 counts in one expression. <code>ord(ch) - 97</code> maps the letters a to z onto 0 to 25, and <code>enumerate(s)</code> supplies each position with its letter.</p>"
 
 [[test_cases]]
 input = "'cbaebabacd', 'abc'"

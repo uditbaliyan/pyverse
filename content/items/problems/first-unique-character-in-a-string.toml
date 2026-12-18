@@ -54,10 +54,18 @@ text = "<p>Return the first index whose letter has count 1.</p>"
 
 [[approaches]]
 name = "Two passes with counts"
-description = "<p>Count first, then scan in original order.</p>"
+description = "<p>Count every character in a first pass, then scan again in the original order and return the first position whose count is 1. The counts answer \"does it repeat anywhere\", the second pass answers \"which comes first\".</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) (26 letters)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def first_unique_char(s: str) -> int:
+    counts = Counter(s)
+    return next((i for i, ch in enumerate(s) if counts[ch] == 1), -1)
+'''
+pythonic = "<p><code>Counter(s)</code> replaces the hand-written <code>counts.get(ch, 0) + 1</code> loop. <code>next(..., -1)</code> over a generator returns the first match, or the default <code>-1</code>, so the second loop and its final <code>return -1</code> become one expression.</p>"
 
 [[test_cases]]
 input = "'leetcode'"

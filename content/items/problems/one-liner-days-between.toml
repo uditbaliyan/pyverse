@@ -51,16 +51,35 @@ text = "<p>Subtracting two datetimes gives a <code>timedelta</code>; its <code>.
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Count days year by year and month by month by hand.</p>"
+description = "<p>Convert each date to a day number by counting whole years (with the leap-year rules), then whole months, then days, and subtract the two numbers. Correct, but it re-implements the calendar.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def days_between(start: str, end: str) -> int:
+    def to_days(text: str) -> int:
+        year, month, day = map(int, text.split("-"))
+        leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+        lengths = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        y = year - 1
+        return 365 * y + y // 4 - y // 100 + y // 400 + sum(lengths[: month - 1]) + day
+
+    return to_days(end) - to_days(start)
+'''
+pythonic = "<p><code>year, month, day = map(int, text.split(\"-\"))</code> parses all three parts in one assignment, and <code>sum(lengths[: month - 1])</code> adds the lengths of the earlier months. It shows why the standard library is better here.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Parse both strings with <code>datetime.strptime</code> and subtract them: the difference of two datetimes is a <code>timedelta</code>, and its <code>.days</code> is the answer, negative when <code>end</code> is earlier.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from datetime import date
+
+def days_between(start: str, end: str) -> int:
+    return (date.fromisoformat(end) - date.fromisoformat(start)).days
+'''
+pythonic = "<p><code>date.fromisoformat</code> parses the ISO form of a date directly, with no format string to get wrong, and it works on plain dates, since the time of day is irrelevant here. Subtracting two dates gives a duration, and <code>.days</code> reads off the difference.</p>"
 
 [[test_cases]]
 input = "'2024-01-01', '2024-12-25'"

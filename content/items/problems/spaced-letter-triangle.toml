@@ -50,16 +50,36 @@ text = "<p>Keep <code>code = ord(\"A\")</code> outside the loops; append <code>c
 
 [[approaches]]
 name = "Index the alphabet"
-description = "<p>Keep a position and index into an alphabet string.</p>"
+description = "<p>The letters are consecutive, so each row is the next <code>size</code> letters of the alphabet, written with single spaces between them. Keep a position and slice the alphabet string.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+from string import ascii_uppercase
+
+def spaced_letter_triangle(n: int) -> list[str]:
+    rows = []
+    position = 0
+    for size in range(1, n + 1):
+        rows.append(" ".join(ascii_uppercase[position : position + size]))
+        position += size
+    return rows
+'''
+pythonic = "<p><code>\" \".join(...)</code> works on any iterable of strings, and a string iterates as characters, so joining a slice of the alphabet puts a space between its letters.</p>"
 
 [[approaches]]
 name = "Character codes"
-description = "<p>Count codes upwards and convert with chr.</p>"
+description = "<p>Count character codes upwards from <code>A</code>, giving each row the next <code>size</code> codes and advancing the shared counter, so the lettering carries on from row to row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+from itertools import count, islice
+
+def spaced_letter_triangle(n: int) -> list[str]:
+    letters = map(chr, count(ord("A")))
+    return [" ".join(islice(letters, size)) for size in range(1, n + 1)]
+'''
+pythonic = "<p><code>map(chr, count(ord(\"A\")))</code> is an endless stream of letters and <code>islice(letters, size)</code> takes the next <code>size</code> of them, because an iterator remembers its place. That replaces the <code>code</code> counter and the inner loop that appends to <code>letters</code>.</p>"
 
 [[trace_notes]]
 line = 7

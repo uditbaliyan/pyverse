@@ -48,16 +48,22 @@ text = "<p>Stop when fast has no room for another full step; check both odd and 
 
 [[approaches]]
 name = "Count then index"
-description = "<p>Use len(values) // 2.</p>"
+description = "<p>The list's length is known, so the middle is at index <code>len(values) // 2</code>, which is also the second of two middles for even lengths. The \"slow and fast\" trick matters for real linked lists, where you cannot index.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def middle_of_list(values: list[int]) -> int:
+    return values[len(values) // 2]
+'''
+pythonic = "<p>Floor division <code>//</code> maps a length of 5 to index 2 and a length of 4 to index 2, which is the second middle exactly as required.</p>"
 
 [[approaches]]
 name = "Slow and fast indices"
-description = "<p>Slow reaches the middle as fast reaches the end (the linked-list technique).</p>"
+description = "<p>Move a slow index one step while a fast index moves two. When the fast one reaches the end, the slow one has covered half the distance, so it is on the middle. This works on a linked list where the length is unknown.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>slow += 1</code> and <code>fast += 2</code> advance the two indexes together, and <code>while fast + 1 &lt; len(values)</code> stops when there is no complete double step left, which lands on the second middle for even lengths.</p>"
 
 [[trace_notes]]
 line = 4

@@ -43,16 +43,26 @@ text = "<p><code>{k: v for k, v in d.items() if v &gt; 0}</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and copy the matching items.</p>"
+description = "<p>Loop over the entries and copy those with a positive value into a new dictionary.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def keep_positive_values(d: dict[str, int]) -> dict[str, int]:
+    result = {}
+    for key, value in d.items():
+        if value > 0:
+            result[key] = value
+    return result
+'''
+pythonic = "<p>A new dictionary is built, so the input stays untouched, which is what \"return a new dictionary\" asks for.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A dictionary comprehension with a condition: iterate the items and keep the pairs whose value is greater than zero.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>{k: v for k, v in d.items() if v &gt; 0}</code> unpacks each pair in the header and filters with a trailing <code>if</code>, building the dictionary in one expression.</p>"
 
 [[test_cases]]
 input = "{'a': 1, 'b': -2, 'c': 0, 'd': 5}"

@@ -55,16 +55,32 @@ text = "<p>Recurse with those two counts and record the string once it reaches l
 
 [[approaches]]
 name = "Generate all, then filter"
-description = "<p>Build every one of the 2^(2n) bracket strings and keep the balanced ones.</p>"
+description = "<p>Generate every string of n <code>(</code> and n <code>)</code> characters, 2²ⁿ of them, and keep the balanced ones by scanning each with a depth counter. Most candidates are invalid early on.</p>"
 time_complexity = "O(2^(2n) * n)"
 space_complexity = "O(n)"
+code = '''
+from itertools import product
+
+def generate_parentheses(n: int) -> list[str]:
+    def balanced(s: str) -> bool:
+        depth = 0
+        for ch in s:
+            depth += 1 if ch == "(" else -1
+            if depth < 0:
+                return False
+        return depth == 0
+
+    return [s for s in map("".join, product("()", repeat=2 * n)) if balanced(s)]
+'''
+pythonic = "<p><code>depth += 1 if ch == \"(\" else -1</code> uses a conditional expression to pick the step, and <code>return depth == 0</code> returns the comparison itself.</p>"
 
 [[approaches]]
 name = "Backtracking with counts"
-description = "<p>Extend a prefix only when it can still become balanced.</p>"
+description = "<p>Extend a prefix only when it can still become balanced: add <code>(</code> while fewer than n have been opened, and add <code>)</code> only while closes are fewer than opens. Every prefix explored is valid, so no work is wasted on dead branches.</p>"
 time_complexity = "O(4^n / sqrt(n))"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Passing the counts <code>opened</code> and <code>closed</code> down the recursion avoids re-scanning the string. <code>current + \"(\"</code> builds a new string for each branch, so no undo step is needed.</p>"
 
 [[trace_notes]]
 line = 9

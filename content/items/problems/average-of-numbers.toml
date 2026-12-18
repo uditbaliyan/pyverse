@@ -37,10 +37,15 @@ text = "<p>Two built-ins are enough: one for the sum, one for the count.</p>"
 
 [[approaches]]
 name = "sum / len"
-description = "<p>Divide the total by how many numbers there are.</p>"
+description = "<p>The mean is the total divided by the count, so the solution is to compute both and divide. The reference below tallies them by hand in one loop; Python has a built-in for each job, shown in the Pythonic version.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def average(nums: list[float]) -> float:
+    return sum(nums) / len(nums)
+'''
+pythonic = "<p><code>sum(nums) / len(nums)</code> replaces the accumulator loop and the manual counter, so there are no variables to initialise or forget to update. <code>/</code> always returns a float in Python 3, so no cast is needed.</p>"
 
 [[trace_notes]]
 line = 2

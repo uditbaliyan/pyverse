@@ -41,17 +41,29 @@ tier = "solution"
 text = "<p>Loop over <code>text.split()</code> and add 1 whenever <code>token == word</code>.</p>"
 
 [[approaches]]
-name = "Substring count"
-description = "<code>text.count(word)</code> also matches inside longer words."
+name = "Tally words with a Counter"
+description = "<p>Split the text into words and tally them with a <code>Counter</code>; the answer is the tally for <code>word</code>. Comparing whole words (rather than counting substrings) is what keeps \"concat\" from counting as \"cat\".</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+from collections import Counter
+
+def count_word(text: str, word: str) -> int:
+    return Counter(text.split())[word]
+'''
+pythonic = "<p>Indexing a <code>Counter</code> with a missing key returns 0 instead of raising an error, so a word that never occurs needs no special case.</p>"
 
 [[approaches]]
 name = "Split and compare"
-description = "<p>Whole-word comparison.</p>"
+description = "<p>Split the text on whitespace and compare each token with <code>word</code>, counting the equal ones. Splitting first is what makes it a whole-word match.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def count_word(text: str, word: str) -> int:
+    return text.split().count(word)
+'''
+pythonic = "<p><code>text.split()</code> with no argument splits on any run of whitespace, and the list's <code>count</code> method does the compare-and-tally loop, so <code>text.split().count(word)</code> replaces the counter variable and the branch.</p>"
 
 [[trace_notes]]
 line = 3

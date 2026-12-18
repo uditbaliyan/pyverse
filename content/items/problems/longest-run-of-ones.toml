@@ -47,16 +47,28 @@ text = "<p>Add 1 to <code>run</code> on a 1 and update <code>best</code>; on a 0
 
 [[approaches]]
 name = "Join and split"
-description = "<p>Turn the bits into a string and split on '0'.</p>"
+description = "<p>Turn the bits into a string such as <code>\"110111\"</code>, split it on every <code>0</code>, and take the length of the longest piece. It is short, and builds a string and a list the size of the input.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def longest_ones(bits: list[int]) -> int:
+    return max(map(len, "".join(map(str, bits)).split("0")), default=0)
+'''
+pythonic = "<p><code>\"\".join(map(str, bits))</code> converts the ints to text without a loop, <code>.split(\"0\")</code> leaves just the runs of ones, and <code>max(map(len, ...), default=0)</code> returns 0 when there are no pieces.</p>"
 
 [[approaches]]
 name = "Running streak"
-description = "<p>One pass with two counters.</p>"
+description = "<p>Scan once with a running streak: add one for each 1, reset to 0 on a 0, and remember the largest streak seen. O(n) time and O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from itertools import groupby
+
+def longest_ones(bits: list[int]) -> int:
+    return max((len(list(run)) for bit, run in groupby(bits) if bit == 1), default=0)
+'''
+pythonic = "<p><code>itertools.groupby</code> splits the list into runs of equal neighbours, so the reference's <code>run</code> and <code>best</code> counters become \"the length of each run of ones, take the maximum\". <code>default=0</code> covers a list with no ones.</p>"
 
 [[trace_notes]]
 line = 9

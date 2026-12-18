@@ -52,16 +52,29 @@ text = "<code>\" \".join(\"***\")</code> gives <code>\"* * *\"</code>. Mirror wi
 
 [[approaches]]
 name = "Two loops"
-description = "<p>One loop shrinking, one growing.</p>"
+description = "<p>Build the narrowing half, whose rows lose one star and gain one indent each time, then build the widening half by counting the rows back up, skipping the single-star middle so it is not repeated.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def star_hourglass(n: int) -> list[str]:
+    shrinking = [" " * row + " ".join("*" * (n - row)) for row in range(n)]
+    growing = [" " * row + " ".join("*" * (n - row)) for row in range(n - 2, -1, -1)]
+    return shrinking + growing
+'''
+pythonic = "<p><code>\" \".join(\"*\" * (n - row))</code> joins the characters of a string of stars with spaces, which is how the stars get separated. Two ranges, one counting up and one down, drive the two halves.</p>"
 
 [[approaches]]
 name = "Mirror the top half"
-description = "<p>Build the top once; append it reversed without the middle row.</p>"
+description = "<p>The lower half is the upper half upside down without the middle row. Build the top once and append it reversed starting at the second-to-last row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def star_hourglass(n: int) -> list[str]:
+    top = [" " * row + " ".join("*" * (n - row)) for row in range(n)]
+    return top + top[-2::-1]
+'''
+pythonic = "<p><code>top[-2::-1]</code> is the reversed slice that leaves out the middle row. In the reference, each row is built in two statements (<code>stars</code>, then <code>append</code>); a comprehension builds the same rows in one expression.</p>"
 
 [[trace_notes]]
 line = 4

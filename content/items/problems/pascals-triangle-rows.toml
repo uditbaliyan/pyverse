@@ -45,16 +45,32 @@ text = "<code>row[j] = rows[i - 1][j - 1] + rows[i - 1][j]</code>."
 
 [[approaches]]
 name = "Binomial coefficients"
-description = "<p>Cell (i, j) is C(i, j); compute each directly.</p>"
+description = "<p>Cell (<code>i</code>, <code>j</code>) of Pascal's triangle is the binomial coefficient C(i, j), so each cell can be computed on its own with <code>math.comb</code> and no previous row is needed.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+from math import comb
+
+def pascal_triangle(n: int) -> list[list[int]]:
+    return [[comb(i, j) for j in range(i + 1)] for i in range(n)]
+'''
+pythonic = "<p><code>math.comb(i, j)</code> is the \"n choose k\" function from the standard library, and nested comprehensions build the rows and the cells in one expression.</p>"
 
 [[approaches]]
 name = "Build from the previous row"
-description = "<p>Each cell sums two cells above it.</p>"
+description = "<p>Every row starts and ends with 1 and each inner number is the sum of the two above it. Build each row from the previous one by adding neighbouring pairs.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def pascal_triangle(n: int) -> list[list[int]]:
+    rows = []
+    for i in range(n):
+        previous = rows[-1] if rows else []
+        rows.append([1] if i == 0 else [1, *(a + b for a, b in zip(previous, previous[1:])), 1])
+    return rows
+'''
+pythonic = "<p><code>zip(previous, previous[1:])</code> pairs every number with its right-hand neighbour, so <code>a + b</code> adds the two numbers above a cell, replacing the <code>rows[i - 1][j - 1] + rows[i - 1][j]</code> double indexing. <code>[1, *..., 1]</code> unpacks the generator between the two edge 1s.</p>"
 
 [[trace_notes]]
 line = 6

@@ -48,16 +48,28 @@ text = "<p>For each value: if it is already in the set, return True; otherwise a
 
 [[approaches]]
 name = "Compare every pair"
-description = "<p>Two nested loops. Simple, but quadratic.</p>"
+description = "<p>Compare every pair of elements and stop at the first equal pair. Two nested scans make this quadratic.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def contains_duplicate(nums: list[int]) -> bool:
+    return any(a == b for a, b in combinations(nums, 2))
+'''
+pythonic = "<p><code>combinations(nums, 2)</code> generates each pair once, and <code>any(...)</code> stops at the first equal pair, so no nested index loops are written.</p>"
 
 [[approaches]]
 name = "Set of seen values"
-description = "<p>One pass; stop as soon as a value is already in the set.</p>"
+description = "<p>Walk the list with a set of values seen so far. If the current value is already in the set the answer is True; otherwise add it. Set lookups are O(1) on average, so one pass suffices.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def contains_duplicate(nums: list[int]) -> bool:
+    return len(set(nums)) != len(nums)
+'''
+pythonic = "<p>A set keeps only distinct values, so a length mismatch between <code>set(nums)</code> and <code>nums</code> proves a duplicate in one line. It builds the whole set even when a duplicate is early; the reference loop can return sooner.</p>"
 
 [[trace_notes]]
 line = 4

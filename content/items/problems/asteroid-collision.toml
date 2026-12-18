@@ -52,16 +52,37 @@ text = "<p>Compare sizes in a loop: pop smaller tops, destroy both on a tie, and
 
 [[approaches]]
 name = "Repeat collisions until stable"
-description = "<p>Rescan the list and remove colliding pairs until nothing changes.</p>"
+description = "<p>Look for an adjacent pair where the left asteroid moves right and the right one moves left, resolve that collision, and scan again until no such pair is left. One collision can expose another, so large parts of the list are rescanned: O(n²) in the worst case.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n)"
+code = '''
+def asteroid_collision(asteroids: list[int]) -> list[int]:
+    rocks = list(asteroids)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(rocks) - 1):
+            left, right = rocks[i], rocks[i + 1]
+            if left > 0 > right:
+                if left > -right:
+                    del rocks[i + 1]
+                elif left < -right:
+                    del rocks[i]
+                else:
+                    del rocks[i : i + 2]
+                changed = True
+                break
+    return rocks
+'''
+pythonic = "<p>The chained comparison <code>left &gt; 0 &gt; right</code> reads like the idea it tests: moving right, then moving left. <code>del rocks[i : i + 2]</code> removes both asteroids with one slice deletion.</p>"
 
 [[approaches]]
 name = "Stack of survivors"
-description = "<p>Each asteroid is pushed once and popped at most once.</p>"
+description = "<p>Scan left to right keeping a stack of survivors. Only a left-moving asteroid facing a right-moving one on top of the stack can collide; keep resolving against the top until the newcomer is destroyed or the top is no threat. Every asteroid is pushed once and popped at most once.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>A plain list is the idiomatic stack. <code>stack</code> in the loop condition is a truthiness test for \"not empty\", and <code>stack[-1]</code> peeks at the top without removing it.</p>"
 
 [[trace_notes]]
 line = 8

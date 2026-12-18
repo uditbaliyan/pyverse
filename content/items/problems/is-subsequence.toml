@@ -54,10 +54,16 @@ text = "<p>When <code>t</code>'s character equals <code>s[i]</code>, advance <co
 
 [[approaches]]
 name = "Greedy with two pointers"
-description = "<p>Match each needed character at its earliest opportunity.</p>"
+description = "<p>Scan <code>t</code> once, always looking for the next unmatched character of <code>s</code>. Matching each character as early as possible can never hurt, so <code>s</code> is a subsequence exactly when every character of <code>s</code> gets matched.</p>"
 time_complexity = "O(len(t))"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def is_subsequence(s: str, t: str) -> bool:
+    remaining = iter(t)
+    return all(ch in remaining for ch in s)
+'''
+pythonic = "<p><code>iter(t)</code> makes a one-shot iterator, and <code>ch in remaining</code> consumes it up to the first match. Because the iterator remembers where it stopped, each character of <code>s</code> is searched for only in what is left of <code>t</code>, so <code>all(...)</code> expresses the two-pointer scan without an index.</p>"
 
 [[test_cases]]
 input = "'abc', 'ahbgdc'"

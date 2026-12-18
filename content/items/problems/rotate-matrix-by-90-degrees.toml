@@ -46,16 +46,31 @@ text = "<p>Only swap pairs with j > i, otherwise you swap each pair twice and un
 
 [[approaches]]
 name = "New matrix by index formula"
-description = "<code>new[j][n - 1 - i] = old[i][j]</code>"
+description = "<p>Build the result cell by cell: the value at row <code>i</code>, column <code>j</code> of the original moves to row <code>j</code>, column <code>n - 1 - i</code>. It needs no cleverness, only care with the indexes.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:
+    n = len(matrix)
+    rotated = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            rotated[j][n - 1 - i] = matrix[i][j]
+    return rotated
+'''
+pythonic = "<p><code>[[0] * n for _ in range(n)]</code> creates n separate rows; repeating one row object would make every row alias the same list.</p>"
 
 [[approaches]]
 name = "Transpose then reverse rows"
-description = "<p>Two simple passes; the in-place variant needs no copy.</p>"
+description = "<p>A clockwise quarter turn is a transpose followed by reversing every row. Swap <code>[i][j]</code> with <code>[j][i]</code> above the diagonal, then reverse each row. It also works in place, with no second matrix.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2) here, O(1) in place"
 is_optimal = true
+pythonic_code = '''
+def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:
+    return [list(row) for row in zip(*matrix[::-1])]
+'''
+pythonic = "<p>Reading the rows bottom to top with <code>matrix[::-1]</code>, then transposing with <code>zip(*...)</code>, is the same quarter turn. Each tuple that <code>zip</code> yields is one new row, and <code>list(row)</code> converts it. The reference's index swaps and <code>row.reverse()</code> calls disappear.</p>"
 
 [[trace_notes]]
 line = 7

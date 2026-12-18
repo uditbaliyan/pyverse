@@ -50,16 +50,32 @@ text = "<p>While the dictionary has more than two keys, shrink from the left, de
 
 [[approaches]]
 name = "Check every start"
-description = "<p>From each start, walk right until a third kind appears.</p>"
+description = "<p>From each starting tree, walk right collecting fruit kinds in a set and stop when a third kind appears. The longest walk wins. Each start can scan far, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def total_fruit(fruits: list[int]) -> int:
+    best = 0
+    for start in range(len(fruits)):
+        kinds = set()
+        length = 0
+        for fruit in fruits[start:]:
+            kinds.add(fruit)
+            if len(kinds) > 2:
+                break
+            length += 1
+        best = max(best, length)
+    return best
+'''
+pythonic = "<p>A set of kinds makes \"at most two kinds\" just <code>len(kinds) &gt; 2</code>, and <code>max(best, length)</code> keeps the running best without an <code>if</code>.</p>"
 
 [[approaches]]
 name = "Window with a count map"
-description = "<p>Slide a window that keeps at most two kinds.</p>"
+description = "<p>Slide a window <code>[left, right]</code> that holds at most two kinds. Add the fruit at <code>right</code>; while the window has three kinds, remove fruit from the left, deleting a kind from the map when its count hits zero. Record the window size each step. O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>enumerate(fruits)</code> gives <code>right</code> and the fruit together. <code>len(counts)</code> counts the kinds because kinds with zero fruit are deleted with <code>del counts[...]</code>, and <code>max(best, right - left + 1)</code> tracks the largest window.</p>"
 
 [[trace_notes]]
 line = 10

@@ -45,16 +45,26 @@ text = "<p>The result is the sorted smaller part, then the equal part, then the 
 
 [[approaches]]
 name = "Quick sort with three-way split"
-description = "<p>Partition into smaller / equal / larger lists and recurse.</p>"
+description = "<p>Pick the middle element as the pivot and split the values into those smaller than, equal to and larger than it. Sort the smaller and larger groups recursively and join the three parts. Keeping the equal values aside means repeated numbers can never cause endless recursion. Average O(n log n); a badly unlucky pivot gives O(n²).</p>"
 time_complexity = "O(n log n) average, O(n^2) worst"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Each group is a list comprehension with its own condition (<code>x &lt; pivot</code>, <code>x == pivot</code>, <code>x &gt; pivot</code>), which reads like the definition of the algorithm. <code>list(nums)</code> returns a copy for the base case, so the caller's list is never handed back.</p>"
 
 [[approaches]]
 name = "Selection sort"
-description = "<p>Simple but always quadratic.</p>"
+description = "<p>Repeatedly find the smallest value in the unsorted part and swap it to the front. It needs no recursion and no extra lists, but it always does about n²/2 comparisons, even on sorted input.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def quick_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for i in range(len(arr)):
+        smallest = min(range(i, len(arr)), key=lambda j: arr[j])
+        arr[i], arr[smallest] = arr[smallest], arr[i]
+    return arr
+'''
+pythonic = "<p><code>min(range(i, len(arr)), key=lambda j: arr[j])</code> finds the position of the smallest remaining value without a hand-written inner loop, and the swap <code>arr[i], arr[smallest] = arr[smallest], arr[i]</code> is a single tuple assignment.</p>"
 
 [[trace_notes]]
 line = 8

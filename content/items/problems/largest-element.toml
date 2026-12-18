@@ -42,16 +42,30 @@ text = "<p>Update the best value only when the current element is strictly great
 
 [[approaches]]
 name = "Single scan"
-description = "<p>Keep the maximum seen so far.</p>"
+description = "<p>Start with the first element as the champion and compare every other element against it, replacing it when something larger appears. One pass and O(1) extra space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def largest_element(nums: list[int]) -> int:
+    largest = nums[0]
+    for value in nums[1:]:
+        if value > largest:
+            largest = value
+    return largest
+'''
+pythonic = "<p>The reference loops <code>for i in range(1, len(nums))</code> and reads <code>nums[i]</code>. Iterating <code>for value in nums[1:]</code> hands over the values directly, with no index. (The built-in max would do all this in one call, which is why the exercise forbids it.)</p>"
 
 [[approaches]]
 name = "Sort and take the last"
-description = "<p>Sort, then read the last element.</p>"
+description = "<p>Sort a copy ascending and read the last element. It is the shortest correct approach if you may sort, but it does O(n log n) work to answer an O(n) question.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def largest_element(nums: list[int]) -> int:
+    return sorted(nums)[-1]
+'''
+pythonic = "<p>Negative indexing, <code>[-1]</code>, reads the last element without computing the length, and <code>sorted</code> returns a new list so <code>nums</code> is not reordered.</p>"
 
 [[trace_notes]]
 line = 2

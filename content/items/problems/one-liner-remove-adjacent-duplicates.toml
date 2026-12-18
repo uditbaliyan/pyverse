@@ -49,16 +49,33 @@ text = "<p><code>[x for i, x in enumerate(items) if i == 0 or x != items[i - 1]]
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and append when the value differs from the last appended value.</p>"
+description = "<p>Go through the items and skip any that equals the one just kept; keep the rest. Only neighbours are compared, so equal values that are apart survive.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def collapse_adjacent(items: list[int]) -> list[int]:
+    result = []
+    for x in items:
+        if result and result[-1] == x:
+            continue
+        result.append(x)
+    return result
+'''
+pythonic = "<p><code>result and result[-1] == x</code> uses the list's truthiness to guard the <code>result[-1]</code> lookup, and <code>continue</code> skips duplicates.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A run of equal neighbours is exactly what <code>itertools.groupby</code> groups, and its key is the repeated value, so listing the keys collapses each run to one item.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from itertools import groupby
+
+def collapse_adjacent(items: list[int]) -> list[int]:
+    return [key for key, _ in groupby(items)]
+'''
+pythonic = "<p>The reference keeps an item when <code>i == 0 or x != items[i - 1]</code>, which needs <code>enumerate</code> and a lookback index. <code>groupby</code> yields (key, group) pairs per run, and <code>_</code> marks the group as unused.</p>"
 
 [[test_cases]]
 input = "[1, 1, 2, 2, 2, 1]"

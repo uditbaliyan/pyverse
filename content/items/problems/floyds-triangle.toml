@@ -50,16 +50,35 @@ text = "<code>\" \".join(cells)</code> turns the list into one line with single 
 
 [[approaches]]
 name = "Triangular formula"
-description = "<p>Row k starts at <code>k * (k - 1) // 2 + 1</code>.</p>"
+description = "<p>Row <code>k</code> starts right after the <code>k * (k - 1) // 2</code> numbers used by earlier rows, so each row can be written straight from a <code>range</code>, with no counter shared between rows.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def floyds_triangle(n: int) -> list[str]:
+    return [
+        " ".join(map(str, range(k * (k - 1) // 2 + 1, k * (k + 1) // 2 + 1)))
+        for k in range(1, n + 1)
+    ]
+'''
+pythonic = "<p><code>map(str, range(...))</code> converts the numbers lazily and <code>\" \".join(...)</code> puts exactly one space between them, so rows have no trailing space.</p>"
 
 [[approaches]]
 name = "Running counter"
-description = "<p>One counter hands out the numbers across all rows.</p>"
+description = "<p>Keep one counter outside the loops. Row <code>size</code> takes the next <code>size</code> numbers from it, joined by single spaces, so numbering simply continues from the end of the previous row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+from itertools import count
+
+def floyds_triangle(n: int) -> list[str]:
+    numbers = count(1)
+    return [
+        " ".join(str(next(numbers)) for _ in range(size))
+        for size in range(1, n + 1)
+    ]
+'''
+pythonic = "<p><code>itertools.count(1)</code> is the counter as an object and <code>next(numbers)</code> hands out the next value, so there is no <code>number += 1</code> to forget. Comprehensions replace the <code>cells</code> and <code>rows</code> lists built with <code>append</code>.</p>"
 
 [[trace_notes]]
 line = 8

@@ -44,16 +44,33 @@ text = "<p>Mind the division: <code>/</code> gives a float in Python 3.</p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Keep a running total instead of re-summing (O(n)).</p>"
+description = "<p>Keep a running total instead of re-adding the prefix each time: after each item, divide the total by how many items have been seen. One pass, O(n).</p>"
 time_complexity = "O(n²) one-liner, O(n) loop"
 space_complexity = "O(n)"
+code = '''
+def running_average(nums: list[int]) -> list[float]:
+    averages = []
+    total = 0
+    for count, x in enumerate(nums, 1):
+        total += x
+        averages.append(total / count)
+    return averages
+'''
+pythonic = "<p><code>enumerate(nums, 1)</code> counts from 1, which is exactly the number of items seen so far, so no separate counter is needed.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>The average at position <code>i</code> is the sum of the first <code>i + 1</code> items divided by <code>i + 1</code>. Written literally that re-sums each prefix, which is O(n²); the running totals can be produced in one pass instead.</p>"
 time_complexity = "O(n²) one-liner, O(n) loop"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from itertools import accumulate
+
+def running_average(nums: list[int]) -> list[float]:
+    return [total / count for count, total in enumerate(accumulate(nums), 1)]
+'''
+pythonic = "<p><code>itertools.accumulate(nums)</code> yields the running totals in one pass, and <code>enumerate(..., 1)</code> pairs each with its count, so the whole thing is O(n). The reference re-sums <code>nums[:i + 1]</code> for every <code>i</code>.</p>"
 
 [[test_cases]]
 input = "[2, 4, 6]"

@@ -64,16 +64,34 @@ text = "<p>After the top row and right column, guard the bottom row and left col
 
 [[approaches]]
 name = "Walk and turn"
-description = "<p>Move one cell at a time and turn right at an edge or a filled cell.</p>"
+description = "<p>Fill the numbers one at a time, moving in the current direction. When the next cell is off the grid or already filled, turn right (cycling right, down, left, up) and carry on. The rules are tiny, but the turning logic takes care.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def spiral_matrix(n: int) -> list[str]:
+    grid = [[0] * n for _ in range(n)]
+    moves = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    r = c = d = 0
+    for number in range(1, n * n + 1):
+        grid[r][c] = number
+        dr, dc = moves[d]
+        nr, nc = r + dr, c + dc
+        if not (0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0):
+            d = (d + 1) % 4
+            dr, dc = moves[d]
+            nr, nc = r + dr, c + dc
+        r, c = nr, nc
+    return [" ".join(map(str, row)) for row in grid]
+'''
+pythonic = "<p><code>moves</code> stores the four directions as (row change, column change) tuples, and <code>(d + 1) % 4</code> cycles through them. <code>0 &lt;= nr &lt; n</code> is a chained comparison for the bounds, and <code>r = c = d = 0</code> starts all three at 0.</p>"
 
 [[approaches]]
 name = "Shrinking boundaries"
-description = "<p>Fill four sides per ring and tighten the boundaries.</p>"
+description = "<p>Fill the grid ring by ring with four shrinking boundaries: right along the top, down the right side, left along the bottom, up the left side, tightening each boundary after its side is filled. Check that rows or columns remain before the last two sides.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic = "<p><code>top, bottom, left, right = 0, n - 1, 0, n - 1</code> sets all four boundaries in one assignment. <code>range(right, left - 1, -1)</code> counts downwards for the sides filled backwards, and <code>\" \".join(map(str, row))</code> writes each row.</p>"
 
 [[trace_notes]]
 line = 14

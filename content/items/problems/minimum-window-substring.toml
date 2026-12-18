@@ -56,16 +56,54 @@ text = "<p>Shrink from the left while valid. When removing a character makes its
 
 [[approaches]]
 name = "Check every substring"
-description = "<p>Test each substring against the character counts of t.</p>"
+description = "<p>For every start, grow the end until the substring contains all the characters of <code>t</code> with their multiplicities, and keep the shortest. Checking a window against <code>t</code> costs O(m), so the whole search is cubic.</p>"
 time_complexity = "O(n^2 * m)"
 space_complexity = "O(m)"
+code = '''
+from collections import Counter
+
+def min_window(s: str, t: str) -> str:
+    need = Counter(t)
+    best = ""
+    for i in range(len(s)):
+        for j in range(i + len(t), len(s) + 1):
+            window = s[i:j]
+            if not need - Counter(window):
+                if not best or len(window) < len(best):
+                    best = window
+                break
+    return best
+'''
+pythonic = "<p>Subtracting Counters, <code>need - Counter(window)</code>, leaves only what the window is still missing, and an empty Counter is falsy, so <code>not need - Counter(window)</code> reads \"nothing is missing\".</p>"
 
 [[approaches]]
 name = "Expand then contract"
-description = "<p>Maintain a need-count table plus a single 'missing' counter so each step is O(1).</p>"
+description = "<p>Expand the right edge until the window covers <code>t</code>, then contract from the left while it still does, recording the smallest such window. A <code>missing</code> counter, decremented when a needed letter enters and incremented when one leaves, makes each step O(1).</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(m)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def min_window(s: str, t: str) -> str:
+    need = Counter(t)
+    missing = len(t)
+    left = 0
+    best_start, best_len = 0, len(s) + 1
+    for right, ch in enumerate(s):
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        while missing == 0:
+            if right - left + 1 < best_len:
+                best_start, best_len = left, right - left + 1
+            need[s[left]] += 1
+            if need[s[left]] > 0:
+                missing += 1
+            left += 1
+    return "" if best_len > len(s) else s[best_start : best_start + best_len]
+'''
+pythonic = "<p><code>Counter(t)</code> replaces the loop of <code>need.get(ch, 0) + 1</code> that builds the table, and a Counter answers 0 for letters not in <code>t</code>, so <code>need[ch]</code> needs no <code>.get(..., 0)</code>. Letters not in <code>t</code> simply go negative and never count as missing.</p>"
 
 [[trace_notes]]
 line = 17

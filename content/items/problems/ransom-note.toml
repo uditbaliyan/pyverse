@@ -55,10 +55,17 @@ text = "<p>For each letter of the note, fail if its count is 0; otherwise decrem
 
 [[approaches]]
 name = "Count with a dict"
-description = "<p>Spend letters from a count table.</p>"
+description = "<p>Count the letters of the magazine in a table, then walk through the note spending one from the table for every letter. If a letter has none left, the note cannot be built. O(n + m) time, and the table holds at most 26 entries.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(1) (26 letters)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def can_construct(ransom_note: str, magazine: str) -> bool:
+    return not Counter(ransom_note) - Counter(magazine)
+'''
+pythonic = "<p>Subtracting Counters leaves only the letters the note needs more of than the magazine has, and an empty Counter is falsy, so <code>not Counter(ransom_note) - Counter(magazine)</code> reads \"nothing is missing\". It replaces the <code>available.get(ch, 0)</code> bookkeeping of the reference.</p>"
 
 [[test_cases]]
 input = "'a', 'b'"

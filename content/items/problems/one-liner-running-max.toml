@@ -49,16 +49,27 @@ text = "<p><code>list(accumulate(items, max))</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Keep a variable best and append it each step.</p>"
+description = "<p>Keep the best value so far; for each item, update it with the larger of the two and record it.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def running_max(items: list[int]) -> list[int]:
+    result = []
+    best = None
+    for x in items:
+        best = x if best is None else max(best, x)
+        result.append(best)
+    return result
+'''
+pythonic = "<p><code>best is None</code> is the right test for \"nothing seen yet\" (not <code>== None</code>), and a conditional expression handles the first item.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>accumulate</code> produces running results of any two-argument function; with <code>max</code> it gives the largest value seen so far at every position.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>accumulate(items, max)</code> passes the built-in <code>max</code> as the combining function, so each output is the larger of the previous result and the next item. <code>list(...)</code> collects the iterator.</p>"
 
 [[test_cases]]
 input = "[1, 3, 2, 5, 4]"

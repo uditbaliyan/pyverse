@@ -54,16 +54,24 @@ text = "<p>A 0 is always safe to append; a 1 is only safe when the string is emp
 
 [[approaches]]
 name = "Generate all, then filter"
-description = "<p>Build every one of the 2^n strings and discard those containing 11.</p>"
+description = "<p>Generate all 2ⁿ binary strings of length <code>n</code> and drop those that contain <code>11</code>. It is easy to see correct, but most of the work builds strings that were doomed from their second character.</p>"
 time_complexity = "O(2^n * n)"
 space_complexity = "O(n)"
+code = '''
+from itertools import product
+
+def binary_strings_without_consecutive_ones(n: int) -> list[str]:
+    return [s for s in map("".join, product("01", repeat=n)) if "11" not in s]
+'''
+pythonic = "<p><code>product(\"01\", repeat=n)</code> is the iterator form of \"n nested loops over 0 and 1\", and <code>\"11\" not in s</code> is a readable substring test.</p>"
 
 [[approaches]]
 name = "Backtracking"
-description = "<p>Skip the forbidden extension, so only valid prefixes are ever explored.</p>"
+description = "<p>Build the string one character at a time. A <code>0</code> can always be added, a <code>1</code> only when the string is empty or does not already end in <code>1</code>. Invalid prefixes are never extended, so every branch leads to a valid answer.</p>"
 time_complexity = "O(F(n) * n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>The nested <code>build</code> closes over <code>result</code> and <code>n</code>, so only the prefix is passed. <code>not current or current[-1] != \"1\"</code> uses an empty string's falsiness to guard the <code>[-1]</code> lookup.</p>"
 
 [[trace_notes]]
 line = 7

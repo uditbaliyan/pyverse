@@ -55,16 +55,31 @@ text = "<p>When <code>mid * mid &lt;= x</code>, save <code>mid</code> and search
 
 [[approaches]]
 name = "Linear scan"
-description = "<p>Increase r until r * r exceeds x.</p>"
+description = "<p>Increase <code>r</code> while <code>(r + 1)²</code> still fits within <code>x</code>; the last <code>r</code> that works is the floor of the square root. Simple, but it takes about √x steps.</p>"
 time_complexity = "O(√x)"
 space_complexity = "O(1)"
+code = '''
+def my_sqrt(x: int) -> int:
+    r = 0
+    while (r + 1) * (r + 1) <= x:
+        r += 1
+    return r
+'''
+pythonic = "<p>Comparing squares with <code>&lt;=</code> stays in integers, so there is no floating-point rounding to worry about.</p>"
 
 [[approaches]]
 name = "Binary search on the answer"
-description = "<p>Search the range 0..x for the last r with r * r <= x.</p>"
+description = "<p>The squares increase with <code>r</code>, so the set of <code>r</code> with <code>r * r &lt;= x</code> is a prefix of <code>0..x</code>. Binary-search for its last element: when <code>mid * mid &lt;= x</code>, record <code>mid</code> and search higher; otherwise search lower.</p>"
 time_complexity = "O(log x)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from math import isqrt
+
+def my_sqrt(x: int) -> int:
+    return isqrt(x)
+'''
+pythonic = "<p>The reference is the binary search you are asked to write. Outside the exercise, <code>math.isqrt</code> returns the exact floor of the square root of an integer, with no floats involved and no risk of <code>x ** 0.5</code> rounding errors on large numbers.</p>"
 
 [[test_cases]]
 input = "4"

@@ -52,16 +52,40 @@ text = "<p>Walk the second list. When a value still has a positive count, add it
 
 [[approaches]]
 name = "Sort and two pointers"
-description = "<p>Sort both lists and advance two indices, keeping equal values.</p>"
+description = "<p>Sort both lists and walk them with two indexes: advance the smaller side, and when the values match keep the value and advance both. No hash table, so the extra space is small, but sorting costs O(n log n).</p>"
 time_complexity = "O(n log n + m log m)"
 space_complexity = "O(1) extra"
+code = '''
+def intersect(nums1: list[int], nums2: list[int]) -> list[int]:
+    a, b = sorted(nums1), sorted(nums2)
+    i = j = 0
+    result = []
+    while i < len(a) and j < len(b):
+        if a[i] < b[j]:
+            i += 1
+        elif a[i] > b[j]:
+            j += 1
+        else:
+            result.append(a[i])
+            i += 1
+            j += 1
+    return result
+'''
+pythonic = "<p><code>a, b = sorted(nums1), sorted(nums2)</code> sorts copies, so the inputs are left alone, and <code>i = j = 0</code> starts both indexes with a chained assignment.</p>"
 
 [[approaches]]
 name = "Count with a dictionary"
-description = "<p>Count the first list, then consume the counts while scanning the second.</p>"
+description = "<p>Count the first list, then scan the second: a value with a positive remaining count is part of the intersection, and each use spends one from its count, so a value appears min(count in each) times.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(min(n, m))"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def intersect(nums1: list[int], nums2: list[int]) -> list[int]:
+    return list((Counter(nums1) & Counter(nums2)).elements())
+'''
+pythonic = "<p><code>Counter</code> supports multiset operations: <code>&amp;</code> keeps the minimum count of each value, and <code>.elements()</code> expands the counts back into repeated values. The whole reference is one expression.</p>"
 
 [[test_cases]]
 input = "[1, 2, 2, 1], [2, 2]"

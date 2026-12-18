@@ -122,3 +122,67 @@ def test_editorial_is_in_the_sitemap_only_when_there_is_one(problem, client):
     xml = client.get("/sitemap.xml").content.decode()
     assert "/problems/str-00/editorial/" in xml
     assert "/problems/str-01/editorial/" not in xml
+
+
+def _set_approaches(problem, *approaches):
+    problem.editorial_approaches = json.dumps(
+        [{"type": "approach", "value": value} for value in approaches],
+    )
+    problem.save()
+
+
+def _approach(**overrides):
+    return {
+        "name": "Approach",
+        "description": "<p>Idea.</p>",
+        "time_complexity": "O(n)",
+        "space_complexity": "O(1)",
+        "is_optimal": False,
+        **overrides,
+    }
+
+
+def test_pythonic_version_and_notes_are_rendered(problem, client):
+    _set_approaches(
+        problem,
+        _approach(
+            code="def two_sum(a, b):\n    return [i for i in range(len(a))]\n",
+            pythonic_code="def two_sum(a, b):\n    return list(enumerate(a))\n",
+            pythonic="<p><code>enumerate</code> hands back the index too.</p>",
+        ),
+    )
+    html = client.get("/problems/str-00/editorial/").content.decode()
+    assert "Plain Python" in html
+    assert "Pythonic version" in html
+    assert "Pythonic notes" in html
+    assert "hands back the index too" in html
+
+
+def test_no_pythonic_panels_without_pythonic_fields(problem, client):
+    html = client.get("/problems/str-00/editorial/").content.decode()
+    assert "Pythonic version" not in html
+    assert "Pythonic notes" not in html
+    assert "Plain Python" not in html  # a lone code block needs no label
+
+
+def test_optimal_approach_without_code_shows_the_reference_once(problem, client):
+    _set_approaches(problem, _approach(is_optimal=True))
+    html = client.get("/problems/str-00/editorial/").content.decode()
+    assert "Reference solution &middot; traced below" in html
+    assert html.count("seen[n]") == 1  # shown in the approach, not repeated below
+    assert 'id="ed-solution"' not in html
+
+
+def test_reference_is_labelled_on_the_approach_that_matches_it(problem, client):
+    _set_approaches(
+        problem,
+        _approach(name="Simple", code=SOLUTION),
+        _approach(
+            name="Fast",
+            is_optimal=True,
+            code="def two_sum(a, b):\n    return []\n",
+        ),
+    )
+    html = client.get("/problems/str-00/editorial/").content.decode()
+    assert html.count("Reference solution &middot; traced below") == 1
+    assert html.count("seen[n]") == 1

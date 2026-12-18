@@ -52,16 +52,35 @@ text = "<p>Middle rows are <code>\"1\" + \" \" * (n - 2) + \"1\"</code>.</p>"
 
 [[approaches]]
 name = "Test every cell"
-description = "<p>Nested loops, with a condition for the border.</p>"
+description = "<p>Decide every cell on its own: on the first and last row it shows the column number, and on other rows a <code>1</code> at the two edge columns and a space elsewhere. Easy to read, but it makes n² separate decisions.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def number_frame(n: int) -> list[str]:
+    edge = (0, n - 1)
+    return [
+        "".join(
+            str(c + 1) if r in edge else ("1" if c in edge else " ")
+            for c in range(n)
+        )
+        for r in range(n)
+    ]
+'''
+pythonic = "<p><code>r in edge</code> tests membership in a small tuple, and nested conditional expressions pick the character for each cell.</p>"
 
 [[approaches]]
 name = "Two row types"
-description = "<p>Build the border row once; middle rows come from string repetition.</p>"
+description = "<p>Only two kinds of row exist: the border row <code>123...n</code>, and the middle row, a <code>1</code>, <code>n - 2</code> spaces and a <code>1</code>. Build each once and reuse it for every row of that kind.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def number_frame(n: int) -> list[str]:
+    edge = "".join(map(str, range(1, n + 1)))
+    middle = "1" + " " * (n - 2) + "1"
+    return [edge if row in (0, n - 1) else middle for row in range(n)]
+'''
+pythonic = "<p>The reference grows <code>edge</code> with <code>edge += str(digit)</code> in a loop. <code>\"\".join(map(str, range(1, n + 1)))</code> builds the same string in one expression, and a conditional expression inside a list comprehension replaces the <code>if</code>/<code>else</code> that appends in both branches.</p>"
 
 [[trace_notes]]
 line = 5

@@ -51,16 +51,28 @@ text = "<p>While walking <code>t</code>, a letter whose count is already 0 means
 
 [[approaches]]
 name = "Sort both"
-description = "<code>sorted(s) == sorted(t)</code>. Very short; the sort costs time."
+description = "<p>Two strings are anagrams exactly when their sorted letters are equal. Very short, but sorting costs O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def is_anagram(s: str, t: str) -> bool:
+    return sorted(s) == sorted(t)
+'''
+pythonic = "<p><code>sorted</code> of a string returns a list of its characters, and two lists compare equal when they hold the same items in the same order.</p>"
 
 [[approaches]]
 name = "Count letters"
-description = "<p>Tally <code>s</code>, then cancel the tally with <code>t</code>.</p>"
+description = "<p>Count the letters of <code>s</code>, then use up those counts with the letters of <code>t</code>: if a letter has none left, or the lengths differ, they are not anagrams. Counting is O(n) with at most 26 letters stored.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def is_anagram(s: str, t: str) -> bool:
+    return Counter(s) == Counter(t)
+'''
+pythonic = "<p>Two <code>Counter</code> objects compare equal when they hold the same counts, so the length check, the loops and the <code>counts.get(char, 0)</code> bookkeeping of the reference all disappear.</p>"
 
 [[trace_notes]]
 line = 6

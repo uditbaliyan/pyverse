@@ -64,16 +64,24 @@ text = "<p>Skip <code>nums[i]</code> if it equals <code>nums[i - 1]</code> and <
 
 [[approaches]]
 name = "Generate and de-duplicate"
-description = "<p>Create every permutation, then remove repeats with a set.</p>"
+description = "<p>Generate every permutation, including repeated ones that come from equal values, and remove duplicates with a set.</p>"
 time_complexity = "O(n · n!)"
 space_complexity = "O(n · n!)"
+code = '''
+from itertools import permutations
+
+def permute_unique(nums: list[int]) -> list[list[int]]:
+    return [list(p) for p in sorted(set(permutations(nums)))]
+'''
+pythonic = "<p><code>set(permutations(nums))</code> deduplicates because tuples are hashable, and <code>sorted(...)</code> gives a deterministic order. It still generates all n! orderings first.</p>"
 
 [[approaches]]
 name = "Sort and skip duplicates"
-description = "<p>Prune repeated branches while backtracking.</p>"
+description = "<p>Sort the values so equal ones sit together, then build permutations with a <code>used</code> marker per position. Skip a value equal to its predecessor unless that predecessor is already in use, so equal values are always taken in the same order and each permutation appears once.</p>"
 time_complexity = "O(n · n!)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>used = [False] * len(nums)</code> creates the marker list in one expression, <code>continue</code> skips pruned branches, and <code>path[:]</code> stores a copy of a finished permutation. The skip test <code>nums[i] == nums[i - 1] and not used[i - 1]</code> is the whole de-duplication rule.</p>"
 
 [[test_cases]]
 input = "[1, 1, 2]"

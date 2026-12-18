@@ -53,16 +53,31 @@ text = "<p>The naive version recomputes the same values many times. Store result
 
 [[approaches]]
 name = "Naive recursion"
-description = "<p>Directly follows the definition.</p>"
+description = "<p>Translate the definition straight into code: <code>F(n) = F(n - 1) + F(n - 2)</code>. It is correct, but the same values are recomputed over and over, so the number of calls grows exponentially.</p>"
 time_complexity = "O(2ⁿ)"
 space_complexity = "O(n)"
+code = '''
+def fib(n: int) -> int:
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+'''
+pythonic = "<p>Returning <code>n</code> itself for <code>n &lt; 2</code> covers both base cases, 0 and 1, in a single branch.</p>"
 
 [[approaches]]
 name = "Memoised recursion"
-description = "<p>Each F(k) is computed once.</p>"
+description = "<p>Store each <code>F(k)</code> the first time it is computed and reuse it afterwards, so every value is computed once and the exponential tree shrinks to n distinct calls.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from functools import cache
+
+@cache
+def fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+'''
+pythonic = "<p>The reference manages the <code>memo</code> dictionary by hand with <code>if k not in memo</code>. The standard-library decorator <code>functools.cache</code> does that bookkeeping for you, so the function stays as readable as the definition.</p>"
 
 [[test_cases]]
 input = "2"

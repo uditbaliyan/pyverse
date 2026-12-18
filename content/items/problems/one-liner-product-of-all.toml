@@ -50,16 +50,25 @@ text = "<p><code>math.prod(nums)</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Start result = 1 and multiply in a loop.</p>"
+description = "<p>Start with 1, the identity for multiplication, and multiply each number into it. An empty list leaves the 1 untouched, which is the required answer.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def product_of_all(nums: list[int]) -> int:
+    result = 1
+    for x in nums:
+        result *= x
+    return result
+'''
+pythonic = "<p><code>result *= x</code> is the in-place multiply, and starting from 1 handles the empty list without a special case.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>The standard library already has the fold: <code>math.prod</code> multiplies all the items of an iterable and returns 1 for an empty one.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>prod(nums)</code> is the multiplicative twin of the built-in sum, with the same empty-input behaviour (1 here, 0 for sum), so no loop or accumulator is needed.</p>"
 
 [[test_cases]]
 input = "[2, 3, 4]"

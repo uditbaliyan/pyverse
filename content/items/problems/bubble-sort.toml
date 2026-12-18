@@ -53,16 +53,27 @@ text = "<p>Keep a flag that you reset at the start of each pass and set when you
 
 [[approaches]]
 name = "Bubble sort without early exit"
-description = "<p>Always run n - 1 passes.</p>"
+description = "<p>Run exactly n − 1 passes; each pass bubbles the largest remaining value to the end of the unsorted part. It never notices that the list became sorted early, so even sorted input costs the full n²/2 comparisons.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1) extra"
+code = '''
+def bubble_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for end in range(len(arr) - 1, 0, -1):
+        for j in range(end):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+'''
+pythonic = "<p><code>list(nums)</code> copies the input, so the function returns a new list and leaves the caller's data alone. The swap <code>arr[j], arr[j + 1] = arr[j + 1], arr[j]</code> is one tuple assignment; no temporary variable is needed.</p>"
 
 [[approaches]]
 name = "Bubble sort with early exit"
-description = "<p>Break when a pass has no swaps; sorted input costs one pass.</p>"
+description = "<p>Same passes, but track whether a pass swapped anything. A pass with no swaps proves every neighbour is in order, so you can stop. Sorted input then costs one pass, O(n), while the worst case stays O(n²).</p>"
 time_complexity = "O(n^2) worst, O(n) best"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p>A boolean flag plus <code>break</code> is the usual early-exit idiom for nested loops, and <code>list(nums)</code> makes the copy so the input stays untouched. The swap is the same one-line tuple assignment as in the plain version.</p>"
 
 [[trace_notes]]
 line = 10

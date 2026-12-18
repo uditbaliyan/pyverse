@@ -56,16 +56,39 @@ text = "<p>Plain recursion repeats work. Cache each result in a dict (memoisatio
 
 [[approaches]]
 name = "Plain recursion"
-description = "<p>ways(n) = ways(n-1) + ways(n-2). Exponential.</p>"
+description = "<p>The last move was either 1 step or 2, so <code>ways(n) = ways(n - 1) + ways(n - 2)</code>. Coding that directly is correct but recomputes the same sub-answers over and over, so the number of calls grows exponentially.</p>"
 time_complexity = "O(2ⁿ)"
 space_complexity = "O(n)"
+code = '''
+def climb_stairs(n: int) -> int:
+    def ways(steps: int) -> int:
+        if steps <= 2:
+            return steps
+        return ways(steps - 1) + ways(steps - 2)
+
+    return ways(n)
+'''
+pythonic = "<p>Returning <code>steps</code> for the base cases works because <code>ways(1) == 1</code> and <code>ways(2) == 2</code>, which folds two special cases into one <code>if</code>.</p>"
 
 [[approaches]]
 name = "Recursion with memo"
-description = "<p>Compute each sub-answer once.</p>"
+description = "<p>Remember each sub-answer the first time it is computed. Now <code>ways(k)</code> does real work once per <code>k</code>, so the exponential tree collapses to n distinct calls. The recursion is unchanged; only a lookup table was added.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from functools import cache
+
+def climb_stairs(n: int) -> int:
+    @cache
+    def ways(steps: int) -> int:
+        if steps <= 2:
+            return steps
+        return ways(steps - 1) + ways(steps - 2)
+
+    return ways(n)
+'''
+pythonic = "<p>The reference manages <code>memo</code> by hand with <code>if steps not in memo</code>. <code>functools.cache</code> is the standard-library decorator for exactly this: the function body stays the plain recursion and the caching is one line above it.</p>"
 
 [[test_cases]]
 input = "2"

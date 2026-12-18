@@ -61,16 +61,40 @@ text = "<p>On \"]\" pop <code>(previous, repeat)</code> and set <code>current = 
 
 [[approaches]]
 name = "Stack of (text, count)"
-description = "<p>One pass; each bracket pair saves and restores state.</p>"
+description = "<p>Scan once with a stack. A number accumulates digits into <code>count</code>; <code>[</code> saves the text built so far and the count on the stack and starts fresh; <code>]</code> pops the saved text and appends the current text repeated <code>count</code> times.</p>"
 time_complexity = "O(n · max output)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>current, count = \"\", 0</code> resets both variables in one tuple assignment, and <code>previous + current * repeat</code> uses string repetition for the decoding step. The unpacking <code>previous, repeat = stack.pop()</code> names both saved values.</p>"
 
 [[approaches]]
 name = "Recursion"
-description = "<p>Parse a bracket group by calling the function on the inside.</p>"
+description = "<p>Treat each bracket group as a smaller instance of the same problem. A helper decodes from an index until it meets <code>]</code> and returns the text with the index where it stopped; on <code>[</code> it calls itself for the inside and repeats the result.</p>"
 time_complexity = "O(n · max output)"
 space_complexity = "O(depth)"
+code = '''
+def decode_string(s: str) -> str:
+    def parse(i: int) -> tuple[str, int]:
+        out = []
+        count = 0
+        while i < len(s):
+            ch = s[i]
+            if ch.isdigit():
+                count = count * 10 + int(ch)
+            elif ch == "[":
+                inner, i = parse(i + 1)
+                out.append(inner * count)
+                count = 0
+            elif ch == "]":
+                return "".join(out), i
+            else:
+                out.append(ch)
+            i += 1
+        return "".join(out), i
+
+    return parse(0)[0]
+'''
+pythonic = "<p>Pieces go into the list <code>out</code> and are joined once with <code>\"\".join(out)</code>. Returning a tuple lets the helper hand back two values, and <code>inner, i = parse(i + 1)</code> unpacks them in one statement.</p>"
 
 [[test_cases]]
 input = "'3[a]2[bc]'"

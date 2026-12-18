@@ -43,16 +43,31 @@ text = "<p>Loop while <code>product > 0</code>, adding each last digit to <code>
 
 [[approaches]]
 name = "Via a string"
-description = "<code>sum(int(d) for d in str(a * b))</code>."
+description = "<p>Convert the product to text and add up its digits as integers. Short and clear; it builds a string as long as the number.</p>"
 time_complexity = "O(log(a*b))"
 space_complexity = "O(log(a*b))"
+code = '''
+def digit_sum_of_product(a: int, b: int) -> int:
+    return sum(int(d) for d in str(a * b))
+'''
+pythonic = "<p><code>str(a * b)</code> is iterable, so the generator expression walks the digits directly, and <code>sum(...)</code> adds them without a running total.</p>"
 
 [[approaches]]
 name = "Peel digits"
-description = "<p>Use % and // so no string is needed.</p>"
+description = "<p>Take the last digit with <code>% 10</code>, add it, drop it with <code>// 10</code>, and repeat until nothing is left. No string is created, so the extra space is O(1).</p>"
 time_complexity = "O(log(a*b))"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def digit_sum_of_product(a: int, b: int) -> int:
+    product = a * b
+    total = 0
+    while product:
+        product, digit = divmod(product, 10)
+        total += digit
+    return total
+'''
+pythonic = "<p><code>divmod(product, 10)</code> returns the quotient and the last digit in one call, replacing the pair <code>product % 10</code> and <code>product //= 10</code>. <code>while product:</code> relies on 0 being falsy.</p>"
 
 [[trace_notes]]
 line = 6

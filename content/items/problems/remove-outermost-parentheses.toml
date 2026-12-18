@@ -58,10 +58,24 @@ text = "<p>For \")\", decrement first, then add it only if depth is still above 
 
 [[approaches]]
 name = "Depth counter"
-description = "<p>No stack needed: only the depth matters.</p>"
+description = "<p>Only the depth of nesting matters. A <code>(</code> is an outer bracket when the depth is 0 before it, and a <code>)</code> is outer when the depth is 0 after it; keep every other bracket. No stack is needed, just a counter.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def remove_outer_parentheses(s: str) -> str:
+    depth = 0
+    kept = []
+    for ch in s:
+        if ch == ")":
+            depth -= 1
+        if depth > 0:
+            kept.append(ch)
+        if ch == "(":
+            depth += 1
+    return "".join(kept)
+'''
+pythonic = "<p>Adjusting the depth after an opening bracket and before a closing one makes \"keep it if the depth is positive\" the same test for both kinds, so a single <code>if depth &gt; 0</code> replaces the duplicated nested <code>if</code> in the reference. The kept characters are collected in a list and joined once.</p>"
 
 [[test_cases]]
 input = "'(()())(())'"

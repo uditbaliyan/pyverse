@@ -46,16 +46,44 @@ text = "<p>Keep a dictionary of how many times each odd-count has appeared as a 
 
 [[approaches]]
 name = "Check every subarray"
-description = "<p>Count the odd numbers in each pair (start, end).</p>"
+description = "<p>For each start index extend the end one element at a time, counting odd numbers, and count every time the total equals <code>k</code>. Stop extending once it exceeds <code>k</code>. That is O(n²) in the worst case.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def number_of_nice_subarrays(nums: list[int], k: int) -> int:
+    count = 0
+    for start in range(len(nums)):
+        odds = 0
+        for x in nums[start:]:
+            odds += x % 2
+            if odds == k:
+                count += 1
+            elif odds > k:
+                break
+    return count
+'''
+pythonic = "<p><code>odds += x % 2</code> adds 1 for an odd number and 0 for an even one, so the parity test needs no <code>if</code>. <code>for x in nums[start:]</code> iterates the rest of the list directly.</p>"
 
 [[approaches]]
 name = "Prefix odd-counts"
-description = "<p>Look up how many earlier prefixes have exactly k fewer odd numbers.</p>"
+description = "<p>Track how many odd numbers each prefix contains. A subarray ending here has exactly <code>k</code> odds when some earlier prefix has <code>odds - k</code>, so add how many such prefixes were seen, then record the current prefix. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def number_of_nice_subarrays(nums: list[int], k: int) -> int:
+    seen = Counter({0: 1})
+    odds = 0
+    count = 0
+    for x in nums:
+        odds += x % 2
+        count += seen[odds - k]
+        seen[odds] += 1
+    return count
+'''
+pythonic = "<p>The reference calls <code>seen.get(..., 0)</code> twice. A <code>Counter</code> returns 0 for a missing key without inserting it, so <code>seen[odds - k]</code> and <code>seen[odds] += 1</code> read and update the tally directly.</p>"
 
 [[trace_notes]]
 line = 7

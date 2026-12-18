@@ -50,16 +50,33 @@ text = "<p>The codes you need: <code>%B</code> full month name, <code>%d</code> 
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Split on \"-\" and look the month name up in a list.</p>"
+description = "<p>Split the date on <code>-</code>, look the month name up in a list using the month number minus one, and assemble the pieces in an f-string. The day text already has two digits.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def readable_date(day: str) -> str:
+    months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    year, month, dd = day.split("-")
+    return f"{months[int(month) - 1]} {dd}, {year}"
+'''
+pythonic = "<p><code>year, month, dd = day.split(\"-\")</code> unpacks the three parts in one assignment, and the f-string assembles the result without <code>+</code> and <code>str()</code> calls.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Parse the string into a date and let <code>strftime</code> format it: <code>%B</code> is the full month name, <code>%d</code> the zero-padded day and <code>%Y</code> the four-digit year.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from datetime import date
+
+def readable_date(day: str) -> str:
+    return date.fromisoformat(day).strftime("%B %d, %Y")
+'''
+pythonic = "<p><code>date.fromisoformat</code> parses the ISO form directly, so no format string is needed to read it. <code>strftime(\"%B %d, %Y\")</code> formats it, which avoids the hand-written month table.</p>"
 
 [[test_cases]]
 input = "'2024-12-25'"

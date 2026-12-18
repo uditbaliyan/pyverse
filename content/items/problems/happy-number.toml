@@ -51,16 +51,45 @@ text = "<p>Keep a <code>set</code> of numbers already visited and stop when <cod
 
 [[approaches]]
 name = "Set of visited values"
-description = "<p>Detect the loop by remembering every value.</p>"
+description = "<p>Repeat the digit-square sum while remembering every value seen. If it reaches 1 the number is happy; if a value repeats, the process is in a cycle and will never reach 1. The set costs O(log n) space.</p>"
 time_complexity = "O(log n) per step"
 space_complexity = "O(log n)"
+code = '''
+def is_happy(n: int) -> bool:
+    seen: set[int] = set()
+    while n != 1 and n not in seen:
+        seen.add(n)
+        total = 0
+        while n > 0:
+            n, digit = divmod(n, 10)
+            total += digit * digit
+        n = total
+    return n == 1
+'''
+pythonic = "<p><code>n, digit = divmod(n, 10)</code> splits off the last digit and shrinks the number in one call. The condition <code>n != 1 and n not in seen</code> stops at either outcome, and <code>return n == 1</code> returns the comparison itself.</p>"
 
 [[approaches]]
 name = "Floyd cycle detection"
-description = "<p>Advance a slow pointer one step and a fast one two steps; they meet inside any cycle.</p>"
+description = "<p>A cycle needs no memory: advance a slow pointer one step and a fast pointer two steps. If the sequence reaches 1 the fast pointer gets there first; if it loops, the two meet inside the cycle (Floyd's tortoise and hare). O(1) extra space.</p>"
 time_complexity = "O(log n) per step"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def is_happy(n: int) -> bool:
+    def step(k: int) -> int:
+        total = 0
+        while k:
+            k, digit = divmod(k, 10)
+            total += digit * digit
+        return total
+
+    slow, fast = n, step(n)
+    while fast != 1 and slow != fast:
+        slow = step(slow)
+        fast = step(step(fast))
+    return fast == 1
+'''
+pythonic = "<p>Pulling the digit-square sum into a small <code>step</code> function lets the main loop read like the algorithm. <code>slow, fast = n, step(n)</code> sets both pointers up in one assignment.</p>"
 
 [[test_cases]]
 input = "19"

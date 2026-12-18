@@ -54,16 +54,31 @@ text = "<p>Keep two left edges with their own running sums, and add the size of 
 
 [[approaches]]
 name = "Check every subarray"
-description = "<p>Sum each pair (start, end) using a running sum.</p>"
+description = "<p>For each starting index, extend the end one element at a time with a running sum and count every time it equals <code>goal</code>. The values are 0 or 1, so the running sum never decreases and you can stop extending once it passes <code>goal</code>.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def num_subarrays_with_sum(nums: list[int], goal: int) -> int:
+    count = 0
+    for start in range(len(nums)):
+        total = 0
+        for value in nums[start:]:
+            total += value
+            if total == goal:
+                count += 1
+            elif total > goal:
+                break
+    return count
+'''
+pythonic = "<p><code>for value in nums[start:]</code> walks the rest of the list directly, so the inner loop needs no second index, and <code>elif total &gt; goal</code> with <code>break</code> cuts the scan short.</p>"
 
 [[approaches]]
 name = "Two left edges"
-description = "<p>Equivalent to counting subarrays with sum at most goal minus those at most goal - 1, in a single pass.</p>"
+description = "<p>Subarrays with sum exactly <code>goal</code> are those with sum at most <code>goal</code> minus those with sum at most <code>goal - 1</code>. Instead of two passes, keep two left edges, <code>lo</code> and <code>hi</code>, in a single pass: for each right end every start in <code>[lo, hi)</code> gives a sum of exactly <code>goal</code>, so add <code>hi - lo</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>enumerate(nums)</code> supplies the right edge and its value together, so the loop never has to write <code>nums[right]</code>.</p>"
 
 [[trace_notes]]
 line = 13

@@ -43,16 +43,36 @@ text = "<code>total += even</code> then <code>even += 2</code>."
 
 [[approaches]]
 name = "Add term by term (this solution)"
-description = "<p>One pass that adds each even number.</p>"
+description = "<p>Add 2, 4, 6, ... one term at a time for <code>n</code> terms, stepping the even number up by 2 each time.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def sum_first_evens(n: int) -> int:
+    total = 0
+    even = 2
+    for _ in range(n):
+        total += even
+        even += 2
+    return total
+'''
+pythonic_code = '''
+def sum_first_evens(n: int) -> int:
+    return sum(range(2, 2 * n + 1, 2))
+'''
+pythonic = "<p><code>range(2, 2 * n + 1, 2)</code> is exactly the first <code>n</code> positive even numbers, so <code>sum(...)</code> of it replaces the <code>total</code> and <code>even</code> variables and the loop, and it is empty for <code>n = 0</code>.</p>"
 
 [[approaches]]
 name = "Closed form"
-description = "<p>The first n even numbers sum to <code>n * (n + 1)</code>.</p>"
+description = "<p>The first <code>n</code> even numbers sum to <code>n * (n + 1)</code>, which can be seen by pairing the terms or from the formula for the sum of 1 to <code>n</code>, doubled. It is O(1).</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def sum_first_evens(n: int) -> int:
+    n = max(n, 0)
+    return n * (n + 1)
+'''
+pythonic = "<p><code>n = max(n, 0)</code> clamps a negative input to zero so the formula returns 0, and the whole function is then one expression.</p>"
 
 [[trace_notes]]
 line = 6

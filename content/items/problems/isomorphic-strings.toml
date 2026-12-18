@@ -55,16 +55,26 @@ text = "<p>For each pair <code>(a, b)</code>, fail if <code>a</code> was mapped 
 
 [[approaches]]
 name = "Two dictionaries"
-description = "<p>Check each pair against both mappings as you scan.</p>"
+description = "<p>Scan both strings together with two dictionaries: one maps characters of <code>s</code> to <code>t</code>, the other maps back. A pair that contradicts either dictionary means the mapping is not one-to-one, so return False.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic_code = '''
+def is_isomorphic(s: str, t: str) -> bool:
+    return len(s) == len(t) and len(set(s)) == len(set(t)) == len(set(zip(s, t)))
+'''
+pythonic = "<p>A consistent one-to-one mapping means the number of distinct letters in <code>s</code>, in <code>t</code> and in the set of <code>(a, b)</code> pairs are all equal. A chained comparison with <code>==</code> checks all three in one expression, replacing the two dictionaries.</p>"
 
 [[approaches]]
 name = "Compare patterns"
-description = "<p>Replace each character by the index of its first occurrence for both strings and compare the two lists.</p>"
+description = "<p>Rewrite each string as the list of first-occurrence positions of its characters, so <code>egg</code> and <code>add</code> both become <code>[0, 1, 1]</code>. Isomorphic strings have identical patterns.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def is_isomorphic(s: str, t: str) -> bool:
+    return [s.index(c) for c in s] == [t.index(c) for c in t]
+'''
+pythonic = "<p><code>s.index(c)</code> returns the first position of a character, so each list comprehension is the string's pattern, and comparing two lists with <code>==</code> compares them element by element. It is O(n·k) because <code>index</code> scans.</p>"
 
 [[test_cases]]
 input = "'egg', 'add'"

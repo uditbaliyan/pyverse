@@ -55,16 +55,25 @@ text = "<p>Check the set before adding x, and store pairs as <code>(min, max)</c
 
 [[approaches]]
 name = "Check every pair"
-description = "<p>Two nested loops over positions i < j.</p>"
+description = "<p>Look at every pair of positions, keep those whose values add up to the target, and collect them as sorted pairs in a set so repeated values do not list a pair twice.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def find_pairs(nums: list[int], target: int) -> list[list[int]]:
+    found = {(a, b) for a, b in combinations(sorted(nums), 2) if a + b == target}
+    return [list(pair) for pair in sorted(found)]
+'''
+pythonic = "<p>Sorting first means every pair from <code>combinations(..., 2)</code> is already in ascending order, so the set removes duplicates. <code>list(pair)</code> converts each tuple to the list the signature promises.</p>"
 
 [[approaches]]
 name = "Seen set"
-description = "<p>One pass; a set answers 'have I seen the complement?' in O(1).</p>"
+description = "<p>One pass with a set of values already seen. For each <code>x</code>, its complement <code>target - x</code> is either already in the set, which makes a pair, or not yet. Store each pair in ascending order in another set to list it once.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>need in seen</code> is an O(1) lookup, and <code>(min(x, need), max(x, need))</code> normalises the pair so <code>(3, 5)</code> and <code>(5, 3)</code> collapse to one tuple in the set. The final sort and list conversion happen once.</p>"
 
 [[trace_notes]]
 line = 6

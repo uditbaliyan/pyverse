@@ -45,16 +45,36 @@ text = "<code>row.append(1 if j <= i else 0)</code>."
 
 [[approaches]]
 name = "Compare indices"
-description = "<p>Decide each cell from its row and column.</p>"
+description = "<p>A cell is 1 when its column is not to the right of its row (<code>j &lt;= i</code>) and 0 otherwise. Decide each cell from its indexes alone.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
+code = '''
+def lower_triangle(size: int) -> list[list[int]]:
+    matrix = []
+    for i in range(size):
+        row = []
+        for j in range(size):
+            row.append(1 if j <= i else 0)
+        matrix.append(row)
+    return matrix
+'''
+pythonic_code = '''
+def lower_triangle(size: int) -> list[list[int]]:
+    return [[1 if j <= i else 0 for j in range(size)] for i in range(size)]
+'''
+pythonic = "<p>The reference builds each <code>row</code> with an inner loop of <code>row.append(...)</code>. Nested comprehensions say \"a list of rows, each a list of cells\" directly, and a conditional expression picks 1 or 0.</p>"
 
 [[approaches]]
 name = "Row construction"
-description = "<p>Row i is <code>[1] * (i + 1) + [0] * (size - i - 1)</code>.</p>"
+description = "<p>Row <code>i</code> is simply <code>i + 1</code> ones followed by <code>size - i - 1</code> zeros, so build it with list repetition instead of deciding cell by cell.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
 is_optimal = true
+code = '''
+def lower_triangle(size: int) -> list[list[int]]:
+    return [[1] * (i + 1) + [0] * (size - i - 1) for i in range(size)]
+'''
+pythonic = "<p><code>[1] * (i + 1)</code> repeats a one-item list, and <code>+</code> joins the two runs. A new list is created for each row, so rows never share storage (unlike repeating an outer list of rows, which would).</p>"
 
 [[trace_notes]]
 line = 6

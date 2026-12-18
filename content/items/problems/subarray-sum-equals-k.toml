@@ -51,16 +51,42 @@ text = "<p>Start the dict with <code>{0: 1}</code> so subarrays that begin at in
 
 [[approaches]]
 name = "Check every subarray"
-description = "<p>Try all start and end pairs, keeping a running sum.</p>"
+description = "<p>Try every start. From it, add elements one at a time to a running sum and count each time it equals <code>k</code>. Negative values mean the sum can come back to <code>k</code>, so the scan cannot stop early, and the total is O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+def subarray_sum(nums: list[int], k: int) -> int:
+    count = 0
+    for start in range(len(nums)):
+        total = 0
+        for value in nums[start:]:
+            total += value
+            if total == k:
+                count += 1
+    return count
+'''
+pythonic = "<p><code>for value in nums[start:]</code> iterates the rest of the list directly, so the inner loop needs no second index.</p>"
 
 [[approaches]]
 name = "Prefix sums + dict"
-description = "<p>Count earlier prefixes equal to <code>prefix - k</code> in O(1) each.</p>"
+description = "<p>Let <code>prefix</code> be the sum of everything so far. A subarray ending here sums to <code>k</code> exactly when some earlier prefix equals <code>prefix - k</code>, so count how many times each prefix has occurred and add that count. Start with prefix 0 seen once, for subarrays that begin at the start.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def subarray_sum(nums: list[int], k: int) -> int:
+    seen = Counter({0: 1})
+    prefix = 0
+    count = 0
+    for value in nums:
+        prefix += value
+        count += seen[prefix - k]
+        seen[prefix] += 1
+    return count
+'''
+pythonic = "<p>A <code>Counter</code> answers 0 for a missing key without inserting it, so <code>seen[prefix - k]</code> and <code>seen[prefix] += 1</code> replace the reference's two <code>seen.get(..., 0)</code> calls.</p>"
 
 [[test_cases]]
 input = "[1, 1, 1], 2"

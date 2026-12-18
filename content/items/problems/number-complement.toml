@@ -46,16 +46,26 @@ text = "<p>Double a <code>mask</code> until it is greater than <code>num</code>,
 
 [[approaches]]
 name = "String flip"
-description = "<p>Flip each character of <code>bin(num)</code>.</p>"
+description = "<p>Write the number in binary, flip each character, and read the result back as a binary number. It follows the definition literally, using a string as long as the number.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
+code = '''
+def find_complement(num: int) -> int:
+    return int("".join("1" if bit == "0" else "0" for bit in bin(num)[2:]), 2)
+'''
+pythonic = "<p><code>bin(num)[2:]</code> drops the prefix that <code>bin</code> adds, a conditional expression flips each bit, and <code>int(..., 2)</code> parses a string as base 2.</p>"
 
 [[approaches]]
 name = "Mask and XOR"
-description = "<p>XOR with a mask of the same bit length.</p>"
+description = "<p>Build a mask of ones exactly as long as the number (<code>2^k - 1</code> where <code>k</code> is its bit length) and XOR with it: XOR with 1 flips a bit, and the mask leaves the leading zeros alone.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def find_complement(num: int) -> int:
+    return num ^ ((1 << num.bit_length()) - 1)
+'''
+pythonic = "<p>The reference finds the mask by shifting in a loop. <code>int.bit_length()</code> gives the number of significant bits directly, so <code>(1 &lt;&lt; num.bit_length()) - 1</code> is the mask in one expression.</p>"
 
 [[test_cases]]
 input = "5"

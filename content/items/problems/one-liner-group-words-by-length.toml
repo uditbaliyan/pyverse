@@ -54,16 +54,27 @@ text = "<p>Then build the dict: <code>{k: list(g) for k, g in groupby(sorted(wor
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Use a defaultdict(list) and append each word.</p>"
+description = "<p>Use a <code>defaultdict(list)</code> keyed by word length and append each word to its group, in input order. The dictionary creates each missing list on first access.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+from collections import defaultdict
+
+def group_words_by_length(words: list[str]) -> dict[int, list[str]]:
+    groups = defaultdict(list)
+    for word in words:
+        groups[len(word)].append(word)
+    return dict(groups)
+'''
+pythonic = "<p><code>defaultdict(list)</code> removes the \"create the list if the key is missing\" branch, and <code>dict(groups)</code> converts the result to a plain dictionary. This is the version to write in real code.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Sort the words by length (the sort is stable, so equal lengths keep their order), then <code>groupby</code> splits the sorted sequence into one group per length. <code>groupby</code> only groups neighbours, which is why the sort must come first.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Passing the same <code>key=len</code> to <code>sorted</code> and <code>groupby</code> is what makes the groups line up, and the dictionary comprehension turns each group iterator into a list. Forgetting to sort first is the classic <code>groupby</code> bug.</p>"
 
 [[test_cases]]
 input = "['hi', 'yo', 'cat', 'a', 'dog']"

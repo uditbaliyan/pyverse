@@ -45,16 +45,26 @@ text = "<p>Loop i from 1 to k: add the i-th card from the right end and subtract
 
 [[approaches]]
 name = "Recompute every split"
-description = "<p>For each split, add the left prefix and the right suffix from scratch.</p>"
+description = "<p>Taking <code>k</code> cards from the ends means choosing <code>i</code> from the left and <code>k - i</code> from the right. For every <code>i</code>, add the left prefix and right suffix from scratch and keep the best. Each sum costs O(k), so O(k²).</p>"
 time_complexity = "O(k^2)"
 space_complexity = "O(1)"
+code = '''
+def max_card_points(card_points: list[int], k: int) -> int:
+    n = len(card_points)
+    return max(
+        sum(card_points[:i]) + sum(card_points[n - (k - i) :])
+        for i in range(k + 1)
+    )
+'''
+pythonic = "<p><code>card_points[:i]</code> is the first <code>i</code> cards, and <code>card_points[n - (k - i) :]</code> is the last <code>k - i</code>; when that is 0 the slice starts at <code>n</code> and is simply empty, so there is no special case.</p>"
 
 [[approaches]]
 name = "Slide the split point"
-description = "<p>Keep a running total of the k chosen cards and update it with one addition and one subtraction per step.</p>"
+description = "<p>Start by taking the first <code>k</code> cards. Then give back one card from the left end of that group and take one more from the right end, repeating <code>k</code> times. Each exchange changes the total by one addition and one subtraction, so O(k) overall.</p>"
 time_complexity = "O(k)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>sum(card_points[:k])</code> seeds the total in one expression. The loop adds <code>card_points[n - i]</code> (the next card from the right) and subtracts <code>card_points[k - i]</code> (the card given back), and <code>max(best, window)</code> records the best split.</p>"
 
 [[trace_notes]]
 line = 6

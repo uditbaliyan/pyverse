@@ -56,16 +56,30 @@ text = "<p>After removing the biggest chunk, repeat on what is left, and add up 
 
 [[approaches]]
 name = "Repeated subtraction"
-description = "<p>Subtract the divisor until the remainder is smaller.</p>"
+description = "<p>Take absolute values and subtract the divisor from the dividend until the remainder is smaller, counting the subtractions. Fix the sign at the end and clamp to the 32-bit range. It is slow when the quotient is large: up to 2³¹ iterations.</p>"
 time_complexity = "O(dividend / divisor)"
 space_complexity = "O(1)"
+code = '''
+def divide_integers(dividend: int, divisor: int) -> int:
+    negative = (dividend < 0) != (divisor < 0)
+    a, b = abs(dividend), abs(divisor)
+    quotient = 0
+    while a >= b:
+        a -= b
+        quotient += 1
+    if negative:
+        quotient = -quotient
+    return min(max(quotient, -(2**31)), 2**31 - 1)
+'''
+pythonic = "<p><code>(dividend &lt; 0) != (divisor &lt; 0)</code> compares two booleans to get \"exactly one is negative\", and nesting <code>min</code> around <code>max</code> is the idiomatic clamp.</p>"
 
 [[approaches]]
 name = "Shift and subtract"
-description = "<p>Subtract the largest b * 2^k that fits, then repeat on the remainder.</p>"
+description = "<p>Instead of subtracting <code>b</code> once at a time, double it as far as it still fits (<code>b &lt;&lt; shift</code>), subtract that big chunk, and add <code>1 &lt;&lt; shift</code> to the quotient. Each chunk at least halves the remainder, so there are only about log n chunks.</p>"
 time_complexity = "O((log n)^2)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Shifts stand in for multiplication and division by powers of two, which the problem forbids using <code>*</code> and <code>/</code> for. <code>min(max(quotient, -2**31), 2**31 - 1)</code> clamps the answer to the 32-bit range in one expression.</p>"
 
 [[trace_notes]]
 line = 10

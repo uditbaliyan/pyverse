@@ -53,22 +53,46 @@ text = "<p>Start at 1, shift until <code>power &gt;= n</code>, then check <code>
 
 [[approaches]]
 name = "Divide by four"
-description = "<p>Keep dividing by 4 while divisible, then check you reached 1.</p>"
+description = "<p>Divide by 4 for as long as the number is divisible, then check that what is left is 1. A power of four reduces to exactly 1; anything else stops at another number.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
+code = '''
+def is_power_of_four(n: int) -> bool:
+    if n <= 0:
+        return False
+    while n % 4 == 0:
+        n //= 4
+    return n == 1
+'''
+pythonic = "<p><code>n //= 4</code> is the in-place floor division, and the final <code>return n == 1</code> returns the comparison itself.</p>"
 
 [[approaches]]
 name = "Shift a power up to n"
-description = "<p>Walk through 1, 4, 16, … with <code>&lt;&lt; 2</code>.</p>"
+description = "<p>Start at 1 and multiply by 4 (shift left by two bits) until reaching or passing <code>n</code>. If the walk lands exactly on <code>n</code>, it is a power of four.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
+code = '''
+def is_power_of_four(n: int) -> bool:
+    if n <= 0:
+        return False
+    power = 1
+    while power < n:
+        power <<= 2
+    return power == n
+'''
+pythonic = "<p><code>power &lt;&lt;= 2</code> is the in-place shift that multiplies by 4, and <code>return power == n</code> returns the final comparison directly. It needs no division.</p>"
 
 [[approaches]]
 name = "Constant-time bit mask"
-description = "<p>A power of four has exactly one set bit (<code>n &amp; (n - 1) == 0</code>) and it is in an even position (<code>n &amp; 0x55555555 != 0</code>).</p>"
+description = "<p>A power of four has exactly one set bit, which <code>n &amp; (n - 1) == 0</code> checks, and that bit must be at an even position, which a mask of alternating bits (<code>0x5555...</code>) tests. Both checks are O(1).</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def is_power_of_four(n: int) -> bool:
+    return n > 0 and (n & (n - 1)) == 0 and (n & 0x5555555555555555) != 0
+'''
+pythonic = "<p>A chain of <code>and</code> returns the final boolean directly. <code>0x5555555555555555</code> is a hexadecimal literal with a 1 in every even bit position, so a single bit that survives the <code>&amp;</code> must be at an even position.</p>"
 
 [[test_cases]]
 input = "16"

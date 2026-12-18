@@ -49,16 +49,24 @@ text = "<p>Advance each write position by 2 after using it.</p>"
 
 [[approaches]]
 name = "Separate lists then interleave"
-description = "<p>Split into positives and negatives, then zip them back together.</p>"
+description = "<p>Split the numbers into positives and negatives, each keeping its order, then pair them up and flatten the pairs so a positive always comes first.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def rearrange_by_sign(nums: list[int]) -> list[int]:
+    positives = [x for x in nums if x > 0]
+    negatives = [x for x in nums if x < 0]
+    return [x for pair in zip(positives, negatives) for x in pair]
+'''
+pythonic = "<p><code>zip(positives, negatives)</code> pairs the two lists by position, and the nested comprehension flattens each pair into the result, in order.</p>"
 
 [[approaches]]
 name = "Two write pointers"
-description = "<p>Write each value directly to its final slot in one pass.</p>"
+description = "<p>Positives belong in the even slots and negatives in the odd slots, in the order they appear. Keep a write index for each kind, advancing by two, and place every number directly into its final slot in a single pass.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n) for the output"
 is_optimal = true
+pythonic = "<p><code>[0] * len(nums)</code> creates the output list up front, and <code>pos += 2</code> and <code>neg += 2</code> walk the even and odd slots. One pass, no helper lists.</p>"
 
 [[trace_notes]]
 line = 7

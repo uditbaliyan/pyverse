@@ -57,16 +57,47 @@ text = "<p>An opening parenthesis is pushed and never popped by an operator; a c
 
 [[approaches]]
 name = "Build a tree, then walk it"
-description = "<p>Parse into an expression tree and emit a post-order walk.</p>"
+description = "<p>Parse the expression into a tree with a recursive precedence-climbing parser, where each operator node has a left and right child, then write the tree out left, right, operator (a post-order walk). Correct, but it builds a whole tree just to print it.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def infix_to_postfix(expression: str) -> str:
+    precedence = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3}
+    pos = 0
+
+    def parse(min_prec: int):
+        nonlocal pos
+        ch = expression[pos]
+        pos += 1
+        if ch == "(":
+            node = parse(1)
+            pos += 1  # skip ")"
+        else:
+            node = ch
+        while pos < len(expression) and precedence.get(expression[pos], 0) >= min_prec:
+            op = expression[pos]
+            pos += 1
+            right = parse(precedence[op] if op == "^" else precedence[op] + 1)
+            node = (op, node, right)
+        return node
+
+    def emit(node) -> str:
+        if isinstance(node, str):
+            return node
+        op, left, right = node
+        return emit(left) + emit(right) + op
+
+    return emit(parse(1))
+'''
+pythonic = "<p>A leaf is a plain string and an operator node is an <code>(op, left, right)</code> tuple, so <code>isinstance(node, str)</code> tells them apart and <code>op, left, right = node</code> unpacks a node in one line. <code>nonlocal pos</code> lets the nested parser advance a shared position.</p>"
 
 [[approaches]]
 name = "Shunting-yard with a stack"
-description = "<p>A single left-to-right pass with an operator stack.</p>"
+description = "<p>One left-to-right pass with an operator stack. Operands go straight to the output. An operator first pops every stacked operator that binds at least as tightly (strictly tighter for the right-associative <code>^</code>), then is pushed. <code>(</code> is pushed, and <code>)</code> pops back to its <code>(</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>A dictionary <code>precedence</code> turns operator priority into data instead of an if/elif chain. <code>ch.isalnum()</code> recognises operands, <code>stack[-1]</code> peeks at the top, and the output is collected in a list and joined once with <code>\"\".join(output)</code>.</p>"
 
 [[trace_notes]]
 line = 14

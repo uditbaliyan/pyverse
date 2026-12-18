@@ -58,16 +58,31 @@ text = "<p>Run both windows together. For each right end, lo is the first start 
 
 [[approaches]]
 name = "Check every subarray"
-description = "<p>Count distinct values for each pair (start, end).</p>"
+description = "<p>Try every start. From it, extend the end one element at a time, adding values to a set; count the subarray when the set has exactly <code>k</code> values, and stop once it has more than <code>k</code>, because adding more elements never reduces the number of distinct values.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n)"
+code = '''
+def subarrays_with_k_distinct(nums: list[int], k: int) -> int:
+    count = 0
+    for start in range(len(nums)):
+        seen = set()
+        for x in nums[start:]:
+            seen.add(x)
+            if len(seen) == k:
+                count += 1
+            elif len(seen) > k:
+                break
+    return count
+'''
+pythonic = "<p>A set tracks the distinct values, so <code>len(seen)</code> is the number of different integers, and <code>break</code> ends the scan as soon as there are too many.</p>"
 
 [[approaches]]
 name = "At most k minus at most k - 1"
-description = "<p>Two coordinated windows in a single pass.</p>"
+description = "<p>Exactly <code>k</code> distinct equals \"at most <code>k</code>\" minus \"at most <code>k - 1</code>\". Two left edges do this in one pass: <code>lo</code> is the smallest start whose window has at most <code>k</code> distinct values, and <code>hi</code> the smallest start whose window has at most <code>k - 1</code>. Every start in <code>[lo, hi)</code> gives exactly <code>k</code>, so add <code>hi - lo</code> for each right end.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic = "<p>Two dictionaries, <code>freq_lo</code> and <code>freq_hi</code>, count the values in the two windows, and <code>len(freq_lo)</code> is the number of distinct values because keys are deleted with <code>del</code> when their count reaches 0. <code>enumerate(nums)</code> supplies each right end with its value.</p>"
 
 [[trace_notes]]
 line = 20

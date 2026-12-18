@@ -67,16 +67,33 @@ text = "<p>Cells on one diagonal share row - col, and cells on the other share r
 
 [[approaches]]
 name = "Try all permutations"
-description = "<p>Test every column permutation for diagonal clashes.</p>"
+description = "<p>A valid board has one queen per row and column, so it is a permutation of the columns. Try every permutation and keep those where no two queens share a diagonal: the sums <code>row + col</code> are all different and so are the differences <code>row - col</code>.</p>"
 time_complexity = "O(n! * n)"
 space_complexity = "O(n)"
+code = '''
+from itertools import permutations
+
+def n_queens(n: int) -> list[list[str]]:
+    def safe(cols: tuple[int, ...]) -> bool:
+        diagonals_down = {row - c for row, c in enumerate(cols)}
+        diagonals_up = {row + c for row, c in enumerate(cols)}
+        return len(diagonals_down) == len(diagonals_up) == n
+
+    return [
+        ["." * c + "Q" + "." * (n - c - 1) for c in cols]
+        for cols in permutations(range(n))
+        if safe(cols)
+    ]
+'''
+pythonic = "<p><code>permutations(range(n))</code> removes row and column clashes by construction, and a set comprehension over <code>enumerate(cols)</code> counts distinct diagonals: if there are <code>n</code> different values, no two queens share one.</p>"
 
 [[approaches]]
 name = "Backtracking with attack sets"
-description = "<p>Place row by row and reject attacked columns and diagonals in O(1).</p>"
+description = "<p>Place queens one row at a time. Keep three sets: used columns, used <code>row - col</code> diagonals and used <code>row + col</code> diagonals; a square is free if it is in none of them, which is an O(1) test. Place, recurse, then undo the placement so the next column can be tried.</p>"
 time_complexity = "O(n!)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Sets give O(1) membership tests, and <code>continue</code> skips attacked squares without nesting. Each board is rendered with <code>\".\" * c + \"Q\" + \".\" * (n - c - 1)</code>, using string repetition for the empty cells, and <code>placement</code> stores just the column of each row.</p>"
 
 [[trace_notes]]
 line = 12

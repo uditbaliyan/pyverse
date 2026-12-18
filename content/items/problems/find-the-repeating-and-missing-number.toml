@@ -47,16 +47,27 @@ text = "<p>With the difference and the sum of the two numbers, you can solve for
 
 [[approaches]]
 name = "Hash set / counts"
-description = "<p>Count occurrences, then read off the one with count 2 and the one with count 0.</p>"
+description = "<p>Count the occurrences of every value. The value with count 2 is the repeated one, and the value in 1..n that never appears is the missing one. Uses O(n) extra space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def find_repeating_and_missing(nums: list[int]) -> list[int]:
+    counts = Counter(nums)
+    repeating = next(value for value, count in counts.items() if count == 2)
+    missing = next(value for value in range(1, len(nums) + 1) if value not in counts)
+    return [repeating, missing]
+'''
+pythonic = "<p><code>next(...)</code> over a generator returns the first match without building a list, which suits \"find the one value\" searches, and <code>value not in counts</code> tests membership on the dictionary.</p>"
 
 [[approaches]]
 name = "Sum and sum of squares"
-description = "<p>Two equations in two unknowns.</p>"
+description = "<p>Compare the real input with the ideal 1..n. If <code>r</code> is repeated and <code>m</code> is missing, the sum differs by <code>r - m</code> and the sum of squares by <code>r² - m²</code>. Dividing the second by the first gives <code>r + m</code>, and the two equations solve for both. O(n) time, O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>enumerate(nums, start=1)</code> numbers the items from 1 so the ideal value at each position is <code>i</code>. <code>//</code> is used because both quantities are integers, and <code>[repeating, missing]</code> is returned as a ready-made list.</p>"
 
 [[trace_notes]]
 line = 7

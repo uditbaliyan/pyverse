@@ -51,16 +51,29 @@ text = "<p>Move slow by one link and fast by two. If fast reaches -1 the list en
 
 [[approaches]]
 name = "Visited set"
-description = "<p>Remember each node; stop when one repeats.</p>"
+description = "<p>Follow the links from node 0 while keeping a set of nodes already visited. Reaching a node a second time proves a loop; reaching -1 proves there is none. The set costs O(n) memory.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def has_cycle(nxt: list[int]) -> bool:
+    seen = set()
+    node = 0
+    while node != -1:
+        if node in seen:
+            return True
+        seen.add(node)
+        node = nxt[node]
+    return False
+'''
+pythonic = "<p><code>node in seen</code> is an average O(1) set lookup, and returning <code>True</code> from inside the loop stops at the first repeat.</p>"
 
 [[approaches]]
 name = "Floyd's tortoise and hare"
-description = "<p>A fast and a slow pointer meet inside any loop.</p>"
+description = "<p>Move a slow pointer one step and a fast pointer two steps per round. Without a loop the fast pointer reaches the end; with a loop it eventually laps the slow one inside it, so they meet. No memory is needed beyond two variables.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>while fast != -1 and nxt[fast] != -1</code> guards the double step with short-circuit evaluation. The two pointers are plain integers, so a cycle check needs no set and uses O(1) space.</p>"
 
 [[trace_notes]]
 line = 4

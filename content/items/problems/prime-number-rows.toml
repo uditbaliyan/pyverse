@@ -45,16 +45,31 @@ text = "<code>[primes[:size] for size in range(1, rows + 1)]</code> builds every
 
 [[approaches]]
 name = "Recompute primes per row"
-description = "<p>Find the first k primes again for each row.</p>"
+description = "<p>For each row <code>size</code>, search for the first <code>size</code> primes from scratch. Row after row repeats the same search, so the early primes are found again and again.</p>"
 time_complexity = "O(rows^2 * p)"
 space_complexity = "O(rows^2)"
+code = '''
+def prime_rows(rows: int) -> list[list[int]]:
+    def first_primes(k: int) -> list[int]:
+        primes = []
+        candidate = 2
+        while len(primes) < k:
+            if all(candidate % p for p in primes):
+                primes.append(candidate)
+            candidate += 1
+        return primes
+
+    return [first_primes(size) for size in range(1, rows + 1)]
+'''
+pythonic = "<p><code>all(candidate % p for p in primes)</code> reads \"no earlier prime divides it\", since a non-zero remainder is truthy.</p>"
 
 [[approaches]]
 name = "Find once, slice per row"
-description = "<p>One prime search, then prefixes.</p>"
+description = "<p>Row <code>k</code> is the first <code>k</code> primes, so row <code>k</code> is a prefix of the row after it. Find the first <code>rows</code> primes once, then slice a prefix for each row.</p>"
 time_complexity = "O(rows * p + rows^2)"
 space_complexity = "O(rows^2)"
 is_optimal = true
+pythonic = "<p><code>all(candidate % p != 0 for p in primes)</code> tests the candidate against the primes found so far, and each row is a slice <code>primes[:size]</code>. A slice makes a new list, so the rows do not share storage.</p>"
 
 [[trace_notes]]
 line = 8

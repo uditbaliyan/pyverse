@@ -44,16 +44,25 @@ text = "<p><code>items[::-1]</code> walks the list backwards and builds a new li
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Build the result by inserting each item at the front, or index from the end.</p>"
+description = "<p>Insert each item at the front of a new list. It reverses the order, but every insertion at index 0 shifts the whole list, so it is O(n²).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def reverse_list(items: list[int]) -> list[int]:
+    result = []
+    for item in items:
+        result.insert(0, item)
+    return result
+'''
+pythonic = "<p><code>result.insert(0, item)</code> is the costly part: inserting at the front of a list moves every existing item.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A slice with step -1 walks the list backwards from the end to the start and copies it, so the input is not changed.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>items[::-1]</code> reads \"everything, stepping backwards\", and creates a new list in O(n). The built-in reversed (a lazy iterator) and the list's reverse method (in place) are the alternatives.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4]"

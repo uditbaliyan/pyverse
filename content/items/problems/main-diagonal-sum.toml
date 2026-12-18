@@ -41,16 +41,31 @@ text = "<code>total += matrix[i][i]</code> inside <code>for i in range(len(matri
 
 [[approaches]]
 name = "Scan every cell"
-description = "<p>Two loops, add the cell when row == column.</p>"
+description = "<p>Visit every cell of the matrix and add the ones whose row index equals their column index. It works for any shape of loop, but touches n² cells to use n of them.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def diagonal_sum(matrix: list[list[int]]) -> int:
+    return sum(
+        cell
+        for r, row in enumerate(matrix)
+        for c, cell in enumerate(row)
+        if r == c
+    )
+'''
+pythonic = "<p>Two nested <code>enumerate</code> calls give each cell with its row and column, and a trailing <code>if r == c</code> filters the diagonal inside one generator expression.</p>"
 
 [[approaches]]
 name = "Index the diagonal"
-description = "<p>Read matrix[i][i] directly.</p>"
+description = "<p>The diagonal cells are exactly <code>matrix[i][i]</code>, so read just those n cells directly.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def diagonal_sum(matrix: list[list[int]]) -> int:
+    return sum(row[i] for i, row in enumerate(matrix))
+'''
+pythonic = "<p><code>for i in range(len(matrix))</code> followed by <code>matrix[i][i]</code> indexes the list twice. <code>enumerate(matrix)</code> yields each row with its index, so <code>row[i]</code> is the diagonal cell and one <code>sum(...)</code> replaces the accumulator.</p>"
 
 [[trace_notes]]
 line = 4

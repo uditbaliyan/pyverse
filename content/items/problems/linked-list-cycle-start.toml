@@ -55,16 +55,29 @@ text = "<p>Start a second pointer at node 0 and move it together with the meetin
 
 [[approaches]]
 name = "Visited set"
-description = "<p>Walk from node 0 and return the first node seen twice.</p>"
+description = "<p>Walk from node 0 and remember every node visited; the first node seen a second time is where the loop starts. A path that reaches -1 has no loop.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def cycle_start(nxt: list[int]) -> int:
+    seen = set()
+    node = 0
+    while node != -1:
+        if node in seen:
+            return node
+        seen.add(node)
+        node = nxt[node]
+    return -1
+'''
+pythonic = "<p>A <code>set</code> gives O(1) membership tests, so each step is constant time. <code>while node != -1</code> follows the links until the list ends, and returning inside the loop stops at the first repeat.</p>"
 
 [[approaches]]
 name = "Floyd's second phase"
-description = "<p>After the pointers meet, restart one from node 0; they meet at the loop start.</p>"
+description = "<p>After the slow and fast pointers meet inside the loop, restart one pointer from node 0 and move both one step at a time: they meet exactly at the first node of the loop. This works because the distance from the head to the loop start equals the distance from the meeting point to the loop start, modulo the loop length.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>finger</code> and <code>slow</code> advance together in one loop body, so the second phase needs no extra counters. Using a <code>while finger != slow</code> test means it stops at the very node the loop begins.</p>"
 
 [[trace_notes]]
 line = 10

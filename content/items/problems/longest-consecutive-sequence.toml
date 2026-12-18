@@ -52,16 +52,29 @@ text = "<p>If <code>value - 1</code> is not in the set, count upwards with <code
 
 [[approaches]]
 name = "Sort and scan"
-description = "<p>Sort, then count the length of each run of neighbours.</p>"
+description = "<p>Sort the distinct values, then walk neighbouring pairs, extending the current run when the next value is exactly one larger and restarting at 1 otherwise. Sorting makes it O(n log n), above the O(n) target.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(1)"
+code = '''
+def longest_consecutive(nums: list[int]) -> int:
+    if not nums:
+        return 0
+    values = sorted(set(nums))
+    best = run = 1
+    for prev, cur in zip(values, values[1:]):
+        run = run + 1 if cur == prev + 1 else 1
+        best = max(best, run)
+    return best
+'''
+pythonic = "<p><code>zip(values, values[1:])</code> pairs each value with its successor, so the loop never indexes the list. <code>set(nums)</code> removes duplicates, and <code>best = run = 1</code> initialises both counters at once.</p>"
 
 [[approaches]]
 name = "Set, start only at run beginnings"
-description = "<p>A number starts a run only if its predecessor is missing, so each number is visited a constant number of times.</p>"
+description = "<p>Put every number in a set. Only a number whose predecessor is missing can start a run, so from each such start count upwards while the next value is present. Each number is touched a constant number of times, so O(n) overall.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Membership in a set, <code>value - 1 not in numbers</code>, is O(1), which is what makes the algorithm linear. Looping over <code>numbers</code> rather than <code>nums</code> also skips duplicates, and <code>max(best, length)</code> keeps the best run.</p>"
 
 [[trace_notes]]
 line = 5

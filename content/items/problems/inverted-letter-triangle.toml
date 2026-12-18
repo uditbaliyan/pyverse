@@ -46,16 +46,30 @@ text = "<code>chr(ord(\"A\") + n - 1 - row)</code> for the letter, <code>\" \" *
 
 [[approaches]]
 name = "Build then reverse"
-description = "<p>Build the letter triangle and reverse the list, then fix the indentation.</p>"
+description = "<p>Build the ordinary triangle <code>A</code>, <code>BB</code>, <code>CCC</code>, ... first, then reverse the order of the rows and indent each by its new position. Two steps, but each is easy to check.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def inverted_letter_triangle(n: int) -> list[str]:
+    upright = [chr(ord("A") + k) * (k + 1) for k in range(n)]
+    return [" " * row + line for row, line in enumerate(reversed(upright))]
+'''
+pythonic = "<p><code>reversed(upright)</code> walks the list backwards without copying it, and <code>enumerate</code> supplies the indentation for each row at the same time.</p>"
 
 [[approaches]]
 name = "Direct formula"
-description = "<p>Compute letter, spaces and copies from the row index.</p>"
+description = "<p>Row <code>row</code> uses the letter <code>n - 1 - row</code> places after <code>A</code>, repeated <code>n - row</code> times and indented by <code>row</code> spaces. Everything comes straight from the row index, so no list needs reversing.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def inverted_letter_triangle(n: int) -> list[str]:
+    return [
+        " " * row + chr(ord("A") + n - 1 - row) * (n - row)
+        for row in range(n)
+    ]
+'''
+pythonic = "<p>A loop whose body only appends one computed value is a list comprehension, which is how the Pythonic version is written. String repetition with <code>*</code> builds the indent and the repeated letters.</p>"
 
 [[trace_notes]]
 line = 4

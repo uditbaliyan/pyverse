@@ -61,16 +61,25 @@ text = "<p>If the target is inside the sorted half's range, search there; otherw
 
 [[approaches]]
 name = "Linear search"
-description = "<p>Scan the list.</p>"
+description = "<p>Ask the list for the position of the target, scanning from the front. It works on any list but takes O(n), not the required O(log n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def search_rotated(nums: list[int], target: int) -> int:
+    try:
+        return nums.index(target)
+    except ValueError:
+        return -1
+'''
+pythonic = "<p><code>nums.index</code> raises <code>ValueError</code> when the value is absent; catching that specific exception turns \"not found\" into <code>-1</code>.</p>"
 
 [[approaches]]
 name = "Modified binary search"
-description = "<p>At every step a sorted half tells you where the target can be.</p>"
+description = "<p>At every step one half around the middle is still sorted. Find which one by comparing <code>nums[low]</code> with <code>nums[mid]</code>, check whether the target lies inside that sorted half, and keep that half or the other accordingly. The range halves each time.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Chained comparisons such as <code>nums[low] &lt;= target &lt; nums[mid]</code> test \"is the target inside this sorted half\" in one expression. <code>low, high = 0, len(nums) - 1</code> sets both ends in a single assignment.</p>"
 
 [[test_cases]]
 input = "[4, 5, 6, 7, 0, 1, 2], 0"

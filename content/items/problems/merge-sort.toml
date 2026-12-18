@@ -55,16 +55,39 @@ text = "<p>When one half runs out, the rest of the other half can be appended as
 
 [[approaches]]
 name = "Top-down merge sort"
-description = "<p>Split in half, recurse, merge.</p>"
+description = "<p>Split the list in half, sort each half recursively, then merge the two sorted halves by repeatedly taking the smaller front element (taking from the left on ties keeps the sort stable). The recursion is log n levels deep and each level does O(n) merging.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from heapq import merge
+
+def merge_sort(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return list(nums)
+    mid = len(nums) // 2
+    return list(merge(merge_sort(nums[:mid]), merge_sort(nums[mid:])))
+'''
+pythonic = "<p>The reference writes the merge step by hand with indexes <code>i</code> and <code>j</code>. <code>heapq.merge</code> is the standard-library lazy merge of sorted inputs, and it is stable, so the recursion keeps its shape while the merge becomes one call.</p>"
 
 [[approaches]]
 name = "Insertion sort"
-description = "<p>Simple but quadratic.</p>"
+description = "<p>Grow a sorted prefix one element at a time by sliding each new value left past larger ones. It is simple and needs no extra space, but it is quadratic.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def merge_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr
+'''
+pythonic = "<p><code>list(nums)</code> copies the input, so the caller's list is untouched. <code>j &gt;= 0 and arr[j] &gt; key</code> puts the bounds test first, so <code>arr[-1]</code> is never read by accident.</p>"
 
 [[trace_notes]]
 line = 10

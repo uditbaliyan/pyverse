@@ -45,16 +45,29 @@ text = "<p><code>[x for x in nums if x % 2 == 0], [x for x in nums if x % 2 != 0
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>One loop that appends to either list.</p>"
+description = "<p>One loop that sends each number to the even list or the odd list, in original order.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def split_even_odd(nums: list[int]) -> tuple[list[int], list[int]]:
+    evens = []
+    odds = []
+    for x in nums:
+        if x % 2 == 0:
+            evens.append(x)
+        else:
+            odds.append(x)
+    return evens, odds
+'''
+pythonic = "<p><code>return evens, odds</code> returns a tuple without parentheses, and the single pass visits each number once.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Two comprehensions, one filtering the even numbers and one the odd, returned together as a tuple. It reads each number twice, but each list says exactly what it contains.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Each comprehension names its condition, <code>x % 2 == 0</code> and <code>x % 2 != 0</code>, and a comma-separated return packs the two lists into a tuple. The odd test is also correct for negative numbers in Python.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4, 5]"

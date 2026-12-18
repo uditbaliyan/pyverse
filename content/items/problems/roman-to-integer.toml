@@ -54,10 +54,17 @@ text = "<p>If the current value is smaller than the next one, subtract it; other
 
 [[approaches]]
 name = "Look ahead one symbol"
-description = "<p>Subtract a symbol when it is smaller than its successor.</p>"
+description = "<p>Values normally add up, but a symbol smaller than the one after it is subtracted (IV is 5 − 1). So convert each symbol to its value and look one symbol ahead: subtract when the next value is larger, add otherwise.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def roman_to_int(s: str) -> int:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    numbers = [values[ch] for ch in s]
+    return sum(-a if a < b else a for a, b in zip(numbers, numbers[1:] + [0]))
+'''
+pythonic = "<p><code>zip(numbers, numbers[1:] + [0])</code> pairs each value with its successor, and a trailing 0 stands in for \"nothing after the last symbol\", so no bounds check like <code>i + 1 &lt; len(s)</code> is needed. The sign choice is a conditional expression inside <code>sum</code>.</p>"
 
 [[test_cases]]
 input = "'III'"

@@ -48,16 +48,25 @@ text = "<p>Check <code>number % 15 == 0</code> before the 3 and 5 checks, then f
 
 [[approaches]]
 name = "Test 15 first"
-description = "<p>One loop with an if/elif chain. The multiple-of-15 test must come first.</p>"
+description = "<p>Test for multiples of 15 first, because they must print <code>FizzBuzz</code> rather than <code>Fizz</code> or <code>Buzz</code>, then 3, then 5, and use the number itself otherwise. Order of the <code>elif</code> branches is what makes it correct.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>number % 15 == 0</code> tests the combined case directly, and <code>str(number)</code> converts the fall-through value to text. <code>range(1, n + 1)</code> gives 1 through n with no off-by-one adjustment.</p>"
 
 [[approaches]]
 name = "Build the word, then fall back"
-description = "<p>Start with an empty string, add 'Fizz' for 3 and 'Buzz' for 5, and use the number when the string stayed empty.</p>"
+description = "<p>Build each answer as a word: add <code>Fizz</code> when divisible by 3 and <code>Buzz</code> when divisible by 5. If the word is still empty, use the number. Adding a new rule later is one more line instead of another combined case.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def fizz_buzz(n: int) -> list[str]:
+    return [
+        ("Fizz" if i % 3 == 0 else "") + ("Buzz" if i % 5 == 0 else "") or str(i)
+        for i in range(1, n + 1)
+    ]
+'''
+pythonic = "<p>Writing <code>... or str(i)</code> after the two pieces returns <code>str(i)</code> when they add up to the empty string, because an empty string is falsy; the <code>or</code> acts as a default. Conditional expressions build each piece inline.</p>"
 
 [[trace_notes]]
 line = 4

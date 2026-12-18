@@ -47,16 +47,28 @@ text = "<p>If removals are left over after the loop the digits are non-decreasin
 
 [[approaches]]
 name = "Try every choice"
-description = "<p>Generate all ways to delete k digits and take the minimum.</p>"
+description = "<p>Choose which <code>len(num) - k</code> digits to keep in every possible way, preserving their order, and take the smallest result. Because all candidates have the same length, comparing them as strings is the same as comparing them as numbers.</p>"
 time_complexity = "O(C(n, k) * n)"
 space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def remove_k_digits(num: str, k: int) -> str:
+    keep = len(num) - k
+    if keep <= 0:
+        return "0"
+    best = min("".join(c) for c in combinations(num, keep))
+    return best.lstrip("0") or "0"
+'''
+pythonic = "<p><code>combinations(num, keep)</code> yields every way to keep <code>keep</code> characters in their original order. <code>lstrip(\"0\") or \"0\"</code> strips leading zeros and falls back to <code>\"0\"</code> when nothing is left, because an empty string is falsy.</p>"
 
 [[approaches]]
 name = "Greedy with a stack"
-description = "<p>Remove a peak digit as soon as a smaller digit follows.</p>"
+description = "<p>Go through the digits keeping a stack. While the top of the stack is bigger than the incoming digit and removals remain, pop it: a larger digit followed by a smaller one is the best digit to remove. Any removals left over come off the end. Strip leading zeros.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>while k &gt; 0 and stack and stack[-1] &gt; digit</code> combines three tests, using the stack's truthiness as the \"not empty\" check. <code>stack[:-k]</code> drops the last <code>k</code> items, and <code>\"\".join(stack).lstrip(\"0\") or \"0\"</code> handles leading zeros and the all-removed case in one expression.</p>"
 
 [[trace_notes]]
 line = 8

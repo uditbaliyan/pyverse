@@ -43,16 +43,30 @@ text = "<code>s[:size] * (n // size) == s</code> for any size where <code>n % si
 
 [[approaches]]
 name = "Try every block length"
-description = "<p>Rebuild the string from each possible prefix.</p>"
+description = "<p>A repeated block must divide the length evenly and be at most half of it. Try each such length: repeat the prefix of that length and check whether it rebuilds the whole string.</p>"
 time_complexity = "O(n * d(n))"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def is_repeated_block(s: str) -> bool:
+    n = len(s)
+    return any(
+        n % size == 0 and s[:size] * (n // size) == s
+        for size in range(1, n // 2 + 1)
+    )
+'''
+pythonic = "<p><code>any(...)</code> over a generator replaces the loop with early <code>return True</code>, and string repetition <code>s[:size] * (n // size)</code> rebuilds the candidate. A one-character string gives an empty range, so it correctly returns False.</p>"
 
 [[approaches]]
 name = "Search in the doubled string"
-description = "<p>s is repeated exactly when it appears inside <code>(s + s)[1:-1]</code>.</p>"
+description = "<p>If <code>s</code> is made of a repeated block, then <code>s</code> appears again inside <code>s + s</code> at a position other than 0 and <code>len(s)</code>. Cutting off the first and last character of <code>s + s</code> removes those two trivial matches, so what is left contains <code>s</code> exactly when <code>s</code> is repeated.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def is_repeated_block(s: str) -> bool:
+    return s in (s + s)[1:-1]
+'''
+pythonic = "<p><code>in</code> between two strings is a substring test, and the slice <code>[1:-1]</code> trims one character from each end. The whole function is one expression that returns a bool.</p>"
 
 [[trace_notes]]
 line = 4

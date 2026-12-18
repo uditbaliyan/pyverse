@@ -54,16 +54,31 @@ text = "<p>n can be 10^15, so a loop of n multiplications is far too slow. Use r
 
 [[approaches]]
 name = "Multiply position by position"
-description = "<p>Multiply 5 or 4 into the answer once per position.</p>"
+description = "<p>Even positions allow 5 digits (0, 2, 4, 6, 8) and odd positions allow 4 primes (2, 3, 5, 7), and positions are independent, so multiply 5 or 4 into the answer once per position, reducing modulo 10⁹ + 7 as you go. It is O(n), which is too slow for huge <code>n</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def count_good_numbers(n: int) -> int:
+    mod = 10**9 + 7
+    answer = 1
+    for position in range(n):
+        answer = answer * (5 if position % 2 == 0 else 4) % mod
+    return answer
+'''
+pythonic = "<p>The conditional expression <code>5 if position % 2 == 0 else 4</code> picks the factor inline. Reducing with <code>% mod</code> inside the loop keeps the numbers small.</p>"
 
 [[approaches]]
 name = "Fast modular power"
-description = "<p>Compute 5^ceil(n/2) and 4^floor(n/2) by repeated squaring.</p>"
+description = "<p>The product is 5 raised to the number of even positions, <code>ceil(n / 2)</code>, times 4 raised to the number of odd positions, <code>n // 2</code>. Repeated squaring computes a power modulo a prime in O(log n) steps instead of n multiplications.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def count_good_numbers(n: int) -> int:
+    mod = 10**9 + 7
+    return pow(5, (n + 1) // 2, mod) * pow(4, n // 2, mod) % mod
+'''
+pythonic = "<p>The reference writes square-and-multiply by hand. Python's built-in <code>pow(base, exp, mod)</code> takes a third argument and does modular exponentiation for you, in O(log exp).</p>"
 
 [[trace_notes]]
 line = 11

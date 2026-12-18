@@ -56,16 +56,31 @@ text = "<p>From that node, follow the links and count steps until you return to 
 
 [[approaches]]
 name = "Visited map of positions"
-description = "<p>Record when each node was first seen; the loop length is the difference when one repeats.</p>"
+description = "<p>Walk from node 0 recording the step at which each node is first reached. When a node repeats, the loop length is the difference between the current step and the step it was first seen. A list that ends at -1 has no loop.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def loop_length(nxt: list[int]) -> int:
+    seen: dict[int, int] = {}
+    node = 0
+    step = 0
+    while node != -1:
+        if node in seen:
+            return step - seen[node]
+        seen[node] = step
+        node = nxt[node]
+        step += 1
+    return 0
+'''
+pythonic = "<p>A dictionary from node to step is the \"visited set with extra information\": <code>node in seen</code> is an O(1) test, and the first repeat gives the length by subtraction.</p>"
 
 [[approaches]]
 name = "Floyd then count"
-description = "<p>Meet inside the loop, then walk once around it.</p>"
+description = "<p>Run Floyd's slow and fast pointers until they meet; a meeting proves there is a loop and places both inside it. From the meeting node, step once around the loop counting nodes until you return to it. O(1) extra memory.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>while fast != -1 and nxt[fast] != -1</code> checks both pointers' next links before the double step, so <code>nxt[nxt[fast]]</code> never indexes with -1. Returning from inside the loop ends the search the moment the length is known.</p>"
 
 [[trace_notes]]
 line = 10

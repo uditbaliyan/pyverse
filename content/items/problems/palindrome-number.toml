@@ -53,16 +53,22 @@ text = "<p>Stop when <code>x &lt;= reversed_half</code>. For an odd number of di
 
 [[approaches]]
 name = "Compare with the string"
-description = "<p><code>str(x) == str(x)[::-1]</code>.</p>"
+description = "<p>Convert to text and compare it with its reverse. Negative numbers fail automatically because the minus sign ends up on the wrong side.</p>"
 time_complexity = "O(log x)"
 space_complexity = "O(log x)"
+code = '''
+def is_palindrome_number(x: int) -> bool:
+    return str(x) == str(x)[::-1]
+'''
+pythonic = "<p><code>[::-1]</code> reverses a string by slicing with a negative step, and returning the comparison directly makes the whole function one expression. It builds two strings as long as the number.</p>"
 
 [[approaches]]
 name = "Reverse half the number"
-description = "<p>Avoids overflow concerns and extra memory.</p>"
+description = "<p>Peel digits off the right and build a reversed number from them, but only until it reaches half of the original. If the number is a palindrome the two halves then match, ignoring the middle digit when the length is odd. Negatives and numbers ending in 0 (other than 0 itself) are rejected first.</p>"
 time_complexity = "O(log x)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>x, digit = divmod(x, 10)</code> takes off the last digit and shrinks the number in one call. The final test, <code>x == reversed_half or x == reversed_half // 10</code>, covers even and odd lengths and returns the boolean directly.</p>"
 
 [[test_cases]]
 input = "121"

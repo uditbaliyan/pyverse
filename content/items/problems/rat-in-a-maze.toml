@@ -61,17 +61,40 @@ tier = "solution"
 text = "<p>When the recursion returns from a cell, the cell must become available again. Record the path as soon as the last cell is reached.</p>"
 
 [[approaches]]
-name = "Enumerate all walks, then filter"
-description = "<p>Generate move strings and test each one against the maze.</p>"
+name = "Extend every partial path"
+description = "<p>Grow every partial path one step at a time. Each state is a cell, the move string so far and the cells already used; extend it onto open, unused neighbours and collect the paths that reach the goal. It keeps many partial paths in memory at once, unlike the depth-first version.</p>"
 time_complexity = "O(4^(n*n))"
 space_complexity = "O(n * n)"
+code = '''
+def rat_in_a_maze(maze: list[list[int]]) -> list[str]:
+    n = len(maze)
+    if maze[0][0] == 0:
+        return []
+    moves = [("D", 1, 0), ("L", 0, -1), ("R", 0, 1), ("U", -1, 0)]
+    paths = []
+    frontier = [(0, 0, "", frozenset({(0, 0)}))]
+    while frontier:
+        next_frontier = []
+        for r, c, path, seen in frontier:
+            if (r, c) == (n - 1, n - 1):
+                paths.append(path)
+                continue
+            for letter, dr, dc in moves:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and (nr, nc) not in seen:
+                    next_frontier.append((nr, nc, path + letter, seen | {(nr, nc)}))
+        frontier = next_frontier
+    return sorted(paths)
+'''
+pythonic = "<p><code>frozenset</code> makes the visited set immutable, so <code>seen | {(nr, nc)}</code> creates a new set for each branch with no undo step. <code>(r, c) == (n - 1, n - 1)</code> compares coordinates as tuples, and the chained comparison <code>0 &lt;= nr &lt; n</code> is the idiomatic bounds check.</p>"
 
 [[approaches]]
 name = "DFS with visited marking"
-description = "<p>Only extend onto open, unvisited cells and unmark on return.</p>"
+description = "<p>Depth-first search with backtracking: from a cell try each move to an open, unvisited neighbour, recurse, and unmark the cell on the way back so other paths can use it. Only valid steps are ever taken, so no impossible walks are generated.</p>"
 time_complexity = "O(4^(n*n))"
 space_complexity = "O(n * n)"
 is_optimal = true
+pythonic = "<p><code>moves</code> holds (letter, row change, column change) tuples that the loop unpacks in its header, so all four directions share one block of code. <code>0 &lt;= nr &lt; n</code> is a chained comparison, and <code>visited = [[False] * n for _ in range(n)]</code> makes independent rows.</p>"
 
 [[trace_notes]]
 line = 17

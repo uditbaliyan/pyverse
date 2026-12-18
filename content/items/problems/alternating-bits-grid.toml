@@ -49,16 +49,36 @@ text = "<p>The digit for a cell is <code>(row + col) % 2</code>.</p>"
 
 [[approaches]]
 name = "Flip a flag"
-description = "<p>Toggle a variable after every cell (needs care at the start of each row when n is even).</p>"
+description = "<p>Keep a <code>bit</code> variable, emit it for every cell and flip it after each one. The catch is the row boundary: when <code>n</code> is even the flag is back at its starting value after a row, so the next row would repeat it unless you flip once more.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def bit_grid(n: int) -> list[str]:
+    rows = []
+    bit = 0
+    for _ in range(n):
+        digits = []
+        for _ in range(n):
+            digits.append(str(bit))
+            bit ^= 1
+        rows.append("".join(digits))
+        if n % 2 == 0:
+            bit ^= 1
+    return rows
+'''
+pythonic = "<p><code>bit ^= 1</code> toggles between 0 and 1 without an <code>if</code>, and the digits are collected in a list and joined once per row.</p>"
 
 [[approaches]]
 name = "Parity of row + col"
-description = "<p>One formula per cell, no state to track.</p>"
+description = "<p>Cell (<code>row</code>, <code>col</code>) holds 1 exactly when <code>row + col</code> is odd, so <code>(row + col) % 2</code> gives the digit directly. There is no state to carry from cell to cell, so the row-boundary bug of the flag version cannot happen.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def bit_grid(n: int) -> list[str]:
+    return ["".join(str((row + col) % 2) for col in range(n)) for row in range(n)]
+'''
+pythonic = "<p>The Pythonic version builds each row with <code>\"\".join(...)</code> over a generator instead of <code>line += ...</code> inside a loop, so a row is assembled in one pass and the whole grid is a single comprehension.</p>"
 
 [[trace_notes]]
 line = 6

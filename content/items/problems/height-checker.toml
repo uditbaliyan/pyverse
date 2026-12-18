@@ -52,16 +52,45 @@ text = "<p>Count positions where the original and the sorted copy differ.</p>"
 
 [[approaches]]
 name = "Sort and compare"
-description = "<p>Compare each position with the sorted copy.</p>"
+description = "<p>Sort a copy to get the expected order, then count the positions where the original differs from it. Sorting dominates at O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def height_checker(heights: list[int]) -> int:
+    expected = sorted(heights)
+    mismatches = 0
+    for actual, wanted in zip(heights, expected):
+        if actual != wanted:
+            mismatches += 1
+    return mismatches
+'''
+pythonic_code = '''
+def height_checker(heights: list[int]) -> int:
+    return sum(actual != wanted for actual, wanted in zip(heights, sorted(heights)))
+'''
+pythonic = "<p><code>zip(heights, sorted(heights))</code> pairs each student with the height expected there, and summing the booleans from <code>!=</code> counts mismatches, replacing the manual <code>mismatches += 1</code> counter in the reference.</p>"
 
 [[approaches]]
 name = "Counting sort"
-description = "<p>Heights are small, so count them and walk through the counts in order.</p>"
+description = "<p>Heights are small integers, so tally how many students have each height and replay the heights in increasing order, which is the sorted list, comparing against the original as you go. Counting avoids comparison sorting: O(n + k).</p>"
 time_complexity = "O(n + k)"
 space_complexity = "O(k)"
 is_optimal = true
+code = '''
+def height_checker(heights: list[int]) -> int:
+    counts = [0] * (max(heights) + 1)
+    for h in heights:
+        counts[h] += 1
+    mismatches = 0
+    i = 0
+    for height, count in enumerate(counts):
+        for _ in range(count):
+            if heights[i] != height:
+                mismatches += 1
+            i += 1
+    return mismatches
+'''
+pythonic = "<p><code>enumerate(counts)</code> yields each height with how many times it occurs, and <code>[0] * (max(heights) + 1)</code> creates the tally table in one expression. <code>_</code> marks the repeat counter as unused.</p>"
 
 [[test_cases]]
 input = "[1, 1, 4, 2, 1, 3]"

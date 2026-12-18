@@ -46,16 +46,32 @@ text = "<p>You will collect leaders right to left, so reverse the list before re
 
 [[approaches]]
 name = "Brute force"
-description = "<p>For each element scan everything to its right.</p>"
+description = "<p>Check each element against everything to its right and keep it if it is strictly larger than all of them. The last element has nothing to its right, so it always qualifies. O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def leaders(nums: list[int]) -> list[int]:
+    return [x for i, x in enumerate(nums) if all(x > y for y in nums[i + 1 :])]
+'''
+pythonic = "<p><code>all(...)</code> over an empty slice is true, which is why the last element is a leader without a special case. <code>enumerate</code> supplies the position used to slice the elements to the right.</p>"
 
 [[approaches]]
 name = "Right-to-left scan"
-description = "<p>Track the running maximum from the right.</p>"
+description = "<p>Walk from the right while remembering the largest value seen. An element larger than everything to its right is a new maximum, so it is a leader. Collect leaders in that order and reverse at the end.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) beyond the output"
 is_optimal = true
+pythonic_code = '''
+def leaders(nums: list[int]) -> list[int]:
+    result = []
+    best = float("-inf")
+    for x in reversed(nums):
+        if x > best:
+            result.append(x)
+            best = x
+    return result[::-1]
+'''
+pythonic = "<p><code>reversed(nums)</code> iterates from the right without copying and replaces <code>range(len(nums) - 1, -1, -1)</code> with <code>nums[i]</code>. <code>float(\"-inf\")</code> as the starting maximum removes the <code>best is None</code> case, and <code>result[::-1]</code> returns the reversed list.</p>"
 
 [[trace_notes]]
 line = 8

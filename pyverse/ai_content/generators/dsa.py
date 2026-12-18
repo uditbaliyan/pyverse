@@ -82,9 +82,18 @@ Reply with one JSON object with exactly these keys:
     {"tier": "solution", "text": "HTML"}
   ],
   "editorial_approaches": [
+    {"name": "Check every pair", "description": "HTML",
+     "time_complexity": "O(n^2)", "space_complexity": "O(1)",
+     "is_optimal": false,
+     "code": "the function only, runnable, no prints",
+     "pythonic_code": "",
+     "pythonic": "HTML"},
     {"name": "Hash map, one pass", "description": "HTML",
      "time_complexity": "O(n)", "space_complexity": "O(n)",
-     "is_optimal": true}
+     "is_optimal": true,
+     "code": "the function only, runnable, no prints",
+     "pythonic_code": "",
+     "pythonic": "HTML"}
   ],
   "test_cases": [
     {"input": "[2, 7, 11, 15], 9", "expected_output": "[0, 1]",
@@ -104,8 +113,17 @@ What each field is judged on:
   function returns for it, written as the Python value it is — [0, 1], "hi",
   2.5, True — never a string that merely looks like one.
 - constraint strings are the bounds a solution must respect, one per entry.
+- Every non-optimal editorial approach has `code`: that approach as a complete
+  function with the same name and signature as solution_code. Leave the optimal
+  approach's `code` empty; the page shows solution_code there. Leave
+  `pythonic_code` empty unless the approach's code is deliberately plain and a
+  clearly more idiomatic version exists; then it is that version.
+  `pythonic` is HTML naming the Python idioms that approach's code uses and why
+  they are the idiomatic choice; every identifier in a <code> tag in it must
+  appear in the code. See the "Pythonic code" section of the style guide.
 - The solution_code you return must pass every test_case you return: it is
-  executed against them before this draft is accepted. Include at least two
+  executed against them before this draft is accepted, and so is every approach's
+  `code` and `pythonic_code`. Include at least two
   non-hidden cases and cover the edges of the constraints; hide the cases that
   would give the trick away.
 """,
@@ -163,6 +181,19 @@ class DsaGenerator(Generator):
             raise VerificationError(_report(result))
 
         report(f"✓ All {result.total} cases pass")
+
+        for label, code in self._approach_snippets(data):
+            report(f"Verifying editorial code: {label}...")
+            snippet = verify(
+                function_name=required_text(data, "function_name"),
+                solution_code=code,
+                comparator=comparator,
+                custom_comparator_code=custom,
+                cases=[_payload_case(case) for case in cases],
+            )
+            if not snippet.ok:
+                message = f"editorial code for {label!r}: {_report(snippet)}"
+                raise VerificationError(message)
 
     def create(self, data: dict[str, Any], parent: Any = None) -> Draft:
         # Snippet types have no parent: the topic is assigned during review.
@@ -256,10 +287,24 @@ class DsaGenerator(Generator):
                     "time_complexity": optional_text(row, "time_complexity"),
                     "space_complexity": optional_text(row, "space_complexity"),
                     "is_optimal": flag(row, "is_optimal"),
+                    "code": optional_text(row, "code"),
+                    "pythonic_code": optional_text(row, "pythonic_code"),
+                    "pythonic": optional_text(row, "pythonic"),
                 },
             }
             for row in rows(data, "editorial_approaches")
         ]
+
+    def _approach_snippets(self, data: dict[str, Any]) -> list[tuple[str, str]]:
+        """``(label, source)`` for every editorial snippet that must run."""
+        snippets = []
+        for row in rows(data, "editorial_approaches"):
+            name = optional_text(row, "name") or "approach"
+            for key in ("code", "pythonic_code"):
+                source = optional_text(row, key)
+                if source:
+                    snippets.append((f"{name} ({key})", source))
+        return snippets
 
     def _test_cases(self, data: dict[str, Any]) -> list[dict[str, Any]]:
         return [

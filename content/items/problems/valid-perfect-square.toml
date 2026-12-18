@@ -52,16 +52,31 @@ text = "<p>Too small → search right; too big → search left; equal → <code>
 
 [[approaches]]
 name = "Try every integer"
-description = "<p>Check each r until r * r reaches num.</p>"
+description = "<p>Try 1, 2, 3, ... until the square reaches or passes <code>num</code>, then check whether it landed exactly on it. About √num steps.</p>"
 time_complexity = "O(√n)"
 space_complexity = "O(1)"
+code = '''
+def is_perfect_square(num: int) -> bool:
+    r = 1
+    while r * r < num:
+        r += 1
+    return r * r == num
+'''
+pythonic = "<p>Comparing <code>r * r</code> with <code>num</code> stays in integers, and <code>return r * r == num</code> returns the final comparison directly.</p>"
 
 [[approaches]]
 name = "Binary search"
-description = "<p>Halve the candidate range each step.</p>"
+description = "<p>Squares increase with the root, so binary-search the root between 1 and <code>num</code>: if <code>mid * mid</code> equals <code>num</code> the answer is yes, if it is smaller the root must be larger, otherwise smaller. The range halves each step, so O(log n).</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from math import isqrt
+
+def is_perfect_square(num: int) -> bool:
+    return num > 0 and isqrt(num) ** 2 == num
+'''
+pythonic = "<p><code>math.isqrt</code> is the exact integer square root, so squaring it and comparing with <code>num</code> is a complete and float-free test. The binary search in the reference is worth knowing, but real code reaches for <code>isqrt</code>.</p>"
 
 [[test_cases]]
 input = "16"

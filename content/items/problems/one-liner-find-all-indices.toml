@@ -44,16 +44,30 @@ text = "<p>Filter with <code>if x == target</code> and keep the index.</p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop with range(len(items)).</p>"
+description = "<p>Ask the list for the next occurrence starting just after the previous one, and stop when there is none. <code>list.index</code> takes a start position and raises <code>ValueError</code> when the value is not found.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def find_all_indices(items: list[int], target: int) -> list[int]:
+    indices = []
+    index = -1
+    while True:
+        try:
+            index = items.index(target, index + 1)
+        except ValueError:
+            break
+        indices.append(index)
+    return indices
+'''
+pythonic = "<p>Using the exception to end the loop is the EAFP style, but it takes a dozen lines to do what one comprehension does.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Pair every item with its position and keep the positions whose item equals <code>target</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>enumerate(items)</code> yields (index, value) pairs, so <code>for i, x in enumerate(items)</code> replaces an index loop with lookups, and a trailing <code>if</code> filters in the same comprehension.</p>"
 
 [[test_cases]]
 input = "[1, 2, 1, 3, 1], 1"

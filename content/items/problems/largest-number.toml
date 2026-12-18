@@ -55,16 +55,25 @@ text = "<p>Sort with <code>functools.cmp_to_key</code>. If the biggest first pie
 
 [[approaches]]
 name = "Try every order"
-description = "<p>Check all permutations.</p>"
+description = "<p>Try every ordering of the numbers as strings, glue each into one long string, and keep the numerically largest. With n numbers that is n! orderings, so it only works for tiny inputs.</p>"
 time_complexity = "O(n! · n)"
 space_complexity = "O(n)"
+code = '''
+from itertools import permutations
+
+def largest_number(nums: list[int]) -> str:
+    best = max(map("".join, permutations(map(str, nums))), key=int)
+    return str(int(best))
+'''
+pythonic = "<p><code>permutations(...)</code> yields every ordering, <code>map(\"\".join, ...)</code> glues each into a string, and <code>max(..., key=int)</code> compares them as numbers. <code>str(int(best))</code> turns an all-zero answer such as <code>\"000\"</code> into <code>\"0\"</code>.</p>"
 
 [[approaches]]
 name = "Custom comparator sort"
-description = "<p>The concatenation order is a valid total order.</p>"
+description = "<p>Put <code>a</code> before <code>b</code> when <code>a + b</code> is larger than <code>b + a</code> as strings, for example 9 before 34 because <code>\"934\"</code> beats <code>\"349\"</code>. That rule is a consistent total order, so one sort puts the pieces in the right order. If the largest piece is <code>\"0\"</code>, the answer is <code>\"0\"</code>.</p>"
 time_complexity = "O(n log n · k)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>cmp_to_key(order)</code> adapts an old-style comparison function to the <code>key=</code> argument that <code>sorted</code> expects. <code>map(str, nums)</code> converts lazily, and the <code>\"0\"</code> check handles inputs made entirely of zeros.</p>"
 
 [[test_cases]]
 input = "[10, 2]"

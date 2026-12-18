@@ -54,16 +54,40 @@ text = "<p>Look at the binary digits of n: each 1 digit means one of the repeate
 
 [[approaches]]
 name = "Multiply n times"
-description = "<p>Loop |n| times, multiplying by x each pass.</p>"
+description = "<p>Multiply the result by <code>x</code> once for each of <code>|n|</code> steps, taking the reciprocal first if <code>n</code> is negative. Simple, but linear in <code>n</code>, so very large exponents are far too slow.</p>"
 time_complexity = "O(|n|)"
 space_complexity = "O(1)"
+code = '''
+def my_pow(x: float, n: int) -> float:
+    if n < 0:
+        x = 1 / x
+        n = -n
+    result = 1.0
+    for _ in range(n):
+        result *= x
+    return result
+'''
+pythonic = "<p><code>_</code> marks the loop counter as unused, and <code>result *= x</code> is the in-place multiply.</p>"
 
 [[approaches]]
 name = "Exponentiation by squaring"
-description = "<p>Square the base and halve the exponent, folding the base into the result on every odd step.</p>"
+description = "<p>Square the base and halve the exponent each round, folding the base into the result on every odd step. The exponent has about log₂ n bits, so only that many rounds are needed.</p>"
 time_complexity = "O(log |n|)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def my_pow(x: float, n: int) -> float:
+    if n < 0:
+        x, n = 1 / x, -n
+    result = 1.0
+    while n:
+        if n & 1:
+            result *= x
+        x *= x
+        n >>= 1
+    return result
+'''
+pythonic = "<p><code>n &amp; 1</code> tests the lowest bit and <code>n &gt;&gt;= 1</code> shifts right, which are the binary spelling of <code>n % 2 == 1</code> and <code>n //= 2</code>. <code>while n:</code> ends the loop at 0, and <code>x, n = 1 / x, -n</code> flips both in one tuple assignment.</p>"
 
 [[trace_notes]]
 line = 8

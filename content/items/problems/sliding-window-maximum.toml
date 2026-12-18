@@ -50,16 +50,38 @@ text = "<p>Here the front is tracked by <code>head</code> (a list does not pop f
 
 [[approaches]]
 name = "Max of every window"
-description = "<p>Call max on each slice.</p>"
+description = "<p>Take every window of <code>k</code> items and call <code>max</code> on it. Each call scans the window, so the total is O(n · k), which is slow for big windows.</p>"
 time_complexity = "O(n * k)"
 space_complexity = "O(1)"
+code = '''
+def max_sliding_window(nums: list[int], k: int) -> list[int]:
+    return [max(nums[i : i + k]) for i in range(len(nums) - k + 1)]
+'''
+pythonic = "<p>Each slice <code>nums[i : i + k]</code> is one window, and <code>max(...)</code> of it is the answer for that position, so the function is a single comprehension.</p>"
 
 [[approaches]]
 name = "Monotonic deque of indices"
-description = "<p>Each index is added and removed at most once; the front is the answer.</p>"
+description = "<p>Keep a deque of indexes whose values are in decreasing order. Drop the front when it has slid out of the window, drop from the back every index whose value is not larger than the new one, then add the new index. The front of the deque is always the window's maximum. Each index enters and leaves once, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic_code = '''
+from collections import deque
+
+def max_sliding_window(nums: list[int], k: int) -> list[int]:
+    window = deque()
+    result = []
+    for i, x in enumerate(nums):
+        if window and window[0] <= i - k:
+            window.popleft()
+        while window and nums[window[-1]] <= x:
+            window.pop()
+        window.append(i)
+        if i >= k - 1:
+            result.append(nums[window[0]])
+    return result
+'''
+pythonic = "<p>The reference imitates a queue with a list and a <code>head</code> counter. <code>collections.deque</code> is the real thing: <code>popleft()</code> and <code>append</code> are both O(1), so the bookkeeping disappears, and <code>window[0]</code> and <code>window[-1]</code> peek at the two ends.</p>"
 
 [[trace_notes]]
 line = 9

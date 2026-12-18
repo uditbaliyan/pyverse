@@ -44,16 +44,38 @@ text = "<p>After the inner loop, assign <code>n = total</code> so the outer loop
 
 [[approaches]]
 name = "Repeat the digit sum"
-description = "<p>Simulate the process exactly as described.</p>"
+description = "<p>Simulate the process: add up the digits, and repeat while the result still has two or more digits. Each round shrinks the number to about its number of digits times 9, so very few rounds are needed.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
+code = '''
+def digital_root(n: int) -> int:
+    while n >= 10:
+        total = 0
+        while n > 0:
+            total += n % 10
+            n //= 10
+        n = total
+    return n
+'''
+pythonic_code = '''
+def digital_root(n: int) -> int:
+    while n >= 10:
+        n = sum(map(int, str(n)))
+    return n
+'''
+pythonic = "<p>The Pythonic version replaces the inner <code>while n &gt; 0</code> digit-peeling loop with <code>sum(map(int, str(n)))</code>: turn the number into text, convert each character back to an int, and add them.</p>"
 
 [[approaches]]
 name = "Casting out nines"
-description = "<p>For n > 0 the answer is <code>1 + (n - 1) % 9</code>.</p>"
+description = "<p>Adding the digits of a number never changes its remainder mod 9, so the digital root is just the remainder, with 9 standing in for 0 when <code>n</code> is positive. That is <code>1 + (n - 1) % 9</code> for <code>n &gt; 0</code>, and 0 stays 0. O(1).</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def digital_root(n: int) -> int:
+    return 0 if n == 0 else 1 + (n - 1) % 9
+'''
+pythonic = "<p>A conditional expression handles the single special case, 0, inline. Python's <code>%</code> always returns a non-negative result for a positive modulus, so <code>(n - 1) % 9</code> is safe.</p>"
 
 [[trace_notes]]
 line = 7

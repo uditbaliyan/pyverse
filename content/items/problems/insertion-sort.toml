@@ -46,10 +46,11 @@ text = "<p>Loop while <code>j >= 0 and arr[j] > key</code>; when the loop stops,
 
 [[approaches]]
 name = "Insertion sort"
-description = "<p>Grow a sorted prefix by inserting one value at a time.</p>"
+description = "<p>Treat the front of the list as sorted. Take the next value (<code>key</code>), shift every larger value in the sorted part one place right to open a gap, and drop <code>key</code> into it. Already-sorted input does one comparison per element, so the best case is O(n).</p>"
 time_complexity = "O(n^2) worst, O(n) best"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p><code>list(nums)</code> copies the input so the caller's list is untouched. The condition <code>j &gt;= 0 and arr[j] &gt; key</code> relies on short-circuit evaluation: the bounds check runs first, so <code>arr[j]</code> is never read at index -1.</p>"
 
 [[trace_notes]]
 line = 9

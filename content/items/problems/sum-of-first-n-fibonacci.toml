@@ -44,10 +44,23 @@ text = "<code>a, b = b, a + b</code> after <code>total += a</code>."
 
 [[approaches]]
 name = "Two running values"
-description = "<p>Generate each term once and add it.</p>"
+description = "<p>Generate each term once with two running values, add it to a total, and move the pair forward. Only the last two terms are ever kept.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from itertools import islice
+
+def sum_first_fibonacci(n: int) -> int:
+    def fibs():
+        a, b = 1, 1
+        while True:
+            yield a
+            a, b = b, a + b
+
+    return sum(islice(fibs(), n))
+'''
+pythonic = "<p>The reference already uses the idiomatic <code>a, b = b, a + b</code> update. The Pythonic version separates the sequence from the summing: <code>fibs()</code> is a generator that yields terms forever, <code>islice(fibs(), n)</code> takes the first <code>n</code>, and <code>sum(...)</code> adds them.</p>"
 
 [[trace_notes]]
 line = 6

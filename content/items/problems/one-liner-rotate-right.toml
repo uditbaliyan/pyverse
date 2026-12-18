@@ -46,16 +46,34 @@ text = "<p><code>items[-n:] + items[:-n]</code> is not enough: with <code>n &gt;
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Pop from the end and insert at the front, n % len times.</p>"
+description = "<p>Take <code>n % len(items)</code> steps (more steps just go round again), each time popping the last item and inserting it at the front. It is easy to picture, but every insertion shifts the list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def rotate_right(items: list[int], n: int) -> list[int]:
+    rotated = list(items)
+    if rotated:
+        for _ in range(n % len(rotated)):
+            rotated.insert(0, rotated.pop())
+    return rotated
+'''
+pythonic = "<p><code>list(items)</code> copies the input first, <code>if rotated:</code> guards the modulo by zero for an empty list, and <code>_</code> marks the unused loop variable.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Reduce <code>n</code> modulo the length, then cut the list at <code>len - n</code> and swap the two parts. The <code>% len(items)</code> makes any <code>n</code> safe, and an empty list is guarded so no modulo by zero happens.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import deque
+
+def rotate_right(items: list[int], n: int) -> list[int]:
+    rotated = deque(items)
+    rotated.rotate(n)
+    return list(rotated)
+'''
+pythonic = "<p>The reference computes <code>cut</code> with a conditional expression to avoid dividing by zero. <code>collections.deque.rotate(n)</code> rotates right for positive <code>n</code>, copes with any <code>n</code> and an empty deque, and converts back with <code>list(...)</code>.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4, 5], 2"

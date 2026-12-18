@@ -50,16 +50,34 @@ text = "<p>At each price: if it is a new low, remember it; otherwise see whether
 
 [[approaches]]
 name = "Try every pair of days"
-description = "<p>Two nested loops over buy and sell days.</p>"
+description = "<p>Try every pair with the buy day before the sell day and keep the largest difference, never going below 0. It checks about n²/2 pairs, which is fine for a month of prices and hopeless for years of them.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def max_profit(prices: list[int]) -> int:
+    profits = (sell - buy for buy, sell in combinations(prices, 2))
+    return max([0, *profits])
+'''
+pythonic = "<p><code>combinations(prices, 2)</code> yields each (earlier, later) pair once, so the buy day is always before the sell day without a hand-written index comparison. Unpacking <code>buy, sell</code> names the two prices instead of indexing.</p>"
 
 [[approaches]]
 name = "Track the lowest price so far"
-description = "<p>One pass keeps the cheapest buy price and the best profit.</p>"
+description = "<p>Walk the prices once while remembering the lowest price seen so far. The best sale on any day is today's price minus that minimum, so update the best profit from it. Nothing earlier can be a better buy than the running minimum.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def max_profit(prices: list[int]) -> int:
+    lowest = prices[0]
+    best = 0
+    for price in prices:
+        lowest = min(lowest, price)
+        best = max(best, price - lowest)
+    return best
+'''
+pythonic = "<p>The reference iterates <code>for price in prices</code> directly, with no index lookups. The Pythonic version states the two updates with <code>min</code> and <code>max</code>, so each line says \"lowest so far\" and \"best so far\" instead of branching.</p>"
 
 [[trace_notes]]
 line = 5

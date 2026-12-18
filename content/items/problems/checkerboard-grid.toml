@@ -52,16 +52,28 @@ text = "<p>If <code>(row + col) % 2 == 0</code> add \"X\", otherwise \"O\".</p>"
 
 [[approaches]]
 name = "Parity test"
-description = "<p>Even row + col is X, odd is O.</p>"
+description = "<p>A square is <code>X</code> when <code>row + col</code> is even and <code>O</code> when it is odd, because stepping one cell in any direction flips the parity. One test per cell and no state to carry.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def checkerboard(n: int) -> list[str]:
+    return ["".join("XO"[(row + col) % 2] for col in range(n)) for row in range(n)]
+'''
+pythonic = "<p>Indexing <code>\"XO\"</code> with the parity replaces the four-line if/else, and <code>\"\".join(...)</code> builds each row in one pass instead of appending to a string cell by cell.</p>"
 
 [[approaches]]
 name = "Two row templates"
-description = "<p>Build \"XOXO...\" and \"OXOX...\" once and alternate them.</p>"
+description = "<p>Rows come in only two flavours. Build <code>XOXO...</code> and <code>OXOX...</code> once, trimmed to <code>n</code> characters, and alternate them. The string building happens twice instead of n² times.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def checkerboard(n: int) -> list[str]:
+    even_row = ("XO" * n)[:n]
+    odd_row = ("OX" * n)[:n]
+    return [even_row if row % 2 == 0 else odd_row for row in range(n)]
+'''
+pythonic = "<p>String repetition plus a slice, <code>(\"XO\" * n)[:n]</code>, builds a whole row at once, and a conditional expression picks the right template for each row.</p>"
 
 [[trace_notes]]
 line = 6

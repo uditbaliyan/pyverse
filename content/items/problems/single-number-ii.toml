@@ -49,16 +49,30 @@ text = "<p>You can keep that count modulo 3 for all bit positions at once with t
 
 [[approaches]]
 name = "Count each bit position"
-description = "<p>Sum bit i over all numbers; if the sum mod 3 is 1, the loner has that bit.</p>"
+description = "<p>Count, for each of the 32 bit positions, how many numbers have that bit set. The numbers that appear three times contribute a multiple of 3, so a remainder of 1 means the single number has that bit. Convert back from 32-bit two's complement for negatives.</p>"
 time_complexity = "O(32 * n)"
 space_complexity = "O(1)"
+code = '''
+def single_number_ii(nums: list[int]) -> int:
+    result = 0
+    for bit in range(32):
+        if sum(x >> bit & 1 for x in nums) % 3:
+            result |= 1 << bit
+    return result - (1 << 32) if result >= 1 << 31 else result
+'''
+pythonic = "<p><code>sum(x &gt;&gt; bit &amp; 1 for x in nums)</code> counts the set bits in one column using booleans-as-numbers, and <code>% 3</code> is truthy for a remainder of 1 or 2. <code>result |= 1 &lt;&lt; bit</code> sets the bit in place.</p>"
 
 [[approaches]]
 name = "Two-state bit counter"
-description = "<p>ones and twos form a mod-3 counter for every bit in parallel.</p>"
+description = "<p>Keep two numbers, <code>ones</code> and <code>twos</code>, that together form a mod-3 counter for every bit at once. After each value, a bit moves from 0 to \"once\", to \"twice\", then back to 0, so bits seen three times vanish and only the single number's bits remain in <code>ones</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def single_number_ii(nums: list[int]) -> int:
+    return (3 * sum(set(nums)) - sum(nums)) // 2
+'''
+pythonic = "<p>The bit-counter in the reference is the O(1)-space answer. If extra memory is fine, arithmetic does it: summing the distinct values three times counts everything thrice, and subtracting the real sum leaves twice the single number. <code>set(nums)</code> drops the repeats.</p>"
 
 [[trace_notes]]
 line = 5

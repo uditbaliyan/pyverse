@@ -51,16 +51,30 @@ text = "<p>A value equal to the current largest must not become the second large
 
 [[approaches]]
 name = "Sort distinct values"
-description = "<code>sorted(set(nums))[-2]</code>"
+description = "<p>Remove duplicates, sort the distinct values and take the second from the end, or return -1 when there are fewer than two. Sorting costs O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def second_largest(nums: list[int]) -> int:
+    distinct = sorted(set(nums))
+    return distinct[-2] if len(distinct) >= 2 else -1
+'''
+pythonic = "<p><code>set(nums)</code> makes the values distinct, and <code>distinct[-2]</code> reads the second from the end with a negative index, guarded by a conditional expression.</p>"
 
 [[approaches]]
 name = "One pass with two trackers"
-description = "<p>Maintain largest and second largest while scanning.</p>"
+description = "<p>Scan once keeping the largest and second-largest distinct values. A new maximum pushes the old maximum down to second place; a value strictly between the two replaces the second. <code>None</code> marks \"not found yet\".</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from heapq import nlargest
+
+def second_largest(nums: list[int]) -> int:
+    top = nlargest(2, set(nums))
+    return top[1] if len(top) == 2 else -1
+'''
+pythonic = "<p><code>heapq.nlargest(2, set(nums))</code> returns the two biggest distinct values in descending order, using a small heap rather than a full sort. The reference's <code>largest is None</code> and <code>second is None</code> checks are the right test for \"not set yet\", and <code>is None</code> is used rather than <code>== None</code>.</p>"
 
 [[trace_notes]]
 line = 6

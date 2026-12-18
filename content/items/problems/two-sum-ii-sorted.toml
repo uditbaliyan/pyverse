@@ -53,16 +53,27 @@ text = "<p>Too small: move the left pointer right. Too big: move the right point
 
 [[approaches]]
 name = "Dict of seen values"
-description = "<p>The Two Sum solution works, but uses O(n) memory and ignores the sorting.</p>"
+description = "<p>Treat it as the ordinary Two Sum: remember each value's position and look for the complement as you go. It works, but it needs O(n) memory and ignores that the input is sorted.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def two_sum_sorted(numbers: list[int], target: int) -> list[int]:
+    seen: dict[int, int] = {}
+    for index, value in enumerate(numbers, 1):
+        if target - value in seen:
+            return [seen[target - value], index]
+        seen[value] = index
+    return []
+'''
+pythonic = "<p><code>enumerate(numbers, 1)</code> counts from 1, so the positions come out 1-based without any <code>+ 1</code> adjustments, and <code>target - value in seen</code> is an O(1) dictionary lookup.</p>"
 
 [[approaches]]
 name = "Two pointers"
-description = "<p>The sort tells you which pointer to move after every comparison.</p>"
+description = "<p>Put one pointer at each end. If the two numbers add up to less than the target, only moving the left pointer right can raise the total; if more, only moving the right pointer left can lower it. Each step discards one element for good, so O(n) with no extra memory.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>left, right = 0, len(numbers) - 1</code> sets both ends in one assignment, and <code>return [left + 1, right + 1]</code> converts to the 1-based positions the problem wants. Returning from inside the loop ends the search at the unique answer.</p>"
 
 [[trace_notes]]
 line = 7

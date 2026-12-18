@@ -43,10 +43,15 @@ text = "<code>total += 1 / k</code> inside <code>for k in range(1, n + 1)</code>
 
 [[approaches]]
 name = "Running total"
-description = "<p>Add each term as you go.</p>"
+description = "<p>Add 1/k for k from 1 to n. Start the total at <code>0.0</code> so the result is a float even when <code>n</code> is 0 and the loop never runs.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def harmonic_sum(n: int) -> float:
+    return sum((1 / k for k in range(1, n + 1)), 0.0)
+'''
+pythonic = "<p>A generator expression inside <code>sum</code> replaces the accumulator loop. The second argument <code>0.0</code> is the starting value, so an empty range returns <code>0.0</code> rather than the int <code>0</code>.</p>"
 
 [[trace_notes]]
 line = 4

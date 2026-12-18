@@ -44,16 +44,27 @@ text = "<p><code>max(d, key=d.get)</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop over items() and remember the best pair.</p>"
+description = "<p>Walk the items remembering the best key and value so far, and replace them only when a value is strictly larger, so on ties the first key stays.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def key_with_max_value(d: dict[str, int]) -> str:
+    best_key = None
+    best_value = None
+    for key, value in d.items():
+        if best_value is None or value > best_value:
+            best_key, best_value = key, value
+    return best_key
+'''
+pythonic = "<p><code>best_value is None</code> is the right test for \"nothing seen yet\", and <code>best_key, best_value = key, value</code> updates both in one tuple assignment.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>max</code> can compare keys by any function you give it: iterate the dictionary (which yields keys) and rank each key by its value with <code>d.get</code>. Ties go to the first key encountered.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Iterating a dictionary yields its keys, and <code>key=d.get</code> passes the method itself as the ranking function, so each key is scored by its value. <code>max</code> returns the first of equal maxima, which matches the tie rule.</p>"
 
 [[test_cases]]
 input = "{'a': 3, 'b': 9, 'c': 5}"

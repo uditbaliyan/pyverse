@@ -45,16 +45,33 @@ text = "<p><code>num &gt; 1 and all(num % i for i in range(2, int(num ** 0.5) + 
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Trial division with an early return.</p>"
+description = "<p>Reject numbers below 2, then try every divisor from 2 up to the square root and return False at the first one that divides <code>num</code>. If none does, the number is prime.</p>"
 time_complexity = "O(√n)"
 space_complexity = "O(1)"
+code = '''
+def is_prime(num: int) -> bool:
+    if num < 2:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+'''
+pythonic = "<p>Divisors come in pairs, so testing up to √num is enough. Returning from inside the loop stops at the first divisor found.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>State the definition: <code>num</code> is above 1 and no <code>i</code> from 2 to √num divides it. <code>all(...)</code> over a generator stops at the first failing divisor, and a non-zero remainder counts as true.</p>"
 time_complexity = "O(√n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from math import isqrt
+
+def is_prime(num: int) -> bool:
+    return num > 1 and all(num % i for i in range(2, isqrt(num) + 1))
+'''
+pythonic = "<p>The reference computes the limit with <code>int(num ** 0.5)</code>, which goes through floating point. <code>math.isqrt</code> is an exact integer square root, so large numbers can never be off by one.</p>"
 
 [[test_cases]]
 input = "7"

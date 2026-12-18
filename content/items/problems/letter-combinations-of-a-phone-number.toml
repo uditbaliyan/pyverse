@@ -56,16 +56,30 @@ text = "<p>When the index reaches the end of digits, the current string is finis
 
 [[approaches]]
 name = "Iterative product"
-description = "<p>Fold the digits, expanding the list of strings by one digit at a time.</p>"
+description = "<p>Fold over the digits, keeping the list of strings built so far: for each digit, replace the list by every existing string extended with each of that key's letters. <code>itertools.product</code> does that expansion for all digits at once.</p>"
 time_complexity = "O(4^n * n)"
 space_complexity = "O(4^n * n)"
+code = '''
+from itertools import product
+
+def letter_combinations(digits: str) -> list[str]:
+    if not digits:
+        return []
+    letters = {
+        "2": "abc", "3": "def", "4": "ghi", "5": "jkl",
+        "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz",
+    }
+    return ["".join(combo) for combo in product(*(letters[d] for d in digits))]
+'''
+pythonic = "<p><code>product(*(letters[d] for d in digits))</code> takes the key strings, one per digit, as separate arguments, which is the job of the <code>*</code> unpacking, and yields every combination as a tuple. <code>if not digits:</code> handles the empty input by truthiness.</p>"
 
 [[approaches]]
 name = "Backtracking"
-description = "<p>Recurse one digit per level and append each letter in turn.</p>"
+description = "<p>Choose one letter per digit by recursion: at depth <code>index</code>, loop over the letters of <code>digits[index]</code>, append each to the current string and recurse. When <code>index</code> reaches the end of <code>digits</code>, the string is complete.</p>"
 time_complexity = "O(4^n * n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>A dictionary maps each key to its letters, and <code>for ch in letters[digits[index]]</code> iterates a string directly. The nested <code>build</code> closes over <code>result</code> and <code>digits</code>, so only the changing state is passed. Strings are immutable, so <code>current + ch</code> needs no undo step.</p>"
 
 [[trace_notes]]
 line = 7

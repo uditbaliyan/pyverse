@@ -48,16 +48,26 @@ text = "<p>Count the 1 bits. <code>diff &amp;= diff - 1</code> removes the lowes
 
 [[approaches]]
 name = "XOR then count the string"
-description = "<p><code>bin(x ^ y).count(\"1\")</code></p>"
+description = "<p>XOR the numbers: a bit of <code>x ^ y</code> is 1 exactly where <code>x</code> and <code>y</code> differ. Turn the result into a binary string and count the <code>1</code> characters.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
+code = '''
+def hamming_distance(x: int, y: int) -> int:
+    return bin(x ^ y).count("1")
+'''
+pythonic = "<p><code>bin(...)</code> gives the binary digits as text and <code>.count(\"1\")</code> counts them, so the whole function is one expression. The prefix <code>bin</code> adds contains no 1 digits.</p>"
 
 [[approaches]]
 name = "XOR and clear the lowest bit"
-description = "<p>Brian Kernighan's trick.</p>"
+description = "<p>After the XOR, each step <code>diff &amp;= diff - 1</code> clears the lowest set bit, so the loop runs once per differing bit instead of once per bit position.</p>"
 time_complexity = "O(set bits)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def hamming_distance(x: int, y: int) -> int:
+    return (x ^ y).bit_count()
+'''
+pythonic = "<p><code>diff &amp;= diff - 1</code> is Kernighan's trick as an in-place operator, and <code>while diff:</code> relies on 0 being falsy. Since Python 3.10 the int method <code>bit_count()</code> does the same job directly.</p>"
 
 [[test_cases]]
 input = "1, 4"

@@ -44,16 +44,28 @@ text = "<p><code>{**d1, **d2}</code> (or <code>d1 | d2</code> on Python 3.9+).</
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Copy d1 then update() it with d2.</p>"
+description = "<p>Copy the first dictionary, then update the copy with the second, which overwrites shared keys with <code>d2</code>'s values. The inputs are never modified.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def merge_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    merged = dict(d1)
+    merged.update(d2)
+    return merged
+'''
+pythonic = "<p><code>dict(d1)</code> makes a shallow copy so <code>update</code> changes the copy, not the caller's dictionary.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Unpack both dictionaries into a new dictionary literal, <code>d1</code> first and <code>d2</code> second, so later keys override earlier ones.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def merge_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    return d1 | d2
+'''
+pythonic = "<p><code>{**d1, **d2}</code> unpacks both dictionaries into a new one. Since Python 3.9 the <code>|</code> operator does the same: <code>d1 | d2</code> returns a new dictionary in which the right-hand side wins on shared keys.</p>"
 
 [[test_cases]]
 input = "{'a': 1, 'b': 2}, {'b': 3, 'c': 4}"

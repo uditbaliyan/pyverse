@@ -44,16 +44,32 @@ text = "<p><code>[x if x &gt; 0 else 0 for x in numbers]</code>. The <code>if/el
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and append either x or 0.</p>"
+description = "<p>Loop over the numbers and append each one if it is positive, or 0 otherwise.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def clamp_negatives(numbers: list[int]) -> list[int]:
+    result = []
+    for x in numbers:
+        if x > 0:
+            result.append(x)
+        else:
+            result.append(0)
+    return result
+'''
+pythonic = "<p>Both branches only append a value, which is the signal that a comprehension with a conditional expression says it more clearly.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Map every number to a value in one comprehension: itself if positive, otherwise 0. A new list is returned and the input is untouched.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def clamp_negatives(numbers: list[int]) -> list[int]:
+    return [max(x, 0) for x in numbers]
+'''
+pythonic = "<p>The reference uses a conditional expression, <code>x if x &gt; 0 else 0</code>. Clamping at zero is exactly what <code>max(x, 0)</code> means, so it states the intent without repeating <code>x</code> and a comparison.</p>"
 
 [[test_cases]]
 input = "[3, -1, 0, -7, 5]"

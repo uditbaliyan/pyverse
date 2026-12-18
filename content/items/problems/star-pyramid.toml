@@ -46,16 +46,26 @@ text = "<p>Append <code>\" \" * (n - row) + \"*\" * (2 * row - 1)</code> for eac
 
 [[approaches]]
 name = "Indent plus stars"
-description = "<p>Compute the indent and the star count from the row number.</p>"
+description = "<p>Row <code>row</code> has <code>2 * row - 1</code> stars, indented by <code>n - row</code> spaces so the pyramid is centred. Both counts come straight from the row number.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def star_pyramid(n: int) -> list[str]:
+    return [" " * (n - row) + "*" * (2 * row - 1) for row in range(1, n + 1)]
+'''
+pythonic = "<p>The reference computes <code>spaces</code> and <code>stars</code> in two named variables and appends the row. A list comprehension builds all the rows in one expression, with string repetition for both the indent and the stars.</p>"
 
 [[approaches]]
 name = "Centre a star string"
-description = "<p>Build the stars and use <code>str.center(2 * n - 1)</code>, then strip trailing spaces.</p>"
+description = "<p>Build only the stars of each row and centre them in a field <code>2 * n - 1</code> wide. <code>str.center</code> adds the padding on both sides, so a final <code>rstrip</code> removes the unwanted trailing spaces.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def star_pyramid(n: int) -> list[str]:
+    return [("*" * (2 * row - 1)).center(2 * n - 1).rstrip() for row in range(1, n + 1)]
+'''
+pythonic = "<p><code>center(2 * n - 1)</code> pads both sides of a string to the given width, and <code>rstrip()</code> removes the trailing padding that the problem does not allow.</p>"
 
 [[trace_notes]]
 line = 5

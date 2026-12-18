@@ -51,16 +51,23 @@ text = "<p>If every digit was a 9, the carry falls off the left end, so the numb
 
 [[approaches]]
 name = "Convert to an integer"
-description = "<p>Join the digits, add 1 and split again.</p>"
+description = "<p>Join the digits into a string, parse it as an integer, add one, and split the result back into digits. Python integers never overflow, so it works, but it builds a number as long as the input and hides the carry logic the problem is really about.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def add_one(digits: list[int]) -> list[int]:
+    number = int("".join(map(str, digits))) + 1
+    return [int(ch) for ch in str(number)]
+'''
+pythonic = "<p><code>\"\".join(map(str, digits))</code> turns a list of ints into one string with no explicit loop, and the list comprehension converts each character of <code>str(number)</code> back to an <code>int</code>.</p>"
 
 [[approaches]]
 name = "Carry from the right"
-description = "<p>Only the trailing 9s and one more digit are touched.</p>"
+description = "<p>Scan from the right past trailing 9s, turning each into 0. The first digit that is not 9 gets one added and you are done; if every digit was 9 the answer is a <code>1</code> followed by all those zeros. Only the carry chain is ever touched.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p><code>digits[:]</code> copies the input so the caller's list is never mutated, and <code>[1] + result</code> builds the longer all-9s answer in a single expression.</p>"
 
 [[trace_notes]]
 line = 7

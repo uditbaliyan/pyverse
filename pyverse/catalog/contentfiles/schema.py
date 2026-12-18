@@ -52,6 +52,16 @@ class Approach:
     time_complexity: str = ""
     space_complexity: str = ""
     is_optimal: bool = False
+    #: Python for this approach alone, shown highlighted on the editorial page.
+    code: str = ""
+    #: The same approach written the idiomatic way, shown beside ``code``. Only
+    #: set when ``code`` is deliberately plain (beginner-readable) and a
+    #: materially more Pythonic form exists. It must pass the problem's tests.
+    pythonic_code: str = ""
+    #: HTML: which Python idioms this approach's ``code`` leans on and why they
+    #: are the idiomatic choice. Every ``<code>`` name here should appear in
+    #: ``code`` (``test_editorial_content`` enforces it).
+    pythonic: str = ""
 
 
 @dataclass(frozen=True)

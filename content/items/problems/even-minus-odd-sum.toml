@@ -45,16 +45,26 @@ text = "<p>Return <code>even_sum - odd_sum</code> after the loop.</p>"
 
 [[approaches]]
 name = "Two passes"
-description = "<p>Sum evens, then sum odds, with two generator expressions.</p>"
+description = "<p>Sum the even numbers with one generator expression and the odd numbers with another, then subtract. Two passes, but each says exactly what it computes.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def even_odd_difference(nums: list[int]) -> int:
+    return sum(x for x in nums if x % 2 == 0) - sum(x for x in nums if x % 2)
+'''
+pythonic = "<p><code>x % 2</code> is 1 for odd numbers (also negative ones in Python) and so doubles as the \"is odd\" test, which is why the second filter needs no <code>== 1</code>.</p>"
 
 [[approaches]]
 name = "One pass, two totals"
-description = "<p>Route each number to the right accumulator.</p>"
+description = "<p>Walk the numbers once, adding each to the even total or the odd total, and subtract at the end. Equivalent to adding each number with a sign: plus if even, minus if odd.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def even_odd_difference(nums: list[int]) -> int:
+    return sum(x if x % 2 == 0 else -x for x in nums)
+'''
+pythonic = "<p>The sign is decided inline with a conditional expression, so the two accumulators and the <code>if</code>/<code>else</code> statement in the reference collapse into one <code>sum</code>.</p>"
 
 [[trace_notes]]
 line = 5

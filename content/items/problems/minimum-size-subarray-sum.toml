@@ -58,16 +58,30 @@ text = "<p>Return 0 if you never found a valid window.</p>"
 
 [[approaches]]
 name = "Every subarray"
-description = "<p>Check all start/end pairs.</p>"
+description = "<p>For each starting index, extend the end until the running sum reaches <code>target</code>; that is the shortest subarray starting there, since all numbers are positive. Keep the shortest over all starts. O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+def min_subarray_len(target: int, nums: list[int]) -> int:
+    best = len(nums) + 1
+    for start in range(len(nums)):
+        total = 0
+        for end, value in enumerate(nums[start:], start):
+            total += value
+            if total >= target:
+                best = min(best, end - start + 1)
+                break
+    return best if best <= len(nums) else 0
+'''
+pythonic = "<p><code>enumerate(nums[start:], start)</code> gives real indexes, and <code>break</code> stops each scan at the first time the sum reaches <code>target</code>. <code>len(nums) + 1</code> is an impossible length used as \"not found yet\".</p>"
 
 [[approaches]]
 name = "Sliding window"
-description = "<p>Each element enters and leaves the window once.</p>"
+description = "<p>Slide a window over the positive numbers: grow the right edge, and whenever the window sum reaches <code>target</code> record its length and shrink from the left as far as the sum still reaches it. Each element enters and leaves once, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>for right, value in enumerate(nums)</code> provides the edge and its value together, and <code>min(best, right - left + 1)</code> records the shortest window. The sentinel <code>len(nums) + 1</code> is converted to 0 by the final conditional expression.</p>"
 
 [[test_cases]]
 input = "7, [2, 3, 1, 2, 4, 3]"

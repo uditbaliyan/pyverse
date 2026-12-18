@@ -48,16 +48,30 @@ text = "<p>A string can be indexed: <code>\"AB\"[0]</code> is \"A\" and <code>\"
 
 [[approaches]]
 name = "If / else"
-description = "<p>Test the parity and add A or B.</p>"
+description = "<p>Decide each cell with an explicit test: even <code>row + col</code> gives <code>A</code>, odd gives <code>B</code>. It reads like the rules of the puzzle and is easy to get right.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def letter_grid(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        letters = ["A" if (row + col) % 2 == 0 else "B" for col in range(n)]
+        rows.append("".join(letters))
+    return rows
+'''
+pythonic = "<p>The conditional expression <code>\"A\" if ... else \"B\"</code> picks the letter inline, which beats a four-line <code>if</code> statement when both branches only produce a value.</p>"
 
 [[approaches]]
 name = "Index a string"
-description = "<p>Use the parity (0 or 1) directly as an index into <code>\"AB\"</code>.</p>"
+description = "<p><code>(row + col) % 2</code> is 0 or 1, so it can index the string <code>\"AB\"</code> directly and the branch disappears. Any two-symbol grid works the same way.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def letter_grid(n: int) -> list[str]:
+    return ["".join("AB"[(row + col) % 2] for col in range(n)) for row in range(n)]
+'''
+pythonic = "<p>Indexing the string <code>\"AB\"</code> with the parity turns an if/else into data. The Pythonic version then builds each row with <code>\"\".join(...)</code> instead of <code>line += ...</code>, so the grid is one comprehension.</p>"
 
 [[trace_notes]]
 line = 6

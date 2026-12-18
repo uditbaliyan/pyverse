@@ -44,16 +44,28 @@ text = "<p><code>sorted(words, key=len)</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Insertion sort comparing len().</p>"
+description = "<p>Insertion sort by length: place each word before the first already-placed word that is strictly longer. Because ties are not moved past, equal lengths keep their original order.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def sort_by_length(words: list[str]) -> list[str]:
+    result = []
+    for word in words:
+        position = len(result)
+        while position > 0 and len(result[position - 1]) > len(word):
+            position -= 1
+        result.insert(position, word)
+    return result
+'''
+pythonic = "<p><code>result.insert(position, word)</code> places the word at the found position. The strict <code>&gt;</code> is what keeps the sort stable.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>sorted</code> accepts a key function that is applied to each item once to decide the order, and the sort is stable, so words of equal length keep their relative order.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>key=len</code> passes the built-in function itself, with no wrapper function, and <code>sorted</code> returns a new list, leaving <code>words</code> unchanged.</p>"
 
 [[test_cases]]
 input = "['pear', 'fig', 'banana', 'kiwi']"

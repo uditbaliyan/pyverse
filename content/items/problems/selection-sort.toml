@@ -51,16 +51,42 @@ text = "<p>The outer loop only needs <code>n - 1</code> passes: when one value i
 
 [[approaches]]
 name = "Selection sort"
-description = "<p>Repeatedly pick the minimum of the unsorted part and swap it to the front.</p>"
+description = "<p>On each pass find the smallest value in the unsorted part and swap it into the next free slot at the front. It always does about n²/2 comparisons, even on sorted input, but makes at most n swaps.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1) extra"
+code = '''
+def selection_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    n = len(arr)
+    for i in range(n - 1):
+        smallest = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[smallest]:
+                smallest = j
+        arr[i], arr[smallest] = arr[smallest], arr[i]
+    return arr
+'''
+pythonic_code = '''
+def selection_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for i in range(len(arr) - 1):
+        smallest = min(range(i, len(arr)), key=lambda j: arr[j])
+        arr[i], arr[smallest] = arr[smallest], arr[i]
+    return arr
+'''
+pythonic = "<p><code>min(range(i, len(arr)), key=lambda j: arr[j])</code> finds the position of the smallest remaining value, replacing the inner <code>for j</code> loop and the <code>smallest = j</code> bookkeeping of the reference. The swap stays a single tuple assignment.</p>"
 
 [[approaches]]
 name = "Built-in sort"
-description = "<code>sorted(nums)</code> uses Timsort."
+description = "<p>In real code you just call the built-in sort. Python's Timsort is O(n log n) and takes advantage of runs that are already ordered, so it beats selection sort on every input of any size.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+code = '''
+def selection_sort(nums: list[int]) -> list[int]:
+    return sorted(nums)
+'''
+pythonic = "<p><code>sorted(nums)</code> returns a new list and leaves <code>nums</code> alone, whereas the list's sort method sorts in place and returns nothing. The exercise forbids it only so you practise the algorithm.</p>"
 
 [[trace_notes]]
 line = 9

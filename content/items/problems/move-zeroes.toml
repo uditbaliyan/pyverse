@@ -47,16 +47,23 @@ text = "<p>When <code>result[read]</code> is not zero, swap it into <code>write<
 
 [[approaches]]
 name = "Filter and pad"
-description = "<p>Keep the non-zeros, then append the right number of zeros.</p>"
+description = "<p>Keep the non-zero values in their original order, then add as many zeros at the end as were removed. Two simple steps, and it makes a second list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def move_zeroes(nums: list[int]) -> list[int]:
+    kept = [x for x in nums if x != 0]
+    return kept + [0] * (len(nums) - len(kept))
+'''
+pythonic = "<p>A list comprehension with a condition is the idiomatic filter, and <code>[0] * (len(nums) - len(kept))</code> builds the padding by list repetition.</p>"
 
 [[approaches]]
 name = "Read / write pointers"
-description = "<p>One pass; each non-zero is swapped into the next free slot.</p>"
+description = "<p>Keep a <code>write</code> pointer at the next slot for a non-zero. Scan with <code>read</code>; whenever the value is non-zero, swap it into the <code>write</code> slot and advance <code>write</code>. Zeros are pushed to the back by the swaps, and order among non-zeros is kept.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p><code>nums[:]</code> copies the list so the input is not changed, and the swap <code>result[write], result[read] = result[read], result[write]</code> is one tuple assignment with no temporary variable. Indexes are needed here because the loop writes into the list as it reads.</p>"
 
 [[trace_notes]]
 line = 6

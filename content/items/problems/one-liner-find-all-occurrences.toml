@@ -45,16 +45,27 @@ text = "<p><code>[i for i in range(len(s)) if s.startswith(sub, i)]</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Call find repeatedly, moving the start by one each time.</p>"
+description = "<p>Find the first occurrence with <code>str.find</code>, record it, and search again starting one character later so overlapping matches are not skipped. <code>find</code> returns -1 when there are no more.</p>"
 time_complexity = "O(n·m)"
 space_complexity = "O(k)"
+code = '''
+def find_all_occurrences(s: str, sub: str) -> list[int]:
+    positions = []
+    start = s.find(sub)
+    while start != -1:
+        positions.append(start)
+        start = s.find(sub, start + 1)
+    return positions
+'''
+pythonic = "<p><code>s.find(sub, start + 1)</code> takes a start position, so overlaps are found without slicing the string.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Test every start position <code>i</code> and keep those where <code>sub</code> begins there. Because every position is tried, overlapping matches are found too.</p>"
 time_complexity = "O(n·m)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic = "<p><code>s.startswith(sub, i)</code> checks for <code>sub</code> at position <code>i</code> without creating a slice, and the comprehension collects the matching positions in order.</p>"
 
 [[test_cases]]
 input = "'abababa', 'aba'"

@@ -59,16 +59,33 @@ text = "<p>On \")\" pop. If the stack becomes empty, push the current index as t
 
 [[approaches]]
 name = "Check all substrings"
-description = "<p>Test validity of each substring.</p>"
+description = "<p>Take every even-length substring and test it with a depth counter: it is valid if the depth never goes negative and ends at 0. Keep the longest valid one. That is about n²/4 substrings at O(n) each.</p>"
 time_complexity = "O(n³)"
 space_complexity = "O(1)"
+code = '''
+def longest_valid_parentheses(s: str) -> int:
+    def valid(sub: str) -> bool:
+        depth = 0
+        for ch in sub:
+            depth += 1 if ch == "(" else -1
+            if depth < 0:
+                return False
+        return depth == 0
+
+    return max(
+        (j - i for i in range(len(s)) for j in range(i + 2, len(s) + 1, 2) if valid(s[i:j])),
+        default=0,
+    )
+'''
+pythonic = "<p><code>range(i + 2, len(s) + 1, 2)</code> steps by 2 so only even lengths are tried, and <code>depth += 1 if ch == \"(\" else -1</code> picks the step with a conditional expression.</p>"
 
 [[approaches]]
 name = "Index stack"
-description = "<p>Track the boundary of the current valid run on a stack.</p>"
+description = "<p>Keep a stack of indexes with <code>-1</code> at the bottom as a sentinel marking the boundary before the current valid run. Push the index of each <code>(</code>. On <code>)</code>, pop; if the stack becomes empty this <code>)</code> is a new boundary, so push its index; otherwise the valid run ends at <code>i</code> and starts after the new top.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>stack = [-1]</code> starts with a sentinel so <code>stack[-1]</code> always exists after a pop that leaves something, and <code>if not stack:</code> tests emptiness by truthiness. <code>max(best, i - stack[-1])</code> records the longest run.</p>"
 
 [[test_cases]]
 input = "'(()'"

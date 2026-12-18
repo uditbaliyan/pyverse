@@ -44,16 +44,25 @@ text = "<p><code>{v: k for k, v in d.items()}</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and assign inverted[v] = k.</p>"
+description = "<p>Loop over the items and store each value as a key pointing back at its old key. If two keys share a value, the later assignment overwrites the earlier one, which is the rule the problem asks for.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def invert_dict(d: dict[str, int]) -> dict[int, str]:
+    inverted = {}
+    for key, value in d.items():
+        inverted[value] = key
+    return inverted
+'''
+pythonic = "<p><code>for key, value in d.items()</code> unpacks each pair, and plain assignment gives \"later key wins\" automatically.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A dictionary comprehension swaps each pair, <code>{v: k for ...}</code>. Later pairs overwrite earlier ones just as repeated assignment does, so ties go to the later key.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>d.items()</code> yields (key, value) pairs that are unpacked in the comprehension header as <code>k, v</code>, and the result is built by swapping them.</p>"
 
 [[test_cases]]
 input = "{'a': 1, 'b': 2}"

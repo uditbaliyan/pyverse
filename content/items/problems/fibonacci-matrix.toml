@@ -47,10 +47,22 @@ text = "<code>prev, curr = curr, prev + curr</code> after appending <code>curr</
 
 [[approaches]]
 name = "Two running values"
-description = "<p>Generate terms on the fly while filling cells.</p>"
+description = "<p>Generate the Fibonacci numbers as one stream and deal them into the matrix row by row, keeping just the last two values.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
 is_optimal = true
+pythonic_code = '''
+def fibonacci_matrix(size: int) -> list[list[int]]:
+    def fibs():
+        prev, curr = 0, 1
+        while True:
+            yield curr
+            prev, curr = curr, prev + curr
+
+    numbers = fibs()
+    return [[next(numbers) for _ in range(size)] for _ in range(size)]
+'''
+pythonic = "<p>The reference already uses the idiomatic <code>prev, curr = curr, prev + curr</code> for the update. The Pythonic version turns the sequence into a generator with <code>yield</code>, so the matrix code just calls <code>next(numbers)</code>, and nested comprehensions replace the <code>row.append(...)</code> loops.</p>"
 
 [[trace_notes]]
 line = 8

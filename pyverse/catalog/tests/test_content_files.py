@@ -350,3 +350,50 @@ def test_unknown_subject_in_database_writes_nothing(world, tmp_path):
     tree = files.load_tree(tmp_path, SUBJECTS)
     with pytest.raises(loader.LoadError, match="not in the database"):
         loader.load_tree(tree)
+
+
+@pytest.mark.django_db
+def test_editorial_approach_code_and_pythonic_fields_survive_a_round_trip(
+    world,
+    tmp_path,
+):
+    """Approach ``code`` used to be dropped by the exporter and the schema."""
+    world.solution_code = "def two_sum(nums, target):\n    return [0, 1]\n"
+    world.editorial_approaches = [
+        {
+            "type": "approach",
+            "value": {
+                "name": "Pairs",
+                "description": "<p>Try all.</p>",
+                "time_complexity": "O(n^2)",
+                "space_complexity": "O(1)",
+                "is_optimal": False,
+                "code": "def two_sum(nums, target):\n    return [0, 1]\n",
+                "pythonic_code": (
+                    "def two_sum(nums, target):\n    return [0, 1]  # idiomatic\n"
+                ),
+                "pythonic": "<p><code>enumerate</code> beats indexing.</p>",
+            },
+        },
+    ]
+    world.save()
+    first = tmp_path / "a"
+    result = export.export_items(first)
+    export.export_vocab(first, result.objects)
+    assert result.written["problem"] == 1  # ExportError would have been raised
+    text = next(first.rglob("two-sum.toml")).read_text(encoding="utf-8")
+    for key in ("code", "pythonic_code", "pythonic"):
+        assert f"\n{key} = " in text
+
+    tree = files.load_tree(first, {"dsa/stack", "dsa/sorting"})
+    assert tree.errors == []
+    assert loader.load_tree(tree).changed() == 0  # the DB already matches the files
+
+    world.editorial_approaches = []
+    world.save()
+    assert loader.load_tree(tree).changed() >= 1  # loading restores it from the files
+    world.refresh_from_db()
+    value = world.editorial_approaches[0].value
+    assert value["code"].startswith("def two_sum")
+    assert "idiomatic" in value["pythonic_code"]
+    assert "enumerate" in value["pythonic"].source

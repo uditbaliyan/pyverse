@@ -46,16 +46,30 @@ text = "<p>Use <code>x != smallest</code> so a repeat of the minimum is not mist
 
 [[approaches]]
 name = "Sort the distinct values"
-description = "<code>sorted(set(nums))[1]</code> when it exists."
+description = "<p>Sort the distinct values and take the one at index 1, or return -1 when there are fewer than two.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def second_smallest(nums: list[int]) -> int:
+    distinct = sorted(set(nums))
+    return distinct[1] if len(distinct) >= 2 else -1
+'''
+pythonic = "<p><code>set(nums)</code> collapses a repeated minimum into one value, so index 1 is the second smallest distinct value.</p>"
 
 [[approaches]]
 name = "Track two values"
-description = "<p>One pass keeping the smallest and runner-up.</p>"
+description = "<p>Scan once keeping the smallest and the runner-up. A new minimum pushes the old one down to second place; a value strictly between the two replaces the runner-up. Equal values to the minimum are ignored, so repeats do not count twice.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from heapq import nsmallest
+
+def second_smallest(nums: list[int]) -> int:
+    bottom = nsmallest(2, set(nums))
+    return bottom[1] if len(bottom) == 2 else -1
+'''
+pythonic = "<p><code>heapq.nsmallest(2, set(nums))</code> returns the two smallest distinct values in ascending order, so one length check and one index replace the two trackers. The reference's <code>x != smallest</code> test is what keeps a repeated minimum from counting twice.</p>"
 
 [[trace_notes]]
 line = 8

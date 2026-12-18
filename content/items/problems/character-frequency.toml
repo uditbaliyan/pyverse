@@ -41,16 +41,24 @@ text = "<code>counts[ch] = counts.get(ch, 0) + 1</code> for each character."
 
 [[approaches]]
 name = "collections.Counter"
-description = "<code>dict(Counter(s))</code> does it in one call."
+description = "<p><code>collections.Counter</code> is built for exactly this: it tallies every element of an iterable in one pass. Reach for it first in real code.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
+code = '''
+from collections import Counter
+
+def char_frequency(s: str) -> dict[str, int]:
+    return dict(Counter(s))
+'''
+pythonic = "<p><code>Counter(s)</code> counts the items of any iterable, and a string iterates as characters, so the whole function is one call. <code>dict(...)</code> converts the result to the plain dictionary the signature promises, although a <code>Counter</code> already is a dict.</p>"
 
 [[approaches]]
 name = "Counting with dict.get"
-description = "<p>One pass, one dictionary update per character.</p>"
+description = "<p>Walk the string once and add one to each character's tally. <code>dict.get(ch, 0)</code> supplies 0 the first time a character appears, so there is no separate \"is it in the dict yet\" branch.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic = "<p><code>counts.get(ch, 0) + 1</code> replaces a membership test and an if/else with one expression. defaultdict and Counter are the other two idiomatic ways to do this, but <code>get</code> needs no import.</p>"
 
 [[trace_notes]]
 line = 4

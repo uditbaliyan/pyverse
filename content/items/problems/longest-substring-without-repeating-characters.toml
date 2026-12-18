@@ -52,16 +52,30 @@ text = "<p>Remember each character's last index. If it is inside the window, jum
 
 [[approaches]]
 name = "Check every substring"
-description = "<p>Test each substring for duplicates.</p>"
+description = "<p>Test every substring for duplicates by comparing its length with the size of its set of characters, and keep the longest that has none. Correct, but cubic.</p>"
 time_complexity = "O(n³)"
 space_complexity = "O(n)"
+code = '''
+def length_of_longest_substring(s: str) -> int:
+    return max(
+        (
+            j - i
+            for i in range(len(s))
+            for j in range(i + 1, len(s) + 1)
+            if len(set(s[i:j])) == j - i
+        ),
+        default=0,
+    )
+'''
+pythonic = "<p>A set drops repeated characters, so <code>len(set(s[i:j])) == j - i</code> reads \"no repeats\". <code>max(..., default=0)</code> returns 0 for the empty string.</p>"
 
 [[approaches]]
 name = "Window with last-seen indexes"
-description = "<p>One pass; a dict of last positions lets the left edge jump instead of creep.</p>"
+description = "<p>Slide a window and remember the last index of every character. On seeing a character already inside the window, jump the left edge straight past its previous occurrence instead of creeping forward one step at a time. Each character is handled once, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(min(n, alphabet))"
 is_optimal = true
+pythonic = "<p><code>char in last_seen and last_seen[char] &gt;= start</code> checks that the character was seen and that its last position is still inside the window, and the dictionary assignment <code>last_seen[char] = end</code> always refreshes it. <code>enumerate(s)</code> gives the end index and the character together.</p>"
 
 [[trace_notes]]
 line = 6

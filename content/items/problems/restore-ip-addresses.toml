@@ -67,10 +67,11 @@ text = "<p>Reject a piece with a leading zero (unless it is \"0\") or a value ab
 
 [[approaches]]
 name = "Backtracking by part"
-description = "<p>Try 1–3 digits per part and prune invalid pieces.</p>"
+description = "<p>An address has exactly four parts, so choose each part in turn as one to three digits. Reject a part that has a leading zero (unless it is just <code>0</code>) or exceeds 255, and accept a complete address only when all the digits are used. At most 3⁴ branches are explored.</p>"
 time_complexity = "O(3⁴)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>for size in (1, 2, 3)</code> loops over the allowed part lengths, <code>piece = s[start:start + size]</code> slices the candidate, and <code>break</code> stops when the string runs out. <code>\".\".join(parts)</code> assembles the address, and <code>parts.append</code> / <code>parts.pop</code> bracket the recursive call to undo each choice.</p>"
 
 [[test_cases]]
 input = "'25525511135'"

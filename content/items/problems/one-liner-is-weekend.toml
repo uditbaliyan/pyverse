@@ -52,16 +52,34 @@ text = "<p>Saturday and Sunday are 5 and 6, so test <code>&gt;= 5</code> after p
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Compute the day of the week with Zeller’s formula.</p>"
+description = "<p>Compute the day of the week with Zeller's congruence: treat January and February as months 13 and 14 of the previous year, plug the pieces into the formula, and a result of 0 or 1 means Saturday or Sunday.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def is_weekend(day: str) -> bool:
+    year, month, d = map(int, day.split("-"))
+    if month < 3:
+        month += 12
+        year -= 1
+    k, j = year % 100, year // 100
+    h = (d + 13 * (month + 1) // 5 + k + k // 4 + j // 4 + 5 * j) % 7
+    return h in (0, 1)
+'''
+pythonic = "<p><code>map(int, day.split(\"-\"))</code> parses the three parts in one tuple assignment, and <code>h in (0, 1)</code> returns the membership test directly. The formula works, but the standard library already knows the calendar.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Parse the date and ask it for its weekday number, where Monday is 0 and Sunday is 6. Saturday and Sunday are 5 and 6, so the test is <code>&gt;= 5</code>.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from datetime import date
+
+def is_weekend(day: str) -> bool:
+    return date.fromisoformat(day).weekday() >= 5
+'''
+pythonic = "<p><code>date.fromisoformat</code> parses the ISO form of a date directly and needs no format string, unlike <code>datetime.strptime</code>. The comparison <code>weekday() &gt;= 5</code> is already a bool and is returned as it is.</p>"
 
 [[test_cases]]
 input = "'2024-12-25'"

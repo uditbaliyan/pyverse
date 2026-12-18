@@ -54,16 +54,23 @@ text = "<p>Use <code>str.isalnum()</code> to skip, and compare with <code>.lower
 
 [[approaches]]
 name = "Clean, then compare with the reverse"
-description = "<p>Build <code>cleaned</code> and test <code>cleaned == cleaned[::-1]</code>.</p>"
+description = "<p>Keep only the letters and digits, lower-case them, and compare the result with its reverse. It builds a cleaned copy, so extra space is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def is_palindrome(s: str) -> bool:
+    cleaned = [ch.lower() for ch in s if ch.isalnum()]
+    return cleaned == cleaned[::-1]
+'''
+pythonic = "<p>A comprehension with a trailing <code>if ch.isalnum()</code> filters out everything that is not a letter or digit, and two lists compare equal element by element, so <code>cleaned == cleaned[::-1]</code> is the whole test.</p>"
 
 [[approaches]]
 name = "Two pointers"
-description = "<p>Walk inwards from both ends and skip junk in place.</p>"
+description = "<p>Walk two pointers inwards from the ends. Skip a character that is not a letter or digit, and when both pointers rest on real characters compare them ignoring case. No cleaned copy is built, so extra space is O(1).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>s[left].isalnum()</code> tests a character without copying the string, and <code>.lower()</code> on both sides makes the comparison case-insensitive. The <code>if</code>/<code>elif</code>/<code>else</code> chain moves exactly one pointer, or both, per step.</p>"
 
 [[trace_notes]]
 line = 4

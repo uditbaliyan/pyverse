@@ -44,16 +44,26 @@ text = "<p>Add matches to a second set so duplicates collapse, and finish with <
 
 [[approaches]]
 name = "Compare every pair"
-description = "<p>Two nested loops over the lists.</p>"
+description = "<p>For every value in <code>a</code>, scan <code>b</code> for a match, collect the matches and sort them. Two nested scans cost O(n · m).</p>"
 time_complexity = "O(n * m)"
 space_complexity = "O(k)"
+code = '''
+def common_elements(a: list[int], b: list[int]) -> list[int]:
+    return sorted({x for x in a for y in b if x == y})
+'''
+pythonic = "<p>The set comprehension <code>{x for ...}</code> removes duplicates while it collects, so the final <code>sorted</code> only has to order the distinct matches.</p>"
 
 [[approaches]]
 name = "Set membership"
-description = "<p>A set test is O(1) on average.</p>"
+description = "<p>Put one list in a set so that \"is this value in <code>b</code>?\" takes O(1) on average, then pass over <code>a</code> once and collect the values that are found. Sort the distinct results at the end.</p>"
 time_complexity = "O(n + m + k log k)"
 space_complexity = "O(n + k)"
 is_optimal = true
+pythonic_code = '''
+def common_elements(a: list[int], b: list[int]) -> list[int]:
+    return sorted(set(a) & set(b))
+'''
+pythonic = "<p>Sets support intersection directly: <code>set(a) &amp; set(b)</code> is the whole algorithm, and <code>sorted</code> returns the ascending list. The reference spells out the same idea with <code>in_b</code>, a loop and <code>common.add(x)</code>.</p>"
 
 [[trace_notes]]
 line = 5

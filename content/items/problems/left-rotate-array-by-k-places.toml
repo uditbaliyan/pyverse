@@ -57,16 +57,36 @@ text = "<p>After those two partial reversals, one more reversal of the whole lis
 
 [[approaches]]
 name = "Slicing"
-description = "<code>nums[k:] + nums[:k]</code> after reducing k."
+description = "<p>After reducing <code>k</code> modulo the length, the rotated list is the part from index <code>k</code> onward followed by the first <code>k</code> elements. Two slices and a concatenation, with O(n) extra space for the new list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def rotate_left_k(nums: list[int], k: int) -> list[int]:
+    if not nums:
+        return []
+    k %= len(nums)
+    return nums[k:] + nums[:k]
+'''
+pythonic = "<p>Slices make rotation a one-liner, and <code>k %= len(nums)</code> handles any <code>k</code>, even larger than the list. <code>if not nums:</code> tests for an empty list by truthiness.</p>"
 
 [[approaches]]
 name = "Three reversals"
-description = "<p>Reverse [0, k), reverse [k, n), reverse everything.</p>"
+description = "<p>Reversing the first <code>k</code> elements, then the rest, then the whole list produces the rotation, using only swaps. It shows how to rotate in place, but costs three passes.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) beyond the copy"
 is_optimal = true
+pythonic_code = '''
+def rotate_left_k(nums: list[int], k: int) -> list[int]:
+    if not nums:
+        return []
+    k %= len(nums)
+    arr = list(nums)
+    arr[:k] = reversed(arr[:k])
+    arr[k:] = reversed(arr[k:])
+    arr.reverse()
+    return arr
+'''
+pythonic = "<p>The reference writes its own <code>reverse_range</code> helper with a swap loop. Python can assign a slice from an iterator, so <code>arr[:k] = reversed(arr[:k])</code> reverses a section in one statement, and <code>arr.reverse()</code> flips the whole list in place.</p>"
 
 [[trace_notes]]
 line = 5

@@ -44,16 +44,25 @@ text = "<p>Store each resolved pair in a dictionary, then answer nums1 with a lo
 
 [[approaches]]
 name = "Scan right for each query"
-description = "<p>Find x in nums2, then scan to its right.</p>"
+description = "<p>For each query value, find it in <code>nums2</code>, then scan to its right for the first larger value. Searching and scanning for every query costs O(n · m).</p>"
 time_complexity = "O(n * m)"
 space_complexity = "O(1)"
+code = '''
+def next_greater_element(nums1: list[int], nums2: list[int]) -> list[int]:
+    return [
+        next((y for y in nums2[nums2.index(x) + 1 :] if y > x), -1)
+        for x in nums1
+    ]
+'''
+pythonic = "<p><code>nums2.index(x)</code> finds where <code>x</code> sits, the slice after it is everything to its right, and <code>next((...), -1)</code> returns the first larger value or the default.</p>"
 
 [[approaches]]
 name = "Monotonic stack plus map"
-description = "<p>Each value of nums2 is pushed and popped at most once.</p>"
+description = "<p>Process <code>nums2</code> once with a stack of values still waiting for a greater one. When a larger value arrives, every smaller value on the stack gets it as its answer; store those in a dictionary, then answer each query by lookup.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(m)"
 is_optimal = true
+pythonic = "<p>A dictionary holds each value's answer, and <code>greater.get(x, -1)</code> supplies -1 for values never settled, so the final list comprehension needs no condition.</p>"
 
 [[trace_notes]]
 line = 5

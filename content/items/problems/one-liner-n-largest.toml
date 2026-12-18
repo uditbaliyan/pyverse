@@ -51,16 +51,22 @@ text = "<p><code>heapq.nlargest(n, items)</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Sort descending and slice the first n.</p>"
+description = "<p>Sort the whole list in descending order and take the first <code>n</code> items. Slicing past the end is harmless, so <code>n</code> larger than the list returns everything.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def n_largest(items: list[int], n: int) -> list[int]:
+    return sorted(items, reverse=True)[:n]
+'''
+pythonic = "<p><code>sorted(..., reverse=True)</code> returns a new descending list, and the slice <code>[:n]</code> never raises an error when <code>n</code> exceeds the length.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>The standard library has a function for exactly this: <code>heapq.nlargest(n, items)</code> returns the <code>n</code> biggest values, biggest first, keeping only a heap of size <code>n</code> instead of sorting everything.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>heapq.nlargest(n, items)</code> is the idiomatic call, and for small <code>n</code> it does less work than a full sort. If <code>n</code> is at least the list length it simply returns the sorted list.</p>"
 
 [[test_cases]]
 input = "[5, 1, 9, 3, 7], 3"

@@ -61,16 +61,33 @@ text = "<p>Record the window, then restart the forward scan from one past that s
 
 [[approaches]]
 name = "Check every start"
-description = "<p>For each start, greedily match s2 and keep the shortest.</p>"
+description = "<p>Try every start. From it, match the letters of <code>s2</code> greedily left to right, scanning forward; the first end where all of <code>s2</code> is matched gives the shortest window for that start. Keep the shortest, and on ties the earliest, since <code>&lt;</code> is strict.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def min_window_subsequence(s1: str, s2: str) -> str:
+    best = ""
+    for start in range(len(s1)):
+        j = 0
+        for end in range(start, len(s1)):
+            if s1[end] == s2[j]:
+                j += 1
+                if j == len(s2):
+                    candidate = s1[start : end + 1]
+                    if not best or len(candidate) < len(best):
+                        best = candidate
+                    break
+    return best
+'''
+pythonic = "<p><code>not best or len(candidate) &lt; len(best)</code> uses the empty string's falsiness for \"no answer yet\", and the slice <code>s1[start : end + 1]</code> extracts the window. <code>break</code> leaves the inner loop at the first complete match.</p>"
 
 [[approaches]]
 name = "Forward then backward scan"
-description = "<p>Each forward match is tightened with one backward pass, then scanning resumes just after the new start.</p>"
+description = "<p>Scan forward until all of <code>s2</code> has been matched, ending at <code>end</code>. Then walk backwards from <code>end</code>, matching <code>s2</code> in reverse, to find the latest start for that end, which gives the tightest window. Record it and resume scanning just after that start.</p>"
 time_complexity = "O(n * m)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>best_start, best_len = i, end - i + 1</code> updates the pair in one assignment, and the final conditional expression returns <code>\"\"</code> when nothing was found, otherwise the slice <code>s1[best_start:best_start + best_len]</code>.</p>"
 
 [[trace_notes]]
 line = 16

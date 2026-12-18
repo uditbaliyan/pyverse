@@ -65,16 +65,24 @@ text = "<p>When the path has <code>len(nums)</code> items, save a <em>copy</em> 
 
 [[approaches]]
 name = "Backtracking with a used[] array"
-description = "<p>Build the path and undo each choice.</p>"
+description = "<p>Build the permutation one position at a time. Try each unused number, mark it used and add it to the path, recurse, then undo both. When the path has <code>n</code> numbers it is a complete permutation.</p>"
 time_complexity = "O(n · n!)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>used = [False] * len(nums)</code> marks numbers already in the path, and <code>path[:]</code> stores a copy of the finished permutation, because the shared <code>path</code> list keeps changing. <code>enumerate(nums)</code> gives the index for <code>used</code> and the value for the path.</p>"
 
 [[approaches]]
 name = "itertools.permutations"
-description = "<p>Short, but it hides the technique.</p>"
+description = "<p>The standard library already generates permutations in the same lexicographic order. It is the right tool in real code, but it hides the backtracking technique the problem is meant to teach.</p>"
 time_complexity = "O(n · n!)"
 space_complexity = "O(n)"
+code = '''
+from itertools import permutations
+
+def permute(nums: list[int]) -> list[list[int]]:
+    return [list(p) for p in permutations(nums)]
+'''
+pythonic = "<p><code>permutations(nums)</code> yields tuples, and <code>list(p)</code> converts each into the list the signature promises.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3]"

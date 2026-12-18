@@ -45,16 +45,32 @@ text = "<p>Strings can be repeated: <code>\"*\" * 3</code> is <code>\"***\"</cod
 
 [[approaches]]
 name = "Inner loop per row"
-description = "<p>Build each row one star at a time with a second loop.</p>"
+description = "<p>Build each row one star at a time with a second loop. It shows what a row is, but it does the work of <code>\"*\" * size</code> by hand.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def star_triangle(n: int) -> list[str]:
+    rows = []
+    for size in range(1, n + 1):
+        row = ""
+        for _ in range(size):
+            row += "*"
+        rows.append(row)
+    return rows
+'''
+pythonic = "<p><code>for _ in range(size)</code> repeats <code>size</code> times with an unused counter. Appending one character at a time is what string repetition replaces.</p>"
 
 [[approaches]]
 name = "String repetition"
-description = "<code>\"*\" * size</code> builds a whole row in one step."
+description = "<p>Multiplying a string repeats it, so <code>\"*\" * size</code> is a whole row of <code>size</code> stars in one step, and the triangle is one such row per size.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def star_triangle(n: int) -> list[str]:
+    return ["*" * size for size in range(1, n + 1)]
+'''
+pythonic = "<p>The reference loop only appends one string per iteration, which is the shape of a list comprehension. <code>\"*\" * size</code> builds each row by repetition.</p>"
 
 [[trace_notes]]
 line = 4

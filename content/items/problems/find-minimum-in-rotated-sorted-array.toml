@@ -54,16 +54,22 @@ text = "<p>Otherwise the minimum is at <code>mid</code> or to its left, so set <
 
 [[approaches]]
 name = "Min of the list"
-description = "<p><code>min(nums)</code> is O(n).</p>"
+description = "<p>Ask the list for its minimum. It ignores that the list is a sorted list rotated, so it examines every element: O(n), not the required O(log n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def find_min_rotated(nums: list[int]) -> int:
+    return min(nums)
+'''
+pythonic = "<p><code>min(nums)</code> is the right tool whenever the data has no structure to exploit, and is a one-line oracle to check a cleverer solution against.</p>"
 
 [[approaches]]
 name = "Binary search for the break"
-description = "<p>Shrink the range using the rightmost value as reference.</p>"
+description = "<p>Compare the middle element with the rightmost one. If <code>nums[mid] &gt; nums[high]</code> the drop (and so the minimum) is to the right of <code>mid</code>; otherwise the minimum is at <code>mid</code> or to its left. Shrink the range and repeat: O(log n).</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>low, high = 0, len(nums) - 1</code> initialises both ends in one assignment. Using <code>nums[high]</code> as the reference (rather than <code>nums[low]</code>) avoids a special case for an unrotated list.</p>"
 
 [[test_cases]]
 input = "[3, 4, 5, 1, 2]"

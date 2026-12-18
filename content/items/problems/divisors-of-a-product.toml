@@ -49,16 +49,32 @@ text = "<p>Collect small divisors ascending, large ones descending, then join wi
 
 [[approaches]]
 name = "Test every number up to n"
-description = "<p>Check each d from 1 to n.</p>"
+description = "<p>Multiply <code>a</code> and <code>b</code>, then test every number from 1 up to the product for divisibility and keep those that divide it. Simple but O(n) in the size of the product.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def divisors_of_product(a: int, b: int) -> list[int]:
+    n = a * b
+    return [d for d in range(1, n + 1) if n % d == 0]
+'''
+pythonic = "<p>A list comprehension with a condition is the idiomatic filter: it reads \"every <code>d</code> in the range where <code>d</code> divides <code>n</code>\".</p>"
 
 [[approaches]]
 name = "Pair divisors up to sqrt(n)"
-description = "<p>Each divisor d below sqrt(n) brings n // d with it.</p>"
+description = "<p>Divisors come in pairs <code>(d, n // d)</code>, and the smaller of each pair is at most √n. Test only up to √n; each divisor found brings its partner. Collect the small ones in order and the large ones in reverse so the final list is ascending.</p>"
 time_complexity = "O(sqrt n)"
 space_complexity = "O(number of divisors)"
 is_optimal = true
+pythonic_code = '''
+from math import isqrt
+
+def divisors_of_product(a: int, b: int) -> list[int]:
+    n = a * b
+    small = [d for d in range(1, isqrt(n) + 1) if n % d == 0]
+    large = [n // d for d in reversed(small) if d * d != n]
+    return small + large
+'''
+pythonic = "<p><code>math.isqrt</code> is an exact integer square root, so there is no <code>d * d &lt;= n</code> condition with a manual <code>d += 1</code>. <code>reversed(small)</code> yields the partners in ascending order without a copy.</p>"
 
 [[trace_notes]]
 line = 9

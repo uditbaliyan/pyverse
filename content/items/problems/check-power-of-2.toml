@@ -47,16 +47,30 @@ text = "<p>Write 1, 2, 4, 8, 16 in binary. What do they have in common, and what
 
 [[approaches]]
 name = "Divide by two"
-description = "<p>Halve while the number is even and check that you end at 1.</p>"
+description = "<p>Keep halving while the number is even; a power of two ends at exactly 1, and anything else stops at an odd number above 1. Zero and negatives are rejected up front. It takes about log₂ n steps.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
+code = '''
+def is_power_of_two(n: int) -> bool:
+    if n <= 0:
+        return False
+    while n % 2 == 0:
+        n //= 2
+    return n == 1
+'''
+pythonic = "<p><code>n //= 2</code> is in-place floor division, and the final <code>return n == 1</code> returns the comparison itself instead of a nested if that returns True or False.</p>"
 
 [[approaches]]
 name = "Single set bit"
-description = "<p>A power of two has exactly one 1 bit, so n &gt; 0 and n &amp; (n - 1) == 0.</p>"
+description = "<p>A power of two has a single 1 bit. Subtracting 1 flips that bit to 0 and turns every lower 0 into 1, so <code>n &amp; (n - 1)</code> clears the lowest set bit, and the result is 0 only when there was just one. With the <code>n &gt; 0</code> guard this is O(1).</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def is_power_of_two(n: int) -> bool:
+    return n > 0 and (n & (n - 1)) == 0
+'''
+pythonic = "<p>The whole answer is one boolean expression, returned directly. Python's <code>&amp;</code> binds tighter than <code>==</code> (unlike C), and the parentheses around <code>n &amp; (n - 1)</code> still make the intent obvious.</p>"
 
 [[trace_notes]]
 line = 6

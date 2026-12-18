@@ -47,16 +47,33 @@ text = "<p>Start <code>divisor_sum</code> at 1 (1 always divides n) and loop d f
 
 [[approaches]]
 name = "Scan every smaller number"
-description = "<p>Test d = 1..n-1 for each n.</p>"
+description = "<p>For each <code>n</code>, add up every number below it that divides it and compare with <code>n</code>. Each test scans about n values, so the total is O(limit²).</p>"
 time_complexity = "O(limit^2)"
 space_complexity = "O(1)"
+code = '''
+def count_perfect_numbers(limit: int) -> int:
+    return sum(
+        1
+        for n in range(2, limit + 1)
+        if sum(d for d in range(1, n) if n % d == 0) == n
+    )
+'''
+pythonic = "<p>Nested generator expressions inside <code>sum(...)</code> express \"add up the divisors\" and \"count the numbers that qualify\" without any accumulator variables.</p>"
 
 [[approaches]]
 name = "Scan up to n // 2"
-description = "<p>No proper divisor exceeds n // 2, so half the work; pairing divisors up to sqrt(n) is faster still.</p>"
+description = "<p>No proper divisor of <code>n</code> is larger than <code>n // 2</code>, so only the numbers up to there need testing, which halves the work. Start the divisor sum at 1, which always divides, then add the rest.</p>"
 time_complexity = "O(limit^2)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def count_perfect_numbers(limit: int) -> int:
+    return sum(
+        n == sum(d for d in range(1, n // 2 + 1) if n % d == 0)
+        for n in range(2, limit + 1)
+    )
+'''
+pythonic = "<p>Summing the booleans <code>n == sum(...)</code> counts the perfect numbers directly, replacing the <code>count</code> variable and the <code>if</code> in the reference. Both loops become generator expressions that never build a list.</p>"
 
 [[trace_notes]]
 line = 4

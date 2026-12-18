@@ -50,16 +50,36 @@ text = "<code>up[-2::-1]</code> is that reversed part. Mirror the finished top h
 
 [[approaches]]
 name = "Compute each digit"
-description = "<p>For every column compute the digit from its distance to the centre.</p>"
+description = "<p>For each row, the digit in every column is the peak minus that column's distance from the row's centre. Rows peak at 1, 2, ..., n, ..., 2, 1, so one list of peaks drives the whole diamond.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def number_diamond(n: int) -> list[str]:
+    rows = []
+    for peak in [*range(1, n + 1), *range(n - 1, 0, -1)]:
+        digits = "".join(str(peak - abs(col - (peak - 1))) for col in range(2 * peak - 1))
+        rows.append(" " * (n - peak) + digits)
+    return rows
+'''
+pythonic = "<p><code>[*range(1, n + 1), *range(n - 1, 0, -1)]</code> unpacks two ranges into one list of peaks, up and then down, and <code>abs</code> gives the distance from the centre column. Each row's digits are joined once.</p>"
 
 [[approaches]]
 name = "Up, down, mirror"
-description = "<p>Build the ascending run, slice-reverse it, and mirror the top half.</p>"
+description = "<p>Build the top half: each row counts up to its peak and back down, indented. Then add the same rows again in reverse, skipping the widest one, so the bottom half mirrors the top without recomputing anything.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def number_diamond(n: int) -> list[str]:
+    top = [
+        " " * (n - peak)
+        + "".join(map(str, range(1, peak + 1)))
+        + "".join(map(str, range(peak - 1, 0, -1)))
+        for peak in range(1, n + 1)
+    ]
+    return top + top[-2::-1]
+'''
+pythonic = "<p>The reference builds the ascending run by <code>up += str(digit)</code> in a loop. <code>\"\".join(map(str, range(...)))</code> does that in one expression, and the descent is just a second <code>range</code> that counts down. <code>top[-2::-1]</code> is the mirror image without the middle row.</p>"
 
 [[trace_notes]]
 line = 7

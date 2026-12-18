@@ -49,10 +49,17 @@ text = "<p>With an even count average <code>ordered[mid - 1]</code> and <code>or
 
 [[approaches]]
 name = "Sort and pick"
-description = "<p>Sorting dominates the cost.</p>"
+description = "<p>Sort a copy. With an odd count the median is the middle element; with an even count it is the average of the two middle elements, which is a float. Sorting dominates at O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def median(nums: list[int]) -> float:
+    ordered = sorted(nums)
+    mid, odd = divmod(len(ordered), 2)
+    return float(ordered[mid]) if odd else (ordered[mid - 1] + ordered[mid]) / 2
+'''
+pythonic = "<p><code>divmod(len(ordered), 2)</code> yields the middle index and the odd/even flag in one call, and a conditional expression returns directly instead of assigning a <code>result</code> in both branches. In production code the standard library's median would do all of this.</p>"
 
 [[trace_notes]]
 line = 8

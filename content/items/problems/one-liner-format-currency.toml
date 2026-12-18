@@ -44,16 +44,29 @@ text = "<p><code>f\"${amount:,.2f}\"</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Round, split into integer and fraction, and insert commas by hand.</p>"
+description = "<p>Round to whole cents, split into dollars and cents with <code>divmod</code>, insert a comma before every group of three digits by slicing from the right, and join the pieces with <code>$</code> and the decimal point.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def format_currency(amount: float) -> str:
+    dollars, cents = divmod(round(amount * 100), 100)
+    digits = str(dollars)
+    groups = []
+    while len(digits) > 3:
+        groups.append(digits[-3:])
+        digits = digits[:-3]
+    groups.append(digits)
+    return "$" + ",".join(reversed(groups)) + f".{cents:02d}"
+'''
+pythonic = "<p><code>divmod</code> yields dollars and cents in one call, <code>:02d</code> pads the cents to two digits, and <code>\",\".join(reversed(groups))</code> puts the groups back in order. Fifteen lines to do what a format specifier does.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Python's format mini-language handles it: <code>,</code> inserts thousands separators and <code>.2f</code> rounds to two decimals, so an f-string with a leading <code>$</code> is the whole function.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>In <code>f\"${amount:,.2f}\"</code> the first <code>$</code> is a literal character and the <code>{amount:,.2f}</code> field formats the number, with <code>,</code> for thousands separators and <code>.2f</code> for two decimals.</p>"
 
 [[test_cases]]
 input = "1234567.891"

@@ -55,16 +55,36 @@ text = "<p>You can start crossing off at <code>p * p</code>, and you only need p
 
 [[approaches]]
 name = "Trial division"
-description = "<p>Test each number up to its square root.</p>"
+description = "<p>Test each number below <code>n</code> for divisibility by every integer up to its square root, and count those with no divisor. Each test costs O(√k), so the total is about O(n√n).</p>"
 time_complexity = "O(n√n)"
 space_complexity = "O(1)"
+code = '''
+def count_primes(n: int) -> int:
+    return sum(
+        all(k % d for d in range(2, int(k**0.5) + 1))
+        for k in range(2, n)
+    )
+'''
+pythonic = "<p><code>all(k % d for d in ...)</code> relies on a non-zero remainder being truthy, so it reads \"no divisor divides k\". Summing the resulting booleans counts the primes.</p>"
 
 [[approaches]]
 name = "Sieve of Eratosthenes"
-description = "<p>Cross off multiples of each prime.</p>"
+description = "<p>Mark every number as prime, then for each prime <code>p</code> cross off its multiples starting at <code>p * p</code> (smaller multiples were already crossed off by smaller primes). Only primes up to √n need to act as sieves. The survivors are the primes.</p>"
 time_complexity = "O(n log log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def count_primes(n: int) -> int:
+    if n < 3:
+        return 0
+    is_prime = [True] * n
+    is_prime[0] = is_prime[1] = False
+    for p in range(2, int(n**0.5) + 1):
+        if is_prime[p]:
+            is_prime[p * p :: p] = [False] * len(range(p * p, n, p))
+    return sum(is_prime)
+'''
+pythonic = "<p>The reference loop writes <code>is_prime[multiple] = False</code> one element at a time. One slice assignment with a step, <code>is_prime[p * p :: p] = ...</code>, crosses them all off at C speed. <code>is_prime[0] = is_prime[1] = False</code> is a chained assignment, and <code>sum(is_prime)</code> counts the <code>True</code> values.</p>"
 
 [[test_cases]]
 input = "10"

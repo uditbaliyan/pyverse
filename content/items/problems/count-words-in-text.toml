@@ -44,16 +44,22 @@ text = "<p>Add 1 when <code>not ch.isspace() and not in_word</code>, then update
 
 [[approaches]]
 name = "split()"
-description = "<code>len(text.split())</code> does the job in one call."
+description = "<p><code>str.split()</code> with no argument splits on any run of whitespace and drops empty pieces, which is exactly the definition of a word here. The answer is the length of that list.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def count_words(text: str) -> int:
+    return len(text.split())
+'''
+pythonic = "<p><code>text.split()</code> with no argument handles spaces, tabs and newlines together, and leading or trailing whitespace never creates empty words. This is the version to write in real code.</p>"
 
 [[approaches]]
 name = "Count word starts"
-description = "<p>One pass with a flag; no list is built.</p>"
+description = "<p>A word starts at a non-space character whose predecessor was a space (or the start of the text). Scan once keeping an <code>in_word</code> flag, and count each start. No list is built, so extra space is O(1).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>in_word = not ch.isspace()</code> stores a boolean straight from an expression rather than using an if/else statement. <code>ch.isspace()</code> covers every kind of whitespace, not just the space character.</p>"
 
 [[trace_notes]]
 line = 5

@@ -28,6 +28,23 @@ class EditorialApproachBlock(blocks.StructBlock):
             "Leave empty to show only the description."
         ),
     )
+    pythonic_code = blocks.TextBlock(
+        required=False,
+        label="Pythonic version",
+        help_text=(
+            "Optional. The same approach written idiomatically, shown beside the "
+            "plain code above. Leave empty when the code above is already idiomatic."
+        ),
+    )
+    pythonic = blocks.RichTextBlock(
+        required=False,
+        label="Pythonic notes",
+        help_text=(
+            "Which Python idioms THIS approach's code uses and why they are the "
+            "idiomatic choice (e.g. enumerate over range(len(...))). Shown in a "
+            "callout under the code."
+        ),
+    )
 
     class Meta:
         icon = "code"

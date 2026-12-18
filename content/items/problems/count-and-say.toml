@@ -59,16 +59,36 @@ text = "<p>Scan that string, measure each run of equal digits, and write \"count
 
 [[approaches]]
 name = "Recursion"
-description = "<p>Describe term n - 1 by its runs.</p>"
+description = "<p>The recursion mirrors the definition: the n-th term is the description of term n − 1. Split the previous term into runs of equal digits and write each run as its length followed by its digit.</p>"
 time_complexity = "O(L) per term"
 space_complexity = "O(L)"
 is_optimal = true
+pythonic_code = '''
+from itertools import groupby
+
+def count_and_say(n: int) -> str:
+    if n == 1:
+        return "1"
+    previous = count_and_say(n - 1)
+    return "".join(f"{len(list(run))}{digit}" for digit, run in groupby(previous))
+'''
+pythonic = "<p>The reference finds runs with two index pointers. <code>itertools.groupby</code> yields each run directly as a digit and an iterator, and an f-string writes \"length then digit\" in one piece.</p>"
 
 [[approaches]]
 name = "Iteration"
-description = "<p>Loop from term 1 up to n applying the same rule.</p>"
+description = "<p>Start from \"1\" and apply the same describe-the-runs rule n − 1 times in a loop. It produces the same terms without recursion, so a large <code>n</code> cannot hit the recursion limit.</p>"
 time_complexity = "O(L) per term"
 space_complexity = "O(L)"
+code = '''
+from itertools import groupby
+
+def count_and_say(n: int) -> str:
+    term = "1"
+    for _ in range(n - 1):
+        term = "".join(f"{len(list(run))}{digit}" for digit, run in groupby(term))
+    return term
+'''
+pythonic = "<p><code>groupby(term)</code> groups equal neighbours, <code>len(list(run))</code> is the run length, and the f-string <code>f\"{len(list(run))}{digit}\"</code> formats length and digit without <code>str()</code> calls or <code>+</code>.</p>"
 
 [[test_cases]]
 input = "1"

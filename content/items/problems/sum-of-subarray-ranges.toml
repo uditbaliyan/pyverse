@@ -54,16 +54,29 @@ text = "<p>Run one decreasing stack for maximums (add the contribution) and one 
 
 [[approaches]]
 name = "Enumerate subarrays"
-description = "<p>Track the running max and min for every start.</p>"
+description = "<p>For each start, extend the end one element at a time while tracking the running minimum and maximum, and add their difference at every step. Every subarray is visited, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def subarray_ranges(nums: list[int]) -> int:
+    total = 0
+    for start, first in enumerate(nums):
+        lo = hi = first
+        for value in nums[start:]:
+            lo = min(lo, value)
+            hi = max(hi, value)
+            total += hi - lo
+    return total
+'''
+pythonic = "<p><code>lo = hi = first</code> starts both trackers with a chained assignment, and <code>min</code> and <code>max</code> update them without branches.</p>"
 
 [[approaches]]
 name = "Two monotonic stacks"
-description = "<p>Sum of maximums minus sum of minimums, each in linear time.</p>"
+description = "<p>The sum of ranges is the sum of every subarray's maximum minus the sum of every subarray's minimum, and each of those sums is computed in linear time by a monotonic stack that finds how many subarrays each element dominates. Run the two stacks together in one pass.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>prev = max_stack[-1] if max_stack else -1</code> uses a conditional expression for the left boundary, and <code>i == n</code> in the <code>while</code> condition acts as an end-of-array sentinel that flushes both stacks. Each element is pushed and popped once, so O(n).</p>"
 
 [[trace_notes]]
 line = 7

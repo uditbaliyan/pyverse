@@ -44,10 +44,15 @@ text = "<code>row.append((i + j) % 2)</code>."
 
 [[approaches]]
 name = "Parity of row + column"
-description = "<p>One formula per cell.</p>"
+description = "<p>Cell (<code>i</code>, <code>j</code>) is 1 exactly when <code>i + j</code> is odd, because stepping one cell in any direction flips the parity. One formula per cell, no state to carry.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
 is_optimal = true
+pythonic_code = '''
+def alternating_matrix(size: int) -> list[list[int]]:
+    return [[(i + j) % 2 for j in range(size)] for i in range(size)]
+'''
+pythonic = "<p>The reference builds each row with an inner loop of <code>row.append(...)</code>. A nested list comprehension says the same thing in one expression: the outer loop makes the rows and the inner one makes the cells.</p>"
 
 [[trace_notes]]
 line = 6

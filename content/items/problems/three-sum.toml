@@ -68,16 +68,25 @@ text = "<p>Skip a fixed number if it equals the previous one, and after recordin
 
 [[approaches]]
 name = "Three nested loops"
-description = "<p>Check every triplet and de-duplicate with a set. Far too slow for 3000 items.</p>"
+description = "<p>Check every set of three values, keep those summing to 0, and collect them sorted in a set so duplicates vanish. It does about n³/6 checks, which is hopeless for thousands of items.</p>"
 time_complexity = "O(n³)"
 space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def three_sum(nums: list[int]) -> list[list[int]]:
+    found = {t for t in combinations(sorted(nums), 3) if sum(t) == 0}
+    return [list(t) for t in sorted(found)]
+'''
+pythonic = "<p><code>combinations(sorted(nums), 3)</code> replaces three nested loops, and sorting first means each triple is already in ascending order, so the set removes duplicates.</p>"
 
 [[approaches]]
 name = "Sort and two pointers"
-description = "<p>Fix one value, then sweep two pointers over the sorted remainder.</p>"
+description = "<p>Sort, fix one value, then sweep a left and a right pointer over the rest: a total below 0 needs a bigger left value, above 0 a smaller right one. Skip repeated values for the fixed element and after each hit, so no triplet appears twice. O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p><code>left, right = i + 1, len(nums) - 1</code> starts both pointers in one assignment, <code>continue</code> skips duplicate fixed values, and the <code>while</code> loop after a hit steps over repeated values. <code>sorted(nums)</code> makes a sorted copy, so the input is not changed.</p>"
 
 [[trace_notes]]
 line = 2

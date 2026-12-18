@@ -56,16 +56,26 @@ text = "<p>Record the path on entry to every call, not only at the end, because 
 
 [[approaches]]
 name = "Generate all, deduplicate"
-description = "<p>Make every subset of sorted nums and drop repeats with a set.</p>"
+description = "<p>Make every subset of the sorted list, store each as a tuple in a set so equal subsets collapse, and return them sorted. Simple, but it builds every duplicate before discarding it.</p>"
 time_complexity = "O(2^n * n)"
 space_complexity = "O(2^n)"
+code = '''
+from itertools import combinations
+
+def subsets_with_duplicates(nums: list[int]) -> list[list[int]]:
+    nums = sorted(nums)
+    unique = {c for size in range(len(nums) + 1) for c in combinations(nums, size)}
+    return [list(c) for c in sorted(unique)]
+'''
+pythonic = "<p><code>combinations(nums, size)</code> yields subsets of one size; looping <code>size</code> from 0 to <code>len(nums)</code> covers all of them. Tuples are hashable, so a set comprehension removes the repeats.</p>"
 
 [[approaches]]
 name = "Sort and skip siblings"
-description = "<p>Skip equal neighbours inside each loop so no subset is built twice.</p>"
+description = "<p>Sort first so equal values sit together. In each loop over the choices for the next element, skip a value equal to the previous one at the same depth: choosing it again would only recreate a subset already made. Each path is a subset, so record it at every node.</p>"
 time_complexity = "O(2^n * n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>path[:]</code> records a copy of the current path at every node, since <code>path</code> keeps changing, and <code>path.append</code> / <code>path.pop</code> bracket the recursive call. <code>i &gt; start and nums[i] == nums[i - 1]</code> is the whole de-duplication rule.</p>"
 
 [[trace_notes]]
 line = 7

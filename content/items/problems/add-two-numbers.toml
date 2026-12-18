@@ -56,16 +56,39 @@ text = "<p>After both lists end there may still be a carry left over, so the loo
 
 [[approaches]]
 name = "Convert to integers"
-description = "<p>Rebuild both numbers, add, and split the result back into digits.</p>"
+description = "<p>Reverse each digit list, join it into a string, parse the string as an integer, add the two integers, then reverse the digits of the sum. Python integers have no size limit, so it is correct, but it builds two huge numbers and hides the carry the problem is about.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def add_two_numbers(a: list[int], b: list[int]) -> list[int]:
+    def to_int(digits: list[int]) -> int:
+        return int("".join(str(d) for d in reversed(digits)))
+
+    total = to_int(a) + to_int(b)
+    return [int(ch) for ch in reversed(str(total))]
+'''
+pythonic = "<p><code>reversed(...)</code> walks each list backwards without copying it, and the generator expression inside <code>\"\".join(...)</code> turns every digit into text lazily.</p>"
 
 [[approaches]]
 name = "Column addition with carry"
-description = "<p>Add digit by digit in one pass.</p>"
+description = "<p>Add the lists column by column, least significant digit first, like arithmetic on paper. Each step adds the two digits (when present) and the carry, appends <code>total % 10</code> and carries <code>total // 10</code>. Looping while either list has digits <strong>or</strong> a carry remains handles lists of different lengths and a final carry.</p>"
 time_complexity = "O(max(len(a), len(b)))"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic_code = '''
+from itertools import zip_longest
+
+def add_two_numbers(a: list[int], b: list[int]) -> list[int]:
+    result = []
+    carry = 0
+    for x, y in zip_longest(a, b, fillvalue=0):
+        carry, digit = divmod(x + y + carry, 10)
+        result.append(digit)
+    if carry:
+        result.append(carry)
+    return result
+'''
+pythonic = "<p><code>or carry</code> in the reference loop condition uses an int's truthiness, so there is no <code>carry &gt; 0</code> test. The Pythonic version drops the index entirely: <code>zip_longest(a, b, fillvalue=0)</code> pairs the digits and pads the shorter list with zeros, and <code>divmod(..., 10)</code> returns the carry and the digit in one call.</p>"
 
 [[trace_notes]]
 line = 12

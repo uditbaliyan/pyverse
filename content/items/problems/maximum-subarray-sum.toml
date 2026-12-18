@@ -44,16 +44,24 @@ text = "<code>current = max(x, current + x)</code>, then <code>best = max(best, 
 
 [[approaches]]
 name = "Try every slice"
-description = "<p>Sum all pairs of start and end.</p>"
+description = "<p>For each start, build the running sums of every slice beginning there and take the largest; the answer is the best over all starts. O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+from itertools import accumulate
+
+def max_subarray_sum(nums: list[int]) -> int:
+    return max(max(accumulate(nums[i:])) for i in range(len(nums)))
+'''
+pythonic = "<p><code>itertools.accumulate</code> yields the running totals of a sequence, so <code>max(accumulate(nums[i:]))</code> is the best sum of any slice that starts at <code>i</code>, with no inner loop written by hand.</p>"
 
 [[approaches]]
 name = "Extend or restart (Kadane)"
-description = "<p>One pass; drop a running sum once it hurts.</p>"
+description = "<p>Kadane's algorithm: at each element decide whether the best slice ending here extends the previous one or starts fresh, <code>max(x, current + x)</code>. The answer is the best such value seen. One pass, O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>for x in nums[1:]</code> iterates the remaining values directly after seeding both variables from <code>nums[0]</code>. <code>max(x, current + x)</code> makes the extend-or-restart choice without a branch, and <code>max(best, current)</code> tracks the overall best.</p>"
 
 [[trace_notes]]
 line = 5

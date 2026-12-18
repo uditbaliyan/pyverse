@@ -42,16 +42,22 @@ text = "<p>Start <code>longest</code> at 0 and set it to <code>len(word)</code> 
 
 [[approaches]]
 name = "max over lengths"
-description = "<code>max(map(len, text.split()), default=0)</code>."
+description = "<p>One expression: split the text into words, map each to its length, and take the maximum, with a default of 0 for text that has no words.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def longest_word_length(text: str) -> int:
+    return max(map(len, text.split()), default=0)
+'''
+pythonic = "<p><code>max(..., default=0)</code> avoids a separate empty check, and <code>map(len, ...)</code> applies <code>len</code> lazily with no explicit loop.</p>"
 
 [[approaches]]
 name = "Running maximum"
-description = "<p>One pass keeping the best length.</p>"
+description = "<p>Go through the words once, keeping the length of the longest seen so far and replacing it when a longer word appears.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>for word in text.split()</code> loops over the words directly, and <code>text.split()</code> with no argument ignores runs of whitespace. Calling <code>len(word)</code> once into a variable would avoid computing it twice per improvement.</p>"
 
 [[trace_notes]]
 line = 5

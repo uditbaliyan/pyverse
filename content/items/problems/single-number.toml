@@ -46,16 +46,31 @@ text = "<p>XOR is also order independent, so the pairs cancel wherever they sit 
 
 [[approaches]]
 name = "Count with a dictionary"
-description = "<p>Tally each value and return the one with count 1.</p>"
+description = "<p>Tally every value in a <code>Counter</code> and take the one whose count is 1. It is clear, but it stores a count per distinct value.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def single_number(nums: list[int]) -> int:
+    return next(value for value, count in Counter(nums).items() if count == 1)
+'''
+pythonic = "<p><code>next(...)</code> over a generator returns the first match without building a list, and the pairs from <code>.items()</code> are unpacked in the generator header.</p>"
 
 [[approaches]]
 name = "XOR everything"
-description = "<p>Equal pairs cancel, leaving the single value.</p>"
+description = "<p>XOR is its own inverse: <code>a ^ a</code> is 0 and <code>a ^ 0</code> is <code>a</code>, and it is commutative. XOR-ing every value therefore cancels each pair and leaves the single one, in O(n) time and O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from functools import reduce
+from operator import xor
+
+def single_number(nums: list[int]) -> int:
+    return reduce(xor, nums)
+'''
+pythonic = "<p><code>reduce(xor, nums)</code> applies XOR across the list, which is exactly the reference's <code>result ^= x</code> loop. <code>operator.xor</code> is the <code>^</code> operator as a function, so it can be passed to <code>reduce</code>.</p>"
 
 [[trace_notes]]
 line = 4

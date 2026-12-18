@@ -49,16 +49,32 @@ text = "<p>Interior rows have <code>n - 2</code> spaces: <code>\"*\" + \" \" * (
 
 [[approaches]]
 name = "Test every cell"
-description = "<p>Nested loops decide star or space cell by cell.</p>"
+description = "<p>Decide every cell on its own: it is a star when it lies on the first or last row or the first or last column, and a space otherwise. Easy to reason about, but it makes n² separate decisions.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def hollow_square(n: int) -> list[str]:
+    edge = (0, n - 1)
+    return [
+        "".join("*" if r in edge or c in edge else " " for c in range(n))
+        for r in range(n)
+    ]
+'''
+pythonic = "<p><code>r in edge</code> tests membership in a small tuple, which reads better than <code>r == 0 or r == n - 1</code>. A conditional expression chooses the character for each cell inside <code>\"\".join(...)</code>.</p>"
 
 [[approaches]]
 name = "Row types"
-description = "<p>Two kinds of row; build each with string repetition.</p>"
+description = "<p>Only two kinds of row exist: a solid row of <code>n</code> stars for the first and last, and a hollow row, a star, <code>n - 2</code> spaces and a star, for the rest. Build each with string repetition rather than cell by cell.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def hollow_square(n: int) -> list[str]:
+    solid = "*" * n
+    hollow = "*" + " " * (n - 2) + "*"
+    return [solid if row in (0, n - 1) else hollow for row in range(n)]
+'''
+pythonic = "<p>Each row type is built once and reused. <code>row in (0, n - 1)</code> replaces <code>row == 0 or row == n - 1</code>, and the conditional expression inside a comprehension replaces the append-in-both-branches <code>if</code>/<code>else</code> of the reference.</p>"
 
 [[trace_notes]]
 line = 7

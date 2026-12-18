@@ -50,16 +50,24 @@ text = "<p>Keep one <code>candidate</code> and a <code>votes</code> tally. A mat
 
 [[approaches]]
 name = "Count with a dict"
-description = "<p>Tally every value and return the one above n / 2.</p>"
+description = "<p>Count every value and return the one whose count is the highest; the majority element must be it. O(n) time, O(n) extra space for the counts.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def majority_element(nums: list[int]) -> int:
+    return Counter(nums).most_common(1)[0][0]
+'''
+pythonic = "<p><code>most_common(1)</code> returns a list with the single most frequent (value, count) pair, so <code>[0][0]</code> extracts the value.</p>"
 
 [[approaches]]
 name = "Boyer–Moore voting"
-description = "<p>Pairs of different values cancel out. The majority element is the one left standing.</p>"
+description = "<p>Boyer–Moore voting: keep one candidate and a vote count. A matching value adds a vote, a different one removes a vote, and at zero votes the next value becomes the candidate. Pairs of different values cancel out, and since the majority outnumbers all others combined, it is the one left standing.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Only two variables, <code>candidate</code> and <code>votes</code>, are needed. <code>for value in nums</code> iterates the values directly, and the if/else on <code>value == candidate</code> adds or removes a vote, so the whole thing is one pass with O(1) space.</p>"
 
 [[trace_notes]]
 line = 5

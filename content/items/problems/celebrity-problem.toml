@@ -47,16 +47,30 @@ text = "<p>After eliminating down to a single candidate, check that nobody the c
 
 [[approaches]]
 name = "Check every person"
-description = "<p>For each person verify the full row and column.</p>"
+description = "<p>Test each person as a candidate: everyone else must know them, and they must know no one. That inspects a whole row and a whole column per person, so O(n²) lookups.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def find_celebrity(knows: list[list[int]]) -> int:
+    n = len(knows)
+    for person in range(n):
+        if all(
+            knows[other][person] and not knows[person][other]
+            for other in range(n)
+            if other != person
+        ):
+            return person
+    return -1
+'''
+pythonic = "<p><code>all(...)</code> over a generator with a trailing <code>if</code> states the celebrity rule almost word for word and stops at the first failure. The matrix holds 0 and 1, so the values are tested directly with no <code>== 1</code>.</p>"
 
 [[approaches]]
 name = "Eliminate, then verify"
-description = "<p>n - 1 questions leave one candidate; 2(n - 1) more confirm it.</p>"
+description = "<p>Compare candidates pairwise: if the current candidate knows person <code>i</code>, the candidate cannot be the celebrity, so <code>i</code> takes over; otherwise <code>i</code> cannot be one. That leaves a single candidate after n − 1 questions, and a final pass verifies it against everyone else.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>The elimination loop is a plain scan with one reassignment, <code>candidate = i</code>. The check returns <code>-1</code> as soon as one test fails, which keeps the verification a straight early-exit loop.</p>"
 
 [[trace_notes]]
 line = 6

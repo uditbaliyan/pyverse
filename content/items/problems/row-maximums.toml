@@ -45,16 +45,26 @@ text = "<p>Start <code>largest</code> at <code>row[0]</code>, loop over the row,
 
 [[approaches]]
 name = "Built-in max per row"
-description = "<code>[max(row) for row in matrix]</code>."
+description = "<p>Apply the built-in <code>max</code> to every row. It scans each row once in C, so it is both the shortest and the fastest way to write it.</p>"
 time_complexity = "O(rows * cols)"
 space_complexity = "O(rows)"
+code = '''
+def row_maximums(matrix: list[list[int]]) -> list[int]:
+    return list(map(max, matrix))
+'''
+pythonic = "<p><code>map(max, matrix)</code> calls <code>max</code> on every row without writing a loop, and <code>list(...)</code> collects the results.</p>"
 
 [[approaches]]
 name = "Manual scan per row"
-description = "<p>Track the largest by hand; same cost, shows what max() does.</p>"
+description = "<p>Scan each row by hand, keeping the largest value seen, and append it to the answer. It does what <code>max</code> does and shows how, at the same O(rows × cols) cost.</p>"
 time_complexity = "O(rows * cols)"
 space_complexity = "O(rows)"
 is_optimal = true
+pythonic_code = '''
+def row_maximums(matrix: list[list[int]]) -> list[int]:
+    return [max(row) for row in matrix]
+'''
+pythonic = "<p>The reference has an inner loop with <code>largest = row[0]</code> and an <code>if</code> update, and an outer <code>append</code>. A list comprehension over the rows with the built-in <code>max</code> is what you would write outside a teaching exercise.</p>"
 
 [[trace_notes]]
 line = 4

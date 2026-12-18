@@ -49,16 +49,28 @@ text = "<p>When today is warmer than the day on top of the stack, pop it and rec
 
 [[approaches]]
 name = "Scan ahead from every day"
-description = "<p>For each day, look forward until a warmer day is found.</p>"
+description = "<p>For each day, look forward day by day until a warmer temperature appears and record how far you looked; otherwise leave 0. A long cold stretch is rescanned from every day in it, so O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+def daily_temperatures(temps: list[int]) -> list[int]:
+    answer = [0] * len(temps)
+    for day, temp in enumerate(temps):
+        for later in range(day + 1, len(temps)):
+            if temps[later] > temp:
+                answer[day] = later - day
+                break
+    return answer
+'''
+pythonic = "<p><code>enumerate(temps)</code> gives each day and its temperature together, so the outer loop never writes <code>temps[day]</code>. <code>break</code> leaves the inner loop at the first warmer day.</p>"
 
 [[approaches]]
 name = "Monotonic stack of waiting days"
-description = "<p>A warmer day answers every colder day on top of the stack in one go.</p>"
+description = "<p>Keep a stack of day indexes whose answer is still unknown; their temperatures are non-increasing from bottom to top. A warmer day resolves every colder day on top of the stack at once. Each day is pushed and popped at most once, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>while stack and temps[stack[-1]] &lt; temp</code> uses the stack's truthiness as the \"not empty\" guard before peeking at <code>stack[-1]</code>. A plain list with <code>append</code> and <code>pop</code> is the idiomatic stack.</p>"
 
 [[trace_notes]]
 line = 5

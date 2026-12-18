@@ -45,16 +45,31 @@ text = "<p>With the row index starting at 0, the width is <code>2 * row + 1</cod
 
 [[approaches]]
 name = "Add 2 each time"
-description = "<p>Keep a width variable and add 2 after every row.</p>"
+description = "<p>Keep a <code>width</code> variable that starts at 1 and grows by 2 after every row. Easy to follow, but it is one more piece of state to keep in sync with the loop.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def growing_star_rows(n: int) -> list[str]:
+    rows = []
+    width = 1
+    for _ in range(n):
+        rows.append("*" * width)
+        width += 2
+    return rows
+'''
+pythonic = "<p><code>for _ in range(n)</code> signals that the loop variable itself is unused, and <code>\"*\" * width</code> builds the whole row by string repetition.</p>"
 
 [[approaches]]
 name = "Closed formula"
-description = "<p>Width = <code>2 * row + 1</code>.</p>"
+description = "<p>Row <code>row</code> (counting from 0) has <code>2 * row + 1</code> stars, so each row can be computed directly from its index without any state carried between rows.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def growing_star_rows(n: int) -> list[str]:
+    return ["*" * (2 * row + 1) for row in range(n)]
+'''
+pythonic = "<p>The reference loop only appends one value per iteration, which is exactly what a list comprehension expresses. <code>\"*\" * (2 * row + 1)</code> repeats the string instead of building the row star by star.</p>"
 
 [[trace_notes]]
 line = 4

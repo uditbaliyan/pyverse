@@ -50,16 +50,25 @@ text = "<p>Ties keep first-seen order because dicts keep insertion order.</p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Count with a dict, then sort the items by count descending.</p>"
+description = "<p>Count the words with a dictionary, then sort the (word, count) pairs by count descending and take the first <code>n</code>. The dictionary keeps first-appearance order and the sort is stable, so ties come out in that order.</p>"
 time_complexity = "O(n log k)"
 space_complexity = "O(n)"
+code = '''
+def top_n_words(words: list[str], n: int) -> list[tuple[str, int]]:
+    counts = {}
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+    return sorted(counts.items(), key=lambda kv: -kv[1])[:n]
+'''
+pythonic = "<p><code>counts.get(word, 0) + 1</code> is the manual counter, and the slice <code>[:n]</code> takes the top <code>n</code> of the sorted pairs.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>Counter.most_common(n)</code> does the counting and the ordering, and it breaks ties by first appearance, which is the rule the problem states.</p>"
 time_complexity = "O(n log k)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>Counter(words).most_common(n)</code> returns the <code>n</code> largest (word, count) pairs, most frequent first. For a small <code>n</code> it uses a heap, so it avoids sorting every word.</p>"
 
 [[test_cases]]
 input = "['a', 'b', 'a', 'c', 'b', 'a'], 2"

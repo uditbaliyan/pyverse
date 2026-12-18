@@ -53,16 +53,24 @@ text = "<p>Move each pointer until it hits a vowel, swap, and continue inward.</
 
 [[approaches]]
 name = "Collect then refill"
-description = "<p>Collect the vowels, reverse them, and write them back in order.</p>"
+description = "<p>Collect the vowels, then go through the string again and replace each vowel with the next one taken from the end of the collection, which reverses their order. Consonants are copied as they are.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def reverse_vowels(s: str) -> str:
+    vowels = set("aeiouAEIOU")
+    found = [ch for ch in s if ch in vowels]
+    return "".join(found.pop() if ch in vowels else ch for ch in s)
+'''
+pythonic = "<p><code>found.pop()</code> removes and returns the last collected vowel, so the vowels come back in reverse order, and a conditional expression inside <code>\"\".join(...)</code> chooses between a vowel and the original character.</p>"
 
 [[approaches]]
 name = "Two pointers"
-description = "<p>Swap vowels from both ends in a single pass.</p>"
+description = "<p>Put a pointer at each end and move each inwards to the nearest vowel. Swap the two vowels and step both pointers in. Everything else stays where it is, in a single pass.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>set(\"aeiouAEIOU\")</code> makes the vowel test O(1), and <code>left, right = 0, len(chars) - 1</code> starts both pointers in one assignment. Strings are immutable, so the characters are copied into a list, swapped with a tuple assignment, and joined back at the end.</p>"
 
 [[test_cases]]
 input = "'IceCreAm'"

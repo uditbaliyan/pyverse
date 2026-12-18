@@ -50,16 +50,27 @@ text = "<p>Convert back with <code>dict(...)</code>.</p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and delete keys that are not positive.</p>"
+description = "<p>For each key of <code>d1</code>, subtract the count in <code>d2</code> (0 if absent) and keep the key only when the remainder is positive. Keys that appear only in <code>d2</code> never get added.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def subtract_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    result = {}
+    for key, value in d1.items():
+        remaining = value - d2.get(key, 0)
+        if remaining > 0:
+            result[key] = remaining
+    return result
+'''
+pythonic = "<p><code>d2.get(key, 0)</code> supplies 0 for keys that <code>d2</code> lacks, so there is no membership test.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>Counter</code> subtraction works key by key and keeps only positive results, which is exactly the rule described, so one operator does the whole job.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>Counter(d1) - Counter(d2)</code> drops any key whose result is zero or negative. <code>dict(...)</code> converts the <code>Counter</code> back to a plain dictionary.</p>"
 
 [[test_cases]]
 input = "{'a': 3, 'b': 1}, {'a': 1, 'b': 5}"

@@ -46,16 +46,28 @@ text = "<code>letter = chr(ord(\"A\") + row)</code>, then append <code>letter * 
 
 [[approaches]]
 name = "Alphabet string"
-description = "<p>Index into <code>\"ABC...Z\"</code>.</p>"
+description = "<p>Index into the alphabet string: row <code>row</code> uses <code>ascii_uppercase[row]</code>, repeated <code>row + 1</code> times.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+from string import ascii_uppercase
+
+def letter_triangle(n: int) -> list[str]:
+    return [ascii_uppercase[row] * (row + 1) for row in range(n)]
+'''
+pythonic = "<p><code>string.ascii_uppercase</code> is the ready-made alphabet, so there is no character arithmetic. A comprehension returns the whole triangle in one expression, and <code>*</code> repeats the letter.</p>"
 
 [[approaches]]
 name = "chr and ord"
-description = "<p>Compute the letter from the row index with character codes.</p>"
+description = "<p>Character codes are consecutive, so the letter for row <code>row</code> is <code>chr(ord(\"A\") + row)</code>. It needs no table, and the same trick works for any run of characters.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def letter_triangle(n: int) -> list[str]:
+    return [chr(ord("A") + row) * (row + 1) for row in range(n)]
+'''
+pythonic = "<p>The reference loop builds a <code>letter</code> and appends it. Since each iteration only produces one value, a list comprehension says the same thing in one line, and <code>chr(ord(\"A\") + row)</code> stays as the letter lookup.</p>"
 
 [[trace_notes]]
 line = 4

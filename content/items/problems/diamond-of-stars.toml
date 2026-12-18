@@ -44,16 +44,32 @@ text = "<code>stars = size - 2 * abs(mid - i)</code>, then <code>\" \" * ((size 
 
 [[approaches]]
 name = "Build top half, mirror it"
-description = "<p>Build rows up to the middle, then add them again in reverse.</p>"
+description = "<p>Build the top half, from the one-star tip down to the widest row in the middle, then append the same rows again in reverse, skipping the middle so it is not repeated.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
+code = '''
+def diamond(size: int) -> list[str]:
+    mid = size // 2
+    top = [" " * (mid - i) + "*" * (2 * i + 1) for i in range(mid + 1)]
+    return top + top[-2::-1]
+'''
+pythonic = "<p><code>top[-2::-1]</code> slices backwards from the second-to-last row to the first, which is the mirror image without the middle row. Rows are built by repeating strings with <code>*</code>.</p>"
 
 [[approaches]]
 name = "Distance from the middle"
-description = "<p>One loop; star count comes from the distance to the middle row.</p>"
+description = "<p>The widest row is in the middle, and every row's star count follows from its distance to it: <code>size - 2 * abs(mid - i)</code>. Padding is half of what the stars leave free. One loop, no mirroring.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
 is_optimal = true
+pythonic_code = '''
+def diamond(size: int) -> list[str]:
+    mid = size // 2
+    return [
+        " " * abs(mid - i) + "*" * (size - 2 * abs(mid - i))
+        for i in range(size)
+    ]
+'''
+pythonic = "<p>The reference appends to <code>lines</code> in a loop; a list comprehension builds the same rows in one expression. Both rely on string repetition with <code>*</code> for the padding and the stars, instead of building characters in an inner loop.</p>"
 
 [[trace_notes]]
 line = 5

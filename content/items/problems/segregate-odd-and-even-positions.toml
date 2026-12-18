@@ -51,16 +51,28 @@ text = "<p>Collect both groups in one pass, then place the first group before th
 
 [[approaches]]
 name = "Two passes"
-description = "<p>One pass for odd positions, another for even positions.</p>"
+description = "<p>Pass over the list once to collect the items at odd positions (1st, 3rd, ...) and once more for the even positions, then join the two lists. Position, not value, decides the group.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def segregate_odd_even_positions(values: list[int]) -> list[int]:
+    first = [v for i, v in enumerate(values) if i % 2 == 0]
+    second = [v for i, v in enumerate(values) if i % 2 == 1]
+    return first + second
+'''
+pythonic = "<p>Positions count from 0 in code, so the \"odd positions\" of the problem are the even indexes. <code>enumerate</code> gives the index and the value together.</p>"
 
 [[approaches]]
 name = "One pass, two buckets"
-description = "<p>Append each item to the correct bucket as you go.</p>"
+description = "<p>Do it in one pass with two buckets: append each item to the odd-position bucket or the even-position bucket according to its index, then join the buckets.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def segregate_odd_even_positions(values: list[int]) -> list[int]:
+    return values[0::2] + values[1::2]
+'''
+pythonic = "<p>A slice with a step picks every second item: <code>values[0::2]</code> takes indexes 0, 2, 4, ... and <code>values[1::2]</code> takes 1, 3, 5, ..., so the reference's two buckets and the <code>enumerate</code> loop become two slices.</p>"
 
 [[trace_notes]]
 line = 5

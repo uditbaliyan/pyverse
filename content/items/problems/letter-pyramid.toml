@@ -49,16 +49,40 @@ text = "<code>alphabet[start:start + count]</code> takes the letters, then <code
 
 [[approaches]]
 name = "Character codes"
-description = "<p>Compute each letter from a running counter using chr and ord.</p>"
+description = "<p>Keep a running letter counter. Row <code>row</code> needs <code>2 * row - 1</code> letters starting where the previous row stopped, so convert each counter value to a letter with <code>chr(ord(\"A\") + ...)</code> and advance the counter.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def letter_pyramid(n: int) -> list[str]:
+    rows = []
+    used = 0
+    for row in range(1, n + 1):
+        width = 2 * row - 1
+        letters = "".join(chr(ord("A") + used + k) for k in range(width))
+        rows.append(" " * (n - row) + letters)
+        used += width
+    return rows
+'''
+pythonic = "<p><code>\"\".join(chr(...) for k in range(width))</code> builds the row's letters from character codes in one expression, and <code>\" \" * (n - row)</code> supplies the indent that centres the pyramid.</p>"
 
 [[approaches]]
 name = "Slice the alphabet"
-description = "<p>Take each row as a slice and advance the start index.</p>"
+description = "<p>The alphabet is already in order, so each row is a slice of it: the next <code>2 * row - 1</code> letters after the ones already used. Advance a start index by that width after every row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+from itertools import islice
+from string import ascii_uppercase
+
+def letter_pyramid(n: int) -> list[str]:
+    letters = iter(ascii_uppercase)
+    return [
+        " " * (n - row) + "".join(islice(letters, 2 * row - 1))
+        for row in range(1, n + 1)
+    ]
+'''
+pythonic = "<p>An iterator remembers its position, so <code>islice(letters, 2 * row - 1)</code> always takes the next batch of letters and the <code>start</code> bookkeeping of the reference disappears. <code>string.ascii_uppercase</code> replaces typing out the alphabet.</p>"
 
 [[trace_notes]]
 line = 8

@@ -62,10 +62,23 @@ text = "<p>Append each character to <code>rows[row]</code>, flip <code>step</cod
 
 [[approaches]]
 name = "Simulate the rows"
-description = "<p>Bounce a row index between 0 and <code>num_rows - 1</code>.</p>"
+description = "<p>Simulate the writing: keep a current row, and add each character to that row, moving down until the last row and then up again until the first. Read the rows in order at the end.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from itertools import cycle
+
+def zigzag_convert(s: str, num_rows: int) -> str:
+    if num_rows == 1 or num_rows >= len(s):
+        return s
+    rows = [[] for _ in range(num_rows)]
+    pattern = cycle([*range(num_rows), *range(num_rows - 2, 0, -1)])
+    for ch, row in zip(s, pattern):
+        rows[row].append(ch)
+    return "".join("".join(row) for row in rows)
+'''
+pythonic = "<p>The row a character lands on follows a repeating pattern, down then up, which <code>itertools.cycle</code> generates endlessly; <code>zip(s, pattern)</code> pairs each character with its row, replacing the <code>row</code> and <code>step</code> bookkeeping of the reference. Rows are lists of characters joined once, instead of strings grown with <code>+=</code>.</p>"
 
 [[test_cases]]
 input = "'PAYPALISHIRING', 3"

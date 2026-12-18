@@ -56,16 +56,22 @@ text = "<p>Each step: <code>digit = total % 2</code>, <code>carry = total // 2</
 
 [[approaches]]
 name = "Use Python integers"
-description = "<p><code>bin(int(a, 2) + int(b, 2))[2:]</code> works but hides the idea (and the interview).</p>"
+description = "<p>Parse both strings as base-2 integers, add them, and format the result back to binary. It is the shortest correct answer and what you would write outside an interview. It still costs O(n) to parse and print, because Python integers have no fixed width, and an interviewer usually wants to see the carry logic.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def add_binary(a: str, b: str) -> str:
+    return format(int(a, 2) + int(b, 2), "b")
+'''
+pythonic = "<p><code>int(a, 2)</code> parses a binary string and <code>format(..., \"b\")</code> prints one, so there is no prefix to slice off afterwards.</p>"
 
 [[approaches]]
 name = "Manual carry"
-description = "<p>Add digit by digit from the right.</p>"
+description = "<p>Walk both strings from the right with two indexes, adding the matching digits and the carry. Each step emits <code>total % 2</code> and carries <code>total // 2</code>. Keep looping while either string has digits left <strong>or</strong> a carry remains; that one condition covers unequal lengths and a final carry such as <code>1 + 1</code>.</p>"
 time_complexity = "O(max(n, m))"
 space_complexity = "O(max(n, m))"
 is_optimal = true
+pythonic = "<p>Digits are collected in a list and joined once with <code>\"\".join(reversed(digits))</code>. Building a string that way stays linear on every Python implementation, and <code>reversed</code> is a lazy iterator, so no reversed copy is made first.</p>"
 
 [[test_cases]]
 input = "'11', '1'"

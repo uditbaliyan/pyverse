@@ -56,16 +56,35 @@ text = "<p>Split all numbers into two groups by that bit; each group holds one s
 
 [[approaches]]
 name = "Count with a dictionary"
-description = "<p>Tally values and return the two with count 1.</p>"
+description = "<p>Count the values with a <code>Counter</code> and return those that occur once. It is O(n) time but needs a counter entry per distinct value.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def single_number_iii(nums: list[int]) -> list[int]:
+    return [value for value, count in Counter(nums).items() if count == 1]
+'''
+pythonic = "<p><code>Counter(nums).items()</code> yields (value, count) pairs, unpacked directly in the comprehension header.</p>"
 
 [[approaches]]
 name = "XOR and split by a differing bit"
-description = "<p>Use the lowest set bit of a ^ b to separate the singles into two groups.</p>"
+description = "<p>XOR of everything is <code>a ^ b</code>, the two singles combined. They differ in at least one bit, so take the lowest set bit of that XOR and use it to split the numbers into two groups; each group contains one single and some cancelling pairs, so XOR-ing each group isolates a single.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from functools import reduce
+from operator import xor
+
+def single_number_iii(nums: list[int]) -> list[int]:
+    xor_all = reduce(xor, nums)
+    low_bit = xor_all & -xor_all
+    a = reduce(xor, (x for x in nums if x & low_bit), 0)
+    b = reduce(xor, (x for x in nums if not x & low_bit), 0)
+    return [a, b]
+'''
+pythonic = "<p><code>reduce(xor, nums)</code> folds the XOR over the list, replacing the <code>xor_all ^= x</code> loop. <code>xor_all &amp; -xor_all</code> isolates the lowest set bit using two's complement, and the two generator expressions split the numbers by that bit; the <code>0</code> is the starting value for an empty group.</p>"
 
 [[trace_notes]]
 line = 5

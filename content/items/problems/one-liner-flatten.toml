@@ -45,16 +45,25 @@ text = "<p><code>[item for sublist in nested for item in sublist]</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Two nested loops that append.</p>"
+description = "<p>Create an empty result and extend it with each inner list in turn.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def flatten(nested: list[list[int]]) -> list[int]:
+    result = []
+    for sublist in nested:
+        result.extend(sublist)
+    return result
+'''
+pythonic = "<p><code>result.extend(sublist)</code> appends all the items of a list at once, which is already better than an inner loop that appends one item at a time.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>One comprehension with two <code>for</code> clauses: the outer loop walks the inner lists and the inner loop walks their items, producing a single flat list in order.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>The clauses of a nested comprehension read in the same order as the nested loops they replace: <code>for sublist in nested</code> first, then <code>for item in sublist</code>.</p>"
 
 [[test_cases]]
 input = "[[1, 2], [3], [4, 5, 6]]"

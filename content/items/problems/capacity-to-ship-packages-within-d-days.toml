@@ -63,16 +63,33 @@ text = "<p>Binary search that range. A guess works when greedy loading (start a 
 
 [[approaches]]
 name = "Try every capacity"
-description = "<p>Increase capacity until the schedule fits.</p>"
+description = "<p>Start at the smallest capacity that can carry the heaviest package and try each larger one in turn, simulating the loading greedily. The first capacity that fits within <code>days</code> is the answer. It is correct, but it repeats an O(n) simulation for up to <code>sum(weights)</code> capacities.</p>"
 time_complexity = "O(n · sum)"
 space_complexity = "O(1)"
+code = '''
+from itertools import count
+
+def ship_within_days(weights: list[int], days: int) -> int:
+    def fits(capacity: int) -> bool:
+        used, load = 1, 0
+        for w in weights:
+            if load + w > capacity:
+                used += 1
+                load = 0
+            load += w
+        return used <= days
+
+    return next(capacity for capacity in count(max(weights)) if fits(capacity))
+'''
+pythonic = "<p><code>count(max(weights))</code> is an endless counter starting at the heaviest package, and <code>next(...)</code> over a generator expression returns the first capacity that fits, so there is no hand-written loop and no manual increment.</p>"
 
 [[approaches]]
 name = "Binary search on capacity"
-description = "<p>Feasibility is monotone in the capacity.</p>"
+description = "<p>Feasibility is monotone: if capacity *c* works, every larger capacity works too. So binary-search the capacity between <code>max(weights)</code> (it must carry the heaviest package) and <code>sum(weights)</code> (everything in one trip), testing each guess with a greedy simulation that starts a new day when the next package would overflow.</p>"
 time_complexity = "O(n log sum)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>low, high = max(weights), sum(weights)</code> computes both bounds in one tuple assignment. The nested helper <code>days_needed</code> closes over <code>weights</code>, so it needs only the capacity as an argument.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5"

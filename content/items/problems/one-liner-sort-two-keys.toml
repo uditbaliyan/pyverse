@@ -43,16 +43,23 @@ text = "<p><code>key=lambda row: (row[0], -row[1])</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Sort twice: by score descending, then (stable) by group.</p>"
+description = "<p>Sorting is stable, so sort in two passes, least important key first: by score descending, then by group ascending. The second sort keeps the score order inside each group.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def sort_by_two_keys(data: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    by_score = sorted(data, key=lambda row: row[1], reverse=True)
+    return sorted(by_score, key=lambda row: row[0])
+'''
+pythonic = "<p>Relying on the stability of <code>sorted</code> is a standard idiom for multi-key sorts with mixed directions, and <code>reverse=True</code> flips just the first pass.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Build one key that orders correctly in a single pass: the group as is, and the score negated so larger scores sort first. Tuples compare element by element, so the score only decides within equal groups.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>key=lambda row: (row[0], -row[1])</code> returns a tuple, and tuple comparison gives the \"group ascending, then score descending\" order. Negating works because the scores are numbers.</p>"
 
 [[test_cases]]
 input = "[(1, 5), (2, 3), (1, 9), (2, 8)]"

@@ -50,16 +50,22 @@ text = "<code>\" \".join(cells)</code> glues the strings together with single sp
 
 [[approaches]]
 name = "Arithmetic"
-description = "<p>Cell (r, c) holds <code>r * n + c + 1</code>.</p>"
+description = "<p>Cell (<code>r</code>, <code>c</code>) holds <code>r * n + c + 1</code>, so every number can be computed from its position and no counter has to be carried between cells.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def number_grid(n: int) -> list[str]:
+    return [" ".join(str(r * n + c + 1) for c in range(n)) for r in range(n)]
+'''
+pythonic = "<p><code>\" \".join(...)</code> over a generator inserts exactly one space between numbers and none at the end, so there is no trailing-space cleanup.</p>"
 
 [[approaches]]
 name = "Running counter"
-description = "<p>Count up while filling, joining each row at the end.</p>"
+description = "<p>Keep one running counter, hand out <code>number</code> to each cell and increase it. Each row is collected in a list and joined once with single spaces, which avoids a stray space at the end of the row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic = "<p><code>for _ in range(n)</code> uses <code>_</code> for a loop variable that is never read, which tells the reader the value is irrelevant. <code>\" \".join(cells)</code> builds the row in one step.</p>"
 
 [[trace_notes]]
 line = 9

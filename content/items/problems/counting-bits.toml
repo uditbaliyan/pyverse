@@ -45,16 +45,22 @@ text = "<p><code>ans[i] = ans[i &gt;&gt; 1] + (i &amp; 1)</code>.</p>"
 
 [[approaches]]
 name = "Count each number"
-description = "<p>Loop over the bits of every i.</p>"
+description = "<p>For every <code>i</code> from 0 to <code>n</code>, count its 1 bits independently. Each count costs O(log i), so the total is O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(1) extra"
+code = '''
+def count_bits(n: int) -> list[int]:
+    return [bin(i).count("1") for i in range(n + 1)]
+'''
+pythonic = "<p><code>bin(i)</code> gives the binary digits as text, and <code>.count(\"1\")</code> counts the ones; the prefix <code>bin</code> adds holds no 1 digits, so nothing needs stripping. A list comprehension builds the answer in one expression.</p>"
 
 [[approaches]]
 name = "Reuse earlier answers (DP)"
-description = "<p>Each answer builds on a smaller one.</p>"
+description = "<p>Dropping the lowest bit of <code>i</code> gives <code>i &gt;&gt; 1</code>, a smaller number whose answer is already known. So <code>ans[i] = ans[i &gt;&gt; 1] + (i &amp; 1)</code>: the bits of the shifted number plus the bit that was dropped. Each answer takes O(1).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic = "<p><code>[0] * (n + 1)</code> creates the table with <code>ans[0] = 0</code> already in place. <code>i &amp; 1</code> extracts the lowest bit as 0 or 1, so the whole recurrence is a single line.</p>"
 
 [[test_cases]]
 input = "2"

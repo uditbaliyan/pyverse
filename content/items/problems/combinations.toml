@@ -56,10 +56,17 @@ text = "<p>After choosing <code>value</code>, recurse with <code>start = value +
 
 [[approaches]]
 name = "Backtracking with a start index"
-description = "<p>Choose increasing numbers.</p>"
+description = "<p>Choose numbers in increasing order so [1, 2] and [2, 1] are never both produced. The recursion keeps a <code>path</code>, adds a value, recurses from the next value, and removes it again; a path of length <code>k</code> is a finished combination.</p>"
 time_complexity = "O(k · C(n, k))"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic_code = '''
+from itertools import combinations
+
+def combine(n: int, k: int) -> list[list[int]]:
+    return [list(c) for c in combinations(range(1, n + 1), k)]
+'''
+pythonic = "<p>The reference shows how backtracking works, with <code>path[:]</code> as the snapshot of a finished combination. In everyday code <code>itertools.combinations</code> already does this in C, and <code>list(c)</code> converts each tuple to the list the signature asks for.</p>"
 
 [[test_cases]]
 input = "4, 2"

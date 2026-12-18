@@ -49,16 +49,29 @@ text = "<p>When the front index runs off the end, the back index is sitting on t
 
 [[approaches]]
 name = "Two passes"
-description = "<p>Compute the length, then remove index length - n.</p>"
+description = "<p>Find the length, work out the position <code>len - n</code> of the item to remove, and rebuild the list without it. Two passes: one to measure and one to copy.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def remove_nth_from_end(values: list[int], n: int) -> list[int]:
+    index = len(values) - n
+    return values[:index] + values[index + 1 :]
+'''
+pythonic = "<p><code>values[:index] + values[index + 1 :]</code> joins the part before the item with the part after it, so the item is simply left out.</p>"
 
 [[approaches]]
 name = "Gap of n between two indices"
-description = "<p>Move both together; the back one stops at the target.</p>"
+description = "<p>Keep two indexes <code>n</code> places apart. Move both forward until the front one reaches the end; the back one is then standing on the item to remove. This is the linked-list technique that needs no length.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def remove_nth_from_end(values: list[int], n: int) -> list[int]:
+    result = values[:]
+    del result[-n]
+    return result
+'''
+pythonic = "<p>On a real list the gap trick is unnecessary: a negative index counts from the end, so <code>del result[-n]</code> removes the n-th item from the end directly. <code>values[:]</code> makes the copy so the input is untouched. The two-pointer reference is the one to know for linked lists.</p>"
 
 [[trace_notes]]
 line = 4

@@ -49,16 +49,26 @@ text = "<p><code>list(zip_longest(a, b, fillvalue=0))</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop to the max length and pick a[i] if i exists else 0.</p>"
+description = "<p>Loop up to the longer length and pick each item if its list has one at that position, or 0 otherwise.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def zip_with_fill(a: list[int], b: list[int]) -> list[tuple[int, int]]:
+    length = max(len(a), len(b))
+    return [
+        (a[i] if i < len(a) else 0, b[i] if i < len(b) else 0)
+        for i in range(length)
+    ]
+'''
+pythonic = "<p>Conditional expressions supply the 0 padding, and <code>max(len(a), len(b))</code> finds the longer length. The index checks are exactly what the standard library's longest-zip helper does for you.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>itertools.zip_longest</code> is <code>zip</code> that runs to the end of the longest input and fills the gaps with a value you choose.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>zip_longest(a, b, fillvalue=0)</code> pairs the items and substitutes 0 for the missing ones, so there are no length computations or index checks. <code>list(...)</code> collects the lazy result.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3], [4, 5]"

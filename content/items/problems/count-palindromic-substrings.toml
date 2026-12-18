@@ -47,16 +47,26 @@ text = "<p>Each successful expansion is one more palindrome, so add 1 to count i
 
 [[approaches]]
 name = "Check every substring"
-description = "<p>Slice all substrings and compare with the reverse.</p>"
+description = "<p>Slice out every substring and compare it with its reverse. There are about n²/2 substrings and each comparison costs up to O(n), so O(n³) overall.</p>"
 time_complexity = "O(n^3)"
 space_complexity = "O(n)"
+code = '''
+def count_palindromic_substrings(s: str) -> int:
+    return sum(
+        s[i:j] == s[i:j][::-1]
+        for i in range(len(s))
+        for j in range(i + 1, len(s) + 1)
+    )
+'''
+pythonic = "<p><code>[::-1]</code> reverses a string by slicing with a negative step, and summing the booleans from <code>==</code> counts the palindromes without a counter variable.</p>"
 
 [[approaches]]
 name = "Expand around centres"
-description = "<p>Grow outwards from each of the 2n - 1 centres.</p>"
+description = "<p>Every palindrome has a centre: a letter (odd length) or the gap between two letters (even length), which gives 2n − 1 centres. From each centre grow outwards while the two ends match, counting each successful step as one more palindrome.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>center // 2</code> and <code>center % 2</code> turn one loop counter into the left index and an offset of 0 or 1, so odd and even centres share one loop. The condition <code>s[left] == s[right]</code> ends the growth at the first mismatch.</p>"
 
 [[trace_notes]]
 line = 5

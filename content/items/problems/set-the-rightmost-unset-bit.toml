@@ -48,16 +48,30 @@ text = "<p>Slide a single-bit mask up from the lowest position until it lands on
 
 [[approaches]]
 name = "Convert to a string"
-description = "<p>Find the last '0' in the binary string and flip it.</p>"
+description = "<p>Write <code>n</code> in binary, find the last <code>0</code> in that string and change it to <code>1</code>. If the string has no zero (every bit set), return <code>n</code> unchanged. The first test also treats 0 as \"nothing to set\".</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
+code = '''
+def set_rightmost_unset_bit(n: int) -> int:
+    if n & (n + 1) == 0:
+        return n
+    bits = bin(n)[2:]
+    i = bits.rindex("0")
+    return int(bits[:i] + "1" + bits[i + 1 :], 2)
+'''
+pythonic = "<p><code>bits.rindex</code> finds the last occurrence of a substring, and the slices around index <code>i</code> rebuild the string with that one character replaced. <code>n &amp; (n + 1) == 0</code> is the all-ones test, and <code>&amp;</code> binds tighter than <code>==</code> in Python.</p>"
 
 [[approaches]]
 name = "Mask upward then OR"
-description = "<p>Move a one-bit mask left past every set bit, then n | mask.</p>"
+description = "<p>Adding 1 to <code>n</code> turns the trailing run of ones into zeros and sets the lowest zero bit. OR-ing that with <code>n</code> keeps the original ones and sets exactly the lowest unset bit. Numbers that are all ones are returned as they are.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def set_rightmost_unset_bit(n: int) -> int:
+    return n if n & (n + 1) == 0 else n | (n + 1)
+'''
+pythonic = "<p>The reference finds the mask by shifting <code>bit</code> in a loop. <code>n | (n + 1)</code> produces the same result in one operation, and a conditional expression handles the all-ones case, so the whole function is a single return.</p>"
 
 [[trace_notes]]
 line = 2

@@ -43,16 +43,28 @@ text = "<p><code>list(dict.fromkeys(items))</code> gives the unique items in fir
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Keep a set of seen values and append only the unseen ones.</p>"
+description = "<p>Walk the items with a set of values already seen. A value not in the set is recorded and appended; a value already seen is skipped. Membership in a set is O(1), so one pass is enough.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def unique_in_order(items: list[int]) -> list[int]:
+    seen = set()
+    result = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            result.append(x)
+    return result
+'''
+pythonic = "<p><code>x not in seen</code> is the O(1) set test, and the list <code>result</code> keeps the order, since a set on its own would lose it.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Dictionaries keep insertion order and cannot hold duplicate keys, so building one from the items keeps the first occurrence of each value in its original position. Listing the keys gives the answer.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>dict.fromkeys(items)</code> makes a dictionary whose keys are the items, and dictionaries preserve insertion order, so <code>list(...)</code> of it is the deduplicated sequence.</p>"
 
 [[test_cases]]
 input = "[3, 1, 3, 2, 1]"

@@ -50,16 +50,51 @@ text = "<p>Use a single <code>if</code> instead of a <code>while</code>: the win
 
 [[approaches]]
 name = "Try every target letter"
-description = "<p>For each of the 26 letters run a window that allows k other letters.</p>"
+description = "<p>Choose a target letter, then slide a window that may contain at most <code>k</code> characters different from it, growing on the right and shrinking from the left when it has too many. Repeat for every letter that occurs and keep the longest window.</p>"
 time_complexity = "O(26 * n)"
 space_complexity = "O(1)"
+code = '''
+def character_replacement(s: str, k: int) -> int:
+    best = 0
+    for target in set(s):
+        left = 0
+        changes = 0
+        for right, ch in enumerate(s):
+            if ch != target:
+                changes += 1
+            while changes > k:
+                if s[left] != target:
+                    changes -= 1
+                left += 1
+            best = max(best, right - left + 1)
+    return best
+'''
+pythonic = "<p><code>for target in set(s)</code> tries only the letters that really appear, and <code>enumerate(s)</code> supplies the right edge with its character. <code>max(best, right - left + 1)</code> tracks the longest window.</p>"
 
 [[approaches]]
 name = "One pass with the max count"
-description = "<p>Track the largest count seen in any window; the window only grows when that count improves.</p>"
+description = "<p>A window is valid when its length minus the count of its most common letter is at most <code>k</code>. Keep the largest such count seen so far; when the window becomes invalid, slide it instead of shrinking it, because a smaller window could never beat the best already found. One pass over the string.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def character_replacement(s: str, k: int) -> int:
+    counts = Counter()
+    left = 0
+    most = 0
+    best = 0
+    for right, ch in enumerate(s):
+        counts[ch] += 1
+        most = max(most, counts[ch])
+        if right - left + 1 - most > k:
+            counts[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+pythonic = "<p>A <code>Counter</code> returns 0 for a missing letter, so <code>counts[ch] += 1</code> replaces the reference's <code>counts.get(ch, 0) + 1</code>. The <code>most</code> value is never lowered when letters leave the window; that is deliberate and is why the window can slide instead of shrink.</p>"
 
 [[trace_notes]]
 line = 8

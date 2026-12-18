@@ -55,16 +55,24 @@ text = "<p>Add the new right character, remove the character that just left, the
 
 [[approaches]]
 name = "Sort every window"
-description = "<p>Sort each window and compare to the sorted <code>s1</code>.</p>"
+description = "<p>Slide a window the length of <code>s1</code> over <code>s2</code>, sort each window and compare it with the sorted <code>s1</code>. Every window is sorted from scratch, so O(n · m log m).</p>"
 time_complexity = "O(n · m log m)"
 space_complexity = "O(m)"
+code = '''
+def check_inclusion(s1: str, s2: str) -> bool:
+    target = sorted(s1)
+    size = len(s1)
+    return any(sorted(s2[i : i + size]) == target for i in range(len(s2) - size + 1))
+'''
+pythonic = "<p><code>any(...)</code> stops at the first matching window, and comparing two sorted lists with <code>==</code> is the whole permutation test. A window longer than <code>s2</code> gives an empty range, so it returns False with no special case.</p>"
 
 [[approaches]]
 name = "Sliding count array"
-description = "<p>Update 26 counters in O(1) per step.</p>"
+description = "<p>Two strings are permutations of each other exactly when their letter counts match. Keep a count array for <code>s1</code> and one for the current window, update the window by adding the new letter and removing the old one, and compare the arrays at every step.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Lists compare element by element, so <code>window == need</code> checks all 26 counts in one expression. <code>ord(ch) - 97</code> maps a to z onto 0 to 25, and <code>enumerate(s2)</code> gives each position and letter together.</p>"
 
 [[test_cases]]
 input = "'ab', 'eidbaooo'"

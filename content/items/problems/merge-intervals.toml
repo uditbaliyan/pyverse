@@ -50,16 +50,35 @@ text = "<p>If <code>start &lt;= merged[-1][1]</code>, extend that interval's end
 
 [[approaches]]
 name = "Compare all pairs"
-description = "<p>Repeatedly merge any two overlapping intervals.</p>"
+description = "<p>Repeatedly find any two intervals that overlap, replace them by their union, and start again, until no pair overlaps. Correct, but each round searches all pairs, so O(n²) or worse.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    merged = [list(iv) for iv in intervals]
+    changed = True
+    while changed:
+        changed = False
+        for i, j in combinations(range(len(merged)), 2):
+            a, b = merged[i], merged[j]
+            if a[0] <= b[1] and b[0] <= a[1]:
+                merged[i] = [min(a[0], b[0]), max(a[1], b[1])]
+                del merged[j]
+                changed = True
+                break
+    return sorted(merged)
+'''
+pythonic = "<p><code>combinations(range(len(merged)), 2)</code> produces every pair of positions once, and the chained tests <code>a[0] &lt;= b[1] and b[0] &lt;= a[1]</code> are the standard overlap check. The <code>changed</code> flag with <code>break</code> restarts the scan after a merge.</p>"
 
 [[approaches]]
 name = "Sort then sweep"
-description = "<p>After sorting, a single pass merges everything.</p>"
+description = "<p>Sort by start. Then sweep: if the next interval starts no later than the end of the last merged one, extend that one; otherwise start a new one. After sorting, a single pass is enough.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>sorted(intervals)</code> sorts lists lexicographically, so intervals come out ordered by start. <code>for start, end in ...</code> unpacks each pair, and <code>merged and start &lt;= merged[-1][1]</code> uses truthiness to guard the lookup of <code>merged[-1]</code>.</p>"
 
 [[test_cases]]
 input = "[[1, 3], [2, 6], [8, 10], [15, 18]]"

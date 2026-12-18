@@ -44,16 +44,33 @@ text = "<p>Append n to the result whenever the comparison is true.</p>"
 
 [[approaches]]
 name = "Reverse the number arithmetically"
-description = "<p>Rebuild the reversed number with % and //.</p>"
+description = "<p>Rebuild each number in reverse with <code>%</code> and <code>//</code>, peeling off digits, and keep the numbers equal to their reversal. No strings are involved, but it is more code than the text version.</p>"
 time_complexity = "O((end - start) log end)"
 space_complexity = "O(1)"
+code = '''
+def palindromic_numbers(start: int, end: int) -> list[int]:
+    def reverse(n: int) -> int:
+        result = 0
+        while n:
+            n, digit = divmod(n, 10)
+            result = result * 10 + digit
+        return result
+
+    return [n for n in range(start, end + 1) if n >= 0 and n == reverse(n)]
+'''
+pythonic = "<p><code>n, digit = divmod(n, 10)</code> peels off the last digit and shrinks <code>n</code> together, and <code>while n:</code> stops at 0. The <code>n &gt;= 0</code> guard avoids looping forever on negative numbers.</p>"
 
 [[approaches]]
 name = "Compare with the reversed string"
-description = "<code>s[::-1]</code> reverses a string in one slice."
+description = "<p>A number reads the same both ways exactly when its text equals the text reversed, and a slice reverses a string in one step.</p>"
 time_complexity = "O((end - start) log end)"
 space_complexity = "O(log end)"
 is_optimal = true
+pythonic_code = '''
+def palindromic_numbers(start: int, end: int) -> list[int]:
+    return [n for n in range(start, end + 1) if str(n) == str(n)[::-1]]
+'''
+pythonic = "<p>The reference builds a <code>found</code> list with a loop and <code>append</code>. A list comprehension with the same condition collects the matches in one expression, and <code>str(n)[::-1]</code> reverses the digits.</p>"
 
 [[trace_notes]]
 line = 5

@@ -49,16 +49,28 @@ text = "<p>Join the stack at the end.</p>"
 
 [[approaches]]
 name = "Rescan until stable"
-description = "<p>Remove pairs and repeat.</p>"
+description = "<p>Delete every pair of equal neighbouring letters with a regular expression, and repeat until a pass changes nothing, since a deletion can bring two more equal letters together. Each pass is O(n), and there can be O(n) passes.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(n)"
+code = '''
+import re
+
+def remove_adjacent_duplicates(s: str) -> str:
+    previous = None
+    while s != previous:
+        previous = s
+        s = re.sub(r"(.)\1", "", s)
+    return s
+'''
+pythonic = "<p><code>(.)\\1</code> matches any character followed by itself, using a back-reference, and <code>re.sub</code> deletes all such pairs in one pass. Comparing <code>s != previous</code> stops when nothing changed.</p>"
 
 [[approaches]]
 name = "Stack"
-description = "<p>One pass; the top of the stack is always the last surviving letter.</p>"
+description = "<p>Use a stack of the letters that survive. A new letter equal to the top cancels it (pop); otherwise it is pushed. Because a cancellation exposes the previous letter at once, one pass is enough.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>stack and stack[-1] == ch</code> guards the peek with the list's truthiness, and a plain list is the idiomatic stack. The survivors are joined once at the end with <code>\"\".join(stack)</code>.</p>"
 
 [[test_cases]]
 input = "'abbaca'"

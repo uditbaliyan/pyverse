@@ -58,16 +58,25 @@ text = "<p>Look at result[mid]: a 0 swaps to the front, a 1 stays, a 2 swaps to 
 
 [[approaches]]
 name = "Count and rebuild"
-description = "<p>Count each value, then write out the zeros, ones and twos.</p>"
+description = "<p>Count the zeros, ones and twos, then write out that many of each in order. Two simple passes and a three-entry table, so O(n) time and O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+from collections import Counter
+
+def sort_zeros_ones_twos(values: list[int]) -> list[int]:
+    counts = Counter(values)
+    return [0] * counts[0] + [1] * counts[1] + [2] * counts[2]
+'''
+pythonic = "<p>A <code>Counter</code> returns 0 for a missing value, so <code>counts[2]</code> is safe even when there are no twos, and list repetition <code>[0] * counts[0]</code> writes the run.</p>"
 
 [[approaches]]
 name = "Dutch national flag"
-description = "<p>Three pointers partition the list in a single pass.</p>"
+description = "<p>Dutch national flag: three pointers partition the list in one pass. <code>low</code> marks the end of the zeros, <code>high</code> the start of the twos, and <code>mid</code> scans. A 0 is swapped to <code>low</code>, a 2 is swapped to <code>high</code>, and a 1 is left where it is.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>result = values[:]</code> copies the input, and every move is a tuple-assignment swap such as <code>result[low], result[mid] = result[mid], result[low]</code>. The <code>elif</code> chain handles the three values, and the loop ends when <code>mid</code> passes <code>high</code>.</p>"
 
 [[trace_notes]]
 line = 14

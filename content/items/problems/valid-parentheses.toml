@@ -50,16 +50,26 @@ text = "<p>On a closer, fail if the stack is empty or the popped opener is the w
 
 [[approaches]]
 name = "Remove matched pairs repeatedly"
-description = "<p>Keep deleting <code>()</code>, <code>[]</code> and <code>{}</code> until nothing changes.</p>"
+description = "<p>Repeatedly delete the adjacent pairs <code>()</code>, <code>[]</code> and <code>{}</code>, until nothing changes. If the string is empty at the end, every bracket was matched in the right order. Each pass is O(n) and nesting makes many passes necessary.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(n)"
+code = '''
+def is_valid(s: str) -> bool:
+    previous = None
+    while s != previous:
+        previous = s
+        s = s.replace("()", "").replace("[]", "").replace("{}", "")
+    return not s
+'''
+pythonic = "<p><code>s.replace(\"()\", \"\")</code> deletes a substring, and chaining three calls removes all three pair kinds. <code>return not s</code> is the empty-string test, and it returns the bool directly.</p>"
 
 [[approaches]]
 name = "Stack of openers"
-description = "<p>Push each opener; a closer must match whatever is on top.</p>"
+description = "<p>Push every opening bracket on a stack. A closing bracket must match the bracket on top of the stack, which is then popped. If a closer finds an empty stack or the wrong opener the string is invalid, and at the end the stack must be empty.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>A dictionary from each closer to its opener replaces a chain of <code>if</code> tests, and <code>char in pairs</code> distinguishes closers from openers. <code>not stack or stack.pop() != pairs[char]</code> uses short-circuit evaluation so <code>pop</code> is never called on an empty list, and <code>return not stack</code> returns the final emptiness test.</p>"
 
 [[trace_notes]]
 line = 6

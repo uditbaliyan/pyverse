@@ -53,16 +53,29 @@ text = "<p>If k is odd it equals its parent; if k is even it is the opposite of 
 
 [[approaches]]
 name = "Build every row"
-description = "<p>Expand strings up to row n.</p>"
+description = "<p>Expand the rows literally: replace each <code>0</code> with <code>01</code> and each <code>1</code> with <code>10</code>, n − 1 times, then read the k-th symbol. Correct, but row n has 2ⁿ⁻¹ symbols.</p>"
 time_complexity = "O(2ⁿ)"
 space_complexity = "O(2ⁿ)"
+code = '''
+def kth_grammar(n: int, k: int) -> int:
+    row = "0"
+    for _ in range(n - 1):
+        row = "".join("01" if ch == "0" else "10" for ch in row)
+    return int(row[k - 1])
+'''
+pythonic = "<p>A conditional expression inside <code>\"\".join(...)</code> rewrites each symbol, and <code>_</code> marks the loop variable as unused. <code>int(row[k - 1])</code> converts the final character to a number.</p>"
 
 [[approaches]]
 name = "Trace the parent chain"
-description = "<p>Recurse upward, flipping the bit when k is even.</p>"
+description = "<p>Symbol <code>k</code> in row <code>n</code> comes from symbol <code>(k + 1) // 2</code> in row <code>n - 1</code>. It equals its parent when <code>k</code> is odd (the first child) and the opposite when <code>k</code> is even. Follow the chain up to row 1, which is 0.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def kth_grammar(n: int, k: int) -> int:
+    return (k - 1).bit_count() % 2
+'''
+pythonic = "<p>Unrolling the parent chain shows each flip corresponds to a 1 bit of <code>k - 1</code>, so the answer is the parity of its set bits. <code>int.bit_count()</code> (Python 3.10+) counts them. This is a neat shortcut, but the recursive reference is the one that explains why.</p>"
 
 [[test_cases]]
 input = "1, 1"

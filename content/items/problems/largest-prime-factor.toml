@@ -47,16 +47,29 @@ text = "<p>The leftover n after the loop (if above 1) is prime, so return <code>
 
 [[approaches]]
 name = "Test every number up to n"
-description = "<p>Check each candidate for being a prime divisor.</p>"
+description = "<p>Look at every number from 2 to <code>n</code>, keep those that divide <code>n</code> and are prime, and take the largest. Each primality test is itself a loop, which makes this very slow for large <code>n</code>.</p>"
 time_complexity = "O(n sqrt n)"
 space_complexity = "O(1)"
+code = '''
+def largest_prime_factor(n: int) -> int:
+    return max(
+        (
+            d
+            for d in range(2, n + 1)
+            if n % d == 0 and all(d % p for p in range(2, int(d**0.5) + 1))
+        ),
+        default=1,
+    )
+'''
+pythonic = "<p><code>max(..., default=1)</code> returns a fallback for an empty sequence instead of raising an error, and <code>all(d % p for p in ...)</code> reads as \"no smaller <code>p</code> divides <code>d</code>\" because a non-zero remainder is truthy.</p>"
 
 [[approaches]]
 name = "Trial division with shrinking n"
-description = "<p>Divide factors out as found and stop at sqrt of the remaining n.</p>"
+description = "<p>Divide out each factor as soon as you find it, so <code>n</code> shrinks and the loop only has to reach √(remaining n). Whatever is left above 1 at the end is itself a prime factor and the largest one, so the answer is the larger of that and the last factor found.</p>"
 time_complexity = "O(sqrt n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>n //= factor</code> shrinks <code>n</code> in place. Taking <code>max(largest, n)</code> at the end handles the leftover prime in one expression, with no special-case <code>if</code>.</p>"
 
 [[trace_notes]]
 line = 10

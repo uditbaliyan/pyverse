@@ -49,16 +49,24 @@ text = "<p><code>text.translate(str.maketrans(\"\", \"\", string.punctuation))</
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop over the characters and keep those not in string.punctuation.</p>"
+description = "<p>Keep every character that is not in the punctuation set and join the survivors. It reads clearly, though it tests each character against a string.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+import string
+
+def remove_punctuation(text: str) -> str:
+    return "".join(ch for ch in text if ch not in string.punctuation)
+'''
+pythonic = "<p><code>string.punctuation</code> is the ready-made set of ASCII punctuation, and a generator inside <code>\"\".join(...)</code> filters without building a list.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>str.translate</code> applies a character table in one pass in C. <code>str.maketrans(\"\", \"\", chars)</code> builds a table whose third argument lists the characters to delete.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>str.maketrans(\"\", \"\", string.punctuation)</code> makes the deletion table, and <code>text.translate(...)</code> applies it. It is the fastest way to strip a character set from a long string.</p>"
 
 [[test_cases]]
 input = "'Hello, World!'"

@@ -45,16 +45,31 @@ text = "<p>Keep <code>result</code> as the gcd so far; for each x replace it wit
 
 [[approaches]]
 name = "Try every divisor"
-description = "<p>Count down from min(nums) until one divides everything.</p>"
+description = "<p>Try every candidate divisor from the smallest number downwards and return the first one that divides every element. It is correct, but it may test up to <code>min(nums)</code> candidates against the whole list.</p>"
 time_complexity = "O(n * min(nums))"
 space_complexity = "O(1)"
+code = '''
+def gcd_of_list(nums: list[int]) -> int:
+    for d in range(min(nums), 0, -1):
+        if all(x % d == 0 for x in nums):
+            return d
+    return 0
+'''
+pythonic = "<p><code>all(x % d == 0 for x in nums)</code> states \"d divides every element\" directly and stops at the first failure.</p>"
 
 [[approaches]]
 name = "Euclid, folded"
-description = "<p>gcd(a, b, c) = gcd(gcd(a, b), c); Euclid is logarithmic per step.</p>"
+description = "<p>gcd is associative: <code>gcd(a, b, c) = gcd(gcd(a, b), c)</code>. Fold the list through Euclid's algorithm, which replaces <code>(a, b)</code> by <code>(b, a % b)</code> until <code>b</code> is 0 and takes only O(log m) steps per pair.</p>"
 time_complexity = "O(n log m)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from math import gcd
+
+def gcd_of_list(nums: list[int]) -> int:
+    return gcd(*nums)
+'''
+pythonic = "<p>Euclid's loop is worth knowing, and the reference writes it with the tuple swap <code>a, b = b, a % b</code>. In real code <code>math.gcd</code> takes any number of arguments, so <code>gcd(*nums)</code> unpacks the list straight into it.</p>"
 
 [[trace_notes]]
 line = 6

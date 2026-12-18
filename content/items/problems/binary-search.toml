@@ -52,16 +52,32 @@ text = "<p>If <code>nums[mid] &lt; target</code> set <code>low = mid + 1</code>,
 
 [[approaches]]
 name = "Linear scan"
-description = "<code>nums.index(target)</code> or a loop. Ignores the sorting."
+description = "<p>Ask the list where the target is, scanning from the front. It is correct on any list, sorted or not, but it ignores the ordering and may look at every element, so it is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def search(nums: list[int], target: int) -> int:
+    try:
+        return nums.index(target)
+    except ValueError:
+        return -1
+'''
+pythonic = "<p><code>nums.index</code> does the scan in C and raises <code>ValueError</code> when the value is missing. Catching that is the EAFP style (ask forgiveness, not permission) and avoids testing membership first, which would scan the list twice.</p>"
 
 [[approaches]]
 name = "Binary search"
-description = "<p>Halve the search range on every step.</p>"
+description = "<p>The list is sorted, so comparing the middle element with the target shows which half cannot contain it. Discard that half and repeat, halving the range each time until you find the target or the range is empty: about log₂ n steps.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from bisect import bisect_left
+
+def search(nums: list[int], target: int) -> int:
+    index = bisect_left(nums, target)
+    return index if index < len(nums) and nums[index] == target else -1
+'''
+pythonic = "<p>In real code you would not hand-roll this: <code>bisect_left</code> finds the insertion point in a sorted list, and one bounds-and-equality check turns that into a search. The loop is still worth knowing, because the same shape solves many other problems; <code>low, high = 0, len(nums) - 1</code> sets both bounds in one tuple assignment.</p>"
 
 [[trace_notes]]
 line = 4

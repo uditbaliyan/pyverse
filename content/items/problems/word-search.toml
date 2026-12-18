@@ -61,16 +61,59 @@ text = "<p>A cell is off limits only while it is on the current path, so un-mark
 
 [[approaches]]
 name = "Copy the path at every step"
-description = "<p>Pass an immutable set of visited cells down each call.</p>"
+description = "<p>Do the depth-first search without marking and unmarking: pass each call its own immutable set of visited cells, so every branch gets a fresh copy with the current cell added. There is nothing to undo, but copying the set at every step costs O(L²) memory.</p>"
 time_complexity = "O(R * C * 4^L)"
 space_complexity = "O(L^2)"
+code = '''
+def word_search(board: list[list[str]], word: str) -> bool:
+    rows, cols = len(board), len(board[0])
+
+    def walk(r: int, c: int, i: int, visited: frozenset) -> bool:
+        if i == len(word):
+            return True
+        if not (0 <= r < rows and 0 <= c < cols):
+            return False
+        if (r, c) in visited or board[r][c] != word[i]:
+            return False
+        visited = visited | {(r, c)}
+        return any(
+            walk(r + dr, c + dc, i + 1, visited)
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))
+        )
+
+    return any(walk(r, c, 0, frozenset()) for r in range(rows) for c in range(cols))
+'''
+pythonic = "<p><code>visited | {(r, c)}</code> builds a new set, so sharing it between branches is safe. <code>any(...)</code> over the four direction tuples tries each neighbour and stops at the first success, and the chained comparison <code>0 &lt;= r &lt; rows</code> is the idiomatic bounds check.</p>"
 
 [[approaches]]
 name = "DFS with mark and unmark"
-description = "<p>Share one visited set; add on entry, remove on exit.</p>"
+description = "<p>Share one <code>visited</code> set. On entering a cell add it, try the four neighbours, and remove it on the way out, so that other paths may use the cell again. Starting from every cell, the search returns as soon as the word is found.</p>"
 time_complexity = "O(R * C * 3^L)"
 space_complexity = "O(L)"
 is_optimal = true
+pythonic_code = '''
+def word_search(board: list[list[str]], word: str) -> bool:
+    rows, cols = len(board), len(board[0])
+    visited = set()
+
+    def walk(r: int, c: int, i: int) -> bool:
+        if i == len(word):
+            return True
+        if not (0 <= r < rows and 0 <= c < cols):
+            return False
+        if (r, c) in visited or board[r][c] != word[i]:
+            return False
+        visited.add((r, c))
+        found = any(
+            walk(r + dr, c + dc, i + 1)
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))
+        )
+        visited.remove((r, c))
+        return found
+
+    return any(walk(r, c, 0) for r in range(rows) for c in range(cols))
+'''
+pythonic = "<p>The reference writes the four recursive calls as a chain of <code>or</code>, and starts the search with two nested <code>for</code> loops. <code>any(...)</code> over a tuple of direction offsets and <code>any(... for r in range(rows) for c in range(cols))</code> say the same thing without repeating the call, and <code>0 &lt;= r &lt; rows</code> replaces four separate comparisons.</p>"
 
 [[trace_notes]]
 line = 13

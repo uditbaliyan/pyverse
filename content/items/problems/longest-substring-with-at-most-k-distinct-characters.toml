@@ -50,16 +50,30 @@ text = "<p>When the dictionary has more than k keys, advance the left edge, decr
 
 [[approaches]]
 name = "Check every substring"
-description = "<p>Count distinct characters in every substring.</p>"
+description = "<p>Look at every substring, count its distinct characters with a set, and keep the longest one with at most <code>k</code>. There are about n²/2 substrings and each set costs O(n), so O(n³) in the worst case.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(k)"
+code = '''
+def longest_k_distinct(s: str, k: int) -> int:
+    return max(
+        (
+            j - i
+            for i in range(len(s))
+            for j in range(i + 1, len(s) + 1)
+            if len(set(s[i:j])) <= k
+        ),
+        default=0,
+    )
+'''
+pythonic = "<p><code>len(set(s[i:j]))</code> is the number of distinct characters in a slice, and <code>max(..., default=0)</code> handles a string with no valid substring. The generator expression avoids building a list of lengths.</p>"
 
 [[approaches]]
 name = "Window with a count map"
-description = "<p>Both edges only move forward.</p>"
+description = "<p>Slide a window <code>[left, right]</code> that contains at most <code>k</code> kinds of characters. Add the character at <code>right</code>; while the window has more than <code>k</code> kinds, drop characters from the left, deleting a kind from the count map when it reaches zero. Both edges only move forward.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic = "<p><code>len(counts)</code> is the number of distinct kinds because the code deletes a key with <code>del counts[...]</code> when its count reaches 0. <code>enumerate(s)</code> supplies the right edge and the character, and <code>max(best, right - left + 1)</code> records the best window.</p>"
 
 [[trace_notes]]
 line = 10

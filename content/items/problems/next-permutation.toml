@@ -55,16 +55,26 @@ text = "<p>The suffix is still non-increasing after the swap; reversing it gives
 
 [[approaches]]
 name = "Generate all permutations"
-description = "<p>Sort every permutation and find the next one.</p>"
+description = "<p>List every distinct ordering of the values in sorted order, find the current one, and take the one after it, wrapping back to the first after the last. It is obviously right and only practical for very short lists.</p>"
 time_complexity = "O(n! * n)"
 space_complexity = "O(n!)"
+code = '''
+from itertools import permutations
+
+def next_permutation(nums: list[int]) -> list[int]:
+    ordered = sorted(set(permutations(nums)))
+    position = ordered.index(tuple(nums))
+    return list(ordered[(position + 1) % len(ordered)])
+'''
+pythonic = "<p><code>set(permutations(nums))</code> removes the duplicate orderings that repeated values cause, <code>sorted</code> orders tuples element by element, and <code>% len(ordered)</code> wraps from the last permutation back to the first.</p>"
 
 [[approaches]]
 name = "Pivot, swap, reverse"
-description = "<p>Standard next-permutation algorithm.</p>"
+description = "<p>Find the last position <code>i</code> where <code>arr[i] &lt; arr[i + 1]</code>; everything after it is in descending order. Swap <code>arr[i]</code> with the smallest value to its right that is larger, then reverse the tail so it becomes the smallest arrangement. If no such <code>i</code> exists the whole list is reversed.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) beyond the copy"
 is_optimal = true
+pythonic = "<p><code>arr[i + 1:] = reversed(arr[i + 1:])</code> reverses a section by assigning from an iterator, and the swap <code>arr[i], arr[j] = arr[j], arr[i]</code> is a single tuple assignment. When <code>i</code> is -1 the slice starts at 0, which handles the wrap-around case without an extra branch.</p>"
 
 [[trace_notes]]
 line = 12

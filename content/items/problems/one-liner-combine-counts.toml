@@ -50,16 +50,26 @@ text = "<p>Wrap the result in <code>dict(...)</code> so it compares as a plain d
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop over both dicts and add into a result dict.</p>"
+description = "<p>Add the counts key by key into a new dictionary, using 0 for keys missing on one side, then drop any key whose total is not positive.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def combine_counts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    totals: dict[str, int] = {}
+    for counts in (d1, d2):
+        for key, value in counts.items():
+            totals[key] = totals.get(key, 0) + value
+    return {key: total for key, total in totals.items() if total > 0}
+'''
+pythonic = "<p><code>totals.get(key, 0) + value</code> supplies 0 for a key not yet seen, and the final dictionary comprehension filters out the non-positive totals.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>Counter</code> is a dictionary of counts whose <code>+</code> adds counts key by key and keeps only positive totals, which is exactly the rule in the problem. Convert the result back to a plain dict.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Counter arithmetic does the merging and the dropping of non-positive counts, so no loop or filter is needed. <code>dict(...)</code> converts the <code>Counter</code> to the plain dictionary the signature promises.</p>"
 
 [[test_cases]]
 input = "{'a': 1, 'b': 2}, {'b': 3, 'c': 1}"

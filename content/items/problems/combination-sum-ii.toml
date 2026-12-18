@@ -60,16 +60,31 @@ text = "<p>Within one loop, a value that equals the one just before it would onl
 
 [[approaches]]
 name = "Generate all subsets, deduplicate"
-description = "<p>Enumerate every subset, keep those that sum to target, and put them in a set.</p>"
+description = "<p>Generate every subset of the sorted list, keep those whose sum is the target, and collect them in a set so repeated values do not produce duplicate combinations. Correct, but it enumerates all 2ⁿ subsets and hashes each one.</p>"
 time_complexity = "O(2^n * n)"
 space_complexity = "O(2^n)"
+code = '''
+from itertools import combinations
+
+def combination_sum_ii(candidates: list[int], target: int) -> list[list[int]]:
+    nums = sorted(candidates)
+    found = {
+        combo
+        for size in range(1, len(nums) + 1)
+        for combo in combinations(nums, size)
+        if sum(combo) == target
+    }
+    return [list(combo) for combo in found]
+'''
+pythonic = "<p>A set comprehension with <code>combinations</code> removes duplicates for free because tuples are hashable, and <code>list(combo)</code> converts each tuple back to the list the signature expects.</p>"
 
 [[approaches]]
 name = "Sort and skip siblings"
-description = "<p>Skip a repeated value among siblings, so each distinct combination is generated once.</p>"
+description = "<p>Sort first so equal values sit together. While extending a combination, skip a value that equals the previous one *at the same depth*; choosing it again would only recreate a combination already generated. Because the list is sorted, stop a branch once a value exceeds what is left.</p>"
 time_complexity = "O(2^n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>path[:]</code> stores a snapshot copy when a combination is complete, since <code>path</code> keeps changing. <code>path.append(...)</code> before the recursive call and <code>path.pop()</code> after it is the standard undo pattern for backtracking.</p>"
 
 [[trace_notes]]
 line = 9

@@ -62,10 +62,18 @@ text = "<p>Recurse with the next index and the string built so far; when the ind
 
 [[approaches]]
 name = "Backtracking / recursion"
-description = "<p>Branch on each letter.</p>"
+description = "<p>Go through the string one position at a time. A digit is copied as it is; a letter branches into its lower-case and upper-case versions. Every leaf of the recursion is one finished string, so there are 2 to the number of letters of them.</p>"
 time_complexity = "O(2^L · n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from itertools import product
+
+def letter_case_permutation(s: str) -> list[str]:
+    choices = [sorted({ch.lower(), ch.upper()}) for ch in s]
+    return ["".join(combo) for combo in product(*choices)]
+'''
+pythonic = "<p>Each position becomes a list of its possible characters (one for a digit, two for a letter, since the set removes the duplicate). <code>product(*choices)</code> then yields every combination, and <code>\"\".join(combo)</code> turns each into a string, with no recursion.</p>"
 
 [[test_cases]]
 input = "'a1b2'"

@@ -47,16 +47,35 @@ text = "<p>At the first position where any string ends or has a different charac
 
 [[approaches]]
 name = "Vertical scan"
-description = "<p>Compare the same index across all strings and stop at the first mismatch.</p>"
+description = "<p>Compare the same index across all strings, character by character, and stop at the first mismatch or when a string runs out. The prefix is whatever matched before that, and only the needed characters are examined.</p>"
 time_complexity = "O(S)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def longest_common_prefix(strs: list[str]) -> str:
+    prefix = []
+    for chars in zip(*strs):
+        if len(set(chars)) != 1:
+            break
+        prefix.append(chars[0])
+    return "".join(prefix)
+'''
+pythonic = "<p><code>zip(*strs)</code> transposes the strings: each tuple holds the characters at one index across all words, and <code>zip</code> stops at the shortest word automatically. A column is part of the prefix when <code>set(chars)</code> has exactly one element, which replaces the nested index loop and the bounds check.</p>"
 
 [[approaches]]
 name = "Shrink a prefix"
-description = "<p>Start with the first string and trim it until every string starts with it.</p>"
+description = "<p>Start with the whole first string as the candidate prefix and, for each other string, trim the candidate one character at a time until that string starts with it. What survives all the strings is the answer.</p>"
 time_complexity = "O(S)"
 space_complexity = "O(1)"
+code = '''
+def longest_common_prefix(strs: list[str]) -> str:
+    prefix = strs[0]
+    for word in strs[1:]:
+        while not word.startswith(prefix):
+            prefix = prefix[:-1]
+    return prefix
+'''
+pythonic = "<p><code>str.startswith</code> replaces a slice-and-compare, and <code>prefix[:-1]</code> drops the last character. The loop always ends because the empty prefix is a prefix of every string.</p>"
 
 [[test_cases]]
 input = "['flower', 'flow', 'flight']"

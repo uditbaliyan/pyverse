@@ -55,16 +55,44 @@ text = "<p>Everything in between overlaps: take the smallest start and the large
 
 [[approaches]]
 name = "Append, sort, merge"
-description = "<p>Add the interval, sort, and use Merge Intervals.</p>"
+description = "<p>Add the new interval to the list, sort by start, and merge overlaps with the usual sweep: if an interval starts before the last merged one ends, extend that one. Simple, but it re-sorts a list that was already sorted.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def insert_interval(
+    intervals: list[list[int]], new_interval: list[int]
+) -> list[list[int]]:
+    merged: list[list[int]] = []
+    for start, end in sorted([*intervals, new_interval]):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+'''
+pythonic = "<p><code>[*intervals, new_interval]</code> builds the combined list in one expression, <code>for start, end in ...</code> unpacks each pair, and <code>merged and ...</code> guards the <code>merged[-1]</code> lookup using the list's truthiness.</p>"
 
 [[approaches]]
 name = "Single pass"
-description = "<p>Use the sorted order: copy, merge, copy.</p>"
+description = "<p>The input is already sorted, so it falls into three groups: intervals that end before the new one starts, intervals that overlap it, and intervals that start after it ends. Copy the first group, merge the second into the new interval, copy the third. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def insert_interval(
+    intervals: list[list[int]], new_interval: list[int]
+) -> list[list[int]]:
+    start, end = new_interval
+    before = [iv for iv in intervals if iv[1] < start]
+    overlap = [iv for iv in intervals if iv[1] >= start and iv[0] <= end]
+    after = [iv for iv in intervals if iv[0] > end]
+    merged = [
+        min([start, *(iv[0] for iv in overlap)]),
+        max([end, *(iv[1] for iv in overlap)]),
+    ]
+    return before + [merged] + after
+'''
+pythonic = "<p>The reference walks the list with a manual index <code>i</code> across two <code>while</code> loops. Three comprehensions name the three groups directly, and <code>min</code> and <code>max</code> over the overlap replace the update-in-a-loop. It reads three times, so it is O(n) but with a larger constant.</p>"
 
 [[test_cases]]
 input = "[[1, 3], [6, 9]], [2, 5]"

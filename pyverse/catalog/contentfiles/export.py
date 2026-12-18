@@ -77,7 +77,16 @@ def problem_to_schema(row, errors: list[str]) -> schema.Problem:
     appr = _blocks(
         row.editorial_approaches.raw_data,
         "approach",
-        {"name", "description", "time_complexity", "space_complexity", "is_optimal"},
+        {
+            "name",
+            "description",
+            "time_complexity",
+            "space_complexity",
+            "is_optimal",
+            "code",
+            "pythonic_code",
+            "pythonic",
+        },
         where,
         errors,
     )

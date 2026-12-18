@@ -51,16 +51,27 @@ text = "<code>current[col] = previous[col - 1] + previous[col]</code> for <code>
 
 [[approaches]]
 name = "Binomial coefficients"
-description = "<p>Entry (r, c) is <code>math.comb(r, c)</code>; no previous row needed.</p>"
+description = "<p>Entry (<code>r</code>, <code>c</code>) is <code>comb(r, c)</code>, so each row can be written straight from the binomial coefficients, with the leading spaces added to centre it.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+from math import comb
+
+def pascal_triangle(n: int) -> list[str]:
+    return [
+        " " * (n - 1 - r) + " ".join(str(comb(r, c)) for c in range(r + 1))
+        for r in range(n)
+    ]
+'''
+pythonic = "<p><code>math.comb</code> supplies each entry, <code>\" \".join(...)</code> puts single spaces between the numbers, and the leading <code>\" \" * (n - 1 - r)</code> centres the row.</p>"
 
 [[approaches]]
 name = "Row from previous row"
-description = "<p>Keep the last row and add neighbouring pairs.</p>"
+description = "<p>Keep the previous row. A new row is a 1, then the sums of each neighbouring pair of the previous row, then a 1. Format each row as text with its indent.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic = "<p><code>\" \".join(map(str, current))</code> converts the numbers to text and joins them with single spaces in one expression. <code>previous = current</code> carries the finished row into the next iteration.</p>"
 
 [[trace_notes]]
 line = 7

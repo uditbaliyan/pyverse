@@ -46,16 +46,29 @@ text = "<p>Copy <code>nums[read]</code> to <code>nums[write]</code> when it is n
 
 [[approaches]]
 name = "Repeated remove"
-description = "<p>Call <code>nums.remove(val)</code> while it exists.</p>"
+description = "<p>While the value is still in the list, remove its first occurrence. Each <code>in</code> test and each removal scans the list, so a list full of the value costs O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+def remove_element(nums: list[int], val: int) -> list[int]:
+    while val in nums:
+        nums.remove(val)
+    return nums[:]
+'''
+pythonic = "<p><code>val in nums</code> is a membership test and <code>nums.remove(val)</code> deletes the first match, so the loop reads like the problem statement. <code>nums[:]</code> returns a copy of what remains.</p>"
 
 [[approaches]]
 name = "Read and write pointers"
-description = "<p>Compact the kept elements to the front in one pass.</p>"
+description = "<p>Keep a <code>write</code> position. Scan with <code>read</code>; each element that is not <code>val</code> is copied to the <code>write</code> slot, and <code>write</code> advances. The first <code>write</code> slots are the answer, in the original order.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def remove_element(nums: list[int], val: int) -> list[int]:
+    nums[:] = [x for x in nums if x != val]
+    return nums
+'''
+pythonic = "<p>The reference loops <code>for read in range(len(nums))</code> and reads <code>nums[read]</code>, only to compact the list. Slice assignment <code>nums[:] = [...]</code> replaces the contents of the same list object in place, so a comprehension filter does the whole job.</p>"
 
 [[test_cases]]
 input = "[3, 2, 2, 3], 3"

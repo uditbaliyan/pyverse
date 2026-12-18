@@ -50,16 +50,32 @@ text = "<p>Convert them: <code>list(map(int, re.findall(r\"\\d+\", text)))</code
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop over characters, building numbers digit by digit.</p>"
+description = "<p>Scan the characters, collecting consecutive digits into a string. When a non-digit ends a run, convert what was collected to an <code>int</code> and store it; flush the last run after the loop.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def extract_numbers(text: str) -> list[int]:
+    numbers = []
+    digits = ""
+    for ch in text:
+        if ch.isdigit():
+            digits += ch
+        elif digits:
+            numbers.append(int(digits))
+            digits = ""
+    if digits:
+        numbers.append(int(digits))
+    return numbers
+'''
+pythonic = "<p><code>elif digits:</code> tests for a non-empty run by truthiness. The extra flush after the loop is the classic bug to forget, and it is exactly what a regular expression removes.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A number is a maximal run of digits, which is what the regular expression <code>\\d+</code> matches. <code>re.findall</code> returns all the runs as strings, in order, and <code>int</code> converts each.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>re.findall(r\"\\d+\", text)</code> finds every run of digits in one call; the <code>r</code> prefix makes it a raw string so the backslash reaches the regex engine. <code>map(int, ...)</code> converts lazily and <code>list(...)</code> materialises the result.</p>"
 
 [[test_cases]]
 input = "'a1b22c333'"

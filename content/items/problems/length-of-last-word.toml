@@ -53,16 +53,23 @@ text = "<p>The python shortcut is <code>len(s.split()[-1])</code>. The manual sc
 
 [[approaches]]
 name = "Split and take the last"
-description = "<p><code>s.split()[-1]</code></p>"
+description = "<p><code>str.split()</code> with no argument drops leading, trailing and repeated spaces, so the last item is the last word. Easy and correct, at the cost of building a list of every word.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def length_of_last_word(s: str) -> int:
+    words = s.split()
+    return len(words[-1]) if words else 0
+'''
+pythonic = "<p><code>words[-1]</code> reads the last item with a negative index, and <code>... if words else 0</code> uses the list's truthiness to handle a string with no words.</p>"
 
 [[approaches]]
 name = "Scan from the end"
-description = "<p>Skip trailing spaces, then count back to the previous space.</p>"
+description = "<p>Start at the end, skip trailing spaces, then count characters until the next space or the start of the string. Only the last word is touched, and no list is built.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>Both <code>while</code> loops put the bounds test <code>i &gt;= 0</code> first, so <code>s[i]</code> is never read out of range. The index moves backwards with <code>i -= 1</code>, and <code>length</code> counts the word without slicing the string.</p>"
 
 [[test_cases]]
 input = "'Hello World'"

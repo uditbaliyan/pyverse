@@ -52,16 +52,37 @@ text = "<p>Because every number is positive, a negative remaining can never reco
 
 [[approaches]]
 name = "Take or skip recursion"
-description = "<p>Try both options for every element, stopping when the target is reached.</p>"
+description = "<p>For each element either take it (subtract it from the remaining target) or skip it, and succeed as soon as the remaining target hits 0. A negative remainder means this branch overshot (all values are positive), so stop. Without memory it explores up to 2ⁿ branches.</p>"
 time_complexity = "O(2^n)"
 space_complexity = "O(n)"
+code = '''
+def has_subsequence_with_sum(nums: list[int], k: int) -> bool:
+    def search(i: int, remaining: int) -> bool:
+        if remaining == 0:
+            return True
+        if i == len(nums) or remaining < 0:
+            return False
+        if search(i + 1, remaining - nums[i]):
+            return True
+        return search(i + 1, remaining)
+    return search(0, k)
+'''
+pythonic = "<p>The nested <code>search</code> closes over <code>nums</code>, so only the changing state, the position and the remaining target, is passed down. Short-circuiting with <code>if search(...): return True</code> stops exploring the moment one branch succeeds.</p>"
 
 [[approaches]]
 name = "Dynamic programming over sums"
-description = "<p>Track which sums up to k are reachable after each element.</p>"
+description = "<p>Track the set of sums reachable by some non-empty subsequence so far. Each new number <code>x</code> makes <code>x</code> itself reachable and also every earlier reachable sum plus <code>x</code>. At the end, check whether <code>k</code> is in the set.</p>"
 time_complexity = "O(n * k)"
 space_complexity = "O(k)"
 is_optimal = true
+code = '''
+def has_subsequence_with_sum(nums: list[int], k: int) -> bool:
+    reachable = set()
+    for x in nums:
+        reachable |= {s + x for s in reachable} | {x}
+    return k in reachable
+'''
+pythonic = "<p>A set comprehension builds the new sums, <code>|</code> unions sets, and <code>|=</code> updates <code>reachable</code> in place. The comprehension is evaluated before the update, so it reads the old set. <code>k in reachable</code> is an O(1) membership test.</p>"
 
 [[trace_notes]]
 line = 3

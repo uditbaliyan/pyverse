@@ -50,16 +50,29 @@ text = "<p>Keep looping while either list still has elements, and take from a wh
 
 [[approaches]]
 name = "Set union"
-description = "<code>sorted(set(a) | set(b))</code>"
+description = "<p>Convert both lists to sets, union them and sort. It is the shortest correct code, but it ignores that both inputs are already sorted, and the exercise forbids sets.</p>"
 time_complexity = "O((n + m) log(n + m))"
 space_complexity = "O(n + m)"
+code = '''
+def union_sorted(a: list[int], b: list[int]) -> list[int]:
+    return sorted(set(a) | set(b))
+'''
+pythonic = "<p><code>set(a) | set(b)</code> is set union written as an operator, and <code>sorted(...)</code> returns the distinct values in ascending order.</p>"
 
 [[approaches]]
 name = "Two-pointer merge"
-description = "<p>Merge and skip values equal to the last appended one.</p>"
+description = "<p>Merge the two sorted lists with two pointers, always taking the smaller front value, and append a value only if it differs from the last one appended. Both lists are visited once, so O(n + m).</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(1) beyond the output"
 is_optimal = true
+pythonic_code = '''
+from heapq import merge
+from itertools import groupby
+
+def union_sorted(a: list[int], b: list[int]) -> list[int]:
+    return [key for key, _ in groupby(merge(a, b))]
+'''
+pythonic = "<p><code>heapq.merge(a, b)</code> lazily merges two sorted inputs into one sorted stream, and <code>groupby</code> groups equal neighbours, so listing its keys keeps one of each value. That replaces the two indexes and the <code>result[-1] != value</code> check of the reference.</p>"
 
 [[trace_notes]]
 line = 11

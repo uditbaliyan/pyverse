@@ -50,16 +50,38 @@ text = "<code>values = list(range(number, number + cols))</code>, and <code>valu
 
 [[approaches]]
 name = "Formula per cell"
-description = "<p>Compute each value from its row and column, mirroring the column on odd rows.</p>"
+description = "<p>Work out each cell directly from its row and column: the row's numbers start at <code>row * cols + 1</code>, and on odd rows the column is mirrored, so the offset runs <code>cols - 1 - c</code> instead of <code>c</code>. No state is carried between cells.</p>"
 time_complexity = "O(rows * cols)"
 space_complexity = "O(rows * cols)"
+code = '''
+def snake_matrix(rows: int, cols: int) -> list[str]:
+    return [
+        " ".join(
+            str(row * cols + (cols - 1 - c if row % 2 else c) + 1)
+            for c in range(cols)
+        )
+        for row in range(rows)
+    ]
+'''
+pythonic = "<p><code>cols - 1 - c if row % 2 else c</code> is a conditional expression that mirrors the column on odd rows, using the number's truthiness as the test. <code>\" \".join(...)</code> writes each row with single spaces.</p>"
 
 [[approaches]]
 name = "Run then reverse"
-description = "<p>Make a normal run for each row and reverse the odd ones.</p>"
+description = "<p>Every row is a normal run of consecutive numbers; the odd rows are just that run written backwards. Build the run, reverse it on odd rows and join it with spaces.</p>"
 time_complexity = "O(rows * cols)"
 space_complexity = "O(rows * cols)"
 is_optimal = true
+pythonic_code = '''
+def snake_matrix(rows: int, cols: int) -> list[str]:
+    lines = []
+    for row in range(rows):
+        values = range(row * cols + 1, (row + 1) * cols + 1)
+        if row % 2:
+            values = reversed(values)
+        lines.append(" ".join(map(str, values)))
+    return lines
+'''
+pythonic = "<p>A <code>range</code> is a lazy sequence, so the run is never stored as a list, and <code>reversed(values)</code> walks it backwards without a copy. <code>map(str, values)</code> converts lazily, which replaces the <code>list(...)</code> and in-place <code>values.reverse()</code> of the reference.</p>"
 
 [[trace_notes]]
 line = 8

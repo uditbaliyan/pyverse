@@ -56,16 +56,31 @@ text = "<p>No value can occur more than <code>len(nums)</code> times, so make a 
 
 [[approaches]]
 name = "Count, then sort"
-description = "<p>Sort the distinct values by count and take the first k.</p>"
+description = "<p>Count the values, sort the distinct values by their count in descending order, and take the first <code>k</code>. Sorting costs O(m log m) for m distinct values.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    counts = Counter(nums)
+    return sorted(counts, key=counts.get, reverse=True)[:k]
+'''
+pythonic = "<p>Iterating a <code>Counter</code> yields its keys, and <code>key=counts.get</code> ranks each by its count, so <code>sorted(counts, ...)</code> orders the values by frequency. <code>reverse=True</code> puts the most frequent first, and the slice <code>[:k]</code> takes the top <code>k</code>.</p>"
 
 [[approaches]]
 name = "Bucket by frequency"
-description = "<p>Put each value in <code>buckets[count]</code>, then walk from the highest count down until k values are collected.</p>"
+description = "<p>A value can occur at most <code>len(nums)</code> times, so use the count as an index: put each value in <code>buckets[count]</code>, then walk the buckets from the highest count down, collecting values until <code>k</code> are found. No sorting, so O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    return [value for value, _ in Counter(nums).most_common(k)]
+'''
+pythonic = "<p><code>Counter.most_common(k)</code> returns the <code>k</code> most frequent (value, count) pairs, most frequent first, which is the whole problem. The bucket method in the reference is the one to learn for interviews; in real code this is a single call, and <code>_</code> marks the unused count.</p>"
 
 [[trace_notes]]
 line = 5

@@ -57,16 +57,55 @@ text = "<p>Compare the two final stacks.</p>"
 
 [[approaches]]
 name = "Stack simulation"
-description = "<p>Build both final strings.</p>"
+description = "<p>Type each string into a stack: push every letter, and pop on <code>#</code> when there is something to pop. Compare the two final stacks. It is simple and obviously right, but it stores a full copy of each text.</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(n + m)"
+code = '''
+def backspace_compare(s: str, t: str) -> bool:
+    def typed(text: str) -> list[str]:
+        stack = []
+        for ch in text:
+            if ch != "#":
+                stack.append(ch)
+            elif stack:
+                stack.pop()
+        return stack
+
+    return typed(s) == typed(t)
+'''
+pythonic = "<p>A plain list is the idiomatic stack: <code>append</code> and <code>pop</code> both work on the end in O(1). <code>elif stack:</code> tests non-emptiness by truthiness, and <code>==</code> on two lists compares them element by element.</p>"
 
 [[approaches]]
 name = "Two pointers from the end"
-description = "<p>Skip over backspaced characters while comparing from the right.</p>"
+description = "<p>Walk both strings from the right. A helper skips characters erased by <code>#</code> (counting pending backspaces) and returns the index of the next character that survives; then compare those survivors. No new string is built, so the extra space is O(1).</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def backspace_compare(s: str, t: str) -> bool:
+    def next_valid(text: str, index: int) -> int:
+        skips = 0
+        while index >= 0:
+            if text[index] == "#":
+                skips += 1
+            elif skips:
+                skips -= 1
+            else:
+                break
+            index -= 1
+        return index
+
+    i, j = len(s) - 1, len(t) - 1
+    while True:
+        i, j = next_valid(s, i), next_valid(t, j)
+        if i < 0 or j < 0:
+            return i < 0 and j < 0
+        if s[i] != t[j]:
+            return False
+        i -= 1
+        j -= 1
+'''
+pythonic = "<p><code>i, j = next_valid(s, i), next_valid(t, j)</code> advances both pointers in one tuple assignment, and <code>return i &lt; 0 and j &lt; 0</code> returns a boolean expression directly instead of an <code>if</code>/<code>return True</code>/<code>return False</code> ladder.</p>"
 
 [[test_cases]]
 input = "'ab#c', 'ad#c'"

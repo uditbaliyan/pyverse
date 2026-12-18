@@ -68,8 +68,48 @@ Write all three tiers, in ascending order of revelation:
 ## Editorial
 
 Two approaches unless the problem genuinely has one: the obvious one first
-(`"is_optimal": false`), then the intended one (`"is_optimal": true`). Say what
-each costs. Exactly one approach is optimal.
+(`"is_optimal": false`), then the intended one (`"is_optimal": true`). Exactly
+one approach is optimal.
+
+Each approach description is two or three sentences of `<p>` HTML that answer,
+in this order: what the approach does, *why* it is correct or what makes it
+slow (name the repeated work, or the invariant that is kept), and the one edge
+case that decides it. Do not restate the complexity chips in prose. Do not
+spoil the obvious approach by calling it "naive".
+
+Every non-optimal approach carries `code`: the whole function, same name and
+signature as `solution_code`, runnable on its own. The optimal approach's `code`
+stays empty: the page shows `solution_code` there. Every approach's code is
+executed against the test cases.
+
+## Pythonic code
+
+The editorial teaches idiomatic Python as well as the algorithm. The learner
+is a few weeks in and will copy what they read.
+
+- Write the way a Python reviewer would: iterate the thing itself, use
+  `enumerate` and `zip` when you need positions or pairs, unpack instead of
+  indexing, swap with `a, b = b, a`, test emptiness by truthiness, and reach for
+  `Counter`, `defaultdict`, `deque`, `heapq`, `bisect` and `itertools` before
+  hand-rolling them.
+- Do not write `for i in range(len(xs))` just to read `xs[i]`, compare to
+  `None`/`True` with `==`, bind builtin names (`sum`, `list`, `max`), loop only
+  to append to a fresh list, or build a string with `+=` in a loop.
+- A clever one-liner is not more Pythonic than a clear loop. If the idiomatic
+  form is harder to follow, keep the plain code and say so in the notes.
+- `pythonic` is the notes field: one to three sentences naming the idioms *that
+  approach's code actually uses* and what each replaces or buys. Every name in a
+  `<code>` tag must appear in the code. No generic advice ("Python is great at
+  strings"); if nothing in the code is worth a note, leave the field empty.
+- `pythonic_code` is optional. Use it only when `code` is deliberately plain so
+  a beginner can follow the trace and a clearly better idiomatic version exists
+  (for example a loop that only appends, or `range(len(xs))` indexing). It is
+  the same approach, same signature, and it must pass the same tests.
+
+Bad note: "Uses Python features to be concise."
+
+Good note: "<code>enumerate</code> hands you the index and the value together,
+so there is no <code>nums[i]</code> lookup and no off-by-one to get wrong."
 
 ## Good and bad
 

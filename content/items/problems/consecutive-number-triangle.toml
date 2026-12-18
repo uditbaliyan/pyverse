@@ -50,16 +50,35 @@ text = "<p>Inner loop: <code>line += str(number)</code> then <code>number += 1</
 
 [[approaches]]
 name = "Shared counter"
-description = "<p>One counter outside both loops hands out the numbers.</p>"
+description = "<p>Keep one counter outside both loops. Row <code>size</code> takes the next <code>size</code> numbers from it and writes them side by side, so numbering carries on from row to row without restarting.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+from itertools import count
+
+def counting_triangle(n: int) -> list[str]:
+    numbers = count(1)
+    return [
+        "".join(str(next(numbers)) for _ in range(size))
+        for size in range(1, n + 1)
+    ]
+'''
+pythonic = "<p><code>itertools.count(1)</code> is the running counter as an object, and <code>next(numbers)</code> takes the next value, so there is no <code>number += 1</code> to forget. <code>\"\".join(...)</code> replaces building each row with <code>line += ...</code>.</p>"
 
 [[approaches]]
 name = "Triangular formula"
-description = "<p>Row k starts at <code>k * (k - 1) // 2 + 1</code>; use <code>range</code> per row.</p>"
+description = "<p>Row <code>k</code> starts right after the <code>k * (k - 1) // 2</code> numbers used by earlier rows, so each row can be written straight from a <code>range</code> without any counter.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def counting_triangle(n: int) -> list[str]:
+    return [
+        "".join(map(str, range(k * (k - 1) // 2 + 1, k * (k + 1) // 2 + 1)))
+        for k in range(1, n + 1)
+    ]
+'''
+pythonic = "<p><code>map(str, range(...))</code> converts the numbers to text lazily, and <code>\"\".join(...)</code> glues them without spaces, so the whole triangle is one comprehension.</p>"
 
 [[trace_notes]]
 line = 8

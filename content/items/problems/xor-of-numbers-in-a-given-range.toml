@@ -47,16 +47,39 @@ text = "<p>Write f(n) for n = 0 to 8 and look at the pattern every four numbers.
 
 [[approaches]]
 name = "XOR them all"
-description = "<p>Loop from left to right.</p>"
+description = "<p>XOR every integer from <code>left</code> to <code>right</code> in a loop. It is O(right − left), so a huge range takes a long time.</p>"
 time_complexity = "O(right - left)"
 space_complexity = "O(1)"
+code = '''
+def xor_in_range(left: int, right: int) -> int:
+    result = 0
+    for x in range(left, right + 1):
+        result ^= x
+    return result
+'''
+pythonic_code = '''
+from functools import reduce
+from operator import xor
+
+def xor_in_range(left: int, right: int) -> int:
+    return reduce(xor, range(left, right + 1), 0)
+'''
+pythonic = "<p><code>reduce(xor, range(...), 0)</code> folds XOR over the range, which is the reference's <code>result ^= x</code> loop as a single expression, and <code>0</code> is the starting value so an empty range gives 0.</p>"
 
 [[approaches]]
 name = "Prefix XOR formula"
-description = "<p>f(n) cycles with n % 4: n, 1, n + 1, 0; the answer is f(right) ^ f(left - 1).</p>"
+description = "<p>The XOR of 0..n follows a cycle of length 4: it is <code>n</code>, then 1, then <code>n + 1</code>, then 0, depending on <code>n % 4</code>. The XOR of a range is then the prefix XOR up to <code>right</code> XOR-ed with the prefix up to <code>left - 1</code>, because the shared part cancels. O(1).</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def xor_in_range(left: int, right: int) -> int:
+    def prefix(n: int) -> int:
+        return (n, 1, n + 1, 0)[n % 4]
+
+    return prefix(right) ^ prefix(left - 1)
+'''
+pythonic = "<p>Indexing a tuple with <code>n % 4</code> is a compact lookup table that replaces an if/elif ladder, and <code>(n, 1, n + 1, 0)</code> builds its entries from <code>n</code> itself. Python's <code>%</code> returns a non-negative result, so <code>prefix(-1)</code> correctly gives 0.</p>"
 
 [[trace_notes]]
 line = 4

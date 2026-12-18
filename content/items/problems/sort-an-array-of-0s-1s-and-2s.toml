@@ -52,16 +52,22 @@ text = "<p>After swapping a 2 to the right, do not advance mid: the value that a
 
 [[approaches]]
 name = "Counting sort"
-description = "<p>Count each value, then rewrite the list.</p>"
+description = "<p>Count each of the three values and rewrite the list in order. It needs three counts, so O(1) extra space, but two passes over the data.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def sort_colors(nums: list[int]) -> list[int]:
+    return [v for v in (0, 1, 2) for _ in range(nums.count(v))]
+'''
+pythonic = "<p><code>nums.count(v)</code> counts one value, and the nested comprehension emits <code>v</code> that many times for each of 0, 1 and 2 in order, with <code>_</code> for the unused repeat counter.</p>"
 
 [[approaches]]
 name = "Dutch national flag"
-description = "<p>One pass with low, mid and high pointers.</p>"
+description = "<p>The Dutch national flag method: <code>low</code> marks where zeros end, <code>high</code> where twos begin, and <code>mid</code> scans the unknown part. Swap a 0 to <code>low</code>, a 2 to <code>high</code>, and skip over 1s. One pass.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) beyond the copy"
 is_optimal = true
+pythonic = "<p><code>low = mid = 0</code> initialises both pointers with a chained assignment, and every move is a tuple swap like <code>arr[mid], arr[high] = arr[high], arr[mid]</code>. <code>arr = list(nums)</code> copies the input first.</p>"
 
 [[trace_notes]]
 line = 14

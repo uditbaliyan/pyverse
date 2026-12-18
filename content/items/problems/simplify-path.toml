@@ -59,10 +59,11 @@ text = "<p>Skip empty and \".\", pop on \"..\" if possible, otherwise push the n
 
 [[approaches]]
 name = "Split and stack"
-description = "<p>Process each component once.</p>"
+description = "<p>Split the path on <code>/</code> and treat the pieces as commands: <code>..</code> goes up one level (pop the stack if it is not empty), <code>.</code> and empty pieces from repeated slashes are ignored, and any other name is pushed. Join what is left with <code>/</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>elif part and part != \".\"</code> uses the empty string's falsiness to ignore the gaps between repeated slashes, and <code>if stack:</code> guards the <code>pop</code> so <code>..</code> at the root is harmless. <code>\"/\" + \"/\".join(stack)</code> rebuilds the path and gives <code>/</code> for an empty stack.</p>"
 
 [[test_cases]]
 input = "'/home/'"

@@ -63,16 +63,39 @@ text = "<p>Write one helper with a flag, call it twice, and remember the best in
 
 [[approaches]]
 name = "Find one, then expand"
-description = "<p>Binary search then walk outward. Degrades to O(n) with many duplicates.</p>"
+description = "<p>Find any occurrence of the target, then walk left and right from it while neighbours still equal the target. Fast when the target is unique, but a list full of the same value degrades to O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+from bisect import bisect_left
+
+def search_range(nums: list[int], target: int) -> list[int]:
+    i = bisect_left(nums, target)
+    if i == len(nums) or nums[i] != target:
+        return [-1, -1]
+    j = i
+    while j + 1 < len(nums) and nums[j + 1] == target:
+        j += 1
+    return [i, j]
+'''
+pythonic = "<p><code>bisect_left</code> is the standard-library binary search: it returns the first index where <code>target</code> could be inserted, which is the first occurrence when the value is present. The walk then extends to the last one.</p>"
 
 [[approaches]]
 name = "Two boundary searches"
-description = "<p>Binary search twice, biased left then right.</p>"
+description = "<p>Run the binary search twice. When <code>nums[mid] == target</code>, record <code>mid</code> and keep searching left (for the first occurrence) or right (for the last) instead of stopping. Both searches are O(log n) regardless of duplicates.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from bisect import bisect_left, bisect_right
+
+def search_range(nums: list[int], target: int) -> list[int]:
+    first = bisect_left(nums, target)
+    if first == len(nums) or nums[first] != target:
+        return [-1, -1]
+    return [first, bisect_right(nums, target) - 1]
+'''
+pythonic = "<p>The reference writes the loop once and flips direction with a boolean parameter, <code>find_first</code>. <code>bisect_left</code> and <code>bisect_right</code> are exactly those two boundary searches from the standard library: the first position of the target and one past the last.</p>"
 
 [[test_cases]]
 input = "[5, 7, 7, 8, 8, 10], 8"

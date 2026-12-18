@@ -46,16 +46,28 @@ text = "<p>Pop those days off the stack; the span is the distance from today to 
 
 [[approaches]]
 name = "Walk back each day"
-description = "<p>Step left until a greater price is found.</p>"
+description = "<p>For each day, step back one day at a time while the earlier prices are less than or equal to today's, counting the days. A long rising run is rescanned from every day, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def stock_span(prices: list[int]) -> list[int]:
+    spans = []
+    for i, price in enumerate(prices):
+        span = 1
+        while i - span >= 0 and prices[i - span] <= price:
+            span += 1
+        spans.append(span)
+    return spans
+'''
+pythonic = "<p><code>enumerate(prices)</code> gives each day with its price, and the condition <code>i - span &gt;= 0 and ...</code> checks the bounds first.</p>"
 
 [[approaches]]
 name = "Monotonic stack"
-description = "<p>Maintain days with strictly decreasing prices.</p>"
+description = "<p>Keep a stack of days with strictly decreasing prices. A new price pops every day whose price is less than or equal to it, since those days are inside today's span; the span then reaches back to the day now on top of the stack, or to the start if the stack is empty.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>while stack and prices[stack[-1]] &lt;= price</code> guards the peek by the stack's truthiness. <code>i - stack[-1] if stack else i + 1</code> is a conditional expression for the span, so the empty-stack case needs no separate branch.</p>"
 
 [[trace_notes]]
 line = 7

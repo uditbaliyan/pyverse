@@ -57,16 +57,24 @@ text = "<p>If the value is already in the set, record it; otherwise add it.</p>"
 
 [[approaches]]
 name = "Count everything"
-description = "<p>Count each value and keep those with count 2.</p>"
+description = "<p>Count how often each value occurs and keep the values whose count is exactly 2. One pass to count, one to read the counts.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+from collections import Counter
+
+def find_duplicates(nums: list[int]) -> list[int]:
+    return [value for value, count in Counter(nums).items() if count == 2]
+'''
+pythonic = "<p><code>Counter(nums).items()</code> yields (value, count) pairs, which the comprehension unpacks directly in its header.</p>"
 
 [[approaches]]
 name = "Single pass with a set"
-description = "<p>The second sighting of a value marks it as a duplicate.</p>"
+description = "<p>Walk the list with a set of values seen so far. A value found in the set has been seen once already, so this is its second sighting: record it. Otherwise add it to the set. A single pass.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>value in seen</code> is an average O(1) membership test on a set, and the <code>else</code> branch adds the value. <code>seen: set[int] = set()</code> annotates the empty set so the type is clear.</p>"
 
 [[test_cases]]
 input = "[4, 3, 2, 7, 8, 2, 3, 1]"

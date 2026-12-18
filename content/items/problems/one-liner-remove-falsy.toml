@@ -43,16 +43,22 @@ text = "<p>Passing <code>None</code> as the function means \"use the item itself
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>A comprehension with if x.</p>"
+description = "<p>A comprehension with <code>if x</code> keeps exactly the truthy items, because the condition uses each item's truth value.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def remove_falsy(items: list) -> list:
+    return [x for x in items if x]
+'''
+pythonic = "<p><code>if x</code> is the whole test: zero, the empty string, None, False and empty containers are all falsy, so nothing needs to be listed.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>filter</code> with <code>None</code> as the function keeps the items that are truthy, with no predicate to write. <code>list(...)</code> collects the lazy result.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>filter(None, items)</code> is a documented shortcut meaning \"keep truthy items\", and the call is lazy, so <code>list(...)</code> materialises it. A comprehension with a bare condition is equally idiomatic.</p>"
 
 [[test_cases]]
 input = "[0, 1, '', 'a', None, [], [1], False, True]"

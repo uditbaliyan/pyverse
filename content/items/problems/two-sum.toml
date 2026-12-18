@@ -51,16 +51,27 @@ text = "<p>Before storing the current value, look up its complement and return e
 
 [[approaches]]
 name = "Brute force"
-description = "<p>Try every pair and return the first that sums to the target.</p>"
+description = "<p>Try every pair of positions and return the first whose values add up to the target. Two nested scans make it O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def two_sum(nums: list[int], target: int) -> list[int]:
+    return next(
+        ([i, j] for (i, a), (j, b) in combinations(enumerate(nums), 2) if a + b == target),
+        [],
+    )
+'''
+pythonic = "<p><code>combinations(enumerate(nums), 2)</code> yields every pair of (index, value) tuples with the earlier one first, and unpacking them in the generator header names <code>i</code>, <code>a</code>, <code>j</code> and <code>b</code>. <code>next(..., [])</code> returns the first matching pair or an empty list.</p>"
 
 [[approaches]]
 name = "Hash map, one pass"
-description = "<p>Trade memory for speed: store each value's index as you go, and check for the complement before storing.</p>"
+description = "<p>Remember the index of every value seen so far. For each new value, its complement <code>target - value</code> is either already stored, which finishes the search, or not. Store the value after the check, so an element is never paired with itself. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>enumerate(nums)</code> yields the index and value together, so there is no indexing into the list. <code>needed in seen</code> is an average O(1) dictionary lookup, and <code>seen: dict[int, int] = {}</code> annotates the empty dictionary so its types are clear.</p>"
 
 [[trace_notes]]
 line = 2

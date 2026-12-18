@@ -48,16 +48,43 @@ text = "<p>Append a bar of height 0 at the end so every bar gets popped, and mea
 
 [[approaches]]
 name = "Expand from each bar"
-description = "<p>Walk left and right from every bar until a shorter one appears.</p>"
+description = "<p>For each bar, extend left and right as long as neighbours are at least as tall; that bar's height times the width reached is the biggest rectangle using it as the shortest bar. Wide plateaus are rescanned, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def largest_rectangle(heights: list[int]) -> int:
+    best = 0
+    for i, h in enumerate(heights):
+        left = i
+        while left > 0 and heights[left - 1] >= h:
+            left -= 1
+        right = i
+        while right + 1 < len(heights) and heights[right + 1] >= h:
+            right += 1
+        best = max(best, h * (right - left + 1))
+    return best
+'''
+pythonic = "<p><code>enumerate(heights)</code> gives each bar's position and height together, and <code>max(best, ...)</code> keeps the running best. Short-circuit <code>and</code> makes the bounds check run before each <code>heights[...]</code> read.</p>"
 
 [[approaches]]
 name = "Monotonic stack"
-description = "<p>Each bar is pushed and popped once, and its rectangle is computed on the pop.</p>"
+description = "<p>Keep a stack of bar indexes with increasing heights. A shorter bar ends the rectangles of every taller bar on the stack: pop each, using the new top as its left edge and the current index as its right. A final bar of height 0 flushes everything.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def largest_rectangle(heights: list[int]) -> int:
+    stack = []
+    best = 0
+    for i, current in enumerate([*heights, 0]):
+        while stack and heights[stack[-1]] >= current:
+            height = heights[stack.pop()]
+            left = stack[-1] if stack else -1
+            best = max(best, height * (i - left - 1))
+        stack.append(i)
+    return best
+'''
+pythonic = "<p>The reference loops to <code>len(heights) + 1</code> and patches the last step with <code>heights[i] if i &lt; len(heights) else 0</code>. <code>enumerate([*heights, 0])</code> appends that zero sentinel to a copy, so every iteration is uniform.</p>"
 
 [[trace_notes]]
 line = 9

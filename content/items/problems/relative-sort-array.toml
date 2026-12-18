@@ -50,16 +50,35 @@ text = "<p>Whatever is left in the counts gets written in ascending order at the
 
 [[approaches]]
 name = "Sort with a key"
-description = "<p>Key = position in arr2, with leftovers ranked after by value.</p>"
+description = "<p>Give every value a sort key: its position in <code>arr2</code> if it is there, otherwise a position after all of them, with the value itself as a tie-break so the leftovers come out ascending. One sort does everything.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def relative_sort_array(arr1: list[int], arr2: list[int]) -> list[int]:
+    rank = {value: i for i, value in enumerate(arr2)}
+    return sorted(arr1, key=lambda v: (rank.get(v, len(arr2)), v))
+'''
+pythonic = "<p><code>{value: i for i, value in enumerate(arr2)}</code> builds the position table in one comprehension, and the key is a tuple, so values with the same rank are ordered by the second element.</p>"
 
 [[approaches]]
 name = "Counting"
-description = "<p>Count, emit in order, then sort the few leftovers.</p>"
+description = "<p>Count every value. Emit each value of <code>arr2</code> as many times as it was counted, removing it from the counts, then sort what is left (the values not in <code>arr2</code>) and emit those. Only the leftover values are ever sorted.</p>"
 time_complexity = "O(n + m + k log k)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import Counter
+
+def relative_sort_array(arr1: list[int], arr2: list[int]) -> list[int]:
+    counts = Counter(arr1)
+    result = []
+    for value in arr2:
+        result.extend([value] * counts.pop(value))
+    for value in sorted(counts):
+        result.extend([value] * counts[value])
+    return result
+'''
+pythonic = "<p><code>Counter(arr1)</code> replaces the loop of <code>counts.get(value, 0) + 1</code>, and <code>[value] * counts.pop(value)</code> repeats a value by its count while removing it. <code>sorted(counts)</code> iterates the remaining keys in ascending order.</p>"
 
 [[test_cases]]
 input = "[2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]"

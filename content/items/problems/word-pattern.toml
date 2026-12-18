@@ -58,10 +58,19 @@ text = "<p>Return <code>False</code> as soon as either map disagrees with the cu
 
 [[approaches]]
 name = "Two maps"
-description = "<p>Keep both directions consistent while scanning.</p>"
+description = "<p>A pattern letter and a word must match one-to-one, in both directions. Scan the pairs keeping two dictionaries: letter to word and word to letter. A pair that contradicts either dictionary means the mapping is not one-to-one.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def word_pattern(pattern: str, s: str) -> bool:
+    words = s.split()
+    return (
+        len(words) == len(pattern)
+        and len(set(pattern)) == len(set(words)) == len(set(zip(pattern, words)))
+    )
+'''
+pythonic = "<p>A one-to-one matching exists exactly when the number of distinct letters, distinct words and distinct (letter, word) pairs are all equal, and a chained <code>==</code> checks that in one expression. <code>zip(pattern, words)</code> pairs each letter with its word, and the length test comes first so mismatched lengths are rejected before <code>zip</code> could silently truncate.</p>"
 
 [[test_cases]]
 input = "'abba', 'dog cat cat dog'"

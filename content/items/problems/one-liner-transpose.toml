@@ -43,16 +43,31 @@ text = "<p>The tuples need to become lists: <code>list(map(list, zip(*matrix)))<
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Two nested loops: result[c][r] = matrix[r][c].</p>"
+description = "<p>Create an empty result with the columns as rows, then copy each cell <code>matrix[r][c]</code> to <code>result[c][r]</code>.</p>"
 time_complexity = "O(r·c)"
 space_complexity = "O(r·c)"
+code = '''
+def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    rows, cols = len(matrix), len(matrix[0])
+    result = [[0] * rows for _ in range(cols)]
+    for r in range(rows):
+        for c in range(cols):
+            result[c][r] = matrix[r][c]
+    return result
+'''
+pythonic = "<p><code>[[0] * rows for _ in range(cols)]</code> creates a separate row list for each output row; writing <code>[[0] * rows] * cols</code> would repeat one shared list.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>zip(*matrix)</code> unpacks the rows as separate arguments and pairs up their items position by position, so each tuple it yields is one column of the matrix.</p>"
 time_complexity = "O(r·c)"
 space_complexity = "O(r·c)"
 is_optimal = true
+pythonic_code = '''
+def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    return [list(column) for column in zip(*matrix)]
+'''
+pythonic = "<p><code>zip(*matrix)</code> is the classic transpose: the <code>*</code> unpacks the rows as arguments, and <code>zip</code> yields the columns as tuples. A comprehension with <code>list(column)</code> is the more common way to convert each tuple than <code>list(map(list, ...))</code>.</p>"
 
 [[test_cases]]
 input = "[[1, 2, 3], [4, 5, 6]]"

@@ -44,16 +44,26 @@ text = "<p><code>{k: d1[k] for k in d1 if k in d2}</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and copy matching entries.</p>"
+description = "<p>Create an empty dictionary, and for each key of <code>d1</code> that is also in <code>d2</code>, copy the entry across.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def intersect_dicts(d1: dict[str, int], d2: dict[str, int]) -> dict[str, int]:
+    result = {}
+    for key, value in d1.items():
+        if key in d2:
+            result[key] = value
+    return result
+'''
+pythonic = "<p><code>d1.items()</code> yields key and value together, and <code>key in d2</code> is an O(1) dictionary membership test.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A dictionary comprehension keeps <code>d1</code>'s entries whose key also occurs in <code>d2</code>; <code>k in d2</code> is an O(1) membership test, so it is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Iterating <code>for k in d1</code> walks the dictionary's keys directly, with no need to call a method for them, and <code>d1[k]</code> supplies the value to keep.</p>"
 
 [[test_cases]]
 input = "{'a': 1, 'b': 2}, {'b': 9, 'c': 3}"

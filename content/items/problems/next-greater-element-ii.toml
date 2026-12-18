@@ -48,16 +48,33 @@ text = "<p>Only push indices during the first pass; the second pass only resolve
 
 [[approaches]]
 name = "Scan the circle for each element"
-description = "<p>Walk up to n steps from every index.</p>"
+description = "<p>For each element, walk right around the circle for up to <code>n - 1</code> steps and take the first strictly larger value, or -1 if none. Every element can scan the whole circle, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def next_greater_circular(nums: list[int]) -> list[int]:
+    n = len(nums)
+    return [
+        next(
+            (
+                nums[(i + step) % n]
+                for step in range(1, n)
+                if nums[(i + step) % n] > nums[i]
+            ),
+            -1,
+        )
+        for i in range(n)
+    ]
+'''
+pythonic = "<p><code>(i + step) % n</code> wraps the index around the end, which is the idiom for circular arrays, and <code>next(..., -1)</code> returns the first match or the default.</p>"
 
 [[approaches]]
 name = "Stack over a doubled pass"
-description = "<p>Each index is pushed once and popped at most once.</p>"
+description = "<p>Go around the array twice, keeping a stack of indexes still waiting for a greater value. A larger value settles every smaller one on top of the stack. Only first-pass indexes are pushed, and the second pass lets the unsettled ones see the values before them.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>nums[i % n]</code> reads the element in the circle without building a doubled list, and <code>i &lt; n</code> makes sure each index is pushed only once. <code>while stack and nums[stack[-1]] &lt; x</code> guards the peek with the stack's truthiness.</p>"
 
 [[trace_notes]]
 line = 9

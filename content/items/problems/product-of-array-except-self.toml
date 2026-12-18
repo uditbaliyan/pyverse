@@ -52,17 +52,34 @@ tier = "solution"
 text = "<p>Keep a running <code>prefix</code> going forwards and a running <code>suffix</code> going backwards; write both straight into <code>result</code>.</p>"
 
 [[approaches]]
-name = "Divide by each element"
-description = "<p>Total product divided by <code>nums[i]</code>. Breaks on zeros and is not allowed here.</p>"
+name = "Multiply the others for each index"
+description = "<p>Dividing the total product by each element is not allowed and breaks on zeros, so multiply the other elements directly: for each position, multiply everything before it and everything after it. That is O(n²).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+from math import prod
+
+def product_except_self(nums: list[int]) -> list[int]:
+    return [prod(nums[:i] + nums[i + 1 :]) for i in range(len(nums))]
+'''
+pythonic = "<p><code>nums[:i] + nums[i + 1 :]</code> is the list without position <code>i</code>, built from two slices, and <code>math.prod</code> multiplies it (1 for an empty list).</p>"
 
 [[approaches]]
 name = "Prefix then suffix"
-description = "<p>Two passes that build left-products and then right-products in the same output list.</p>"
+description = "<p>Fill the answer with the product of everything to the left of each position in one pass, then multiply in the product of everything to the right in a second pass from the end. Two running products give each position its left and right parts.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic_code = '''
+from itertools import accumulate
+from operator import mul
+
+def product_except_self(nums: list[int]) -> list[int]:
+    left = [1, *accumulate(nums[:-1], mul)]
+    right = [*accumulate(reversed(nums[1:]), mul)][::-1] + [1]
+    return [a * b for a, b in zip(left, right)]
+'''
+pythonic = "<p><code>accumulate(..., mul)</code> produces running products, so <code>left</code> holds the product of everything before each position and <code>right</code> everything after it. <code>zip(left, right)</code> combines them, replacing the two index loops and the <code>prefix</code> and <code>suffix</code> variables of the reference.</p>"
 
 [[trace_notes]]
 line = 6

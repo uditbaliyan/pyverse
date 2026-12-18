@@ -61,16 +61,52 @@ text = "<p>If no colour works for a later node, the earlier choices were wrong: 
 
 [[approaches]]
 name = "Try every assignment"
-description = "<p>Check all m^n colourings against every edge.</p>"
+description = "<p>Assign every node one of the <code>m</code> colours in every possible way and check each assignment against all the edges. There are mⁿ assignments, and nothing stops an assignment from being rejected early.</p>"
 time_complexity = "O(m^n * n^2)"
 space_complexity = "O(n)"
+code = '''
+from itertools import product
+
+def can_color_graph(graph: list[list[int]], m: int) -> bool:
+    n = len(graph)
+    edges = [(i, j) for i in range(n) for j in range(i + 1, n) if graph[i][j]]
+    return any(
+        all(colors[i] != colors[j] for i, j in edges)
+        for colors in product(range(m), repeat=n)
+    )
+'''
+pythonic = "<p><code>product(range(m), repeat=n)</code> generates every colour assignment, <code>edges</code> is built once from the upper triangle of the matrix, and <code>any(all(...))</code> states \"some assignment where every edge joins different colours\".</p>"
 
 [[approaches]]
 name = "Backtracking with a safety check"
-description = "<p>Reject a colour as soon as a neighbour uses it, pruning most assignments.</p>"
+description = "<p>Colour the nodes one at a time. For each node try every colour not used by an already-coloured neighbour; if none fits, go back and change an earlier node. A bad choice is abandoned as soon as it cannot work, which prunes most of the mⁿ assignments.</p>"
 time_complexity = "O(m^n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def can_color_graph(graph: list[list[int]], m: int) -> bool:
+    n = len(graph)
+    colors = [0] * n
+
+    def is_safe(node: int, color: int) -> bool:
+        return not any(
+            graph[node][other] and colors[other] == color for other in range(n)
+        )
+
+    def paint(node: int) -> bool:
+        if node == n:
+            return True
+        for color in range(1, m + 1):
+            if is_safe(node, color):
+                colors[node] = color
+                if paint(node + 1):
+                    return True
+                colors[node] = 0
+        return False
+
+    return paint(0)
+'''
+pythonic = "<p>The reference's <code>is_safe</code> loops and returns <code>False</code> from inside. <code>not any(...)</code> over a generator says the same in one expression, and <code>graph[node][other]</code> is used directly as a 0/1 truth value instead of <code>== 1</code>.</p>"
 
 [[trace_notes]]
 line = 17

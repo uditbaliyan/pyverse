@@ -43,16 +43,35 @@ text = "<p>Return them as a tuple.</p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Repeated divmod by the base.</p>"
+description = "<p>Divide repeatedly by the base with <code>divmod</code>, collecting the remainders as digits (they come out last digit first), then reverse and add the prefix. Do it once for each of the three bases.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
+code = '''
+def int_to_bases(n: int) -> tuple[str, str, str]:
+    def convert(value: int, base: int, digits: str, prefix: str) -> str:
+        if value == 0:
+            return prefix + "0"
+        out = []
+        while value:
+            value, remainder = divmod(value, base)
+            out.append(digits[remainder])
+        return prefix + "".join(reversed(out))
+
+    return (
+        convert(n, 2, "01", "0b"),
+        convert(n, 16, "0123456789abcdef", "0x"),
+        convert(n, 8, "01234567", "0o"),
+    )
+'''
+pythonic = "<p><code>value, remainder = divmod(value, base)</code> updates the number and captures the digit together, and <code>reversed(out)</code> restores the most significant digit first.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Python ships the conversions as built-ins: <code>bin</code>, <code>hex</code> and <code>oct</code> return the text with the <code>0b</code>, <code>0x</code> and <code>0o</code> prefixes already included.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
 is_optimal = true
+pythonic = "<p><code>bin(n), hex(n), oct(n)</code> builds the tuple directly, since a comma-separated <code>return</code> makes a tuple. No loop, digit table or prefix handling is needed.</p>"
 
 [[test_cases]]
 input = "10"

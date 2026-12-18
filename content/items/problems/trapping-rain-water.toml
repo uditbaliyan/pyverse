@@ -49,16 +49,25 @@ text = "<p>Keep indices of non-increasing heights. On a taller wall pop the bott
 
 [[approaches]]
 name = "Per-column max on both sides"
-description = "<p>For each column take the lower of the tallest wall to its left and right.</p>"
+description = "<p>Water over a column rises to the lower of the tallest wall on its left and the tallest on its right, minus the column's own height. Compute that for every column and add them up. Each column scans both sides, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def trap(height: list[int]) -> int:
+    return sum(
+        min(max(height[: i + 1]), max(height[i:])) - h
+        for i, h in enumerate(height)
+    )
+'''
+pythonic = "<p><code>max(height[: i + 1])</code> and <code>max(height[i:])</code> are the tallest walls on each side, both including the column itself, so the difference is never negative. <code>enumerate(height)</code> provides the position and height together.</p>"
 
 [[approaches]]
 name = "Monotonic stack"
-description = "<p>Fill the water one basin layer at a time as walls close them.</p>"
+description = "<p>Keep a stack of column indexes with decreasing heights. When a taller wall arrives, the popped column is the bottom of a basin whose walls are the new column and the one now on top of the stack; add that layer of water (width times the lower wall minus the bottom). Each column is pushed and popped once.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>while stack and height[stack[-1]] &lt; h</code> guards the peek by the stack's truthiness. <code>if not stack: break</code> stops when a basin has no left wall, and <code>min(height[stack[-1]], h)</code> picks the lower of the two walls.</p>"
 
 [[trace_notes]]
 line = 7

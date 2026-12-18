@@ -44,16 +44,32 @@ text = "<p><code>max(enumerate(items), key=lambda pair: pair[1])</code> compares
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Track best_index and best_value in a loop.</p>"
+description = "<p>Track the index of the best item so far and replace it only when a strictly larger value appears, so for ties the first index is kept.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def max_with_index(items: list[int]) -> tuple[int, int]:
+    best_index = 0
+    for index, value in enumerate(items):
+        if value > items[best_index]:
+            best_index = index
+    return best_index, items[best_index]
+'''
+pythonic = "<p><code>enumerate(items)</code> provides the index and value together, and <code>return best_index, items[best_index]</code> builds the result tuple without parentheses.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Pair every item with its index using <code>enumerate</code>, then take the pair with the largest value. <code>max</code> returns the first of equal maxima, so the earliest index wins ties.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from operator import itemgetter
+
+def max_with_index(items: list[int]) -> tuple[int, int]:
+    return max(enumerate(items), key=itemgetter(1))
+'''
+pythonic = "<p>The reference ranks the pairs with <code>lambda pair: pair[1]</code>. <code>operator.itemgetter(1)</code> is the standard way to say \"the second element\" and is a little faster than an equivalent <code>lambda</code>.</p>"
 
 [[test_cases]]
 input = "[3, 9, 2, 9]"

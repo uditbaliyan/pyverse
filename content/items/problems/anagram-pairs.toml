@@ -45,16 +45,39 @@ text = "<p>Loop i over words and j from i + 1 so every unordered pair is seen on
 
 [[approaches]]
 name = "Sort inside the pair loop"
-description = "<p>Sort both words for every pair.</p>"
+description = "<p>For every pair of words, sort the letters of both and compare. Each word is re-sorted for every pair it appears in, so the same work is repeated about n times per word.</p>"
 time_complexity = "O(n^2 * k log k)"
 space_complexity = "O(k)"
+code = '''
+from itertools import combinations
+
+def anagram_pairs(words: list[str]) -> list[list[str]]:
+    return [
+        [first, second]
+        for first, second in combinations(words, 2)
+        if sorted(first) == sorted(second)
+    ]
+'''
+pythonic = "<p><code>combinations(words, 2)</code> yields each unordered pair once, first word before second, which is exactly the required output order, with no index bookkeeping.</p>"
 
 [[approaches]]
 name = "Precompute keys"
-description = "<p>Sort each word once, then compare keys.</p>"
+description = "<p>Sort each word's letters once and keep that signature next to the word; two words are anagrams exactly when their signatures are equal. The pair loop then only compares precomputed keys.</p>"
 time_complexity = "O(n * k log k + n^2)"
 space_complexity = "O(n * k)"
 is_optimal = true
+pythonic_code = '''
+from itertools import combinations
+
+def anagram_pairs(words: list[str]) -> list[list[str]]:
+    keyed = [(word, sorted(word)) for word in words]
+    return [
+        [first, second]
+        for (first, key_a), (second, key_b) in combinations(keyed, 2)
+        if key_a == key_b
+    ]
+'''
+pythonic = "<p>Pairing each word with its key in one list removes the indexes: <code>combinations(keyed, 2)</code> hands back words and keys together, and tuple unpacking in the comprehension names all four parts.</p>"
 
 [[trace_notes]]
 line = 5

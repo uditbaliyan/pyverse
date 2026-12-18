@@ -44,16 +44,30 @@ text = "<p>Guard the wrap-around write so an empty list does not crash.</p>"
 
 [[approaches]]
 name = "Slicing"
-description = "<code>nums[1:] + nums[:1]</code>"
+description = "<p>Slicing does it directly: everything from index 1 onward, followed by the first element as a one-item slice. It also copes with an empty list, where both slices are empty.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def rotate_left_by_one(nums: list[int]) -> list[int]:
+    return nums[1:] + nums[:1]
+'''
+pythonic = "<p><code>nums[:1]</code> (rather than <code>nums[0]</code>) is a list, so it concatenates with <code>+</code> and is simply empty for an empty input, so no special case is needed.</p>"
 
 [[approaches]]
 name = "Shift into a copy"
-description = "<p>Move each element left, then place the first at the end.</p>"
+description = "<p>Copy the list, move each element one slot left, and write the original first element into the last slot. It spells out what a rotation does to each position.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from collections import deque
+
+def rotate_left_by_one(nums: list[int]) -> list[int]:
+    items = deque(nums)
+    items.rotate(-1)
+    return list(items)
+'''
+pythonic = "<p><code>collections.deque</code> has a built-in <code>rotate</code>: a negative argument rotates left, and it is a no-op on an empty deque. The reference's <code>range(1, n)</code> loop with <code>rotated[i - 1] = nums[i]</code> and an <code>if n:</code> guard becomes two calls.</p>"
 
 [[trace_notes]]
 line = 7

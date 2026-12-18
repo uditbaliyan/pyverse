@@ -62,16 +62,25 @@ text = "<p>Check whether the remaining inner range is a palindrome for either ch
 
 [[approaches]]
 name = "Try every deletion"
-description = "<p>Build each string with one character removed and test it.</p>"
+description = "<p>Try deleting each character in turn and test whether the remaining string is a palindrome; the string itself already counts. There are n candidate strings, each built and tested in O(n), so O(n²).</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(n)"
+code = '''
+def valid_palindrome_ii(s: str) -> bool:
+    def is_pal(text: str) -> bool:
+        return text == text[::-1]
+
+    return is_pal(s) or any(is_pal(s[:i] + s[i + 1 :]) for i in range(len(s)))
+'''
+pythonic = "<p><code>text == text[::-1]</code> is the idiomatic palindrome test, and <code>s[:i] + s[i + 1 :]</code> removes the character at <code>i</code>. <code>or</code> short-circuits, so the deletions are only tried when the string is not already a palindrome.</p>"
 
 [[approaches]]
 name = "Two pointers, one skip"
-description = "<p>Only the first mismatch matters, so test two inner ranges.</p>"
+description = "<p>Walk two pointers inwards while the characters match. At the first mismatch the single allowed deletion must be one of the two characters involved, so test the two remaining inner ranges, skipping the left character or the right one. Only that one mismatch matters.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p>The nested <code>is_pal(lo, hi)</code> checks a range without copying the string, and <code>return is_pal(left + 1, right) or is_pal(left, right - 1)</code> returns a boolean expression directly. <code>left, right = 0, len(s) - 1</code> starts both pointers in one assignment.</p>"
 
 [[test_cases]]
 input = "'aba'"

@@ -49,16 +49,44 @@ text = "<p>Use the same while loop as iterative insertion sort, with <code>j</co
 
 [[approaches]]
 name = "Recursive insertion sort"
-description = "<p>Sort the prefix by recursion, then insert the last value.</p>"
+description = "<p>Sort everything except the last element by recursion, then slide the last element left into its place in the sorted result. The recursion replaces the outer loop of ordinary insertion sort.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n) stack"
+code = '''
+def recursive_insertion_sort(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return list(nums)
+    arr = recursive_insertion_sort(nums[:-1])
+    key = nums[-1]
+    j = len(arr) - 1
+    arr.append(key)
+    while j >= 0 and arr[j] > key:
+        arr[j + 1] = arr[j]
+        j -= 1
+    arr[j + 1] = key
+    return arr
+'''
+pythonic = "<p><code>nums[:-1]</code> is every element but the last, and <code>nums[-1]</code> is the last, so the recursion needs no index. The condition <code>j &gt;= 0 and arr[j] &gt; key</code> checks the bounds first, so <code>arr[-1]</code> is never read by accident.</p>"
 
 [[approaches]]
 name = "Iterative insertion sort"
-description = "<p>Same insertions driven by a for loop.</p>"
+description = "<p>The same insertions driven by a <code>for</code> loop over the positions. It needs no recursion, so it has O(1) extra space and cannot hit the recursion limit on long lists.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def recursive_insertion_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr
+'''
+pythonic = "<p><code>list(nums)</code> copies the input, and the strict <code>&gt;</code> in <code>arr[j] &gt; key</code> keeps equal values in their original order.</p>"
 
 [[trace_notes]]
 line = 11

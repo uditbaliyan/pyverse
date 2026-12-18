@@ -44,16 +44,31 @@ text = "<p>Slice <code>items[i:i + n]</code> for each start <code>i</code>. Slic
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Append to the current chunk and start a new one when it reaches size n.</p>"
+description = "<p>Collect items into a current chunk, push the chunk to the result when it reaches size <code>n</code> and start a new one, and push the leftover chunk at the end.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def chunk_list(items: list[int], n: int) -> list[list[int]]:
+    chunks = []
+    chunk = []
+    for item in items:
+        chunk.append(item)
+        if len(chunk) == n:
+            chunks.append(chunk)
+            chunk = []
+    if chunk:
+        chunks.append(chunk)
+    return chunks
+'''
+pythonic = "<p><code>if chunk:</code> tests for leftover items by truthiness. It needs two pieces of state and a final flush, which is why the slicing version is preferred.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Step through the list in jumps of <code>n</code> and take a slice of length <code>n</code> at each stop. Slices are clipped at the end of the list, so the last chunk is simply shorter.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>range(0, len(items), n)</code> supplies the start of each chunk, and <code>items[i:i + n]</code> slices it; slicing past the end never raises an error, which handles the short final chunk for free.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4, 5], 2"

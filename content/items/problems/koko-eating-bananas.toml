@@ -53,16 +53,39 @@ text = "<p>Search speeds between 1 and <code>max(piles)</code>. For a speed, hou
 
 [[approaches]]
 name = "Try every speed"
-description = "<p>Increase the speed until the hours fit.</p>"
+description = "<p>Try speeds 1, 2, 3, ... and return the first one that finishes within <code>h</code> hours, computing the hours for a speed as the sum of each pile's ceiling division. Correct, but it may test up to <code>max(piles)</code> speeds.</p>"
 time_complexity = "O(max(piles) · n)"
 space_complexity = "O(1)"
+code = '''
+from itertools import count
+
+def min_eating_speed(piles: list[int], h: int) -> int:
+    return next(
+        speed
+        for speed in count(1)
+        if sum(-(-pile // speed) for pile in piles) <= h
+    )
+'''
+pythonic = "<p><code>-(-pile // speed)</code> is the integer ceiling-division idiom: floor division rounds down, so negating twice rounds up with no float and no import. <code>next(...)</code> over <code>count(1)</code> returns the first speed that works.</p>"
 
 [[approaches]]
 name = "Binary search on the answer"
-description = "<p>Test the middle speed. If it is fast enough, shrink the upper bound; otherwise raise the lower bound.</p>"
+description = "<p>A faster speed never takes more hours, so feasibility is monotone in the speed. Binary-search the speed between 1 and <code>max(piles)</code>: if the middle speed fits in <code>h</code> hours, it or something slower is the answer; otherwise go faster.</p>"
 time_complexity = "O(n log max(piles))"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def min_eating_speed(piles: list[int], h: int) -> int:
+    low, high = 1, max(piles)
+    while low < high:
+        speed = (low + high) // 2
+        if sum((pile + speed - 1) // speed for pile in piles) <= h:
+            high = speed
+        else:
+            low = speed + 1
+    return low
+'''
+pythonic = "<p>The reference adds up the hours in an inner loop, <code>hours += ...</code>. A generator expression inside <code>sum(...)</code> states \"total of each pile's hours\" in one expression. <code>(pile + speed - 1) // speed</code> is ceiling division in integers.</p>"
 
 [[trace_notes]]
 line = 8

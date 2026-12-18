@@ -46,16 +46,26 @@ text = "<p>Append <code>\"*\" * n</code> once per pass of <code>for _ in range(n
 
 [[approaches]]
 name = "Loop and append"
-description = "<p>One pass per row, each row is <code>\"*\" * n</code>.</p>"
+description = "<p>A row of <code>n</code> stars is <code>\"*\" * n</code>, and the square is <code>n</code> of those rows. Loop <code>n</code> times and add a row each time.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def star_square(n: int) -> list[str]:
+    return ["*" * n for _ in range(n)]
+'''
+pythonic = "<p>The reference appends <code>\"*\" * n</code> inside a loop whose counter is unused, which is a list comprehension: <code>[\"*\" * n for _ in range(n)]</code>. <code>_</code> marks the counter as unused.</p>"
 
 [[approaches]]
 name = "List multiplication"
-description = "<code>[\"*\" * n] * n</code> repeats one row n times (safe because strings are immutable)."
+description = "<p>Every row is identical, and strings are immutable, so a list holding one row repeated <code>n</code> times is safe: nothing can modify one row and change the others.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def star_square(n: int) -> list[str]:
+    return ["*" * n] * n
+'''
+pythonic = "<p><code>[\"*\" * n] * n</code> repeats a one-item list. That is fine for strings, but with mutable rows such as lists it would repeat references to the same row, which is a classic bug.</p>"
 
 [[trace_notes]]
 line = 4

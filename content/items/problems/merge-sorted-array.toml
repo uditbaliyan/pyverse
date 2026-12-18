@@ -56,16 +56,25 @@ text = "<p>Keep pointers at the last real element of each list and a write point
 
 [[approaches]]
 name = "Merge into a new list"
-description = "<p>Standard merge, then copy back.</p>"
+description = "<p>Merge the <code>m</code> real numbers of <code>nums1</code> with <code>nums2</code> into a new sorted sequence, then copy it back into <code>nums1</code>. Easy to get right, but it needs O(m + n) extra space.</p>"
 time_complexity = "O(m + n)"
 space_complexity = "O(m + n)"
+code = '''
+from heapq import merge
+
+def merge_sorted_arrays(nums1: list[int], m: int, nums2: list[int], n: int) -> list[int]:
+    nums1[:] = merge(nums1[:m], nums2[:n])
+    return nums1
+'''
+pythonic = "<p><code>heapq.merge</code> lazily merges sorted inputs, and slice assignment <code>nums1[:] = ...</code> writes the result back into the same list object, which is what \"in place\" means for the caller.</p>"
 
 [[approaches]]
 name = "Merge from the back"
-description = "<p>Write into the spare room at the end of <code>nums1</code>.</p>"
+description = "<p>Fill <code>nums1</code> from the back, where the spare room is. At each step place the larger of the two current last elements at the write position and step that pointer back. Writes never overtake unread values, so no extra space is needed.</p>"
 time_complexity = "O(m + n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>i, j, write = m - 1, n - 1, m + n - 1</code> sets all three pointers in one assignment. Looping <code>while j &gt;= 0</code> is enough because once <code>nums2</code> is used up, the rest of <code>nums1</code> is already in place.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3"

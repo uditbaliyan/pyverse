@@ -47,16 +47,28 @@ text = "<p>The missing number is <code>expected - actual</code>.</p>"
 
 [[approaches]]
 name = "Set of numbers"
-description = "<p>Put <code>nums</code> in a set and find the number in 0..n that is not in it.</p>"
+description = "<p>Put the numbers in a set, then look for the first value in <code>0..n</code> that the set does not contain. O(n) time but O(n) extra space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def missing_number(nums: list[int]) -> int:
+    present = set(nums)
+    return next(value for value in range(len(nums) + 1) if value not in present)
+'''
+pythonic = "<p><code>next(...)</code> over a generator returns the first value without a loop or a list, and <code>value not in present</code> is an O(1) set lookup.</p>"
 
 [[approaches]]
 name = "Gauss sum"
-description = "<p>The gap between the expected and actual sum is the missing number.</p>"
+description = "<p>The numbers 0 to n add up to <code>n * (n + 1) // 2</code> (Gauss). Subtract the actual sum of the list and what remains is the missing number. O(n) time and O(1) space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def missing_number(nums: list[int]) -> int:
+    n = len(nums)
+    return n * (n + 1) // 2 - sum(nums)
+'''
+pythonic = "<p>The reference adds the numbers with a <code>for</code> loop and an <code>actual</code> accumulator. The built-in <code>sum(nums)</code> does that in one call, so the entire function is a single expression.</p>"
 
 [[trace_notes]]
 line = 3

@@ -64,16 +64,25 @@ text = "<p>To avoid duplicate quadruplets, skip a value equal to the previous on
 
 [[approaches]]
 name = "Brute force"
-description = "<p>Try all four-index combinations and deduplicate with a set.</p>"
+description = "<p>Take every set of four values from the sorted list, keep those that sum to the target, and collect them in a set so repeated values cannot create duplicate quadruplets. Sorting first makes each quadruplet come out ascending.</p>"
 time_complexity = "O(n^4)"
 space_complexity = "O(k)"
+code = '''
+from itertools import combinations
+
+def four_sum(nums: list[int], target: int) -> list[list[int]]:
+    found = {quad for quad in combinations(sorted(nums), 4) if sum(quad) == target}
+    return [list(quad) for quad in sorted(found)]
+'''
+pythonic = "<p>A set comprehension deduplicates because tuples are hashable, and <code>sorted(found)</code> gives a deterministic order. <code>combinations(..., 4)</code> replaces four nested index loops.</p>"
 
 [[approaches]]
 name = "Sort + two pointers"
-description = "<p>Two nested loops plus a two-pointer sweep.</p>"
+description = "<p>Sort, fix the first two values with two loops (skipping repeated values so each pair is used once), then close in on the other two with a left and right pointer. A sum that is too small moves <code>lo</code> right, too large moves <code>hi</code> left. Total O(n³).</p>"
 time_complexity = "O(n^3)"
 space_complexity = "O(1) beyond the output"
 is_optimal = true
+pythonic = "<p><code>lo, hi = b + 1, n - 1</code> sets both pointers at once, and <code>continue</code> skips duplicate values at the top of each loop. The two <code>while</code> loops after a hit skip repeated values so the same quadruplet is never added twice.</p>"
 
 [[trace_notes]]
 line = 15

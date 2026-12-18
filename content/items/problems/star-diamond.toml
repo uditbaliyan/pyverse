@@ -46,16 +46,29 @@ text = "<code>top[-2::-1]</code> walks the list backwards starting from the seco
 
 [[approaches]]
 name = "Two loops"
-description = "<p>One loop counting up for the top, a second counting down for the bottom.</p>"
+description = "<p>Build the rising half with one counting run and the falling half with a second run that counts back down, skipping the widest row so it is not repeated.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def star_diamond(n: int) -> list[str]:
+    up = [" " * (n - row) + "*" * (2 * row - 1) for row in range(1, n + 1)]
+    down = [" " * (n - row) + "*" * (2 * row - 1) for row in range(n - 1, 0, -1)]
+    return up + down
+'''
+pythonic = "<p>Two comprehensions with <code>range</code> counting up and then down build the halves, and <code>+</code> joins them. The row formula is written twice, which is the repetition mirroring avoids.</p>"
 
 [[approaches]]
 name = "Mirror the top half"
-description = "<p>Build the top once and append <code>top[-2::-1]</code>.</p>"
+description = "<p>The bottom half is the top half upside down, without the widest row. Build the top once, then append it reversed starting from the second-to-last row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def star_diamond(n: int) -> list[str]:
+    top = [" " * (n - row) + "*" * (2 * row - 1) for row in range(1, n + 1)]
+    return top + top[-2::-1]
+'''
+pythonic = "<p><code>top[-2::-1]</code> slices backwards from the second-to-last row to the first, which is the mirror image without the middle. The reference builds <code>top</code> with a loop that only appends, so a list comprehension is the idiomatic form.</p>"
 
 [[trace_notes]]
 line = 5

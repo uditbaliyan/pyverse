@@ -48,16 +48,31 @@ text = "<p>Start with <code>sum(nums[:k])</code>, then for each new <code>end</c
 
 [[approaches]]
 name = "Re-sum every window"
-description = "<p>Add up k numbers for every start index.</p>"
+description = "<p>Add up the <code>k</code> numbers starting at every position and keep the largest sum. Each window is summed from scratch, so O(n · k).</p>"
 time_complexity = "O(n · k)"
 space_complexity = "O(1)"
+code = '''
+def max_sum_subarray(nums: list[int], k: int) -> int:
+    return max(sum(nums[i : i + k]) for i in range(len(nums) - k + 1))
+'''
+pythonic = "<p>A slice <code>nums[i : i + k]</code> is one window, and <code>max(...)</code> over a generator expression finds the best sum without building a list.</p>"
 
 [[approaches]]
 name = "Sliding window"
-description = "<p>Update the running sum by adding the new element and removing the oldest.</p>"
+description = "<p>Sum the first window once, then slide: add the element that enters and subtract the one that leaves. Every step is O(1), so the whole pass is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def max_sum_subarray(nums: list[int], k: int) -> int:
+    window = sum(nums[:k])
+    best = window
+    for new, old in zip(nums[k:], nums):
+        window += new - old
+        best = max(best, window)
+    return best
+'''
+pythonic = "<p><code>zip(nums[k:], nums)</code> lines up each entering element with the one <code>k</code> places behind it, so the loop avoids <code>nums[end]</code> and <code>nums[end - k]</code>. <code>window += new - old</code> is the one-line slide.</p>"
 
 [[trace_notes]]
 line = 5

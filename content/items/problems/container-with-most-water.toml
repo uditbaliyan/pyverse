@@ -53,16 +53,27 @@ text = "<p>Always move the pointer at the <em>shorter</em> line: keeping it can 
 
 [[approaches]]
 name = "Try every pair"
-description = "<p>Two nested loops over every pair of lines.</p>"
+description = "<p>Try every pair of lines: the width is the distance between them and the height is the shorter of the two. Keep the largest area. That is O(n²) pairs.</p>"
 time_complexity = "O(n²)"
 space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def max_area(height: list[int]) -> int:
+    return max(
+        min(h1, h2) * (j - i)
+        for (i, h1), (j, h2) in combinations(enumerate(height), 2)
+    )
+'''
+pythonic = "<p><code>combinations(enumerate(height), 2)</code> yields every pair of (position, height) tuples, and unpacking them in the loop header names <code>i</code>, <code>h1</code>, <code>j</code> and <code>h2</code> so no <code>height[i]</code> lookups appear.</p>"
 
 [[approaches]]
 name = "Shrink from the outside"
-description = "<p>Start at the widest pair and move whichever side is shorter.</p>"
+description = "<p>Start with the widest container, lines at both ends. The area is capped by the shorter line, so moving the taller line inwards can only shrink the width without raising the cap. Always move the shorter side and you never skip a better container.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>left, right = 0, len(height) - 1</code> sets both ends in one assignment, and <code>max(best, area)</code> and <code>min(height[left], height[right])</code> use the built-ins instead of <code>if</code> branches.</p>"
 
 [[trace_notes]]
 line = 8

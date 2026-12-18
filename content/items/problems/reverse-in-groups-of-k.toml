@@ -54,16 +54,33 @@ text = "<p>Inside a block, swap the outermost pair, then the next pair in, until
 
 [[approaches]]
 name = "Slice and reverse"
-description = "<p>Take each slice, reverse it with [::-1] and join.</p>"
+description = "<p>Cut the list into chunks of <code>k</code>, reverse each chunk that is complete with a slice, and leave a short final chunk as it is.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def reverse_in_groups(values: list[int], k: int) -> list[int]:
+    result = []
+    for start in range(0, len(values), k):
+        group = values[start : start + k]
+        result.extend(group[::-1] if len(group) == k else group)
+    return result
+'''
+pythonic = "<p><code>range(0, len(values), k)</code> steps through the start of each group, <code>group[::-1]</code> reverses a slice, and a conditional expression decides whether to reverse the group.</p>"
 
 [[approaches]]
 name = "In-place swaps per block"
-description = "<p>Swap towards the middle inside each full block.</p>"
+description = "<p>Copy the list and, for each complete block, swap items towards the middle with a left and a right pointer. Only complete blocks are touched, so the final short block is left alone.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) extra"
 is_optimal = true
+pythonic_code = '''
+def reverse_in_groups(values: list[int], k: int) -> list[int]:
+    result = values[:]
+    for start in range(0, len(result) - k + 1, k):
+        result[start : start + k] = reversed(result[start : start + k])
+    return result
+'''
+pythonic = "<p>Assigning a slice from <code>reversed(...)</code> reverses a block in one statement, replacing the inner <code>while left &lt; right</code> swap loop. <code>range(0, len(result) - k + 1, k)</code> yields only the starts of complete blocks.</p>"
 
 [[trace_notes]]
 line = 4

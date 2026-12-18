@@ -55,16 +55,28 @@ text = "<p>One list will run out first; whatever remains of the other is already
 
 [[approaches]]
 name = "Concatenate and sort"
-description = "<p>Join the lists and call sort.</p>"
+description = "<p>Join the two lists and sort the result. It is the shortest correct code, but it ignores that both inputs are already sorted, so it does O((n + m) log(n + m)) work.</p>"
 time_complexity = "O((n + m) log(n + m))"
 space_complexity = "O(n + m)"
+code = '''
+def merge_sorted_lists(a: list[int], b: list[int]) -> list[int]:
+    return sorted(a + b)
+'''
+pythonic = "<p><code>a + b</code> makes a new list, so the inputs are untouched, and <code>sorted</code> returns a new sorted list. Python's sort detects already-sorted runs, so in practice this is faster than its O(n log n) bound suggests.</p>"
 
 [[approaches]]
 name = "Two-index merge"
-description = "<p>Walk both lists once, taking the smaller front item.</p>"
+description = "<p>Keep one index per list. Repeatedly take the smaller of the two front items, and when one list runs out, append the rest of the other. Each item is moved once, so O(n + m).</p>"
 time_complexity = "O(n + m)"
 space_complexity = "O(n + m)"
 is_optimal = true
+pythonic_code = '''
+from heapq import merge
+
+def merge_sorted_lists(a: list[int], b: list[int]) -> list[int]:
+    return list(merge(a, b))
+'''
+pythonic = "<p><code>heapq.merge(a, b)</code> does exactly this two-index merge lazily and in linear time, so real code just wraps it in <code>list(...)</code>. The reference is still the one to study, because it is the merge step inside merge sort.</p>"
 
 [[trace_notes]]
 line = 6

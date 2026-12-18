@@ -48,16 +48,31 @@ text = "<p>Add the entering value and subtract the leaving one, tracking the bes
 
 [[approaches]]
 name = "Recompute each window"
-description = "<p>Sum k numbers for every start.</p>"
+description = "<p>Sum the <code>k</code> numbers starting at every possible position, keep the largest sum, and divide by <code>k</code> at the end. Each sum costs O(k), so O(n · k) in total.</p>"
 time_complexity = "O(n·k)"
 space_complexity = "O(1)"
+code = '''
+def find_max_average(nums: list[int], k: int) -> float:
+    return max(sum(nums[i : i + k]) for i in range(len(nums) - k + 1)) / k
+'''
+pythonic = "<p><code>nums[i : i + k]</code> slices out each window, <code>sum(...)</code> adds it, and <code>max(...)</code> over a generator picks the largest, so no list of sums is stored. Dividing once at the end keeps the comparison in integers.</p>"
 
 [[approaches]]
 name = "Rolling sum"
-description = "<p>Add one value, drop one value.</p>"
+description = "<p>Compute the first window's sum once, then move the window one step at a time: add the number entering on the right and subtract the one leaving on the left. Each update is O(1), so the whole pass is O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def find_max_average(nums: list[int], k: int) -> float:
+    window = sum(nums[:k])
+    best = window
+    for new, old in zip(nums[k:], nums):
+        window += new - old
+        best = max(best, window)
+    return best / k
+'''
+pythonic = "<p><code>zip(nums[k:], nums)</code> pairs each entering number with the one that leaves <code>k</code> places earlier, because the two sequences are offset by <code>k</code>. That replaces the indexes <code>nums[i]</code> and <code>nums[i - k]</code>, and <code>zip</code> stops at the shorter list.</p>"
 
 [[test_cases]]
 input = "[1, 12, -5, -6, 50, 3], 4"

@@ -199,6 +199,13 @@ Authoring checklist for a problem that traces well:
 - Pin a **Trace example** (or run `check_problem_traces --apply`) if you add notes or predictions.
 - Run `check_problem_traces --report` before publishing.
 
+Authoring checklist for the editorial (the page at `/problems/<slug>/editorial/`):
+
+- Every approach explains *why* it is right or slow, not only what it does, and **every non-optimal approach has `code`**. Leave the optimal approach's `code` empty: the page shows the reference solution there, labelled and traced. If the reference is deliberately the simpler method, give it as `code` (identical to the solution) and give the optimal one its own.
+- The editorial teaches idiomatic Python. Keep the reference beginner-friendly, and when a clearly more Pythonic form exists add it as `pythonic_code` (same function, same tests). Say in `pythonic` which idioms the approach really uses and why (`enumerate`, `zip`, `Counter`, `itertools`, `divmod`, tuple unpacking ...).
+- Every `<code>` name in a `pythonic` note must occur in that approach's code, and every snippet must pass the problem's test cases. `pyverse/catalog/tests/test_editorial_content.py` checks both, plus `pyverse/catalog/contentfiles/pythonic.py`'s lint for habits such as `range(len(xs))` indexing, `== None`, `len(xs) == 0`, shadowed builtins, loops that only append, and temp-variable swaps.
+- Brute-force `code` may be too slow for the hidden cases (that is the point of the better method); it is then checked against the visible cases only.
+
 ---
 
 ## Writing content

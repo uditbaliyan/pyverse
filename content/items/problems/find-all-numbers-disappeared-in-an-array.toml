@@ -45,16 +45,31 @@ text = "<p>Return every <code>v</code> in <code>range(1, n + 1)</code> that is n
 
 [[approaches]]
 name = "Set of present values"
-description = "<p>Build a set and list the numbers from 1 to n that are absent.</p>"
+description = "<p>Put the values in a set, then list every number from 1 to n that the set does not contain. Simple and clear, at the cost of O(n) extra space.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def find_disappeared_numbers(nums: list[int]) -> list[int]:
+    present = set(nums)
+    return [value for value in range(1, len(nums) + 1) if value not in present]
+'''
+pythonic = "<p>A set makes <code>value not in present</code> an O(1) test, and the whole answer is a single list comprehension with a filter.</p>"
 
 [[approaches]]
 name = "Mark by sign (in place)"
-description = "<p>Use each value as an index and negate the item there; positive slots are the missing numbers. Needs O(1) extra space but changes the input.</p>"
+description = "<p>Use the array itself as the marker table. Each value <code>v</code> names a slot <code>v - 1</code>; make that slot negative. After one pass, the slots still positive are the indexes of numbers that never appeared. This needs O(1) extra space but modifies the input.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def find_disappeared_numbers(nums: list[int]) -> list[int]:
+    for value in nums:
+        index = abs(value) - 1
+        if nums[index] > 0:
+            nums[index] = -nums[index]
+    return [i + 1 for i, value in enumerate(nums) if value > 0]
+'''
+pythonic = "<p><code>abs(value)</code> recovers the original number even when its slot was already negated, and the final comprehension uses <code>enumerate(nums)</code> to turn each still-positive slot into the missing number <code>i + 1</code>.</p>"
 
 [[test_cases]]
 input = "[4, 3, 2, 7, 8, 2, 3, 1]"

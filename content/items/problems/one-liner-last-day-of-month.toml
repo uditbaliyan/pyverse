@@ -50,16 +50,25 @@ text = "<p>It returns <code>(weekday_of_first_day, days_in_month)</code>, so tak
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Write the leap-year rule (divisible by 4, except centuries not divisible by 400) yourself.</p>"
+description = "<p>February has 29 days in a leap year (divisible by 4, except centuries unless divisible by 400) and 28 otherwise. April, June, September and November have 30, and the rest 31.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def last_day_of_month(year: int, month: int) -> int:
+    if month == 2:
+        leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+        return 29 if leap else 28
+    return 30 if month in (4, 6, 9, 11) else 31
+'''
+pythonic = "<p><code>month in (4, 6, 9, 11)</code> replaces a chain of <code>==</code> tests, and conditional expressions return the day count directly.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>The <code>calendar</code> module knows the month lengths and the leap-year rules. <code>monthrange</code> returns the weekday of the first day and the number of days, so index 1 is the answer.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>calendar.monthrange(year, month)[1]</code> picks the second item of the pair, the number of days, and it applies the leap-year rule for you.</p>"
 
 [[test_cases]]
 input = "2024, 2"

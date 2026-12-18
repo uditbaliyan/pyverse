@@ -63,16 +63,33 @@ text = "<p>Multiplication binds tighter than the previous term, so a * must repl
 
 [[approaches]]
 name = "Build every expression, then evaluate"
-description = "<p>Generate all strings and evaluate each one.</p>"
+description = "<p>Try every way of putting <code>+</code>, <code>-</code>, <code>*</code> or nothing in each of the gaps between digits, discard expressions with a leading-zero operand, evaluate each remaining one and keep those equal to <code>target</code>. Every candidate is re-evaluated from scratch.</p>"
 time_complexity = "O(4^n * n)"
 space_complexity = "O(n)"
+code = '''
+import re
+from itertools import product
+
+def expression_add_operators(num: str, target: int) -> list[str]:
+    result = []
+    for ops in product(["+", "-", "*", ""], repeat=len(num) - 1):
+        expr = num[0] + "".join(op + digit for op, digit in zip(ops, num[1:]))
+        operands = re.split(r"[+*-]", expr)
+        if any(len(x) > 1 and x[0] == "0" for x in operands):
+            continue
+        if eval(expr) == target:
+            result.append(expr)
+    return result
+'''
+pythonic = "<p><code>itertools.product(..., repeat=len(num) - 1)</code> generates every operator choice for the gaps, and <code>zip(ops, num[1:])</code> pairs each operator with the digit after it. <code>eval</code> is acceptable here only because the string is built from digits and operators; never use it on text a user typed.</p>"
 
 [[approaches]]
 name = "Backtracking with a running value"
-description = "<p>Track the value and the last term so each extension is O(1).</p>"
+description = "<p>Build the expression left to right with backtracking, carrying its running <code>value</code> and the <code>last</code> term. Adding or subtracting a number updates <code>value</code> in O(1); for <code>*</code>, undo the last term and redo it multiplied: <code>value - last + last * n</code>. Skip operands with leading zeros.</p>"
 time_complexity = "O(4^n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p>Slices such as <code>num[index:end]</code> cut the next operand directly. The nested <code>build</code> closes over <code>num</code>, <code>target</code> and <code>result</code>, so only the changing state is passed. <code>range(index + 1, len(num) + 1)</code> enumerates every operand length.</p>"
 
 [[trace_notes]]
 line = 18

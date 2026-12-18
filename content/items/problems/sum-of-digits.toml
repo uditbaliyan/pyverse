@@ -47,16 +47,30 @@ text = "<code>total += n % 10</code> followed by <code>n //= 10</code>, until <c
 
 [[approaches]]
 name = "Peel digits with % and //"
-description = "<p>The remainder by 10 is the last digit; integer division by 10 removes it.</p>"
+description = "<p>The remainder by 10 is the last digit and floor division by 10 removes it. Add each digit to a total and repeat until nothing is left.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+def digit_sum(n: int) -> int:
+    total = 0
+    while n:
+        n, digit = divmod(n, 10)
+        total += digit
+    return total
+'''
+pythonic = "<p><code>divmod(n, 10)</code> returns the quotient and the last digit in one call, replacing the pair <code>n % 10</code> and <code>n //= 10</code>. <code>while n:</code> ends the loop when <code>n</code> reaches 0.</p>"
 
 [[approaches]]
 name = "Via a string"
-description = "<code>sum(int(d) for d in str(n))</code>. Shorter, but the question asks for arithmetic."
+description = "<p>Convert to text and add up the digits as integers. It is the shortest version, but the exercise asks for arithmetic, and it builds a string as long as the number.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(log n)"
+code = '''
+def digit_sum(n: int) -> int:
+    return sum(int(d) for d in str(n))
+'''
+pythonic = "<p>A string is iterable, so <code>for d in str(n)</code> yields the digits, and <code>sum(...)</code> over a generator adds them without a loop or an accumulator.</p>"
 
 [[trace_notes]]
 line = 5

@@ -44,16 +44,26 @@ text = "<p><code>[x for pair in zip(a, b) for x in pair]</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop with an index and append a[i] then b[i].</p>"
+description = "<p>Walk the two lists together and append one item from each in turn.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def interleave(a: list[int], b: list[int]) -> list[int]:
+    result = []
+    for x, y in zip(a, b):
+        result.append(x)
+        result.append(y)
+    return result
+'''
+pythonic = "<p><code>zip(a, b)</code> already gives the pairs without any index. Two <code>append</code> calls per iteration is the part a nested comprehension can fold away.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Pair the items with <code>zip</code>, then flatten the pairs with a second <code>for</code> clause, so <code>a[0], b[0], a[1], b[1], ...</code> come out in order.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>for pair in zip(a, b) for x in pair</code> is a nested comprehension: the outer clause yields each pair and the inner one yields its two items in order, which interleaves the lists.</p>"
 
 [[test_cases]]
 input = "[1, 2, 3], [10, 20, 30]"

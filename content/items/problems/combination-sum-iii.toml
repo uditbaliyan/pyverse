@@ -58,16 +58,24 @@ text = "<p>A combination is only complete when it holds exactly k digits; at tha
 
 [[approaches]]
 name = "Check every k-subset"
-description = "<p>Use combinations of 1..9 and keep the ones that sum to n.</p>"
+description = "<p>Look at every way of choosing <code>k</code> different digits from 1 to 9 and keep those whose sum is <code>n</code>. There are at most C(9, k) of them, so this is already cheap.</p>"
 time_complexity = "O(C(9, k) * k)"
 space_complexity = "O(k)"
+code = '''
+from itertools import combinations
+
+def combination_sum_iii(k: int, n: int) -> list[list[int]]:
+    return [list(c) for c in combinations(range(1, 10), k) if sum(c) == n]
+'''
+pythonic = "<p><code>combinations(range(1, 10), k)</code> yields each increasing selection exactly once, so there is no recursion and no duplicate handling.</p>"
 
 [[approaches]]
 name = "Backtracking with pruning"
-description = "<p>Stop a branch as soon as the next digit exceeds what is left.</p>"
+description = "<p>Build combinations digit by digit in increasing order, so no combination is produced twice. Cut a branch as soon as the next digit exceeds what is left to sum, and accept a path only when it has <code>k</code> digits and nothing remains.</p>"
 time_complexity = "O(C(9, k) * k)"
 space_complexity = "O(k)"
 is_optimal = true
+pythonic = "<p><code>path[:]</code> appends a copy of the finished path, and <code>range(start, 10)</code> with <code>start = digit + 1</code> in the recursive call guarantees strictly increasing digits.</p>"
 
 [[trace_notes]]
 line = 9

@@ -48,16 +48,26 @@ text = "<p>Reset <code>line = \"\"</code> for every row, then add <code>str(numb
 
 [[approaches]]
 name = "Nested loops"
-description = "<p>Outer loop for rows, inner loop for the numbers in the row.</p>"
+description = "<p>Row <code>size</code> is the numbers 1 to <code>size</code> written next to each other. An outer loop makes the rows and an inner loop makes the numbers in a row.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+def number_triangle(n: int) -> list[str]:
+    return ["".join(map(str, range(1, size + 1))) for size in range(1, n + 1)]
+'''
+pythonic = "<p>The reference builds each <code>line</code> with <code>line += str(number)</code>. <code>\"\".join(map(str, range(1, size + 1)))</code> creates the string in one expression, and the outer comprehension replaces the <code>rows.append(line)</code> loop.</p>"
 
 [[approaches]]
 name = "Slice a digit string"
-description = "<p>Slice <code>\"123456789\"[:size]</code> (only works because n <= 9).</p>"
+description = "<p>Row <code>size</code> is just the first <code>size</code> characters of <code>\"123456789\"</code>, so slice it. It is the shortest solution, but it only works while the digits fit in one character each.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def number_triangle(n: int) -> list[str]:
+    return ["123456789"[:size] for size in range(1, n + 1)]
+'''
+pythonic = "<p>Slicing a string literal, <code>\"123456789\"[:size]</code>, takes a prefix without any loop; the limit is that rows past 9 would need two-digit numbers.</p>"
 
 [[trace_notes]]
 line = 4

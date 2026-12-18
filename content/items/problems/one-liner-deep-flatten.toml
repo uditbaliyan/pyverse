@@ -51,16 +51,30 @@ text = "<p>Combine: <code>for leaf in (deep_flatten(item) if isinstance(item, li
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Use an explicit stack and pop until it is empty.</p>"
+description = "<p>Keep a stack of items still to visit. Pop one: if it is a list, push its items back (in reverse so the first comes off first); otherwise it is a leaf, so output it. No recursion, so very deep nesting cannot hit the recursion limit.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(depth)"
+code = '''
+def deep_flatten(items: list) -> list:
+    result = []
+    stack = list(reversed(items))
+    while stack:
+        item = stack.pop()
+        if isinstance(item, list):
+            stack.extend(reversed(item))
+        else:
+            result.append(item)
+    return result
+'''
+pythonic = "<p><code>while stack:</code> loops until the list is empty, and <code>isinstance(item, list)</code> is the right type test, because it also accepts subclasses. <code>reversed(...)</code> keeps the left-to-right order after popping from the end.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>A nested list is a list of items that are either leaves or smaller nested lists. Flatten each list item recursively and keep each leaf as a one-item list, then join everything in order, all in one nested comprehension.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(depth)"
 is_optimal = true
+pythonic = "<p><code>deep_flatten(item) if isinstance(item, list) else [item]</code> returns a list in both cases, so the inner <code>for leaf in ...</code> can treat leaves and sublists the same way. Using <code>isinstance</code> rather than comparing types with <code>==</code> is the idiomatic type check.</p>"
 
 [[test_cases]]
 input = "[1, [2, [3, [4]], 5]]"

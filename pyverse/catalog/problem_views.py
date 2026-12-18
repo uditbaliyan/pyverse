@@ -57,17 +57,31 @@ def problem_editorial(request, slug):
         raise Http404
     from pyverse.common.highlight import highlight_numbered_block  # noqa: PLC0415
 
+    solution = problem.solution_code.strip("\n")
     approaches = []
     for block in problem.editorial_approaches:
         value = block.value
         code = (value.get("code") or "").strip("\n")
+        # The reference solution is the optimal approach without code of its own,
+        # or whichever approach's code is that solution verbatim (when the
+        # reference is deliberately the simpler method). Either way it is shown
+        # here once, labelled, instead of repeating it further down the page.
+        if not code and value.get("is_optimal") and solution:
+            code = solution
+        is_reference = bool(solution) and code == solution
+        pythonic_code = (value.get("pythonic_code") or "").strip("\n")
         approaches.append(
             {
                 "value": value,
+                "is_reference": is_reference,
                 "code_html": highlight_numbered_block(code, "python") if code else "",
+                "pythonic_code_html": (
+                    highlight_numbered_block(pythonic_code, "python")
+                    if pythonic_code
+                    else ""
+                ),
             },
         )
-    solution = problem.solution_code.strip("\n")
     # Not `problem=`: that pins the canonical URL to the problem page. This page
     # is its own canonical, with its own title and description.
     from pyverse import seo  # noqa: PLC0415
@@ -94,6 +108,7 @@ def problem_editorial(request, slug):
             "problem": problem,
             "payload": problem.grading_payload(),
             "approaches": approaches,
+            "reference_in_approach": any(a["is_reference"] for a in approaches),
             "solution_html": (
                 highlight_numbered_block(solution, "python") if solution else ""
             ),

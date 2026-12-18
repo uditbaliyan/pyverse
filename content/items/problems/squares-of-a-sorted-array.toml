@@ -50,16 +50,22 @@ text = "<p>Fill the result <em>from the back</em>: put the larger square last, t
 
 [[approaches]]
 name = "Square and sort"
-description = "<p>Sort the squared values.</p>"
+description = "<p>Square every number and sort the squares. Negative numbers become large positives, which is why sorting is needed again, and it costs O(n log n).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def sorted_squares(nums: list[int]) -> list[int]:
+    return sorted(x * x for x in nums)
+'''
+pythonic = "<p><code>sorted(...)</code> accepts a generator expression and returns a new list, so no intermediate list of squares is stored.</p>"
 
 [[approaches]]
 name = "Two pointers from both ends"
-description = "<p>Place the larger square at the end of the result each step.</p>"
+description = "<p>The largest square is at one end of the sorted list: either the most negative or the most positive number. Compare the absolute values at the two ends, write the larger square into the last free slot, move that pointer inwards, and fill the result from back to front.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>result = [0] * len(nums)</code> pre-sizes the output, <code>left, right = 0, len(nums) - 1</code> starts both pointers together, and <code>abs</code> compares magnitudes. The loop counts positions downwards with <code>range(len(nums) - 1, -1, -1)</code> because the largest square is placed first.</p>"
 
 [[test_cases]]
 input = "[-4, -1, 0, 3, 10]"

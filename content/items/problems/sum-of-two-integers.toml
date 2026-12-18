@@ -54,10 +54,11 @@ text = "<p>Python ints never overflow, so mask to 32 bits at each step and conve
 
 [[approaches]]
 name = "Carry loop with a 32-bit mask"
-description = "<p>Repeat XOR and carry until no carry remains.</p>"
+description = "<p>XOR adds two numbers without carries, and <code>(a &amp; b) &lt;&lt; 1</code> is the carry. Repeat, replacing <code>b</code> with the carry, until there is none. Python integers are unbounded, so every step is masked to 32 bits, and the result is converted back from two's complement at the end for negative sums.</p>"
 time_complexity = "O(32)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>mask = 0xFFFFFFFF</code> is a hexadecimal literal with 32 one-bits, and <code>a &amp;= mask</code> keeps only those bits. <code>while b:</code> loops until no carry remains, and the final <code>~(a ^ mask)</code> converts a 32-bit pattern with its top bit set back into a negative Python integer.</p>"
 
 [[test_cases]]
 input = "1, 2"

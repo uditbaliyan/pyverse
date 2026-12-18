@@ -46,16 +46,24 @@ text = "<p>On a non-digit add <code>current</code> to <code>total</code> and res
 
 [[approaches]]
 name = "Regular expression"
-description = "<code>re.findall(r'\\d+', text)</code> then sum the integers."
+description = "<p>A number is a maximal run of digits, which the pattern <code>\\d+</code> matches. <code>re.findall</code> returns every run as a string, and each is converted to an <code>int</code> and added.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+import re
+
+def sum_numbers_in_text(text: str) -> int:
+    return sum(map(int, re.findall(r"\d+", text)))
+'''
+pythonic = "<p><code>re.findall(r\"\\d+\", text)</code> finds all runs of digits (the <code>r</code> prefix keeps the backslash for the regex engine), <code>map(int, ...)</code> converts them lazily, and <code>sum</code> adds them with no loop.</p>"
 
 [[approaches]]
 name = "Build numbers digit by digit"
-description = "<p>One pass with a running number.</p>"
+description = "<p>Scan once, growing a number while digits arrive (<code>current * 10 + digit</code>). When a non-digit arrives, add the finished number to the total and reset it. Add the last number after the loop, since the text may end on a digit.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>current * 10 + int(ch)</code> appends a digit to a number arithmetically, and <code>ch.isdigit()</code> is the digit test. Returning <code>total + current</code> handles a number that ends the text, which a loop that only flushes on a non-digit would miss.</p>"
 
 [[trace_notes]]
 line = 10

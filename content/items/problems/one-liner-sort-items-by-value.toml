@@ -44,16 +44,34 @@ text = "<p><code>sorted(d.items(), key=lambda kv: -kv[1])</code> (the minus give
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Repeatedly find the max and remove it.</p>"
+description = "<p>Repeatedly pick the pair with the largest value, move it to the result and remove it from the pool, until the pool is empty. <code>max</code> returns the first of equal values, so ties keep their order. It is O(n²).</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def sort_items_by_value_desc(d: dict[str, int]) -> list[tuple[str, int]]:
+    items = list(d.items())
+    result = []
+    while items:
+        best = max(items, key=lambda kv: kv[1])
+        items.remove(best)
+        result.append(best)
+    return result
+'''
+pythonic = "<p><code>while items:</code> loops until the list is empty, using truthiness, and <code>max(..., key=...)</code> ranks each pair by its value.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Sort the (key, value) pairs by value from largest to smallest. The sort is stable even with <code>reverse=True</code>, so equal values keep their insertion order.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from operator import itemgetter
+
+def sort_items_by_value_desc(d: dict[str, int]) -> list[tuple[str, int]]:
+    return sorted(d.items(), key=itemgetter(1), reverse=True)
+'''
+pythonic = "<p>The reference negates the value, <code>lambda kv: -kv[1]</code>, which only works for numbers. <code>reverse=True</code> states the intent directly, and <code>itemgetter(1)</code> is the standard way to say \"the second element\".</p>"
 
 [[test_cases]]
 input = "{'a': 2, 'b': 9, 'c': 5}"

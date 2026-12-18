@@ -48,16 +48,40 @@ text = "<p>Stop recursing once the prefix has 0 or 1 elements.</p>"
 
 [[approaches]]
 name = "Recursive bubble sort"
-description = "<p>One pass per call, recursion replaces the outer loop.</p>"
+description = "<p>Do one bubbling pass over the first <code>size</code> elements, which moves the largest of them to position <code>size - 1</code>, then call the function again for the first <code>size - 1</code> elements. The recursion replaces the outer loop.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n) stack"
+code = '''
+def recursive_bubble_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    def sort_prefix(size):
+        if size <= 1:
+            return
+        for j in range(size - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+        sort_prefix(size - 1)
+    sort_prefix(len(arr))
+    return arr
+'''
+pythonic = "<p><code>arr = list(nums)</code> copies the input, the nested <code>sort_prefix</code> reads and changes <code>arr</code> through its closure, and the swap is a single tuple assignment.</p>"
 
 [[approaches]]
 name = "Iterative bubble sort"
-description = "<p>Same passes with a for loop.</p>"
+description = "<p>The same passes, driven by a <code>for</code> loop that shrinks the unsorted end instead of by recursion. It uses O(1) extra space where the recursive version uses stack space proportional to the length.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
 is_optimal = true
+code = '''
+def recursive_bubble_sort(nums: list[int]) -> list[int]:
+    arr = list(nums)
+    for end in range(len(arr) - 1, 0, -1):
+        for j in range(end):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+'''
+pythonic = "<p><code>range(len(arr) - 1, 0, -1)</code> counts the unsorted end down, and the swap <code>arr[j], arr[j + 1] = arr[j + 1], arr[j]</code> needs no temporary variable.</p>"
 
 [[trace_notes]]
 line = 9

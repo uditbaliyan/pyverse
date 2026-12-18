@@ -50,16 +50,37 @@ text = "<p>The count for position i is the count if you take nums[i] plus the co
 
 [[approaches]]
 name = "Take or skip recursion"
-description = "<p>Count both branches at every index and add them.</p>"
+description = "<p>At each index either take the element (and lower the remaining sum) or skip it, and add the counts of both branches. A branch ends when the indexes run out; it counts as 1 if exactly 0 remains. There are 2ⁿ leaves, so it is exponential.</p>"
 time_complexity = "O(2^n)"
 space_complexity = "O(n)"
+code = '''
+def count_subsequences_with_sum(nums: list[int], k: int) -> int:
+    def count(i: int, remaining: int) -> int:
+        if i == len(nums):
+            return 1 if remaining == 0 else 0
+        take = count(i + 1, remaining - nums[i])
+        skip = count(i + 1, remaining)
+        return take + skip
+    return count(0, k)
+'''
+pythonic = "<p>The helper <code>count(i, remaining)</code> is nested inside the function so it can read <code>nums</code> without it being passed down every call. <code>1 if remaining == 0 else 0</code> is a conditional expression returning the leaf's count.</p>"
 
 [[approaches]]
 name = "Dynamic programming over sums"
-description = "<p>ways[s] is the number of subsequences so far that make s.</p>"
+description = "<p>Let <code>ways[s]</code> be the number of subsequences seen so far that sum to <code>s</code>. For each number <code>x</code>, every sum <code>s</code> gains <code>ways[s - x]</code> new subsequences by appending <code>x</code>. Update <code>s</code> from high to low so each number is used at most once.</p>"
 time_complexity = "O(n * k)"
 space_complexity = "O(k)"
 is_optimal = true
+code = '''
+def count_subsequences_with_sum(nums: list[int], k: int) -> int:
+    ways = [0] * (k + 1)
+    ways[0] = 1
+    for x in nums:
+        for s in range(k, x - 1, -1):
+            ways[s] += ways[s - x]
+    return ways[k]
+'''
+pythonic = "<p><code>[0] * (k + 1)</code> allocates the table in one expression, and <code>range(k, x - 1, -1)</code> counts downwards, which is what makes each number count only once. <code>for x in nums</code> iterates the values directly.</p>"
 
 [[trace_notes]]
 line = 3

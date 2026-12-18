@@ -48,16 +48,40 @@ text = "<p>A monotonic stack finds p and q in one pass. Break ties by letting th
 
 [[approaches]]
 name = "Enumerate subarrays"
-description = "<p>Track the running minimum for every start.</p>"
+description = "<p>For each start, extend the end one element at a time, keeping the running minimum, and add it to the total at every step. Every subarray is visited, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def sum_subarray_mins(arr: list[int]) -> int:
+    total = 0
+    for start, first in enumerate(arr):
+        smallest = first
+        for value in arr[start:]:
+            smallest = min(smallest, value)
+            total += smallest
+    return total % (10**9 + 7)
+'''
+pythonic = "<p><code>enumerate(arr)</code> supplies each start with its first element, <code>for value in arr[start:]</code> iterates the rest of the array, and <code>min(smallest, value)</code> updates the running minimum without a branch.</p>"
 
 [[approaches]]
 name = "Contribution of each element"
-description = "<p>A stack gives the left and right reach of every element.</p>"
+description = "<p>Count in how many subarrays each element is the minimum. An element at <code>mid</code> is the minimum of every subarray that starts within its left reach and ends within its right reach: <code>(mid - prev) * (next - mid)</code> of them. A monotonic stack finds both reaches in one pass, popping an element when a smaller or equal one arrives.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def sum_subarray_mins(arr: list[int]) -> int:
+    stack = []
+    total = 0
+    for i, current in enumerate([*arr, -1]):
+        while stack and arr[stack[-1]] >= current:
+            mid = stack.pop()
+            prev = stack[-1] if stack else -1
+            total += arr[mid] * (mid - prev) * (i - mid)
+        stack.append(i)
+    return total % (10**9 + 7)
+'''
+pythonic = "<p>The reference loops to <code>len(arr) + 1</code> and patches the end with <code>arr[i] if i &lt; len(arr) else -1</code>. <code>enumerate([*arr, -1])</code> appends a sentinel smaller than every value, which flushes the stack and makes every iteration uniform. <code>stack[-1] if stack else -1</code> is a conditional expression for the left edge.</p>"
 
 [[trace_notes]]
 line = 9

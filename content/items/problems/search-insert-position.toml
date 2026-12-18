@@ -49,16 +49,28 @@ text = "<p>Use <code>high = mid</code> (not <code>mid - 1</code>) when <code>num
 
 [[approaches]]
 name = "Linear scan"
-description = "<p>Return the first index whose value is at least the target.</p>"
+description = "<p>Scan from the left and return the first index whose value is at least the target, or the length of the list if there is none. Simple, but O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1)"
+code = '''
+def search_insert(nums: list[int], target: int) -> int:
+    return next((i for i, v in enumerate(nums) if v >= target), len(nums))
+'''
+pythonic = "<p><code>next(..., len(nums))</code> returns the first matching index or the default \"past the end\", and <code>enumerate</code> supplies the index with the value.</p>"
 
 [[approaches]]
 name = "Binary search for the first value ≥ target"
-description = "<p>Narrow a half-open range until low meets high.</p>"
+description = "<p>Binary-search for the first value that is at least the target, using the half-open range <code>[low, high)</code>. If <code>nums[mid]</code> is too small the answer is to its right, otherwise <code>mid</code> itself could be the answer.</p>"
 time_complexity = "O(log n)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic_code = '''
+from bisect import bisect_left
+
+def search_insert(nums: list[int], target: int) -> int:
+    return bisect_left(nums, target)
+'''
+pythonic = "<p><code>bisect_left</code> is exactly this search from the standard library: the leftmost position where <code>target</code> can be inserted to keep the list sorted. Writing the loop by hand is still worth doing once, which is what the reference shows.</p>"
 
 [[trace_notes]]
 line = 8

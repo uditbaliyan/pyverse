@@ -44,10 +44,15 @@ text = "<p>Inside the inner loop append <code>i * j</code> to <code>row</code>; 
 
 [[approaches]]
 name = "Nested loops"
-description = "<p>One pass over every cell.</p>"
+description = "<p>Cell (<code>i</code>, <code>j</code>), counted from 1, holds <code>i * j</code>, so every cell is computed independently from its own position.</p>"
 time_complexity = "O(size^2)"
 space_complexity = "O(size^2)"
 is_optimal = true
+pythonic_code = '''
+def multiplication_matrix(size: int) -> list[list[int]]:
+    return [[i * j for j in range(1, size + 1)] for i in range(1, size + 1)]
+'''
+pythonic = "<p>The reference builds each <code>row</code> list with an inner loop of <code>append</code>, then appends the row to <code>matrix</code>. A nested list comprehension is exactly that structure in one expression: the outer loop makes the rows and the inner loop makes the cells.</p>"
 
 [[trace_notes]]
 line = 4

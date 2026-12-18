@@ -57,10 +57,11 @@ text = "<p><code>count, num = divmod(num, value)</code> tells you how many copie
 
 [[approaches]]
 name = "Greedy with a value table"
-description = "<p>Walk the table from large to small, emitting symbols.</p>"
+description = "<p>List every Roman value in descending order, including the subtractive pairs such as <code>CM</code> and <code>IV</code>. For each, take as many copies as fit and subtract them. Because the subtractive forms are in the table, greedy choice is always right and there are at most 13 steps.</p>"
 time_complexity = "O(1) (at most 13 steps)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>count, num = divmod(num, value)</code> gets the number of copies and the remainder in one call, and <code>symbol * count</code> repeats the symbol (an empty string when <code>count</code> is 0, so no branch is needed). The pieces are collected in a list and joined once.</p>"
 
 [[test_cases]]
 input = "3"

@@ -40,10 +40,17 @@ text = "<p>Carry a running total in a variable and append it after each step.</p
 
 [[approaches]]
 name = "Accumulate"
-description = "<p>Keep a <code>total</code> and append it after adding each element.</p>"
+description = "<p>Keep a total, add each element to it, and record the total after every addition. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+from itertools import accumulate
+
+def running_sum(nums: list[int]) -> list[int]:
+    return list(accumulate(nums))
+'''
+pythonic = "<p><code>itertools.accumulate</code> yields running totals, which is exactly this problem, so the <code>total</code> variable, the <code>out</code> list and the loop all disappear. <code>list(...)</code> collects the lazy result.</p>"
 
 [[trace_notes]]
 line = 2

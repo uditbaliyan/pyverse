@@ -44,16 +44,28 @@ text = "<p><code>zip</code> stops at the shorter list: <code>zip(items, items[1:
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop i from 0 to len-2.</p>"
+description = "<p>Loop over the items, remembering the previous one, and from the second item onwards record the pair (previous, current).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def adjacent_pairs(items: list[int]) -> list[tuple[int, int]]:
+    pairs = []
+    previous = None
+    for position, item in enumerate(items):
+        if position:
+            pairs.append((previous, item))
+        previous = item
+    return pairs
+'''
+pythonic = "<p><code>enumerate</code> gives the position so the first item can be skipped, and <code>if position:</code> uses truthiness since 0 is false. It works, but see how much simpler the one-liner is.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Pair the list with itself shifted by one place. Each item meets its successor, and <code>zip</code> stops when the shorter list runs out, so the last item needs no special case.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>zip(items, items[1:])</code> pairs every element with the next, and <code>list(...)</code> turns the lazy <code>zip</code> into the list the signature promises. This is the standard idiom for \"neighbouring pairs\".</p>"
 
 [[test_cases]]
 input = "[1, 2, 3, 4]"

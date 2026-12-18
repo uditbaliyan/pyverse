@@ -46,16 +46,28 @@ text = "<p>Compare the value at the read index with the last value you wrote, at
 
 [[approaches]]
 name = "Set then sort"
-description = "<code>sorted(set(nums))</code>"
+description = "<p>Put the values in a set and sort it again. It is short and correct, but it ignores that the list was already sorted, so it pays O(n log n) for a sort that is not needed.</p>"
 time_complexity = "O(n log n)"
 space_complexity = "O(n)"
+code = '''
+def remove_duplicates(nums: list[int]) -> list[int]:
+    return sorted(set(nums))
+'''
+pythonic = "<p>A set removes duplicates and <code>sorted(...)</code> returns a new ascending list, so it works even if the input were not sorted.</p>"
 
 [[approaches]]
 name = "Two pointers"
-description = "<p>Write only values that differ from the last written one.</p>"
+description = "<p>Equal values are neighbours in a sorted list, so keep a <code>write</code> position and copy a value forward only when it differs from the last one written. One pass, O(n).</p>"
 time_complexity = "O(n)"
 space_complexity = "O(1) beyond the copy"
 is_optimal = true
+pythonic_code = '''
+from itertools import groupby
+
+def remove_duplicates(nums: list[int]) -> list[int]:
+    return [key for key, _ in groupby(nums)]
+'''
+pythonic = "<p><code>itertools.groupby</code> groups equal neighbours, and its key is the repeated value, so listing the keys is exactly \"each distinct value once, in order\". The reference's <code>read</code> and <code>write</code> indexes and the <code>if not nums</code> guard disappear, because <code>groupby</code> of an empty list is empty.</p>"
 
 [[trace_notes]]
 line = 7

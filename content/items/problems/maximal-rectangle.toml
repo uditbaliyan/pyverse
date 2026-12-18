@@ -52,16 +52,50 @@ text = "<p>Update the heights row by row (reset to 0 on a zero cell) and run the
 
 [[approaches]]
 name = "Check every rectangle"
-description = "<p>Try all pairs of corners and verify they hold only ones.</p>"
+description = "<p>For every top-left corner, extend the rectangle downwards one row at a time, tracking the narrowest run of ones available in any row so far, and compute the area at each depth. Correct, but it re-measures run widths many times.</p>"
 time_complexity = "O(rows^2 * cols^2)"
 space_complexity = "O(1)"
+code = '''
+def maximal_rectangle(matrix: list[list[int]]) -> int:
+    rows, cols = len(matrix), len(matrix[0])
+    best = 0
+    for top in range(rows):
+        for left in range(cols):
+            limit = cols
+            for bottom in range(top, rows):
+                width = 0
+                while left + width < cols and matrix[bottom][left + width] == 1:
+                    width += 1
+                limit = min(limit, width)
+                if limit == 0:
+                    break
+                best = max(best, limit * (bottom - top + 1))
+    return best
+'''
+pythonic = "<p><code>rows, cols = len(matrix), len(matrix[0])</code> names the dimensions in one assignment, and <code>min(limit, width)</code> tracks the narrowest row. The <code>break</code> stops going down as soon as a row has no ones at that column.</p>"
 
 [[approaches]]
 name = "Histogram per row"
-description = "<p>Reuse the largest-rectangle stack scan for each row's heights.</p>"
+description = "<p>Treat each row as the bottom of a histogram whose bar heights are the number of consecutive ones ending in that row, then run the largest-rectangle stack scan on it. Updating the heights is O(cols) per row, so O(rows · cols) overall.</p>"
 time_complexity = "O(rows * cols)"
 space_complexity = "O(cols)"
 is_optimal = true
+pythonic_code = '''
+def maximal_rectangle(matrix: list[list[int]]) -> int:
+    heights = [0] * len(matrix[0])
+    best = 0
+    for row in matrix:
+        heights = [h + 1 if cell == 1 else 0 for h, cell in zip(heights, row)]
+        stack = []
+        for i, current in enumerate([*heights, 0]):
+            while stack and heights[stack[-1]] >= current:
+                height = heights[stack.pop()]
+                left = stack[-1] if stack else -1
+                best = max(best, height * (i - left - 1))
+            stack.append(i)
+    return best
+'''
+pythonic = "<p><code>zip(heights, row)</code> pairs each column's height with its cell, so the heights are rebuilt by a comprehension instead of an indexed loop. <code>enumerate([*heights, 0])</code> appends the zero sentinel, removing the special <code>if i &lt; len(heights)</code> case.</p>"
 
 [[trace_notes]]
 line = 6

@@ -51,16 +51,33 @@ text = "<p>Anchor the pattern with <code>^</code> and <code>$</code> and wrap th
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Check with split(\"@\") and manual rules.</p>"
+description = "<p>Split the address at the single <code>@</code>, then split the part after it at its last dot, and check that each piece is non-empty and uses only allowed characters. Several small checks that a pattern would state at once.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def is_valid_email(email: str) -> bool:
+    def valid_chars(text: str) -> bool:
+        return bool(text) and all(ch.isalnum() or ch in "_.-" for ch in text)
+
+    name, at, rest = email.partition("@")
+    domain, dot, tld = rest.rpartition(".")
+    return bool(at and dot) and valid_chars(name) and valid_chars(domain) and valid_chars(tld) and "." not in tld and "-" not in tld
+'''
+pythonic = "<p><code>str.partition</code> and <code>rpartition</code> split at the first or last separator and always return three parts, with an empty separator when it is missing, so the \"is there an <code>@</code>\" test is just <code>at</code>. <code>all(...)</code> over a generator checks every character.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>One regular expression states the shape: allowed characters, an <code>@</code>, allowed characters, a dot, and a final word. <code>re.match</code> returns a match object or <code>None</code>, so wrapping it in <code>bool</code> gives the answer.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+import re
+
+def is_valid_email(email: str) -> bool:
+    return re.fullmatch(r"[\w.-]+@[\w.-]+\.\w+", email) is not None
+'''
+pythonic = "<p><code>re.fullmatch</code> requires the whole string to match, so the <code>^</code> and <code>$</code> anchors are not needed (and <code>$</code> would wrongly accept a trailing newline). <code>is not None</code> turns the match object into a real bool.</p>"
 
 [[test_cases]]
 input = "'user@example.com'"

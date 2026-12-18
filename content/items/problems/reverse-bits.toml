@@ -46,16 +46,22 @@ text = "<p>Repeat exactly 32 times: <code>result = (result &lt;&lt; 1) | (n &amp
 
 [[approaches]]
 name = "String reversal"
-description = "<p>Format as 32-bit binary, reverse the string, parse it back.</p>"
+description = "<p>Format the number as exactly 32 binary digits (zero-padded), reverse that string and read it back as a binary number.</p>"
 time_complexity = "O(32)"
 space_complexity = "O(32)"
+code = '''
+def reverse_bits(n: int) -> int:
+    return int(format(n, "032b")[::-1], 2)
+'''
+pythonic = "<p><code>format(n, \"032b\")</code> produces 32 binary digits with leading zeros, <code>[::-1]</code> reverses the string, and <code>int(..., 2)</code> parses it as base 2.</p>"
 
 [[approaches]]
 name = "Bit shifting"
-description = "<p>Move one bit per iteration.</p>"
+description = "<p>Do it with arithmetic, 32 times: shift the result left to make room, copy in the lowest bit of <code>n</code>, and shift <code>n</code> right. Bits leave <code>n</code> from the bottom and enter the result from the bottom, which reverses their order.</p>"
 time_complexity = "O(32)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>(result &lt;&lt; 1) | (n &amp; 1)</code> shifts and sets the new lowest bit in one expression, <code>n &gt;&gt;= 1</code> shifts in place, and <code>_</code> marks the loop counter as unused.</p>"
 
 [[test_cases]]
 input = "43261596"

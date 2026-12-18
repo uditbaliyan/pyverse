@@ -45,16 +45,25 @@ text = "<p>Use <code>{}</code> as the fallback for the outer lookup so the secon
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>try/except KeyError.</p>"
+description = "<p>Try the double lookup and catch the <code>KeyError</code> that a missing key raises, returning the default instead. This is the EAFP style: try it, handle the failure.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
+code = '''
+def safe_nested_get(data: dict, outer: str, inner: str) -> object:
+    try:
+        return data[outer][inner]
+    except KeyError:
+        return "default"
+'''
+pythonic = "<p>Catching the specific <code>KeyError</code>, not a bare <code>except</code>, means only the missing-key case is handled and real bugs still surface.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>dict.get(key, default)</code> returns the default when the key is missing, so giving an empty dictionary as the first default lets the second <code>.get</code> run safely and supply the final default.</p>"
 time_complexity = "O(1)"
 space_complexity = "O(1)"
 is_optimal = true
+pythonic = "<p><code>data.get(outer, {})</code> returns <code>{}</code> when <code>outer</code> is missing, so <code>.get(inner, \"default\")</code> still works on it. Chaining the two <code>.get</code> calls replaces a try/except block.</p>"
 
 [[test_cases]]
 input = "{'a': {'b': 1}}, 'a', 'b'"

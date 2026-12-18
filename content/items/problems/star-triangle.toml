@@ -41,16 +41,32 @@ text = "<code>lines.append(\"*\" * row)</code> for each row from 1 to height."
 
 [[approaches]]
 name = "Inner loop"
-description = "<p>Add one star at a time inside a second loop.</p>"
+description = "<p>Add one star at a time inside a second loop until the line has <code>row</code> stars, then store the line.</p>"
 time_complexity = "O(height^2)"
 space_complexity = "O(height^2)"
+code = '''
+def star_triangle(height: int) -> list[str]:
+    lines = []
+    for row in range(1, height + 1):
+        line = ""
+        for _ in range(row):
+            line += "*"
+        lines.append(line)
+    return lines
+'''
+pythonic = "<p>The inner loop only repeats a character, which is what string multiplication does without a loop.</p>"
 
 [[approaches]]
 name = "String repetition"
-description = "<p>Multiply the string by the row number.</p>"
+description = "<p>Line <code>row</code> is <code>row</code> stars, so multiply the string <code>\"*\"</code> by the row number and collect one line per row.</p>"
 time_complexity = "O(height^2)"
 space_complexity = "O(height^2)"
 is_optimal = true
+pythonic_code = '''
+def star_triangle(height: int) -> list[str]:
+    return ["*" * row for row in range(1, height + 1)]
+'''
+pythonic = "<p>A loop whose body only appends one computed value is a list comprehension, and <code>\"*\" * row</code> repeats the string instead of building the line character by character.</p>"
 
 [[trace_notes]]
 line = 4

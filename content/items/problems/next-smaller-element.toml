@@ -47,16 +47,34 @@ text = "<p>Pop those useless values, read the top as the answer (if any), then p
 
 [[approaches]]
 name = "Scan right for each element"
-description = "<p>For every index walk right until a smaller value is found.</p>"
+description = "<p>For each element, scan to the right for the first strictly smaller value. A long non-decreasing run is rescanned from each element, so O(n²).</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(1)"
+code = '''
+def next_smaller_element(arr: list[int]) -> list[int]:
+    return [next((y for y in arr[i + 1 :] if y < x), -1) for i, x in enumerate(arr)]
+'''
+pythonic = "<p><code>enumerate(arr)</code> supplies each value with its position, and the slice <code>arr[i + 1 :]</code> is the part to its right. <code>next(..., -1)</code> returns the first smaller value or -1.</p>"
 
 [[approaches]]
 name = "Right-to-left stack"
-description = "<p>Each value is pushed and popped at most once.</p>"
+description = "<p>Go from right to left with a stack holding candidates for \"next smaller\". Pop everything that is not smaller than the current value (it can never be the answer for anything further left), then the top, if any, is the answer. Push the current value. Each value is pushed and popped once.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic_code = '''
+def next_smaller_element(arr: list[int]) -> list[int]:
+    result = [-1] * len(arr)
+    stack = []
+    for i, value in reversed(list(enumerate(arr))):
+        while stack and stack[-1] >= value:
+            stack.pop()
+        if stack:
+            result[i] = stack[-1]
+        stack.append(value)
+    return result
+'''
+pythonic = "<p><code>reversed(list(enumerate(arr)))</code> walks the pairs from the end, so the index and the value come together and the loop no longer needs <code>range(len(arr) - 1, -1, -1)</code> plus <code>arr[i]</code> lookups.</p>"
 
 [[trace_notes]]
 line = 5

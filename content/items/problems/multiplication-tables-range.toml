@@ -44,10 +44,18 @@ text = "<p>Create a fresh <code>row = []</code> inside the outer loop, fill it, 
 
 [[approaches]]
 name = "Nested loops"
-description = "<p>Outer loop over multipliers, inner loop over numbers.</p>"
+description = "<p>Each row corresponds to one multiplier <code>k</code>, and holds a fact for every number from <code>start</code> to <code>end</code>. Loop over <code>k</code> outside and <code>n</code> inside, formatting each fact as <code>\"n x k = product\"</code>.</p>"
 time_complexity = "O(upto * (end - start + 1))"
 space_complexity = "O(upto * (end - start + 1))"
 is_optimal = true
+pythonic_code = '''
+def multiplication_tables(start: int, end: int, upto: int) -> list[list[str]]:
+    return [
+        [f"{n} x {k} = {n * k}" for n in range(start, end + 1)]
+        for k in range(1, upto + 1)
+    ]
+'''
+pythonic = "<p>An f-string formats the fact in one piece, and nested comprehensions replace the two <code>append</code> loops: the outer one builds the rows, the inner one builds the cells of a row, and the f-string can hold an expression such as <code>{n * k}</code> directly.</p>"
 
 [[trace_notes]]
 line = 4

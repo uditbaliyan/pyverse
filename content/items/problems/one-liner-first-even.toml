@@ -44,16 +44,25 @@ text = "<p><code>next((x for x in nums if x % 2 == 0), None)</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and return as soon as you see an even number.</p>"
+description = "<p>Loop over the numbers and return the first even one; if the loop ends, return <code>None</code>.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def first_even(nums: list[int]) -> int | None:
+    for x in nums:
+        if x % 2 == 0:
+            return x
+    return None
+'''
+pythonic = "<p>Returning from inside the loop is the early exit, and an explicit <code>return None</code> at the end documents the \"not found\" result.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p>Ask for the first item of a generator of even numbers, with <code>None</code> as the default for an exhausted generator. The generator is lazy, so nothing is examined after the first match.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>next(...)</code> with a second argument is the idiom for \"first match or a default\", and the generator expression <code>(x for x in nums if x % 2 == 0)</code> does not build a list.</p>"
 
 [[test_cases]]
 input = "[1, 3, 4, 6]"

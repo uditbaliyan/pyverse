@@ -50,16 +50,37 @@ text = "<p>For row <code>r</code> (from 0), the gap is <code>2 * r - 1</code> sp
 
 [[approaches]]
 name = "Character grid"
-description = "<p>Create a row of spaces and set the two end positions.</p>"
+description = "<p>Start each row as a list of spaces exactly as wide as the row, then write the row's letter into the first and last positions. Row 0 is one cell wide, so both writes land on the same cell and it comes out as a single letter.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
+code = '''
+def hollow_letter_triangle(n: int) -> list[str]:
+    rows = []
+    for row in range(n):
+        letter = chr(ord("A") + row)
+        cells = [" "] * (2 * row + 1)
+        cells[0] = cells[-1] = letter
+        rows.append("".join(cells))
+    return rows
+'''
+pythonic = "<p><code>cells[0] = cells[-1] = letter</code> is a chained assignment that sets both ends in one statement, and <code>[\" \"] * (2 * row + 1)</code> creates the blank row. The row is joined into a string once at the end.</p>"
 
 [[approaches]]
 name = "Letter, gap, letter"
-description = "<p>Build each row from the gap size.</p>"
+description = "<p>Every row after the first is its letter, a gap of <code>2 * row - 1</code> spaces, and the letter again. The gap grows by two per row, so each row follows directly from its index with no grid to edit.</p>"
 time_complexity = "O(n^2)"
 space_complexity = "O(n^2)"
 is_optimal = true
+pythonic_code = '''
+from string import ascii_uppercase
+
+def hollow_letter_triangle(n: int) -> list[str]:
+    return [
+        letter + " " * (2 * row - 1) + letter if row else letter
+        for row, letter in enumerate(ascii_uppercase[:n])
+    ]
+'''
+pythonic = "<p>The reference computes each letter with <code>chr(ord(\"A\") + row)</code>. <code>string.ascii_uppercase[:n]</code> is simply the first <code>n</code> capitals, and <code>enumerate</code> pairs each with its row number so one comprehension covers the whole triangle.</p>"
 
 [[trace_notes]]
 line = 8

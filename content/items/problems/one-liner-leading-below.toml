@@ -50,16 +50,27 @@ text = "<p><code>list(takewhile(lambda x: x &lt; limit, nums))</code></p>"
 
 [[approaches]]
 name = "Explicit loop"
-description = "<p>Loop and break at the first item that is too big.</p>"
+description = "<p>Loop over the items, stop at the first one that is not below the limit, and collect everything before it.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
+code = '''
+def leading_below(nums: list[int], limit: int) -> list[int]:
+    result = []
+    for x in nums:
+        if x >= limit:
+            break
+        result.append(x)
+    return result
+'''
+pythonic = "<p><code>break</code> ends the loop at the first item that is too big, which is why later small items are not collected.</p>"
 
 [[approaches]]
 name = "Single expression"
-description = "<p>Say it in one line with built-ins, slicing or a comprehension.</p>"
+description = "<p><code>takewhile</code> yields items from the front for as long as a condition holds and stops for good at the first failure, which is exactly the \"leading run\" the problem asks for.</p>"
 time_complexity = "O(n)"
 space_complexity = "O(n)"
 is_optimal = true
+pythonic = "<p><code>takewhile(lambda x: x &lt; limit, nums)</code> takes the predicate first and the iterable second; the <code>lambda</code> closes over <code>limit</code>. <code>list(...)</code> collects the lazily produced items.</p>"
 
 [[test_cases]]
 input = "[1, 3, 5, 2, 7], 5"
