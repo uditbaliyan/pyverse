@@ -1,0 +1,37 @@
+{% extends "base.html" %}{# ADAPT if your base is named differently #}
+{% load static %}
+{% block title %}{{ title }} · PyVerse{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/browse.css' %}">
+<main class="pv-browse">
+  <nav class="pv-crumbs" aria-label="Breadcrumb">
+    {% for label, href in crumbs %}{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}{% if not forloop.last %}<i>/</i>{% endif %}{% endfor %}
+  </nav>
+  <h1>{{ title }}</h1>
+  {% if lede %}<p class="pv-lede">{{ lede }}</p>{% endif %}
+  {% if callout %}<p class="pv-callout">{{ callout.text }} <a href="{{ callout.href }}">{{ callout.label }}</a></p>{% endif %}
+  <p class="pv-meta">{{ meta }}</p>
+  {% if show_filter %}
+  <label class="pv-label" for="pv-filter">Find a topic</label>
+  <input id="pv-filter" class="pv-input" type="search" autocomplete="off" data-pv-filter>
+  {% endif %}
+  {% for g in groups %}
+  <section class="pv-group" data-pv-group>
+    {% if g.title %}<h2>{{ g.title }}</h2>{% endif %}
+    <ul class="pv-grid">
+      {% for t in g.tiles %}
+      <li data-pv-item data-q="{{ t.title|lower }}">
+        <a class="pv-tile" href="{{ t.href }}">
+          <span class="pv-tile-title">{{ t.title }}</span>
+          {% if t.count %}<span class="pv-tile-count">{{ t.count }}</span>{% endif %}
+          {% if t.blurb %}<span class="pv-tile-blurb">{{ t.blurb }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="pv-empty" hidden>No match.</p>
+</main>
+<script src="{% static 'js/browse-filter.js' %}" defer></script>
+{% endblock %}

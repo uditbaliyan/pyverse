@@ -1,0 +1,12 @@
+{% load static %}
+{# Practice-home Quiz card: subjects only (never topics). Context: quiz_subjects (list[Tile]), quiz_url, quiz_questions #}
+<link rel="stylesheet" href="{% static 'css/browse.css' %}">
+<section class="pv-card">
+  <h2>Quiz</h2>
+  <p class="pv-sub">Short questions with instant feedback and the reason why.</p>
+  <p class="pv-meta">{{ quiz_subjects|length }} subjects · {{ quiz_questions }} questions</p>
+  <ul class="pv-chips">
+    {% for s in quiz_subjects|slice:":6" %}<li><a href="{{ s.href }}">{{ s.title }} · {{ s.count }}</a></li>{% endfor %}
+  </ul>
+  <a class="pv-btn" href="{{ quiz_url }}">All subjects →</a>
+</section>
