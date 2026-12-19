@@ -4,7 +4,7 @@
 
 {% comment %}
 `/practice/`: two doors, Problems and Quiz, and nothing else. Each door is a
-name, one line, its biggest topics as chips and "All N topics →". The Continue
+name, one line, its biggest topics (Quiz: subjects) as chips and "All N topics →". The Continue
 strip is filled in by the browser from the learner's own progress and stays
 hidden when there is none.
 {% endcomment %}
@@ -22,7 +22,9 @@ hidden when there is none.
 {% block content %}
   <div class="page-container pv-practice pt-7 pb-[90px]">
     {% include "components/page_header.html" with title="Practice" subtitle="Pick one way to practise. You choose it once and stay in it." %}
-    <section class="mb-8 border-[3px] border-ink bg-bg-2 p-5 shadow-card"
+    {% include "components/stripe.html" %}
+    <section class="pv-tile mb-8 border-[3px] border-ink bg-bg-2 p-5 shadow-card"
+             style="--tile: var(--pop-5)"
              aria-labelledby="continue-h"
              data-continue
              hidden>
@@ -40,14 +42,14 @@ hidden when there is none.
     </div>
     <div class="grid gap-6 md:grid-cols-2">
       {% for door in doors %}
-        <section class="flex flex-col border-[3px] border-ink bg-bg-2 p-6 shadow-card"
+        <section class="pv-tile flex flex-col border-[3px] border-ink bg-bg-2 p-6 shadow-card"
                  aria-labelledby="door-{{ door.kind }}">
           <h2 id="door-{{ door.kind }}"
               class="font-black text-3xl tracking-tight text-ink">
             <a href="{{ door.url }}" class="no-underline hover:text-red">{{ door.label }}</a>
           </h2>
           <p class="mt-2 text-body-txt">{{ door.blurb }}</p>
-          <p class="mt-2 font-mono text-xs text-muted">{{ door.unit }} · {{ door.topic_count }} topic{{ door.topic_count|pluralize }}</p>
+          <p class="mt-2 font-mono text-xs text-muted">{{ door.unit }} · {{ door.index_count }} {{ door.index_noun }}{{ door.index_count|pluralize }}</p>
           {% if door.chips %}
             <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
               {% for chip in door.chips %}
@@ -59,30 +61,31 @@ hidden when there is none.
             </ul>
           {% endif %}
           <p class="mt-auto pt-6">
-            <a href="{{ door.url }}" class="btn">All {{ door.topic_count }} topic{{ door.topic_count|pluralize }} →</a>
+            <a href="{{ door.url }}"
+               class="btn">All {{ door.index_count }} {{ door.index_noun }}{{ door.index_count|pluralize }} →</a>
           </p>
         </section>
       {% endfor %}
     </div>
     {# Parsons / Black Box / Predict: drill types built from the problems, one link each. #}
     {% if drill_types %}
-      <section class="mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card"
+      <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card"
+               style="--tile: var(--pop-3)"
                aria-labelledby="drills-h">
         <h2 id="drills-h" class="font-black text-2xl tracking-tight text-ink">Drills</h2>
         <p class="max-w-[60ch] text-body-txt">Short drills built from the problems: arrange the lines of a solution, read the code, or work out the function from its inputs and outputs.</p>
         <ul class="flex list-none flex-wrap gap-3 p-0">
           {% for drill in drill_types %}
             <li>
-              <a href="{{ drill.url }}"
-                 class="btn"
-                 title="{{ drill.intro }}">{{ drill.title }} →</a>
+              <a href="{{ drill.url }}" class="btn" title="{{ drill.intro }}">{{ drill.title }} →</a>
             </li>
           {% endfor %}
         </ul>
       </section>
     {% endif %}
     {# A secondary strip, not a third door: Practice home keeps exactly two (problems, quiz). #}
-    <section class="mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-4)"
              aria-labelledby="notebooks-h">
       <div>
         <h2 id="notebooks-h" class="font-black text-2xl tracking-tight text-ink">

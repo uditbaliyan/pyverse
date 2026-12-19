@@ -16,6 +16,7 @@ from django.shortcuts import render
 from pyverse import seo
 from pyverse.catalog import practice
 
+SUBJECT_FILTER_MIN = 12  # a subject filter on a short list is noise
 _FIRST_PAGE_N = 2  # ``page/1/`` is the topic URL itself: it must 404
 
 
@@ -34,10 +35,10 @@ def breadcrumb_ld(request, trail):
     return json.dumps(ld).replace("<", "\\u003c")
 
 
-def _chrome(request, kind=None, topic=None, page=1):
+def _chrome(request, kind=None, topic=None, page=1, area=None):
     """Breadcrumbs and SEO text shared by every Practice screen."""
-    trail = practice.trail(kind, topic)
-    title, description = practice.seo_for(kind, topic, page)
+    trail = practice.trail(kind, topic, area)
+    title, description = practice.seo_for(kind, topic, page, area)
     return {
         "trail": trail[:-1],
         "current": trail[-1][0],
@@ -67,7 +68,7 @@ def home(request):
 
 
 def grid(request, kind):
-    """``/<kind>/``: every non-empty topic, grouped by area."""
+    """``/<kind>/``: Problems list every topic by area; Quiz lists only subjects."""
     found = practice.areas(kind)
     topic_total = sum(len(a.topics) for a in found)
     total = sum(a.count for a in found)
@@ -78,6 +79,28 @@ def grid(request, kind):
         "areas": found,
         "topic_total": topic_total,
         "meta": f"{topic_total} topics · {practice.plural(total, kind)}",
+    }
+    if kind == practice.QUIZ:
+        ctx["meta"] = (
+            f"{len(found)} subjects · {topic_total} topics · "
+            f"{practice.plural(total, kind)}"
+        )
+        ctx["show_filter"] = len(found) > SUBJECT_FILTER_MIN
+        return render(request, "catalog/practice/areas.html", ctx)
+    return render(request, "catalog/practice/grid.html", ctx)
+
+
+def area(request, kind, area):
+    """``/quiz/<area>/``: the topics of one subject."""
+    found = practice.find_area(kind, area)
+    ctx = {
+        **_chrome(request, kind, area=found),
+        "kind": kind,
+        "label": found.title,
+        "areas": [found],
+        "single_area": True,
+        "topic_total": len(found.topics),
+        "meta": (f"{len(found.topics)} topics · {practice.plural(found.count, kind)}"),
     }
     return render(request, "catalog/practice/grid.html", ctx)
 

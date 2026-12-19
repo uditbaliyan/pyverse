@@ -318,3 +318,10 @@ h3.font-black:not(.pe-console *) { font-stretch: 88%; }
   margin-left: 0.07em;
   background: var(--pop-1);
 }
+
+/* Tiles wrapped in list items (topic grids): the band colour follows the item,
+ * like the `a.card` rule above, so a row of topics reads as the colour rail. */
+li:nth-child(5n + 2) > .pv-tile { --tile: var(--pop-2); }
+li:nth-child(5n + 3) > .pv-tile { --tile: var(--pop-3); }
+li:nth-child(5n + 4) > .pv-tile { --tile: var(--pop-4); }
+li:nth-child(5n + 5) > .pv-tile { --tile: var(--pop-5); }

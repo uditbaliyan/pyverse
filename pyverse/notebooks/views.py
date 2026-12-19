@@ -50,8 +50,16 @@ def lab(request):
 def index(request):
     full = [("Home", "/"), ("Notebook Challenges", data.BASE)]
     ctx = {
-        "chapters": data.chapters(),
+        "chapters": [
+            {
+                **c,
+                "url": data.chapter_path(c["key"]),
+                "keys": [i.key for i in c["challenges"]],
+            }
+            for c in data.chapters()
+        ],
         "total": len(data.load_all()),
+        "meta": f"{len(data.chapters())} chapters · {len(data.load_all())} challenges",
         "seo_title": "Notebook Challenges: classic problems, solved in your browser",
         "seo_description": (
             "Interview-style problems laid out like a notebook: read the problem, "
@@ -67,6 +75,33 @@ def index(request):
     return render(request, "notebooks/index.html", ctx)
 
 
+def chapter(request, chapter):
+    """`/notebooks/<chapter>/`: the challenges of one chapter."""
+    found = data.get_chapter(chapter)
+    if found is None:
+        raise Http404
+    full = [
+        ("Home", "/"),
+        ("Notebook Challenges", data.BASE),
+        (found["title"], data.chapter_path(chapter)),
+    ]
+    count = len(found["challenges"])
+    ctx = {
+        "chapter": found,
+        "count": count,
+        "meta_line": f"{count} challenge{'' if count == 1 else 's'}",
+        "seo_title": f"{found['title']}: notebook challenges",
+        "seo_description": (
+            f"{count} {found['title']} interview problems as notebook challenges: "
+            "write code in a cell, run the unit test, check the reference solution."
+        ),
+        "trail": full[:-1],
+        "current": found["title"],
+        "breadcrumb_ld": _breadcrumbs(request, full),
+    }
+    return render(request, "notebooks/chapter.html", ctx)
+
+
 def challenge(request, chapter, slug):
     item = data.get(chapter, slug)
     if item is None:
@@ -75,7 +110,7 @@ def challenge(request, chapter, slug):
     full = [
         ("Home", "/"),
         ("Notebook Challenges", data.BASE),
-        (item.chapter_title, f"{data.BASE}#{item.chapter}"),
+        (item.chapter_title, data.chapter_path(item.chapter)),
         (item.name, item.path),
     ]
     ctx = {

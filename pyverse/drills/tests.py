@@ -192,6 +192,30 @@ def test_type_page_cards_carry_slugs_for_progress(seeded, client):
     assert "drill-progress.js" in response.content.decode()
 
 
+def test_type_page_groups_topics_by_area_like_problems(seeded, client):
+    from pyverse.catalog.models import Subject  # noqa: PLC0415
+
+    a = Subject.add_root(title="Alpha Area", slug="alpha-area", order=1)
+    b = Subject.add_root(title="Beta Area", slug="beta-area", order=2)
+    type_page = seeded.get_parent()
+    seeded.subject = a.add_child(title="One", slug="one")
+    seeded.save()
+    other = type_page.add_child(
+        instance=DrillTopicPage(
+            title="Zed topic",
+            slug="zed-topic",
+            subject=b.add_child(title="Two", slug="two"),
+        ),
+    )
+    other.save_revision().publish()
+    html = client.get(type_page.url).content.decode()
+    assert html.index("Alpha Area") < html.index("Beta Area")
+    assert html.count("data-topic-item") >= 2
+    assert 'class="mb-10" data-area' in html
+    assert "practice-nav.js" in html
+    assert 'aria-label="Breadcrumb"' in html
+
+
 # ── quiz type ───────────────────────────────────────────────────────────
 
 

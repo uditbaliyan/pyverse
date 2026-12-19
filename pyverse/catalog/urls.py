@@ -67,6 +67,8 @@ urlpatterns = [
     ),
     *_practice_routes("problems"),
     *_practice_routes("quiz"),
+    # Quiz only: ``/problems/<slug>/`` is a problem, so Problems have no area page.
+    path("quiz/<slug:area>/", practice_views.area, {"kind": "quiz"}, name="quiz-area"),
     path("question-bank/", views.hub, name="hub"),
     path("question-bank/<path:rest>/", views.subject_page, name="subject"),
 ]

@@ -3,7 +3,8 @@
 {% load seo_tags static %}
 
 {% comment %}
-`/problems/` and `/quiz/`: the topic grid for ONE kind, grouped by area. A topic
+`/problems/` (all topics, grouped by area) and `/quiz/<subject>/` (one subject's
+topics, `single_area`). A topic
 is its name and a count, nothing else. The filter is client-side; without
 JavaScript every topic is simply listed. Empty subjects are never passed in.
 {% endcomment %}
@@ -22,6 +23,7 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
   <div class="page-container pv-practice pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
     {% include "components/page_header.html" with title=label meta=meta %}
+    {% include "components/stripe.html" %}
     {% if areas %}
       <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
         <label for="topic-filter" class="form-label">Find a topic</label>
@@ -39,13 +41,17 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
         <section class="mb-10"
                  aria-labelledby="area-{{ area.subject.slug }}"
                  data-area>
-          <h2 id="area-{{ area.subject.slug }}"
-              class="font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
-          <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {% if single_area %}
+            <h2 id="area-{{ area.subject.slug }}" class="sr-only">{{ area.title }}</h2>
+          {% else %}
+            <h2 id="area-{{ area.subject.slug }}"
+                class="pv-area-h font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
+          {% endif %}
+          <ul class="{% if not single_area %}mt-4 {% endif %}grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {% for topic in area.topics %}
               <li data-topic-item data-topic-name="{{ topic.title|lower }}">
                 <a href="{{ topic.url }}"
-                   class="pv-topic flex min-h-11 items-center justify-between gap-3 border-[3px] border-ink bg-bg-2 p-4 no-underline shadow-card hover:shadow-card-h">
+                   class="pv-topic pv-tile pv-press flex min-h-11 items-center justify-between gap-3 border-[3px] border-ink bg-bg-2 p-4 no-underline">
                   <span class="font-bold text-ink">{{ topic.title }}</span>
                   <span class="font-mono text-xs text-muted">{{ topic.count }}</span>
                   <span class="sr-only">{{ topic.label }}</span>
@@ -55,7 +61,9 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
           </ul>
         </section>
       {% endfor %}
-      <p class="font-mono text-sm font-bold text-ink" data-topic-empty hidden>No topic matches that. Clear the box to see them all.</p>
+      <p class="font-mono text-sm font-bold text-ink"
+         data-topic-empty
+         hidden>No topic matches that. Clear the box to see them all.</p>
     {% else %}
       {% include "components/empty_state.html" with title="Nothing here yet" text="No topics have any of this yet. Check back soon." action_label="Back to Practice" action_url="/practice/" level="info" %}
     {% endif %}

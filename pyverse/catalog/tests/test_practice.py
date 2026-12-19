@@ -118,8 +118,36 @@ def test_doors_carry_at_most_five_chips_biggest_first(world):
     counts = [c.count for c in problems["chips"]]
     assert counts == sorted(counts, reverse=True)
     assert problems["topic_count"] == 3 + 7
-    assert len(quiz["chips"]) == 3  # noqa: PLR2004
+    # Quiz chips are subjects (areas), never topics: 317 topics do not fit a card.
+    assert [c.slug for c in quiz["chips"]] == ["basics", "algo"]
+    assert [c.url() for c in quiz["chips"]] == ["/quiz/basics/", "/quiz/algo/"]
+    assert (quiz["index_count"], quiz["index_noun"]) == (2, "subject")
+    assert (problems["index_count"], problems["index_noun"]) == (10, "topic")
     assert problems["unit"] == "38 problems"
+
+
+def test_find_area_and_quiz_trail(world):
+    area = practice.find_area("quiz", "basics")
+    assert [t.title for t in area.topics] == ["Strings", "Quizzes only"]
+    assert area.url() == "/quiz/basics/"
+    with pytest.raises(Http404):
+        practice.find_area("quiz", "nope")
+    topic = practice.find_topic("quiz", "basics", "strings")
+    assert [label for label, _ in practice.trail("quiz", topic)] == [
+        "Practice", "Quiz", "Basics", "Strings",
+    ]  # fmt: skip
+    # Problems stay Practice / Problems / Topic: no area page to link to.
+    topic = practice.find_topic("problems", "basics", "strings")
+    assert [label for label, _ in practice.trail("problems", topic)] == [
+        "Practice", "Problems", "Strings",
+    ]  # fmt: skip
+
+
+def test_sitemap_lists_quiz_subject_pages_but_not_problem_areas(world):
+    paths = [p for p, _ in practice.sitemap_entries()]
+    assert "/quiz/basics/" in paths
+    assert "/quiz/algo/" in paths
+    assert "/problems/basics/" not in paths
 
 
 def practice_world_problem(subject, i):

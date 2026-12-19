@@ -122,8 +122,25 @@ class Area:
         return self.subject.title
 
     @property
+    def slug(self) -> str:
+        return self.subject.slug
+
+    @property
+    def kind(self) -> str:
+        return self.topics[0].kind
+
+    @property
     def count(self) -> int:
         return sum(t.count for t in self.topics)
+
+    @property
+    def last(self) -> object:
+        return max((t.last for t in self.topics if t.last), default=None)
+
+    def url(self) -> str:
+        """``/quiz/<area>/``. Only Quiz has area pages: ``/problems/<area>/`` is
+        ambiguous with a problem slug (see ``check_slugs``)."""
+        return f"/{self.kind}/{self.slug}/"
 
 
 def _sort_key(subject: Subject) -> tuple[int, str]:
@@ -183,12 +200,24 @@ def topics(kind: str) -> list[Topic]:
     return _load()[kind]
 
 
-def areas(kind: str) -> list[Area]:
-    """Topics grouped by area, areas and topics in their authored order."""
+def _group_areas(found: list[Topic]) -> list[Area]:
     grouped: dict[int, Area] = {}
-    for topic in topics(kind):
+    for topic in found:
         grouped.setdefault(topic.area.pk, Area(topic.area)).topics.append(topic)
     return list(grouped.values())
+
+
+def areas(kind: str) -> list[Area]:
+    """Topics grouped by area, areas and topics in their authored order."""
+    return _group_areas(topics(kind))
+
+
+def find_area(kind: str, area_slug: str) -> Area:
+    """The area at ``/<kind>/<area>/``; 404 when it has no items."""
+    for area in areas(kind):
+        if area.slug == area_slug:
+            return area
+    raise Http404
 
 
 def _chips(found: list[Topic]) -> list[Topic]:
@@ -196,22 +225,37 @@ def _chips(found: list[Topic]) -> list[Topic]:
     return biggest[:CHIP_LIMIT]
 
 
+def _area_chips(found: list[Area]) -> list[Area]:
+    biggest = sorted(found, key=lambda a: (-a.count, a.title.lower()))
+    return biggest[:CHIP_LIMIT]
+
+
 def doors() -> list[dict]:
     """The two doors of the Practice home: Problems, then Quiz. Always both."""
     loaded = _load()
-    return [
-        {
-            "kind": kind,
-            "label": LABELS[kind],
-            "blurb": BLURBS[kind],
-            "url": f"/{kind}/",
-            "count": sum(t.count for t in loaded[kind]),
-            "unit": plural(sum(t.count for t in loaded[kind]), kind),
-            "topic_count": len(loaded[kind]),
-            "chips": _chips(loaded[kind]),
-        }
-        for kind in KINDS
-    ]
+    out = []
+    for kind in KINDS:
+        found = loaded[kind]
+        total = sum(t.count for t in found)
+        # Quiz is browsed subject first (317 topics do not fit on a card), so its
+        # chips and its "All N ..." link count subjects. Problems keep topics.
+        by_area = _group_areas(found) if kind == QUIZ else None
+        index = by_area if by_area is not None else found
+        out.append(
+            {
+                "kind": kind,
+                "label": LABELS[kind],
+                "blurb": BLURBS[kind],
+                "url": f"/{kind}/",
+                "count": total,
+                "unit": plural(total, kind),
+                "topic_count": len(found),
+                "index_count": len(index),
+                "index_noun": "subject" if kind == QUIZ else "topic",
+                "chips": _area_chips(by_area) if by_area is not None else _chips(found),
+            },
+        )
+    return out
 
 
 def find_topic(kind: str, area_slug: str, subject_slug: str) -> Topic:
@@ -412,7 +456,7 @@ def continue_data() -> list[dict]:
 # ── SEO / breadcrumbs ─────────────────────────────────────────────────────
 
 
-def trail(kind: str | None = None, topic: Topic | None = None):
+def trail(kind: str | None = None, topic: Topic | None = None, area=None):
     """``[(label, path)]`` of the *visible* breadcrumb: Practice / Kind / Topic.
 
     The last entry is the current page. The same list feeds the JSON-LD, so
@@ -421,13 +465,22 @@ def trail(kind: str | None = None, topic: Topic | None = None):
     out = [("Practice", "/practice/")]
     if kind:
         out.append((LABELS[kind], f"/{kind}/"))
+    # Quiz is browsed Practice / Quiz / Subject / Topic. ``area``: an Area or Subject.
+    owner = area or (topic.area if topic else None)
+    if kind == QUIZ and owner is not None:
+        out.append((owner.title, f"/{kind}/{owner.slug}/"))
     if topic:
         out.append((topic.title, topic.url()))
     return out
 
 
-def seo_for(kind: str | None = None, topic: Topic | None = None, page: int = 1):
-    """``(title, description)`` for the home, a kind's grid or a topic page."""
+def seo_for(
+    kind: str | None = None,
+    topic: Topic | None = None,
+    page: int = 1,
+    area: Area | None = None,
+):
+    """``(title, description)`` for the home, a grid, a quiz subject or a topic."""
     if kind is None:
         return (
             "Practice Python: problems and quizzes",
@@ -437,6 +490,14 @@ def seo_for(kind: str | None = None, topic: Topic | None = None, page: int = 1):
             ),
         )
     label = LABELS[kind]
+    if area is not None and topic is None:
+        return (
+            f"{area.title}: Python quiz questions by topic",
+            (
+                f"{plural(area.count, kind)} across {len(area.topics)} topics in "
+                f"{area.title}, with instant feedback and the reason why."
+            ),
+        )
     if topic is None:
         noun = "coding problems" if kind == PROBLEMS else "quiz questions"
         return (
@@ -469,6 +530,8 @@ def sitemap_entries() -> list[tuple[str, object]]:
         found = loaded[kind]
         last = max((t.last for t in found if t.last), default=None)
         out.append((f"/{kind}/", last))
+        if kind == QUIZ:
+            out.extend((a.url(), a.last) for a in _group_areas(found))
         for topic in found:
             out.extend((topic.url(p), topic.last) for p in range(1, topic.pages + 1))
     return sorted(out, key=lambda e: e[0])

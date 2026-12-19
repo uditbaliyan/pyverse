@@ -41,6 +41,13 @@
         solved += 1;
       }
     });
+    var tiles = document.querySelectorAll("[data-nb-chapter]");
+    Array.prototype.forEach.call(tiles, function (tile) {
+      var keys = tile.getAttribute("data-nb-chapter").split(",");
+      var n = keys.filter(function (k) { return get("pv-notebook:" + k) === "1"; }).length;
+      var out = tile.querySelector("[data-nb-solved]");
+      if (out && n) out.textContent = n + " of " + keys.length;
+    });
     var line = $("nb-progress");
     if (line) line.textContent = solved + " of " + line.getAttribute("data-total") + " solved";
   }

@@ -2,27 +2,60 @@
 
 {% load static %}
 
-{% comment %}`/drills/<type>/` — the topic groups, with how many items each holds.{% endcomment %}
+{% comment %}
+`/practice/<type>/` and `/drills/<type>/`: the topics of one drill type, grouped by
+area exactly like `/problems/`. A topic is its name and a count. The filter is
+client-side (practice-nav.js); without JavaScript every topic is listed.
+{% endcomment %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+{% endblock extra_head %}
 {% block content %}
-  <div class="page-container pt-7 pb-[90px]">
-    {% include "components/breadcrumb.html" with page=page %}
-    <h1 class="mt-2 font-black text-[clamp(30px,5vw,56px)] leading-[0.98] tracking-tighter">{{ page.title }}</h1>
-    {% if page.intro %}<p class="mt-5 max-w-[65ch] text-body-txt leading-relaxed">{{ page.intro }}</p>{% endif %}
-    <ul class="mt-9 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[14px] list-none p-0">
-      {% for topic in topics %}
-        <li>
-          <a href="{{ topic.page.url }}"
-             class="bg-bg-2 border-[3px] border-ink p-[16px] shadow-card pv-press no-underline text-ink flex justify-between items-baseline gap-3">
-            <span class="font-black text-[17px] tracking-tight">{{ topic.page.title }}</span>
-            <span class="font-mono text-[11px] text-muted whitespace-nowrap"
-                  data-drill-slugs="{{ topic.slugs }}"
-                  data-drill-store="{{ topic.store }}">{{ topic.count }} {{ item_noun }}{{ topic.count|pluralize }}</span>
-          </a>
-        </li>
-      {% empty %}
-        <li class="font-mono text-[12px] text-muted">No topics published yet.</li>
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "components/page_header.html" with page=page title=page.title subtitle=page.intro meta=meta %}
+    {% include "components/stripe.html" %}
+    {% if topics %}
+      {% if show_filter %}
+        <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+          <label for="topic-filter" class="form-label">Find a topic</label>
+          <input id="topic-filter"
+                 type="search"
+                 class="form-control"
+                 autocomplete="off"
+                 data-topic-filter />
+          <p class="mt-2 font-mono text-xs text-muted"
+             role="status"
+             aria-live="polite"
+             data-topic-status></p>
+        </div>
+      {% endif %}
+      {% for area in areas %}
+        <section class="mb-10" data-area>
+          {% if area.title and areas|length > 1 %}
+            <h2 class="pv-area-h font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
+          {% endif %}
+          <ul class="{% if area.title and areas|length > 1 %}mt-4 {% endif %}grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {% for topic in area.topics %}
+              <li data-topic-item data-topic-name="{{ topic.page.title|lower }}">
+                <a href="{{ topic.page.url }}"
+                   class="pv-topic pv-tile pv-press flex min-h-11 items-center justify-between gap-3 border-[3px] border-ink bg-bg-2 p-4 no-underline">
+                  <span class="font-bold text-ink">{{ topic.page.title }}</span>
+                  <span class="font-mono text-xs text-muted whitespace-nowrap"
+                        data-drill-slugs="{{ topic.slugs }}"
+                        data-drill-store="{{ topic.store }}">{{ topic.count }}</span>
+                  <span class="sr-only">{{ topic.count }} {{ item_noun }}{{ topic.count|pluralize }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
       {% endfor %}
-    </ul>
+      <p class="font-mono text-sm font-bold text-ink"
+         data-topic-empty
+         hidden>No topic matches that. Clear the box to see them all.</p>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nothing here yet" text="No topics are published for this yet. Check back soon." action_label="Back to Practice" action_url="/practice/" level="info" %}
+    {% endif %}
   </div>
 {% endblock content %}
 {% block extra_js %}
@@ -30,4 +63,5 @@
           data-map="{% static 'data/legacy-progress-map.json' %}"
           defer></script>
   <script src="{% static 'js/drill-progress.js' %}" defer></script>
+  <script src="{% static 'js/practice-nav.js' %}" defer></script>
 {% endblock extra_js %}

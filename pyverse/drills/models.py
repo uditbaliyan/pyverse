@@ -85,19 +85,48 @@ class DrillTypePage(SEOFields, Page):
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
+        from pyverse.catalog.models import Subject  # noqa: PLC0415
+
         topics = list(self.get_children().live().public().specific())
         context["item_noun"] = (
             "puzzle" if self.kind == self.Kind.PARSONS else "question"
         )
-        context["topics"] = [
-            {
-                "page": t,
-                "count": t.item_count(),
-                "slugs": ",".join(t.item_slugs()),
-                "store": t.progress_store,
-            }
-            for t in topics
-        ]
+        # Group under the topic's area (Python Basics / Data Structures &
+        # Algorithms ...) like /problems/ does. One group, or topics with no
+        # subject, render without a heading.
+        step = Subject.steplen
+        roots = {s.path: s for s in Subject.get_root_nodes()}
+        subjects = {s.pk: s for s in Subject.objects.all()}
+        groups: dict[str, dict] = {}
+        for t in topics:
+            subject = subjects.get(t.subject_id)
+            root = roots.get(subject.path[:step]) if subject else None
+            group = groups.setdefault(
+                root.path if root else "~",
+                {
+                    "title": root.title if root else "",
+                    "order": root.order if root else 10**6,
+                    "topics": [],
+                },
+            )
+            group["topics"].append(
+                {
+                    "page": t,
+                    "count": t.item_count(),
+                    "slugs": ",".join(t.item_slugs()),
+                    "store": t.progress_store,
+                },
+            )
+        ordered = sorted(groups.values(), key=lambda g: (g["order"], g["title"]))
+        context["areas"] = ordered
+        context["topics"] = [t for g in ordered for t in g["topics"]]
+        context["topic_total"] = len(topics)
+        context["item_total"] = sum(t["count"] for t in context["topics"])
+        context["meta"] = (
+            f"{len(topics)} topics · {context['item_total']} {context['item_noun']}"
+            f"{'' if context['item_total'] == 1 else 's'}"
+        )
+        context["show_filter"] = len(topics) > 12  # noqa: PLR2004
         return context
 
 

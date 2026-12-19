@@ -41,9 +41,8 @@ def title(page):
 # ── grids ─────────────────────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("kind", ["problems", "quiz"])
-def test_grid_lists_non_empty_topics_by_area_with_counts_only(world, client, kind):
-    page = html(client, f"/{kind}/")
+def test_problems_grid_lists_non_empty_topics_by_area_with_counts_only(world, client):
+    page = html(client, "/problems/")
     assert "data-topic-filter" in page
     assert "Find a topic" in page
     assert "Strings" in page
@@ -53,9 +52,57 @@ def test_grid_lists_non_empty_topics_by_area_with_counts_only(world, client, kin
     assert page.count("data-topic-item") == 3
 
 
+def test_quiz_grid_lists_subjects_only_never_topics(world, client):
+    page = html(client, "/quiz/")
+    assert page.count("data-topic-item") == 2  # Basics, Algorithms
+    assert "/quiz/basics/" in page
+    assert "/quiz/algo/" in page
+    assert "/quiz/basics/strings/" not in page  # one click down, not here
+    assert "data-topic-filter" not in page  # two subjects need no filter
+    assert "2 subjects · 3 topics" in page
+
+
+def test_quiz_subject_page_lists_its_topics_with_counts(world, client):
+    page = html(client, "/quiz/basics/")
+    assert page.count("data-topic-item") == 2  # Strings, Quizzes only
+    assert "/quiz/basics/strings/" in page
+    assert "/quiz/basics/quizzes-only/" in page
+    assert "/quiz/algo/search/" not in page
+    assert "data-topic-filter" in page
+    assert canonical(page) == "/quiz/basics/"
+    ld = json.loads(re.search(r'ld\+json">(.*?)</script>', page, re.S).group(1))
+    assert [i["name"] for i in ld["itemListElement"]] == ["Practice", "Quiz", "Basics"]
+
+
+def test_quiz_topic_page_breadcrumb_goes_through_its_subject(world, client):
+    page = html(client, "/quiz/basics/strings/")
+    ld = json.loads(re.search(r'ld\+json">(.*?)</script>', page, re.S).group(1))
+    assert [i["name"] for i in ld["itemListElement"]] == [
+        "Practice", "Quiz", "Basics", "Strings",
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize("url", ["/quiz/nope/", "/quiz/page/"])
+def test_unknown_quiz_subject_is_a_404(world, client, url):
+    assert get(client, url).status_code == HTTPStatus.NOT_FOUND
+
+
+def test_problems_have_no_subject_page(world, client):
+    # /problems/<slug>/ is a problem, so /problems/basics/ must not be a subject.
+    assert get(client, "/problems/basics/").status_code == HTTPStatus.NOT_FOUND
+
+
+def test_practice_home_quiz_door_shows_subjects(world, client):
+    page = html(client, "/practice/")
+    assert "All 2 subjects →" in page
+    assert "All 3 topics →" in page  # Problems keep topics
+    assert 'href="/quiz/basics/"' in page
+
+
 def test_kind_grids_never_list_the_other_kinds_topics(world, client):
     problems = html(client, "/problems/")
     quiz = html(client, "/quiz/")
+    quiz = html(client, "/quiz/basics/")
     assert "/problems/basics/lists/" in problems
     assert "/quiz/basics/lists/" not in quiz  # lists has a problem, no questions
     assert "/quiz/basics/quizzes-only/" in quiz
@@ -268,7 +315,9 @@ def test_legacy_problem_index_json_survives_an_empty_difficulty(world, client):
 
 
 def test_quiz_pager_links_are_named_by_aria_label_not_a_bare_page_word(
-    world, client, monkeypatch
+    world,
+    client,
+    monkeypatch,
 ):
     monkeypatch.setitem(practice.PAGE_SIZE, "quiz", 4)
     page = html(client, "/quiz/basics/strings/")

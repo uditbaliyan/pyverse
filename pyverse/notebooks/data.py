@@ -100,6 +100,14 @@ def chapters() -> list[dict]:
     return list(out.values())
 
 
+def chapter_path(key: str) -> str:
+    return f"{BASE}{key}/"
+
+
+def get_chapter(key: str) -> dict | None:
+    return next((c for c in chapters() if c["key"] == key), None)
+
+
 def neighbours(challenge: Challenge) -> tuple[Challenge | None, Challenge | None]:
     same = [c for c in load_all() if c.chapter == challenge.chapter]
     i = same.index(challenge)
@@ -107,5 +115,9 @@ def neighbours(challenge: Challenge) -> tuple[Challenge | None, Challenge | None
 
 
 def sitemap_entries() -> list[tuple[str, None]]:
-    """``(path, lastmod)``: the index and every challenge. No real date to give."""
-    return [(BASE, None), *[(c.path, None) for c in load_all()]]
+    """``(path, lastmod)``: the index, every chapter and every challenge."""
+    return [
+        (BASE, None),
+        *[(chapter_path(c["key"]), None) for c in chapters()],
+        *[(c.path, None) for c in load_all()],
+    ]

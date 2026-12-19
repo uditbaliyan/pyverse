@@ -48,10 +48,11 @@ def test_imported_html_carries_no_images_scripts_or_anchor_links(item):
         assert not re.search(r"<(img|script)\b|href=\"#", html)
 
 
-def test_sitemap_lists_the_index_and_every_challenge():
+def test_sitemap_lists_the_index_every_chapter_and_every_challenge():
     paths = [path for path, _lastmod in data.sitemap_entries()]
     assert paths[0] == "/notebooks/"
-    assert set(paths[1:]) == {c.path for c in CHALLENGES}
+    chapter_pages = {data.chapter_path(c["key"]) for c in data.chapters()}
+    assert set(paths[1:]) == chapter_pages | {c.path for c in CHALLENGES}
     assert "notebooks" in SITEMAPS
     assert [
         SITEMAPS["notebooks"]().location(e) for e in SITEMAPS["notebooks"]().items()
@@ -59,14 +60,43 @@ def test_sitemap_lists_the_index_and_every_challenge():
 
 
 @pytest.mark.django_db
-def test_index_links_every_challenge(client):
+def test_index_lists_chapters_only(client):
     response = client.get("/notebooks/")
     assert response.status_code == HTTPStatus.OK
     html = response.content.decode()
     assert "BreadcrumbList" in html
     assert re.search(r'rel="canonical" href="[^"]*/notebooks/"', html)
+    for chapter in data.chapters():
+        assert f'href="{data.chapter_path(chapter["key"])}"' in html
+    assert "Open all" in html  # the Jupyter callout stays
     for item in CHALLENGES:
+        assert f'href="{item.path}"' not in html
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("chapter", data.chapters(), ids=lambda c: c["key"])
+def test_chapter_page_links_every_challenge_of_the_chapter(client, chapter):
+    url = data.chapter_path(chapter["key"])
+    response = client.get(url)
+    assert response.status_code == HTTPStatus.OK
+    html = response.content.decode()
+    assert re.search(rf'rel="canonical" href="[^"]*{url}"', html)
+    for item in chapter["challenges"]:
         assert f'href="{item.path}"' in html
+    others = [c for c in CHALLENGES if c.chapter != chapter["key"]]
+    assert all(f'href="{c.path}"' not in html for c in others)
+
+
+@pytest.mark.django_db
+def test_unknown_chapter_is_a_404(client):
+    assert client.get("/notebooks/nope/").status_code == HTTPStatus.NOT_FOUND
+
+
+@pytest.mark.django_db
+def test_challenge_breadcrumb_links_to_its_chapter_page(client):
+    item = CHALLENGES[0]
+    html = client.get(item.path).content.decode()
+    assert f'href="{data.chapter_path(item.chapter)}"' in html
 
 
 @pytest.mark.django_db

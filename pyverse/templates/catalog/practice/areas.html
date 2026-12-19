@@ -1,0 +1,64 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% comment %}
+`/quiz/`: the subjects (areas) of Quiz, each with its question and topic count.
+Topics live one click down at `/quiz/<subject>/`, so this page stays short however
+many topics the bank grows to. The filter appears only on a long list.
+{% endcomment %}
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/practice.css' %}" />
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pv-practice pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    {% include "components/page_header.html" with title=label meta=meta %}
+    {% include "components/stripe.html" %}
+    {% if areas %}
+      {% if show_filter %}
+        <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+          <label for="topic-filter" class="form-label">Find a subject</label>
+          <input id="topic-filter"
+                 type="search"
+                 class="form-control"
+                 autocomplete="off"
+                 data-topic-filter />
+          <p class="mt-2 font-mono text-xs text-muted"
+             role="status"
+             aria-live="polite"
+             data-topic-status></p>
+        </div>
+      {% endif %}
+      <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {% for area in areas %}
+          <li data-topic-item data-topic-name="{{ area.title|lower }}">
+            <a href="{{ area.url }}"
+               class="pv-topic pv-tile pv-press flex min-h-11 flex-col gap-1 border-[3px] border-ink bg-bg-2 p-4 no-underline">
+              <span class="flex items-baseline justify-between gap-3">
+                <span class="font-bold text-ink">{{ area.title }}</span>
+                <span class="font-mono text-xs text-muted">{{ area.count }}</span>
+              </span>
+              <span class="font-mono text-xs text-muted">{{ area.topics|length }} topic{{ area.topics|length|pluralize }}</span>
+              <span class="sr-only">{{ area.count }} questions</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="mt-6 font-mono text-sm font-bold text-ink"
+         data-topic-empty
+         hidden>No subject matches that. Clear the box to see them all.</p>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nothing here yet" text="No topics have any of this yet. Check back soon." action_label="Back to Practice" action_url="/practice/" level="info" %}
+    {% endif %}
+  </div>
+  <script src="{% static 'js/practice-nav.js' %}" defer></script>
+{% endblock content %}
