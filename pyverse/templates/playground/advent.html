@@ -1,0 +1,44 @@
+{% extends "home/base_.html" %}
+
+{% block head_meta %}
+  <title>Advent of Code practice links | PyVerse</title>
+{% endblock head_meta %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    <h1 class="font-black text-[clamp(30px,5vw,56px)] tracking-tighter">Advent of Code practice</h1>
+    <p class="mt-4 max-w-[65ch] text-body-txt">
+      Read each puzzle and get your input on the official site, then solve it in the
+      <a class="underline" href="/playground/puzzle-solver/">puzzle solver</a>.
+      Tick a day when you finish it. Ticks are saved in this browser only.
+      PyVerse is not affiliated with Advent of Code.
+    </p>
+    {% for year, days in years %}
+      <details class="mt-4 border-[3px] border-ink bg-bg-2 p-4" {% if forloop.first %}open{% endif %}>
+        <summary class="font-black text-2xl">{{ year }}</summary>
+        <ul class="mt-3 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4 lg:grid-cols-6">
+          {% for day in days %}
+            <li class="flex items-center gap-2">
+              <input type="checkbox" data-day="{{ year }}-{{ day }}" aria-label="Solved {{ year }} day {{ day }}" />
+              <a class="underline" href="https://adventofcode.com/{{ year }}/day/{{ day }}" target="_blank" rel="noopener">Day {{ day }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script>
+    (function () {
+      var key = "pyverse:aoc", done = {};
+      try { done = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) {}
+      document.querySelectorAll("[data-day]").forEach(function (box) {
+        box.checked = !!done[box.dataset.day];
+        box.addEventListener("change", function () {
+          done[box.dataset.day] = box.checked;
+          try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+{% endblock extra_js %}
