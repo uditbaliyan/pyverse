@@ -128,6 +128,18 @@ def library_page(request, slug):
         ("Playground", "/playground/"),
         (f"{library.title} Playground", library.path),
     ]
+    engine, mark = "", "--" if library.language == "sql" else "//"
+    if library.language != "python":
+        source = Path(__file__).parent / "engines" / f"{library.language}.py"
+        engine = source.read_text(encoding="utf-8")
+    examples = [{"title": e.title, "code": e.code} for e in library.examples]
+    examples += [
+        {
+            "title": f"Challenge ({c['difficulty']}): {c['title']}",
+            "code": f"{mark} challenge: {c['id']}\n{mark} {c['prompt']}\n\n",
+        }
+        for c in library.challenges
+    ]
     ctx = {
         "library": library,
         "size_label": "" if library.needs_cdn else size_label(runtime_bytes()),
@@ -139,6 +151,8 @@ def library_page(request, slug):
         "runtime_payload": {
             "packages": list(library.packages),
             "preload": list(library.preload),
+            "engine": engine,
+            "challenges": list(library.challenges),
             "datasets": [
                 {"path": d.path, "content": d.content} for d in library.datasets
             ],
@@ -146,7 +160,8 @@ def library_page(request, slug):
         "page_config": {
             "slug": library.slug,
             "hashMax": hashcodec.MAX_ENCODED_CHARS,
-            "examples": [{"title": e.title, "code": e.code} for e in library.examples],
+            "language": library.language,
+            "examples": examples,
         },
         "seo_title": f"{library.title} Playground: run {library.title} in your browser",
         "seo_description": library.description,

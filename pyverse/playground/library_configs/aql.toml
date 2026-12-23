@@ -1,0 +1,46 @@
+title = "AQL"
+description = "Practise ArangoDB query basics on a users collection. This runs a teaching subset of AQL, not ArangoDB."
+language = "aql"
+
+[[datasets]]
+path = "data.json"
+content = '''
+{"users": [{"name": "Asha", "age": 31, "city": "Delhi"}, {"name": "Ben", "age": 25, "city": "Mumbai"}, {"name": "Chitra", "age": 42, "city": "Pune"}, {"name": "Dev", "age": 19, "city": "Delhi"}]}
+'''
+
+[[examples]]
+title = "Start here"
+code = '''
+FOR u IN users
+  FILTER u.age > 20
+  SORT u.age DESC
+  RETURN {name: u.name, age: u.age}
+'''
+
+[[challenges]]
+id = "delhi"
+title = "Who lives in Delhi"
+difficulty = "Easy"
+prompt = "Return the names of users in Delhi."
+solution = '''
+FOR u IN users FILTER u.city == "Delhi" RETURN u.name
+'''
+
+[[challenges]]
+id = "oldest"
+title = "Two oldest"
+difficulty = "Easy"
+prompt = "Return the names of the two oldest users, oldest first."
+solution = '''
+FOR u IN users SORT u.age DESC LIMIT 2 RETURN u.name
+'''
+ordered = true
+
+[[challenges]]
+id = "by-city"
+title = "Users per city"
+difficulty = "Medium"
+prompt = "Return {city, n} for each city."
+solution = '''
+FOR u IN users COLLECT city = u.city WITH COUNT INTO n RETURN {city: city, n: n}
+'''

@@ -94,6 +94,11 @@ self.onmessage = async function (event) {
         await pyodide.runPythonAsync(sources[i]);
       }
       runProgram = pyodide.globals.get("_pg_run");
+      if (config.engine) {
+        pyodide.globals.set("_CHALLENGES_JSON", JSON.stringify(config.challenges || []));
+        pyodide.runPython(config.engine);
+        runProgram = pyodide.globals.get("_pg_engine");
+      }
       (config.preload || []).forEach(function (name) {
         pyodide.runPython("import " + name);
       });

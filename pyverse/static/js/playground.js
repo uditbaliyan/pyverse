@@ -16,6 +16,7 @@
   var statusEl = document.getElementById("pg-status");
   var runBtn = document.getElementById("pg-run");
   var shareBtn = document.getElementById("pg-share");
+  if (config.language !== "python") traceBtn.hidden = true;
   var clearBtn = document.getElementById("pg-clear");
   var traceBtn = document.getElementById("pg-trace");
   var traceSection = document.getElementById("trace-section");
@@ -205,7 +206,7 @@
   function build() {
     if (window.CodeMirror) {
       editor = window.CodeMirror.fromTextArea(textarea, {
-        mode: "python",
+        mode: config.language === "python" ? "python" : null,
         lineNumbers: true,
         indentUnit: 4,
         matchBrackets: true,

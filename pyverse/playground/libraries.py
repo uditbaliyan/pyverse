@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LIBRARIES_DIR = Path(__file__).parent / "library_configs"
-ENABLED_PACKAGES: frozenset[str] = frozenset({"numpy", "pandas"})
+ENABLED_PACKAGES: frozenset[str] = frozenset({"numpy", "pandas", "sqlite3"})
 #: Same version as the vendored core (``vendor/pyodide/0.27.7/``).
 PYODIDE_CDN_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
 MAX_EXAMPLE_CHARS = 4000
@@ -38,7 +38,17 @@ _MODULE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$")
 _DATA_PATH = re.compile(
     r"^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
 )
-_FIELDS = {"title", "description", "packages", "preload", "examples", "datasets"}
+_FIELDS = {
+    "title",
+    "description",
+    "packages",
+    "preload",
+    "examples",
+    "datasets",
+    "language",
+    "challenges",
+}
+_CHALLENGE_FIELDS = {"id", "title", "difficulty", "prompt", "solution", "ordered"}
 _EXAMPLE_FIELDS = {"title", "code"}
 _DATASET_FIELDS = {"path", "content"}
 
@@ -70,6 +80,9 @@ class Library:
     preload: tuple[str, ...]
     examples: tuple[Example, ...]
     datasets: tuple[Dataset, ...]
+
+    language: str = "python"
+    challenges: tuple[dict, ...] = ()
 
     @property
     def path(self) -> str:
@@ -173,6 +186,18 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
     )
     examples = _examples(name, data.get("examples", []), errors)
     datasets = _datasets(name, data.get("datasets", []), errors)
+    language = data.get("language", "python")
+    if language not in {"python", "sql", "aql"}:
+        errors.append(f"{name}: language must be python, sql or aql")
+    challenges = _tables(
+        name, "challenges", data.get("challenges", []), _CHALLENGE_FIELDS, errors,
+    )
+    required = _CHALLENGE_FIELDS - {"ordered"}
+    errors.extend(
+        f"{name}: every challenge needs {', '.join(sorted(required))}"
+        for c in challenges
+        if not required <= set(c)
+    )
     if len(errors) > start:
         return None
     return Library(
@@ -183,6 +208,8 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
         preload=tuple(preload),
         examples=tuple(examples),
         datasets=tuple(datasets),
+        language=language,
+        challenges=tuple(challenges),
     )
 
 

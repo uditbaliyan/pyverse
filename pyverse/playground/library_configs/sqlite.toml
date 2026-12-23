@@ -1,0 +1,57 @@
+title = "SQLite"
+description = "Write SQL against small employee and department tables, then try the graded challenges."
+language = "sql"
+packages = ["sqlite3"]
+preload = ["sqlite3"]
+
+[[datasets]]
+path = "schema.sql"
+content = '''
+CREATE TABLE dept(id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO dept VALUES (1,'Eng'),(2,'Sales'),(3,'HR');
+CREATE TABLE emp(id INTEGER PRIMARY KEY, name TEXT, salary INT, dept_id INT);
+INSERT INTO emp VALUES (1,'Asha',120,1),(2,'Ben',90,1),(3,'Chitra',120,1),(4,'Dev',70,2),(5,'Esha',85,2);
+'''
+
+[[examples]]
+title = "Start here"
+code = '''
+SELECT * FROM emp ORDER BY salary DESC;
+'''
+
+[[challenges]]
+id = "second-salary"
+title = "Second highest salary"
+difficulty = "Medium"
+prompt = "Return the second highest distinct salary."
+solution = '''
+SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);
+'''
+
+[[challenges]]
+id = "empty-dept"
+title = "Departments with nobody"
+difficulty = "Easy"
+prompt = "Return the name of each department with no employees."
+solution = '''
+SELECT d.name FROM dept d LEFT JOIN emp e ON e.dept_id = d.id WHERE e.id IS NULL;
+'''
+
+[[challenges]]
+id = "top-earners"
+title = "Top earner per department"
+difficulty = "Hard"
+prompt = "Return department name and employee name for the top salary in each. Keep ties."
+solution = '''
+SELECT d.name, e.name FROM emp e JOIN dept d ON d.id = e.dept_id WHERE e.salary = (SELECT MAX(salary) FROM emp WHERE dept_id = d.id);
+'''
+
+[[challenges]]
+id = "headcount"
+title = "Headcount"
+difficulty = "Easy"
+prompt = "Return department name and headcount, including zero, ordered by name."
+solution = '''
+SELECT d.name, COUNT(e.id) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id GROUP BY d.id ORDER BY d.name;
+'''
+ordered = true

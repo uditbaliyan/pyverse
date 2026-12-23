@@ -255,7 +255,20 @@ def test_each_lesson_has_prose_code_and_something_to_practise(pack):
 
 
 # Threads, processes and asyncio cannot run in the learner's browser.
-LESSONS_WITHOUT_EXERCISES = {"threads-processes-and-asyncio"}
+LESSONS_WITHOUT_EXERCISES = {
+    "threads-processes-and-asyncio",
+    # SQL and AQL are practised in their playgrounds (graded challenges).
+    "aggregates",
+    "collect",
+    "distinct",
+    "for-filter-return",
+    "joins-and-groups",
+    "let",
+    "select-and-filter",
+    "sort-and-limit",
+    "subqueries",
+    "window-functions",
+}
 
 
 @pytest.mark.parametrize(("pack", "lesson"), SHIPPED_LESSONS)
