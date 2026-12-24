@@ -40,12 +40,6 @@ hidden when there is none.
               data-slugs="{{ t.slugs|join:',' }}"></span>
       {% endfor %}
     </div>
-    <p class="mb-6 font-bold">
-      <a class="underline" href="/practice/advent-of-code/">Advent of Code practice: every year, 2015 to 2026</a>
-    </p>
-    <p class="mb-6 font-bold">
-      <a class="underline" href="{% url 'playground:sql-practice' %}">SQL practice: graded problems, Easy to Hard</a>
-    </p>
     <div class="grid gap-6 md:grid-cols-2">
       {% for door in doors %}
         <section class="pv-tile flex flex-col border-[3px] border-ink bg-bg-2 p-6 shadow-card"
@@ -89,6 +83,28 @@ hidden when there is none.
         </ul>
       </section>
     {% endif %}
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-2)"
+             aria-labelledby="sql-h">
+      <div>
+        <h2 id="sql-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="{% url 'playground:sql-practice' %}" class="no-underline hover:text-red">SQL problems</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">Read a problem, write a query and submit it to be graded, in your browser.</p>
+      </div>
+      <a href="{% url 'playground:sql-practice' %}" class="btn shrink-0">Solve SQL →</a>
+    </section>
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-1)"
+             aria-labelledby="aoc-h">
+      <div>
+        <h2 id="aoc-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="{% url 'playground:advent' %}" class="no-underline hover:text-red">Advent of Code</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">Every year from 2015. Write and run your Python solution here.</p>
+      </div>
+      <a href="{% url 'playground:advent' %}" class="btn shrink-0">Pick a day →</a>
+    </section>
     {# A secondary strip, not a third door: Practice home keeps exactly two (problems, quiz). #}
     <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
              style="--tile: var(--pop-4)"

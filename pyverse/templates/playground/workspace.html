@@ -1,0 +1,84 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags static %}
+
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/workspace.css' %}" />
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <div class="ws">
+      <section class="ws-panel">
+        <h1 class="font-black text-3xl tracking-tight text-ink">{{ current }}</h1>
+        {% if challenge %}
+          <p class="mt-2"><span class="badge">{{ challenge.difficulty }}</span></p>
+          <p class="mt-4 text-body-txt">{{ challenge.prompt }}</p>
+          {% for table in tables %}
+            <h2 class="mt-4 font-mono text-sm font-bold">{{ table.name }}</h2>
+            <table>
+              <tr>{% for column in table.columns %}<th>{{ column }}</th>{% endfor %}</tr>
+              {% for row in table.rows %}
+                <tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </table>
+          {% endfor %}
+          <p class="flex gap-3">
+            {% if previous %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' previous %}">Previous</a>{% endif %}
+            {% if following %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' following %}">Next</a>{% endif %}
+          </p>
+        {% else %}
+          <p class="mt-4 text-body-txt">
+            <a class="underline" href="{{ aoc_url }}" target="_blank" rel="noopener">Read the puzzle and get your input on adventofcode.com</a>,
+            then paste the input here. It is passed to your code as <code>puzzle_input</code>.
+          </p>
+          <label class="mt-4 block font-bold" for="pg-input">Puzzle input</label>
+          <textarea id="pg-input" spellcheck="false"></textarea>
+        {% endif %}
+      </section>
+      <section id="pg-app" hidden
+               data-size-label=""
+               data-runtime-src="{% static 'js/pyverse-runtime.js' %}"
+               data-worker-src="{% static 'js/playground-worker.js' %}"
+               data-pyodide-src="{% if library.needs_cdn %}{{ pyodide_cdn_url }}{% else %}{% static 'vendor/pyodide/0.27.7/pyodide.js' %}{% endif %}">
+        <div class="ws-bar">
+          <span>{% if challenge %}SQLite{% else %}Python{% endif %}</span>
+          <span id="pg-status" role="status" aria-live="polite"></span>
+          <button id="pg-clear" type="button" class="btn btn-secondary">Reset</button>
+          <button id="pg-run" type="button" class="btn btn-secondary">Run</button>
+          {% if challenge %}<button id="pg-submit" type="button" class="btn">Submit</button>{% endif %}
+        </div>
+        <div hidden>
+          <select id="pg-examples"></select>
+          <button id="pg-share" type="button">Share</button>
+          <div id="pg-share-row"><input id="pg-share-url" /></div>
+        </div>
+        <div class="pg-editor">
+          <label class="sr-only" for="pg-code">Code</label>
+          <textarea id="pg-code" spellcheck="false">{{ starter }}</textarea>
+        </div>
+        <pre id="pg-out" class="pg-out" aria-label="Output" aria-live="polite"></pre>
+      </section>
+    </div>
+    {{ runtime_payload|json_script:"pyverse-payload" }}
+    {{ page_config|json_script:"pg-config" }}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'vendor/codemirror/5.65.17/lib/codemirror.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/mode/python/python.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/mode/sql/sql.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/closebrackets.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
+  <script src="{% static 'js/playground-hash.js' %}"></script>
+  <script src="{% static 'js/playground.js' %}"></script>
+{% endblock extra_js %}

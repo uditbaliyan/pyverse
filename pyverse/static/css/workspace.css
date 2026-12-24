@@ -1,0 +1,14 @@
+.ws { display: grid; gap: 1rem; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin-top: 1rem; }
+@media (max-width: 900px) { .ws { grid-template-columns: minmax(0, 1fr); } }
+.ws-panel { border: 3px solid var(--color-ink); background: var(--color-bg-2); padding: 1rem; overflow-x: auto; }
+.ws-panel table { margin: .5rem 0 1rem; border-collapse: collapse; font: 13px var(--font-mono); }
+.ws-panel td, .ws-panel th { border: 1px solid var(--color-ink); padding: .25rem .75rem; text-align: left; }
+.ws-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: flex-end; margin-bottom: .5rem; }
+.ws-bar > span:first-child { margin-right: auto; font: 700 12px var(--font-mono); }
+.ws .CodeMirror { height: 24rem; border: 3px solid var(--color-ink); background: var(--color-bg); color: var(--color-ink); font: 14px var(--font-mono); }
+.ws .CodeMirror-gutters { border-right: 2px solid var(--color-ink); background: var(--color-bg-2); }
+.ws .cm-s-default .cm-keyword { color: var(--color-red); font-weight: 700; }
+.ws .cm-s-default .cm-string { color: var(--color-ok); }
+.ws .cm-s-default .cm-comment { color: var(--color-muted); }
+.ws .pg-out { min-height: 8rem; max-height: 20rem; overflow: auto; margin-top: .75rem; padding: .75rem; border: 3px solid var(--color-ink); font: 14px var(--font-mono); white-space: pre-wrap; }
+.ws textarea#pg-input { width: 100%; min-height: 10rem; border: 3px solid var(--color-ink); background: var(--color-bg); color: var(--color-ink); font: 13px var(--font-mono); padding: .5rem; }

@@ -11,6 +11,7 @@ from django.http import Http404
 from django.shortcuts import render
 
 from pyverse.catalog.views import _breadcrumbs
+from pyverse.playground import advent
 from pyverse.playground import hashcodec
 from pyverse.playground.libraries import EMBEDDED_TOOLS
 from pyverse.playground.libraries import PYODIDE_CDN_URL
@@ -135,25 +136,13 @@ def challenge_code(challenge, mark="--", tables=()):
 
 
 def sql_practice(request):
-    """``/practice/sql/``: every SQL challenge, each opening in the SQLite editor."""
+    """``/practice/sql/``: the SQL problem list."""
     library = get_library("sqlite")
-    tables = schema_tables(library)
-    groups = [
-        (
-            level,
-            [
-                {**c, "hash": hashcodec.fragment(challenge_code(c, tables=tables))}
-                for c in library.challenges
-                if c["difficulty"] == level
-            ],
-        )
-        for level in ("Easy", "Medium", "Hard")
-    ]
+    rank = ["Easy", "Medium", "Hard"].index
+    rows = sorted(library.challenges, key=lambda c: rank(c["difficulty"]))
     full = [("Home", "/"), ("Practice", "/practice/"), ("SQL", "/practice/sql/")]
     ctx = {
-        "groups": groups,
-        "path": library.path,
-        "total": len(library.challenges),
+        "rows": rows,
         "trail": full[:-1],
         "current": "SQL",
         "breadcrumb_ld": _breadcrumbs(request, full),
@@ -161,6 +150,90 @@ def sql_practice(request):
         "seo_description": "Solve SQL problems in your browser and get them checked.",
     }
     return render(request, "playground/sql_practice.html", ctx)
+
+
+def runtime_payload(library):
+    engine = ""
+    if library.language != "python":
+        source = Path(__file__).parent / "engines" / f"{library.language}.py"
+        engine = source.read_text(encoding="utf-8")
+    return {
+        "packages": list(library.packages),
+        "preload": list(library.preload),
+        "engine": engine,
+        "challenges": list(library.challenges),
+        "datasets": [{"path": d.path, "content": d.content} for d in library.datasets],
+    }
+
+
+def _workspace(request, library, page_config, trail, current, **extra):
+    """A problem on the left, editor and output on the right."""
+    full = [("Home", "/"), ("Practice", "/practice/"), *trail, (current, request.path)]
+    ctx = {
+        "runtime_payload": runtime_payload(library),
+        "page_config": {
+            "slug": library.slug,
+            "hashMax": hashcodec.MAX_ENCODED_CHARS,
+            "language": library.language,
+            "examples": [],
+            **page_config,
+        },
+        "library": library,
+        "pyodide_cdn_url": PYODIDE_CDN_URL,
+        "trail": full[:-1],
+        "current": current,
+        "breadcrumb_ld": _breadcrumbs(request, full),
+        "seo_title": f"{current} | PyVerse",
+        "seo_description": f"Solve {current} in your browser.",
+        **extra,
+    }
+    return render(request, "playground/workspace.html", ctx)
+
+
+def sql_problem(request, problem):
+    library = get_library("sqlite")
+    challenges = sorted(
+        library.challenges,
+        key=lambda c: ["Easy", "Medium", "Hard"].index(c["difficulty"]),
+    )
+    ids = [c["id"] for c in challenges]
+    if problem not in ids:
+        raise Http404
+    i = ids.index(problem)
+    challenge = challenges[i]
+    every = schema_tables(library)
+    used = used_by(challenge["solution"], every)
+    starter = f"-- {challenge['title']}\n"
+    return _workspace(
+        request,
+        library,
+        {"starter": starter, "submitPrefix": f"-- challenge: {problem}\n"},
+        [("SQL", "/practice/sql/")],
+        challenge["title"],
+        challenge=challenge,
+        tables=[t for t in every if any(u.startswith(t["name"] + "(") for u in used)],
+        starter=starter,
+        previous=ids[i - 1] if i else None,
+        following=ids[i + 1] if i + 1 < len(ids) else None,
+    )
+
+
+def advent_day(request, year, day):
+    if day not in dict(advent.years()).get(year, ()):
+        raise Http404
+    starter = (
+        "# Your puzzle input is in the string puzzle_input.\n"
+        "lines = puzzle_input.splitlines()\nprint(len(lines))\n"
+    )
+    return _workspace(
+        request,
+        get_library("puzzle-solver") or get_library("python"),
+        {"starter": starter, "inputVar": "puzzle_input"},
+        [("Advent of Code", "/practice/advent-of-code/")],
+        f"{year} Day {day}",
+        aoc_url=f"https://adventofcode.com/{year}/day/{day}",
+        starter=starter,
+    )
 
 
 def library_page(request, slug):
@@ -172,10 +245,7 @@ def library_page(request, slug):
         ("Playground", "/playground/"),
         (f"{library.title} Playground", library.path),
     ]
-    engine, mark = "", "--" if library.language == "sql" else "//"
-    if library.language != "python":
-        source = Path(__file__).parent / "engines" / f"{library.language}.py"
-        engine = source.read_text(encoding="utf-8")
+    mark = "--" if library.language == "sql" else "//"
     tables = schema_tables(library)
     examples = [{"title": e.title, "code": e.code} for e in library.examples]
     examples += [
@@ -194,15 +264,7 @@ def library_page(request, slug):
         "libraries": load_libraries(),
         "tools": EMBEDDED_TOOLS,
         "hash_max": hashcodec.MAX_ENCODED_CHARS,
-        "runtime_payload": {
-            "packages": list(library.packages),
-            "preload": list(library.preload),
-            "engine": engine,
-            "challenges": list(library.challenges),
-            "datasets": [
-                {"path": d.path, "content": d.content} for d in library.datasets
-            ],
-        },
+        "runtime_payload": runtime_payload(library),
         "page_config": {
             "slug": library.slug,
             "hashMax": hashcodec.MAX_ENCODED_CHARS,

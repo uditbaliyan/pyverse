@@ -99,3 +99,21 @@ def test_line_numbers_do_not_cover_the_code(page):
     number = page.locator(".pg-editor .CodeMirror-linenumber").first.bounding_box()
     line = page.locator(".pg-editor .CodeMirror-line").first.bounding_box()
     assert number["x"] + number["width"] <= line["x"] + 1
+
+
+def test_sql_problem_runs_and_submits(page):
+    page.goto(f"{BASE}/practice/sql/duplicate-emails/")
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    code = "SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1;"
+    assert "Accepted" not in _run(page, code)
+    page.evaluate("delete document.getElementById('pg-out').dataset.status")
+    page.evaluate("document.getElementById('pg-submit').click()")
+    page.wait_for_selector("#pg-out[data-status]", timeout=BOOT_MS)
+    assert "Accepted" in page.inner_text("#pg-out")
+
+
+def test_advent_day_passes_the_input_to_the_code(page):
+    page.goto(f"{BASE}/practice/advent-of-code/2024/1/")
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    page.fill("#pg-input", "3\n4")
+    assert "7" in _run(page, "print(sum(map(int, puzzle_input.split())))")

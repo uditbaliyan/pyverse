@@ -8,6 +8,7 @@ import pytest
 from django.template.loader import render_to_string
 
 from pyverse.playground import hashcodec
+from pyverse.playground.libraries import get_library
 from pyverse.playground.views import size_label
 
 pytestmark = pytest.mark.django_db
@@ -44,13 +45,13 @@ def test_size_label_is_rounded_megabytes_or_empty():
     assert size_label(None) == ""
 
 
-def test_playground_scripts_are_only_referenced_by_the_playground_template():
+def test_playground_scripts_are_only_referenced_by_the_editor_templates():
     users = {
         p.relative_to(TEMPLATES).as_posix()
         for p in TEMPLATES.rglob("*.html")
         if re.search(r"playground(-worker|-hash)?\.js", p.read_text(encoding="utf-8"))
     }
-    assert users == {"playground/library.html"}
+    assert users == {"playground/library.html", "playground/workspace.html"}
 
 
 def test_other_pages_do_not_load_playground_scripts(client):
@@ -75,6 +76,7 @@ def test_sitemap_lists_the_page():
         "/playground/python/",
         "/playground/sqlite/",
         "/practice/sql/",
+        *[f"/practice/sql/{c['id']}/" for c in get_library("sqlite").challenges],
         "/playground/jupyterlite/",
     ]
 

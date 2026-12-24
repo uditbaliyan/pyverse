@@ -49,7 +49,17 @@
     else textarea.value = code;
   }
 
-  function run() {
+  // prefix: the line that asks the SQL engine to grade (Submit).
+  function program(prefix) {
+    var head = typeof prefix === "string" ? prefix : "";
+    if (config.inputVar) {
+      var input = document.getElementById("pg-input").value;
+      head = config.inputVar + " = " + JSON.stringify(input) + "\n" + head;
+    }
+    return head + getCode();
+  }
+
+  function run(prefix) {
     if (running) return;
     running = true;
     runBtn.disabled = true;
@@ -64,7 +74,7 @@
         }
         setState("running");
         say("Running…");
-        return window.PyverseRuntime.exec(getCode(), false, "{}").then(function (result) {
+        return window.PyverseRuntime.exec(program(prefix), false, "{}").then(function (result) {
           var meta = {};
           try {
             meta = JSON.parse(result[0]);
@@ -213,8 +223,12 @@
         autoCloseBrackets: true,
         styleActiveLine: true,
         extraKeys: {
-          "Ctrl-Enter": run,
-          "Cmd-Enter": run,
+          "Ctrl-Enter": function () {
+            run();
+          },
+          "Cmd-Enter": function () {
+            run();
+          },
           Tab: function (cm) {
             if (cm.somethingSelected()) cm.indentSelection("add");
             else cm.replaceSelection("    ", "end");
@@ -241,11 +255,19 @@
       say("Loaded the example \u201c" + picked.title + "\u201d.");
       examples.value = "";
     });
-    runBtn.addEventListener("click", run);
+    runBtn.addEventListener("click", function () {
+      run();
+    });
+    var submitBtn = document.getElementById("pg-submit");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", function () {
+        run(config.submitPrefix);
+      });
+    }
     if (traceBtn) traceBtn.addEventListener("click", trace);
     shareBtn.addEventListener("click", share);
     clearBtn.addEventListener("click", function () {
-      setCode("");
+      setCode(config.starter || "");
       output.textContent = "";
       history.replaceState(null, "", location.pathname + location.search);
       shareRow.hidden = true;

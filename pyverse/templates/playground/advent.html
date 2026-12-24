@@ -7,8 +7,7 @@
   <div class="page-container pt-7 pb-[90px]">
     <h1 class="font-black text-[clamp(30px,5vw,56px)] tracking-tighter">Advent of Code practice</h1>
     <p class="mt-4 max-w-[65ch] text-body-txt">
-      Read each puzzle and get your input on the official site, then solve it in the
-      <a class="underline" href="/playground/puzzle-solver/">puzzle solver</a>.
+      Open a day to write and run your solution here. The puzzle text and your input come from the official site.
       Tick a day when you finish it. Ticks are saved in this browser only.
       PyVerse is not affiliated with Advent of Code.
     </p>
@@ -19,7 +18,7 @@
           {% for day in days %}
             <li class="flex items-center gap-2">
               <input type="checkbox" data-day="{{ year }}-{{ day }}" aria-label="Solved {{ year }} day {{ day }}" />
-              <a class="underline" href="https://adventofcode.com/{{ year }}/day/{{ day }}" target="_blank" rel="noopener">Day {{ day }}</a>
+              <a class="underline" href="{% url 'playground:advent-day' year day %}">Day {{ day }}</a>
             </li>
           {% endfor %}
         </ul>

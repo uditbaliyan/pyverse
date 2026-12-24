@@ -300,5 +300,7 @@ def sitemap_entries() -> list[tuple[str, None]]:
     paths = ["/playground/"]
     paths += [library.path for library in load_libraries()]
     paths.append("/practice/sql/")
+    sqlite = get_library("sqlite")
+    paths += [f"/practice/sql/{c['id']}/" for c in sqlite.challenges]
     paths += [tool.path for tool in EMBEDDED_TOOLS]
     return [(path, None) for path in paths]

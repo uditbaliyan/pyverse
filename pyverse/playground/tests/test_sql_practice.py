@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from http import HTTPStatus
 from pathlib import Path
 
 import pytest
@@ -16,7 +17,16 @@ def test_practice_page_links_every_challenge(client):
     html = client.get("/practice/sql/").content.decode()
     for challenge in get_library("sqlite").challenges:
         assert challenge["title"] in html
-    assert "/playground/sqlite/#code=" in html
+    assert "/practice/sql/duplicate-emails/" in html
+    problem = client.get("/practice/sql/duplicate-emails/").content.decode()
+    assert 'id="pg-submit"' in problem
+    assert client.get("/practice/sql/nope/").status_code == HTTPStatus.NOT_FOUND
+    day = client.get("/practice/advent-of-code/2025/12/").content.decode()
+    assert 'id="pg-input"' in day
+    assert (
+        client.get("/practice/advent-of-code/2025/13/").status_code
+        == HTTPStatus.NOT_FOUND
+    )
     assert 'href="/practice/sql/"' in client.get("/practice/").content.decode()
 
 
