@@ -119,6 +119,39 @@ def tool_page(request, tool):
     return render(request, "playground/embed.html", ctx)
 
 
+def challenge_code(challenge, mark="--"):
+    """The editor's starting text; the engine grades by the first line."""
+    return f"{mark} challenge: {challenge['id']}\n{mark} {challenge['prompt']}\n\n"
+
+
+def sql_practice(request):
+    """``/practice/sql/``: every SQL challenge, each opening in the SQLite editor."""
+    library = get_library("sqlite")
+    groups = [
+        (
+            level,
+            [
+                {**c, "hash": hashcodec.fragment(challenge_code(c))}
+                for c in library.challenges
+                if c["difficulty"] == level
+            ],
+        )
+        for level in ("Easy", "Medium", "Hard")
+    ]
+    full = [("Home", "/"), ("Practice", "/practice/"), ("SQL", "/practice/sql/")]
+    ctx = {
+        "groups": groups,
+        "path": library.path,
+        "total": len(library.challenges),
+        "trail": full[:-1],
+        "current": "SQL",
+        "breadcrumb_ld": _breadcrumbs(request, full),
+        "seo_title": "SQL practice: graded interview-style problems",
+        "seo_description": "Solve SQL problems in your browser and get them checked.",
+    }
+    return render(request, "playground/sql_practice.html", ctx)
+
+
 def library_page(request, slug):
     library = get_library(slug)
     if library is None:
@@ -136,7 +169,7 @@ def library_page(request, slug):
     examples += [
         {
             "title": f"Challenge ({c['difficulty']}): {c['title']}",
-            "code": f"{mark} challenge: {c['id']}\n{mark} {c['prompt']}\n\n",
+            "code": challenge_code(c, mark),
         }
         for c in library.challenges
     ]

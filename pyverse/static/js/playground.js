@@ -16,9 +16,9 @@
   var statusEl = document.getElementById("pg-status");
   var runBtn = document.getElementById("pg-run");
   var shareBtn = document.getElementById("pg-share");
-  if (config.language !== "python") traceBtn.hidden = true;
   var clearBtn = document.getElementById("pg-clear");
   var traceBtn = document.getElementById("pg-trace");
+  if (traceBtn && config.language !== "python") traceBtn.hidden = true;
   var traceSection = document.getElementById("trace-section");
   var examples = document.getElementById("pg-examples");
   var shareRow = document.getElementById("pg-share-row");

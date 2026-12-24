@@ -48,7 +48,15 @@ _FIELDS = {
     "language",
     "challenges",
 }
-_CHALLENGE_FIELDS = {"id", "title", "difficulty", "prompt", "solution", "ordered"}
+_CHALLENGE_FIELDS = {
+    "id",
+    "title",
+    "difficulty",
+    "prompt",
+    "solution",
+    "ordered",
+    "leetcode",
+}
 _EXAMPLE_FIELDS = {"title", "code"}
 _DATASET_FIELDS = {"path", "content"}
 
@@ -190,9 +198,13 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
     if language not in {"python", "sql", "aql"}:
         errors.append(f"{name}: language must be python, sql or aql")
     challenges = _tables(
-        name, "challenges", data.get("challenges", []), _CHALLENGE_FIELDS, errors,
+        name,
+        "challenges",
+        data.get("challenges", []),
+        _CHALLENGE_FIELDS,
+        errors,
     )
-    required = _CHALLENGE_FIELDS - {"ordered"}
+    required = _CHALLENGE_FIELDS - {"ordered", "leetcode"}
     errors.extend(
         f"{name}: every challenge needs {', '.join(sorted(required))}"
         for c in challenges

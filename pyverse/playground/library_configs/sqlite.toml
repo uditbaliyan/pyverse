@@ -11,6 +11,22 @@ CREATE TABLE dept(id INTEGER PRIMARY KEY, name TEXT);
 INSERT INTO dept VALUES (1,'Eng'),(2,'Sales'),(3,'HR');
 CREATE TABLE emp(id INTEGER PRIMARY KEY, name TEXT, salary INT, dept_id INT);
 INSERT INTO emp VALUES (1,'Asha',120,1),(2,'Ben',90,1),(3,'Chitra',120,1),(4,'Dev',70,2),(5,'Esha',85,2);
+CREATE TABLE person(id INTEGER PRIMARY KEY, email TEXT);
+INSERT INTO person VALUES (1,'a@x.com'),(2,'b@x.com'),(3,'a@x.com'),(4,'c@x.com'),(5,'a@x.com');
+CREATE TABLE customer(id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO customer VALUES (1,'Joe'),(2,'Henry'),(3,'Sam'),(4,'Max');
+CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INT);
+INSERT INTO orders VALUES (1,3),(2,1),(3,3);
+CREATE TABLE staff(id INTEGER PRIMARY KEY, name TEXT, salary INT, manager_id INT);
+INSERT INTO staff VALUES (1,'Ira',70,3),(2,'Jon',80,4),(3,'Kay',60,NULL),(4,'Lee',90,NULL);
+CREATE TABLE weather(id INTEGER PRIMARY KEY, day TEXT, temp INT);
+INSERT INTO weather VALUES (1,'2026-01-01',10),(2,'2026-01-02',25),(3,'2026-01-03',20),(4,'2026-01-05',30),(5,'2026-01-06',31);
+CREATE TABLE logs(id INTEGER PRIMARY KEY, num INT);
+INSERT INTO logs VALUES (1,1),(2,1),(3,1),(4,2),(5,1),(6,2),(7,2),(8,3),(9,3),(10,3),(11,3);
+CREATE TABLE scores(id INTEGER PRIMARY KEY, score REAL);
+INSERT INTO scores VALUES (1,3.5),(2,3.65),(3,4.0),(4,3.85),(5,4.0),(6,3.65);
+CREATE TABLE activity(player_id INT, played_on TEXT);
+INSERT INTO activity VALUES (1,'2026-03-01'),(1,'2026-03-02'),(2,'2026-06-25'),(3,'2026-03-02'),(3,'2026-07-03');
 '''
 
 [[examples]]
@@ -21,6 +37,7 @@ SELECT * FROM emp ORDER BY salary DESC;
 
 [[challenges]]
 id = "second-salary"
+leetcode = "second-highest-salary"
 title = "Second highest salary"
 difficulty = "Medium"
 prompt = "Return the second highest distinct salary."
@@ -39,6 +56,7 @@ SELECT d.name FROM dept d LEFT JOIN emp e ON e.dept_id = d.id WHERE e.id IS NULL
 
 [[challenges]]
 id = "top-earners"
+leetcode = "department-highest-salary"
 title = "Top earner per department"
 difficulty = "Hard"
 prompt = "Return department name and employee name for the top salary in each. Keep ties."
@@ -55,3 +73,84 @@ solution = '''
 SELECT d.name, COUNT(e.id) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id GROUP BY d.id ORDER BY d.name;
 '''
 ordered = true
+
+[[challenges]]
+id = "duplicate-emails"
+leetcode = "duplicate-emails"
+title = "Duplicate emails"
+difficulty = "Easy"
+prompt = "Table person. Return each email that appears more than once, listed once."
+solution = '''
+SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1;
+'''
+
+[[challenges]]
+id = "never-ordered"
+leetcode = "customers-who-never-order"
+title = "Customers with no orders"
+difficulty = "Easy"
+prompt = "Tables customer, orders. Return the names of customers who never ordered."
+solution = '''
+SELECT name FROM customer c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);
+'''
+
+[[challenges]]
+id = "beats-manager"
+leetcode = "employees-earning-more-than-their-managers"
+title = "Paid more than the manager"
+difficulty = "Easy"
+prompt = "Table staff. Return the names of people who earn more than their manager."
+solution = '''
+SELECT s.name FROM staff s JOIN staff m ON m.id = s.manager_id WHERE s.salary > m.salary;
+'''
+
+[[challenges]]
+id = "warmer-day"
+leetcode = "rising-temperature"
+title = "Warmer than yesterday"
+difficulty = "Easy"
+prompt = "Table weather. Return the id of each day warmer than the calendar day before it. Mind the gaps in dates."
+solution = '''
+SELECT w.id FROM weather w JOIN weather y ON y.day = date(w.day, '-1 day') WHERE w.temp > y.temp;
+'''
+
+[[challenges]]
+id = "first-login"
+leetcode = "game-play-analysis-i"
+title = "First play date"
+difficulty = "Easy"
+prompt = "Table activity. Return player_id and the first date each player played."
+solution = '''
+SELECT player_id, MIN(played_on) FROM activity GROUP BY player_id;
+'''
+
+[[challenges]]
+id = "rank-scores"
+leetcode = "rank-scores"
+title = "Rank the scores"
+difficulty = "Medium"
+prompt = "Table scores. Return score and its rank, highest first. Ties share a rank and no rank is skipped."
+solution = '''
+SELECT score, DENSE_RANK() OVER (ORDER BY score DESC) FROM scores ORDER BY score DESC;
+'''
+ordered = true
+
+[[challenges]]
+id = "three-in-a-row"
+leetcode = "consecutive-numbers"
+title = "Three in a row"
+difficulty = "Medium"
+prompt = "Table logs. Return each num found on at least three consecutive ids, listed once."
+solution = '''
+SELECT DISTINCT a.num FROM logs a JOIN logs b ON b.id = a.id + 1 AND b.num = a.num JOIN logs c ON c.id = a.id + 2 AND c.num = a.num;
+'''
+
+[[challenges]]
+id = "top-three"
+leetcode = "department-top-three-salaries"
+title = "Top three salaries per department"
+difficulty = "Hard"
+prompt = "Tables emp, dept. Return department name, employee name and salary for everyone whose salary is among the top three distinct salaries in their department."
+solution = '''
+SELECT d.name, r.name, r.salary FROM (SELECT *, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rk FROM emp) r JOIN dept d ON d.id = r.dept_id WHERE r.rk <= 3;
+'''

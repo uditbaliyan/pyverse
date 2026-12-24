@@ -1,0 +1,37 @@
+{% extends "home/base_.html" %}
+
+{% load seo_tags %}
+
+{% block head_meta %}
+  {% seo_meta title=seo_title description=seo_description as seo %}
+  <title>{{ seo.title }}</title>
+  {% include "partials/_seo_meta.html" %}
+{% endblock head_meta %}
+{% block extra_head %}
+  <script type="application/ld+json">
+    {{ breadcrumb_ld|safe }}
+  </script>
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    {% include "catalog/_crumbs.html" %}
+    <h1 class="mt-5 font-black text-4xl tracking-tight text-ink">SQL practice</h1>
+    <p class="mt-3 max-w-[65ch] text-body-txt">{{ total }} problems, checked in your browser with SQLite. Open one, write a query below the comments and press Run. Some functions, dates especially, differ from MySQL.</p>
+    {% for level, items in groups %}
+      <h2 class="mt-8 font-black text-2xl text-ink">{{ level }}</h2>
+      <ul class="mt-3 grid list-none gap-4 p-0 md:grid-cols-2">
+        {% for c in items %}
+          <li class="border-[3px] border-ink bg-bg-2 p-4">
+            <a class="font-bold underline" href="{{ path }}#{{ c.hash }}">{{ c.title }}</a>
+            <p class="mt-2 text-body-txt">{{ c.prompt }}</p>
+            {% if c.leetcode %}
+              <p class="mt-2 font-mono text-xs">
+                <a class="underline" href="https://leetcode.com/problems/{{ c.leetcode }}/" rel="noopener" target="_blank">Similar problem on LeetCode</a>
+              </p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </div>
+{% endblock content %}

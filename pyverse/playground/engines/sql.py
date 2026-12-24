@@ -18,6 +18,8 @@ def _query(code):
             if cur.description:
                 result = ([d[0] for d in cur.description], cur.fetchall())
             buf = ""
+    if buf.strip():  # unclosed quote or comment: let SQLite report it
+        db.execute(buf)
     db.close()
     return result
 
