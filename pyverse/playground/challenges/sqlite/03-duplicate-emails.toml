@@ -1,0 +1,13 @@
+id = "duplicate-emails"
+title = "Duplicate emails"
+difficulty = "Easy"
+prompt = "Table person. Return each email that appears more than once, listed once."
+leetcode = "duplicate-emails"
+solution = '''
+SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM person;
+INSERT INTO person VALUES (1,'q@y.com'),(2,'r@y.com'),(3,'r@y.com'),(4,'s@y.com'),(5,'s@y.com');
+'''

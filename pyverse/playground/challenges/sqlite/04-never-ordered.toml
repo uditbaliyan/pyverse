@@ -1,0 +1,15 @@
+id = "never-ordered"
+title = "Customers with no orders"
+difficulty = "Easy"
+prompt = "Tables customer, orders. Return the names of customers who never ordered."
+leetcode = "customers-who-never-order"
+solution = '''
+SELECT name FROM customer c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM customer;
+INSERT INTO customer VALUES (1,'Ann'),(2,'Bo'),(3,'Cy');
+DELETE FROM orders;
+INSERT INTO orders VALUES (1,1);
+'''

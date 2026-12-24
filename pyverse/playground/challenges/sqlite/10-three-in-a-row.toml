@@ -1,0 +1,13 @@
+id = "three-in-a-row"
+title = "Three in a row"
+difficulty = "Medium"
+prompt = "Table logs. Return each num found on at least three consecutive ids, listed once."
+leetcode = "consecutive-numbers"
+solution = '''
+SELECT DISTINCT a.num FROM logs a JOIN logs b ON b.id = a.id + 1 AND b.num = a.num JOIN logs c ON c.id = a.id + 2 AND c.num = a.num;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM logs;
+INSERT INTO logs VALUES (1,5),(2,5),(3,6),(4,7),(5,7),(6,7),(7,5);
+'''

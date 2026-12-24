@@ -42,6 +42,7 @@ ASSETS: dict[str, tuple[str, dict[str, str]]] = {
             "lib/codemirror.js": "codemirror/5.65.17/lib/codemirror.js",
             "lib/codemirror.css": "codemirror/5.65.17/lib/codemirror.css",
             "mode/python/python.js": "codemirror/5.65.17/mode/python/python.js",
+            "mode/sql/sql.js": _CM + "mode/sql/sql.js",
             "addon/edit/closebrackets.js": _CM + "addon/edit/closebrackets.js",
             "addon/edit/matchbrackets.js": _CM + "addon/edit/matchbrackets.js",
             "addon/selection/active-line.js": _CM + "addon/selection/active-line.js",

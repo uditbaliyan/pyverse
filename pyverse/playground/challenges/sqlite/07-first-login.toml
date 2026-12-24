@@ -1,0 +1,13 @@
+id = "first-login"
+title = "First play date"
+difficulty = "Easy"
+prompt = "Table activity. Return player_id and the first date each player played."
+leetcode = "game-play-analysis-i"
+solution = '''
+SELECT player_id, MIN(played_on) FROM activity GROUP BY player_id;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM activity;
+INSERT INTO activity VALUES (7,'2026-09-09'),(7,'2026-01-09'),(8,'2026-05-05');
+'''

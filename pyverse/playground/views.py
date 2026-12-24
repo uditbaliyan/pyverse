@@ -17,6 +17,8 @@ from pyverse.playground.libraries import PYODIDE_CDN_URL
 from pyverse.playground.libraries import get_library
 from pyverse.playground.libraries import get_tool
 from pyverse.playground.libraries import load_libraries
+from pyverse.playground.tables import read_tables
+from pyverse.playground.tables import used_by
 
 PYODIDE_DIR = "vendor/pyodide/0.27.7/"
 # What the browser downloads before the first program can run.
@@ -119,19 +121,28 @@ def tool_page(request, tool):
     return render(request, "playground/embed.html", ctx)
 
 
-def challenge_code(challenge, mark="--"):
+def schema_tables(library):
+    if library.language != "sql":
+        return []
+    return read_tables("".join(d.content for d in library.datasets))
+
+
+def challenge_code(challenge, mark="--", tables=()):
     """The editor's starting text; the engine grades by the first line."""
-    return f"{mark} challenge: {challenge['id']}\n{mark} {challenge['prompt']}\n\n"
+    lines = [f"challenge: {challenge['id']}", challenge["prompt"]]
+    lines += used_by(challenge["solution"], tables)
+    return "".join(f"{mark} {line}\n" for line in lines) + "\n"
 
 
 def sql_practice(request):
     """``/practice/sql/``: every SQL challenge, each opening in the SQLite editor."""
     library = get_library("sqlite")
+    tables = schema_tables(library)
     groups = [
         (
             level,
             [
-                {**c, "hash": hashcodec.fragment(challenge_code(c))}
+                {**c, "hash": hashcodec.fragment(challenge_code(c, tables=tables))}
                 for c in library.challenges
                 if c["difficulty"] == level
             ],
@@ -165,16 +176,18 @@ def library_page(request, slug):
     if library.language != "python":
         source = Path(__file__).parent / "engines" / f"{library.language}.py"
         engine = source.read_text(encoding="utf-8")
+    tables = schema_tables(library)
     examples = [{"title": e.title, "code": e.code} for e in library.examples]
     examples += [
         {
             "title": f"Challenge ({c['difficulty']}): {c['title']}",
-            "code": challenge_code(c, mark),
+            "code": challenge_code(c, mark, tables),
         }
         for c in library.challenges
     ]
     ctx = {
         "library": library,
+        "tables": tables,
         "size_label": "" if library.needs_cdn else size_label(runtime_bytes()),
         "needs_cdn": library.needs_cdn,
         "pyodide_cdn_url": PYODIDE_CDN_URL,

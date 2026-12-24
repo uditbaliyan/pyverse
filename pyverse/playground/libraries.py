@@ -56,6 +56,7 @@ _CHALLENGE_FIELDS = {
     "solution",
     "ordered",
     "leetcode",
+    "hidden",
 }
 _EXAMPLE_FIELDS = {"title", "code"}
 _DATASET_FIELDS = {"path", "content"}
@@ -197,14 +198,23 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
     language = data.get("language", "python")
     if language not in {"python", "sql", "aql"}:
         errors.append(f"{name}: language must be python, sql or aql")
+    raw_challenges = data.get("challenges", [])
+    # Or one file per challenge: ``challenges/<slug>/*.toml``, in file name order.
+    for file in sorted((path.parent.parent / "challenges" / path.stem).glob("*.toml")):
+        try:
+            row = tomllib.loads(file.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            errors.append(f"{file.name}: invalid TOML ({exc})")
+        else:
+            raw_challenges = [*raw_challenges, row]
     challenges = _tables(
         name,
         "challenges",
-        data.get("challenges", []),
+        raw_challenges,
         _CHALLENGE_FIELDS,
         errors,
     )
-    required = _CHALLENGE_FIELDS - {"ordered", "leetcode"}
+    required = _CHALLENGE_FIELDS - {"ordered", "leetcode", "hidden"}
     errors.extend(
         f"{name}: every challenge needs {', '.join(sorted(required))}"
         for c in challenges
@@ -289,5 +299,6 @@ def sitemap_entries() -> list[tuple[str, None]]:
     """
     paths = ["/playground/"]
     paths += [library.path for library in load_libraries()]
+    paths.append("/practice/sql/")
     paths += [tool.path for tool in EMBEDDED_TOOLS]
     return [(path, None) for path in paths]

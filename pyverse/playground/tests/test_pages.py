@@ -74,6 +74,7 @@ def test_sitemap_lists_the_page():
         "/playground/puzzle-solver/",
         "/playground/python/",
         "/playground/sqlite/",
+        "/practice/sql/",
         "/playground/jupyterlite/",
     ]
 

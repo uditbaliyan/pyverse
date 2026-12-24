@@ -61,6 +61,12 @@ first Run, and only then does the browser fetch Pyodide.
       font-size: 14px;
     }
 
+    .pg-editor .cm-s-default .cm-keyword { color: var(--color-red); font-weight: 700; }
+    .pg-editor .cm-s-default .cm-string { color: var(--color-ok); }
+    .pg-editor .cm-s-default .cm-number { color: var(--color-err); }
+    .pg-editor .cm-s-default .cm-comment { color: var(--color-muted); }
+    .pg-editor .cm-s-default .cm-builtin { color: inherit; font-weight: 700; }
+
     .pg-editor .CodeMirror-gutters {
       border-right: 2px solid var(--color-ink);
       background: var(--color-bg-2);
@@ -150,6 +156,30 @@ first Run, and only then does the browser fetch Pyodide.
         <textarea id="pg-code" spellcheck="false" autocomplete="off">{{ library.examples.0.code }}</textarea>
       </div>
       <pre id="pg-out" class="pg-out" aria-label="Output" aria-live="polite"></pre>
+      {% if tables %}
+        <h2 class="mt-8 font-black text-2xl text-ink">Tables</h2>
+        {% for table in tables %}
+          <details class="mt-2 border-[3px] border-ink bg-bg-2 p-3">
+            <summary class="cursor-pointer font-mono text-sm font-bold">{{ table.name }} ({{ table.columns|join:", " }})</summary>
+            <div class="overflow-x-auto">
+              <table class="mt-2 font-mono text-sm">
+                <thead>
+                  <tr>
+                    {% for column in table.columns %}<th class="border border-ink px-3 py-1 text-left">{{ column }}</th>{% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in table.rows %}
+                    <tr>
+                      {% for value in row %}<td class="border border-ink px-3 py-1">{{ value }}</td>{% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        {% endfor %}
+      {% endif %}
     </div>
     <noscript>
       <p class="mt-4 text-body-txt">Running Python needs JavaScript. This example shows what the editor starts with:</p>
@@ -163,6 +193,7 @@ first Run, and only then does the browser fetch Pyodide.
 {% block extra_js %}
   <script src="{% static 'vendor/codemirror/5.65.17/lib/codemirror.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/mode/python/python.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/mode/sql/sql.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/closebrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/selection/active-line.js' %}"></script>

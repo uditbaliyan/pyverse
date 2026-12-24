@@ -206,7 +206,7 @@
   function build() {
     if (window.CodeMirror) {
       editor = window.CodeMirror.fromTextArea(textarea, {
-        mode: config.language === "python" ? "python" : null,
+        mode: { python: "python", sql: "text/x-sqlite" }[config.language] || null,
         lineNumbers: true,
         indentUnit: 4,
         matchBrackets: true,
@@ -258,4 +258,5 @@
   }
 
   build();
+  if (editor) editor.refresh(); // it was created while the page part was hidden
 })();

@@ -1,0 +1,14 @@
+id = "rank-scores"
+title = "Rank the scores"
+difficulty = "Medium"
+prompt = "Table scores. Return score and its rank, highest first. Ties share a rank and no rank is skipped."
+leetcode = "rank-scores"
+ordered = true
+solution = '''
+SELECT score, DENSE_RANK() OVER (ORDER BY score DESC) FROM scores ORDER BY score DESC;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM scores;
+INSERT INTO scores VALUES (1,9.0),(2,7.5),(3,9.0),(4,6.0);
+'''

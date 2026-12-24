@@ -7,9 +7,10 @@ import sqlite3
 from pathlib import Path
 
 
-def _query(code):
+def _query(code, setup=""):
     db = sqlite3.connect(":memory:")
     db.executescript(Path("schema.sql").read_text())
+    db.executescript(setup)
     result, buf = None, ""
     for line in [*code.splitlines(True), "\n;"]:
         buf += line
@@ -24,6 +25,16 @@ def _query(code):
     return result
 
 
+def _matches(challenge, result, setup, code=None):
+    if code is not None:
+        result = _query(code, setup)
+    want = _query(challenge["solution"], setup)[1]
+    got = result[1] if result else []
+    if not challenge.get("ordered"):
+        want, got = sorted(want, key=repr), sorted(got, key=repr)
+    return got == want
+
+
 def _pg_engine(code):
     try:
         result = _query(code)
@@ -34,11 +45,14 @@ def _pg_engine(code):
         found = re.search(r"challenge:\s*([\w-]+)", code)
         for c in json.loads(_CHALLENGES_JSON):  # noqa: F821
             if found and c["id"] == found[1]:
-                want = _query(c["solution"])[1]
-                got = result[1] if result else []
-                if not c.get("ordered"):
-                    want, got = sorted(want, key=repr), sorted(got, key=repr)
-                print("\nAccepted" if got == want else "\nWrong answer")
+                if not _matches(c, result, ""):
+                    print("\nWrong answer")
+                elif c.get("hidden") and not _matches(c, None, c["hidden"], code):
+                    print(
+                        "\nWrong answer: fails a hidden test",
+                    )
+                else:
+                    print("\nAccepted")
     except sqlite3.Error as exc:
         print(f"SQL error: {exc}")
         return False

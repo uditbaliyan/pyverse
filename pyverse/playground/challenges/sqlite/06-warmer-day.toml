@@ -1,0 +1,13 @@
+id = "warmer-day"
+title = "Warmer than yesterday"
+difficulty = "Easy"
+prompt = "Table weather. Return the id of each day warmer than the calendar day before it. Mind the gaps in dates."
+leetcode = "rising-temperature"
+solution = '''
+SELECT w.id FROM weather w JOIN weather y ON y.day = date(w.day, '-1 day') WHERE w.temp > y.temp;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM weather;
+INSERT INTO weather VALUES (1,'2026-02-27',5),(2,'2026-02-28',9),(3,'2026-03-01',12),(4,'2026-03-04',20),(5,'2026-03-05',19);
+'''

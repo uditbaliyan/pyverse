@@ -1,0 +1,13 @@
+id = "beats-manager"
+title = "Paid more than the manager"
+difficulty = "Easy"
+prompt = "Table staff. Return the names of people who earn more than their manager."
+leetcode = "employees-earning-more-than-their-managers"
+solution = '''
+SELECT s.name FROM staff s JOIN staff m ON m.id = s.manager_id WHERE s.salary > m.salary;
+'''
+# Second data set the answer must also pass.
+hidden = '''
+DELETE FROM staff;
+INSERT INTO staff VALUES (1,'Mo',50,NULL),(2,'Ned',55,1),(3,'Oz',40,1),(4,'Pia',99,3);
+'''
