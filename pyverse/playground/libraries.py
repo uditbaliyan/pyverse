@@ -26,12 +26,15 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from pyverse.playground import games
+from pyverse.playground import visualizers
+
 LIBRARIES_DIR = Path(__file__).parent / "library_configs"
 ENABLED_PACKAGES: frozenset[str] = frozenset({"numpy", "pandas", "sqlite3"})
 #: Same version as the vendored core (``vendor/pyodide/0.27.7/``).
 PYODIDE_CDN_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
 MAX_EXAMPLE_CHARS = 4000
-MAX_DATASET_CHARS = 100_000
+MAX_DATASET_CHARS = 250_000
 
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _MODULE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$")
@@ -57,6 +60,9 @@ _CHALLENGE_FIELDS = {
     "ordered",
     "leetcode",
     "hidden",
+    "category",
+    "explanation",
+    "check",
 }
 _EXAMPLE_FIELDS = {"title", "code"}
 _DATASET_FIELDS = {"path", "content"}
@@ -194,7 +200,13 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
         if not _MODULE.match(m)
     )
     examples = _examples(name, data.get("examples", []), errors)
-    datasets = _datasets(name, data.get("datasets", []), errors)
+    raw_datasets = list(data.get("datasets", []))
+    # Large data is beside the config: ``<slug>.<name>.sql`` is dataset ``<name>.sql``.
+    raw_datasets += [
+        {"path": f.name.split(".", 1)[1], "content": f.read_text(encoding="utf-8")}
+        for f in sorted(path.parent.glob(f"{path.stem}.*.sql"))
+    ]
+    datasets = _datasets(name, raw_datasets, errors)
     language = data.get("language", "python")
     if language not in {"python", "sql", "aql"}:
         errors.append(f"{name}: language must be python, sql or aql")
@@ -214,7 +226,14 @@ def _parse(path: Path, errors: list[str]) -> Library | None:
         _CHALLENGE_FIELDS,
         errors,
     )
-    required = _CHALLENGE_FIELDS - {"ordered", "leetcode", "hidden"}
+    required = _CHALLENGE_FIELDS - {
+        "ordered",
+        "leetcode",
+        "hidden",
+        "category",
+        "explanation",
+        "check",
+    }
     errors.extend(
         f"{name}: every challenge needs {', '.join(sorted(required))}"
         for c in challenges
@@ -300,6 +319,8 @@ def sitemap_entries() -> list[tuple[str, None]]:
     paths = ["/playground/"]
     paths += [library.path for library in load_libraries()]
     paths.append("/practice/sql/")
+    paths += visualizers.paths()
+    paths += games.paths()
     sqlite = get_library("sqlite")
     paths += [f"/practice/sql/{c['id']}/" for c in sqlite.challenges]
     paths += [tool.path for tool in EMBEDDED_TOOLS]

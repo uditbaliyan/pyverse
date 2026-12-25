@@ -7,7 +7,9 @@ from pathlib import Path
 import pytest
 from django.template.loader import render_to_string
 
+from pyverse.playground import games
 from pyverse.playground import hashcodec
+from pyverse.playground import visualizers
 from pyverse.playground.libraries import get_library
 from pyverse.playground.views import size_label
 
@@ -76,6 +78,8 @@ def test_sitemap_lists_the_page():
         "/playground/python/",
         "/playground/sqlite/",
         "/practice/sql/",
+        *visualizers.paths(),
+        *games.paths(),
         *[f"/practice/sql/{c['id']}/" for c in get_library("sqlite").challenges],
         "/playground/jupyterlite/",
     ]

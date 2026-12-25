@@ -1,0 +1,15 @@
+id = "club-date"
+title = "Working with dates"
+difficulty = "Easy"
+category = "Basics"
+prompt = "How can you produce a list of members who joined after the start of September 2012? Return the memid, surname, firstname, and joindate of the members in question."
+explanation = "This is our first look at SQL timestamps. They're formatted in descending order of magnitude: YYYY-MM-DD HH:MM:SS.nnnnnn. We can compare them just like we might a unix timestamp, although getting the differences between dates is a little more involved (and powerful!). In this case, we've just specified the date portion of the timestamp. This gets automatically cast by postgres into the full timestamp 2012-09-01 00:00:00."
+solution = '''
+select memid, surname, firstname, joindate 
+	from members
+	where joindate >= '2012-09-01';
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

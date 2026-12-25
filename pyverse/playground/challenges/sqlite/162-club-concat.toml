@@ -1,0 +1,13 @@
+id = "club-concat"
+title = "Format the names of members"
+difficulty = "Easy"
+category = "Strings"
+prompt = "Output the names of all members, formatted as 'Surname, Firstname'"
+explanation = "Building strings in sql is similar to other languages, with the exception of the concatenation operator: ||. Some systems (like SQL Server) use +, but || is the SQL standard."
+solution = '''
+select surname || ', ' || firstname as name from members;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

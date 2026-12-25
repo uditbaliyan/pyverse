@@ -24,7 +24,7 @@
           <p class="mt-2"><span class="badge">{{ challenge.difficulty }}</span></p>
           <p class="mt-4 text-body-txt">{{ challenge.prompt }}</p>
           {% for table in tables %}
-            <h2 class="mt-4 font-mono text-sm font-bold">{{ table.name }}</h2>
+            <h2 class="mt-4 font-mono text-sm font-bold">{{ table.name }}{% if table.total > 10 %} (first 10 of {{ table.total }} rows){% endif %}</h2>
             <table>
               <tr>{% for column in table.columns %}<th>{{ column }}</th>{% endfor %}</tr>
               {% for row in table.rows %}
@@ -32,7 +32,13 @@
               {% endfor %}
             </table>
           {% endfor %}
-          <p class="flex gap-3">
+          <details class="my-4">
+            <summary class="cursor-pointer font-bold">Show solution</summary>
+            <pre class="mt-2 whitespace-pre-wrap font-mono text-sm">{{ challenge.solution }}</pre>
+            {% if challenge.explanation %}<p class="mt-2 text-body-txt">{{ challenge.explanation }}</p>{% endif %}
+          </details>
+          {% if challenge.category %}<p class="mt-4 font-mono text-xs text-muted">Question and solution from <a class="underline" href="https://pgexercises.com" target="_blank" rel="noopener">PostgreSQL Exercises</a> by Alisdair Owens (<a class="underline" href="https://github.com/AlisdairO/pgexercises" target="_blank" rel="noopener">source</a>), <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Adapted for SQLite; the adapted text is under the same licence.</p>{% endif %}
+          <p class="mt-4 flex gap-3">
             {% if previous %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' previous %}">Previous</a>{% endif %}
             {% if following %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' following %}">Next</a>{% endif %}
           </p>

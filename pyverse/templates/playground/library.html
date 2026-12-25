@@ -160,7 +160,7 @@ first Run, and only then does the browser fetch Pyodide.
         <h2 class="mt-8 font-black text-2xl text-ink">Tables</h2>
         {% for table in tables %}
           <details class="mt-2 border-[3px] border-ink bg-bg-2 p-3">
-            <summary class="cursor-pointer font-mono text-sm font-bold">{{ table.name }} ({{ table.columns|join:", " }})</summary>
+            <summary class="cursor-pointer font-mono text-sm font-bold">{{ table.name }} ({{ table.columns|join:", " }}){% if table.total > 10 %}, first 10 of {{ table.total }} rows{% endif %}</summary>
             <div class="overflow-x-auto">
               <table class="mt-2 font-mono text-sm">
                 <thead>

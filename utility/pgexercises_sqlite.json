@@ -1,0 +1,21 @@
+{
+ "club-fachoursbymonth2": "select facid, CAST(strftime('%m', starttime) AS INTEGER) as month, sum(slots) as \"Total Slots\" from bookings where strftime('%Y', starttime) = '2012' group by facid, month order by facid, month",
+ "club-fachoursbymonth3": "with b as (select facid, CAST(strftime('%m', starttime) AS INTEGER) as month, slots from bookings where starttime >= '2012-01-01' and starttime < '2013-01-01')\nselect facid, month, sum(slots) as slots from b group by facid, month\nunion all select facid, null, sum(slots) from b group by facid\nunion all select null, null, sum(slots) from b\norder by facid nulls last, month nulls last",
+ "club-fachours3": "select f.facid, f.name, printf('%.2f', sum(b.slots)/2.0) as \"Total Hours\" from bookings b join facilities f on f.facid = b.facid group by f.facid, f.name order by f.facid",
+ "club-rollingavg": "with recursive d(date) as (select '2012-08-01' union all select date(date, '+1 day') from d where date < '2012-08-31')\nselect d.date, (select sum(case when b.memid = 0 then b.slots * f.guestcost else b.slots * f.membercost end) from bookings b join facilities f on f.facid = b.facid\n  where b.starttime > datetime(d.date, '-14 days') and b.starttime < datetime(d.date, '+1 day')) / 15 as revenue\nfrom d order by d.date",
+ "club-series": "with recursive s(ts) as (select '2012-10-01 00:00:00' union all select datetime(ts, '+1 day') from s where ts < '2012-10-31') select ts from s",
+ "club-extract": "select CAST(strftime('%d', '2012-08-31') AS INTEGER)",
+ "club-interval2": "select strftime('%s', '2012-09-02 00:00:00') - strftime('%s', '2012-08-31 01:00:00')",
+ "club-daysinmonth": "with recursive m(d) as (select '2012-01-01' union all select date(d, '+1 month') from m where d < '2012-12-01')\nselect CAST(strftime('%m', d) AS INTEGER) as month, CAST(julianday(d, '+1 month') - julianday(d) AS INTEGER) || ' days' as length from m order by month",
+ "club-endtimes": "select starttime, datetime(starttime, (slots*30) || ' minutes') as endtime from bookings order by endtime desc, starttime desc limit 10",
+ "club-bookingspermonth": "select datetime(starttime, 'start of month') as month, count(*) from bookings group by month order by month",
+ "club-utilisationpermonth": "select f.name, datetime(b.starttime, 'start of month') as month,\n  round(100.0 * sum(b.slots) / (25 * (julianday(b.starttime, 'start of month', '+1 month') - julianday(b.starttime, 'start of month'))), 1) as utilisation\nfrom bookings b join facilities f on f.facid = b.facid group by f.facid, month order by f.name, month",
+ "club-reg": "select memid, telephone from members where telephone like '%(%' or telephone like '%)%'",
+ "club-pad": "select printf('%05d', zipcode) as zip from members order by zip",
+ "club-translate": "select memid, replace(replace(replace(replace(telephone, '-', ''), '(', ''), ')', ''), ' ', '') as telephone from members order by memid",
+ "club-getdownward": "with recursive r(memid) as (select memid from members where recommendedby = 1 union all select m.memid from r join members m on m.recommendedby = r.memid)\nselect r.memid, m.firstname, m.surname from r join members m on m.memid = r.memid order by r.memid",
+ "club-updatecalculated": "update facilities set membercost = (select membercost*1.1 from facilities where facid = 0), guestcost = (select guestcost*1.1 from facilities where facid = 0) where facid = 1",
+ "club-timestamp": "select '2012-08-31 01:00:00'",
+ "club-interval": "select CAST(julianday('2012-08-31 01:00:00') - julianday('2012-07-30 01:00:00') AS INTEGER) || ' days' as interval",
+ "club-daysremaining": "select CAST(julianday('2012-02-11', 'start of month', '+1 month') - julianday('2012-02-11') AS INTEGER) || ' days' as remaining"
+}

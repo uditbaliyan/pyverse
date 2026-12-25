@@ -14,8 +14,10 @@ from pathlib import Path
 
 import pytest
 
+from pyverse.playground import games
 from pyverse.playground.libraries import PYODIDE_CDN_URL
 from pyverse.playground.libraries import load_libraries
+from pyverse.playground.visualizers import ALGORITHMS
 
 pytestmark = pytest.mark.e2e
 
@@ -117,3 +119,46 @@ def test_advent_day_passes_the_input_to_the_code(page):
     page.wait_for_selector("#pg-app[data-state='idle']")
     page.fill("#pg-input", "3\n4")
     assert "7" in _run(page, "print(sum(map(int, puzzle_input.split())))")
+
+
+@pytest.mark.parametrize("slug", ["club-rollingavg", "club-insert"])
+def test_club_problem_is_accepted(page, slug):
+    page.goto(f"{BASE}/practice/sql/{slug}/")
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    page.evaluate(
+        "() => document.querySelector('.CodeMirror').CodeMirror.setValue("
+        "document.querySelector('details pre').textContent)",
+    )
+    page.evaluate("document.getElementById('pg-submit').click()")
+    page.wait_for_selector("#pg-out[data-status]", timeout=BOOT_MS)
+    assert "Accepted" in page.inner_text("#pg-out")
+
+
+@pytest.mark.parametrize("slug", [a["slug"] for a in ALGORITHMS])
+def test_visualizer_steps(page, slug):
+    page.goto(f"{BASE}/practice/visualizers/{slug}/")
+    first = page.inner_text("#viz-msg")
+    page.evaluate("document.getElementById('viz-next').click()")
+    assert page.inner_text("#viz-msg") != first
+
+
+def test_bug_hunt_accepts_only_the_broken_line(page):
+    slug, bug = next(iter(games.bugs().items()))
+    page.goto(f"{BASE}/practice/bug-hunt/{slug}/")
+    page.fill("#game-line", str(bug["line"] % 2 + 1 + bug["line"]))
+    page.evaluate("document.getElementById('game-form').requestSubmit()")
+    assert "Not that one" in page.inner_text("#game-result")
+    page.fill("#game-line", str(bug["line"]))
+    page.evaluate("document.getElementById('game-form').requestSubmit()")
+    assert "Correct" in page.inner_text("#game-result")
+
+
+def test_pythonic_swap_card_flips(page):
+    slug = next(iter(games.swaps()))
+    page.goto(f"{BASE}/practice/pythonic-swap/")
+    page.locator(f'a.card[href="/practice/pythonic-swap/{slug}/"]').click()
+    back = page.locator(".flip-back")
+    assert back.get_attribute("inert") is not None
+    page.evaluate("document.querySelector('[data-flip]').click()")
+    assert back.get_attribute("inert") is None
+    assert "is-flipped" in page.get_attribute("#flip", "class")

@@ -1,0 +1,9 @@
+id = "club-where"
+title = "Control which rows are retrieved"
+difficulty = "Easy"
+category = "Basics"
+prompt = "How can you produce a list of facilities that charge a fee to members?"
+explanation = "The FROM clause is used to build up a set of candidate rows to read results from. In our examples so far, this set of rows has simply been the contents of a table. In future we will explore joining, which allows us to create much more interesting candidates. Once we've built up our set of candidate rows, the WHERE clause allows us to filter for the rows we're interested in - in this case, those with a membercost of more than zero. As you will see in later exercises, WHERE clauses can have multiple components combined with boolean logic - it's possible to, for instance, search for facilities with a cost greater than 0 and less than 10. The filtering action of the WHERE clause on the facilities table is illustrated below:"
+solution = '''
+select * from facilities where membercost > 0;
+'''

@@ -1,0 +1,5 @@
+<h2 class="font-bold">{{ step.name }}</h2>
+<p class="font-mono text-xs text-muted">Time {{ step.time_complexity }}{% if step.space_complexity %} · Space {{ step.space_complexity }}{% endif %}</p>
+<pre class="mt-2 overflow-x-auto border-[3px] border-ink bg-bg-2 p-3 font-mono text-sm">{{ step.code }}</pre>
+<div class="mt-2 text-body-txt">{{ step.description|safe }}</div>
+{% if step.pythonic %}<div class="mt-2 text-body-txt"><b>Why it is Pythonic:</b> {{ step.pythonic|safe }}</div>{% endif %}

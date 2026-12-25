@@ -1,0 +1,18 @@
+id = "club-count3"
+title = "Count the number of recommendations each member makes."
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Produce a count of the number of recommendations each member has made. Order by member ID."
+explanation = "Previously, we've seen that aggregation functions are applied to a column of values, and convert them into an aggregated scalar value. This is useful, but we often find that we don't want just a single aggregated result: for example, instead of knowing the total amount of money the club has made this month, I might want to know how much money each different facility has made, or which times of day were most lucrative. In order to support this kind of behaviour, SQL has the GROUP BY construct. What this does is batch the data together into groups, and run the aggregation function separately for each group. When you specify a GROUP BY, the database produces an aggregated value for each distinct value in the supplied columns. In this case, we're saying 'for each distinct value of recommendedby, get me the number of times that value appears'."
+ordered = true
+solution = '''
+select recommendedby, count(*) 
+	from members
+	where recommendedby is not null
+	group by recommendedby
+order by recommendedby;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

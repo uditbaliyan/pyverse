@@ -1,0 +1,2686 @@
+{
+ "3sum-closest": {
+  "line": 13,
+  "fixed": "                right -= 1",
+  "broken": "                right += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[-1, 2, 1, -4], 1",
+   "expected": "2",
+   "got": "'IndexError'"
+  }
+ },
+ "add-binary": {
+  "line": 9,
+  "fixed": "            i -= 1",
+  "broken": "            i += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'11', '1'",
+   "expected": "'100'",
+   "got": "'IndexError'"
+  }
+ },
+ "add-one-to-a-number": {
+  "line": 4,
+  "fixed": "    while i >= 0 and result[i] == 9:",
+  "broken": "    while i >= 0 or result[i] == 9:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[1, 9, 9, 9]",
+   "expected": "[2, 0, 0, 0]",
+   "got": "[1, 0, 0, 0, 0]"
+  }
+ },
+ "add-two-numbers": {
+  "line": 5,
+  "fixed": "    while i < len(a) or i < len(b) or carry:",
+  "broken": "    while i <= len(a) or i < len(b) or carry:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[2, 4, 3], [5, 6, 4]",
+   "expected": "[7, 0, 8]",
+   "got": "[7, 0, 8, 0]"
+  }
+ },
+ "alternating-bits-grid": {
+  "line": 6,
+  "fixed": "            line += str((row + col) % 2)",
+  "broken": "            line -= str((row + col) % 2)",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "4",
+   "expected": "['0101', '1010', '0101', '1010']",
+   "got": "'TypeError'"
+  }
+ },
+ "alternating-letter-grid": {
+  "line": 6,
+  "fixed": "            line += \"AB\"[(row + col) % 2]",
+  "broken": "            line -= \"AB\"[(row + col) % 2]",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "4",
+   "expected": "['ABAB', 'BABA', 'ABAB', 'BABA']",
+   "got": "'TypeError'"
+  }
+ },
+ "anagram-pairs": {
+  "line": 6,
+  "fixed": "            if keys[i] == keys[j]:",
+  "broken": "            if keys[i] != keys[j]:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[\"listen\", \"silent\", \"hello\", \"world\"]",
+   "expected": "[[\"listen\", \"silent\"]]",
+   "got": "[['listen', 'hello'], ['listen', 'world'], ['silent', 'hello'], ['silent', 'world'], ['hello', 'world']]"
+  }
+ },
+ "asteroid-collision": {
+  "line": 5,
+  "fixed": "        while alive and a < 0 and stack and stack[-1] > 0:",
+  "broken": "        while alive or a < 0 and stack and stack[-1] > 0:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[5, 10, -5]",
+   "expected": "[5, 10]",
+   "got": "'IndexError'"
+  }
+ },
+ "average-of-numbers": {
+  "line": 6,
+  "fixed": "        count += 1",
+  "broken": "        count -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4]",
+   "expected": "2.5",
+   "got": "-2.5"
+  }
+ },
+ "backspace-string-compare": {
+  "line": 5,
+  "fixed": "            if ch != \"#\":",
+  "broken": "            if ch == \"#\":",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "'ab##', 'c#d#'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "binary-search": {
+  "line": 3,
+  "fixed": "    while low <= high:",
+  "broken": "    while low < high:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "[5], 5",
+   "expected": "0",
+   "got": "-1"
+  }
+ },
+ "binary-subarrays-with-sum": {
+  "line": 11,
+  "fixed": "            sum_lo -= nums[lo]",
+  "broken": "            sum_lo += nums[lo]",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 0, 1, 0, 1], 2",
+   "expected": "4",
+   "got": "0"
+  }
+ },
+ "bubble-sort": {
+  "line": 4,
+  "fixed": "    for end in range(n - 1, 0, -1):",
+  "broken": "    for end in range(n, 0, -1):",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[5, 1, 4, 2, 8]",
+   "expected": "[1, 2, 4, 5, 8]",
+   "got": "'IndexError'"
+  }
+ },
+ "capacity-to-ship-packages-within-d-days": {
+  "line": 5,
+  "fixed": "            if load + w > capacity:",
+  "broken": "            if load - w > capacity:",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5",
+   "expected": "15",
+   "got": "10"
+  }
+ },
+ "celebrity-problem": {
+  "line": 8,
+  "fixed": "        if i != candidate and (knows[candidate][i] == 1 or knows[i][candidate] == 0):",
+  "broken": "        if i != candidate or (knows[candidate][i] == 1 or knows[i][candidate] == 0):",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[[0, 1, 0], [0, 0, 0], [0, 1, 0]]",
+   "expected": "1",
+   "got": "-1"
+  }
+ },
+ "character-frequency": {
+  "line": 4,
+  "fixed": "        counts[ch] = counts.get(ch, 0) + 1",
+  "broken": "        counts[ch] = counts.get(ch, 0) - 1",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "\"hello\"",
+   "expected": "{'h': 1, 'e': 1, 'l': 2, 'o': 1}",
+   "got": "{'h': -1, 'e': -1, 'l': -2, 'o': -1}"
+  }
+ },
+ "check-power-of-2": {
+  "line": 6,
+  "fixed": "    return n == 1",
+  "broken": "    return n != 1",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "64",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "checkerboard-grid": {
+  "line": 6,
+  "fixed": "            if (row + col) % 2 == 0:",
+  "broken": "            if (row + col) % 2 != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "4",
+   "expected": "['XOXO', 'OXOX', 'XOXO', 'OXOX']",
+   "got": "['OXOX', 'XOXO', 'OXOX', 'XOXO']"
+  }
+ },
+ "climbing-stairs": {
+  "line": 5,
+  "fixed": "        if steps <= 2:",
+  "broken": "        if steps < 2:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "2",
+   "expected": "2",
+   "got": "1"
+  }
+ },
+ "combination-sum-ii": {
+  "line": 11,
+  "fixed": "            if nums[i] > remaining:",
+  "broken": "            if nums[i] >= remaining:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[10, 1, 2, 7, 6, 1, 5], 8",
+   "expected": "[[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]",
+   "got": "[]"
+  }
+ },
+ "combination-sum-iii": {
+  "line": 12,
+  "fixed": "            search(digit + 1, remaining - digit, path)",
+  "broken": "            search(digit, remaining - digit, path)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3, 7",
+   "expected": "[[1, 2, 4]]",
+   "got": "[[1, 1, 5], [1, 2, 4], [1, 3, 3], [2, 2, 3]]"
+  }
+ },
+ "combination-sum": {
+  "line": 8,
+  "fixed": "            if candidates[i] > remaining:",
+  "broken": "            if candidates[i] >= remaining:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[2, 3, 6, 7], 7",
+   "expected": "[[2, 2, 3], [7]]",
+   "got": "[]"
+  }
+ },
+ "combinations": {
+  "line": 9,
+  "fixed": "        for value in range(start, n + 1):",
+  "broken": "        for value in range(start, n - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "4, 2",
+   "expected": "[[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]",
+   "got": "[[1, 2]]"
+  }
+ },
+ "consecutive-number-grid": {
+  "line": 8,
+  "fixed": "            number += 1",
+  "broken": "            number -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "3",
+   "expected": "['1 2 3', '4 5 6', '7 8 9']",
+   "got": "['1 0 -1', '-2 -3 -4', '-5 -6 -7']"
+  }
+ },
+ "consecutive-number-triangle": {
+  "line": 7,
+  "fixed": "            line += str(number)",
+  "broken": "            line -= str(number)",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "4",
+   "expected": "['1', '23', '456', '78910']",
+   "got": "'TypeError'"
+  }
+ },
+ "container-with-most-water": {
+  "line": 11,
+  "fixed": "            right -= 1",
+  "broken": "            right += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 8, 6, 2, 5, 4, 8, 3, 7]",
+   "expected": "49",
+   "got": "'IndexError'"
+  }
+ },
+ "contains-duplicate-ii": {
+  "line": 4,
+  "fixed": "        if value in last_seen and i - last_seen[value] <= k:",
+  "broken": "        if value in last_seen and i - last_seen[value] < k:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "[1, 2, 3, 1], 3",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "contains-duplicate": {
+  "line": 5,
+  "fixed": "            return True",
+  "broken": "            return False",
+  "why": "The wrong boolean is returned.",
+  "failure": {
+   "input": "[1, 2, 3, 1]",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "count-a-word": {
+  "line": 5,
+  "fixed": "            count += 1",
+  "broken": "            count -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"hello world hello\", \"hello\"",
+   "expected": "2",
+   "got": "-2"
+  }
+ },
+ "count-and-say": {
+  "line": 4,
+  "fixed": "    previous = count_and_say(n - 1)",
+  "broken": "    previous = count_and_say(n)",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "'1211'",
+   "got": "'RecursionError'"
+  }
+ },
+ "count-digits-above-value": {
+  "line": 4,
+  "fixed": "        if number % 10 > value:",
+  "broken": "        if number % 10 >= value:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "54321, 3",
+   "expected": "2",
+   "got": "3"
+  }
+ },
+ "count-good-numbers": {
+  "line": 7,
+  "fixed": "            if exp % 2 == 1:",
+  "broken": "            if exp % 2 != 1:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "1",
+   "expected": "5",
+   "got": "1"
+  }
+ },
+ "count-number-of-nice-subarrays": {
+  "line": 8,
+  "fixed": "        seen[odds] = seen.get(odds, 0) + 1",
+  "broken": "        seen[odds] = seen.get(odds, 0) - 1",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 1, 2, 1, 1], 3",
+   "expected": "2",
+   "got": "0"
+  }
+ },
+ "count-palindromic-substrings": {
+  "line": 5,
+  "fixed": "        right = left + center % 2",
+  "broken": "        right = left - center % 2",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "\"aaa\"",
+   "expected": "6",
+   "got": "7"
+  }
+ },
+ "count-perfect-numbers": {
+  "line": 5,
+  "fixed": "        for d in range(2, n // 2 + 1):",
+  "broken": "        for d in range(2, n // 2):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "30",
+   "expected": "2",
+   "got": "1"
+  }
+ },
+ "count-primes": {
+  "line": 2,
+  "fixed": "    if n < 3:",
+  "broken": "    if n <= 3:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "3",
+   "expected": "1",
+   "got": "0"
+  }
+ },
+ "count-set-bits": {
+  "line": 5,
+  "fixed": "        count += 1",
+  "broken": "        count -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "13",
+   "expected": "3",
+   "got": "-3"
+  }
+ },
+ "count-subsequences-with-sum-k": {
+  "line": 7,
+  "fixed": "        return take + skip",
+  "broken": "        return take - skip",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3], 3",
+   "expected": "2",
+   "got": "0"
+  }
+ },
+ "count-vowels": {
+  "line": 6,
+  "fixed": "            count += 1",
+  "broken": "            count -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"hello\"",
+   "expected": "2",
+   "got": "-2"
+  }
+ },
+ "count-words-in-text": {
+  "line": 5,
+  "fixed": "        if not ch.isspace() and not in_word:",
+  "broken": "        if not ch.isspace() or not in_word:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "\"Hello world\"",
+   "expected": "2",
+   "got": "10"
+  }
+ },
+ "counting-bits": {
+  "line": 2,
+  "fixed": "    ans = [0] * (n + 1)",
+  "broken": "    ans = [0] * (n)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "2",
+   "expected": "[0, 1, 1]",
+   "got": "'IndexError'"
+  }
+ },
+ "daily-temperatures": {
+  "line": 5,
+  "fixed": "        while stack and temps[stack[-1]] < temp:",
+  "broken": "        while stack or temps[stack[-1]] < temp:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[73, 74, 75, 71, 69, 72, 76, 73]",
+   "expected": "[1, 1, 4, 2, 1, 1, 0, 0]",
+   "got": "'IndexError'"
+  }
+ },
+ "decode-string": {
+  "line": 15,
+  "fixed": "            current += ch",
+  "broken": "            current -= ch",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'3[a]2[bc]'",
+   "expected": "'aaabcbc'",
+   "got": "'TypeError'"
+  }
+ },
+ "diamond-of-stars": {
+  "line": 6,
+  "fixed": "        lines.append(\" \" * ((size - stars) // 2) + \"*\" * stars)",
+  "broken": "        lines.append(\" \" * ((size - stars) // 2) - \"*\" * stars)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "5",
+   "expected": "[\"  *\", \" ***\", \"*****\", \" ***\", \"  *\"]",
+   "got": "'TypeError'"
+  }
+ },
+ "digit-sum-of-product": {
+  "line": 5,
+  "fixed": "        total += product % 10",
+  "broken": "        total -= product % 10",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "12, 34",
+   "expected": "12",
+   "got": "-12"
+  }
+ },
+ "digital-root": {
+  "line": 2,
+  "fixed": "    while n >= 10:",
+  "broken": "    while n > 10:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "10",
+   "expected": "1",
+   "got": "10"
+  }
+ },
+ "divide-two-integers": {
+  "line": 14,
+  "fixed": "    return min(max(quotient, -2**31), 2**31 - 1)",
+  "broken": "    return min(min(quotient, -2**31), 2**31 - 1)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "10, 3",
+   "expected": "3",
+   "got": "-2147483648"
+  }
+ },
+ "divisors-of-a-product": {
+  "line": 9,
+  "fixed": "            if d != n // d:",
+  "broken": "            if d == n // d:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "6, 10",
+   "expected": "[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]",
+   "got": "[1, 2, 3, 4, 5, 6]"
+  }
+ },
+ "evaluate-reverse-polish-notation": {
+  "line": 11,
+  "fixed": "            elif token == \"*\":",
+  "broken": "            elif token != \"*\":",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[\"2\", \"1\", \"+\", \"3\", \"*\"]",
+   "expected": "9",
+   "got": "1"
+  }
+ },
+ "even-minus-odd-sum": {
+  "line": 6,
+  "fixed": "            even_sum += x",
+  "broken": "            even_sum -= x",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5, 6]",
+   "expected": "3",
+   "got": "-21"
+  }
+ },
+ "excel-sheet-column-number": {
+  "line": 4,
+  "fixed": "        result = result * 26 + (ord(ch) - ord(\"A\") + 1)",
+  "broken": "        result = result * 26 - (ord(ch) - ord(\"A\") + 1)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "'A'",
+   "expected": "1",
+   "got": "-1"
+  }
+ },
+ "expression-add-operators": {
+  "line": 9,
+  "fixed": "            if end > index + 1 and num[index] == \"0\":",
+  "broken": "            if end > index + 1 or num[index] == \"0\":",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "\"105\", 5",
+   "expected": "[\"1*0+5\", \"10-5\"]",
+   "got": "[]"
+  }
+ },
+ "fibonacci-matrix": {
+  "line": 8,
+  "fixed": "            prev, curr = curr, prev + curr",
+  "broken": "            prev, curr = curr, prev - curr",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "[[1, 1, 2], [3, 5, 8], [13, 21, 34]]",
+   "got": "[[1, -1, 2], [-3, 5, -8], [13, -21, 34]]"
+  }
+ },
+ "fibonacci-number": {
+  "line": 6,
+  "fixed": "            memo[k] = helper(k - 1) + helper(k - 2)",
+  "broken": "            memo[k] = helper(k) + helper(k - 2)",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "2",
+   "expected": "1",
+   "got": "'RecursionError'"
+  }
+ },
+ "find-all-anagrams-in-a-string": {
+  "line": 10,
+  "fixed": "        window[ord(ch) - 97] += 1",
+  "broken": "        window[ord(ch) - 97] -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'cbaebabacd', 'abc'",
+   "expected": "[0, 6]",
+   "got": "[]"
+  }
+ },
+ "find-all-numbers-disappeared-in-an-array": {
+  "line": 3,
+  "fixed": "    return [value for value in range(1, len(nums) + 1) if value not in present]",
+  "broken": "    return [value for value in range(1, len(nums)) if value not in present]",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[1, 1]",
+   "expected": "[2]",
+   "got": "[]"
+  }
+ },
+ "find-first-and-last-position-of-element-in-sorted-array": {
+  "line": 7,
+  "fixed": "            if nums[mid] < target:",
+  "broken": "            if nums[mid] <= target:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[5, 7, 7, 8, 8, 10], 8",
+   "expected": "[3, 4]",
+   "got": "[-1, -1]"
+  }
+ },
+ "find-minimum-in-rotated-sorted-array": {
+  "line": 2,
+  "fixed": "    low, high = 0, len(nums) - 1",
+  "broken": "    low, high = 0, len(nums)",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[3, 4, 5, 1, 2]",
+   "expected": "1",
+   "got": "'IndexError'"
+  }
+ },
+ "find-the-repeating-and-missing-number": {
+  "line": 6,
+  "fixed": "        sq_diff += x * x - i * i",
+  "broken": "        sq_diff -= x * x - i * i",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[3, 1, 2, 5, 3]",
+   "expected": "[3, 4]",
+   "got": "[-4, -3]"
+  }
+ },
+ "first-unique-character-in-a-string": {
+  "line": 6,
+  "fixed": "        if counts[ch] == 1:",
+  "broken": "        if counts[ch] != 1:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "'leetcode'",
+   "expected": "0",
+   "got": "1"
+  }
+ },
+ "fizz-buzz": {
+  "line": 4,
+  "fixed": "        if number % 15 == 0:",
+  "broken": "        if number % 15 != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "5",
+   "expected": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]",
+   "got": "['FizzBuzz', 'FizzBuzz', 'FizzBuzz', 'FizzBuzz', 'FizzBuzz']"
+  }
+ },
+ "floyds-triangle": {
+  "line": 4,
+  "fixed": "    for size in range(1, n + 1):",
+  "broken": "    for size in range(1, n - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "['1', '2 3', '4 5 6']",
+   "got": "['1']"
+  }
+ },
+ "four-sum": {
+  "line": 11,
+  "fixed": "            lo, hi = b + 1, n - 1",
+  "broken": "            lo, hi = b - 1, n - 1",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 0, -1, 0, -2, 2], 0",
+   "expected": "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]",
+   "got": "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, -1, 2], [-1, 0, 0, 1], [0, 0, 0, 0]]"
+  }
+ },
+ "fruit-into-baskets": {
+  "line": 12,
+  "fixed": "        best = max(best, right - left + 1)",
+  "broken": "        best = max(best, right - left - 1)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 1]",
+   "expected": "3",
+   "got": "1"
+  }
+ },
+ "gcd-of-a-list": {
+  "line": 5,
+  "fixed": "        while b != 0:",
+  "broken": "        while b == 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[48, 18, 30]",
+   "expected": "6",
+   "got": "48"
+  }
+ },
+ "generate-binary-strings-without-consecutive-ones": {
+  "line": 7,
+  "fixed": "        build(current + \"0\")",
+  "broken": "        build(current - \"0\")",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "[\"000\", \"001\", \"010\", \"100\", \"101\"]",
+   "got": "'TypeError'"
+  }
+ },
+ "generate-parentheses": {
+  "line": 7,
+  "fixed": "        if opened < n:",
+  "broken": "        if opened <= n:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "3",
+   "expected": "[\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]",
+   "got": "['(((())', '((()()', '((())(', '((()))', '(()(()', '(()()(', '(()())', '(())((', '(())()', '()((()', '()(()(', '()(())', '()()((', '()()()']"
+  }
+ },
+ "growing-star-rows": {
+  "line": 4,
+  "fixed": "        rows.append(\"*\" * (2 * row + 1))",
+  "broken": "        rows.append(\"*\" * (2 * row))",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "['*', '***', '*****']",
+   "got": "['', '**', '****']"
+  }
+ },
+ "hamming-distance": {
+  "line": 6,
+  "fixed": "        count += 1",
+  "broken": "        count -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "1, 4",
+   "expected": "2",
+   "got": "-2"
+  }
+ },
+ "happy-number": {
+  "line": 3,
+  "fixed": "    while n != 1 and n not in seen:",
+  "broken": "    while n == 1 and n not in seen:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "19",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "height-checker": {
+  "line": 5,
+  "fixed": "        if actual != wanted:",
+  "broken": "        if actual == wanted:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[5, 1, 2, 3, 4]",
+   "expected": "5",
+   "got": "0"
+  }
+ },
+ "hollow-letter-triangle": {
+  "line": 8,
+  "fixed": "            rows.append(letter + \" \" * (2 * row - 1) + letter)",
+  "broken": "            rows.append(letter + \" \" * (2 * row) + letter)",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "['A', 'B B', 'C   C', 'D     D']",
+   "got": "['A', 'B  B', 'C    C', 'D      D']"
+  }
+ },
+ "hollow-star-square": {
+  "line": 7,
+  "fixed": "            rows.append(\"*\" + \" \" * (n - 2) + \"*\")",
+  "broken": "            rows.append(\"*\" - \" \" * (n - 2) + \"*\")",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "5",
+   "expected": "['*****', '*   *', '*   *', '*   *', '*****']",
+   "got": "'TypeError'"
+  }
+ },
+ "infix-to-postfix-conversion": {
+  "line": 8,
+  "fixed": "        elif ch == \"(\":",
+  "broken": "        elif ch != \"(\":",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "\"(a+b)*c\"",
+   "expected": "\"ab+c*\"",
+   "got": "'abc*)+('"
+  }
+ },
+ "insert-interval": {
+  "line": 11,
+  "fixed": "        i += 1",
+  "broken": "        i -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]",
+   "expected": "[[1, 2], [3, 10], [12, 16]]",
+   "got": "[[1, 2], [1, 8], [12, 16]]"
+  }
+ },
+ "insertion-sort": {
+  "line": 8,
+  "fixed": "            j -= 1",
+  "broken": "            j += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[7, 3, 5, 1]",
+   "expected": "[1, 3, 5, 7]",
+   "got": "'IndexError'"
+  }
+ },
+ "intersection-of-two-sorted-arrays": {
+  "line": 6,
+  "fixed": "            i += 1",
+  "broken": "            i -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 2, 3, 3, 4, 5, 6], [2, 3, 3, 5, 6, 6, 7]",
+   "expected": "[2, 3, 3, 5, 6]",
+   "got": "'IndexError'"
+  }
+ },
+ "inverted-letter-triangle": {
+  "line": 5,
+  "fixed": "        rows.append(\" \" * row + letter * (n - row))",
+  "broken": "        rows.append(\" \" * row - letter * (n - row))",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "['CCC', ' BB', '  A']",
+   "got": "'TypeError'"
+  }
+ },
+ "inverted-star-triangle": {
+  "line": 4,
+  "fixed": "        rows.append(\" \" * row + \"*\" * (n - row))",
+  "broken": "        rows.append(\" \" * row - \"*\" * (n - row))",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "5",
+   "expected": "['*****', ' ****', '  ***', '   **', '    *']",
+   "got": "'TypeError'"
+  }
+ },
+ "is-subsequence": {
+  "line": 4,
+  "fixed": "        if i == len(s):",
+  "broken": "        if i != len(s):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "'abc', 'ahbgdc'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "isomorphic-strings": {
+  "line": 9,
+  "fixed": "    return True",
+  "broken": "    return False",
+  "why": "The wrong boolean is returned.",
+  "failure": {
+   "input": "'egg', 'add'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "k-th-symbol-in-grammar": {
+  "line": 4,
+  "fixed": "    parent = kth_grammar(n - 1, (k + 1) // 2)",
+  "broken": "    parent = kth_grammar(n - 1, (k) // 2)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3, 3",
+   "expected": "1",
+   "got": "0"
+  }
+ },
+ "koko-eating-bananas": {
+  "line": 4,
+  "fixed": "        speed = (low + high) // 2",
+  "broken": "        speed = (low - high) // 2",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[3, 6, 7, 11], 8",
+   "expected": "4",
+   "got": "1"
+  }
+ },
+ "largest-number": {
+  "line": 8,
+  "fixed": "        if a + b < b + a:",
+  "broken": "        if a - b < b + a:",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[3, 30, 34, 5, 9]",
+   "expected": "'9534330'",
+   "got": "'TypeError'"
+  }
+ },
+ "largest-prime-factor": {
+  "line": 10,
+  "fixed": "    return max(largest, n)",
+  "broken": "    return min(largest, n)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "28",
+   "expected": "7",
+   "got": "2"
+  }
+ },
+ "largest-rectangle-in-a-histogram": {
+  "line": 4,
+  "fixed": "    for i in range(len(heights) + 1):",
+  "broken": "    for i in range(len(heights) - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[3, 1, 3, 2, 2]",
+   "expected": "6",
+   "got": "3"
+  }
+ },
+ "leaders-in-an-array": {
+  "line": 5,
+  "fixed": "        if best is None or nums[i] > best:",
+  "broken": "        if best is None or nums[i] >= best:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[5, 5, 5]",
+   "expected": "[5]",
+   "got": "[5, 5, 5]"
+  }
+ },
+ "left-rotate-array-by-k-places": {
+  "line": 10,
+  "fixed": "            lo += 1",
+  "broken": "            lo -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5, 6, 7], 3",
+   "expected": "[4, 5, 6, 7, 1, 2, 3]",
+   "got": "'IndexError'"
+  }
+ },
+ "left-rotate-array-by-one": {
+  "line": 5,
+  "fixed": "        rotated[i - 1] = nums[i]",
+  "broken": "        rotated[i] = nums[i]",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5]",
+   "expected": "[2, 3, 4, 5, 1]",
+   "got": "[1, 2, 3, 4, 1]"
+  }
+ },
+ "length-of-last-word": {
+  "line": 7,
+  "fixed": "        length += 1",
+  "broken": "        length -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'Hello World'",
+   "expected": "5",
+   "got": "-5"
+  }
+ },
+ "letter-case-permutation": {
+  "line": 13,
+  "fixed": "            backtrack(i + 1, current + ch)",
+  "broken": "            backtrack(i, current + ch)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "'a1b2'",
+   "expected": "['a1b2', 'a1B2', 'A1b2', 'A1B2']",
+   "got": "'RecursionError'"
+  }
+ },
+ "letter-combinations-of-a-phone-number": {
+  "line": 7,
+  "fixed": "        if index == len(digits):",
+  "broken": "        if index != len(digits):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "\"23\"",
+   "expected": "[\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]",
+   "got": "['']"
+  }
+ },
+ "letter-pyramid": {
+  "line": 6,
+  "fixed": "        count = 2 * row - 1",
+  "broken": "        count = 2 * row",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "['  A', ' BCD', 'EFGHI']",
+   "got": "['  AB', ' CDEF', 'GHIJKL']"
+  }
+ },
+ "letter-triangle": {
+  "line": 5,
+  "fixed": "        rows.append(letter * (row + 1))",
+  "broken": "        rows.append(letter * (row))",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "['A', 'BB', 'CCC']",
+   "got": "['', 'B', 'CC']"
+  }
+ },
+ "linear-search": {
+  "line": 3,
+  "fixed": "        if nums[i] == target:",
+  "broken": "        if nums[i] != target:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[4, 8, 15, 16, 23, 42], 23",
+   "expected": "4",
+   "got": "0"
+  }
+ },
+ "linked-list-cycle-length": {
+  "line": 10,
+  "fixed": "            while node != slow:",
+  "broken": "            while node == slow:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 2]",
+   "expected": "3",
+   "got": "1"
+  }
+ },
+ "linked-list-cycle-start": {
+  "line": 4,
+  "fixed": "    while fast != -1 and nxt[fast] != -1:",
+  "broken": "    while fast == -1 and nxt[fast] != -1:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 2]",
+   "expected": "2",
+   "got": "-1"
+  }
+ },
+ "linked-list-cycle": {
+  "line": 4,
+  "fixed": "    while fast != -1 and nxt[fast] != -1:",
+  "broken": "    while fast != -1 or nxt[fast] != -1:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[-1]",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "longest-common-prefix": {
+  "line": 5,
+  "fixed": "            if i == len(other) or other[i] != ch:",
+  "broken": "            if i == len(other) or other[i] == ch:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "['flower', 'flow', 'flight']",
+   "expected": "'fl'",
+   "got": "''"
+  }
+ },
+ "longest-consecutive-sequence": {
+  "line": 9,
+  "fixed": "            best = max(best, length)",
+  "broken": "            best = min(best, length)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[100, 4, 200, 1, 3, 2]",
+   "expected": "4",
+   "got": "0"
+  }
+ },
+ "longest-repeating-character-replacement": {
+  "line": 10,
+  "fixed": "            counts[s[left]] -= 1",
+  "broken": "            counts[s[left]] += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"AABABBA\", 1",
+   "expected": "4",
+   "got": "5"
+  }
+ },
+ "longest-run-of-ones": {
+  "line": 5,
+  "fixed": "        if bit == 1:",
+  "broken": "        if bit != 1:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 1, 0, 1, 1, 1]",
+   "expected": "3",
+   "got": "1"
+  }
+ },
+ "longest-substring-with-at-most-k-distinct-characters": {
+  "line": 7,
+  "fixed": "        while len(counts) > k:",
+  "broken": "        while len(counts) >= k:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "\"eceba\", 2",
+   "expected": "3",
+   "got": "1"
+  }
+ },
+ "longest-substring-without-repeating-characters": {
+  "line": 6,
+  "fixed": "        if char in last_seen and last_seen[char] >= start:",
+  "broken": "        if char in last_seen or last_seen[char] >= start:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "\"abcabcbb\"",
+   "expected": "3",
+   "got": "'KeyError'"
+  }
+ },
+ "longest-valid-parentheses": {
+  "line": 12,
+  "fixed": "                best = max(best, i - stack[-1])",
+  "broken": "                best = min(best, i - stack[-1])",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "'(()'",
+   "expected": "2",
+   "got": "0"
+  }
+ },
+ "lower-triangle-matrix": {
+  "line": 6,
+  "fixed": "            row.append(1 if j <= i else 0)",
+  "broken": "            row.append(1 if j < i else 0)",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "4",
+   "expected": "[[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]]",
+   "got": "[[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0]]"
+  }
+ },
+ "m-coloring-problem": {
+  "line": 6,
+  "fixed": "            if graph[node][other] == 1 and colors[other] == color:",
+  "broken": "            if graph[node][other] != 1 and colors[other] == color:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[[0, 1, 1], [1, 0, 1], [1, 1, 0]], 2",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "main-diagonal-sum": {
+  "line": 4,
+  "fixed": "        total += matrix[i][i]",
+  "broken": "        total -= matrix[i][i]",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "expected": "15",
+   "got": "-15"
+  }
+ },
+ "majority-element-ii": {
+  "line": 9,
+  "fixed": "        elif cnt1 == 0:",
+  "broken": "        elif cnt1 != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2]",
+   "expected": "[1, 2]",
+   "got": "[1]"
+  }
+ },
+ "majority-element": {
+  "line": 5,
+  "fixed": "        if votes == 0:",
+  "broken": "        if votes != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[3, 2, 3]",
+   "expected": "3",
+   "got": "2"
+  }
+ },
+ "max-consecutive-ones-iii": {
+  "line": 6,
+  "fixed": "        if nums[right] == 0:",
+  "broken": "        if nums[right] != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 0, 1, 1, 0, 1], 1",
+   "expected": "4",
+   "got": "'IndexError'"
+  }
+ },
+ "maximal-rectangle": {
+  "line": 13,
+  "fixed": "                best = max(best, height * (i - left - 1))",
+  "broken": "                best = max(best, height * (i - left))",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[[1, 1], [1, 1]]",
+   "expected": "4",
+   "got": "6"
+  }
+ },
+ "maximum-average-subarray-i": {
+  "line": 6,
+  "fixed": "        best = max(best, window)",
+  "broken": "        best = min(best, window)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[1, 12, -5, -6, 50, 3], 4",
+   "expected": "12.75",
+   "got": "0.5"
+  }
+ },
+ "maximum-points-you-can-obtain-from-cards": {
+  "line": 6,
+  "fixed": "        window += card_points[n - i] - card_points[k - i]",
+  "broken": "        window -= card_points[n - i] - card_points[k - i]",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5, 6, 1], 3",
+   "expected": "12",
+   "got": "8"
+  }
+ },
+ "maximum-subarray-sum": {
+  "line": 6,
+  "fixed": "        best = max(best, current)",
+  "broken": "        best = min(best, current)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+   "expected": "6",
+   "got": "-2"
+  }
+ },
+ "maximum-sum-subarray-of-size-k": {
+  "line": 6,
+  "fixed": "        best = max(best, window)",
+  "broken": "        best = min(best, window)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[2, 1, 5, 1, 3, 2], 3",
+   "expected": "9",
+   "got": "6"
+  }
+ },
+ "median-of-a-list": {
+  "line": 8,
+  "fixed": "        low = ordered[mid - 1]",
+  "broken": "        low = ordered[mid]",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[7, 1, 3, 5]",
+   "expected": "4.0",
+   "got": "5.0"
+  }
+ },
+ "merge-intervals": {
+  "line": 5,
+  "fixed": "            merged[-1][1] = max(merged[-1][1], end)",
+  "broken": "            merged[-1][1] = min(merged[-1][1], end)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[[1, 3], [2, 6], [8, 10], [15, 18]]",
+   "expected": "[[1, 6], [8, 10], [15, 18]]",
+   "got": "[[1, 3], [8, 10], [15, 18]]"
+  }
+ },
+ "merge-sort": {
+  "line": 2,
+  "fixed": "    if len(nums) <= 1:",
+  "broken": "    if len(nums) < 1:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "[4, 1, 3, 2]",
+   "expected": "[1, 2, 3, 4]",
+   "got": "'RecursionError'"
+  }
+ },
+ "merge-sorted-array": {
+  "line": 6,
+  "fixed": "            i -= 1",
+  "broken": "            i += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3",
+   "expected": "[1, 2, 2, 3, 5, 6]",
+   "got": "'IndexError'"
+  }
+ },
+ "merge-two-sorted-lists": {
+  "line": 5,
+  "fixed": "    while i < len(a) and j < len(b):",
+  "broken": "    while i < len(a) or j < len(b):",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[1, 2, 4], [1, 3, 4]",
+   "expected": "[1, 1, 2, 3, 4, 4]",
+   "got": "'IndexError'"
+  }
+ },
+ "middle-of-the-list": {
+  "line": 4,
+  "fixed": "    while fast + 1 < len(values):",
+  "broken": "    while fast - 1 < len(values):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5]",
+   "expected": "3",
+   "got": "4"
+  }
+ },
+ "minimum-bit-flips-to-convert-number": {
+  "line": 5,
+  "fixed": "        flips += diff & 1",
+  "broken": "        flips -= diff & 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "10, 7",
+   "expected": "3",
+   "got": "-3"
+  }
+ },
+ "minimum-size-subarray-sum": {
+  "line": 7,
+  "fixed": "        while window_sum >= target:",
+  "broken": "        while window_sum > target:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "7, [2, 3, 1, 2, 4, 3]",
+   "expected": "2",
+   "got": "3"
+  }
+ },
+ "minimum-window-subsequence": {
+  "line": 11,
+  "fixed": "            i += 1",
+  "broken": "            i -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"abcdebdde\", \"bde\"",
+   "expected": "\"bcde\"",
+   "got": "'IndexError'"
+  }
+ },
+ "minimum-window-substring": {
+  "line": 19,
+  "fixed": "    return \"\" if best_len > len(s) else s[best_start:best_start + best_len]",
+  "broken": "    return \"\" if best_len >= len(s) else s[best_start:best_start + best_len]",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "\"aa\", \"aa\"",
+   "expected": "\"aa\"",
+   "got": "''"
+  }
+ },
+ "missing-number": {
+  "line": 3,
+  "fixed": "    expected = n * (n + 1) // 2",
+  "broken": "    expected = n * (n - 1) // 2",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[3, 0, 1]",
+   "expected": "2",
+   "got": "-1"
+  }
+ },
+ "move-zeroes": {
+  "line": 5,
+  "fixed": "        if result[read] != 0:",
+  "broken": "        if result[read] == 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[0, 1, 0, 3, 12]",
+   "expected": "[1, 3, 12, 0, 0]",
+   "got": "[0, 0, 1, 3, 12]"
+  }
+ },
+ "multiplication-matrix": {
+  "line": 3,
+  "fixed": "    for i in range(1, size + 1):",
+  "broken": "    for i in range(1, size):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "[[1, 2, 3], [2, 4, 6], [3, 6, 9]]",
+   "got": "[[1, 2, 3], [2, 4, 6]]"
+  }
+ },
+ "multiplication-tables-range": {
+  "line": 5,
+  "fixed": "        for n in range(start, end + 1):",
+  "broken": "        for n in range(start, end - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "2, 4, 4",
+   "expected": "[[\"2 x 1 = 2\", \"3 x 1 = 3\", \"4 x 1 = 4\"], [\"2 x 2 = 4\", \"3 x 2 = 6\", \"4 x 2 = 8\"], [\"2 x 3 = 6\", \"3 x 3 = 9\", \"4 x 3 = 12\"], [\"2 x 4 = 8\", \"3 x 4 = 12\", \"4 x 4 = 16\"]]",
+   "got": "[['2 x 1 = 2'], ['2 x 2 = 4'], ['2 x 3 = 6'], ['2 x 4 = 8']]"
+  }
+ },
+ "n-queens": {
+  "line": 18,
+  "fixed": "            place(row + 1)",
+  "broken": "            place(row)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "[[\".Q..\", \"...Q\", \"Q...\", \"..Q.\"], [\"..Q.\", \"Q...\", \"...Q\", \".Q..\"]]",
+   "got": "[]"
+  }
+ },
+ "next-greater-element-ii": {
+  "line": 7,
+  "fixed": "        while stack and nums[stack[-1]] < x:",
+  "broken": "        while stack and nums[stack[-1]] <= x:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[1, 2, 1]",
+   "expected": "[2, -1, 2]",
+   "got": "[2, 2, 1]"
+  }
+ },
+ "next-greater-element": {
+  "line": 5,
+  "fixed": "        while stack and stack[-1] < x:",
+  "broken": "        while stack or stack[-1] < x:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[4, 1, 2], [1, 3, 4, 2]",
+   "expected": "[-1, 3, -1]",
+   "got": "'IndexError'"
+  }
+ },
+ "next-permutation": {
+  "line": 12,
+  "fixed": "    arr[i + 1:] = reversed(arr[i + 1:])",
+  "broken": "    arr[i - 1:] = reversed(arr[i + 1:])",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[2, 1, 5, 4, 3, 0, 0]",
+   "expected": "[2, 3, 0, 0, 1, 4, 5]",
+   "got": "[0, 0, 1, 4, 5]"
+  }
+ },
+ "next-smaller-element": {
+  "line": 5,
+  "fixed": "        while stack and stack[-1] >= arr[i]:",
+  "broken": "        while stack or stack[-1] >= arr[i]:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[4, 8, 5, 2, 25]",
+   "expected": "[2, 5, 2, -1, -1]",
+   "got": "'IndexError'"
+  }
+ },
+ "number-border-frame": {
+  "line": 10,
+  "fixed": "            rows.append(\"1\" + \" \" * (n - 2) + \"1\")",
+  "broken": "            rows.append(\"1\" - \" \" * (n - 2) + \"1\")",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "4",
+   "expected": "['1234', '1  1', '1  1', '1234']",
+   "got": "'TypeError'"
+  }
+ },
+ "number-complement": {
+  "line": 3,
+  "fixed": "    while mask <= num:",
+  "broken": "    while mask < num:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "1",
+   "expected": "0",
+   "got": "1"
+  }
+ },
+ "number-diamond": {
+  "line": 8,
+  "fixed": "        top.append(\" \" * (n - peak) + up + down)",
+  "broken": "        top.append(\" \" * (n - peak) - up + down)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "['  1', ' 121', '12321', ' 121', '  1']",
+   "got": "'TypeError'"
+  }
+ },
+ "number-of-substrings-containing-all-three-characters": {
+  "line": 6,
+  "fixed": "        total += min(last.values()) + 1",
+  "broken": "        total += max(last.values()) + 1",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "\"abcabc\"",
+   "expected": "10",
+   "got": "21"
+  }
+ },
+ "number-pyramid": {
+  "line": 9,
+  "fixed": "            down += str(digit)",
+  "broken": "            down -= str(digit)",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "3",
+   "expected": "['  1', ' 232', '34543']",
+   "got": "'TypeError'"
+  }
+ },
+ "number-triangle": {
+  "line": 3,
+  "fixed": "    for size in range(1, n + 1):",
+  "broken": "    for size in range(1, n):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "['1', '12', '123', '1234']",
+   "got": "['1', '12', '123']"
+  }
+ },
+ "one-liner-chunk-list": {
+  "line": 2,
+  "fixed": "    return [items[i:i + n] for i in range(0, len(items), n)]",
+  "broken": "    return [items[i:i - n] for i in range(0, len(items), n)]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5], 2",
+   "expected": "[[1, 2], [3, 4], [5]]",
+   "got": "[[1, 2, 3], [], []]"
+  }
+ },
+ "one-liner-combine-counts": {
+  "line": 5,
+  "fixed": "    return dict(Counter(d1) + Counter(d2))",
+  "broken": "    return dict(Counter(d1) - Counter(d2))",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "{'a': 1, 'b': 2}, {'b': 3, 'c': 1}",
+   "expected": "{'a': 1, 'b': 5, 'c': 1}",
+   "got": "{'a': 1}"
+  }
+ },
+ "one-liner-find-all-indices": {
+  "line": 2,
+  "fixed": "    return [i for i, x in enumerate(items) if x == target]",
+  "broken": "    return [i for i, x in enumerate(items) if x != target]",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 1, 3, 1], 1",
+   "expected": "[0, 2, 4]",
+   "got": "[1, 3]"
+  }
+ },
+ "one-liner-first-even": {
+  "line": 2,
+  "fixed": "    return next((x for x in nums if x % 2 == 0), None)",
+  "broken": "    return next((x for x in nums if x % 2 != 0), None)",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 3, 4, 6]",
+   "expected": "4",
+   "got": "1"
+  }
+ },
+ "one-liner-is-prime": {
+  "line": 2,
+  "fixed": "    return num > 1 and all(num % i for i in range(2, int(num ** 0.5) + 1))",
+  "broken": "    return num > 1 and all(num % i for i in range(2, int(num ** 0.5) - 1))",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "15",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "one-liner-is-weekend": {
+  "line": 5,
+  "fixed": "    return datetime.strptime(day, \"%Y-%m-%d\").weekday() >= 5",
+  "broken": "    return datetime.strptime(day, \"%Y-%m-%d\").weekday() > 5",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "'2024-12-28'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "one-liner-keep-positive-values": {
+  "line": 2,
+  "fixed": "    return {k: v for k, v in d.items() if v > 0}",
+  "broken": "    return {k: v for k, v in d.items() if v >= 0}",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "{'a': 1, 'b': -2, 'c': 0, 'd': 5}",
+   "expected": "{'a': 1, 'd': 5}",
+   "got": "{'a': 1, 'c': 0, 'd': 5}"
+  }
+ },
+ "one-liner-key-with-max-value": {
+  "line": 2,
+  "fixed": "    return max(d, key=d.get)",
+  "broken": "    return min(d, key=d.get)",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "{'a': 3, 'b': 9, 'c': 5}",
+   "expected": "'b'",
+   "got": "'a'"
+  }
+ },
+ "one-liner-leading-below": {
+  "line": 5,
+  "fixed": "    return list(takewhile(lambda x: x < limit, nums))",
+  "broken": "    return list(takewhile(lambda x: x <= limit, nums))",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[1, 3, 5, 2, 7], 5",
+   "expected": "[1, 3]",
+   "got": "[1, 3, 5, 2]"
+  }
+ },
+ "one-liner-max-with-index": {
+  "line": 2,
+  "fixed": "    return max(enumerate(items), key=lambda pair: pair[1])",
+  "broken": "    return min(enumerate(items), key=lambda pair: pair[1])",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[3, 9, 2, 9]",
+   "expected": "(1, 9)",
+   "got": "(2, 2)"
+  }
+ },
+ "one-liner-remove-adjacent-duplicates": {
+  "line": 5,
+  "fixed": "        if i == 0 or x != items[i - 1]",
+  "broken": "        if i != 0 or x != items[i - 1]",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 1, 2, 2, 2, 1]",
+   "expected": "[1, 2, 1]",
+   "got": "[1, 2, 2, 2, 1]"
+  }
+ },
+ "one-liner-rotate-right": {
+  "line": 3,
+  "fixed": "    return items[cut:] + items[:cut]",
+  "broken": "    return items[cut:] - items[:cut]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5], 2",
+   "expected": "[4, 5, 1, 2, 3]",
+   "got": "'TypeError'"
+  }
+ },
+ "one-liner-running-average": {
+  "line": 2,
+  "fixed": "    return [sum(nums[:i + 1]) / (i + 1) for i in range(len(nums))]",
+  "broken": "    return [sum(nums[:i - 1]) / (i + 1) for i in range(len(nums))]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[2, 4, 6]",
+   "expected": "[2.0, 3.0, 4.0]",
+   "got": "[6.0, 0.0, 0.6666666666666666]"
+  }
+ },
+ "one-liner-sliding-windows": {
+  "line": 2,
+  "fixed": "    return [items[i:i + n] for i in range(len(items) - n + 1)]",
+  "broken": "    return [items[i:i - n] for i in range(len(items) - n + 1)]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 2, 3, 4], 2",
+   "expected": "[[1, 2], [2, 3], [3, 4]]",
+   "got": "[[1, 2], [2, 3], []]"
+  }
+ },
+ "one-liner-split-even-odd": {
+  "line": 2,
+  "fixed": "    return [x for x in nums if x % 2 == 0], [x for x in nums if x % 2 != 0]",
+  "broken": "    return [x for x in nums if x % 2 == 0], [x for x in nums if x % 2 == 0]",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5]",
+   "expected": "([2, 4], [1, 3, 5])",
+   "got": "([2, 4], [2, 4])"
+  }
+ },
+ "packed-letter-triangle": {
+  "line": 4,
+  "fixed": "    for size in range(1, n + 1):",
+  "broken": "    for size in range(1, n - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "['A', 'BC', 'DEF']",
+   "got": "['A']"
+  }
+ },
+ "pairs-with-target-sum": {
+  "line": 7,
+  "fixed": "            found.add((min(x, need), max(x, need)))",
+  "broken": "            found.add((min(x, need), min(x, need)))",
+  "why": "The wrong extreme is kept.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5], 5",
+   "expected": "[[1, 4], [2, 3]]",
+   "got": "[[1, 1], [2, 2]]"
+  }
+ },
+ "palindrome-number": {
+  "line": 2,
+  "fixed": "    if x < 0 or (x % 10 == 0 and x != 0):",
+  "broken": "    if x < 0 and (x % 10 == 0 and x != 0):",
+  "why": "Either condition is enough; requiring both is too strict.",
+  "failure": {
+   "input": "10",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "palindrome-partitioning": {
+  "line": 7,
+  "fixed": "        for end in range(start + 1, len(s) + 1):",
+  "broken": "        for end in range(start - 1, len(s) + 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "\"aab\"",
+   "expected": "[[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]",
+   "got": "'RecursionError'"
+  }
+ },
+ "palindromic-numbers-in-range": {
+  "line": 3,
+  "fixed": "    for n in range(start, end + 1):",
+  "broken": "    for n in range(start, end - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "1, 100",
+   "expected": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33, 44, 55, 66, 77, 88, 99]",
+   "got": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33, 44, 55, 66, 77, 88]"
+  }
+ },
+ "pascals-triangle-rows": {
+  "line": 6,
+  "fixed": "            row[j] = rows[i - 1][j - 1] + rows[i - 1][j]",
+  "broken": "            row[j] = rows[i - 1][j - 1] - rows[i - 1][j]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3",
+   "expected": "[[1], [1, 1], [1, 2, 1]]",
+   "got": "[[1], [1, 1], [1, 0, 1]]"
+  }
+ },
+ "pascals-triangle-value": {
+  "line": 6,
+  "fixed": "        result = result * (n - i) // (i + 1)",
+  "broken": "        result = result * (n - i) // (i - 1)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "10, 5",
+   "expected": "126",
+   "got": "'ZeroDivisionError'"
+  }
+ },
+ "pascals-triangle": {
+  "line": 8,
+  "fixed": "        rows.append(\" \" * (n - 1 - row) + \" \".join(map(str, current)))",
+  "broken": "        rows.append(\" \" * (n - row) + \" \".join(map(str, current)))",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "['   1', '  1 1', ' 1 2 1', '1 3 3 1']",
+   "got": "['    1', '   1 1', '  1 2 1', ' 1 3 3 1']"
+  }
+ },
+ "perfect-squares-in-range": {
+  "line": 4,
+  "fixed": "    while root * root <= end:",
+  "broken": "    while root * root < end:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "16, 16",
+   "expected": "[16]",
+   "got": "[]"
+  }
+ },
+ "permutation-in-string": {
+  "line": 10,
+  "fixed": "        if i >= len(s1):",
+  "broken": "        if i > len(s1):",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "'ab', 'eidbaooo'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "permutations-ii": {
+  "line": 14,
+  "fixed": "            if i > 0 and nums[i] == nums[i - 1] and not used[i - 1]:",
+  "broken": "            if i > 0 or nums[i] == nums[i - 1] and not used[i - 1]:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[1, 1, 2]",
+   "expected": "[[1, 1, 2], [1, 2, 1], [2, 1, 1]]",
+   "got": "[]"
+  }
+ },
+ "permutations": {
+  "line": 7,
+  "fixed": "        if len(path) == len(nums):",
+  "broken": "        if len(path) != len(nums):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 3]",
+   "expected": "[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+   "got": "[[]]"
+  }
+ },
+ "pow-x-n": {
+  "line": 7,
+  "fixed": "        if n % 2 == 1:",
+  "broken": "        if n % 2 != 1:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "2.0, 10",
+   "expected": "1024.0",
+   "got": "32.0"
+  }
+ },
+ "power-of-four": {
+  "line": 5,
+  "fixed": "    while power < n:",
+  "broken": "    while power <= n:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "16",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "prime-number-rows": {
+  "line": 5,
+  "fixed": "        if all(candidate % p != 0 for p in primes):",
+  "broken": "        if all(candidate % p == 0 for p in primes):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "3",
+   "expected": "[[2], [2, 3], [2, 3, 5]]",
+   "got": "[[2], [2, 4], [2, 4, 8]]"
+  }
+ },
+ "print-hello-world": {
+  "line": 3,
+  "fixed": "    return greeting + name",
+  "broken": "    return greeting - name",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "\"world\"",
+   "expected": "\"hi world\"",
+   "got": "'TypeError'"
+  }
+ },
+ "product-of-array-except-self": {
+  "line": 9,
+  "fixed": "    for i in range(n - 1, -1, -1):",
+  "broken": "    for i in range(n, -1, -1):",
+  "why": "A needed - 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[1, 2, 3, 4]",
+   "expected": "[24, 12, 8, 6]",
+   "got": "'IndexError'"
+  }
+ },
+ "quick-sort": {
+  "line": 5,
+  "fixed": "    smaller = [x for x in nums if x < pivot]",
+  "broken": "    smaller = [x for x in nums if x <= pivot]",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[6, 2, 9, 2, 5]",
+   "expected": "[2, 2, 5, 6, 9]",
+   "got": "'RecursionError'"
+  }
+ },
+ "ransom-note": {
+  "line": 4,
+  "fixed": "        available[ch] = available.get(ch, 0) + 1",
+  "broken": "        available[ch] = available.get(ch, 0)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "'aa', 'aab'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "rat-in-a-maze": {
+  "line": 16,
+  "fixed": "                walk(nr, nc, path + letter)",
+  "broken": "                walk(nr, nc, path - letter)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]",
+   "expected": "[\"DDRDRR\", \"DRDDRR\"]",
+   "got": "'TypeError'"
+  }
+ },
+ "rearrange-array-elements-by-sign": {
+  "line": 8,
+  "fixed": "            pos += 2",
+  "broken": "            pos -= 2",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[3, 1, -2, -5, 2, -4]",
+   "expected": "[3, -2, 1, -5, 2, -4]",
+   "got": "[3, -2, 2, -5, 1, -4]"
+  }
+ },
+ "recursive-bubble-sort": {
+  "line": 8,
+  "fixed": "                arr[j], arr[j + 1] = arr[j + 1], arr[j]",
+  "broken": "                arr[j], arr[j - 1] = arr[j + 1], arr[j]",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[4, 3, 2, 5, 1]",
+   "expected": "[1, 2, 3, 4, 5]",
+   "got": "[4, 4, 4, 4, 5]"
+  }
+ },
+ "recursive-insertion-sort": {
+  "line": 10,
+  "fixed": "        j -= 1",
+  "broken": "        j += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[4, 2, 5, 1]",
+   "expected": "[1, 2, 4, 5]",
+   "got": "'IndexError'"
+  }
+ },
+ "relative-sort-array": {
+  "line": 4,
+  "fixed": "        counts[value] = counts.get(value, 0) + 1",
+  "broken": "        counts[value] = counts.get(value, 0) - 1",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]",
+   "expected": "[2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]",
+   "got": "[]"
+  }
+ },
+ "remove-all-adjacent-duplicates-in-string": {
+  "line": 4,
+  "fixed": "        if stack and stack[-1] == ch:",
+  "broken": "        if stack or stack[-1] == ch:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "'abbaca'",
+   "expected": "'ca'",
+   "got": "'IndexError'"
+  }
+ },
+ "remove-duplicates-from-sorted-array": {
+  "line": 7,
+  "fixed": "        if arr[read] != arr[write - 1]:",
+  "broken": "        if arr[read] == arr[write - 1]:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 1, 2, 2, 2, 3, 4, 4]",
+   "expected": "[1, 2, 3, 4]",
+   "got": "[1, 1]"
+  }
+ },
+ "remove-element": {
+  "line": 4,
+  "fixed": "        if nums[read] != val:",
+  "broken": "        if nums[read] == val:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[3, 2, 2, 3], 3",
+   "expected": "[2, 2]",
+   "got": "[3, 3]"
+  }
+ },
+ "remove-k-digits": {
+  "line": 6,
+  "fixed": "            k -= 1",
+  "broken": "            k += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"1432219\", 3",
+   "expected": "\"1219\"",
+   "got": "'0'"
+  }
+ },
+ "remove-nth-from-the-end": {
+  "line": 6,
+  "fixed": "        slow += 1",
+  "broken": "        slow -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5], 2",
+   "expected": "[1, 2, 3, 5]",
+   "got": "[1, 2, 4, 5]"
+  }
+ },
+ "remove-outermost-parentheses": {
+  "line": 8,
+  "fixed": "            depth += 1",
+  "broken": "            depth -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'(()())(())'",
+   "expected": "'()()()'",
+   "got": "''"
+  }
+ },
+ "repeated-block-string": {
+  "line": 4,
+  "fixed": "        if n % size == 0 and s[:size] * (n // size) == s:",
+  "broken": "        if n % size == 0 or s[:size] * (n // size) == s:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "\"abcab\"",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "restore-ip-addresses": {
+  "line": 14,
+  "fixed": "            if (len(piece) > 1 and piece[0] == \"0\") or int(piece) > 255:",
+  "broken": "            if (len(piece) > 1 or piece[0] == \"0\") or int(piece) > 255:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "'25525511135'",
+   "expected": "['255.255.11.135', '255.255.111.35']",
+   "got": "[]"
+  }
+ },
+ "reverse-in-groups-of-k": {
+  "line": 9,
+  "fixed": "            left += 1",
+  "broken": "            left -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5], 2",
+   "expected": "[2, 1, 4, 3, 5]",
+   "got": "'IndexError'"
+  }
+ },
+ "reverse-integer": {
+  "line": 7,
+  "fixed": "        result = result * 10 + digit",
+  "broken": "        result = result * 10 - digit",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "123",
+   "expected": "321",
+   "got": "-321"
+  }
+ },
+ "reverse-vowels-of-a-string": {
+  "line": 6,
+  "fixed": "        while left < right and chars[left] not in vowels:",
+  "broken": "        while left < right or chars[left] not in vowels:",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "'IceCreAm'",
+   "expected": "'AceCreIm'",
+   "got": "'IndexError'"
+  }
+ },
+ "roman-to-integer": {
+  "line": 8,
+  "fixed": "            total += values[ch]",
+  "broken": "            total -= values[ch]",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'III'",
+   "expected": "3",
+   "got": "-3"
+  }
+ },
+ "rotate-matrix-by-90-degrees": {
+  "line": 5,
+  "fixed": "        for j in range(i + 1, n):",
+  "broken": "        for j in range(i - 1, n):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "expected": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+   "got": "[[3, 2, 1], [6, 5, 4], [9, 8, 7]]"
+  }
+ },
+ "running-sum": {
+  "line": 5,
+  "fixed": "        total += value",
+  "broken": "        total -= value",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 2, 3, 4]",
+   "expected": "[1, 3, 6, 10]",
+   "got": "[-1, -3, -6, -10]"
+  }
+ },
+ "search-in-rotated-sorted-array": {
+  "line": 5,
+  "fixed": "        if nums[mid] == target:",
+  "broken": "        if nums[mid] != target:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[4, 5, 6, 7, 0, 1, 2], 0",
+   "expected": "4",
+   "got": "3"
+  }
+ },
+ "search-insert-position": {
+  "line": 5,
+  "fixed": "        if nums[mid] < target:",
+  "broken": "        if nums[mid] <= target:",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[1, 3, 5, 6], 5",
+   "expected": "2",
+   "got": "3"
+  }
+ },
+ "second-largest-element": {
+  "line": 8,
+  "fixed": "        elif x != largest and (second is None or x > second):",
+  "broken": "        elif x != largest or (second is None or x > second):",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "[12, 35, 1, 10, 34, 1]",
+   "expected": "34",
+   "got": "1"
+  }
+ },
+ "second-smallest-distinct": {
+  "line": 5,
+  "fixed": "        if smallest is None or x < smallest:",
+  "broken": "        if smallest is None and x < smallest:",
+  "why": "Either condition is enough; requiring both is too strict.",
+  "failure": {
+   "input": "[12, 13, 1, 10, 34, 1]",
+   "expected": "10",
+   "got": "'TypeError'"
+  }
+ },
+ "segregate-odd-and-even-positions": {
+  "line": 5,
+  "fixed": "        if i % 2 == 0:",
+  "broken": "        if i % 2 != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 3, 4, 5]",
+   "expected": "[1, 3, 5, 2, 4]",
+   "got": "[2, 4, 1, 3, 5]"
+  }
+ },
+ "selection-sort": {
+  "line": 6,
+  "fixed": "        for j in range(i + 1, n):",
+  "broken": "        for j in range(i - 1, n):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[5, 2, 9, 1, 3]",
+   "expected": "[1, 2, 3, 5, 9]",
+   "got": "[2, 9, 5, 1, 3]"
+  }
+ },
+ "set-matrix-zeroes": {
+  "line": 8,
+  "fixed": "            if matrix[r][c] == 0:",
+  "broken": "            if matrix[r][c] != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+   "expected": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+   "got": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+  }
+ },
+ "set-the-rightmost-unset-bit": {
+  "line": 2,
+  "fixed": "    if n & (n + 1) == 0:",
+  "broken": "    if n & (n - 1) == 0:",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "7",
+   "expected": "7",
+   "got": "15"
+  }
+ },
+ "simplify-path": {
+  "line": 7,
+  "fixed": "        elif part and part != \".\":",
+  "broken": "        elif part or part != \".\":",
+  "why": "Both conditions must hold, not just one.",
+  "failure": {
+   "input": "'/home/'",
+   "expected": "'/home'",
+   "got": "'//home/'"
+  }
+ },
+ "sliding-window-maximum": {
+  "line": 6,
+  "fixed": "        if head < len(window) and window[head] <= i - k:",
+  "broken": "        if head < len(window) and window[head] < i - k:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "[4, 2, 12, 3, 8, 1], 3",
+   "expected": "[12, 12, 12, 8]",
+   "got": "[12, 12, 12, 12]"
+  }
+ },
+ "snake-matrix": {
+  "line": 5,
+  "fixed": "        values = list(range(number, number + cols))",
+  "broken": "        values = list(range(number, number - cols))",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "3, 4",
+   "expected": "['1 2 3 4', '8 7 6 5', '9 10 11 12']",
+   "got": "['', '', '']"
+  }
+ },
+ "sort-0s-1s-and-2s": {
+  "line": 7,
+  "fixed": "        if result[mid] == 0:",
+  "broken": "        if result[mid] != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 0, 2, 1, 0]",
+   "expected": "[0, 0, 1, 1, 2]",
+   "got": "[1, 1, 2, 0, 0]"
+  }
+ },
+ "sort-an-array-of-0s-1s-and-2s": {
+  "line": 6,
+  "fixed": "        if arr[mid] == 0:",
+  "broken": "        if arr[mid] != 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[2, 0, 2, 1, 1, 0]",
+   "expected": "[0, 0, 1, 1, 2, 2]",
+   "got": "[2, 1, 2, 1, 0, 0]"
+  }
+ },
+ "spaced-letter-triangle": {
+  "line": 8,
+  "fixed": "            code += 1",
+  "broken": "            code -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "3",
+   "expected": "['A', 'B C', 'D E F']",
+   "got": "['A', '@ ?', '> = <']"
+  }
+ },
+ "spiral-matrix": {
+  "line": 8,
+  "fixed": "            number += 1",
+  "broken": "            number -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "3",
+   "expected": "['1 2 3', '8 9 4', '7 6 5']",
+   "got": "['1 0 -1', '2 3 -2', '1 0 -1']"
+  }
+ },
+ "sqrt-x": {
+  "line": 6,
+  "fixed": "        if mid * mid <= x:",
+  "broken": "        if mid * mid < x:",
+  "why": "The boundary case is skipped: the comparison must include equality.",
+  "failure": {
+   "input": "4",
+   "expected": "2",
+   "got": "1"
+  }
+ },
+ "squares-of-a-sorted-array": {
+  "line": 10,
+  "fixed": "            right -= 1",
+  "broken": "            right += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[-4, -1, 0, 3, 10]",
+   "expected": "[0, 1, 9, 16, 100]",
+   "got": "'IndexError'"
+  }
+ },
+ "star-diamond": {
+  "line": 3,
+  "fixed": "    for row in range(1, n + 1):",
+  "broken": "    for row in range(1, n):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "['  *', ' ***', '*****', ' ***', '  *']",
+   "got": "['  *', ' ***', '  *']"
+  }
+ },
+ "star-hourglass": {
+  "line": 5,
+  "fixed": "        top.append(\" \" * row + stars)",
+  "broken": "        top.append(\" \" * row - stars)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "5",
+   "expected": "['* * * * *', ' * * * *', '  * * *', '   * *', '    *', '   * *', '  * * *', ' * * * *', '* * * * *']",
+   "got": "'TypeError'"
+  }
+ },
+ "star-pyramid": {
+  "line": 3,
+  "fixed": "    for row in range(1, n + 1):",
+  "broken": "    for row in range(1, n):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3",
+   "expected": "['  *', ' ***', '*****']",
+   "got": "['  *', ' ***']"
+  }
+ },
+ "star-right-triangle": {
+  "line": 3,
+  "fixed": "    for size in range(1, n + 1):",
+  "broken": "    for size in range(1, n - 1):",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "4",
+   "expected": "['*', '**', '***', '****']",
+   "got": "['*', '**']"
+  }
+ },
+ "star-triangle": {
+  "line": 3,
+  "fixed": "    for row in range(1, height + 1):",
+  "broken": "    for row in range(1, height):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "[\"*\", \"**\", \"***\", \"****\"]",
+   "got": "['*', '**', '***']"
+  }
+ },
+ "stock-span-problem": {
+  "line": 7,
+  "fixed": "        spans.append(i - stack[-1] if stack else i + 1)",
+  "broken": "        spans.append(i - stack[-1] if stack else i - 1)",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[31, 27, 14, 21, 18, 26, 35]",
+   "expected": "[1, 1, 1, 2, 1, 4, 7]",
+   "got": "[-1, 1, 1, 2, 1, 4, 5]"
+  }
+ },
+ "subarray-sum-equals-k": {
+  "line": 8,
+  "fixed": "        seen[prefix] = seen.get(prefix, 0) + 1",
+  "broken": "        seen[prefix] = seen.get(prefix, 0)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[1, 1, 1], 2",
+   "expected": "2",
+   "got": "1"
+  }
+ },
+ "subarrays-with-k-different-integers": {
+  "line": 9,
+  "fixed": "        freq_hi[x] = freq_hi.get(x, 0) + 1",
+  "broken": "        freq_hi[x] = freq_hi.get(x, 0)",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[1, 2, 1, 3], 2",
+   "expected": "4",
+   "got": "'KeyError'"
+  }
+ },
+ "subsequence-with-sum-k": {
+  "line": 5,
+  "fixed": "        if i == len(nums) or remaining < 0:",
+  "broken": "        if i != len(nums) or remaining < 0:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[3, 34, 4, 12, 5, 2], 9",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "subsets-ii": {
+  "line": 7,
+  "fixed": "            if i > start and nums[i] == nums[i - 1]:",
+  "broken": "            if i > start and nums[i] != nums[i - 1]:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "[1, 2, 2]",
+   "expected": "[[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]",
+   "got": "[[], [1], [1, 2], [1, 2, 2], [1, 2], [2]]"
+  }
+ },
+ "sum-of-digits": {
+  "line": 4,
+  "fixed": "        total += n % 10",
+  "broken": "        total -= n % 10",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "123",
+   "expected": "6",
+   "got": "-6"
+  }
+ },
+ "sum-of-even-squares": {
+  "line": 3,
+  "fixed": "    for k in range(2, n + 1, 2):",
+  "broken": "    for k in range(2, n, 2):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "4",
+   "expected": "20",
+   "got": "4"
+  }
+ },
+ "sum-of-first-n-even-numbers": {
+  "line": 6,
+  "fixed": "        even += 2",
+  "broken": "        even -= 2",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "4",
+   "expected": "20",
+   "got": "-4"
+  }
+ },
+ "sum-of-first-n-fibonacci": {
+  "line": 6,
+  "fixed": "        a, b = b, a + b",
+  "broken": "        a, b = b, a - b",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "5",
+   "expected": "12",
+   "got": "2"
+  }
+ },
+ "sum-of-first-n-odd-numbers": {
+  "line": 6,
+  "fixed": "        odd += 2",
+  "broken": "        odd -= 2",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "5",
+   "expected": "25",
+   "got": "-15"
+  }
+ },
+ "sum-of-first-n-primes": {
+  "line": 5,
+  "fixed": "        if all(candidate % p != 0 for p in primes):",
+  "broken": "        if all(candidate % p == 0 for p in primes):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "4",
+   "expected": "17",
+   "got": "30"
+  }
+ },
+ "sum-of-numbers-in-text": {
+  "line": 10,
+  "fixed": "    return total + current",
+  "broken": "    return total - current",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "\"The numbers are 12 and 34\"",
+   "expected": "46",
+   "got": "-22"
+  }
+ },
+ "sum-of-subarray-minimums": {
+  "line": 4,
+  "fixed": "    for i in range(len(arr) + 1):",
+  "broken": "    for i in range(len(arr)):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "[4, 2, 3, 1]",
+   "expected": "19",
+   "got": "15"
+  }
+ },
+ "sum-of-subarray-ranges": {
+  "line": 7,
+  "fixed": "        while max_stack and (i == n or nums[max_stack[-1]] <= nums[i]):",
+  "broken": "        while max_stack and (i == n and nums[max_stack[-1]] <= nums[i]):",
+  "why": "Either condition is enough; requiring both is too strict.",
+  "failure": {
+   "input": "[1, 2, 3]",
+   "expected": "4",
+   "got": "'IndexError'"
+  }
+ },
+ "three-sum": {
+  "line": 13,
+  "fixed": "                right -= 1",
+  "broken": "                right += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[-1, 0, 1, 2, -1, -4]",
+   "expected": "[[-1, -1, 2], [-1, 0, 1]]",
+   "got": "'IndexError'"
+  }
+ },
+ "top-k-frequent-elements": {
+  "line": 4,
+  "fixed": "        counts[value] = counts.get(value, 0) + 1",
+  "broken": "        counts[value] = counts.get(value, 0) - 1",
+  "why": "The wrong arithmetic operator is used.",
+  "failure": {
+   "input": "[1, 1, 1, 2, 2, 3], 2",
+   "expected": "[1, 2]",
+   "got": "[3, 2]"
+  }
+ },
+ "trapping-rain-water": {
+  "line": 10,
+  "fixed": "            water += width * (min(height[stack[-1]], h) - height[bottom])",
+  "broken": "            water -= width * (min(height[stack[-1]], h) - height[bottom])",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[3, 0, 2, 0, 4]",
+   "expected": "7",
+   "got": "-7"
+  }
+ },
+ "two-sum-ii-sorted": {
+  "line": 8,
+  "fixed": "            left += 1",
+  "broken": "            left -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "[1, 3, 4, 5, 7, 10, 11], 9",
+   "expected": "[3, 4]",
+   "got": "[]"
+  }
+ },
+ "union-of-two-sorted-arrays": {
+  "line": 5,
+  "fixed": "        if j == len(b) or (i < len(a) and a[i] <= b[j]):",
+  "broken": "        if j == len(b) or (i <= len(a) and a[i] <= b[j]):",
+  "why": "Off by one: equality must not pass this comparison.",
+  "failure": {
+   "input": "[1, 2, 2, 4, 6], [2, 3, 4, 4, 7]",
+   "expected": "[1, 2, 3, 4, 6, 7]",
+   "got": "'IndexError'"
+  }
+ },
+ "valid-anagram": {
+  "line": 2,
+  "fixed": "    if len(s) != len(t):",
+  "broken": "    if len(s) == len(t):",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "\"anagram\", \"nagaram\"",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "valid-palindrome-ii": {
+  "line": 6,
+  "fixed": "            lo += 1",
+  "broken": "            lo -= 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'deeee'",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "valid-palindrome": {
+  "line": 12,
+  "fixed": "            right -= 1",
+  "broken": "            right += 1",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "\"A man, a plan, a canal: Panama\"",
+   "expected": "True",
+   "got": "'IndexError'"
+  }
+ },
+ "valid-parentheses": {
+  "line": 6,
+  "fixed": "            if not stack or stack.pop() != pairs[char]:",
+  "broken": "            if not stack or stack.pop() == pairs[char]:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "\"()[]{}\"",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "valid-perfect-square": {
+  "line": 6,
+  "fixed": "        if square == num:",
+  "broken": "        if square != num:",
+  "why": "The condition is inverted.",
+  "failure": {
+   "input": "14",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "word-pattern": {
+  "line": 8,
+  "fixed": "        if letter_to_word.get(letter, word) != word or word_to_letter.get(word, letter) != letter:",
+  "broken": "        if letter_to_word.get(letter, word) != word and word_to_letter.get(word, letter) != letter:",
+  "why": "Either condition is enough; requiring both is too strict.",
+  "failure": {
+   "input": "'abba', 'dog cat cat fish'",
+   "expected": "False",
+   "got": "True"
+  }
+ },
+ "word-search": {
+  "line": 12,
+  "fixed": "        found = walk(r + 1, c, i + 1) or walk(r - 1, c, i + 1) or walk(r, c + 1, i + 1) or walk(r, c - 1, i + 1)",
+  "broken": "        found = walk(r + 1, c, i + 1) and walk(r - 1, c, i + 1) or walk(r, c + 1, i + 1) or walk(r, c - 1, i + 1)",
+  "why": "Either condition is enough; requiring both is too strict.",
+  "failure": {
+   "input": "[[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], \"ABCCED\"",
+   "expected": "True",
+   "got": "False"
+  }
+ },
+ "xor-of-numbers-in-a-given-range": {
+  "line": 3,
+  "fixed": "    for x in range(left, right + 1):",
+  "broken": "    for x in range(left, right):",
+  "why": "A needed + 1 is missing, so the result is off by one.",
+  "failure": {
+   "input": "3, 5",
+   "expected": "2",
+   "got": "7"
+  }
+ },
+ "zigzag-conversion": {
+  "line": 13,
+  "fixed": "        row += step",
+  "broken": "        row -= step",
+  "why": "The value is updated in the wrong direction.",
+  "failure": {
+   "input": "'PAYPALISHIRING', 3",
+   "expected": "'PAHNAPLSIIGYIR'",
+   "got": "'IndexError'"
+  }
+ }
+}

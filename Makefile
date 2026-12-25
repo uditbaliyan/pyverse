@@ -26,11 +26,12 @@ test: vendor
 
 # The order matters, and every step needs the one before it:
 #   load_content            page tree + the committed problem/quiz rows (content/site.json)
+#   seed_courses            Learn courses in pyverse/lms/courses that site.json lacks
 #   seed_drills             the /drills/ pages that puzzles and quizzes attach to
 #   apply_subject_mapping   subjects, which load_content_files validates against
 #   load_content_files      content/items/*.toml -> DB (new problems, puzzles, quizzes)
 #   rebuild_content_index, apply_navigation
-CONTENT_STEPS = uv run python manage.py load_content && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py load_content_files && uv run python manage.py rebuild_content_index && uv run python manage.py apply_navigation
+CONTENT_STEPS = uv run python manage.py load_content && uv run python manage.py seed_courses && uv run python manage.py seed_drills && uv run python manage.py apply_subject_mapping && uv run python manage.py load_content_files && uv run python manage.py rebuild_content_index && uv run python manage.py apply_navigation
 
 # Rebuild your local development database from scratch (no vendoring or
 # tailwind needed). The old file is kept as db.sqlite3.bak-<timestamp>. It has

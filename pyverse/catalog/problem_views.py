@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import Counter
+
 from django.http import Http404
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
@@ -11,6 +13,7 @@ from django.template.response import TemplateResponse
 from pyverse.catalog import problems as pb
 from pyverse.catalog.views import _breadcrumbs
 from pyverse.coding.models import CodingProblem
+from pyverse.playground.libraries import get_library
 from pyverse.taxonomy import Difficulty
 
 
@@ -311,6 +314,40 @@ def sheets_index(request):
         )
         if items
     ]
+    # SQL problems are not in the Python problem index, so their card is added here.
+    library = get_library("sqlite")
+    levels = Counter(c["difficulty"] for c in library.challenges)
+    sql = {
+        "title": "SQL sheet",
+        "kind": "SQL",
+        "description": "Basics to recursive queries, with solutions.",
+        "path": "/practice/sql/",
+        "meta": f"{len(library.challenges)} questions · {levels['Easy']} easy · "
+        f"{levels['Medium']} medium · {levels['Hard']} hard",
+        "slugs": "",
+    }
+    groups.append(("SQL sheets", [sql]))
+    patterns = []
+    for slug, label in d.patterns:
+        rows = [r for r in d.rows if any(s == slug for s, _ in r.patterns)]
+        stats = _stats(rows)
+        patterns.append(
+            {
+                "slug": f"pattern-{slug}",
+                "title": label,
+                "kind": "Pattern",
+                "description": f"Every {label} problem, from easy to hard.",
+                "path": f"/problems/pattern/{slug}/",
+                "total": stats["total"],
+                "meta": (
+                    f"{stats['total']} questions · {stats['easy']} easy · "
+                    f"{stats['medium']} medium · {stats['hard']} hard"
+                ),
+                "slugs": ",".join(r.slug for r in rows),
+            },
+        )
+    if patterns:
+        groups.append(("Pattern sheets", patterns))
     full = [("Home", "/"), ("Sheets", "/sheets/")]
     ctx = {
         "groups": groups,

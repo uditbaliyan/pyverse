@@ -1,0 +1,16 @@
+id = "club-utilisationpermonth"
+title = "Work out the utilisation percentage for each facility by month"
+difficulty = "Medium"
+category = "Dates"
+prompt = "Work out the utilisation percentage for each facility by month, sorted by name and month, rounded to 1 decimal place. Opening time is 8am, closing time is 8.30pm. You can treat every month as a full month, regardless of if there were some dates the club was not open."
+explanation = "The meat of this query (the inner subquery) is really quite simple: an aggregation to work out the total number of slots used per facility per month. If you've covered the rest of this section and the category on aggregates, you likely didn't find this bit too challenging. This query does, unfortunately, have some other complexity in it: working out the number of days in each month. We can calculate the number of days between two months by subtracting two timestamps with a month between them. This, unfortunately, gives us back on interval datatype, which we can't use to do mathematics. In this case we've worked around that limitation by converting our timestamps into dates before subtracting. Subtracting date types gives us an integer number of days. A alternative to this workaround is to convert the interval into an epoch value: that is, a number of seconds. To do this use EXTRACT(EPOCH FROM month)/(24*60*60). This is arguably a much nicer way to do things, but is much less portable to other database systems."
+ordered = true
+solution = '''
+select f.name, datetime(b.starttime, 'start of month') as month,
+  round(100.0 * sum(b.slots) / (25 * (julianday(b.starttime, 'start of month', '+1 month') - julianday(b.starttime, 'start of month'))), 1) as utilisation
+from bookings b join facilities f on f.facid = b.facid group by f.facid, month order by f.name, month;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

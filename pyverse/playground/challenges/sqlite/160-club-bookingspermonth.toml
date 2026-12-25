@@ -1,0 +1,14 @@
+id = "club-bookingspermonth"
+title = "Return a count of bookings for each month"
+difficulty = "Medium"
+category = "Dates"
+prompt = "Return a count of bookings for each month, sorted by month"
+explanation = "This one is a fairly simple reuse of concepts we've seen before. We simply count the number of bookings, and aggregate by the booking's start time, truncated to the month."
+ordered = true
+solution = '''
+select datetime(starttime, 'start of month') as month, count(*) from bookings group by month order by month;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

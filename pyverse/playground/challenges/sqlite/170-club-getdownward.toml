@@ -1,0 +1,11 @@
+id = "club-getdownward"
+title = "Find the downward recommendation chain for member ID 1"
+difficulty = "Hard"
+category = "Recursive"
+prompt = "Find the downward recommendation chain for member ID 1: that is, the members they recommended, the members those members recommended, and so on. Return member ID and name, and order by ascending member id."
+explanation = "This is a pretty minor variation on the previous question. The essential difference is that we're now heading in the opposite direction. One interesting point to note is that unlike the previous example, this CTE produces multiple rows per iteration, by virtue of the fact that we're heading down the recommendation tree (following all branches) rather than up it."
+ordered = true
+solution = '''
+with recursive r(memid) as (select memid from members where recommendedby = 1 union all select m.memid from r join members m on m.recommendedby = r.memid)
+select r.memid, m.firstname, m.surname from r join members m on m.memid = r.memid order by r.memid;
+'''

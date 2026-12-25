@@ -1,0 +1,9 @@
+id = "club-extract"
+title = "Get the day of the month from a timestamp"
+difficulty = "Medium"
+category = "Dates"
+prompt = "Get the day of the month from the timestamp '2012-08-31' as an integer."
+explanation = "The EXTRACT function is used for getting sections of a timestamp or interval. You can get the value of any field in the timestamp as an integer."
+solution = '''
+select CAST(strftime('%d', '2012-08-31') AS INTEGER);
+'''

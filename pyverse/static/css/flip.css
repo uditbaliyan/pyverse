@@ -1,0 +1,6 @@
+.flip { perspective: 1200px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform .6s; }
+.flip-face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }

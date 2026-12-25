@@ -1,0 +1,22 @@
+id = "club-facrev"
+title = "Find the total revenue of each facility"
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Produce a list of facilities along with their total revenue. The output table should consist of facility name and revenue, sorted by revenue. Remember that there's a different cost for guests and members!"
+explanation = "The only real complexity in this query is that guests (member ID 0) have a different cost to everyone else. We use a case statement to produce the cost for each session, and then sum each of those sessions, grouped by facility."
+ordered = true
+solution = '''
+select facs.name, sum(slots * case
+			when memid = 0 then facs.guestcost
+			else facs.membercost
+		end) as revenue
+	from bookings bks
+	inner join facilities facs
+		on bks.facid = facs.facid
+	group by facs.name
+order by revenue;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

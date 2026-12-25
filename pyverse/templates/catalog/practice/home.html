@@ -105,6 +105,50 @@ hidden when there is none.
       </div>
       <a href="{% url 'playground:advent' %}" class="btn shrink-0">Pick a day →</a>
     </section>
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-3)"
+             aria-labelledby="viz-h">
+      <div>
+        <h2 id="viz-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="{% url 'playground:visualizers' %}" class="no-underline hover:text-red">Algorithm visualizers</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">Watch sorting, searching and graph traversal one step at a time.</p>
+      </div>
+      <a href="{% url 'playground:visualizers' %}" class="btn shrink-0">Watch →</a>
+    </section>
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-1)"
+             aria-labelledby="bug-hunt-h">
+      <div>
+        <h2 id="bug-hunt-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="/practice/bug-hunt/" class="no-underline hover:text-red">Bug Hunt</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">One line in a solution is wrong, and a test proves it. Find the line.</p>
+      </div>
+      <a href="/practice/bug-hunt/" class="btn shrink-0">Hunt →</a>
+    </section>
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-2)"
+             aria-labelledby="big-o-h">
+      <div>
+        <h2 id="big-o-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="/practice/big-o/" class="no-underline hover:text-red">Big-O quiz</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">Read a solution and name its time complexity.</p>
+      </div>
+      <a href="/practice/big-o/" class="btn shrink-0">Start →</a>
+    </section>
+    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
+             style="--tile: var(--pop-3)"
+             aria-labelledby="swap-h">
+      <div>
+        <h2 id="swap-h" class="font-black text-2xl tracking-tight text-ink">
+          <a href="/practice/pythonic-swap/" class="no-underline hover:text-red">Pythonic swap</a>
+        </h2>
+        <p class="mt-2 max-w-[60ch] text-body-txt">See the basic code, then the best Pythonic version and why it is better.</p>
+      </div>
+      <a href="/practice/pythonic-swap/" class="btn shrink-0">Swap →</a>
+    </section>
     {# A secondary strip, not a third door: Practice home keeps exactly two (problems, quiz). #}
     <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
              style="--tile: var(--pop-4)"

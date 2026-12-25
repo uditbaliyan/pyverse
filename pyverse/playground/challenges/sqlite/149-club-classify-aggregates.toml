@@ -1,0 +1,28 @@
+id = "club-classify-aggregates"
+title = "Classify facilities by value"
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Classify facilities into equally sized groups of high, average, and low based on their revenue. Order by classification and facility name."
+explanation = "This exercise should mostly use familiar concepts, although we do introduce the NTILE window function. NTILE groups values into a passed-in number of groups, as evenly as possible. It outputs a number from 1-&gt;number of groups. We then use a CASE statement to turn that number into a label!"
+ordered = true
+solution = '''
+select name, case when class=1 then 'high'
+		when class=2 then 'average'
+		else 'low'
+		end revenue
+	from (
+		select facs.name as name, ntile(3) over (order by sum(case
+				when memid = 0 then slots * facs.guestcost
+				else slots * membercost
+			end) desc) as class
+		from bookings bks
+		inner join facilities facs
+			on bks.facid = facs.facid
+		group by facs.name
+	) as subq
+order by class, name;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

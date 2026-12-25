@@ -1,0 +1,13 @@
+id = "club-update"
+title = "Update some existing data"
+difficulty = "Easy"
+category = "Modifying data"
+prompt = "We made a mistake when entering the data for the second tennis court. The initial outlay was 10000 rather than 8000: you need to alter the data to fix the error."
+explanation = "The UPDATE statement is used to alter existing data. If you're familiar with SELECT queries, it's pretty easy to read: the WHERE clause works in exactly the same fashion, allowing us to filter the set of rows we want to work with. These rows are then modified according to the specifications of the SET clause: in this case, setting the initial outlay. The WHERE clause is extremely important. It's easy to get it wrong or even omit it, with disastrous results. Consider the following command: update cd.facilities set initialoutlay = 10000; There's no WHERE clause to filter for the rows we're interested in. The result of this is that the update runs on every row in the table! This is rarely what we want to happen."
+ordered = true
+check = "SELECT * FROM facilities ORDER BY 1"
+solution = '''
+update facilities
+    set initialoutlay = 10000
+    where facid = 1;
+'''

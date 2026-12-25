@@ -1,0 +1,10 @@
+id = "club-endtimes"
+title = "Work out the end time of bookings"
+difficulty = "Medium"
+category = "Dates"
+prompt = "Return a list of the start and end time of the last 10 bookings (ordered by the time at which they end, followed by the time at which they start) in the system."
+explanation = "This question simply returns the start time for a booking, and a calculated end time which is equal to start time + (30 minutes * slots). Note that it's perfectly okay to multiply intervals. The other thing you'll notice is the use of order by and limit to get the last ten bookings. All this does is order the bookings by the (descending) time at which they end, and pick off the top ten."
+ordered = true
+solution = '''
+select starttime, datetime(starttime, (slots*30) || ' minutes') as endtime from bookings order by endtime desc, starttime desc limit 10;
+'''

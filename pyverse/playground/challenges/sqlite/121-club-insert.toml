@@ -1,0 +1,13 @@
+id = "club-insert"
+title = "Insert some data into a table"
+difficulty = "Easy"
+category = "Modifying data"
+prompt = "The club is adding a new facility - a spa. We need to add it into the facilities table. Use the following values: facid: 9, Name: 'Spa', membercost: 20, guestcost: 30, initialoutlay: 100000, monthlymaintenance: 800."
+explanation = "INSERT INTO ... VALUES is the simplest way to insert data into a table. There's not a whole lot to discuss here: VALUES is used to construct a row of data, which the INSERT statement inserts into the table. It's a simple as that. You can see that there's two sections in parentheses. The first is part of the INSERT statement, and specifies the columns that we're providing data for. The second is part of VALUES, and specifies the actual data we want to insert into each column. If we're inserting data into every column of the table, as in this example, explicitly specifying the column names is optional. As long as you fill in data for all columns of the table, in the order they were defined when you created the table, you can do something like the following: insert into cd.facilities values (9, 'Spa', 20, 30, 100000, 800); Generally speaking, for SQL that's going to be reused I tend to prefer being explicit and specifying the column names."
+ordered = true
+check = "SELECT * FROM facilities ORDER BY 1"
+solution = '''
+insert into facilities
+    (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)
+    values (9, 'Spa', 20, 30, 100000, 800);
+'''

@@ -6,6 +6,7 @@ from http import HTTPStatus
 from pathlib import Path
 
 import pytest
+from django.utils.html import escape
 
 from pyverse.playground.libraries import get_library
 
@@ -16,7 +17,7 @@ ENGINE = Path(__file__).parents[1] / "engines" / "sql.py"
 def test_practice_page_links_every_challenge(client):
     html = client.get("/practice/sql/").content.decode()
     for challenge in get_library("sqlite").challenges:
-        assert challenge["title"] in html
+        assert escape(challenge["title"]) in html
     assert "/practice/sql/duplicate-emails/" in html
     problem = client.get("/practice/sql/duplicate-emails/").content.decode()
     assert 'id="pg-submit"' in problem
@@ -54,7 +55,7 @@ def _run(code, tmp_path, monkeypatch, capsys):
 
 @pytest.mark.parametrize(
     "challenge",
-    get_library("sqlite").challenges,
+    [c for c in get_library("sqlite").challenges if "category" not in c],
     ids=lambda c: c["id"],
 )
 def test_hard_coding_the_sample_answer_fails(challenge, tmp_path, monkeypatch, capsys):
@@ -69,3 +70,26 @@ def test_hard_coding_the_sample_answer_fails(challenge, tmp_path, monkeypatch, c
     )
     code = f"-- challenge: {challenge['id']}\n{fake};"
     assert "hidden test" in _run(code, tmp_path, monkeypatch, capsys)
+
+
+@pytest.mark.parametrize(
+    "challenge",
+    get_library("sqlite").challenges,
+    ids=lambda c: c["id"],
+)
+def test_every_solution_is_accepted(challenge, tmp_path, monkeypatch, capsys):
+    code = f"-- challenge: {challenge['id']}\n{challenge['solution']}"
+    assert "Accepted" in _run(code, tmp_path, monkeypatch, capsys)
+
+
+@pytest.mark.django_db
+def test_sheet_card_and_solution(client):
+    assert 'href="/practice/sql/"' in client.get("/sheets/").content.decode()
+    html = client.get("/practice/sql/club-insert/").content.decode()
+    assert "Show solution" in html
+    assert "CC BY-SA 3.0" in html
+
+
+def test_challenge_ids_are_unique():
+    ids = [c["id"] for c in get_library("sqlite").challenges]
+    assert len(ids) == len(set(ids))

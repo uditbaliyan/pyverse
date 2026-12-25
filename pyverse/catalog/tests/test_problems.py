@@ -298,7 +298,9 @@ def test_sheets_page_shows_a_card_per_sheet_and_no_questions(
     )
     html = client.get("/sheets/").content.decode()
     cards = html.count('class="card group no-underline"')  # the shared link card
-    assert cards == len(pb.load().sheets)
+    directory = pb.load()
+    # file sheets, the SQL sheet and one per pattern
+    assert cards == len(directory.sheets) + 1 + len(directory.patterns)
     assert 'href="/problems/list/warmup/"' in html
     assert 'href="/problems/list/blind-75/"' in html
     assert "2 questions · 1 easy · 1 medium · 0 hard" in html
@@ -330,10 +332,10 @@ def test_sheet_page_lists_questions_in_order_with_practice_and_video(
     assert 'href="/sheets/"' in html  # back to the cards
 
 
-def test_sheets_page_is_a_page_even_with_no_sheets(client, sheet_dir):
+def test_sheets_page_still_has_the_sql_sheet_with_no_others(client, sheet_dir):
     response = client.get("/sheets/")
     assert response.status_code == HTTPStatus.OK
-    assert "No sheets yet" in response.content.decode()
+    assert "SQL sheet" in response.content.decode()
 
 
 def test_sheets_page_is_in_the_sitemap_and_exported_paths(world):

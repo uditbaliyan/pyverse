@@ -1,0 +1,14 @@
+id = "club-reg"
+title = "Find telephone numbers with parentheses"
+difficulty = "Easy"
+category = "Strings"
+prompt = "You've noticed that the club's member table has telephone numbers with very inconsistent formatting. You'd like to find all the telephone numbers that contain parentheses, returning the member ID and telephone number sorted by member ID."
+explanation = "We've chosen to answer this using regular expressions, although Postgres does provide other string functions like POSITION that would do the job at least as well. Postgres implements POSIX regular expression matching via the ~ operator. If you've used regular expressions before, the functionality of the operator will be very familiar to you. As an alternative, you can use the SQL standard SIMILAR TO operator. The regular expressions for this have similarities to the POSIX standard, but a lot of differences as well. Some of the most notable differences are: As in the LIKE operator, SIMILAR TO uses the '_' character to mean 'any character', and the '%' character to mean 'any string'. A SIMILAR TO expression must match the whole string, not just a substring as in posix regular expressions. This means that you'll typically end up bracketing an expression in '%' characters. The '.' character does not mean 'any character' in SIMILAR TO regexes: it's just a plain character. The SIMILAR TO equivalent of the given answer is shown below: select memid, telephone from cd.members where telephone similar to '%[()]%'; Finally, it's worth noting that regular expressions usually don't use indexes. Generally you don't want your regex to be responsible for doing heavy lifting in your query, because it will be slow. If you need fuzzy matching that works fast, consider working out if your needs can be met by full text search."
+ordered = true
+solution = '''
+select memid, telephone from members where telephone like '%(%' or telephone like '%)%';
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

@@ -9,7 +9,9 @@ from pathlib import Path
 
 def _query(code, setup=""):
     db = sqlite3.connect(":memory:")
-    db.executescript(Path("schema.sql").read_text())
+    for schema in ("schema.sql", "club.sql"):
+        if Path(schema).exists():
+            db.executescript(Path(schema).read_text())
     db.executescript(setup)
     result, buf = None, ""
     for line in [*code.splitlines(True), "\n;"]:
@@ -25,11 +27,22 @@ def _query(code, setup=""):
     return result
 
 
+def _comparable(rows):
+    return [
+        tuple(round(v, 6) if isinstance(v, float) else v for v in row) for row in rows
+    ]
+
+
 def _matches(challenge, result, setup, code=None):
-    if code is not None:
+    check = challenge.get("check")
+    want = challenge["solution"]
+    if check:  # the query changes data: compare the table afterwards
+        result = _query(f"{code}\n;\n{check};", setup)
+        want = f"{want}\n;\n{check};"
+    elif result is None and code is not None:
         result = _query(code, setup)
-    want = _query(challenge["solution"], setup)[1]
-    got = result[1] if result else []
+    want = _comparable(_query(want, setup)[1])
+    got = _comparable(result[1]) if result else []
     if not challenge.get("ordered"):
         want, got = sorted(want, key=repr), sorted(got, key=repr)
     return got == want
@@ -45,7 +58,7 @@ def _pg_engine(code):
         found = re.search(r"challenge:\s*([\w-]+)", code)
         for c in json.loads(_CHALLENGES_JSON):  # noqa: F821
             if found and c["id"] == found[1]:
-                if not _matches(c, result, ""):
+                if not _matches(c, result, "", code):
                     print("\nWrong answer")
                 elif c.get("hidden") and not _matches(c, None, c["hidden"], code):
                     print(

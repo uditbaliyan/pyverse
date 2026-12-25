@@ -1,0 +1,25 @@
+id = "club-facrev3"
+title = "Find the top three revenue generating facilities"
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Produce a list of the top three revenue generating facilities (including ties). Output facility name and rank, sorted by rank and facility name."
+explanation = "This question doesn't introduce any new concepts, and is just intended to give you the opportunity to practise what you already know. We use the CASE statement to calculate the revenue for each slot, and aggregate that on a per-facility basis using SUM. We then use the RANK window function to produce a ranking, wrap it all up in a subquery, and extract everything with a rank less than or equal to 3."
+ordered = true
+solution = '''
+select name, rank from (
+	select facs.name as name, rank() over (order by sum(case
+				when memid = 0 then slots * facs.guestcost
+				else slots * membercost
+			end) desc) as rank
+		from bookings bks
+		inner join facilities facs
+			on bks.facid = facs.facid
+		group by facs.name
+	) as subq
+	where rank <= 3
+order by rank;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

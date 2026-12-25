@@ -137,9 +137,7 @@ def challenge_code(challenge, mark="--", tables=()):
 
 def sql_practice(request):
     """``/practice/sql/``: the SQL problem list."""
-    library = get_library("sqlite")
-    rank = ["Easy", "Medium", "Hard"].index
-    rows = sorted(library.challenges, key=lambda c: rank(c["difficulty"]))
+    rows = sql_sheet()
     full = [("Home", "/"), ("Practice", "/practice/"), ("SQL", "/practice/sql/")]
     ctx = {
         "rows": rows,
@@ -187,15 +185,44 @@ def _workspace(request, library, page_config, trail, current, **extra):
         "seo_description": f"Solve {current} in your browser.",
         **extra,
     }
+    challenge = extra.get("challenge")
+    if challenge:  # send only what this problem needs: the club data is large
+        payload = ctx["runtime_payload"]
+        payload["challenges"] = [challenge]
+        if challenge["id"].split("-")[0] != "club":
+            payload["datasets"] = [
+                d for d in payload["datasets"] if d["path"] != "club.sql"
+            ]
     return render(request, "playground/workspace.html", ctx)
+
+
+CATEGORIES = (
+    "Interview classics",
+    "Basics",
+    "Joins and subqueries",
+    "Aggregation",
+    "Modifying data",
+    "Strings",
+    "Dates",
+    "Recursive",
+)
+
+
+def sql_sheet():
+    """Every SQL challenge in the order it is meant to be solved."""
+    rank = ["Easy", "Medium", "Hard"].index
+    return sorted(
+        ({"category": CATEGORIES[0], **c} for c in get_library("sqlite").challenges),
+        key=lambda c: (
+            CATEGORIES.index(c["category"]),
+            rank(c["difficulty"]) if c["category"] == CATEGORIES[0] else 0,
+        ),
+    )
 
 
 def sql_problem(request, problem):
     library = get_library("sqlite")
-    challenges = sorted(
-        library.challenges,
-        key=lambda c: ["Easy", "Medium", "Hard"].index(c["difficulty"]),
-    )
+    challenges = sql_sheet()
     ids = [c["id"] for c in challenges]
     if problem not in ids:
         raise Http404
@@ -204,6 +231,10 @@ def sql_problem(request, problem):
     every = schema_tables(library)
     used = used_by(challenge["solution"], every)
     starter = f"-- {challenge['title']}\n"
+    if challenge.get("check"):
+        starter += (
+            "-- Submit checks the table after your change. Add a SELECT to see it.\n"
+        )
     return _workspace(
         request,
         library,

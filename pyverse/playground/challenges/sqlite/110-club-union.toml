@@ -1,0 +1,17 @@
+id = "club-union"
+title = "Combining results from multiple queries"
+difficulty = "Easy"
+category = "Basics"
+prompt = "You, for some reason, want a combined list of all surnames and all facility names. Yes, this is a contrived example :-). Produce that list!"
+explanation = "The UNION operator does what you might expect: combines the results of two SQL queries into a single table. The caveat is that both results from the two queries must have the same number of columns and compatible data types. UNION removes duplicate rows, while UNION ALL does not. Use UNION ALL by default, unless you care about duplicate results."
+solution = '''
+select surname 
+	from members
+union
+select name
+	from facilities;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

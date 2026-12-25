@@ -1,0 +1,59 @@
+{% extends "home/base_.html" %}
+
+{% load static %}
+
+{% block head_meta %}
+  <title>{{ problem.title }}: {{ title }} | PyVerse</title>
+  <meta name="description" content="{{ lede }}" />
+{% endblock head_meta %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    <a class="underline" href="/practice/{{ game }}/">{{ title }}</a>
+    <h1 class="mt-3 font-black text-3xl text-ink">{{ problem.title }}</h1>
+    <div class="mt-2 text-body-txt">{{ problem.description|safe }}</div>
+    <p class="mt-3 font-bold">{{ lede }}{% if bug %} Click it, or type its number.{% endif %}</p>
+    <ol id="game-code" class="mt-3 list-none overflow-x-auto border-[3px] border-ink bg-bg-2 p-0 font-mono text-sm">
+      {% for line in lines %}
+        <li>
+          {% if bug %}<button type="button" data-pick="{{ forloop.counter }}" class="flex w-full gap-3 px-3 py-0.5 text-left hover:bg-bg">{% else %}<span class="flex gap-3 px-3 py-0.5">{% endif %}
+          <span class="w-6 shrink-0 text-right text-muted">{{ forloop.counter }}</span><span class="whitespace-pre">{{ line }}</span>
+          {% if bug %}</button>{% else %}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    {% if bug %}
+      <p class="mt-3 font-mono text-sm">Failing test: input <b>{{ bug.failure.input }}</b>, expected <b>{{ bug.failure.expected }}</b>, got <b>{{ bug.failure.got }}</b></p>
+      <form id="game-form" class="mt-3 flex flex-wrap items-center gap-2">
+        <label for="game-line">Line number</label>
+        <input id="game-line" type="number" min="1" max="{{ lines|length }}" class="w-24 border-[3px] border-ink bg-bg px-2 py-1" />
+        <button type="submit" class="btn">Check</button>
+      </form>
+    {% else %}
+      <div class="mt-3 flex flex-wrap gap-2">
+        {% for choice in choices %}<button type="button" class="btn btn-secondary" data-pick="{{ choice }}">{{ choice }}</button>{% endfor %}
+      </div>
+    {% endif %}
+    <p id="game-result" class="mt-3 font-bold" role="status"></p>
+    <details id="game-solution" class="mt-3 border-[3px] border-ink p-4">
+      <summary class="cursor-pointer font-bold">Solution and explanation</summary>
+      {% if bug %}
+        <p class="mt-3">Line {{ bug.line }} is wrong. {{ bug.why }}</p>
+        <pre class="mt-2 overflow-x-auto font-mono text-sm">- {{ bug.broken }}
++ {{ bug.fixed }}</pre>
+      {% else %}
+        <p class="mt-3">Time complexity: <b>{{ answer.value }}</b>{% if approach.space_complexity %}. Space: {{ approach.space_complexity }}{% endif %}</p>
+      {% endif %}
+      {% if approach.description %}<h2 class="mt-4 font-bold">{{ approach.name }}</h2><div>{{ approach.description|safe }}</div>{% endif %}
+      {% if approach.pythonic %}<div class="mt-2">{{ approach.pythonic|safe }}</div>{% endif %}
+    </details>
+    <p class="mt-5 flex flex-wrap gap-3">
+      <a class="btn" href="/practice/{{ game }}/{{ following }}/">Next</a>
+      <a class="btn btn-secondary" href="/problems/{{ problem.slug }}/">Solve the problem</a>
+      {% if visualizer %}<a class="btn btn-secondary" href="{% url 'playground:visualizer' visualizer %}">Related visualizer</a>{% endif %}
+    </p>
+    {{ answer|json_script:"game-answer" }}
+  </div>
+{% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/game.js' %}"></script>
+{% endblock extra_js %}

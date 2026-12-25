@@ -1,0 +1,25 @@
+{% extends "home/base_.html" %}
+
+{% load static %}
+
+{% block head_meta %}
+  <title>Algorithm visualizers | PyVerse</title>
+  <meta name="description" content="Watch algorithms run step by step." />
+{% endblock head_meta %}
+{% block content %}
+  <div class="page-container pt-7 pb-[90px]">
+    <h1 class="font-black text-4xl text-ink">Algorithm visualizers</h1>
+    {% regroup rows by group as sections %}
+    {% for section in sections %}
+      <h2 class="mb-3 mt-8 font-black text-2xl text-ink">{{ section.grouper }}</h2>
+      <ul class="grid list-none gap-4 p-0 md:grid-cols-3">
+        {% for a in section.list %}
+          <li class="border-[3px] border-ink bg-bg-2 p-4 shadow-card">
+            <a class="font-bold underline" href="{% url 'playground:visualizer' a.slug %}">{{ a.title }}</a>
+            <p class="mt-2 font-mono text-xs text-muted">{{ a.cost }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </div>
+{% endblock content %}

@@ -1,0 +1,9 @@
+id = "club-count2"
+title = "Count the number of expensive facilities"
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Produce a count of the number of facilities that have a cost to guests of 10 or more."
+explanation = "This one is only a simple modification to the previous question: we need to weed out the inexpensive facilities. This is easy to do using a WHERE clause. Our aggregation can now only see the expensive facilities."
+solution = '''
+select count(*) from facilities where guestcost >= 10;
+'''

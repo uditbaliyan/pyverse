@@ -1,0 +1,28 @@
+id = "club-getupwardall"
+title = "Produce a CTE that can return the upward recommendation chain for any member"
+difficulty = "Hard"
+category = "Recursive"
+prompt = "Produce a CTE that can return the upward recommendation chain for any member. You should be able to select recommender from recommenders where member=x. Demonstrate it by getting the chains for members 12 and 22. Results table should have member and recommender, ordered by member ascending, recommender descending."
+explanation = "This question requires us to produce a CTE that can calculate the upward recommendation chain for any user. Most of the complexity of working out the answer is in realising that we now need our CTE to produce two columns: one to contain the member we're asking about, and another to contain the members in their recommendation tree. Essentially what we're doing is producing a table that flattens out the recommendation hierarchy. Since we're looking to produce the chain for every user, our initial statement needs to select data for each user: their ID and who recommended them. Subsequently, we want to pass the member field through each iteration without changing it, while getting the next recommender. You can see that the recursive part of our statement hasn't really changed, except to pass through the 'member' field."
+ordered = true
+solution = '''
+with recursive recommenders(recommender, member) as (
+	select recommendedby, memid
+		from members
+	union all
+	select mems.recommendedby, recs.member
+		from recommenders recs
+		inner join members mems
+			on mems.memid = recs.recommender
+)
+select recs.member member, recs.recommender, mems.firstname, mems.surname
+	from recommenders recs
+	inner join members mems		
+		on recs.recommender = mems.memid
+	where recs.member = 22 or recs.member = 12
+order by recs.member asc, recs.recommender desc;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

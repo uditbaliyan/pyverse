@@ -146,6 +146,7 @@ jobs:
         run: |
           uv run python manage.py migrate
           uv run python manage.py load_content
+          uv run python manage.py seed_courses
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
           uv run python manage.py load_content_files
@@ -211,6 +212,7 @@ jobs:
         run: |
           uv run python manage.py migrate
           uv run python manage.py load_content
+          uv run python manage.py seed_courses
           uv run python manage.py seed_drills
           uv run python manage.py apply_subject_mapping
           uv run python manage.py load_content_files

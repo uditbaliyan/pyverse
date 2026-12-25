@@ -1,0 +1,20 @@
+id = "club-nbooking"
+title = "List each member's first booking after September 1st 2012"
+difficulty = "Medium"
+category = "Aggregation"
+prompt = "Produce a list of each member name, id, and their first booking after September 1st 2012. Order by member ID."
+explanation = "This answer demonstrates the use of aggregate functions on dates. MIN works exactly as you'd expect, pulling out the lowest possible date in the result set. To make this work, we need to ensure that the result set only contains dates from September onwards. We do this using the WHERE clause. You might typically use a query like this to find a customer's next booking. You can use this by replacing the date '2012-09-01' with the function now()"
+ordered = true
+solution = '''
+select mems.surname, mems.firstname, mems.memid, min(bks.starttime) as starttime
+	from bookings bks
+	inner join members mems on
+		mems.memid = bks.memid
+	where starttime >= '2012-09-01'
+	group by mems.surname, mems.firstname, mems.memid
+order by mems.memid;
+'''
+hidden = '''
+DELETE FROM bookings WHERE bookid % 7 = 0;
+DELETE FROM members WHERE memid % 5 = 3;
+'''

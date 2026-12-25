@@ -17,7 +17,9 @@ def read_tables(schema: str) -> list[dict]:
         cur = db.execute(f'SELECT * FROM "{name}"')  # noqa: S608
         columns = [d[0] for d in cur.description]
         rows = [["NULL" if v is None else v for v in row] for row in cur]
-        tables.append({"name": name, "columns": columns, "rows": rows})
+        tables.append(
+            {"name": name, "columns": columns, "rows": rows[:10], "total": len(rows)},
+        )
     db.close()
     return tables
 
@@ -27,5 +29,9 @@ def used_by(sql: str, tables: list[dict]) -> list[str]:
     return [
         f"{t['name']}({', '.join(t['columns'])})"
         for t in tables
-        if re.search(rf"\b(?:FROM|JOIN)\s+{t['name']}\b", sql, re.IGNORECASE)
+        if re.search(
+            rf"\b(?:FROM|JOIN|INTO|UPDATE)\s+{t['name']}\b",
+            sql,
+            re.IGNORECASE,
+        )
     ]
