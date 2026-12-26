@@ -321,6 +321,9 @@ def sitemap_entries() -> list[tuple[str, None]]:
     paths.append("/practice/sql/")
     paths += visualizers.paths()
     paths += games.paths()
+    from pyverse.playground import collections  # noqa: PLC0415 (it imports this)
+
+    paths += collections.paths()
     sqlite = get_library("sqlite")
     paths += [f"/practice/sql/{c['id']}/" for c in sqlite.challenges]
     paths += [tool.path for tool in EMBEDDED_TOOLS]

@@ -42,6 +42,10 @@
             {% if previous %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' previous %}">Previous</a>{% endif %}
             {% if following %}<a class="btn btn-secondary" href="{% url 'playground:sql-problem' following %}">Next</a>{% endif %}
           </p>
+        {% elif item %}
+          <div class="mt-4 text-body-txt">{{ item.html|safe }}</div>
+          <p class="mt-4"><a class="btn btn-secondary" href="/practice/{{ kind }}/{{ following }}/">Next</a></p>
+          {% include "playground/_credit.html" %}
         {% else %}
           <p class="mt-4 text-body-txt">
             <a class="underline" href="{{ aoc_url }}" target="_blank" rel="noopener">Read the puzzle and get your input on adventofcode.com</a>,
@@ -61,7 +65,7 @@
           <span id="pg-status" role="status" aria-live="polite"></span>
           <button id="pg-clear" type="button" class="btn btn-secondary">Reset</button>
           <button id="pg-run" type="button" class="btn btn-secondary">Run</button>
-          {% if challenge %}<button id="pg-submit" type="button" class="btn">Submit</button>{% endif %}
+          {% if challenge or submit %}<button id="pg-submit" type="button" class="btn">Submit</button>{% endif %}
         </div>
         <div hidden>
           <select id="pg-examples"></select>

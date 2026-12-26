@@ -1,0 +1,33 @@
+{% extends "home/base_.html" %}
+
+{% load static %}
+
+{% block head_meta %}
+  <title>{{ title }} | PyVerse</title>
+  <meta name="description" content="{{ lede }}" />
+{% endblock head_meta %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/playground-hub.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/sheets.css' %}" />
+{% endblock extra_head %}
+{% block content %}
+  <div class="page-container pgh pt-7 pb-[90px]">
+    <header class="pgh-head">
+      <p class="pgh-eyebrow">{{ rows|length }} cards</p>
+      <h1 class="pgh-title">{{ title }}</h1>
+      <p class="pgh-lede">{{ lede }}</p>
+    </header>
+    <ul class="pgh-grid sh-grid">
+      {% for row in rows %}
+        <li>
+          <a class="card group no-underline" href="/practice/{{ kind }}/{{ row.slug }}/">
+            <p class="card-eyebrow mt-2">{{ row.group|default:title }}</p>
+            <h2 class="card-title">{{ row.title }}</h2>
+            <span class="card-cta">Open →</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% include "playground/_credit.html" %}
+  </div>
+{% endblock content %}

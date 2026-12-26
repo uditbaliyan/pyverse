@@ -1,0 +1,86 @@
+[
+ {
+  "slug": "ip-address",
+  "title": "Match an IPv4 address",
+  "html": "<p>Match four numbers from 0 to 255 joined by dots, and nothing else.</p><p>Must match: <code>'192.168.0.1', '0.0.0.0', '255.255.255.255'</code></p><p>Must not match: <code>'256.1.1.1', '1.2.3', 'a.b.c.d', '1.2.3.4.5'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['192.168.0.1', '0.0.0.0', '255.255.255.255'] if not re.search(PATTERN, s)] + [s for s in ['256.1.1.1', '1.2.3', 'a.b.c.d', '1.2.3.4.5'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "only-digits",
+  "title": "Digits only",
+  "html": "<p>Match strings made of one or more digits.</p><p>Must match: <code>'7', '2026'</code></p><p>Must not match: <code>'', '12a', ' 3'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['7', '2026'] if not re.search(PATTERN, s)] + [s for s in ['', '12a', ' 3'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "hex-colour",
+  "title": "Hex colour",
+  "html": "<p>Match # followed by exactly 3 or 6 hex digits.</p><p>Must match: <code>'#fff', '#1A2b3C'</code></p><p>Must not match: <code>'fff', '#ffff', '#ggg'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['#fff', '#1A2b3C'] if not re.search(PATTERN, s)] + [s for s in ['fff', '#ffff', '#ggg'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "date",
+  "title": "ISO date shape",
+  "html": "<p>Match YYYY-MM-DD with a month 01 to 12 and a day 01 to 31.</p><p>Must match: <code>'2026-01-31', '1999-12-01'</code></p><p>Must not match: <code>'2026-13-01', '2026-00-10', '26-01-01', '2026-1-1'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['2026-01-31', '1999-12-01'] if not re.search(PATTERN, s)] + [s for s in ['2026-13-01', '2026-00-10', '26-01-01', '2026-1-1'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "time-24h",
+  "title": "24-hour time",
+  "html": "<p>Match HH:MM from 00:00 to 23:59.</p><p>Must match: <code>'00:00', '23:59', '09:30'</code></p><p>Must not match: <code>'24:00', '12:60', '9:30'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['00:00', '23:59', '09:30'] if not re.search(PATTERN, s)] + [s for s in ['24:00', '12:60', '9:30'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "username",
+  "title": "Username",
+  "html": "<p>3 to 12 characters: letters, digits or _, starting with a letter.</p><p>Must match: <code>'abc', 'u_99'</code></p><p>Must not match: <code>'_ab', 'ab', 'aaaaaaaaaaaaa', 'a-b'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['abc', 'u_99'] if not re.search(PATTERN, s)] + [s for s in ['_ab', 'ab', 'aaaaaaaaaaaaa', 'a-b'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "repeated-word",
+  "title": "Repeated word",
+  "html": "<p>Match text containing the same word twice in a row.</p><p>Must match: <code>'the the end', 'go go'</code></p><p>Must not match: <code>'the theory', 'no repeat here'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['the the end', 'go go'] if not re.search(PATTERN, s)] + [s for s in ['the theory', 'no repeat here'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "no-vowels",
+  "title": "No vowels",
+  "html": "<p>Match non-empty strings with no vowels (a, e, i, o, u).</p><p>Must match: <code>'rhythm', 'xyz 123'</code></p><p>Must not match: <code>'', 'cat', 'sky blue'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['rhythm', 'xyz 123'] if not re.search(PATTERN, s)] + [s for s in ['', 'cat', 'sky blue'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "strong-password",
+  "title": "Strong password",
+  "html": "<p>At least 8 characters with a lower case letter, an upper case letter and a digit.</p><p>Must match: <code>'Abcdef12', 'zZ9zZ9zZ'</code></p><p>Must not match: <code>'abcdefg1', 'ABCDEFG1', 'Abcdefgh', 'Ab1'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['Abcdef12', 'zZ9zZ9zZ'] if not re.search(PATTERN, s)] + [s for s in ['abcdefg1', 'ABCDEFG1', 'Abcdefgh', 'Ab1'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "trailing-space",
+  "title": "Trailing whitespace",
+  "html": "<p>Match lines that end in a space or tab.</p><p>Must match: <code>'a ', 'b\\t'</code></p><p>Must not match: <code>'a', ' a', ''</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['a ', 'b\\t'] if not re.search(PATTERN, s)] + [s for s in ['a', ' a', ''] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "comma-number",
+  "title": "Number with commas",
+  "html": "<p>Match integers with commas every three digits.</p><p>Must match: <code>'1', '1,000', '12,345,678'</code></p><p>Must not match: <code>'1000', '1,00', '01,000,0'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['1', '1,000', '12,345,678'] if not re.search(PATTERN, s)] + [s for s in ['1000', '1,00', '01,000,0'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ },
+ {
+  "slug": "balanced-tag",
+  "title": "Matching tags",
+  "html": "<p>Match <x>...</x> where the closing name equals the opening one.</p><p>Must match: <code>'&lt;b&gt;hi&lt;/b&gt;', '&lt;em&gt;&lt;/em&gt;'</code></p><p>Must not match: <code>'&lt;b&gt;hi&lt;/i&gt;', '&lt;b&gt;hi'</code></p>",
+  "starter": "PATTERN = r\"\"\n",
+  "tests": "\nimport re\n_bad = [s for s in ['<b>hi</b>', '<em></em>'] if not re.search(PATTERN, s)] + [s for s in ['<b>hi</i>', '<b>hi'] if re.search(PATTERN, s)]\nprint('Accepted' if not _bad else f'Wrong answer on: {_bad}')\n"
+ }
+]

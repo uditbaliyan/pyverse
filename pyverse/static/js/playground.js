@@ -56,7 +56,8 @@
       var input = document.getElementById("pg-input").value;
       head = config.inputVar + " = " + JSON.stringify(input) + "\n" + head;
     }
-    return head + getCode();
+    var tail = typeof prefix === "string" ? config.submitSuffix || "" : "";
+    return head + getCode() + tail;
   }
 
   function run(prefix) {

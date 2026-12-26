@@ -162,3 +162,33 @@ def test_pythonic_swap_card_flips(page):
     page.evaluate("document.querySelector('[data-flip]').click()")
     assert back.get_attribute("inert") is None
     assert "is-flipped" in page.get_attribute("#flip", "class")
+
+
+@pytest.mark.parametrize(
+    ("kind", "slug", "code"),
+    [
+        (
+            "exercises",
+            "two-fer",
+            'def two_fer(name="you"):\n    return f"One for {name}, one for me."',
+        ),
+        ("regex", "only-digits", 'PATTERN = r"^\\d+$"'),
+    ],
+)
+def test_collection_submit(page, kind, slug, code):
+    page.goto(f"{BASE}/practice/{kind}/{slug}/")
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    page.evaluate(
+        "(c) => document.querySelector('.CodeMirror').CodeMirror.setValue(c)",
+        code,
+    )
+    page.evaluate("document.getElementById('pg-submit').click()")
+    page.wait_for_selector("#pg-out[data-status]", timeout=BOOT_MS)
+    assert "Accepted" in page.inner_text("#pg-out")
+
+
+def test_algorithm_runs(page):
+    page.goto(f"{BASE}/practice/algorithms/quick-sort/")
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    _run(page)
+    assert page.get_attribute("#pg-out", "data-status") == "OK"

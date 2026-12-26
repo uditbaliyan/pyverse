@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from django.template.loader import render_to_string
 
+from pyverse.playground import collections
 from pyverse.playground import games
 from pyverse.playground import hashcodec
 from pyverse.playground import visualizers
@@ -80,6 +81,7 @@ def test_sitemap_lists_the_page():
         "/practice/sql/",
         *visualizers.paths(),
         *games.paths(),
+        *collections.paths(),
         *[f"/practice/sql/{c['id']}/" for c in get_library("sqlite").challenges],
         "/playground/jupyterlite/",
     ]
