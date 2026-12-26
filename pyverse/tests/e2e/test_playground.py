@@ -192,3 +192,36 @@ def test_algorithm_runs(page):
     page.wait_for_selector("#pg-app[data-state='idle']")
     _run(page)
     assert page.get_attribute("#pg-out", "data-status") == "OK"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/practice/regex/only-digits/",
+        "/practice/sql/duplicate-emails/",
+        "/playground/python/",
+    ],
+)
+def test_editor_completes_and_is_dark(page, path):
+    page.goto(BASE + path)
+    page.wait_for_selector("#pg-app[data-state='idle']")
+    page.evaluate(
+        "const e = document.querySelector('.CodeMirror').CodeMirror; e.setValue(''); e.focus()",  # noqa: E501
+    )
+    page.keyboard.type("se")
+    page.wait_for_selector(".CodeMirror-hints li")
+    colour = page.evaluate(
+        "getComputedStyle(document.querySelector('.CodeMirror')).backgroundColor",
+    )
+    assert colour != "rgba(0, 0, 0, 0)"
+
+
+def test_problem_page_editor_completes(page):
+    page.goto(f"{BASE}/problems/two-sum-ii-sorted/")
+    page.wait_for_selector(".CodeMirror")
+    page.evaluate(
+        "const e = document.querySelector('.CodeMirror').CodeMirror;"
+        "e.setValue(''); e.focus()",
+    )
+    page.keyboard.type("ran")
+    page.wait_for_selector(".CodeMirror-hints li")

@@ -1,0 +1,15 @@
+/* The dark editor of the problem page, for the playground and workspace editors. */
+.pg-editor .CodeMirror, .pg-editor textarea { background: var(--color-ink); color: var(--color-bg); font: 13px/1.75 var(--font-mono); border: 3px solid var(--color-ink); }
+.pg-editor .CodeMirror-gutters { background: var(--color-ink); border-right: 1px solid color-mix(in srgb, var(--color-bg) 14%, transparent); }
+.pg-editor .CodeMirror-linenumber { color: color-mix(in srgb, var(--color-bg) 72%, var(--color-ink)); }
+.pg-editor .CodeMirror-cursor { border-left: 2px solid var(--color-screen); }
+.pg-editor .CodeMirror-selected, .pg-editor .CodeMirror-focused .CodeMirror-selected { background: rgba(124, 106, 247, .3); }
+.pg-editor .CodeMirror-activeline-background { background: rgba(255, 255, 255, .05); }
+.pg-editor .CodeMirror-matchingbracket { color: var(--color-ok-bg) !important; outline: 1px solid var(--color-ok-bg); }
+.pg-editor .cm-s-default .cm-keyword { color: #ff8a7a; font-weight: 700; }
+.pg-editor .cm-s-default .cm-builtin { color: #86bcff; }
+.pg-editor .cm-s-default .cm-def, .pg-editor .cm-s-default .cm-string { color: var(--color-ok-bg); }
+.pg-editor .cm-s-default .cm-number, .pg-editor .cm-s-default .cm-atom { color: #ffc46b; }
+.pg-editor .cm-s-default .cm-comment { color: color-mix(in srgb, var(--color-bg) 55%, var(--color-ink)); }
+.pg-editor .cm-s-default .cm-variable, .pg-editor .cm-s-default .cm-variable-2, .pg-editor .cm-s-default .cm-operator, .pg-editor .cm-s-default .cm-property { color: var(--color-bg); }
+.CodeMirror-hints { z-index: 100; font-family: var(--font-mono); }

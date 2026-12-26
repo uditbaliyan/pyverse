@@ -224,6 +224,9 @@
         autoCloseBrackets: true,
         styleActiveLine: true,
         extraKeys: {
+          "Ctrl-/": "toggleComment",
+          "Cmd-/": "toggleComment",
+          "Shift-Tab": "indentLess",
           "Ctrl-Enter": function () {
             run();
           },
@@ -236,6 +239,13 @@
           },
         },
       });
+      var columns = [];
+      JSON.parse(document.getElementById("pyverse-payload").textContent).datasets.forEach(function (dataset) {
+        (dataset.content.match(/CREATE TABLE [^;]+/g) || []).forEach(function (ddl) {
+          columns = columns.concat(ddl.slice(13).match(/[A-Za-z_]\w+/g) || []);
+        });
+      });
+      if (window.PyverseComplete) window.PyverseComplete(editor, columns);
     } else {
       textarea.addEventListener("keydown", function (event) {
         if ((event.ctrlKey || event.metaKey) && event.key === "Enter") run();

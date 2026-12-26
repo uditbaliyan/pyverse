@@ -13,6 +13,8 @@
   <script type="application/ld+json">
     {{ breadcrumb_ld|safe }}
   </script>
+  <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/editor.css' %}" />
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
@@ -89,6 +91,10 @@
   <script src="{% static 'vendor/codemirror/5.65.17/mode/sql/sql.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/closebrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.js' %}"></script>
+  <script src="{% static 'js/editor-complete.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/selection/active-line.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/comment/comment.js' %}"></script>
   <script src="{% static 'js/playground-hash.js' %}"></script>
   <script src="{% static 'js/playground.js' %}"></script>
 {% endblock extra_js %}

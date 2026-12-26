@@ -61,11 +61,6 @@ first Run, and only then does the browser fetch Pyodide.
       font-size: 14px;
     }
 
-    .pg-editor .cm-s-default .cm-keyword { color: var(--color-red); font-weight: 700; }
-    .pg-editor .cm-s-default .cm-string { color: var(--color-ok); }
-    .pg-editor .cm-s-default .cm-number { color: var(--color-err); }
-    .pg-editor .cm-s-default .cm-comment { color: var(--color-muted); }
-    .pg-editor .cm-s-default .cm-builtin { color: inherit; font-weight: 700; }
 
     .pg-editor .CodeMirror-gutters {
       border-right: 2px solid var(--color-ink);
@@ -105,6 +100,8 @@ first Run, and only then does the browser fetch Pyodide.
       min-width: 0;
     }
   </style>
+  <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/editor.css' %}" />
 {% endblock extra_head %}
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
@@ -200,6 +197,9 @@ first Run, and only then does the browser fetch Pyodide.
   {# The tracer's Python, as inert text: pyverse-runtime.js hands it to the worker on first Run. #}
   {% include "includes/tracer_runtime.html" with embedded=True %}
   <script src="{% static 'js/tutor-view.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.js' %}"></script>
+  <script src="{% static 'js/editor-complete.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/comment/comment.js' %}"></script>
   <script src="{% static 'js/playground-hash.js' %}"></script>
   <script src="{% static 'js/playground.js' %}"></script>
 {% endblock extra_js %}

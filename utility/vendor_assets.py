@@ -45,6 +45,8 @@ ASSETS: dict[str, tuple[str, dict[str, str]]] = {
             "mode/sql/sql.js": _CM + "mode/sql/sql.js",
             "addon/edit/closebrackets.js": _CM + "addon/edit/closebrackets.js",
             "addon/edit/matchbrackets.js": _CM + "addon/edit/matchbrackets.js",
+            "addon/hint/show-hint.js": _CM + "addon/hint/show-hint.js",
+            "addon/hint/show-hint.css": _CM + "addon/hint/show-hint.css",
             "addon/selection/active-line.js": _CM + "addon/selection/active-line.js",
             "addon/comment/comment.js": "codemirror/5.65.17/addon/comment/comment.js",
         },

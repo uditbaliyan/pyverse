@@ -25,6 +25,7 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
   {# CodeMirror 5, same build the reference engine uses. #}
   <link rel="stylesheet"
         href="{% static 'vendor/codemirror/5.65.17/lib/codemirror.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.css' %}" />
   <link rel="stylesheet" href="{% static 'css/practice-engine.css' %}" />
   {# "Watch it execute": a Python Tutor-style step-through below the workspace. #}
   <link rel="stylesheet" href="{% static 'css/problem-trace.css' %}" />
@@ -1192,6 +1193,8 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
   <script src="{% static 'vendor/codemirror/5.65.17/addon/edit/matchbrackets.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/selection/active-line.js' %}"></script>
   <script src="{% static 'vendor/codemirror/5.65.17/addon/comment/comment.js' %}"></script>
+  <script src="{% static 'vendor/codemirror/5.65.17/addon/hint/show-hint.js' %}"></script>
+  <script src="{% static 'js/editor-complete.js' %}"></script>
   {{ payload|json_script:"pyverse-payload" }}
   {% if problem.solution_code %}{{ problem.solution_code|json_script:"pyverse-trace-reference" }}{% endif %}
   {% if problem.solution_code and problem.trace_case_input %}{{ problem.trace_case_input|json_script:"pyverse-trace-case" }}{% endif %}
@@ -1245,6 +1248,8 @@ runtime fetch. The grading harness lives in includes/pyscript_runtime.html.
           "Cmd-/": "toggleComment",
         },
       });
+
+      window.PyverseComplete(editor);
 
       if (caseSelect && argsEl) {
         const inputs = JSON.parse(document.getElementById("pyverse-payload").textContent).cases;
