@@ -1,0 +1,134 @@
+uid = "problem:best-minimum-for-every-window-size"
+slug = "best-minimum-for-every-window-size"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Best Minimum for Every Window Size"
+difficulty = "hard"
+function_name = "best_minimums"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Monotonic Stack"]
+techniques = ["Increasing Stack", "Index Stack", "Sentinel Value"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>For each size <code>s</code> from 1 to <code>len(nums)</code>, take the minimum of every block of <code>s</code> consecutive elements and keep the largest of those minima. Return the results in order of size. Treating each size separately is too slow for large inputs.</p>"
+starter_code = '''
+def best_minimums(nums: list[int]) -> list[int]:
+    # Ask for how long a stretch each element is the minimum.
+    pass
+'''
+solution_code = '''
+def best_minimums(nums: list[int]) -> list[int]:
+    n = len(nums)
+    best = [float("-inf")] * n
+    stack = []
+    for i in range(n + 1):
+        while stack and (i == n or nums[stack[-1]] >= nums[i]):
+            value = nums[stack.pop()]
+            width = i - stack[-1] - 1 if stack else i
+            best[width - 1] = max(best[width - 1], value)
+        stack.append(i)
+    for s in range(n - 2, -1, -1):
+        best[s] = max(best[s], best[s + 1])
+    return best
+'''
+
+[[examples]]
+input = "nums = [3, 1, 4, 2]"
+output = "[4, 2, 1, 1]"
+note = "For size 2 the block minima are 1, 1 and 2."
+
+[[examples]]
+input = "nums = [10, 20, 30, 50, 10, 70, 30]"
+output = "[70, 30, 20, 10, 10, 10, 10]"
+note = "The answers never increase with size."
+
+[[hints]]
+text = "<p>Turn it around: in how wide a block can a given element be the smallest?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A monotonic stack finds the nearest smaller value on each side.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Record each value at its widest block, then let longer sizes fill in shorter ones from the right.</p>"
+
+[[approaches]]
+name = "Grow blocks from every start"
+description = "<p>Extend each block one element at a time, keeping a running minimum per start.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def best_minimums(nums: list[int]) -> list[int]:
+    result = []
+    current = nums[:]
+    for size in range(1, len(nums) + 1):
+        result.append(max(current))
+        current = [min(low, value) for low, value in zip(current, nums[size:])]
+    return result
+'''
+pythonic = "<p><code>zip</code> stops at the shorter list, so the row of minima shrinks by one each time.</p>"
+
+[[approaches]]
+name = "Widest span per element"
+description = "<p>Each element is popped once, when its span of being minimum is known. A right-to-left maximum then covers sizes that no element spans exactly.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>The extra step at <code>i == n</code> empties the stack without a second loop.</p>"
+
+[[trace_notes]]
+line = 8
+note = "The popped value is the minimum of this many elements."
+
+[[trace_notes]]
+line = 12
+note = "A minimum that works for a long block also works for a shorter one."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(value, width)</code> the first time this line is about to run?"
+answer = "(3, 1)"
+
+[[test_cases]]
+input = "[3, 1, 4, 2]"
+expected_output = "[4, 2, 1, 1]"
+
+[[test_cases]]
+input = "[10, 20, 30, 50, 10, 70, 30]"
+expected_output = "[70, 30, 20, 10, 10, 10, 10]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "[2, 2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -5, -2]"
+expected_output = "[-1, -5, -5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-40, 13, -31, 22, -22, 31, -13, 40, -4, 49, 5, -39, 14, -30, 23, -21, 32, -12, 41, -3, 50, 6, -38, 15, -29, 24, -20, 33, -11, 42, -2, 51, 7, -37, 16, -28, 25, -19, 34, -10, 43, -1, 52, 8, -36, 17, -27, 26, -18, 35, -9, 44, 0, 53, 9, -35, 18, -26, 27, -17, 36, -8, 45, 1, 54, 10, -34, 19, -25, 28, -16, 37, -7, 46, 2, 55, 11, -33, 20, -24, 29, -15, 38, -6, 47, 3, 56, 12, -32, 21, -23, 30, -14, 39, -5, 48, 4, -40, 13, -31, 22, -22, 31, -13, 40, -4, 49, 5, -39, 14, -30, 23, -21, 32, -12, 41, -3, 50, 6, -38, 15, -29, 24, -20, 33, -11, 42, -2, 51, 7, -37, 16, -28, 25, -19, 34, -10, 43, -1, 52, 8, -36, 17, -27, 26, -18, 35, -9, 44, 0, 53, 9, -35, 18, -26, 27, -17, 36, -8, 45, 1, 54, 10, -34, 19, -25, 28, -16, 37, -7, 46, 2, 55, 11, -33, 20, -24, 29, -15, 38, -6, 47, 3, 56, 12, -32, 21, -23, 30, -14, 39, -5, 48, 4, -40, 13, -31, 22, -22, 31]"
+expected_output = "[56, 12, 3, 3, -6, -6, -15, -15, -24, -24, -32, -32, -32, -32, -32, -32, -32, -32, -32, -33, -33, -33, -33, -33, -33, -33, -33, -33, -33, -33, -34, -34, -34, -34, -34, -34, -34, -34, -34, -34, -34, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -36, -36, -36, -36, -36, -36, -36, -36, -36, -36, -36, -37, -37, -37, -37, -37, -37, -37, -37, -37, -37, -37, -38, -38, -38, -38, -38, -38, -38, -38, -38, -38, -38, -39, -39, -39, -39, -39, -39, -39, -39, -39, -39, -39, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40, -40]"
+is_hidden = true

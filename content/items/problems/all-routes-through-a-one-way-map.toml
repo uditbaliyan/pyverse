@@ -1,0 +1,139 @@
+uid = "problem:all-routes-through-a-one-way-map"
+slug = "all-routes-through-a-one-way-map"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "All Routes Through a One-Way Map"
+function_name = "all_routes"
+function_signature = "(roads: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Backtracking", "Recursion"]
+techniques = ["Recursion", "Backtracking"]
+constraints = ["1 <= len(roads) <= 12", "roads[i] lists the towns reachable directly from town i, in increasing order", "Every road goes to a higher-numbered town"]
+description = "<p>Towns are numbered from 0 and roads are one-way. Return every route from town <code>0</code> to the last town, each as a list of town numbers, in dictionary order.</p>"
+starter_code = '''
+def all_routes(roads: list[list[int]]) -> list[list[int]]:
+    # Walk forward and undo.
+    pass
+'''
+solution_code = '''
+def all_routes(roads: list[list[int]]) -> list[list[int]]:
+    routes = []
+    path = [0]
+
+    def explore(town: int) -> None:
+        if town == len(roads) - 1:
+            routes.append(path[:])
+            return
+        for following in roads[town]:
+            path.append(following)
+            explore(following)
+            path.pop()
+
+    explore(0)
+    return routes
+'''
+
+[[examples]]
+input = "roads = [[1, 2], [3], [3], []]"
+output = "[[0, 1, 3], [0, 2, 3]]"
+note = "Two routes lead to town 3."
+
+[[examples]]
+input = "roads = [[1], [2], []]"
+output = "[[0, 1, 2]]"
+note = "There is a single chain."
+
+[[hints]]
+text = "<p>Roads only go forward, so can a route revisit a town?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Extend the current path by each outgoing road and recurse.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Copy the path when you reach the last town.</p>"
+
+[[approaches]]
+name = "Grow all partial routes"
+description = "<p>Keep a list of partial routes and extend them level by level, then sort the completed ones.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+code = '''
+def all_routes(roads: list[list[int]]) -> list[list[int]]:
+    goal = len(roads) - 1
+    partial = [[0]]
+    routes = []
+    while partial:
+        path = partial.pop()
+        if path[-1] == goal:
+            routes.append(path)
+        else:
+            partial.extend([*path, town] for town in roads[path[-1]])
+    return sorted(routes)
+'''
+pythonic = "<p><code>extend</code> with a generator adds all the longer routes at once.</p>"
+
+[[approaches]]
+name = "Depth-first backtracking"
+description = "<p>One path list is shared and copied only for finished routes. Since roads point forward, no visited set is needed. The space shown excludes the output.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>path[:]</code> saves a snapshot before later pops change it.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Reached the last town."
+
+[[trace_notes]]
+line = 12
+note = "Step back and try the next road."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>path</code> the first time this line is about to run?"
+answer = "[0, 1, 3]"
+
+[[test_cases]]
+input = "[[1, 2], [3], [3], []]"
+expected_output = "[[0, 1, 3], [0, 2, 3]]"
+
+[[test_cases]]
+input = "[[1], [2], []]"
+expected_output = "[[0, 1, 2]]"
+
+[[test_cases]]
+input = "[[]]"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[], []]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [2, 3], [3], []]"
+expected_output = "[[0, 1, 2, 3], [0, 1, 3], [0, 2, 3], [0, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2], [2], []]"
+expected_output = "[[0, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 3], [], [3], []]"
+expected_output = "[[0, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4], [], [], [], []]"
+expected_output = "[[0, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4, 5, 6, 7, 8], [2, 3, 4, 5, 6, 7, 8], [3, 4, 5, 6, 7, 8], [4, 5, 6, 7, 8], [5, 6, 7, 8], [6, 7, 8], [7, 8], [8], []]"
+expected_output = "[[0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 8], [0, 1, 2, 3, 4, 5, 7, 8], [0, 1, 2, 3, 4, 5, 8], [0, 1, 2, 3, 4, 6, 7, 8], [0, 1, 2, 3, 4, 6, 8], [0, 1, 2, 3, 4, 7, 8], [0, 1, 2, 3, 4, 8], [0, 1, 2, 3, 5, 6, 7, 8], [0, 1, 2, 3, 5, 6, 8], [0, 1, 2, 3, 5, 7, 8], [0, 1, 2, 3, 5, 8], [0, 1, 2, 3, 6, 7, 8], [0, 1, 2, 3, 6, 8], [0, 1, 2, 3, 7, 8], [0, 1, 2, 3, 8], [0, 1, 2, 4, 5, 6, 7, 8], [0, 1, 2, 4, 5, 6, 8], [0, 1, 2, 4, 5, 7, 8], [0, 1, 2, 4, 5, 8], [0, 1, 2, 4, 6, 7, 8], [0, 1, 2, 4, 6, 8], [0, 1, 2, 4, 7, 8], [0, 1, 2, 4, 8], [0, 1, 2, 5, 6, 7, 8], [0, 1, 2, 5, 6, 8], [0, 1, 2, 5, 7, 8], [0, 1, 2, 5, 8], [0, 1, 2, 6, 7, 8], [0, 1, 2, 6, 8], [0, 1, 2, 7, 8], [0, 1, 2, 8], [0, 1, 3, 4, 5, 6, 7, 8], [0, 1, 3, 4, 5, 6, 8], [0, 1, 3, 4, 5, 7, 8], [0, 1, 3, 4, 5, 8], [0, 1, 3, 4, 6, 7, 8], [0, 1, 3, 4, 6, 8], [0, 1, 3, 4, 7, 8], [0, 1, 3, 4, 8], [0, 1, 3, 5, 6, 7, 8], [0, 1, 3, 5, 6, 8], [0, 1, 3, 5, 7, 8], [0, 1, 3, 5, 8], [0, 1, 3, 6, 7, 8], [0, 1, 3, 6, 8], [0, 1, 3, 7, 8], [0, 1, 3, 8], [0, 1, 4, 5, 6, 7, 8], [0, 1, 4, 5, 6, 8], [0, 1, 4, 5, 7, 8], [0, 1, 4, 5, 8], [0, 1, 4, 6, 7, 8], [0, 1, 4, 6, 8], [0, 1, 4, 7, 8], [0, 1, 4, 8], [0, 1, 5, 6, 7, 8], [0, 1, 5, 6, 8], [0, 1, 5, 7, 8], [0, 1, 5, 8], [0, 1, 6, 7, 8], [0, 1, 6, 8], [0, 1, 7, 8], [0, 1, 8], [0, 2, 3, 4, 5, 6, 7, 8], [0, 2, 3, 4, 5, 6, 8], [0, 2, 3, 4, 5, 7, 8], [0, 2, 3, 4, 5, 8], [0, 2, 3, 4, 6, 7, 8], [0, 2, 3, 4, 6, 8], [0, 2, 3, 4, 7, 8], [0, 2, 3, 4, 8], [0, 2, 3, 5, 6, 7, 8], [0, 2, 3, 5, 6, 8], [0, 2, 3, 5, 7, 8], [0, 2, 3, 5, 8], [0, 2, 3, 6, 7, 8], [0, 2, 3, 6, 8], [0, 2, 3, 7, 8], [0, 2, 3, 8], [0, 2, 4, 5, 6, 7, 8], [0, 2, 4, 5, 6, 8], [0, 2, 4, 5, 7, 8], [0, 2, 4, 5, 8], [0, 2, 4, 6, 7, 8], [0, 2, 4, 6, 8], [0, 2, 4, 7, 8], [0, 2, 4, 8], [0, 2, 5, 6, 7, 8], [0, 2, 5, 6, 8], [0, 2, 5, 7, 8], [0, 2, 5, 8], [0, 2, 6, 7, 8], [0, 2, 6, 8], [0, 2, 7, 8], [0, 2, 8], [0, 3, 4, 5, 6, 7, 8], [0, 3, 4, 5, 6, 8], [0, 3, 4, 5, 7, 8], [0, 3, 4, 5, 8], [0, 3, 4, 6, 7, 8], [0, 3, 4, 6, 8], [0, 3, 4, 7, 8], [0, 3, 4, 8], [0, 3, 5, 6, 7, 8], [0, 3, 5, 6, 8], [0, 3, 5, 7, 8], [0, 3, 5, 8], [0, 3, 6, 7, 8], [0, 3, 6, 8], [0, 3, 7, 8], [0, 3, 8], [0, 4, 5, 6, 7, 8], [0, 4, 5, 6, 8], [0, 4, 5, 7, 8], [0, 4, 5, 8], [0, 4, 6, 7, 8], [0, 4, 6, 8], [0, 4, 7, 8], [0, 4, 8], [0, 5, 6, 7, 8], [0, 5, 6, 8], [0, 5, 7, 8], [0, 5, 8], [0, 6, 7, 8], [0, 6, 8], [0, 7, 8], [0, 8]]"
+is_hidden = true

@@ -1,0 +1,124 @@
+uid = "problem:reverse-the-byte-order"
+slug = "reverse-the-byte-order"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Reverse the Byte Order"
+function_name = "swap_bytes"
+function_signature = "(value: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Shift", "Bit Mask", "Accumulator"]
+constraints = ["0 <= value < 2^32"]
+description = "<p>A 32-bit number is made of four bytes. Return the number with those bytes in the opposite order, keeping the bits inside each byte as they are.</p>"
+starter_code = '''
+def swap_bytes(value: int) -> int:
+    # Peel off the lowest byte and push it onto the result.
+    pass
+'''
+solution_code = '''
+def swap_bytes(value: int) -> int:
+    result = 0
+    for _ in range(4):
+        byte = value & 0xFF
+        result = (result << 8) | byte
+        value >>= 8
+    return result
+'''
+
+[[examples]]
+input = "value = 16909060"
+output = "67305985"
+note = "Bytes 1, 2, 3, 4 become 4, 3, 2, 1."
+
+[[examples]]
+input = "value = 1"
+output = "16777216"
+note = "The lowest byte moves to the top."
+
+[[hints]]
+text = "<p>How do you read the lowest byte?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>value & 0xFF.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shift the result left by 8 before adding each byte.</p>"
+
+[[approaches]]
+name = "Through the binary text"
+description = "<p>Write 32 characters, cut them into four groups and reverse the groups.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+code = '''
+def swap_bytes(value: int) -> int:
+    bits = format(value, "032b")
+    groups = [bits[i : i + 8] for i in range(0, 32, 8)]
+    return int("".join(reversed(groups)), 2)
+'''
+pythonic = "<p><code>int</code> with base 2 parses the rearranged text.</p>"
+
+[[approaches]]
+name = "Shift and mask"
+description = "<p>Four fixed rounds move one byte each.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>0xFF</code> keeps eight bits.</p>"
+
+[[trace_notes]]
+line = 4
+note = "The lowest remaining byte."
+
+[[trace_notes]]
+line = 5
+note = "Earlier bytes move up as new ones arrive."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(byte, result)</code> the first time this line is about to run?"
+answer = "(4, 4)"
+
+[[test_cases]]
+input = "16909060"
+expected_output = "67305985"
+
+[[test_cases]]
+input = "1"
+expected_output = "16777216"
+
+[[test_cases]]
+input = "0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "255"
+expected_output = "4278190080"
+is_hidden = true
+
+[[test_cases]]
+input = "4278190080"
+expected_output = "255"
+is_hidden = true
+
+[[test_cases]]
+input = "4294967295"
+expected_output = "4294967295"
+is_hidden = true
+
+[[test_cases]]
+input = "305419896"
+expected_output = "2018915346"
+is_hidden = true
+
+[[test_cases]]
+input = "65536"
+expected_output = "256"
+is_hidden = true
+
+[[test_cases]]
+input = "2147483648"
+expected_output = "128"
+is_hidden = true

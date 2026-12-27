@@ -1,0 +1,137 @@
+uid = "problem:is-the-sudoku-so-far-legal"
+slug = "is-the-sudoku-so-far-legal"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Is the Sudoku Legal So Far?"
+difficulty = "medium"
+function_name = "legal_so_far"
+function_signature = "(board: list[str]) -> bool"
+trace_case = 1
+patterns = ["Matrix", "Hash Set"]
+techniques = ["Sets", "Early Return", "Integer Division"]
+constraints = ["board has 9 strings of length 9, using digits 1-9 and \".\" for blanks"]
+description = "<p>Return <code>True</code> if no digit is repeated within any row, column or 3 by 3 box. Blanks are ignored, and the puzzle need not be solvable.</p>"
+starter_code = '''
+def legal_so_far(board: list[str]) -> bool:
+    # Remember where each digit has been seen.
+    pass
+'''
+solution_code = '''
+def legal_so_far(board: list[str]) -> bool:
+    seen = set()
+    for r, row in enumerate(board):
+        for c, digit in enumerate(row):
+            if digit == ".":
+                continue
+            keys = {("row", r, digit), ("col", c, digit), ("box", r // 3, c // 3, digit)}
+            if keys & seen:
+                return False
+            seen |= keys
+    return True
+'''
+
+[[examples]]
+input = "board = ['5........', '.5.......', '.........', '.........', '.........', '.........', '.........', '.........', '.........']"
+output = "False"
+note = "Both 5s are in the top-left box."
+
+[[examples]]
+input = "board = ['5........', '.........', '.........', '.........', '....5....', '.........', '.........', '.........', '........5']"
+output = "True"
+note = "The three 5s share no row, column or box."
+
+[[hints]]
+text = "<p>Which three groups does each cell belong to?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Its row, its column and its box.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Store a tagged key for each and fail when one is already there.</p>"
+
+[[approaches]]
+name = "Check the 27 groups one by one"
+description = "<p>Extract every row, column and box, and test each for repeats.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+code = '''
+def legal_so_far(board: list[str]) -> bool:
+    groups = [*board, *("".join(column) for column in zip(*board))]
+    groups += [
+        "".join(row[c : c + 3] for row in board[r : r + 3])
+        for r in (0, 3, 6)
+        for c in (0, 3, 6)
+    ]
+    for group in groups:
+        digits = group.replace(".", "")
+        if len(digits) != len(set(digits)):
+            return False
+    return True
+'''
+pythonic = "<p>A set drops repeats, so a shorter set reveals one.</p>"
+
+[[approaches]]
+name = "One pass with tagged keys"
+description = "<p>The board has a fixed size, and each filled cell is checked once.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>keys & seen</code> is non-empty on any clash, and <code>r // 3, c // 3</code> names the box.</p>"
+
+[[trace_notes]]
+line = 7
+note = "The three places this digit occupies."
+
+[[trace_notes]]
+line = 10
+note = "No clash, so remember them."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>(r, c, digit)</code> the first time this line is about to run?"
+answer = "(0, 0, '5')"
+
+[[test_cases]]
+input = "['5........', '.5.......', '.........', '.........', '.........', '.........', '.........', '.........', '.........']"
+expected_output = "False"
+
+[[test_cases]]
+input = "['5........', '.........', '.........', '.........', '....5....', '.........', '.........', '.........', '........5']"
+expected_output = "True"
+
+[[test_cases]]
+input = "['.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........']"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "['1.......1', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........']"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "['1........', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '1........']"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "['.........', '.........', '.........', '...2.....', '.........', '.....2...', '.........', '.........', '.........']"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "['12.......', '3........', '.........', '.........', '.........', '.........', '.........', '.........', '.........']"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286171']"
+expected_output = "False"
+is_hidden = true

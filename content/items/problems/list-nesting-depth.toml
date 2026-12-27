@@ -1,0 +1,126 @@
+uid = "problem:list-nesting-depth"
+slug = "list-nesting-depth"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Nesting Depth of a List"
+function_name = "nesting_depth"
+function_signature = "(items: list) -> int"
+trace_case = 1
+patterns = ["Recursion"]
+techniques = ["Recursion", "Builtins"]
+constraints = ["items contains only integers and lists, nested at most 50 deep"]
+description = "<p>A list may contain integers and other lists. Return how deeply it is nested: a list with no inner lists has depth <code>1</code>, and each further level of lists adds one. An empty list also has depth <code>1</code>.</p>"
+starter_code = '''
+def nesting_depth(items: list) -> int:
+    # Ask each inner list for its own depth.
+    pass
+'''
+solution_code = '''
+def nesting_depth(items: list) -> int:
+    deepest = 0
+    for item in items:
+        if isinstance(item, list):
+            deepest = max(deepest, nesting_depth(item))
+    return deepest + 1
+'''
+
+[[examples]]
+input = "items = [1, [2, [3]], 4]"
+output = "3"
+note = "3 sits inside three lists."
+
+[[examples]]
+input = "items = [1, 2, 3]"
+output = "1"
+note = "No inner lists."
+
+[[hints]]
+text = "<p>How is the depth of a list related to the depth of the lists inside it?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Take the largest depth among the inner lists and add one for the current list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start the running maximum at <code>0</code> so a list with no inner lists returns <code>1</code>.</p>"
+
+[[approaches]]
+name = "Peel one layer at a time"
+description = "<p>Count levels by repeatedly collecting the contents of every list on the current level. It works without recursion but builds a new list per level.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def nesting_depth(items: list) -> int:
+    depth = 0
+    level = [items]
+    while level:
+        depth += 1
+        level = [child for node in level for child in node if isinstance(child, list)]
+    return depth
+'''
+pythonic = "<p>A nested comprehension flattens one level, and <code>while level</code> stops when no lists remain.</p>"
+
+[[approaches]]
+name = "Recursive maximum"
+description = "<p>The depth of a list is one more than the deepest list inside it, which is the definition written directly as code.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(d)"
+is_optimal = true
+pythonic = "<p><code>isinstance(item, list)</code> separates lists from integers, and <code>max</code> keeps the deepest branch.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Integers add no depth; only lists are explored."
+
+[[trace_notes]]
+line = 6
+note = "The current list contributes one level on top of its deepest child."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(items, deepest)</code> the first time this line is about to run?"
+answer = "([3], 0)"
+
+[[test_cases]]
+input = "[1, [2, [3]], 4]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [1], [1]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, [-2, [-3, [-4, []]]]]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[[5]], 6, [7]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[], [[]], []]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[[[[[[[[[1]]]]]]]]], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]]"
+expected_output = "10"
+is_hidden = true

@@ -1,0 +1,139 @@
+uid = "problem:editor-with-undo"
+slug = "editor-with-undo"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Text Editor With Undo"
+function_name = "run_editor"
+function_signature = "(commands: list[str]) -> str"
+trace_case = 1
+patterns = ["Stack", "Simulation"]
+techniques = ["Stack", "String Methods"]
+constraints = ["0 <= len(commands) <= 1000", "Each command is \"type X\" with one lowercase letter, \"delete\" or \"undo\""]
+description = "<p>An editor starts empty. <code>\"type X\"</code> appends a letter, <code>\"delete\"</code> removes the last letter if there is one, and <code>\"undo\"</code> reverts the most recent command that changed the text and has not been undone. Return the final text.</p>"
+starter_code = '''
+def run_editor(commands: list[str]) -> str:
+    # Remember earlier versions.
+    pass
+'''
+solution_code = '''
+def run_editor(commands: list[str]) -> str:
+    history = [""]
+    for command in commands:
+        if command == "undo":
+            if len(history) > 1:
+                history.pop()
+        elif command == "delete":
+            if history[-1]:
+                history.append(history[-1][:-1])
+        else:
+            history.append(history[-1] + command[-1])
+    return history[-1]
+'''
+
+[[examples]]
+input = "commands = ['type a', 'type b', 'delete', 'undo']"
+output = "'ab'"
+note = "Undo brings back the deleted b."
+
+[[examples]]
+input = "commands = ['type a', 'undo', 'undo']"
+output = "''"
+note = "The second undo has nothing to revert."
+
+[[hints]]
+text = "<p>Undo means returning to an earlier version. Which one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a stack of versions; the top is the current text.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Do not push anything for a delete on empty text.</p>"
+
+[[approaches]]
+name = "Replay the surviving commands"
+description = "<p>First decide which commands survive the undos, then apply them to a list.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def run_editor(commands: list[str]) -> str:
+    survivors = []
+    length = 0
+    for command in commands:
+        if command == "undo":
+            if survivors:
+                length += 1 if survivors.pop() == "delete" else -1
+        elif command != "delete" or length:
+            survivors.append(command)
+            length += -1 if command == "delete" else 1
+    text = ""
+    for command in survivors:
+        text = text[:-1] if command == "delete" else text + command[-1]
+    return text
+'''
+pythonic = "<p><code>text[:-1]</code> removes the last character.</p>"
+
+[[approaches]]
+name = "Stack of versions"
+description = "<p>Every change pushes a new string, so undo is one pop. Each new string is a copy, giving quadratic cost in the worst case.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>history[-1]</code> reads the top of the stack and <code>command[-1]</code> the typed letter.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Drop the newest version."
+
+[[trace_notes]]
+line = 9
+note = "Deleting creates a shorter version."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>history</code> the first time this line is about to run?"
+answer = "['', 'a', 'ab', 'a']"
+
+[[test_cases]]
+input = "['type a', 'type b', 'delete', 'undo']"
+expected_output = "'ab'"
+
+[[test_cases]]
+input = "['type a', 'undo', 'undo']"
+expected_output = "''"
+
+[[test_cases]]
+input = "[]"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "['undo']"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "['delete', 'type z']"
+expected_output = "'z'"
+is_hidden = true
+
+[[test_cases]]
+input = "['type a', 'type a', 'type a']"
+expected_output = "'aaa'"
+is_hidden = true
+
+[[test_cases]]
+input = "['type a', 'delete', 'delete', 'undo']"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "['type x', 'type y', 'undo', 'type z']"
+expected_output = "'xz'"
+is_hidden = true
+
+[[test_cases]]
+input = "['type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'type q', 'delete', 'undo', 'undo', 'delete', 'undo', 'undo', 'delete', 'undo', 'undo', 'delete', 'undo', 'undo', 'delete', 'undo', 'undo']"
+expected_output = "'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'"
+is_hidden = true

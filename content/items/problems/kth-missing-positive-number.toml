@@ -1,0 +1,128 @@
+uid = "problem:kth-missing-positive-number"
+slug = "kth-missing-positive-number"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "The K-th Missing Positive Number"
+function_name = "kth_missing"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Math"]
+techniques = ["Integer Division", "Index Arithmetic"]
+constraints = ["0 <= len(nums) <= 10^5", "nums holds distinct positive integers in increasing order, each at most 10^9", "1 <= k <= 10^9"]
+description = "<p>Return the <code>k</code>-th smallest positive integer that does not appear in <code>nums</code>.</p>"
+starter_code = '''
+def kth_missing(nums: list[int], k: int) -> int:
+    # How many numbers are missing before each position?
+    pass
+'''
+solution_code = '''
+def kth_missing(nums: list[int], k: int) -> int:
+    low, high = 0, len(nums)
+    while low < high:
+        mid = (low + high) // 2
+        if nums[mid] - mid - 1 < k:
+            low = mid + 1
+        else:
+            high = mid
+    return low + k
+'''
+
+[[examples]]
+input = "nums = [2, 3, 4, 7, 11], k = 5"
+output = "9"
+note = "Missing: 1, 5, 6, 8, 9, ...; the fifth is 9."
+
+[[examples]]
+input = "nums = [1, 2, 3], k = 2"
+output = "5"
+note = "After 1, 2, 3 the missing numbers start at 4."
+
+[[hints]]
+text = "<p>At index i, how many positive numbers below nums[i] are absent?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>nums[i] - i - 1, which never decreases.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Binary search for how many list items come before the answer; then it is that count plus k.</p>"
+
+[[approaches]]
+name = "Walk and bump"
+description = "<p>Start at k and move the candidate up once for every list value not above it.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+code = '''
+def kth_missing(nums: list[int], k: int) -> int:
+    answer = k
+    for value in nums:
+        if value <= answer:
+            answer += 1
+    return answer
+'''
+pythonic = "<p>Each present value pushes the answer one further.</p>"
+
+[[approaches]]
+name = "Binary search on the missing count"
+description = "<p>The number of gaps before each element is non-decreasing.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>low + k</code> adds the present values that precede the answer to <code>k</code>.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Too few missing so far: look right."
+
+[[trace_notes]]
+line = 9
+note = "low values of the list lie below the answer."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(low, mid, high)</code> the first time this line is about to run?"
+answer = "(0, 2, 5)"
+
+[[test_cases]]
+input = "[2, 3, 4, 7, 11], 5"
+expected_output = "9"
+
+[[test_cases]]
+input = "[1, 2, 3], 2"
+expected_output = "5"
+
+[[test_cases]]
+input = "[], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 20, 30], 25"
+expected_output = "27"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 7], 3"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199], 90"
+expected_output = "180"
+is_hidden = true

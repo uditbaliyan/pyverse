@@ -1,0 +1,125 @@
+uid = "problem:constant-diagonals"
+slug = "constant-diagonals"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Constant Diagonals"
+function_name = "has_constant_diagonals"
+function_signature = "(grid: list[list[int]]) -> bool"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Index Arithmetic", "Early Return"]
+constraints = ["1 <= number of rows, number of columns <= 100", "-1000 <= grid[r][c] <= 1000", "All rows have the same length."]
+description = "<p>A diagonal runs from the top-left towards the bottom-right of <code>grid</code>. Return <code>True</code> if every such diagonal holds a single repeated value, and <code>False</code> otherwise.</p>"
+starter_code = '''
+def has_constant_diagonals(grid: list[list[int]]) -> bool:
+    # Compare each cell with one neighbour.
+    pass
+'''
+solution_code = '''
+def has_constant_diagonals(grid: list[list[int]]) -> bool:
+    for r in range(1, len(grid)):
+        for c in range(1, len(grid[0])):
+            if grid[r][c] != grid[r - 1][c - 1]:
+                return False
+    return True
+'''
+
+[[examples]]
+input = "grid = [[1, 2, 3], [4, 1, 2], [5, 4, 1]]"
+output = "True"
+note = "Each diagonal repeats one value."
+
+[[examples]]
+input = "grid = [[1, 2], [2, 2]]"
+output = "False"
+note = "The main diagonal holds 1 and 2."
+
+[[hints]]
+text = "<p>Do you need to walk whole diagonals, or is a local check enough?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Every cell below the first row and right of the first column has a neighbour up and to the left.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return <code>False</code> as soon as <code>grid[r][c] != grid[r - 1][c - 1]</code>.</p>"
+
+[[approaches]]
+name = "Group by diagonal"
+description = "<p>Cells on one diagonal share the value of <code>r - c</code>. Collect the values for each key and check that every group has one distinct value.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def has_constant_diagonals(grid: list[list[int]]) -> bool:
+    groups: dict[int, set[int]] = {}
+    for r, row in enumerate(grid):
+        for c, value in enumerate(row):
+            groups.setdefault(r - c, set()).add(value)
+    return all(len(values) == 1 for values in groups.values())
+'''
+pythonic = "<p><code>setdefault</code> creates the set the first time a key appears, and <code>all</code> stops at the first failing group.</p>"
+
+[[approaches]]
+name = "Compare with the upper-left neighbour"
+description = "<p>A diagonal is constant exactly when each of its cells equals the one before it, so one comparison per cell is enough and nothing needs storing.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Starting both <code>range</code> calls at 1 skips the cells with no upper-left neighbour, so no bounds check is needed.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Only the neighbour up and to the left is checked; equality chains along the whole diagonal."
+
+[[trace_notes]]
+line = 6
+note = "No neighbouring pair differed, so every diagonal is constant."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(grid[r][c], grid[r - 1][c - 1])</code> the first time this line is about to run?"
+answer = "(1, 1)"
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 1, 2], [5, 4, 1]]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 2], [2, 2]]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[[7]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[3, 1, 4, 1]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2], [9], [2]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, -5], [-5, -5]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 2], [1, 0, 1]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 0], [0, -2]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5], [6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4], [5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3], [4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2], [3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1], [2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0], [1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5], [6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4], [5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3], [4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2], [3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1], [2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0], [1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5], [6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4], [5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3], [4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2], [3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1], [2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0]]"
+expected_output = "True"
+is_hidden = true

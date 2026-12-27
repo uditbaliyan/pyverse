@@ -1,0 +1,124 @@
+uid = "problem:last-one-after-alternating-sweeps"
+slug = "last-one-after-alternating-sweeps"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Last One After Alternating Sweeps"
+difficulty = "hard"
+function_name = "last_survivor"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Recursion", "Math", "Elimination"]
+techniques = ["Recursion", "Integer Division"]
+constraints = ["1 <= n <= 10^15"]
+description = "<p>Numbers <code>1</code> to <code>n</code> stand in a row. Sweep left to right, removing the first and then every second number. Sweep the survivors right to left in the same way, and keep alternating. Return the last number left. Building the row is too slow.</p>"
+starter_code = '''
+def last_survivor(n: int) -> int:
+    # A sweep from the right is a mirror image of a sweep from the left.
+    pass
+'''
+solution_code = '''
+def last_survivor(n: int) -> int:
+    if n == 1:
+        return 1
+    half = n // 2
+    return 2 * (half + 1 - last_survivor(half))
+'''
+
+[[examples]]
+input = "n = 9"
+output = "6"
+note = "1..9 becomes 2 4 6 8, then 2 6, then 6."
+
+[[examples]]
+input = "n = 6"
+output = "4"
+note = "1..6 becomes 2 4 6, then 4."
+
+[[hints]]
+text = "<p>What are the survivors of the first sweep?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The even numbers: twice the row 1..n//2, now swept from the right.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sweeping from the right gives the mirror of the left answer: half + 1 - f(half), then doubled.</p>"
+
+[[approaches]]
+name = "Simulate with lists"
+description = "<p>Keep the survivors in a list and slice out every other one, reversing after each sweep.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def last_survivor(n: int) -> int:
+    row = list(range(1, n + 1))
+    while len(row) > 1:
+        row = row[1::2][::-1]
+    return row[0]
+'''
+pythonic = "<p><code>row[1::2]</code> keeps every second item, and reversing flips the sweep direction.</p>"
+
+[[approaches]]
+name = "Mirror recursion"
+description = "<p>Each call halves the problem using the symmetry between the two directions.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+is_optimal = true
+pythonic = "<p><code>n // 2</code> is the number of survivors after one sweep.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Only the even numbers survive."
+
+[[trace_notes]]
+line = 5
+note = "Mirror the smaller answer and double it."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(n, half)</code> the first time this line is about to run?"
+answer = "(9, 4)"
+
+[[test_cases]]
+input = "9"
+expected_output = "6"
+
+[[test_cases]]
+input = "6"
+expected_output = "4"
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "100"
+expected_output = "54"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "510"
+is_hidden = true
+
+[[test_cases]]
+input = "300000"
+expected_output = "120822"
+is_hidden = true

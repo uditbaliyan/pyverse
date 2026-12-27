@@ -1,0 +1,180 @@
+uid = "problem:kth-character-of-packed-text"
+slug = "kth-character-of-packed-text"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "K-th Character of Packed Text"
+difficulty = "hard"
+function_name = "kth_unpacked"
+function_signature = "(packed: str, k: int) -> str"
+trace_case = 1
+patterns = ["Recursion", "Parsing", "Strings"]
+techniques = ["Recursion", "Modulo Indexing"]
+constraints = ["1 <= len(packed) <= 500", "packed holds lowercase letters and groups written as a count followed by [ ], with counts from 1 to 10^9 and well-formed brackets", "Groups are nested at most 50 deep", "1 <= k <= 10^18"]
+description = "<p>A packed string uses <code>3[ab]</code> to mean <code>ababab</code>. Groups may nest and may be mixed with plain lowercase letters, as in <code>x2[y3[z]]</code>.</p><p>Return the <code>k</code>-th character (counting from 1) of the unpacked text, or an empty string if it is shorter than <code>k</code>. The unpacked text can be far too long to build.</p>"
+starter_code = '''
+def kth_unpacked(packed: str, k: int) -> str:
+    # Measure lengths, never build the text.
+    pass
+'''
+solution_code = '''
+def kth_unpacked(packed: str, k: int) -> str:
+    def parse(start: int) -> tuple[list, int, int]:
+        parts, length, i = [], 0, start
+        while i < len(packed) and packed[i] != "]":
+            if packed[i].isdigit():
+                opening = packed.index("[", i)
+                times = int(packed[i:opening])
+                inner, size, end = parse(opening + 1)
+                parts.append((times * size, size, inner))
+                length += times * size
+                i = end + 1
+            else:
+                parts.append((1, 1, packed[i]))
+                length += 1
+                i += 1
+        return parts, length, i
+
+    parts, total, _ = parse(0)
+    if k > total:
+        return ""
+    index = k - 1
+    while isinstance(parts, list):
+        for span, size, inner in parts:
+            if index < span:
+                index %= size
+                parts = inner
+                break
+            index -= span
+    return parts
+'''
+
+[[examples]]
+input = "packed = '2[ab3[c]]d', k = 6"
+output = "'a'"
+note = "The text is abcccabcccd, and its 6th character is a."
+
+[[examples]]
+input = "packed = 'abc', k = 2"
+output = "'b'"
+note = "No groups: the 2nd letter is b."
+
+[[hints]]
+text = "<p>You only need one character. What do you need to know about each group to skip over it?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>First compute the unpacked length of every group. Then walk to position <code>k</code>, skipping whole parts that end before it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Inside a repeated group, reduce the position modulo the length of one copy and descend.</p>"
+
+[[approaches]]
+name = "Re-measure on the way down"
+description = "<p>Walk the string and, at each group, scan it to find its length. Descend into the group that contains the position. Nested groups are scanned again at every level.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(d)"
+code = '''
+def kth_unpacked(packed: str, k: int) -> str:
+    def measure(i: int) -> tuple[int, int]:
+        length = 0
+        while i < len(packed) and packed[i] != "]":
+            if packed[i].isdigit():
+                opening = packed.index("[", i)
+                size, end = measure(opening + 1)
+                length += int(packed[i:opening]) * size
+                i = end + 1
+            else:
+                length += 1
+                i += 1
+        return length, i
+
+    def find(i: int, position: int) -> str:
+        while i < len(packed) and packed[i] != "]":
+            if packed[i].isdigit():
+                opening = packed.index("[", i)
+                size, end = measure(opening + 1)
+                span = int(packed[i:opening]) * size
+                if position < span:
+                    return find(opening + 1, position % size)
+                position -= span
+                i = end + 1
+            elif position == 0:
+                return packed[i]
+            else:
+                position -= 1
+                i += 1
+        return ""
+
+    return find(0, k - 1)
+'''
+pythonic = "<p><code>position % size</code> skips whole repetitions, and an empty string signals that the text ran out.</p>"
+
+[[approaches]]
+name = "Measure, then descend"
+description = "<p>Parse the string into parts that record their total length and the length of one copy. To find position <code>k</code>, skip parts that end before it; on entering a group, take the position modulo one copy. The text itself is never built.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>index %= size</code> jumps over any number of repetitions at once, and <code>isinstance(parts, list)</code> tells a group from a single letter.</p>"
+
+[[trace_notes]]
+line = 9
+note = "A group is stored once, with its full and single-copy lengths."
+
+[[trace_notes]]
+line = 25
+note = "All copies are identical, so only the position within one copy matters."
+
+[[trace_predictions]]
+line = 25
+question = "What is <code>(index, span, size)</code> the first time this line is about to run?"
+answer = "(5, 10, 5)"
+
+[[test_cases]]
+input = "'2[ab3[c]]d', 6"
+expected_output = "'a'"
+
+[[test_cases]]
+input = "'abc', 2"
+expected_output = "'b'"
+
+[[test_cases]]
+input = "'a', 1"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 2"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'3[z]', 3"
+expected_output = "'z'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1000000000[1000000000[ab]]', 999999999999999999"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'x2[y3[z]]', 9"
+expected_output = "'z'"
+is_hidden = true
+
+[[test_cases]]
+input = "'2[2[2[q]]r]', 5"
+expected_output = "'r'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1000000000[abcdefghij]k', 10000000001"
+expected_output = "'k'"
+is_hidden = true
+
+[[test_cases]]
+input = "'4[aab]', 100"
+expected_output = "''"
+is_hidden = true

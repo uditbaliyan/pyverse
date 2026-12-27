@@ -1,0 +1,128 @@
+uid = "problem:frame-a-message"
+slug = "frame-a-message"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Frame a Message"
+function_name = "framed_rows"
+function_signature = "(lines: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Formatting", "Builtins", "String Repetition"]
+constraints = ["0 <= len(lines) <= 100", "0 <= len(lines[i]) <= 100"]
+description = "<p>Put a border around the given lines: a top and bottom edge of the form <code>+---+</code>, and each line written as <code>| text |</code>, left aligned and padded to the longest line. With no lines, return the two edges around zero width.</p>"
+starter_code = '''
+def framed_rows(lines: list[str]) -> list[str]:
+    # Work out what one row looks like.
+    pass
+'''
+solution_code = '''
+def framed_rows(lines: list[str]) -> list[str]:
+    width = max(map(len, lines), default=0)
+    edge = "+" + "-" * (width + 2) + "+"
+    body = [f"| {line.ljust(width)} |" for line in lines]
+    return [edge, *body, edge]
+'''
+
+[[examples]]
+input = "lines = ['hi', 'there']"
+output = "['+-------+', '| hi    |', '| there |', '+-------+']"
+note = "The shorter word is padded."
+
+[[examples]]
+input = "lines = ['a']"
+output = "['+---+', '| a |', '+---+']"
+note = "The box hugs a single letter."
+
+[[hints]]
+text = "<p>How wide must the box be?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>As wide as the longest line, plus one space each side.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Pad shorter lines on the right.</p>"
+
+[[approaches]]
+name = "Pad by hand"
+description = "<p>Find the width with a loop and add the missing spaces.</p>"
+time_complexity = "O(n * w)"
+space_complexity = "O(n * w)"
+code = '''
+def framed_rows(lines: list[str]) -> list[str]:
+    width = 0
+    for line in lines:
+        width = max(width, len(line))
+    edge = "+" + "-" * (width + 2) + "+"
+    rows = [edge]
+    for line in lines:
+        rows.append("| " + line + " " * (width - len(line)) + " |")
+    rows.append(edge)
+    return rows
+'''
+pythonic = "<p>Multiplying a space string builds the padding.</p>"
+
+[[approaches]]
+name = "Built-in padding"
+description = "<p>The width, edge and body are each one expression.</p>"
+time_complexity = "O(n * w)"
+space_complexity = "O(n * w)"
+is_optimal = true
+pythonic = "<p><code>ljust</code> pads on the right, and <code>default=0</code> covers an empty list.</p>"
+
+[[trace_notes]]
+line = 2
+note = "The widest line sets the size."
+
+[[trace_notes]]
+line = 5
+note = "Edge, body, edge."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(width, edge)</code> the first time this line is about to run?"
+answer = "(5, '+-------+')"
+
+[[test_cases]]
+input = "['hi', 'there']"
+expected_output = "['+-------+', '| hi    |', '| there |', '+-------+']"
+
+[[test_cases]]
+input = "['a']"
+expected_output = "['+---+', '| a |', '+---+']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "['+--+', '+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['']"
+expected_output = "['+--+', '|  |', '+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['same', 'size']"
+expected_output = "['+------+', '| same |', '| size |', '+------+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['x', '', 'yz']"
+expected_output = "['+----+', '| x  |', '|    |', '| yz |', '+----+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['  lead', 'end  ']"
+expected_output = "['+--------+', '|   lead |', '| end    |', '+--------+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['one two three']"
+expected_output = "['+---------------+', '| one two three |', '+---------------+']"
+is_hidden = true
+
+[[test_cases]]
+input = "['row 0', 'row 11', 'row 222', 'row 3333', 'row 44444', 'row 555555', 'row 6666666', 'row 7', 'row 88', 'row 999', 'row 10101010', 'row 1111111111', 'row 121212121212', 'row 13131313131313', 'row 14', 'row 1515', 'row 161616', 'row 17171717', 'row 1818181818', 'row 191919191919', 'row 20202020202020', 'row 21', 'row 2222', 'row 232323', 'row 24242424', 'row 2525252525', 'row 262626262626', 'row 27272727272727', 'row 28', 'row 2929', 'row 303030', 'row 31313131', 'row 3232323232', 'row 333333333333', 'row 34343434343434', 'row 35', 'row 3636', 'row 373737', 'row 38383838', 'row 3939393939']"
+expected_output = "['+--------------------+', '| row 0              |', '| row 11             |', '| row 222            |', '| row 3333           |', '| row 44444          |', '| row 555555         |', '| row 6666666        |', '| row 7              |', '| row 88             |', '| row 999            |', '| row 10101010       |', '| row 1111111111     |', '| row 121212121212   |', '| row 13131313131313 |', '| row 14             |', '| row 1515           |', '| row 161616         |', '| row 17171717       |', '| row 1818181818     |', '| row 191919191919   |', '| row 20202020202020 |', '| row 21             |', '| row 2222           |', '| row 232323         |', '| row 24242424       |', '| row 2525252525     |', '| row 262626262626   |', '| row 27272727272727 |', '| row 28             |', '| row 2929           |', '| row 303030         |', '| row 31313131       |', '| row 3232323232     |', '| row 333333333333   |', '| row 34343434343434 |', '| row 35             |', '| row 3636           |', '| row 373737         |', '| row 38383838       |', '| row 3939393939     |', '+--------------------+']"
+is_hidden = true

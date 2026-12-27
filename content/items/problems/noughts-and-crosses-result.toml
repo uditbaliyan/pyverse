@@ -1,0 +1,130 @@
+uid = "problem:noughts-and-crosses-result"
+slug = "noughts-and-crosses-result"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Noughts and Crosses Result"
+function_name = "game_result"
+function_signature = "(board: list[str]) -> str"
+trace_case = 1
+patterns = ["Matrix", "Simulation"]
+techniques = ["Sets", "Early Return", "String Join"]
+constraints = ["board has three strings of length 3 using \"X\", \"O\" and \".\"", "The board comes from a legal game that stops at the first win."]
+description = "<p>Return <code>\"X\"</code> or <code>\"O\"</code> if that player has three in a line, <code>\"draw\"</code> if the board is full with no winner, and <code>\"open\"</code> otherwise.</p>"
+starter_code = '''
+def game_result(board: list[str]) -> str:
+    # There are only eight lines.
+    pass
+'''
+solution_code = '''
+def game_result(board: list[str]) -> str:
+    lines = [*board, *("".join(column) for column in zip(*board))]
+    lines.append(board[0][0] + board[1][1] + board[2][2])
+    lines.append(board[0][2] + board[1][1] + board[2][0])
+    for player in "XO":
+        if player * 3 in lines:
+            return player
+    return "open" if any("." in row for row in board) else "draw"
+'''
+
+[[examples]]
+input = "board = ['XOO', '.X.', '..X']"
+output = "'X'"
+note = "X holds the main diagonal."
+
+[[examples]]
+input = "board = ['XOX', 'XOO', 'OXX']"
+output = "'draw'"
+note = "The board is full and nobody has a line."
+
+[[hints]]
+text = "<p>How many winning lines are there?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Three rows, three columns and two diagonals.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Collect them as strings and look for XXX or OOO.</p>"
+
+[[approaches]]
+name = "Test every line by coordinates"
+description = "<p>List the eight lines as coordinate triples and check each for both players.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+code = '''
+def game_result(board: list[str]) -> str:
+    lines = [[(i, j) for j in range(3)] for i in range(3)]
+    lines += [[(j, i) for j in range(3)] for i in range(3)]
+    lines += [[(i, i) for i in range(3)], [(i, 2 - i) for i in range(3)]]
+    for line in lines:
+        marks = {board[r][c] for r, c in line}
+        if len(marks) == 1 and marks != {"."}:
+            return marks.pop()
+    return "open" if "." in "".join(board) else "draw"
+'''
+pythonic = "<p>A set with one element means all three cells match.</p>"
+
+[[approaches]]
+name = "Lines as strings"
+description = "<p>Turning every line into a string reduces the test to membership.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>player * 3</code> builds the winning string, and <code>zip(*board)</code> gives the columns.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Does this player own a full line?"
+
+[[trace_notes]]
+line = 3
+note = "The two diagonals join the rows and columns."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>lines</code> the first time this line is about to run?"
+answer = "['XOO', '.X.', '..X', 'X..', 'OX.', 'O.X', 'XXX', 'OX.']"
+
+[[test_cases]]
+input = "['XOO', '.X.', '..X']"
+expected_output = "'X'"
+
+[[test_cases]]
+input = "['XOX', 'XOO', 'OXX']"
+expected_output = "'draw'"
+
+[[test_cases]]
+input = "['...', '...', '...']"
+expected_output = "'open'"
+is_hidden = true
+
+[[test_cases]]
+input = "['X..', '...', '...']"
+expected_output = "'open'"
+is_hidden = true
+
+[[test_cases]]
+input = "['OOO', 'XX.', 'X..']"
+expected_output = "'O'"
+is_hidden = true
+
+[[test_cases]]
+input = "['XO.', 'XO.', 'X..']"
+expected_output = "'X'"
+is_hidden = true
+
+[[test_cases]]
+input = "['XXO', 'XO.', 'O..']"
+expected_output = "'O'"
+is_hidden = true
+
+[[test_cases]]
+input = "['XXX', 'OO.', '...']"
+expected_output = "'X'"
+is_hidden = true
+
+[[test_cases]]
+input = "['XXO', 'OOX', 'XOX']"
+expected_output = "'draw'"
+is_hidden = true

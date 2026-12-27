@@ -1,0 +1,143 @@
+uid = "problem:multiply-digit-strings"
+slug = "multiply-digit-strings"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Multiply Two Digit Strings"
+difficulty = "medium"
+function_name = "multiply_digits"
+function_signature = "(a: str, b: str) -> str"
+trace_case = 1
+patterns = ["Strings", "Math", "Simulation"]
+techniques = ["Carry", "Reverse Iteration", "Character Codes"]
+constraints = ["1 <= len(a), len(b) <= 200", "a and b hold digits with no leading zeros, except the number \"0\""]
+description = "<p>Return the product of two non-negative integers given as digit strings, as a digit string. Do the long multiplication yourself: do not convert a whole input to an integer.</p>"
+starter_code = '''
+def multiply_digits(a: str, b: str) -> str:
+    # Each pair of digits lands in a known column.
+    pass
+'''
+solution_code = '''
+def multiply_digits(a: str, b: str) -> str:
+    columns = [0] * (len(a) + len(b))
+    for i, x in enumerate(reversed(a)):
+        for j, y in enumerate(reversed(b)):
+            columns[i + j] += int(x) * int(y)
+    carry = 0
+    digits = []
+    for total in columns:
+        carry, digit = divmod(total + carry, 10)
+        digits.append(str(digit))
+    return "".join(reversed(digits)).lstrip("0") or "0"
+'''
+
+[[examples]]
+input = "a = '12', b = '34'"
+output = "'408'"
+note = "12 times 34 is 408."
+
+[[examples]]
+input = "a = '99', b = '99'"
+output = "'9801'"
+note = "99 squared is 9801."
+
+[[hints]]
+text = "<p>Which column does the product of digit i and digit j belong to, counting from the right?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Add every product into column i + j and handle carries afterwards.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Strip leading zeros, keeping one if the result is zero.</p>"
+
+[[approaches]]
+name = "Repeated digit-string addition"
+description = "<p>Add the first number to the total once for every unit of each digit of the second, shifting as you go.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(n + m)"
+code = '''
+from itertools import zip_longest
+
+def multiply_digits(a: str, b: str) -> str:
+    def plus(x: str, y: str) -> str:
+        carry = 0
+        out = []
+        for p, q in zip_longest(x[::-1], y[::-1], fillvalue="0"):
+            carry, digit = divmod(int(p) + int(q) + carry, 10)
+            out.append(str(digit))
+        if carry:
+            out.append(str(carry))
+        return "".join(out[::-1])
+
+    total = "0"
+    for place, digit in enumerate(b[::-1]):
+        for _ in range(int(digit)):
+            total = plus(total, a + "0" * place)
+    return total.lstrip("0") or "0"
+'''
+pythonic = "<p><code>zip_longest</code> pads the shorter number with zeros.</p>"
+
+[[approaches]]
+name = "Column sums then one carry pass"
+description = "<p>All partial products are gathered by position, and a single pass normalises them into digits.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(n + m)"
+is_optimal = true
+pythonic = "<p><code>divmod</code> returns the new carry and the digit together.</p>"
+
+[[trace_notes]]
+line = 5
+note = "This product belongs in column i + j."
+
+[[trace_notes]]
+line = 9
+note = "Keep one digit and carry the rest."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>columns</code> the first time this line is about to run?"
+answer = "[8, 10, 3, 0]"
+
+[[test_cases]]
+input = "'12', '34'"
+expected_output = "'408'"
+
+[[test_cases]]
+input = "'99', '99'"
+expected_output = "'9801'"
+
+[[test_cases]]
+input = "'0', '0'"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "'0', '12345'"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "'7', '8'"
+expected_output = "'56'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1', '999999'"
+expected_output = "'999999'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1000', '1000'"
+expected_output = "'1000000'"
+is_hidden = true
+
+[[test_cases]]
+input = "'123456789', '987654321'"
+expected_output = "'121932631112635269'"
+is_hidden = true
+
+[[test_cases]]
+input = "'999999999999999999999999999999999999999999999999999999999999', '999999999999999999999999999999999999999999999999999999999999'"
+expected_output = "'999999999999999999999999999999999999999999999999999999999998000000000000000000000000000000000000000000000000000000000001'"
+is_hidden = true

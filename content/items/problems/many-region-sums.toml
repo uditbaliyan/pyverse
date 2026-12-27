@@ -1,0 +1,132 @@
+uid = "problem:many-region-sums"
+slug = "many-region-sums"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Sums of Many Regions"
+difficulty = "medium"
+function_name = "region_sums"
+function_signature = "(grid: list[list[int]], queries: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Matrix", "Prefix Sum"]
+techniques = ["Accumulator", "Index Arithmetic"]
+constraints = ["1 <= number of rows, number of columns <= 200", "0 <= len(queries) <= 10^4", "Each query is [top, left, bottom, right], inclusive and inside the grid", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>For each query <code>[top, left, bottom, right]</code>, return the sum of the cells in that rectangle. Answer each query in constant time after preparing the grid once.</p>"
+starter_code = '''
+def region_sums(grid: list[list[int]], queries: list[list[int]]) -> list[int]:
+    # Precompute sums of top-left blocks.
+    pass
+'''
+solution_code = '''
+def region_sums(grid: list[list[int]], queries: list[list[int]]) -> list[int]:
+    table = [[0] * (len(grid[0]) + 1)]
+    for row in grid:
+        running = 0
+        line = [0]
+        for c, value in enumerate(row):
+            running += value
+            line.append(table[-1][c + 1] + running)
+        table.append(line)
+    return [
+        table[b + 1][r + 1] - table[t][r + 1] - table[b + 1][l] + table[t][l]
+        for t, l, b, r in queries
+    ]
+'''
+
+[[examples]]
+input = "grid = [[1, 2], [3, 4]], queries = [[0, 0, 1, 1], [1, 0, 1, 1]]"
+output = "[10, 7]"
+note = "The whole grid sums to 10 and the bottom row to 7."
+
+[[examples]]
+input = "grid = [[1, 2, 3], [4, 5, 6]], queries = [[0, 1, 1, 2]]"
+output = "[16]"
+note = "Cells 2, 3, 5 and 6 sum to 16."
+
+[[hints]]
+text = "<p>Adding cells again for every query repeats work.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Store the sum of every block that starts at the top-left corner.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A rectangle is one big block minus two strips, plus the corner removed twice.</p>"
+
+[[approaches]]
+name = "Add each rectangle directly"
+description = "<p>Slice the rows of every query and add them.</p>"
+time_complexity = "O(q * r * c)"
+space_complexity = "O(c)"
+code = '''
+def region_sums(grid: list[list[int]], queries: list[list[int]]) -> list[int]:
+    return [
+        sum(sum(row[l : r + 1]) for row in grid[t : b + 1])
+        for t, l, b, r in queries
+    ]
+'''
+pythonic = "<p>Unpacking <code>t, l, b, r</code> in the loop names all four edges.</p>"
+
+[[approaches]]
+name = "2D prefix sums"
+description = "<p>Building the table costs one pass; each of the <code>q</code> queries then needs four lookups.</p>"
+time_complexity = "O(r * c + q)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>An extra zero row and column in <code>table</code> removes every edge case.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Block sum = the block above plus the running row total."
+
+[[trace_notes]]
+line = 10
+note = "Each query combines four stored values."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>table</code> the first time this line is about to run?"
+answer = "[[0, 0, 0], [0, 1, 3], [0, 4, 10]]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]], [[0, 0, 1, 1], [1, 0, 1, 1]]"
+expected_output = "[10, 7]"
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6]], [[0, 1, 1, 2]]"
+expected_output = "[16]"
+
+[[test_cases]]
+input = "[[5]], []"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5]], [[0, 0, 0, 0]]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, -2], [-3, -4]], [[0, 0, 1, 0]]"
+expected_output = "[-4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 2, 2]], [[0, 0, 0, 2], [0, 0, 0, 2]]"
+expected_output = "[6, 6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [2], [3]], [[1, 0, 2, 0]]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]], [[0, 0, 1, 1]]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3], [-2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2], [-1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1], [0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0], [1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1], [2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2], [3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3], [-3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3], [-2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2], [-1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1], [0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0], [1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1], [2, 3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2], [3, -3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3], [-3, -2, -1, 0, 1, 2, 3, -3, -2, -1, 0, 1, 2, 3, -3]], [[0, 0, 14, 0], [1, 0, 14, 1], [2, 0, 14, 2], [3, 0, 14, 3], [4, 0, 14, 4], [5, 0, 14, 5], [6, 0, 14, 6], [7, 0, 14, 7], [8, 0, 14, 8], [9, 0, 14, 9], [10, 0, 14, 10], [11, 0, 14, 11], [12, 0, 14, 12], [13, 0, 14, 13], [14, 0, 14, 14]]"
+expected_output = "[-3, 0, 3, 0, -8, -6, 0, -3, 0, 3, 0, -8, -6, 0, -3]"
+is_hidden = true

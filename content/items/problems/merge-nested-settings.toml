@@ -1,0 +1,133 @@
+uid = "problem:merge-nested-settings"
+slug = "merge-nested-settings"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Merge Nested Settings"
+function_name = "merge_settings"
+function_signature = "(base: dict, override: dict) -> dict"
+trace_case = 1
+patterns = ["Recursion", "Hash Map", "Merge"]
+techniques = ["Recursion", "Dict Lookup"]
+constraints = ["Both arguments are dictionaries whose values are integers or dictionaries, nested at most 20 deep"]
+description = "<p>Return a new dictionary that starts from <code>base</code> and applies <code>override</code>. Where both hold a dictionary under the same key, merge them the same way; otherwise the value from <code>override</code> wins. Do not modify either input.</p>"
+starter_code = '''
+def merge_settings(base: dict, override: dict) -> dict:
+    # Recurse only when both sides are dictionaries.
+    pass
+'''
+solution_code = '''
+def merge_settings(base: dict, override: dict) -> dict:
+    merged = dict(base)
+    for key, value in override.items():
+        current = merged.get(key)
+        if isinstance(current, dict) and isinstance(value, dict):
+            value = merge_settings(current, value)
+        merged[key] = value
+    return merged
+'''
+
+[[examples]]
+input = "base = {'ui': {'size': 10, 'dark': 0}, 'v': 1}, override = {'ui': {'dark': 1}}"
+output = "{'ui': {'size': 10, 'dark': 1}, 'v': 1}"
+note = "Only dark changes inside ui; size survives."
+
+[[examples]]
+input = "base = {'a': 1}, override = {'a': {'b': 2}}"
+output = "{'a': {'b': 2}}"
+note = "A dictionary replaces a number."
+
+[[hints]]
+text = "<p>What does a plain dictionary update get wrong?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It replaces whole inner dictionaries.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Merge recursively when both values are dictionaries.</p>"
+
+[[approaches]]
+name = "Merge key by key over both"
+description = "<p>Walk the union of keys and decide each one, recursing for shared dictionaries. It copies more than needed.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n * d)"
+code = '''
+from copy import deepcopy
+
+def merge_settings(base: dict, override: dict) -> dict:
+    merged = {}
+    for key in [*base, *(k for k in override if k not in base)]:
+        if key not in override:
+            merged[key] = deepcopy(base[key])
+        elif isinstance(base.get(key), dict) and isinstance(override[key], dict):
+            merged[key] = merge_settings(base[key], override[key])
+        else:
+            merged[key] = deepcopy(override[key])
+    return merged
+'''
+pythonic = "<p><code>deepcopy</code> keeps the result independent of the inputs.</p>"
+
+[[approaches]]
+name = "Copy and apply"
+description = "<p>Untouched branches are shared with the input, which is safe because nothing is modified.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>dict(base)</code> makes a shallow copy, and <code>get</code> returns nothing for a new key instead of raising.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Both sides are dictionaries, so merge deeper."
+
+[[trace_notes]]
+line = 7
+note = "Override or add this key."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(key, value)</code> the first time this line is about to run?"
+answer = "('dark', 1)"
+
+[[test_cases]]
+input = "{'ui': {'size': 10, 'dark': 0}, 'v': 1}, {'ui': {'dark': 1}}"
+expected_output = "{'ui': {'size': 10, 'dark': 1}, 'v': 1}"
+
+[[test_cases]]
+input = "{'a': 1}, {'a': {'b': 2}}"
+expected_output = "{'a': {'b': 2}}"
+
+[[test_cases]]
+input = "{}, {}"
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1}, {}"
+expected_output = "{'a': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{}, {'z': 3}"
+expected_output = "{'z': 3}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {'b': 1}}, {'a': 5}"
+expected_output = "{'a': 5}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {'b': {'c': 1, 'd': 2}}}, {'a': {'b': {'c': 9}}}"
+expected_output = "{'a': {'b': {'c': 9, 'd': 2}}}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'x': 1, 'y': 2}, {'y': 3, 'z': 4}"
+expected_output = "{'x': 1, 'y': 3, 'z': 4}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'k0': {'a': 0}, 'k1': {'a': 1}, 'k2': {'a': 2}, 'k3': {'a': 3}, 'k4': {'a': 4}, 'k5': {'a': 5}, 'k6': {'a': 6}, 'k7': {'a': 7}, 'k8': {'a': 8}, 'k9': {'a': 9}, 'k10': {'a': 10}, 'k11': {'a': 11}, 'k12': {'a': 12}, 'k13': {'a': 13}, 'k14': {'a': 14}, 'k15': {'a': 15}, 'k16': {'a': 16}, 'k17': {'a': 17}, 'k18': {'a': 18}, 'k19': {'a': 19}, 'k20': {'a': 20}, 'k21': {'a': 21}, 'k22': {'a': 22}, 'k23': {'a': 23}, 'k24': {'a': 24}, 'k25': {'a': 25}, 'k26': {'a': 26}, 'k27': {'a': 27}, 'k28': {'a': 28}, 'k29': {'a': 29}, 'k30': {'a': 30}, 'k31': {'a': 31}, 'k32': {'a': 32}, 'k33': {'a': 33}, 'k34': {'a': 34}, 'k35': {'a': 35}, 'k36': {'a': 36}, 'k37': {'a': 37}, 'k38': {'a': 38}, 'k39': {'a': 39}, 'k40': {'a': 40}, 'k41': {'a': 41}, 'k42': {'a': 42}, 'k43': {'a': 43}, 'k44': {'a': 44}, 'k45': {'a': 45}, 'k46': {'a': 46}, 'k47': {'a': 47}, 'k48': {'a': 48}, 'k49': {'a': 49}, 'k50': {'a': 50}, 'k51': {'a': 51}, 'k52': {'a': 52}, 'k53': {'a': 53}, 'k54': {'a': 54}, 'k55': {'a': 55}, 'k56': {'a': 56}, 'k57': {'a': 57}, 'k58': {'a': 58}, 'k59': {'a': 59}}, {'k0': {'b': 0}, 'k2': {'b': -2}, 'k4': {'b': -4}, 'k6': {'b': -6}, 'k8': {'b': -8}, 'k10': {'b': -10}, 'k12': {'b': -12}, 'k14': {'b': -14}, 'k16': {'b': -16}, 'k18': {'b': -18}, 'k20': {'b': -20}, 'k22': {'b': -22}, 'k24': {'b': -24}, 'k26': {'b': -26}, 'k28': {'b': -28}, 'k30': {'b': -30}, 'k32': {'b': -32}, 'k34': {'b': -34}, 'k36': {'b': -36}, 'k38': {'b': -38}, 'k40': {'b': -40}, 'k42': {'b': -42}, 'k44': {'b': -44}, 'k46': {'b': -46}, 'k48': {'b': -48}, 'k50': {'b': -50}, 'k52': {'b': -52}, 'k54': {'b': -54}, 'k56': {'b': -56}, 'k58': {'b': -58}}"
+expected_output = "{'k0': {'a': 0, 'b': 0}, 'k1': {'a': 1}, 'k2': {'a': 2, 'b': -2}, 'k3': {'a': 3}, 'k4': {'a': 4, 'b': -4}, 'k5': {'a': 5}, 'k6': {'a': 6, 'b': -6}, 'k7': {'a': 7}, 'k8': {'a': 8, 'b': -8}, 'k9': {'a': 9}, 'k10': {'a': 10, 'b': -10}, 'k11': {'a': 11}, 'k12': {'a': 12, 'b': -12}, 'k13': {'a': 13}, 'k14': {'a': 14, 'b': -14}, 'k15': {'a': 15}, 'k16': {'a': 16, 'b': -16}, 'k17': {'a': 17}, 'k18': {'a': 18, 'b': -18}, 'k19': {'a': 19}, 'k20': {'a': 20, 'b': -20}, 'k21': {'a': 21}, 'k22': {'a': 22, 'b': -22}, 'k23': {'a': 23}, 'k24': {'a': 24, 'b': -24}, 'k25': {'a': 25}, 'k26': {'a': 26, 'b': -26}, 'k27': {'a': 27}, 'k28': {'a': 28, 'b': -28}, 'k29': {'a': 29}, 'k30': {'a': 30, 'b': -30}, 'k31': {'a': 31}, 'k32': {'a': 32, 'b': -32}, 'k33': {'a': 33}, 'k34': {'a': 34, 'b': -34}, 'k35': {'a': 35}, 'k36': {'a': 36, 'b': -36}, 'k37': {'a': 37}, 'k38': {'a': 38, 'b': -38}, 'k39': {'a': 39}, 'k40': {'a': 40, 'b': -40}, 'k41': {'a': 41}, 'k42': {'a': 42, 'b': -42}, 'k43': {'a': 43}, 'k44': {'a': 44, 'b': -44}, 'k45': {'a': 45}, 'k46': {'a': 46, 'b': -46}, 'k47': {'a': 47}, 'k48': {'a': 48, 'b': -48}, 'k49': {'a': 49}, 'k50': {'a': 50, 'b': -50}, 'k51': {'a': 51}, 'k52': {'a': 52, 'b': -52}, 'k53': {'a': 53}, 'k54': {'a': 54, 'b': -54}, 'k55': {'a': 55}, 'k56': {'a': 56, 'b': -56}, 'k57': {'a': 57}, 'k58': {'a': 58, 'b': -58}, 'k59': {'a': 59}}"
+is_hidden = true

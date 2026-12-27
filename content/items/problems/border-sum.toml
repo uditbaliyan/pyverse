@@ -1,0 +1,124 @@
+uid = "problem:border-sum"
+slug = "border-sum"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Border Sum of a Grid"
+function_name = "border_sum"
+function_signature = "(grid: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Accumulator", "Index Arithmetic"]
+constraints = ["0 <= number of rows <= 100", "1 <= number of columns <= 100 when there is a row", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>Return the sum of the cells on the outer edge of <code>grid</code>: the first row, last row, first column and last column. Count each cell once, even in a grid with a single row or column. An empty grid sums to <code>0</code>.</p>"
+starter_code = '''
+def border_sum(grid: list[list[int]]) -> int:
+    # Add up only the edge cells, each once.
+    pass
+'''
+solution_code = '''
+def border_sum(grid: list[list[int]]) -> int:
+    total = 0
+    for r, row in enumerate(grid):
+        for c, value in enumerate(row):
+            if r in (0, len(grid) - 1) or c in (0, len(row) - 1):
+                total += value
+    return total
+'''
+
+[[examples]]
+input = "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+output = "40"
+note = "Every cell except the centre 5."
+
+[[examples]]
+input = "grid = [[1, 1], [1, 1]]"
+output = "4"
+note = "All four cells are on the edge."
+
+[[hints]]
+text = "<p>Which row and column numbers put a cell on the edge?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Visit every cell and add it when its row is first or last, or its column is first or last.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use one <code>or</code> condition so that a corner is added only once.</p>"
+
+[[approaches]]
+name = "Total minus interior"
+description = "<p>Add the whole grid, then subtract the block that remains after removing the edge rows and columns. It builds sliced copies along the way.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def border_sum(grid: list[list[int]]) -> int:
+    whole = sum(map(sum, grid))
+    inner = sum(sum(row[1:-1]) for row in grid[1:-1])
+    return whole - inner
+'''
+pythonic = "<p><code>row[1:-1]</code> drops the first and last item and is simply empty for short rows, so thin grids need no special case.</p>"
+
+[[approaches]]
+name = "Single pass over the edge test"
+description = "<p>Visit each cell once and add it if it lies on the edge. A single condition covers corners without double counting.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> gives the position with each value, and <code>r in (0, len(grid) - 1)</code> reads more clearly than two comparisons.</p>"
+
+[[trace_notes]]
+line = 5
+note = "A cell is on the edge when its row or its column is first or last."
+
+[[trace_notes]]
+line = 6
+note = "Each edge cell reaches this line exactly once, corners included."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(r, c, total)</code> the first time this line is about to run?"
+answer = "(0, 0, 0)"
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+expected_output = "40"
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4]]"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2], [3], [4]]"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, -2, -3], [-4, 100, -6], [-7, -8, -9]]"
+expected_output = "-40"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, 9, 0], [0, 0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]"
+expected_output = "116"
+is_hidden = true

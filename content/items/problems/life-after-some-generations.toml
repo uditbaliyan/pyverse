@@ -1,0 +1,145 @@
+uid = "problem:life-after-some-generations"
+slug = "life-after-some-generations"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Life After Some Generations"
+difficulty = "medium"
+function_name = "life_after"
+function_signature = "(board: list[list[int]], steps: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Simulation"]
+techniques = ["Grid Neighbours", "List Comprehension"]
+constraints = ["1 <= number of rows, number of columns <= 30", "board[r][c] is 0 (dead) or 1 (alive)", "0 <= steps <= 50"]
+description = "<p>Apply these rules to all cells at once, <code>steps</code> times. A live cell survives with 2 or 3 live neighbours. A dead cell comes alive with exactly 3. Every other cell is dead. Neighbours are the up to eight surrounding cells; nothing outside the board is alive. Return the final board.</p>"
+starter_code = '''
+def life_after(board: list[list[int]], steps: int) -> list[list[int]]:
+    # Compute the next board from the old one.
+    pass
+'''
+solution_code = '''
+def life_after(board: list[list[int]], steps: int) -> list[list[int]]:
+    rows, cols = len(board), len(board[0])
+    current = [row[:] for row in board]
+
+    def alive(r: int, c: int) -> int:
+        block = sum(
+            sum(current[x][max(c - 1, 0) : c + 2])
+            for x in range(max(r - 1, 0), min(r + 2, rows))
+        )
+        others = block - current[r][c]
+        return int(others == 3 or (current[r][c] == 1 and others == 2))
+
+    for _ in range(steps):
+        current = [[alive(r, c) for c in range(cols)] for r in range(rows)]
+    return current
+'''
+
+[[examples]]
+input = "board = [[0, 0, 0], [1, 1, 1], [0, 0, 0]], steps = 1"
+output = "[[0, 1, 0], [0, 1, 0], [0, 1, 0]]"
+note = "The horizontal bar turns vertical."
+
+[[examples]]
+input = "board = [[1, 1], [1, 1]], steps = 5"
+output = "[[1, 1], [1, 1]]"
+note = "A 2 by 2 block never changes."
+
+[[hints]]
+text = "<p>Why is updating cells in place a problem?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build each new board entirely from the previous one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sum the 3 by 3 block, clipped at the edges, and subtract the cell itself.</p>"
+
+[[approaches]]
+name = "Check all eight directions"
+description = "<p>Test every offset and its bounds separately for each cell.</p>"
+time_complexity = "O(steps * r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def life_after(board: list[list[int]], steps: int) -> list[list[int]]:
+    rows, cols = len(board), len(board[0])
+    current = [row[:] for row in board]
+    offsets = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+    for _ in range(steps):
+        following = [[0] * cols for _ in range(rows)]
+        for r in range(rows):
+            for c in range(cols):
+                count = sum(
+                    current[r + a][c + b]
+                    for a, b in offsets
+                    if 0 <= r + a < rows and 0 <= c + b < cols
+                )
+                following[r][c] = int(count == 3 or (count == 2 and current[r][c] == 1))
+        current = following
+    return current
+'''
+pythonic = "<p><code>if a or b</code> leaves out the offset that points at the cell itself.</p>"
+
+[[approaches]]
+name = "Clipped block sums"
+description = "<p>Slicing gives the neighbouring part of each row, and <code>max</code> and <code>min</code> clip at the edges. Each step costs a constant amount per cell.</p>"
+time_complexity = "O(steps * r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>The slice end may run past the row safely, while <code>max(c - 1, 0)</code> stops a negative start from wrapping.</p>"
+
+[[trace_notes]]
+line = 10
+note = "The cell is not its own neighbour."
+
+[[trace_notes]]
+line = 14
+note = "The whole new board is finished before it replaces the old one."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>(r, c, block)</code> the first time this line is about to run?"
+answer = "(0, 0, 2)"
+
+[[test_cases]]
+input = "[[0, 0, 0], [1, 1, 1], [0, 0, 0]], 1"
+expected_output = "[[0, 1, 0], [0, 1, 0], [0, 1, 0]]"
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]], 5"
+expected_output = "[[1, 1], [1, 1]]"
+
+[[test_cases]]
+input = "[[0]], 3"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]], 0"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]], 1"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 0], [0, 0, 1], [1, 1, 1]], 2"
+expected_output = "[[0, 0, 0], [0, 0, 1], [0, 1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1], [1, 1, 1], [1, 1, 1]], 1"
+expected_output = "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [1, 1, 1], [0, 0, 0]], 2"
+expected_output = "[[0, 0, 0], [1, 1, 1], [0, 0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1], [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1], [1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1], [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1], [1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1]], 12"
+expected_output = "[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]"
+is_hidden = true

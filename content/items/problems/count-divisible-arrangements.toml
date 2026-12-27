@@ -1,0 +1,137 @@
+uid = "problem:count-divisible-arrangements"
+slug = "count-divisible-arrangements"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Count Divisible Arrangements"
+difficulty = "medium"
+function_name = "count_arrangements"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Backtracking", "Combinatorics"]
+techniques = ["Recursion", "Backtracking", "Sets"]
+constraints = ["1 <= n <= 12"]
+description = "<p>Arrange the numbers <code>1</code> to <code>n</code> in positions <code>1</code> to <code>n</code>. An arrangement counts if, at every position, the number divides the position or the position divides the number. Return how many arrangements count.</p>"
+starter_code = '''
+def count_arrangements(n: int) -> int:
+    # Fill positions one by one.
+    pass
+'''
+solution_code = '''
+def count_arrangements(n: int) -> int:
+    used = set()
+
+    def place(position: int) -> int:
+        if position > n:
+            return 1
+        total = 0
+        for value in range(1, n + 1):
+            if value in used or (value % position and position % value):
+                continue
+            used.add(value)
+            total += place(position + 1)
+            used.remove(value)
+        return total
+
+    return place(1)
+'''
+
+[[examples]]
+input = "n = 3"
+output = "3"
+note = "[1,2,3], [2,1,3] and [3,2,1] work."
+
+[[examples]]
+input = "n = 4"
+output = "8"
+note = "Eight of the 24 arrangements work."
+
+[[hints]]
+text = "<p>Check the rule as soon as a number is placed, not at the end.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Fill position 1, then 2, keeping a set of used numbers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip a value when both remainders are non-zero.</p>"
+
+[[approaches]]
+name = "Test every permutation"
+description = "<p>Generate all orderings and check each position.</p>"
+time_complexity = "O(n * n!)"
+space_complexity = "O(n)"
+code = '''
+from itertools import permutations
+
+def count_arrangements(n: int) -> int:
+    return sum(
+        all(v % i == 0 or i % v == 0 for i, v in enumerate(order, start=1))
+        for order in permutations(range(1, n + 1))
+    )
+'''
+pythonic = "<p><code>enumerate(order, start=1)</code> gives positions counted from one.</p>"
+
+[[approaches]]
+name = "Backtracking with early checks"
+description = "<p>A bad choice removes its whole subtree of arrangements at once.</p>"
+time_complexity = "O(n!)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A <code>set</code> answers whether a value is taken in constant time.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Taken, or neither number divides the other."
+
+[[trace_notes]]
+line = 6
+note = "Every position was filled legally."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>used</code> the first time this line is about to run?"
+answer = "{1, 2, 3}"
+
+[[test_cases]]
+input = "3"
+expected_output = "3"
+
+[[test_cases]]
+input = "4"
+expected_output = "8"
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "36"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "41"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "132"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "700"
+is_hidden = true

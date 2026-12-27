@@ -1,0 +1,123 @@
+uid = "problem:is-one-a-rotation-of-the-other"
+slug = "is-one-a-rotation-of-the-other"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Is One String a Rotation?"
+function_name = "is_rotation"
+function_signature = "(a: str, b: str) -> bool"
+trace_case = 1
+patterns = ["Strings"]
+techniques = ["Slicing", "String Methods"]
+constraints = ["0 <= len(a), len(b) <= 10^4", "Strings hold lowercase letters"]
+description = "<p>A rotation moves some characters from the front of a string to its end, keeping their order. Return <code>True</code> if <code>b</code> is a rotation of <code>a</code>. Moving nothing counts.</p>"
+starter_code = '''
+def is_rotation(a: str, b: str) -> bool:
+    # Where would every rotation show up?
+    pass
+'''
+solution_code = '''
+def is_rotation(a: str, b: str) -> bool:
+    if len(a) != len(b):
+        return False
+    doubled = a + a
+    found = b in doubled
+    return found
+'''
+
+[[examples]]
+input = "a = 'harbor', b = 'borhar'"
+output = "True"
+note = "Move har to the end."
+
+[[examples]]
+input = "a = 'abc', b = 'acb'"
+output = "False"
+note = "The letters are right but the order is not."
+
+[[hints]]
+text = "<p>Write a string twice in a row. What substrings appear?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Every rotation of a is a substring of a + a.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check the lengths first.</p>"
+
+[[approaches]]
+name = "Try each rotation"
+description = "<p>Build every rotation and compare.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def is_rotation(a: str, b: str) -> bool:
+    if len(a) != len(b):
+        return False
+    return not a or any(a[i:] + a[:i] == b for i in range(len(a)))
+'''
+pythonic = "<p><code>any</code> stops at the first match.</p>"
+
+[[approaches]]
+name = "Search the doubled string"
+description = "<p>All rotations are windows of the doubled string. CPython’s substring search is fast in practice and uses a linear-time method for long inputs in recent versions.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>in</code> does the substring search.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Different lengths can never match."
+
+[[trace_notes]]
+line = 5
+note = "Look for b inside a + a."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>doubled</code> the first time this line is about to run?"
+answer = "'harborharbor'"
+
+[[test_cases]]
+input = "'harbor', 'borhar'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'abc', 'acb'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'', ''"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 'a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 'b'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab', 'aba'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'ab'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'zzzz', 'zzzz'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababc', 'cabababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab'"
+expected_output = "True"
+is_hidden = true

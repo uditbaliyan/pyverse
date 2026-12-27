@@ -1,0 +1,148 @@
+uid = "problem:queue-built-from-two-stacks"
+slug = "queue-built-from-two-stacks"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Build a Queue From Two Stacks"
+function_name = "run_queue"
+function_signature = "(operations: list[list]) -> list[int]"
+trace_case = 1
+patterns = ["Stack", "Simulation"]
+techniques = ["Stack", "List Methods"]
+constraints = ["0 <= len(operations) <= 10^4", "Each operation is [\"push\", x], [\"pop\"] or [\"peek\"]"]
+description = "<p>Implement a first-in, first-out queue using only two stacks (push and pop at the end of a list). Return the result of every <code>pop</code> and <code>peek</code> in order, using <code>-1</code> when the queue is empty.</p>"
+starter_code = '''
+def run_queue(operations: list[list]) -> list[int]:
+    # Pouring one stack into another reverses it.
+    pass
+'''
+solution_code = '''
+def run_queue(operations: list[list]) -> list[int]:
+    incoming, outgoing, results = [], [], []
+    for name, *args in operations:
+        if name == "push":
+            incoming.append(args[0])
+            continue
+        if not outgoing:
+            while incoming:
+                outgoing.append(incoming.pop())
+        if not outgoing:
+            results.append(-1)
+        elif name == "pop":
+            results.append(outgoing.pop())
+        else:
+            results.append(outgoing[-1])
+    return results
+'''
+
+[[examples]]
+input = "operations = [['push', 1], ['push', 2], ['peek'], ['pop'], ['pop'], ['pop']]"
+output = "[1, 1, 2, -1]"
+note = "1 entered first, so it leaves first."
+
+[[examples]]
+input = "operations = [['push', 3], ['pop'], ['push', 4], ['peek']]"
+output = "[3, 4]"
+note = "The queue is reused after emptying."
+
+[[hints]]
+text = "<p>A stack gives the newest item. How can you reach the oldest?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Move everything onto a second stack.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Only move when the second stack is empty.</p>"
+
+[[approaches]]
+name = "Pour there and back"
+description = "<p>Keep one stack and reverse it onto another for every pop or peek.</p>"
+time_complexity = "O(q^2)"
+space_complexity = "O(q)"
+code = '''
+def run_queue(operations: list[list]) -> list[int]:
+    stack: list[int] = []
+    results = []
+    for name, *args in operations:
+        if name == "push":
+            stack.append(args[0])
+            continue
+        spare = []
+        while stack:
+            spare.append(stack.pop())
+        if not spare:
+            results.append(-1)
+        elif name == "pop":
+            results.append(spare.pop())
+        else:
+            results.append(spare[-1])
+        while spare:
+            stack.append(spare.pop())
+    return results
+'''
+pythonic = "<p>The second loop restores the original order.</p>"
+
+[[approaches]]
+name = "Lazy transfer"
+description = "<p>Each item crosses from one stack to the other once, so operations are constant time on average over <code>q</code> operations.</p>"
+time_complexity = "O(q)"
+space_complexity = "O(q)"
+is_optimal = true
+pythonic = "<p><code>name, *args</code> handles both operation shapes.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Reverse the order once."
+
+[[trace_notes]]
+line = 15
+note = "Peek leaves the item in place."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(incoming, outgoing)</code> the first time this line is about to run?"
+answer = "([1, 2], [])"
+
+[[test_cases]]
+input = "[['push', 1], ['push', 2], ['peek'], ['pop'], ['pop'], ['pop']]"
+expected_output = "[1, 1, 2, -1]"
+
+[[test_cases]]
+input = "[['push', 3], ['pop'], ['push', 4], ['peek']]"
+expected_output = "[3, 4]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['pop']]"
+expected_output = "[-1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['peek'], ['push', 0], ['peek']]"
+expected_output = "[-1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['push', 5], ['push', 5], ['pop'], ['pop']]"
+expected_output = "[5, 5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['push', 1], ['push', 2], ['pop'], ['push', 3], ['pop'], ['pop']]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['push', -7], ['peek'], ['peek']]"
+expected_output = "[-7, -7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['push', 0], ['push', 1], ['push', 2], ['push', 3], ['push', 4], ['push', 5], ['push', 6], ['push', 7], ['push', 8], ['push', 9], ['push', 10], ['push', 11], ['push', 12], ['push', 13], ['push', 14], ['push', 15], ['push', 16], ['push', 17], ['push', 18], ['push', 19], ['push', 20], ['push', 21], ['push', 22], ['push', 23], ['push', 24], ['push', 25], ['push', 26], ['push', 27], ['push', 28], ['push', 29], ['push', 30], ['push', 31], ['push', 32], ['push', 33], ['push', 34], ['push', 35], ['push', 36], ['push', 37], ['push', 38], ['push', 39], ['push', 40], ['push', 41], ['push', 42], ['push', 43], ['push', 44], ['push', 45], ['push', 46], ['push', 47], ['push', 48], ['push', 49], ['push', 50], ['push', 51], ['push', 52], ['push', 53], ['push', 54], ['push', 55], ['push', 56], ['push', 57], ['push', 58], ['push', 59], ['push', 60], ['push', 61], ['push', 62], ['push', 63], ['push', 64], ['push', 65], ['push', 66], ['push', 67], ['push', 68], ['push', 69], ['push', 70], ['push', 71], ['push', 72], ['push', 73], ['push', 74], ['push', 75], ['push', 76], ['push', 77], ['push', 78], ['push', 79], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop'], ['pop']]"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]"
+is_hidden = true

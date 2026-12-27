@@ -1,0 +1,125 @@
+uid = "problem:angle-between-clock-hands"
+slug = "angle-between-clock-hands"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Angle Between Clock Hands"
+function_name = "clock_angle"
+function_signature = "(hour: int, minute: int) -> float"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Modulo", "Float Arithmetic", "Builtins"]
+constraints = ["0 <= hour <= 23", "0 <= minute <= 59"]
+description = "<p>Return the smaller angle, in degrees as a float, between the hour and minute hands of a 12-hour clock at the given time. The hour hand moves smoothly.</p>"
+starter_code = '''
+def clock_angle(hour: int, minute: int) -> float:
+    # Find each hand’s angle from 12.
+    pass
+'''
+solution_code = '''
+def clock_angle(hour: int, minute: int) -> float:
+    hour_hand = (hour % 12) * 30 + minute * 0.5
+    minute_hand = minute * 6
+    gap = abs(hour_hand - minute_hand)
+    return float(min(gap, 360 - gap))
+'''
+
+[[examples]]
+input = "hour = 3, minute = 15"
+output = "7.5"
+note = "The hour hand has moved a quarter of the way past 3."
+
+[[examples]]
+input = "hour = 9, minute = 0"
+output = "90.0"
+note = "The hands form a right angle."
+
+[[hints]]
+text = "<p>How many degrees does each hand move per minute?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>6 for the minute hand, 0.5 for the hour hand.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Take the difference and, if above 180, go the other way round.</p>"
+
+[[approaches]]
+name = "Count in half degrees"
+description = "<p>Simulate minute by minute from twelve o’clock, adding each hand’s movement in half degrees.</p>"
+time_complexity = "O(t)"
+space_complexity = "O(1)"
+code = '''
+def clock_angle(hour: int, minute: int) -> float:
+    hour_hand = minute_hand = 0
+    for _ in range((hour % 12) * 60 + minute):
+        hour_hand = (hour_hand + 1) % 720
+        minute_hand = (minute_hand + 12) % 720
+    gap = abs(hour_hand - minute_hand)
+    return min(gap, 720 - gap) / 2
+'''
+pythonic = "<p>Whole half-degrees avoid any rounding.</p>"
+
+[[approaches]]
+name = "Direct formula"
+description = "<p>Both angles follow from the time by arithmetic.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>min(gap, 360 - gap)</code> picks the smaller side.</p>"
+
+[[trace_notes]]
+line = 2
+note = "30 degrees per hour plus half a degree per minute."
+
+[[trace_notes]]
+line = 5
+note = "Choose the smaller of the two angles."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>gap</code> the first time this line is about to run?"
+answer = "7.5"
+
+[[test_cases]]
+input = "3, 15"
+expected_output = "7.5"
+
+[[test_cases]]
+input = "9, 0"
+expected_output = "90.0"
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0.0"
+is_hidden = true
+
+[[test_cases]]
+input = "12, 30"
+expected_output = "165.0"
+is_hidden = true
+
+[[test_cases]]
+input = "23, 59"
+expected_output = "5.5"
+is_hidden = true
+
+[[test_cases]]
+input = "6, 0"
+expected_output = "180.0"
+is_hidden = true
+
+[[test_cases]]
+input = "15, 0"
+expected_output = "90.0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "24.5"
+is_hidden = true
+
+[[test_cases]]
+input = "21, 45"
+expected_output = "22.5"
+is_hidden = true

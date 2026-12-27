@@ -1,0 +1,129 @@
+uid = "problem:creases-in-a-folded-strip"
+slug = "creases-in-a-folded-strip"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Creases in a Folded Strip"
+function_name = "fold_creases"
+function_signature = "(folds: int) -> str"
+trace_case = 1
+patterns = ["Recursion", "Strings"]
+techniques = ["Recursion", "Reverse Iteration", "String Join"]
+constraints = ["0 <= folds <= 14"]
+description = "<p>Fold a paper strip in half <code>folds</code> times, always the same way, then unfold. Creases read <code>V</code> or <code>M</code>. No folds give an empty string. Each further fold keeps the old creases, adds a <code>V</code> in the middle, and after it the old string reversed with <code>V</code> and <code>M</code> swapped.</p>"
+starter_code = '''
+def fold_creases(folds: int) -> str:
+    # Build from one fewer fold.
+    pass
+'''
+solution_code = '''
+def fold_creases(folds: int) -> str:
+    if folds == 0:
+        return ""
+    before = fold_creases(folds - 1)
+    swapped = {"V": "M", "M": "V"}
+    after = "".join(swapped[c] for c in reversed(before))
+    return before + "V" + after
+'''
+
+[[examples]]
+input = "folds = 2"
+output = "'VVM'"
+note = "One V from the first fold, with a V before and an M after."
+
+[[examples]]
+input = "folds = 3"
+output = "'VVMVVMM'"
+note = "Seven creases after three folds."
+
+[[hints]]
+text = "<p>Write down the strings for 1, 2 and 3 folds.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Each contains the previous one at its start.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Append V, then the previous string mirrored and swapped.</p>"
+
+[[approaches]]
+name = "Interleave new creases"
+description = "<p>Each fold places alternating V and M around the old creases.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(2^n)"
+code = '''
+def fold_creases(folds: int) -> str:
+    creases: list[str] = []
+    for _ in range(folds):
+        spread = []
+        for i in range(len(creases) + 1):
+            spread.append("VM"[i % 2])
+            spread.extend(creases[i : i + 1])
+        creases = spread
+    return "".join(creases)
+'''
+pythonic = "<p><code>\"VM\"[i % 2]</code> alternates the two letters.</p>"
+
+[[approaches]]
+name = "Recursive mirror"
+description = "<p>Each level is built from the one below, and the lengths double, so the total is proportional to the output.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(2^n)"
+is_optimal = true
+pythonic = "<p>A small dictionary swaps the letters while <code>reversed</code> mirrors the order.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Solve the smaller strip."
+
+[[trace_notes]]
+line = 7
+note = "Old, middle crease, mirrored old."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(before, after)</code> the first time this line is about to run?"
+answer = "('', '')"
+
+[[test_cases]]
+input = "2"
+expected_output = "'VVM'"
+
+[[test_cases]]
+input = "3"
+expected_output = "'VVMVVMM'"
+
+[[test_cases]]
+input = "0"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "'V'"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "'VVMVVMMVVVMMVMM'"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "'VVMVVMMVVVMMVMMVVVMVVMMMVVMMVMM'"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "'VVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMM'"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "'VVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMM'"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "'VVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMVVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMVVVMVVMMMVVMMVMMMVVMVVMMVVVMMVMMMVVMVVMMMVVMMVMM'"
+is_hidden = true

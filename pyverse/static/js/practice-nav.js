@@ -24,13 +24,15 @@
     const empty = $("[data-topic-empty]");
     const items = $$("[data-topic-item]");
     const areas = $$("[data-area]");
+    const select = $("[data-topic-select]");
     if (wrap) wrap.hidden = false; // a filter that cannot work is not shown
 
     const apply = () => {
       const query = input.value.trim().toLowerCase();
       let shown = 0;
       items.forEach((item) => {
-        const hit = !query || item.dataset.topicName.includes(query);
+        const group = item.closest("[data-group]")?.dataset.group ?? item.dataset.group;
+        const hit = (!query || item.dataset.topicName.includes(query)) && (!select?.value || group === select.value);
         item.hidden = !hit;
         if (hit) shown += 1;
       });
@@ -38,9 +40,11 @@
         area.hidden = !$$("[data-topic-item]", area).some((item) => !item.hidden);
       });
       if (empty) empty.hidden = shown > 0;
-      if (status) status.textContent = query ? `${shown} of ${items.length} topics` : "";
+      if (status) status.textContent = query || select?.value ? `${shown} of ${items.length} topics` : "";
     };
     input.addEventListener("input", apply);
+    select?.addEventListener("change", apply);
+    apply(); // a restored form value (Back button) still filters
   }
 
   /* ── /problems/<area>/<subject>/: dots, count, "Next unsolved" ─────── */

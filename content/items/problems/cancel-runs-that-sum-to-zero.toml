@@ -1,0 +1,140 @@
+uid = "problem:cancel-runs-that-sum-to-zero"
+slug = "cancel-runs-that-sum-to-zero"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Cancel Runs That Sum to Zero"
+difficulty = "medium"
+function_name = "remove_zero_runs"
+function_signature = "(values: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Prefix Sum", "Hash Map", "Stack"]
+techniques = ["Accumulator", "Dict Lookup", "Stack"]
+constraints = ["0 <= len(values) <= 10^4", "-1000 <= values[i] <= 1000"]
+description = "<p>Read a linked list from the head. As soon as the nodes read and still present end with a consecutive run summing to zero, delete the shortest such run, then carry on. Return the final list.</p>"
+starter_code = '''
+def remove_zero_runs(values: list[int]) -> list[int]:
+    # Equal prefix sums enclose a zero run.
+    pass
+'''
+solution_code = '''
+def remove_zero_runs(values: list[int]) -> list[int]:
+    kept = []
+    totals = [0]
+    position = {0: 0}
+    for value in values:
+        total = totals[-1] + value
+        if total in position:
+            while len(totals) - 1 > position[total]:
+                del position[totals.pop()]
+                kept.pop()
+        else:
+            position[total] = len(totals)
+            totals.append(total)
+            kept.append(value)
+    return kept
+'''
+
+[[examples]]
+input = "values = [1, 2, -3, 3, 1]"
+output = "[3, 1]"
+note = "1, 2, -3 cancel as soon as -3 arrives."
+
+[[examples]]
+input = "values = [1, 2, 3, -3, 4]"
+output = "[1, 2, 4]"
+note = "3 and -3 cancel."
+
+[[hints]]
+text = "<p>When does a run of nodes sum to zero, in terms of prefix sums?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When two prefix sums are equal.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a stack of surviving prefix sums; on a repeat, pop back to the earlier one and forget what you pop.</p>"
+
+[[approaches]]
+name = "Search backwards after each node"
+description = "<p>Append the node, then walk back adding until a zero sum appears.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def remove_zero_runs(values: list[int]) -> list[int]:
+    kept: list[int] = []
+    for value in values:
+        kept.append(value)
+        total = 0
+        for i in range(len(kept) - 1, -1, -1):
+            total += kept[i]
+            if total == 0:
+                del kept[i:]
+                break
+    return kept
+'''
+pythonic = "<p><code>del kept[i:]</code> removes the whole tail.</p>"
+
+[[approaches]]
+name = "Stack of prefix sums"
+description = "<p>Each node is pushed and popped at most once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>position</code> finds an earlier equal sum instantly, and popped sums are deleted from it.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Undo the nodes inside the zero run."
+
+[[trace_notes]]
+line = 14
+note = "No zero run ends here."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(total, totals)</code> the first time this line is about to run?"
+answer = "(0, [0, 1, 3])"
+
+[[test_cases]]
+input = "[1, 2, -3, 3, 1]"
+expected_output = "[3, 1]"
+
+[[test_cases]]
+input = "[1, 2, 3, -3, 4]"
+expected_output = "[1, 2, 4]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -1]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, -2, -1, 7]"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2, -2, 5, 1, -3, 4, 0, -4, 3, -1, -5, 2]"
+expected_output = "[-5, 2]"
+is_hidden = true

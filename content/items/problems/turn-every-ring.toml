@@ -1,0 +1,144 @@
+uid = "problem:turn-every-ring"
+slug = "turn-every-ring"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Turn Every Ring"
+difficulty = "medium"
+function_name = "turn_rings"
+function_signature = "(grid: list[list[int]], k: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Simulation"]
+techniques = ["Layer Filling", "Modulo Indexing"]
+constraints = ["1 <= number of rows, number of columns <= 50", "0 <= k <= 10^9", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>A grid is made of nested rectangular rings: the outer edge, then the edge of what is left, and so on. A ring may be a single row or column in the middle.</p><p>Return a new grid in which every ring of at least two rows and two columns has been turned <code>k</code> steps clockwise. A middle ring that is only one row or one column wide stays unchanged.</p>"
+starter_code = '''
+def turn_rings(grid: list[list[int]], k: int) -> list[list[int]]:
+    # Handle one ring at a time.
+    pass
+'''
+solution_code = '''
+def turn_rings(grid: list[list[int]], k: int) -> list[list[int]]:
+    rows, cols = len(grid), len(grid[0])
+    result = [row[:] for row in grid]
+    for layer in range(min(rows, cols) // 2):
+        top, bottom = layer, rows - 1 - layer
+        left, right = layer, cols - 1 - layer
+        cells = [(top, c) for c in range(left, right)]
+        cells += [(r, right) for r in range(top, bottom)]
+        cells += [(bottom, c) for c in range(right, left, -1)]
+        cells += [(r, left) for r in range(bottom, top, -1)]
+        for i, (r, c) in enumerate(cells):
+            to_r, to_c = cells[(i + k) % len(cells)]
+            result[to_r][to_c] = grid[r][c]
+    return result
+'''
+
+[[examples]]
+input = "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], k = 1"
+output = "[[4, 1, 2], [7, 5, 3], [8, 9, 6]]"
+note = "The eight outer cells each move one step; 5 stays."
+
+[[examples]]
+input = "grid = [[1, 2], [3, 4]], k = 2"
+output = "[[4, 3], [2, 1]]"
+note = "Each of the four cells moves to the opposite corner."
+
+[[hints]]
+text = "<p>Treat one ring as a circular list of positions.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>List the ring coordinates in clockwise order, then send the value at position <code>i</code> to position <code>i + k</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Take <code>(i + k) % len(cells)</code> so that a huge <code>k</code> costs nothing extra.</p>"
+
+[[approaches]]
+name = "Turn one step at a time"
+description = "<p>Reduce <code>k</code> by each ring length, then move the ring one step that many times. Easy to picture, but it repeats work for long rings.</p>"
+time_complexity = "O(r * c * (r + c))"
+space_complexity = "O(r * c)"
+code = '''
+def turn_rings(grid: list[list[int]], k: int) -> list[list[int]]:
+    rows, cols = len(grid), len(grid[0])
+    result = [row[:] for row in grid]
+    for layer in range(min(rows, cols) // 2):
+        cells = (
+            [(layer, c) for c in range(layer, cols - 1 - layer)]
+            + [(r, cols - 1 - layer) for r in range(layer, rows - 1 - layer)]
+            + [(rows - 1 - layer, c) for c in range(cols - 1 - layer, layer, -1)]
+            + [(r, layer) for r in range(rows - 1 - layer, layer, -1)]
+        )
+        values = [grid[r][c] for r, c in cells]
+        for _ in range(k % len(values)):
+            values.insert(0, values.pop())
+        for (r, c), value in zip(cells, values):
+            result[r][c] = value
+    return result
+'''
+pythonic = "<p><code>zip</code> pairs each position with its new value, and <code>k % len(values)</code> removes whole turns.</p>"
+
+[[approaches]]
+name = "Jump straight to the destination"
+description = "<p>Each value has a known position in its ring, so it can be written directly <code>k</code> places further along, modulo the ring length.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p><code>[row[:] for row in grid]</code> copies each row, so the input stays untouched and unturned cells are already in place.</p>"
+
+[[trace_notes]]
+line = 4
+note = "There are min(rows, cols) // 2 full rings; a leftover strip is never visited."
+
+[[trace_notes]]
+line = 12
+note = "The modulo wraps the destination around the ring."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>len(cells)</code> the first time this line is about to run?"
+answer = "8"
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1"
+expected_output = "[[4, 1, 2], [7, 5, 3], [8, 9, 6]]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]], 2"
+expected_output = "[[4, 3], [2, 1]]"
+
+[[test_cases]]
+input = "[[5]], 3"
+expected_output = "[[5]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3]], 1"
+expected_output = "[[1, 2, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [2], [3]], 7"
+expected_output = "[[1], [2], [3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]], 0"
+expected_output = "[[1, 2], [3, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, -1, 2], [2, -1, -1]], 4"
+expected_output = "[[2, -1, -1], [-1, -1, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], 1000000000"
+expected_output = "[[14, 13, 9, 5], [15, 6, 7, 1], [16, 10, 11, 2], [12, 8, 4, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59], [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79], [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99], [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119], [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139], [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159], [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179], [180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199], [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219], [220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239], [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259], [260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279], [280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299], [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319], [320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339], [340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359], [360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379], [380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399]], 13"
+expected_output = "[[260, 240, 220, 200, 180, 160, 140, 120, 100, 80, 60, 40, 20, 0, 1, 2, 3, 4, 5, 6], [280, 281, 261, 241, 221, 201, 181, 161, 141, 121, 101, 81, 61, 41, 21, 22, 23, 24, 25, 7], [300, 301, 302, 282, 262, 242, 222, 202, 182, 162, 142, 122, 102, 82, 62, 42, 43, 44, 26, 8], [320, 321, 322, 323, 303, 283, 263, 243, 223, 203, 183, 163, 143, 123, 103, 83, 63, 45, 27, 9], [340, 341, 342, 324, 306, 305, 304, 284, 264, 244, 224, 204, 184, 164, 144, 124, 64, 46, 28, 10], [360, 361, 343, 325, 307, 289, 288, 287, 286, 285, 265, 245, 225, 205, 185, 104, 65, 47, 29, 11], [380, 362, 344, 326, 308, 290, 272, 271, 270, 269, 268, 267, 266, 246, 165, 84, 66, 48, 30, 12], [381, 363, 345, 327, 309, 291, 273, 192, 212, 232, 252, 251, 250, 226, 145, 85, 67, 49, 31, 13], [382, 364, 346, 328, 310, 292, 253, 172, 188, 168, 169, 170, 249, 206, 125, 86, 68, 50, 32, 14], [383, 365, 347, 329, 311, 293, 233, 152, 208, 209, 189, 171, 248, 186, 105, 87, 69, 51, 33, 15], [384, 366, 348, 330, 312, 294, 213, 151, 228, 210, 190, 191, 247, 166, 106, 88, 70, 52, 34, 16], [385, 367, 349, 331, 313, 274, 193, 150, 229, 230, 231, 211, 227, 146, 107, 89, 71, 53, 35, 17], [386, 368, 350, 332, 314, 254, 173, 149, 148, 147, 167, 187, 207, 126, 108, 90, 72, 54, 36, 18], [387, 369, 351, 333, 315, 234, 153, 133, 132, 131, 130, 129, 128, 127, 109, 91, 73, 55, 37, 19], [388, 370, 352, 334, 295, 214, 194, 174, 154, 134, 114, 113, 112, 111, 110, 92, 74, 56, 38, 39], [389, 371, 353, 335, 275, 255, 235, 215, 195, 175, 155, 135, 115, 95, 94, 93, 75, 57, 58, 59], [390, 372, 354, 336, 316, 296, 276, 256, 236, 216, 196, 176, 156, 136, 116, 96, 76, 77, 78, 79], [391, 373, 355, 356, 357, 337, 317, 297, 277, 257, 237, 217, 197, 177, 157, 137, 117, 97, 98, 99], [392, 374, 375, 376, 377, 378, 358, 338, 318, 298, 278, 258, 238, 218, 198, 178, 158, 138, 118, 119], [393, 394, 395, 396, 397, 398, 399, 379, 359, 339, 319, 299, 279, 259, 239, 219, 199, 179, 159, 139]]"
+is_hidden = true

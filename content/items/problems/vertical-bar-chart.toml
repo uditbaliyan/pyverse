@@ -1,0 +1,125 @@
+uid = "problem:vertical-bar-chart"
+slug = "vertical-bar-chart"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Vertical Bar Chart"
+function_name = "bar_rows"
+function_signature = "(values: list[int]) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Join", "Conditional Expression", "Reverse Iteration"]
+constraints = ["0 <= len(values) <= 50", "0 <= values[i] <= 30"]
+description = "<p>Draw bars of <code>#</code> standing on a common floor, one column per value and as tall as the value. Separate columns by one space, keep all padding, and return rows from top to bottom. If all values are 0 or there are none, return an empty list.</p>"
+starter_code = '''
+def bar_rows(values: list[int]) -> list[str]:
+    # Work out what one row looks like.
+    pass
+'''
+solution_code = '''
+def bar_rows(values: list[int]) -> list[str]:
+    rows = []
+    for level in range(max(values, default=0), 0, -1):
+        row = " ".join("#" if value >= level else " " for value in values)
+        rows.append(row)
+    return rows
+'''
+
+[[examples]]
+input = "values = [2, 4, 1]"
+output = "['  #  ', '  #  ', '# #  ', '# # #']"
+note = "Only the middle bar reaches height 4."
+
+[[examples]]
+input = "values = [1, 1]"
+output = "['# #']"
+note = "One full row."
+
+[[hints]]
+text = "<p>Which columns are filled at a given height?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Those whose value is at least that height.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Loop from the tallest value down to 1.</p>"
+
+[[approaches]]
+name = "Build columns and transpose"
+description = "<p>Make each column as a string, then turn columns into rows.</p>"
+time_complexity = "O(n * h)"
+space_complexity = "O(n * h)"
+code = '''
+def bar_rows(values: list[int]) -> list[str]:
+    tallest = max(values, default=0)
+    if not tallest:
+        return []
+    columns = [" " * (tallest - value) + "#" * value for value in values]
+    return [" ".join(cells) for cells in zip(*columns)]
+'''
+pythonic = "<p><code>zip(*columns)</code> reads one level across all bars.</p>"
+
+[[approaches]]
+name = "Row by level"
+description = "<p>Each row tests every value against the current height.</p>"
+time_complexity = "O(n * h)"
+space_complexity = "O(n * h)"
+is_optimal = true
+pythonic = "<p>A conditional expression inside <code>join</code> draws the row.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Which bars reach this level?"
+
+[[trace_notes]]
+line = 6
+note = "Top to bottom."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(level, row)</code> the first time this line is about to run?"
+answer = "(4, '  #  ')"
+
+[[test_cases]]
+input = "[2, 4, 1]"
+expected_output = "['  #  ', '  #  ', '# #  ', '# # #']"
+
+[[test_cases]]
+input = "[1, 1]"
+expected_output = "['# #']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 3, 0]"
+expected_output = "['  #  ', '  #  ', '  #  ']"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "['#', '#', '#', '#', '#']"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "['# # #', '# # #', '# # #']"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "['      #', '    # #', '  # # #', '# # # #']"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 7, 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 0, 7, 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 0, 7, 1, 8]"
+expected_output = "['                      #                         #          ', '                  #   #                     #   #          ', '              #   #   #                 #   #   #          ', '          #   #   #   #             #   #   #   #          ', '      #   #   #   #   #         #   #   #   #   #         #', '  #   #   #   #   #   #     #   #   #   #   #   #     #   #', '  #   #   #   #   #   # #   #   #   #   #   #   # #   #   #', '  #   #   #   #   # # # #   #   #   #   #   # # # #   #   #', '  #   #   #   # # # # # #   #   #   #   # # # # # #   #   #', '  #   #   # # # # # # # #   #   #   # # # # # # # #   #   #', '  #   # # # # # # # # # #   #   # # # # # # # # # #   #   #', '  # # # # # # # # # # # #   # # # # # # # # # # # #   # # #']"
+is_hidden = true

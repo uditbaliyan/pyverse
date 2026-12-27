@@ -1,0 +1,132 @@
+uid = "problem:nest-the-most-envelopes"
+slug = "nest-the-most-envelopes"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Nest the Most Envelopes"
+difficulty = "hard"
+function_name = "max_nested"
+function_signature = "(envelopes: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Sorting", "Dynamic Programming"]
+techniques = ["Sorting", "Precomputed Keys"]
+constraints = ["0 <= len(envelopes) <= 10^5", "envelopes[i] = [width, height] with 1 <= width, height <= 10^9"]
+description = "<p>One envelope fits inside another only if it is strictly smaller in both width and height. Envelopes may not be turned. Return the longest chain of envelopes nested inside one another.</p>"
+starter_code = '''
+def max_nested(envelopes: list[list[int]]) -> int:
+    # Sort by one side so only the other matters.
+    pass
+'''
+solution_code = '''
+from bisect import bisect_left
+
+def max_nested(envelopes: list[list[int]]) -> int:
+    tails = []
+    for _, height in sorted(envelopes, key=lambda e: (e[0], -e[1])):
+        i = bisect_left(tails, height)
+        if i == len(tails):
+            tails.append(height)
+        else:
+            tails[i] = height
+    return len(tails)
+'''
+
+[[examples]]
+input = "envelopes = [[5, 4], [6, 4], [6, 7], [2, 3]]"
+output = "3"
+note = "[2,3] inside [5,4] inside [6,7]."
+
+[[examples]]
+input = "envelopes = [[1, 1], [1, 1], [1, 1]]"
+output = "1"
+note = "Equal envelopes cannot nest."
+
+[[hints]]
+text = "<p>If envelopes are sorted by width, what must the heights do along a chain?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Increase strictly. Ties in width must not chain.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sort widths ascending and heights descending within a width, then find the longest increasing run of heights with binary search.</p>"
+
+[[approaches]]
+name = "Quadratic chain building"
+description = "<p>For each envelope in sorted order, extend the best chain that fits inside it.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def max_nested(envelopes: list[list[int]]) -> int:
+    ordered = sorted(envelopes)
+    chain = []
+    for width, height in ordered:
+        inside = [n for (w, h), n in zip(ordered, chain) if w < width and h < height]
+        chain.append(1 + max(inside, default=0))
+    return max(chain, default=0)
+'''
+pythonic = "<p><code>zip</code> stops at the chains computed so far.</p>"
+
+[[approaches]]
+name = "Sort then longest increasing subsequence"
+description = "<p>Entry <code>i</code> of the list of tails is the smallest height that can end a chain of length <code>i + 1</code>.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>The key <code>(e[0], -e[1])</code> stops equal widths from extending each other.</p>"
+
+[[trace_notes]]
+line = 8
+note = "A longer chain exists now."
+
+[[trace_notes]]
+line = 10
+note = "A lower ending for chains of this length."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(height, tails)</code> the first time this line is about to run?"
+answer = "(3, [])"
+
+[[test_cases]]
+input = "[[5, 4], [6, 4], [6, 7], [2, 3]]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[[1, 1], [1, 1], [1, 1]]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 9]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [2, 3], [3, 4]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[3, 1], [2, 2], [1, 3]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 5], [2, 6], [2, 7]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [5, 5], [3, 3], [4, 2]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [38, 60], [75, 16], [11, 75], [48, 31], [85, 90], [21, 46], [58, 2], [95, 61], [31, 17], [68, 76], [4, 32], [41, 91], [78, 47], [14, 3], [51, 62], [88, 18], [24, 77], [61, 33], [98, 92], [34, 48], [71, 4], [7, 63], [44, 19], [81, 78], [17, 34], [54, 93], [91, 49], [27, 5], [64, 64], [101, 20], [37, 79], [74, 35], [10, 94], [47, 50], [84, 6], [20, 65], [57, 21], [94, 80], [30, 36], [67, 95], [3, 51], [40, 7], [77, 66], [13, 22], [50, 81], [87, 37], [23, 96], [60, 52], [97, 8], [33, 67], [70, 23], [6, 82], [43, 38], [80, 97], [16, 53], [53, 9], [90, 68], [26, 24], [63, 83], [100, 39], [36, 98], [73, 54], [9, 10], [46, 69], [83, 25], [19, 84], [56, 40], [93, 99], [29, 55], [66, 11], [2, 70], [39, 26], [76, 85], [12, 41], [49, 100], [86, 56], [22, 12], [59, 71], [96, 27], [32, 86], [69, 42], [5, 101], [42, 57], [79, 13], [15, 72], [52, 28], [89, 87], [25, 43], [62, 102], [99, 58], [35, 14], [72, 73], [8, 29], [45, 88], [82, 44], [18, 103], [55, 59], [92, 15], [28, 74], [65, 30], [1, 89], [38, 45], [75, 1], [11, 60], [48, 16], [85, 75], [21, 31], [58, 90], [95, 46], [31, 2], [68, 61], [4, 17], [41, 76], [78, 32], [14, 91], [51, 47], [88, 3], [24, 62], [61, 18], [98, 77], [34, 33], [71, 92], [7, 48], [44, 4], [81, 63], [17, 19], [54, 78], [91, 34], [27, 93], [64, 49], [101, 5], [37, 64], [74, 20], [10, 79], [47, 35], [84, 94], [20, 50], [57, 6], [94, 65], [30, 21], [67, 80], [3, 36], [40, 95], [77, 51], [13, 7], [50, 66], [87, 22], [23, 81], [60, 37], [97, 96], [33, 52], [70, 8], [6, 67], [43, 23], [80, 82], [16, 38], [53, 97], [90, 53], [26, 9], [63, 68], [100, 24], [36, 83], [73, 39], [9, 98], [46, 54], [83, 10], [19, 69], [56, 25], [93, 84], [29, 40], [66, 99], [2, 55], [39, 11], [76, 70], [12, 26], [49, 85], [86, 41], [22, 100], [59, 56], [96, 12], [32, 71], [69, 27], [5, 86], [42, 42], [79, 101], [15, 57], [52, 13], [89, 72], [25, 28], [62, 87], [99, 43], [35, 102], [72, 58], [8, 14], [45, 73], [82, 29], [18, 88], [55, 44], [92, 103]]"
+expected_output = "13"
+is_hidden = true

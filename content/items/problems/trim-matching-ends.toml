@@ -1,0 +1,127 @@
+uid = "problem:trim-matching-ends"
+slug = "trim-matching-ends"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Trim Matching Ends"
+difficulty = "medium"
+function_name = "trimmed_length"
+function_signature = "(text: str) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "String Indexing"]
+constraints = ["0 <= len(text) <= 10^5", "text holds lowercase letters"]
+description = "<p>While the string has at least two characters and its first and last are the same letter, remove the whole run of that letter from the start and the whole run from the end; the two runs may not share characters but may together use up the string. Return the final length.</p>"
+starter_code = '''
+def trimmed_length(text: str) -> int:
+    # Move both indexes past the letter.
+    pass
+'''
+solution_code = '''
+def trimmed_length(text: str) -> int:
+    left, right = 0, len(text) - 1
+    while left < right and text[left] == text[right]:
+        letter = text[left]
+        while left <= right and text[left] == letter:
+            left += 1
+        while right >= left and text[right] == letter:
+            right -= 1
+    return right - left + 1
+'''
+
+[[examples]]
+input = "text = 'cabaabac'"
+output = "0"
+note = "c, then a, then b, then a are peeled away until nothing is left."
+
+[[examples]]
+input = "text = 'aabccbaa'"
+output = "0"
+note = "Both a runs, both b runs, then the two c’s go."
+
+[[hints]]
+text = "<p>Which letters can be removed at each step?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only the one shared by both ends.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip its whole run from each side, then check the new ends.</p>"
+
+[[approaches]]
+name = "Strip strings repeatedly"
+description = "<p>Use string stripping to remove the shared letter, copying the remainder each round.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def trimmed_length(text: str) -> int:
+    while len(text) > 1 and text[0] == text[-1]:
+        text = text.strip(text[0])
+    return len(text)
+'''
+pythonic = "<p><code>strip</code> removes the letter from both ends at once.</p>"
+
+[[approaches]]
+name = "Two indexes"
+description = "<p>Every character is passed at most once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>right - left + 1</code> is 0 when the indexes cross.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Both ends share this letter."
+
+[[trace_notes]]
+line = 9
+note = "What is left between them."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(left, right)</code> the first time this line is about to run?"
+answer = "(0, 7)"
+
+[[test_cases]]
+input = "'cabaabac'"
+expected_output = "0"
+
+[[test_cases]]
+input = "'aabccbaa'"
+expected_output = "0"
+
+[[test_cases]]
+input = "''"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'a'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abbbbbba'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abababccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbababa'"
+expected_output = "0"
+is_hidden = true

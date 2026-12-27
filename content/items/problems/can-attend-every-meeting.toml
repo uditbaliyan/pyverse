@@ -1,0 +1,124 @@
+uid = "problem:can-attend-every-meeting"
+slug = "can-attend-every-meeting"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Can You Attend Every Meeting?"
+function_name = "can_attend_all"
+function_signature = "(meetings: list[list[int]]) -> bool"
+trace_case = 1
+patterns = ["Sorting"]
+techniques = ["Sorting", "Early Return"]
+constraints = ["0 <= len(meetings) <= 10^4", "meetings[i] = [start, end] with 0 <= start < end <= 10^9"]
+description = "<p>Each meeting is a pair <code>[start, end]</code>. Return <code>True</code> if one person can attend all of them. A meeting may begin at the exact moment another ends.</p>"
+starter_code = '''
+def can_attend_all(meetings: list[list[int]]) -> bool:
+    # Put the meetings in time order.
+    pass
+'''
+solution_code = '''
+def can_attend_all(meetings: list[list[int]]) -> bool:
+    free_from = 0
+    for start, end in sorted(meetings):
+        if start < free_from:
+            return False
+        free_from = end
+    return True
+'''
+
+[[examples]]
+input = "meetings = [[9, 10], [1, 3], [3, 5]]"
+output = "True"
+note = "In time order they are 1-3, 3-5 and 9-10, with no overlap."
+
+[[examples]]
+input = "meetings = [[1, 4], [3, 6]]"
+output = "False"
+note = "3 is before the first meeting ends at 4."
+
+[[hints]]
+text = "<p>Which pairs of meetings could possibly clash once they are in order?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort by start time; then only neighbours need comparing.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Remember when you become free and fail if the next start is earlier.</p>"
+
+[[approaches]]
+name = "Compare every pair"
+description = "<p>Two meetings clash when each starts before the other ends. Test all pairs.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def can_attend_all(meetings: list[list[int]]) -> bool:
+    return not any(a < d and c < b for (a, b), (c, d) in combinations(meetings, 2))
+'''
+pythonic = "<p><code>combinations</code> yields each pair once, and the loop header unpacks both meetings.</p>"
+
+[[approaches]]
+name = "Sort, then check neighbours"
+description = "<p>After sorting by start, any clash shows up between a meeting and the latest end before it.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>sorted</code> orders the pairs by start and then end without a key function.</p>"
+
+[[trace_notes]]
+line = 4
+note = "This meeting begins before the previous one has finished."
+
+[[trace_notes]]
+line = 6
+note = "From here on you are busy until this end time."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(start, free_from)</code> the first time this line is about to run?"
+answer = "(1, 0)"
+
+[[test_cases]]
+input = "[[9, 10], [1, 3], [3, 5]]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 4], [3, 6]]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 5], [2, 5]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 10], [2, 3]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5, 6], [4, 5], [6, 7]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1000000000], [999999999, 1000000000]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 3], [3, 6], [6, 9], [9, 12], [12, 15], [15, 18], [18, 21], [21, 24], [24, 27], [27, 30], [30, 33], [33, 36], [36, 39], [39, 42], [42, 45], [45, 48], [48, 51], [51, 54], [54, 57], [57, 60], [60, 63], [63, 66], [66, 69], [69, 72], [72, 75], [75, 78], [78, 81], [81, 84], [84, 87], [87, 90], [90, 93], [93, 96], [96, 99], [99, 102], [102, 105], [105, 108], [108, 111], [111, 114], [114, 117], [117, 120], [120, 123], [123, 126], [126, 129], [129, 132], [132, 135], [135, 138], [138, 141], [141, 144], [144, 147], [147, 150], [150, 153], [153, 156], [156, 159], [159, 162], [162, 165], [165, 168], [168, 171], [171, 174], [174, 177], [177, 180], [180, 183], [183, 186], [186, 189], [189, 192], [192, 195], [195, 198], [198, 201], [201, 204], [204, 207], [207, 210], [210, 213], [213, 216], [216, 219], [219, 222], [222, 225], [225, 228], [228, 231], [231, 234], [234, 237], [237, 240], [240, 243], [243, 246], [246, 249], [249, 252], [252, 255], [255, 258], [258, 261], [261, 264], [264, 267], [267, 270], [270, 273], [273, 276], [276, 279], [279, 282], [282, 285], [285, 288], [288, 291], [291, 294], [294, 297], [297, 300], [300, 303], [303, 306], [306, 309], [309, 312], [312, 315], [315, 318], [318, 321], [321, 324], [324, 327], [327, 330], [330, 333], [333, 336], [336, 339], [339, 342], [342, 345], [345, 348], [348, 351], [351, 354], [354, 357], [357, 360], [360, 363], [363, 366], [366, 369], [369, 372], [372, 375], [375, 378], [378, 381], [381, 384], [384, 387], [387, 390], [390, 393], [393, 396], [396, 399], [399, 402], [402, 405], [405, 408], [408, 411], [411, 414], [414, 417], [417, 420], [420, 423], [423, 426], [426, 429], [429, 432], [432, 435], [435, 438], [438, 441], [441, 444], [444, 447], [447, 450]]"
+expected_output = "True"
+is_hidden = true

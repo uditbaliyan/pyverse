@@ -1,0 +1,128 @@
+uid = "problem:totals-of-the-four-quarters"
+slug = "totals-of-the-four-quarters"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Totals of the Four Quarters"
+function_name = "quarter_totals"
+function_signature = "(grid: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Slicing", "Builtins", "Integer Division"]
+constraints = ["0 <= number of rows, number of columns <= 100, both even", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>Split the grid into four equal quarters and return their sums in the order top-left, top-right, bottom-left, bottom-right. An empty grid gives four zeros.</p>"
+starter_code = '''
+def quarter_totals(grid: list[list[int]]) -> list[int]:
+    # Slice rows, then columns.
+    pass
+'''
+solution_code = '''
+def quarter_totals(grid: list[list[int]]) -> list[int]:
+    half_rows = len(grid) // 2
+    half_cols = len(grid[0]) // 2 if grid else 0
+    totals = []
+    for band in (grid[:half_rows], grid[half_rows:]):
+        totals.append(sum(sum(row[:half_cols]) for row in band))
+        totals.append(sum(sum(row[half_cols:]) for row in band))
+    return totals
+'''
+
+[[examples]]
+input = "grid = [[1, 2], [3, 4]]"
+output = "[1, 2, 3, 4]"
+note = "Each quarter is a single cell."
+
+[[examples]]
+input = "grid = [[1, 1, 2, 2], [1, 1, 2, 2], [3, 3, 4, 4], [3, 3, 4, 4]]"
+output = "[4, 8, 12, 16]"
+note = "Four 2 by 2 blocks."
+
+[[hints]]
+text = "<p>Where are the two cut lines?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Halfway down and halfway across.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Slice the rows into two bands, and each row into two halves.</p>"
+
+[[approaches]]
+name = "One pass with a quarter index"
+description = "<p>Work out each cell’s quarter from its position.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(1)"
+code = '''
+def quarter_totals(grid: list[list[int]]) -> list[int]:
+    totals = [0, 0, 0, 0]
+    for r, row in enumerate(grid):
+        for c, value in enumerate(row):
+            index = 2 * (r >= len(grid) // 2) + (c >= len(row) // 2)
+            totals[index] += value
+    return totals
+'''
+pythonic = "<p>Booleans add as 0 or 1 to form the index.</p>"
+
+[[approaches]]
+name = "Sum slices"
+description = "<p>Each quarter is a slice of rows and of columns.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r + c)"
+is_optimal = true
+pythonic = "<p><code>grid[:half_rows]</code> and <code>grid[half_rows:]</code> split the rows without overlap.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Left half of this band."
+
+[[trace_notes]]
+line = 8
+note = "Two bands, two halves each."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>totals</code> the first time this line is about to run?"
+answer = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[[1, 1, 2, 2], [1, 1, 2, 2], [3, 3, 4, 4], [3, 3, 4, 4]]"
+expected_output = "[4, 8, 12, 16]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[0, 0, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "[0, 0, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, -2], [-3, -4]]"
+expected_output = "[-1, -2, -3, -4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4], [5, 6, 7, 8]]"
+expected_output = "[3, 7, 11, 15]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5, 5], [5, 5], [5, 5], [5, 5]]"
+expected_output = "[10, 10, 10, 10]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 0], [0, 9]]"
+expected_output = "[9, 0, 0, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4], [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7], [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7], [1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4], [4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1], [7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2], [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8], [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6], [2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3], [5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0], [8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3], [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8], [0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5], [3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2], [6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1], [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4], [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7], [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, -8, -7]]"
+expected_output = "[5, 11, 0, -11]"
+is_hidden = true

@@ -1,0 +1,125 @@
+uid = "problem:divisor-slices-of-a-number"
+slug = "divisor-slices-of-a-number"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Divisor Slices of a Number"
+function_name = "divisor_slices"
+function_signature = "(n: int, k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Math"]
+techniques = ["Type Conversion", "Modulo"]
+constraints = ["1 <= n <= 10^18", "1 <= k <= number of digits of n"]
+description = "<p>Look at every block of <code>k</code> consecutive digits of <code>n</code> as a number. Return how many of those blocks are non-zero and divide <code>n</code> exactly. Repeated blocks count each time.</p>"
+starter_code = '''
+def divisor_slices(n: int, k: int) -> int:
+    # Slide over the digits.
+    pass
+'''
+solution_code = '''
+def divisor_slices(n: int, k: int) -> int:
+    digits = str(n)
+    found = 0
+    for start in range(len(digits) - k + 1):
+        part = int(digits[start : start + k])
+        if part and n % part == 0:
+            found += 1
+    return found
+'''
+
+[[examples]]
+input = "n = 240, k = 2"
+output = "2"
+note = "24 and 40 both divide 240."
+
+[[examples]]
+input = "n = 430043, k = 2"
+output = "2"
+note = "Only two of the five blocks divide 430043."
+
+[[hints]]
+text = "<p>How do you get at individual digits easily?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Turn the number into a string and take slices of length k.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip a slice whose value is zero before using <code>%</code>.</p>"
+
+[[approaches]]
+name = "Collect then count"
+description = "<p>Build the list of all block values first, then count the divisors.</p>"
+time_complexity = "O(d * k)"
+space_complexity = "O(d * k)"
+code = '''
+def divisor_slices(n: int, k: int) -> int:
+    text = str(n)
+    parts = [int(text[i : i + k]) for i in range(len(text) - k + 1)]
+    return sum(1 for part in parts if part and n % part == 0)
+'''
+pythonic = "<p><code>part and</code> guards against dividing by zero.</p>"
+
+[[approaches]]
+name = "One block at a time"
+description = "<p>Each block is converted and tested without keeping a list. There are <code>d</code> digits.</p>"
+time_complexity = "O(d * k)"
+space_complexity = "O(d)"
+is_optimal = true
+pythonic = "<p><code>int</code> drops leading zeros from a slice automatically.</p>"
+
+[[trace_notes]]
+line = 5
+note = "The current block as a number."
+
+[[trace_notes]]
+line = 7
+note = "This block divides n."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>part</code> the first time this line is about to run?"
+answer = "24"
+
+[[test_cases]]
+input = "240, 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "430043, 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "7, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1111, 2"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "120, 3"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "10, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "123456789012345678, 1"
+expected_output = "9"
+is_hidden = true

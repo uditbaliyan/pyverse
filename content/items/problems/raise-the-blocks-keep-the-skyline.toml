@@ -1,0 +1,127 @@
+uid = "problem:raise-the-blocks-keep-the-skyline"
+slug = "raise-the-blocks-keep-the-skyline"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Raise the Buildings, Keep the Skyline"
+function_name = "skyline_increase"
+function_signature = "(heights: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Greedy"]
+techniques = ["Builtins", "Precomputed Keys"]
+constraints = ["1 <= number of rows, number of columns <= 100", "0 <= heights[r][c] <= 1000"]
+description = "<p>Each cell holds a building height. The skyline from the side is the tallest height in each row, and from the front the tallest in each column. Return the largest total height that can be added to buildings without changing either skyline.</p>"
+starter_code = '''
+def skyline_increase(heights: list[list[int]]) -> int:
+    # Each building has a ceiling.
+    pass
+'''
+solution_code = '''
+def skyline_increase(heights: list[list[int]]) -> int:
+    rows = [max(row) for row in heights]
+    cols = [max(column) for column in zip(*heights)]
+    added = 0
+    for r, row in enumerate(heights):
+        for c, value in enumerate(row):
+            added += min(rows[r], cols[c]) - value
+    return added
+'''
+
+[[examples]]
+input = "heights = [[1, 4], [3, 2]]"
+output = "3"
+note = "The 1 can rise to 3 and the 2 can rise to 3."
+
+[[examples]]
+input = "heights = [[5]]"
+output = "0"
+note = "A single building cannot grow."
+
+[[hints]]
+text = "<p>What limits how tall one building may become?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Its row maximum and its column maximum.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>It can rise to the smaller of the two.</p>"
+
+[[approaches]]
+name = "Recompute limits per cell"
+description = "<p>Find the row and column maximum again for every building.</p>"
+time_complexity = "O(r * c * (r + c))"
+space_complexity = "O(r)"
+code = '''
+def skyline_increase(heights: list[list[int]]) -> int:
+    return sum(
+        min(max(row), max(other[c] for other in heights)) - value
+        for row in heights
+        for c, value in enumerate(row)
+    )
+'''
+pythonic = "<p>One generator expression describes the whole total.</p>"
+
+[[approaches]]
+name = "Precompute both skylines"
+description = "<p>Each limit is found once and then looked up.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r + c)"
+is_optimal = true
+pythonic = "<p><code>zip(*heights)</code> gives the columns, and <code>min</code> picks the binding limit.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The front view."
+
+[[trace_notes]]
+line = 7
+note = "Room left under this building’s ceiling."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(r, c, added)</code> the first time this line is about to run?"
+answer = "(0, 0, 0)"
+
+[[test_cases]]
+input = "[[1, 4], [3, 2]]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[7, 7], [7, 7]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [5], [2]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 0, 0], [0, 9, 0], [0, 0, 9]]"
+expected_output = "54"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 8, 1], [6, 0, 4]]"
+expected_output = "13"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 7, 14, 21, 28, 35, 42, 49, 6, 13, 20, 27, 34, 41, 48, 5, 12, 19, 26, 33], [13, 20, 27, 34, 41, 48, 5, 12, 19, 26, 33, 40, 47, 4, 11, 18, 25, 32, 39, 46], [26, 33, 40, 47, 4, 11, 18, 25, 32, 39, 46, 3, 10, 17, 24, 31, 38, 45, 2, 9], [39, 46, 3, 10, 17, 24, 31, 38, 45, 2, 9, 16, 23, 30, 37, 44, 1, 8, 15, 22], [2, 9, 16, 23, 30, 37, 44, 1, 8, 15, 22, 29, 36, 43, 0, 7, 14, 21, 28, 35], [15, 22, 29, 36, 43, 0, 7, 14, 21, 28, 35, 42, 49, 6, 13, 20, 27, 34, 41, 48], [28, 35, 42, 49, 6, 13, 20, 27, 34, 41, 48, 5, 12, 19, 26, 33, 40, 47, 4, 11], [41, 48, 5, 12, 19, 26, 33, 40, 47, 4, 11, 18, 25, 32, 39, 46, 3, 10, 17, 24], [4, 11, 18, 25, 32, 39, 46, 3, 10, 17, 24, 31, 38, 45, 2, 9, 16, 23, 30, 37], [17, 24, 31, 38, 45, 2, 9, 16, 23, 30, 37, 44, 1, 8, 15, 22, 29, 36, 43, 0], [30, 37, 44, 1, 8, 15, 22, 29, 36, 43, 0, 7, 14, 21, 28, 35, 42, 49, 6, 13], [43, 0, 7, 14, 21, 28, 35, 42, 49, 6, 13, 20, 27, 34, 41, 48, 5, 12, 19, 26], [6, 13, 20, 27, 34, 41, 48, 5, 12, 19, 26, 33, 40, 47, 4, 11, 18, 25, 32, 39], [19, 26, 33, 40, 47, 4, 11, 18, 25, 32, 39, 46, 3, 10, 17, 24, 31, 38, 45, 2], [32, 39, 46, 3, 10, 17, 24, 31, 38, 45, 2, 9, 16, 23, 30, 37, 44, 1, 8, 15], [45, 2, 9, 16, 23, 30, 37, 44, 1, 8, 15, 22, 29, 36, 43, 0, 7, 14, 21, 28], [8, 15, 22, 29, 36, 43, 0, 7, 14, 21, 28, 35, 42, 49, 6, 13, 20, 27, 34, 41], [21, 28, 35, 42, 49, 6, 13, 20, 27, 34, 41, 48, 5, 12, 19, 26, 33, 40, 47, 4], [34, 41, 48, 5, 12, 19, 26, 33, 40, 47, 4, 11, 18, 25, 32, 39, 46, 3, 10, 17], [47, 4, 11, 18, 25, 32, 39, 46, 3, 10, 17, 24, 31, 38, 45, 2, 9, 16, 23, 30]]"
+expected_output = "9011"
+is_hidden = true

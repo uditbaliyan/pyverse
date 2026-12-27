@@ -1,0 +1,121 @@
+uid = "problem:most-even-group-of-scores"
+slug = "most-even-group-of-scores"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "The Closest Group of Scores"
+function_name = "smallest_spread"
+function_signature = "(scores: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Sorting"]
+techniques = ["Sorting", "Slicing", "Builtins"]
+constraints = ["1 <= k <= len(scores) <= 10^5", "-10^9 <= scores[i] <= 10^9"]
+description = "<p>Choose <code>k</code> of the scores so that the highest and lowest chosen differ as little as possible. Return that difference.</p>"
+starter_code = '''
+def smallest_spread(scores: list[int], k: int) -> int:
+    # Sort first; the best group is contiguous.
+    pass
+'''
+solution_code = '''
+def smallest_spread(scores: list[int], k: int) -> int:
+    ordered = sorted(scores)
+    spreads = [high - low for low, high in zip(ordered, ordered[k - 1 :])]
+    return min(spreads)
+'''
+
+[[examples]]
+input = "scores = [90, 30, 62, 35, 60], k = 2"
+output = "2"
+note = "60 and 62 differ by 2."
+
+[[examples]]
+input = "scores = [9, 4, 1, 7], k = 3"
+output = "5"
+note = "1, 4, 7 or 4, 7, 9: the smaller spread is 5."
+
+[[hints]]
+text = "<p>If the chosen scores are sorted, could a skipped value in between help?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The best group is k neighbours in sorted order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare each value with the one k - 1 places later.</p>"
+
+[[approaches]]
+name = "Slice every window"
+description = "<p>Take each group of k neighbours and find its spread.</p>"
+time_complexity = "O(n log n + n * k)"
+space_complexity = "O(n)"
+code = '''
+def smallest_spread(scores: list[int], k: int) -> int:
+    ordered = sorted(scores)
+    windows = (ordered[i : i + k] for i in range(len(ordered) - k + 1))
+    return min(window[-1] - window[0] for window in windows)
+'''
+pythonic = "<p>In a sorted window the ends are the minimum and maximum.</p>"
+
+[[approaches]]
+name = "Sort and pair ends"
+description = "<p>Each window is described by its two end values alone.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>zip</code> with a shifted slice pairs the first and last item of every window.</p>"
+
+[[trace_notes]]
+line = 3
+note = "One subtraction per window."
+
+[[trace_notes]]
+line = 4
+note = "The tightest group."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>spreads</code> the first time this line is about to run?"
+answer = "[5, 25, 2, 28]"
+
+[[test_cases]]
+input = "[90, 30, 62, 35, 60], 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "[9, 4, 1, 7], 3"
+expected_output = "5"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 100], 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 100], 2"
+expected_output = "99"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4, 4], 3"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-10, -3, -8, 5], 2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2], 3"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 37, 74, 10, 47, 84, 20, 57, 94, 30, 67, 3, 40, 77, 13, 50, 87, 23], 7"
+expected_output = "30"
+is_hidden = true

@@ -1,0 +1,154 @@
+uid = "problem:split-into-equal-sum-groups"
+slug = "split-into-equal-sum-groups"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Split Into Equal-Sum Groups"
+difficulty = "medium"
+function_name = "can_split_equally"
+function_signature = "(nums: list[int], k: int) -> bool"
+trace_case = 1
+patterns = ["Backtracking", "Dynamic Programming", "Bit Manipulation"]
+techniques = ["Recursion", "Bit Mask", "Early Return"]
+constraints = ["1 <= len(nums) <= 16", "1 <= nums[i] <= 10^4", "1 <= k <= len(nums)"]
+description = "<p>Return <code>True</code> if <code>nums</code> can be divided into exactly <code>k</code> non-empty groups that all have the same sum, using every number once.</p>"
+starter_code = '''
+def can_split_equally(nums: list[int], k: int) -> bool:
+    # Place numbers into k buckets.
+    pass
+'''
+solution_code = '''
+from functools import cache
+
+def can_split_equally(nums: list[int], k: int) -> bool:
+    target, rest = divmod(sum(nums), k)
+    if rest or max(nums) > target:
+        return False
+    full = (1 << len(nums)) - 1
+
+    @cache
+    def finish(used: int, load: int) -> bool:
+        if used == full:
+            return True
+        for i, value in enumerate(nums):
+            if not used >> i & 1 and load + value <= target:
+                if finish(used | 1 << i, (load + value) % target):
+                    return True
+        return False
+
+    return finish(0, 0)
+'''
+
+[[examples]]
+input = "nums = [4, 3, 2, 3, 5, 2, 1], k = 4"
+output = "True"
+note = "The groups 5, 4+1, 3+2 and 3+2 each sum to 5."
+
+[[examples]]
+input = "nums = [1, 2, 3, 4], k = 3"
+output = "False"
+note = "The total 10 cannot split into 3 equal parts."
+
+[[hints]]
+text = "<p>What must each group sum to?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Fill one group at a time and remember which sets of items have already failed.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Store the used items as bits; the open group load is the used total modulo the target.</p>"
+
+[[approaches]]
+name = "Fill k buckets"
+description = "<p>Place numbers, largest first, into buckets that still have room, undoing a choice that leads nowhere. Skipping equal loads avoids repeats, but the same set of items can still be explored many times.</p>"
+time_complexity = "O(k^n)"
+space_complexity = "O(n + k)"
+code = '''
+def can_split_equally(nums: list[int], k: int) -> bool:
+    target, rest = divmod(sum(nums), k)
+    ordered = sorted(nums, reverse=True)
+    if rest or ordered[0] > target:
+        return False
+    buckets = [0] * k
+
+    def place(i: int) -> bool:
+        if i == len(ordered):
+            return True
+        tried = set()
+        for b, load in enumerate(buckets):
+            if load + ordered[i] <= target and load not in tried:
+                tried.add(load)
+                buckets[b] += ordered[i]
+                if place(i + 1):
+                    return True
+                buckets[b] -= ordered[i]
+        return False
+
+    return place(0)
+'''
+pythonic = "<p><code>divmod</code> gives the target and the remainder together.</p>"
+
+[[approaches]]
+name = "Backtracking with memory"
+description = "<p>Fill one group at a time. Which items are used also fixes the load of the open group, so each set of used items is explored only once.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(2^n)"
+is_optimal = true
+pythonic = "<p><code>cache</code> remembers finished states, and <code>used >> i & 1</code> tests whether an item is taken.</p>"
+
+[[trace_notes]]
+line = 5
+note = "A remainder or an oversized item rules it out."
+
+[[trace_notes]]
+line = 15
+note = "Take this item; a load that reaches the target starts a new group at 0."
+
+[[trace_predictions]]
+line = 15
+question = "What is <code>(used, load, i)</code> the first time this line is about to run?"
+answer = "(0, 0, 0)"
+
+[[test_cases]]
+input = "[4, 3, 2, 3, 5, 2, 1], 4"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 3"
+expected_output = "False"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2], 2"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3], 2"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1, 1, 1], 3"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 1, 1], 3"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 5, 5, 4, 3, 3, 3], 3"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000], 8"
+expected_output = "True"
+is_hidden = true

@@ -1,0 +1,140 @@
+uid = "problem:compress-a-picture-into-quarters"
+slug = "compress-a-picture-into-quarters"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Compress a Picture Into Quarters"
+difficulty = "medium"
+function_name = "quad_code"
+function_signature = "(picture: list[list[int]]) -> str"
+trace_case = 1
+patterns = ["Recursion", "Divide And Conquer", "Matrix"]
+techniques = ["Recursion", "Nested Functions", "String Join"]
+constraints = ["1 <= n <= 64, n a power of two, where picture has n rows and n columns", "picture[r][c] is 0 or 1"]
+description = "<p>Encode a square picture as a string. A square of one colour is that digit. Otherwise it is <code>(</code>, the codes of its top-left, top-right, bottom-left and bottom-right quarters, then <code>)</code>.</p>"
+starter_code = '''
+def quad_code(picture: list[list[int]]) -> str:
+    # Encode the quarters, then see whether they can merge.
+    pass
+'''
+solution_code = '''
+def quad_code(picture: list[list[int]]) -> str:
+    def encode(top: int, left: int, size: int) -> str:
+        if size == 1:
+            return str(picture[top][left])
+        half = size // 2
+        parts = [
+            encode(top + dr, left + dc, half)
+            for dr in (0, half)
+            for dc in (0, half)
+        ]
+        if parts[0] in ("0", "1") and len(set(parts)) == 1:
+            return parts[0]
+        return "(" + "".join(parts) + ")"
+
+    return encode(0, 0, len(picture))
+'''
+
+[[examples]]
+input = "picture = [[1, 1], [1, 0]]"
+output = "'(1110)'"
+note = "The quarters differ, so all four are listed."
+
+[[examples]]
+input = "picture = [[0, 0], [0, 0]]"
+output = "'0'"
+note = "A single colour is one character."
+
+[[hints]]
+text = "<p>How would you encode each quarter?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The same way, recursively.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If all four codes are the same single digit, replace them by that digit.</p>"
+
+[[approaches]]
+name = "Test uniformity first"
+description = "<p>Before splitting, scan the whole square to see whether it is one colour.</p>"
+time_complexity = "O(n^2 log n)"
+space_complexity = "O(n^2)"
+code = '''
+def quad_code(picture: list[list[int]]) -> str:
+    colours = {value for row in picture for value in row}
+    if len(colours) == 1:
+        return str(colours.pop())
+    half = len(picture) // 2
+    quarters = [
+        [row[left : left + half] for row in picture[top : top + half]]
+        for top in (0, half)
+        for left in (0, half)
+    ]
+    return "(" + "".join(map(quad_code, quarters)) + ")"
+'''
+pythonic = "<p>Slicing builds each quarter as a smaller picture.</p>"
+
+[[approaches]]
+name = "Merge from the bottom up"
+description = "<p>Each cell is read once, and equal quarters collapse on the way back.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p>Looping <code>dr</code> before <code>dc</code> gives the required quarter order.</p>"
+
+[[trace_notes]]
+line = 4
+note = "A single cell is its own code."
+
+[[trace_notes]]
+line = 13
+note = "These quarters differ, so their codes are wrapped in brackets."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>parts</code> the first time this line is about to run?"
+answer = "['1', '1', '1', '0']"
+
+[[test_cases]]
+input = "[[1, 1], [1, 0]]"
+expected_output = "'(1110)'"
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "'0'"
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "'1'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]"
+expected_output = "'(1001)'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0], [0, 1]]"
+expected_output = "'(1001)'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 0]]"
+expected_output = "'(111(1110))'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]"
+expected_output = "'1'"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]]"
+expected_output = "'(((00(0011)(0011))((0101)1(0110)(1100))(1100)((1010)0(0101)1))((10(1100)(0011))(0(0101)(0011)(0110))(0110)(1(1010)0(0101)))(((0011)(0011)11)((0110)(1100)(1010)0)(00(0011)(0011))((0101)1(0110)(1100)))(((1100)(0011)01)((0011)(0110)1(1010))(10(1100)(0011))(0(0101)(0011)(0110))))'"
+is_hidden = true

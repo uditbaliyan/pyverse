@@ -1,0 +1,134 @@
+uid = "problem:apply-permission-flags"
+slug = "apply-permission-flags"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Apply Permission Flags"
+function_name = "apply_flags"
+function_signature = "(start: int, operations: list[list]) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Simulation"]
+techniques = ["Bit Mask", "Bitwise OR", "Bitwise XOR"]
+constraints = ["0 <= start < 2^30", "0 <= len(operations) <= 10^4", "Each operation is [name, bit] with name \"grant\", \"revoke\" or \"toggle\" and 0 <= bit < 30"]
+description = "<p>Permissions are stored as bits of an integer. Starting from <code>start</code>, apply each operation in order: <code>\"grant\"</code> turns a bit on, <code>\"revoke\"</code> turns it off and <code>\"toggle\"</code> flips it. Return the final integer.</p>"
+starter_code = '''
+def apply_flags(start: int, operations: list[list]) -> int:
+    # Make a one-bit mask for each operation.
+    pass
+'''
+solution_code = '''
+def apply_flags(start: int, operations: list[list]) -> int:
+    flags = start
+    for name, bit in operations:
+        mask = 1 << bit
+        if name == "grant":
+            flags |= mask
+        elif name == "revoke":
+            flags &= ~mask
+        else:
+            flags ^= mask
+    return flags
+'''
+
+[[examples]]
+input = "start = 5, operations = [['grant', 1], ['revoke', 0], ['toggle', 3]]"
+output = "14"
+note = "5 is 101: add bit 1, remove bit 0, then flip bit 3, giving 1110."
+
+[[examples]]
+input = "start = 0, operations = [['grant', 2], ['grant', 2]]"
+output = "4"
+note = "Granting twice is the same as once."
+
+[[hints]]
+text = "<p>How do you build a number with only one chosen bit set?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>1 << bit</code> is the mask.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use OR to set, AND with the inverted mask to clear, and XOR to flip.</p>"
+
+[[approaches]]
+name = "Keep a set of bit numbers"
+description = "<p>Convert to a set of positions, edit the set and convert back. It works but does far more bookkeeping.</p>"
+time_complexity = "O(m + b)"
+space_complexity = "O(b)"
+code = '''
+def apply_flags(start: int, operations: list[list]) -> int:
+    active = {i for i in range(30) if start >> i & 1}
+    for name, bit in operations:
+        if name == "grant":
+            active.add(bit)
+        elif name == "revoke":
+            active.discard(bit)
+        else:
+            active ^= {bit}
+    return sum(1 << i for i in active)
+'''
+pythonic = "<p><code>discard</code> ignores a missing item, and <code>^=</code> on a set toggles membership.</p>"
+
+[[approaches]]
+name = "Bit operations"
+description = "<p>Each of the <code>m</code> operations is a single operation on the integer.</p>"
+time_complexity = "O(m)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>~mask</code> has every bit set except one, so <code>&=</code> clears just that bit.</p>"
+
+[[trace_notes]]
+line = 4
+note = "A number with just this bit set."
+
+[[trace_notes]]
+line = 11
+note = "All changes are stored in one integer."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(flags, mask)</code> the first time this line is about to run?"
+answer = "(5, 2)"
+
+[[test_cases]]
+input = "5, [['grant', 1], ['revoke', 0], ['toggle', 3]]"
+expected_output = "14"
+
+[[test_cases]]
+input = "0, [['grant', 2], ['grant', 2]]"
+expected_output = "4"
+
+[[test_cases]]
+input = "0, []"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "9, []"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "0, [['revoke', 4]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "7, [['toggle', 0], ['toggle', 0]]"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "1, [['toggle', 29]]"
+expected_output = "536870913"
+is_hidden = true
+
+[[test_cases]]
+input = "1023, [['revoke', 9], ['revoke', 9]]"
+expected_output = "511"
+is_hidden = true
+
+[[test_cases]]
+input = "0, [['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29], ['grant', 0], ['toggle', 1], ['revoke', 2], ['grant', 3], ['toggle', 4], ['revoke', 5], ['grant', 6], ['toggle', 7], ['revoke', 8], ['grant', 9], ['toggle', 10], ['revoke', 11], ['grant', 12], ['toggle', 13], ['revoke', 14], ['grant', 15], ['toggle', 16], ['revoke', 17], ['grant', 18], ['toggle', 19], ['revoke', 20], ['grant', 21], ['toggle', 22], ['revoke', 23], ['grant', 24], ['toggle', 25], ['revoke', 26], ['grant', 27], ['toggle', 28], ['revoke', 29]]"
+expected_output = "153391689"
+is_hidden = true

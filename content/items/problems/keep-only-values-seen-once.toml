@@ -1,0 +1,126 @@
+uid = "problem:keep-only-values-seen-once"
+slug = "keep-only-values-seen-once"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Keep Only the Unrepeated Values"
+function_name = "unrepeated_only"
+function_signature = "(values: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration", "Two Pointers"]
+techniques = ["Two Pointers", "Slicing"]
+constraints = ["0 <= len(values) <= 10^5", "values is sorted in non-decreasing order."]
+description = "<p>From a sorted linked list, delete every node whose value occurs more than once, keeping none of the copies. Return what remains.</p>"
+starter_code = '''
+def unrepeated_only(values: list[int]) -> list[int]:
+    # Jump over each whole run.
+    pass
+'''
+solution_code = '''
+def unrepeated_only(values: list[int]) -> list[int]:
+    kept = []
+    i = 0
+    while i < len(values):
+        j = i + 1
+        while j < len(values) and values[j] == values[i]:
+            j += 1
+        if j == i + 1:
+            kept.append(values[i])
+        i = j
+    return kept
+'''
+
+[[examples]]
+input = "values = [1, 2, 3, 3, 4, 4, 5]"
+output = "[1, 2, 5]"
+note = "3 and 4 vanish entirely."
+
+[[examples]]
+input = "values = [1, 1, 1, 2]"
+output = "[2]"
+note = "Only 2 appears once."
+
+[[hints]]
+text = "<p>Equal values are neighbours. How long is each run?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Advance a second index to the end of the run.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the value only if the run has length one.</p>"
+
+[[approaches]]
+name = "Count with the list"
+description = "<p>Keep a value only if the list counts it once.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def unrepeated_only(values: list[int]) -> list[int]:
+    return [value for value in values if values.count(value) == 1]
+'''
+pythonic = "<p><code>count</code> scans everything for each node.</p>"
+
+[[approaches]]
+name = "Run by run"
+description = "<p>Each node is passed once by the inner index.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>The test <code>j == i + 1</code> means the run had a single node.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Extend the run of equal values."
+
+[[trace_notes]]
+line = 9
+note = "A run of one survives."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(i, j)</code> the first time this line is about to run?"
+answer = "(0, 1)"
+
+[[test_cases]]
+input = "[1, 2, 3, 3, 4, 4, 5]"
+expected_output = "[1, 2, 5]"
+
+[[test_cases]]
+input = "[1, 1, 1, 2]"
+expected_output = "[2]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9]"
+expected_output = "[9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -1, -1, 0]"
+expected_output = "[-3, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 6, 6, 7, 7]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 100, 200]"
+expected_output = "[100, 200]"
+is_hidden = true

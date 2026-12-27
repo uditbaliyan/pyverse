@@ -1,0 +1,138 @@
+uid = "problem:every-reading-of-a-digit-code"
+slug = "every-reading-of-a-digit-code"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Every Reading of a Digit Code"
+function_name = "all_readings"
+function_signature = "(code: str) -> list[str]"
+trace_case = 1
+patterns = ["Backtracking", "Strings"]
+techniques = ["Recursion", "Slicing", "Character Codes"]
+constraints = ["0 <= len(code) <= 12", "code holds digits only"]
+description = "<p>Letters are coded as <code>a = 1</code> up to <code>z = 26</code>, written without separators. Return every word that could have produced <code>code</code>, in sorted order. A letter number never starts with 0. The empty code reads as the empty word.</p>"
+starter_code = '''
+def all_readings(code: str) -> list[str]:
+    # Take one digit or two, then continue.
+    pass
+'''
+solution_code = '''
+def all_readings(code: str) -> list[str]:
+    words = []
+
+    def read(start: int, word: str) -> None:
+        if start == len(code):
+            words.append(word)
+            return
+        for size in (1, 2):
+            piece = code[start : start + size]
+            if len(piece) == size and piece[0] != "0" and int(piece) <= 26:
+                read(start + size, word + chr(ord("a") + int(piece) - 1))
+
+    read(0, "")
+    return sorted(words)
+'''
+
+[[examples]]
+input = "code = '226'"
+output = "['bbf', 'bz', 'vf']"
+note = "22-6 is vf, 2-26 is bz and 2-2-6 is bbf."
+
+[[examples]]
+input = "code = '1011'"
+output = "['jaa', 'jk']"
+note = "Only 10 and 11 can use the zero."
+
+[[hints]]
+text = "<p>What are the choices for the first letter?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The first one digit, or the first two if they are at most 26.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A piece starting with 0 is never valid.</p>"
+
+[[approaches]]
+name = "Try every set of cuts"
+description = "<p>Split the code at every combination of positions and keep splits whose pieces are all letter numbers.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+code = '''
+def all_readings(code: str) -> list[str]:
+    letter = {str(i): chr(ord("a") + i - 1) for i in range(1, 27)}
+    if not code:
+        return [""]
+    words = []
+    for mask in range(1 << (len(code) - 1)):
+        edges = [0, *(i + 1 for i in range(len(code) - 1) if mask >> i & 1), len(code)]
+        pieces = [code[a:b] for a, b in zip(edges, edges[1:])]
+        if all(piece in letter for piece in pieces):
+            words.append("".join(letter[piece] for piece in pieces))
+    return sorted(words)
+'''
+pythonic = "<p>A dictionary of valid codes handles the zero and range rules together.</p>"
+
+[[approaches]]
+name = "Backtrack over one or two digits"
+description = "<p>Only valid pieces are followed. The number of readings can still be exponential.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+is_optimal = true
+pythonic = "<p><code>chr(ord(\"a\") + int(piece) - 1)</code> turns a number into its letter.</p>"
+
+[[trace_notes]]
+line = 6
+note = "The whole code has been read."
+
+[[trace_notes]]
+line = 10
+note = "Reject short, zero-led and too large pieces."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>word</code> the first time this line is about to run?"
+answer = "'bbf'"
+
+[[test_cases]]
+input = "'226'"
+expected_output = "['bbf', 'bz', 'vf']"
+
+[[test_cases]]
+input = "'1011'"
+expected_output = "['jaa', 'jk']"
+
+[[test_cases]]
+input = "''"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "'1'"
+expected_output = "['a']"
+is_hidden = true
+
+[[test_cases]]
+input = "'0'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'27'"
+expected_output = "['bg']"
+is_hidden = true
+
+[[test_cases]]
+input = "'100'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'111111'"
+expected_output = "['aaaaaa', 'aaaak', 'aaaka', 'aakaa', 'aakk', 'akaaa', 'akak', 'akka', 'kaaaa', 'kaak', 'kaka', 'kkaa', 'kkk']"
+is_hidden = true
+
+[[test_cases]]
+input = "'121212121212'"
+expected_output = "['abababababab', 'abababababl', 'ababababaub', 'abababablab', 'ababababll', 'abababaubab', 'abababaubl', 'abababauub', 'ababablabab', 'ababablabl', 'ababablaub', 'abababllab', 'ababablll', 'ababaubabab', 'ababaubabl', 'ababaubaub', 'ababaublab', 'ababaubll', 'ababauubab', 'ababauubl', 'ababauuub', 'abablababab', 'abablababl', 'abablabaub', 'abablablab', 'abablabll', 'abablaubab', 'abablaubl', 'abablauub', 'ababllabab', 'ababllabl', 'ababllaub', 'abablllab', 'ababllll', 'abaubababab', 'abaubababl', 'abaubabaub', 'abaubablab', 'abaubabll', 'abaubaubab', 'abaubaubl', 'abaubauub', 'abaublabab', 'abaublabl', 'abaublaub', 'abaubllab', 'abaublll', 'abauubabab', 'abauubabl', 'abauubaub', 'abauublab', 'abauubll', 'abauuubab', 'abauuubl', 'abauuuub', 'ablabababab', 'ablabababl', 'ablababaub', 'ablabablab', 'ablababll', 'ablabaubab', 'ablabaubl', 'ablabauub', 'ablablabab', 'ablablabl', 'ablablaub', 'ablabllab', 'ablablll', 'ablaubabab', 'ablaubabl', 'ablaubaub', 'ablaublab', 'ablaubll', 'ablauubab', 'ablauubl', 'ablauuub', 'abllababab', 'abllababl', 'abllabaub', 'abllablab', 'abllabll', 'abllaubab', 'abllaubl', 'abllauub', 'ablllabab', 'ablllabl', 'ablllaub', 'abllllab', 'ablllll', 'aubabababab', 'aubabababl', 'aubababaub', 'aubabablab', 'aubababll', 'aubabaubab', 'aubabaubl', 'aubabauub', 'aubablabab', 'aubablabl', 'aubablaub', 'aubabllab', 'aubablll', 'aubaubabab', 'aubaubabl', 'aubaubaub', 'aubaublab', 'aubaubll', 'aubauubab', 'aubauubl', 'aubauuub', 'aublababab', 'aublababl', 'aublabaub', 'aublablab', 'aublabll', 'aublaubab', 'aublaubl', 'aublauub', 'aubllabab', 'aubllabl', 'aubllaub', 'aublllab', 'aubllll', 'auubababab', 'auubababl', 'auubabaub', 'auubablab', 'auubabll', 'auubaubab', 'auubaubl', 'auubauub', 'auublabab', 'auublabl', 'auublaub', 'auubllab', 'auublll', 'auuubabab', 'auuubabl', 'auuubaub', 'auuublab', 'auuubll', 'auuuubab', 'auuuubl', 'auuuuub', 'lababababab', 'lababababl', 'labababaub', 'lababablab', 'labababll', 'lababaubab', 'lababaubl', 'lababauub', 'labablabab', 'labablabl', 'labablaub', 'lababllab', 'labablll', 'labaubabab', 'labaubabl', 'labaubaub', 'labaublab', 'labaubll', 'labauubab', 'labauubl', 'labauuub', 'lablababab', 'lablababl', 'lablabaub', 'lablablab', 'lablabll', 'lablaubab', 'lablaubl', 'lablauub', 'labllabab', 'labllabl', 'labllaub', 'lablllab', 'labllll', 'laubababab', 'laubababl', 'laubabaub', 'laubablab', 'laubabll', 'laubaubab', 'laubaubl', 'laubauub', 'laublabab', 'laublabl', 'laublaub', 'laubllab', 'laublll', 'lauubabab', 'lauubabl', 'lauubaub', 'lauublab', 'lauubll', 'lauuubab', 'lauuubl', 'lauuuub', 'llabababab', 'llabababl', 'llababaub', 'llabablab', 'llababll', 'llabaubab', 'llabaubl', 'llabauub', 'llablabab', 'llablabl', 'llablaub', 'llabllab', 'llablll', 'llaubabab', 'llaubabl', 'llaubaub', 'llaublab', 'llaubll', 'llauubab', 'llauubl', 'llauuub', 'lllababab', 'lllababl', 'lllabaub', 'lllablab', 'lllabll', 'lllaubab', 'lllaubl', 'lllauub', 'llllabab', 'llllabl', 'llllaub', 'lllllab', 'llllll']"
+is_hidden = true

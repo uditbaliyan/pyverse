@@ -1,0 +1,127 @@
+uid = "problem:smallest-heating-radius"
+slug = "smallest-heating-radius"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Smallest Heating Radius"
+difficulty = "medium"
+function_name = "heating_radius"
+function_signature = "(houses: list[int], heaters: list[int]) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Sorting"]
+techniques = ["Sorting", "Running Maximum"]
+constraints = ["0 <= len(houses) <= 10^5", "1 <= len(heaters) <= 10^5", "-10^9 <= positions <= 10^9"]
+description = "<p>Houses and heaters sit on a line. Every heater warms all points within the same radius. Return the smallest radius that warms every house, or <code>0</code> if there are none.</p>"
+starter_code = '''
+def heating_radius(houses: list[int], heaters: list[int]) -> int:
+    # Each house only cares about its nearest heater.
+    pass
+'''
+solution_code = '''
+from bisect import bisect_left
+
+def heating_radius(houses: list[int], heaters: list[int]) -> int:
+    ordered = sorted(heaters)
+    radius = 0
+    for house in houses:
+        i = bisect_left(ordered, house)
+        nearby = ordered[max(i - 1, 0) : i + 1]
+        nearest = min(abs(house - heater) for heater in nearby)
+        radius = max(radius, nearest)
+    return radius
+'''
+
+[[examples]]
+input = "houses = [1, 2, 3, 4], heaters = [1, 4]"
+output = "1"
+note = "Each house is at most 1 from a heater."
+
+[[examples]]
+input = "houses = [1, 5], heaters = [2]"
+output = "3"
+note = "The house at 5 is 3 away."
+
+[[hints]]
+text = "<p>Which heaters can be nearest to a house?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The one just before and the one just after it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Binary search the sorted heaters, then take the largest of the per-house minima.</p>"
+
+[[approaches]]
+name = "Compare every house with every heater"
+description = "<p>Take the minimum distance per house and the maximum of those.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(1)"
+code = '''
+def heating_radius(houses: list[int], heaters: list[int]) -> int:
+    return max((min(abs(h - x) for x in heaters) for h in houses), default=0)
+'''
+pythonic = "<p>Nested generators express \"the farthest house from its nearest heater\".</p>"
+
+[[approaches]]
+name = "Binary search the neighbours"
+description = "<p>Sorting heaters lets each house find its two candidates quickly.</p>"
+time_complexity = "O((n + m) log m)"
+space_complexity = "O(m)"
+is_optimal = true
+pythonic = "<p><code>ordered[max(i - 1, 0) : i + 1]</code> yields one or two neighbours without bounds checks.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Where the house falls among the heaters."
+
+[[trace_notes]]
+line = 10
+note = "The neediest house sets the radius."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>(house, nearby, nearest)</code> the first time this line is about to run?"
+answer = "(1, [1], 0)"
+
+[[test_cases]]
+input = "[1, 2, 3, 4], [1, 4]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[1, 5], [2]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[], [3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], [5]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[10], [1]"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "[-7, 7], [0]"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3], [1, 9]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 100], [50, 51]"
+expected_output = "49"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 97, 194, 291, 388, 485, 582, 679, 776, 873, 970, 67, 164, 261, 358, 455, 552, 649, 746, 843, 940, 37, 134, 231, 328, 425, 522, 619, 716, 813, 910, 7, 104, 201, 298, 395, 492, 589, 686, 783, 880, 977, 74, 171, 268, 365, 462, 559, 656, 753, 850, 947, 44, 141, 238, 335, 432, 529, 626, 723, 820, 917, 14, 111, 208, 305, 402, 499, 596, 693, 790, 887, 984, 81, 178, 275, 372, 469, 566, 663, 760, 857, 954, 51, 148, 245, 342, 439, 536, 633, 730, 827, 924, 21, 118, 215, 312, 409, 506, 603, 700, 797, 894, 991, 88, 185, 282, 379, 476, 573, 670, 767, 864, 961, 58, 155, 252, 349, 446, 543, 640, 737, 834, 931, 28, 125, 222, 319, 416, 513, 610, 707, 804, 901, 998, 95, 192, 289, 386, 483, 580, 677, 774, 871, 968, 65, 162, 259, 356, 453, 550, 647, 744, 841, 938, 35, 132, 229, 326, 423, 520, 617, 714, 811, 908, 5, 102, 199, 296, 393, 490, 587, 684, 781, 878, 975, 72, 169, 266, 363, 460, 557, 654, 751, 848, 945, 42, 139, 236, 333, 430, 527, 624, 721, 818, 915, 12, 109, 206, 303], [13, 480, 777, 999]"
+expected_output = "232"
+is_hidden = true

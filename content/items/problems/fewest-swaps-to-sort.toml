@@ -1,0 +1,137 @@
+uid = "problem:fewest-swaps-to-sort"
+slug = "fewest-swaps-to-sort"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Fewest Swaps to Sort"
+difficulty = "medium"
+function_name = "fewest_swaps"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Sorting"]
+techniques = ["Swap", "Sorting"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9", "All values are distinct."]
+description = "<p>You may swap any two positions of <code>nums</code>, which holds distinct values. Return the smallest number of swaps that puts it in increasing order.</p>"
+starter_code = '''
+def fewest_swaps(nums: list[int]) -> int:
+    # Follow where each element wants to go.
+    pass
+'''
+solution_code = '''
+def fewest_swaps(nums: list[int]) -> int:
+    order = sorted(range(len(nums)), key=nums.__getitem__)
+    seen = [False] * len(nums)
+    swaps = 0
+    for start in range(len(nums)):
+        length = 0
+        i = start
+        while not seen[i]:
+            seen[i] = True
+            i = order[i]
+            length += 1
+        if length:
+            swaps += length - 1
+    return swaps
+'''
+
+[[examples]]
+input = "nums = [4, 1, 3, 2]"
+output = "2"
+note = "4, 1 and 2 are in each other’s places, a cycle of three that needs two swaps; 3 is already home."
+
+[[examples]]
+input = "nums = [2, 3, 1]"
+output = "2"
+note = "Here all three values form one cycle, so two swaps are needed."
+
+[[hints]]
+text = "<p>Each element has one correct position. Where do those arrows lead?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The arrows form separate cycles.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A cycle of length L needs L - 1 swaps.</p>"
+
+[[approaches]]
+name = "Swap into place"
+description = "<p>Walk left to right and swap the correct value into each position, searching for it each time.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def fewest_swaps(nums: list[int]) -> int:
+    current = nums.copy()
+    swaps = 0
+    for i, wanted in enumerate(sorted(nums)):
+        if current[i] != wanted:
+            j = current.index(wanted, i)
+            current[i], current[j] = current[j], current[i]
+            swaps += 1
+    return swaps
+'''
+pythonic = "<p>Tuple assignment swaps two items without a temporary name.</p>"
+
+[[approaches]]
+name = "Count cycle lengths"
+description = "<p>Sorting the indexes by value describes a permutation. Each swap can split one cycle into two, so a cycle of length L takes L - 1.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>key=nums.__getitem__</code> sorts positions by the values they hold.</p>"
+
+[[trace_notes]]
+line = 2
+note = "order[i] is the position that holds the i-th smallest value."
+
+[[trace_notes]]
+line = 13
+note = "A cycle of one element costs nothing."
+
+[[trace_predictions]]
+line = 3
+question = "What is <code>order</code> the first time this line is about to run?"
+answer = "[1, 3, 2, 0]"
+
+[[test_cases]]
+input = "[4, 1, 3, 2]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[2, 3, 1]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -3, 0, -2]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 20, 40, 30]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, 98, 105, 112, 119, 126, 133, 140, 147, 154, 161, 168, 175, 182, 189, 196, 203, 210, 217, 224, 231, 238, 245, 1, 8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92, 99, 106, 113, 120, 127, 134, 141, 148, 155, 162, 169, 176, 183, 190, 197, 204, 211, 218, 225, 232, 239, 246, 2, 9, 16, 23, 30, 37, 44, 51, 58, 65, 72, 79, 86, 93, 100, 107, 114, 121, 128, 135, 142, 149, 156, 163, 170, 177, 184, 191, 198, 205, 212, 219, 226, 233, 240, 247, 3, 10, 17, 24, 31, 38, 45, 52, 59, 66, 73, 80, 87, 94, 101, 108, 115, 122, 129, 136, 143, 150, 157, 164, 171, 178, 185, 192, 199, 206, 213, 220, 227, 234, 241, 248, 4, 11, 18, 25, 32, 39, 46, 53, 60, 67, 74, 81, 88, 95, 102, 109, 116, 123, 130, 137, 144, 151, 158, 165, 172, 179, 186, 193, 200, 207, 214, 221, 228, 235, 242, 249, 5, 12, 19, 26, 33, 40, 47, 54, 61, 68, 75, 82, 89, 96, 103, 110, 117, 124, 131, 138, 145, 152, 159, 166, 173, 180, 187, 194, 201, 208, 215, 222, 229, 236, 243, 250, 6, 13, 20, 27, 34, 41, 48, 55, 62, 69, 76, 83, 90, 97, 104, 111, 118, 125, 132, 139, 146, 153, 160, 167, 174, 181, 188, 195, 202, 209, 216, 223, 230, 237, 244]"
+expected_output = "248"
+is_hidden = true

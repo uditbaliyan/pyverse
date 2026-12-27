@@ -1,0 +1,123 @@
+uid = "problem:sum-of-multiples-below-a-limit"
+slug = "sum-of-multiples-below-a-limit"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Sum of Multiples Below a Limit"
+function_name = "sum_multiples"
+function_signature = "(limit: int, a: int, b: int) -> int"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Integer Division", "Nested Functions"]
+constraints = ["0 <= limit <= 10^12", "1 <= a, b <= 10^6"]
+description = "<p>Return the sum of all positive integers below <code>limit</code> that are divisible by <code>a</code> or by <code>b</code>.</p>"
+starter_code = '''
+def sum_multiples(limit: int, a: int, b: int) -> int:
+    # Add the two series and remove the overlap.
+    pass
+'''
+solution_code = '''
+from math import lcm
+
+def sum_multiples(limit: int, a: int, b: int) -> int:
+    def series(step: int) -> int:
+        count = max(limit - 1, 0) // step
+        return step * count * (count + 1) // 2
+
+    return series(a) + series(b) - series(lcm(a, b))
+'''
+
+[[examples]]
+input = "limit = 10, a = 3, b = 5"
+output = "23"
+note = "3, 5, 6 and 9 add to 23."
+
+[[examples]]
+input = "limit = 20, a = 4, b = 6"
+output = "64"
+note = "4, 6, 8, 12, 16 and 18."
+
+[[hints]]
+text = "<p>What is the sum of the multiples of one number?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>step times 1 + 2 + ... + count.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Numbers divisible by both are counted twice; subtract the multiples of the least common multiple.</p>"
+
+[[approaches]]
+name = "Check every number"
+description = "<p>Test each number below the limit.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+code = '''
+def sum_multiples(limit: int, a: int, b: int) -> int:
+    return sum(x for x in range(1, limit) if x % a == 0 or x % b == 0)
+'''
+pythonic = "<p>A generator inside <code>sum</code> keeps memory constant.</p>"
+
+[[approaches]]
+name = "Arithmetic series"
+description = "<p>Three closed formulas replace the loop.</p>"
+time_complexity = "O(log(min(a, b)))"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>lcm</code> finds the spacing of the numbers counted twice.</p>"
+
+[[trace_notes]]
+line = 5
+note = "How many multiples lie below the limit."
+
+[[trace_notes]]
+line = 8
+note = "Add both, subtract the overlap."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(step, count)</code> the first time this line is about to run?"
+answer = "(3, 3)"
+
+[[test_cases]]
+input = "10, 3, 5"
+expected_output = "23"
+
+[[test_cases]]
+input = "20, 4, 6"
+expected_output = "64"
+
+[[test_cases]]
+input = "0, 1, 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1, 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 1, 7"
+expected_output = "4950"
+is_hidden = true
+
+[[test_cases]]
+input = "30, 5, 5"
+expected_output = "75"
+is_hidden = true
+
+[[test_cases]]
+input = "16, 15, 7"
+expected_output = "36"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 10, 11"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1000000, 3, 5"
+expected_output = "233333166668"
+is_hidden = true

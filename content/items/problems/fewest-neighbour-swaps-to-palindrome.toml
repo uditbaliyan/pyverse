@@ -1,0 +1,145 @@
+uid = "problem:fewest-neighbour-swaps-to-palindrome"
+slug = "fewest-neighbour-swaps-to-palindrome"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Fewest Neighbour Swaps to a Palindrome"
+difficulty = "hard"
+function_name = "swaps_to_palindrome"
+function_signature = "(text: str) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Greedy", "Strings"]
+techniques = ["List Methods", "Two Pointers"]
+constraints = ["0 <= len(text) <= 2000", "text holds lowercase letters that can be rearranged into a palindrome"]
+description = "<p>In one move you may swap two adjacent letters. Return the fewest moves that turn <code>text</code> into a palindrome.</p>"
+starter_code = '''
+def swaps_to_palindrome(text: str) -> int:
+    # Fix the two outermost letters first.
+    pass
+'''
+solution_code = '''
+def swaps_to_palindrome(text: str) -> int:
+    letters = list(text)
+    moves = 0
+    while len(letters) > 1:
+        last = letters.pop()
+        partner = letters.index(last) if last in letters else -1
+        if partner == -1:
+            moves += len(letters) // 2
+        else:
+            moves += partner
+            del letters[partner]
+    return moves
+'''
+
+[[examples]]
+input = "text = 'mamad'"
+output = "3"
+note = "Three swaps turn mamad into madam."
+
+[[examples]]
+input = "text = 'aabb'"
+output = "2"
+note = "Two swaps give abba."
+
+[[hints]]
+text = "<p>Is it ever worth moving a letter that could stay outermost?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Take the last letter, find its earliest partner and bring that partner to the front.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A letter without a partner belongs in the middle: it needs half the remaining length in moves.</p>"
+
+[[approaches]]
+name = "Perform the swaps"
+description = "<p>Carry out every adjacent swap on a list, counting as you go, and narrow both ends.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def swaps_to_palindrome(text: str) -> int:
+    letters = list(text)
+    moves = 0
+    left, right = 0, len(letters) - 1
+    while left < right:
+        match = left
+        while letters[match] != letters[right]:
+            match += 1
+        if match == right:
+            letters[right], letters[right - 1] = letters[right - 1], letters[right]
+            moves += 1
+            continue
+        while match > left:
+            letters[match], letters[match - 1] = letters[match - 1], letters[match]
+            match -= 1
+            moves += 1
+        left += 1
+        right -= 1
+    return moves
+'''
+pythonic = "<p>Tuple assignment performs each adjacent swap.</p>"
+
+[[approaches]]
+name = "Greedy pairing with counted moves"
+description = "<p>Matching the outermost letter with its nearest partner is optimal, and the number of swaps equals the partner’s index, so no swapping is needed.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>pop</code> removes the outer letter and <code>index</code> finds the first partner.</p>"
+
+[[trace_notes]]
+line = 10
+note = "That many swaps bring the partner to the front."
+
+[[trace_notes]]
+line = 11
+note = "Both outer letters are now settled."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>(last, partner)</code> the first time this line is about to run?"
+answer = "('a', 1)"
+
+[[test_cases]]
+input = "'mamad'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'aabb'"
+expected_output = "2"
+
+[[test_cases]]
+input = "''"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'a'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abab'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'racecar'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'aabbcc'"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcdefghijabcdefghijabcdefghijabcdefghij'"
+expected_output = "90"
+is_hidden = true

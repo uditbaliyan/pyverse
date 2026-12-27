@@ -1,0 +1,140 @@
+uid = "problem:place-kings-that-never-touch"
+slug = "place-kings-that-never-touch"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Place Kings That Never Touch"
+difficulty = "medium"
+function_name = "count_king_placements"
+function_signature = "(n: int, kings: int) -> int"
+trace_case = 1
+patterns = ["Backtracking", "Matrix", "Combinatorics"]
+techniques = ["Recursion", "Backtracking", "Sets"]
+constraints = ["1 <= n <= 5", "0 <= kings <= n * n"]
+description = "<p>Count the ways to choose <code>kings</code> squares on an <code>n</code> by <code>n</code> board so that no two chosen squares touch, even diagonally. The kings are identical.</p>"
+starter_code = '''
+def count_king_placements(n: int, kings: int) -> int:
+    # Decide square by square in reading order.
+    pass
+'''
+solution_code = '''
+def count_king_placements(n: int, kings: int) -> int:
+    taken = set()
+
+    def place(cell: int, left: int) -> int:
+        if left == 0:
+            return 1
+        if cell == n * n:
+            return 0
+        total = place(cell + 1, left)
+        r, c = divmod(cell, n)
+        near = {(r, c - 1), (r - 1, c - 1), (r - 1, c), (r - 1, c + 1)}
+        if not near & taken:
+            taken.add((r, c))
+            total += place(cell + 1, left - 1)
+            taken.remove((r, c))
+        return total
+
+    return place(0, kings)
+'''
+
+[[examples]]
+input = "n = 2, kings = 1"
+output = "4"
+note = "Any of the four squares."
+
+[[examples]]
+input = "n = 2, kings = 2"
+output = "0"
+note = "Every pair of squares touches on a 2 by 2 board."
+
+[[hints]]
+text = "<p>If squares are filled in reading order, which neighbours can already hold a king?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The left one and the three above.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>At each square either skip it or place a king when those four are empty.</p>"
+
+[[approaches]]
+name = "Test every set of squares"
+description = "<p>Check all choices of the right size for touching pairs.</p>"
+time_complexity = "O(C(n^2, k) * k^2)"
+space_complexity = "O(k)"
+code = '''
+from itertools import combinations
+
+def count_king_placements(n: int, kings: int) -> int:
+    squares = [(r, c) for r in range(n) for c in range(n)]
+    return sum(
+        all(max(abs(a - x), abs(b - y)) > 1 for (a, b), (x, y) in combinations(chosen, 2))
+        for chosen in combinations(squares, kings)
+    )
+'''
+pythonic = "<p>Two squares touch when both coordinate differences are at most 1.</p>"
+
+[[approaches]]
+name = "Backtrack in reading order"
+description = "<p>Illegal placements are cut immediately, along with everything that would follow.</p>"
+time_complexity = "O(2^(n^2))"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p>The set intersection <code>near & taken</code> is empty exactly when no earlier neighbour is occupied.</p>"
+
+[[trace_notes]]
+line = 10
+note = "Convert the running index into a square."
+
+[[trace_notes]]
+line = 13
+note = "No neighbour is occupied, so try a king here."
+
+[[trace_predictions]]
+line = 13
+question = "What is <code>(r, c, left)</code> the first time this line is about to run?"
+answer = "(1, 1, 1)"
+
+[[test_cases]]
+input = "2, 1"
+expected_output = "4"
+
+[[test_cases]]
+input = "2, 2"
+expected_output = "0"
+
+[[test_cases]]
+input = "3, 2"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 4"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 4"
+expected_output = "79"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 5"
+expected_output = "1974"
+is_hidden = true

@@ -1,0 +1,134 @@
+uid = "problem:longest-zigzag-stretch"
+slug = "longest-zigzag-stretch"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Zigzag Stretch"
+difficulty = "medium"
+function_name = "longest_zigzag"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Dynamic Programming"]
+techniques = ["Running Counter", "Conditional Expression"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return the length of the longest contiguous stretch in which the comparisons between neighbours strictly alternate between rising and falling.</p>"
+starter_code = '''
+def longest_zigzag(nums: list[int]) -> int:
+    # Track the best stretch ending in a rise and in a fall.
+    pass
+'''
+solution_code = '''
+def longest_zigzag(nums: list[int]) -> int:
+    best = min(len(nums), 1)
+    up = down = 1
+    for a, b in zip(nums, nums[1:]):
+        up, down = (down + 1 if b > a else 1), (up + 1 if b < a else 1)
+        best = max(best, up, down)
+    return best
+'''
+
+[[examples]]
+input = "nums = [9, 4, 2, 10, 7, 8, 8, 1]"
+output = "5"
+note = "4, 2, 10, 7, 8 alternates for five values."
+
+[[examples]]
+input = "nums = [4, 8, 12]"
+output = "2"
+note = "Two rises in a row break the pattern."
+
+[[hints]]
+text = "<p>What must the previous step have been if this one rises?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A fall.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep two lengths: ending with a rise and ending with a fall.</p>"
+
+[[approaches]]
+name = "Check from every start"
+description = "<p>Extend each stretch while the direction keeps flipping.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def longest_zigzag(nums: list[int]) -> int:
+    best = min(len(nums), 1)
+    for start in range(len(nums) - 1):
+        last = 0
+        end = start + 1
+        while end < len(nums):
+            step = (nums[end] > nums[end - 1]) - (nums[end] < nums[end - 1])
+            if step == 0 or step == last:
+                break
+            last = step
+            end += 1
+        best = max(best, end - start)
+    return best
+'''
+pythonic = "<p>Subtracting two comparisons gives the direction as -1, 0 or 1.</p>"
+
+[[approaches]]
+name = "Two running lengths"
+description = "<p>A rise extends a stretch that ended in a fall, and the other way round.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Tuple assignment updates <code>up</code> and <code>down</code> from their old values together.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Each direction extends the other."
+
+[[trace_notes]]
+line = 6
+note = "Keep the longest so far."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(a, b, up, down)</code> the first time this line is about to run?"
+answer = "(9, 4, 1, 2)"
+
+[[test_cases]]
+input = "[9, 4, 2, 10, 7, 8, 8, 1]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[4, 8, 12]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 2, 4, 3, 5]"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -5, 0, -9]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]"
+expected_output = "200"
+is_hidden = true

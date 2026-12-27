@@ -1,0 +1,120 @@
+uid = "problem:tally-marks-on-a-grid"
+slug = "tally-marks-on-a-grid"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Tally Marks on a Grid"
+function_name = "tally_grid"
+function_signature = "(rows: int, cols: int, marks: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Counting"]
+techniques = ["List Comprehension", "Augmented Assignment"]
+constraints = ["1 <= rows, cols <= 100", "0 <= len(marks) <= 10^4", "Each mark is [r, c] inside the grid"]
+description = "<p>Start with a <code>rows</code> by <code>cols</code> grid of zeros. For every <code>[r, c]</code> in <code>marks</code>, add one to that cell. The same cell may be marked many times. Return the grid.</p>"
+starter_code = '''
+def tally_grid(rows: int, cols: int, marks: list[list[int]]) -> list[list[int]]:
+    # Make independent rows, then count.
+    pass
+'''
+solution_code = '''
+def tally_grid(rows: int, cols: int, marks: list[list[int]]) -> list[list[int]]:
+    grid = [[0] * cols for _ in range(rows)]
+    for r, c in marks:
+        grid[r][c] += 1
+    return grid
+'''
+
+[[examples]]
+input = "rows = 2, cols = 3, marks = [[0, 1], [1, 2], [0, 1]]"
+output = "[[0, 2, 0], [0, 0, 1]]"
+note = "Cell (0, 1) is marked twice."
+
+[[examples]]
+input = "rows = 2, cols = 2, marks = [[1, 1], [1, 1], [1, 1]]"
+output = "[[0, 0], [0, 3]]"
+note = "One cell receives all three marks."
+
+[[hints]]
+text = "<p>How do you make a grid whose rows are separate lists?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use a comprehension, then loop over the marks once.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Avoid <code>[[0] * cols] * rows</code>, which repeats one row object.</p>"
+
+[[approaches]]
+name = "Count per cell"
+description = "<p>For every cell, count how often it appears in the marks.</p>"
+time_complexity = "O(r * c * m)"
+space_complexity = "O(r * c)"
+code = '''
+def tally_grid(rows: int, cols: int, marks: list[list[int]]) -> list[list[int]]:
+    return [[marks.count([r, c]) for c in range(cols)] for r in range(rows)]
+'''
+pythonic = "<p><code>count</code> compares each mark with the list <code>[r, c]</code>.</p>"
+
+[[approaches]]
+name = "One pass over the marks"
+description = "<p>Each mark updates its cell directly.</p>"
+time_complexity = "O(r * c + m)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>The comprehension creates a new row list each time, and <code>for r, c in marks</code> unpacks each pair.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Each row is its own list."
+
+[[trace_notes]]
+line = 4
+note = "Only the marked cell changes."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(r, c)</code> the first time this line is about to run?"
+answer = "(0, 1)"
+
+[[test_cases]]
+input = "2, 3, [[0, 1], [1, 2], [0, 1]]"
+expected_output = "[[0, 2, 0], [0, 0, 1]]"
+
+[[test_cases]]
+input = "2, 2, [[1, 1], [1, 1], [1, 1]]"
+expected_output = "[[0, 0], [0, 3]]"
+
+[[test_cases]]
+input = "1, 1, []"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1, [[0, 0]]"
+expected_output = "[[1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 1, [[2, 0], [0, 0]]"
+expected_output = "[[1], [0], [1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 4, [[0, 3], [0, 0], [0, 3]]"
+expected_output = "[[1, 0, 0, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 3, [[0, 0], [1, 1], [2, 2]]"
+expected_output = "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 2, [[0, 0], [0, 1], [1, 0], [1, 1]]"
+expected_output = "[[1, 1], [1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "10, 10, [[0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7], [0, 0], [1, 3], [2, 6], [3, 9], [4, 2], [5, 5], [6, 8], [7, 1], [8, 4], [9, 7]]"
+expected_output = "[[30, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 30, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 30, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 30], [0, 0, 30, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 30, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 30, 0], [0, 30, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 30, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 30, 0, 0]]"
+is_hidden = true

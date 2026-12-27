@@ -1,0 +1,141 @@
+uid = "problem:size-of-a-folder-tree"
+slug = "size-of-a-folder-tree"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Size of a Folder Tree"
+function_name = "folder_sizes"
+function_signature = "(tree: dict) -> dict"
+trace_case = 1
+patterns = ["Recursion", "Hash Map"]
+techniques = ["Recursion", "Dict Lookup", "Accumulator"]
+constraints = ["A folder is a dictionary from names to file sizes (integers from 0 to 10^9) or folders", "Names are unique within a folder and contain no \"/\"; nesting depth is at most 20"]
+description = "<p>Return a dictionary giving the total size of every folder, keyed by its path. The outer folder is <code>\"/\"</code> and a subfolder <code>x</code> of it is <code>\"/x\"</code>, then <code>\"/x/y\"</code> and so on.</p>"
+starter_code = '''
+def folder_sizes(tree: dict) -> dict:
+    # A folder’s size needs its subfolders’ sizes first.
+    pass
+'''
+solution_code = '''
+def folder_sizes(tree: dict) -> dict:
+    sizes = {}
+
+    def measure(folder: dict, path: str) -> int:
+        total = 0
+        for name, item in folder.items():
+            if isinstance(item, dict):
+                total += measure(item, f"{path.rstrip('/')}/{name}")
+            else:
+                total += item
+        sizes[path] = total
+        return total
+
+    measure(tree, "/")
+    return sizes
+'''
+
+[[examples]]
+input = "tree = {'a': 3, 'docs': {'b': 4, 'old': {'c': 5}}}"
+output = "{'/': 12, '/docs': 9, '/docs/old': 5}"
+note = "old holds 5, docs holds 9 and the root 12."
+
+[[examples]]
+input = "tree = {'x': {}, 'y': 2}"
+output = "{'/': 2, '/x': 0}"
+note = "An empty folder has size 0."
+
+[[hints]]
+text = "<p>What is a folder’s size in terms of its items?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>File sizes plus the sizes of subfolders.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Have the recursive function return the total and record it on the way out.</p>"
+
+[[approaches]]
+name = "Re-add each subtree"
+description = "<p>Compute each folder’s total with a separate full walk.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n)"
+code = '''
+def folder_sizes(tree: dict) -> dict:
+    def total(folder: dict) -> int:
+        return sum(total(v) if isinstance(v, dict) else v for v in folder.values())
+
+    sizes = {"/": total(tree)}
+    pending = [(tree, "")]
+    while pending:
+        folder, path = pending.pop()
+        for name, item in folder.items():
+            if isinstance(item, dict):
+                sizes[f"{path}/{name}"] = total(item)
+                pending.append((item, f"{path}/{name}"))
+    return sizes
+'''
+pythonic = "<p><code>values</code> is enough when names are not needed.</p>"
+
+[[approaches]]
+name = "One post-order walk"
+description = "<p>Each item is added once, and each folder’s total is stored as it is finished.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>rstrip</code> avoids a double slash under the root.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Recurse into the subfolder."
+
+[[trace_notes]]
+line = 11
+note = "All items counted."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>(path, total)</code> the first time this line is about to run?"
+answer = "('/docs/old', 5)"
+
+[[test_cases]]
+input = "{'a': 3, 'docs': {'b': 4, 'old': {'c': 5}}}"
+expected_output = "{'/': 12, '/docs': 9, '/docs/old': 5}"
+
+[[test_cases]]
+input = "{'x': {}, 'y': 2}"
+expected_output = "{'/': 2, '/x': 0}"
+
+[[test_cases]]
+input = "{}"
+expected_output = "{'/': 0}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'f': 0}"
+expected_output = "{'/': 0}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'d': {'d': {'d': 1}}}"
+expected_output = "{'/': 1, '/d': 1, '/d/d': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'p': {'f': 1}, 'q': {'f': 1}}"
+expected_output = "{'/': 2, '/p': 1, '/q': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'m': 7, 'n': 7}"
+expected_output = "{'/': 14}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'e': {'e2': {}}}"
+expected_output = "{'/': 0, '/e': 0, '/e/e2': 0}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'dir0': {'f': 0, 's': {'g': 0}}, 'dir1': {'f': 1, 's': {'g': 2}}, 'dir2': {'f': 2, 's': {'g': 4}}, 'dir3': {'f': 3, 's': {'g': 6}}, 'dir4': {'f': 4, 's': {'g': 8}}, 'dir5': {'f': 5, 's': {'g': 10}}, 'dir6': {'f': 6, 's': {'g': 12}}, 'dir7': {'f': 7, 's': {'g': 14}}, 'dir8': {'f': 8, 's': {'g': 16}}, 'dir9': {'f': 9, 's': {'g': 18}}, 'dir10': {'f': 10, 's': {'g': 20}}, 'dir11': {'f': 11, 's': {'g': 22}}, 'dir12': {'f': 12, 's': {'g': 24}}, 'dir13': {'f': 13, 's': {'g': 26}}, 'dir14': {'f': 14, 's': {'g': 28}}, 'dir15': {'f': 15, 's': {'g': 30}}, 'dir16': {'f': 16, 's': {'g': 32}}, 'dir17': {'f': 17, 's': {'g': 34}}, 'dir18': {'f': 18, 's': {'g': 36}}, 'dir19': {'f': 19, 's': {'g': 38}}, 'dir20': {'f': 20, 's': {'g': 40}}, 'dir21': {'f': 21, 's': {'g': 42}}, 'dir22': {'f': 22, 's': {'g': 44}}, 'dir23': {'f': 23, 's': {'g': 46}}, 'dir24': {'f': 24, 's': {'g': 48}}, 'dir25': {'f': 25, 's': {'g': 50}}, 'dir26': {'f': 26, 's': {'g': 52}}, 'dir27': {'f': 27, 's': {'g': 54}}, 'dir28': {'f': 28, 's': {'g': 56}}, 'dir29': {'f': 29, 's': {'g': 58}}, 'dir30': {'f': 30, 's': {'g': 60}}, 'dir31': {'f': 31, 's': {'g': 62}}, 'dir32': {'f': 32, 's': {'g': 64}}, 'dir33': {'f': 33, 's': {'g': 66}}, 'dir34': {'f': 34, 's': {'g': 68}}, 'dir35': {'f': 35, 's': {'g': 70}}, 'dir36': {'f': 36, 's': {'g': 72}}, 'dir37': {'f': 37, 's': {'g': 74}}, 'dir38': {'f': 38, 's': {'g': 76}}, 'dir39': {'f': 39, 's': {'g': 78}}, 'dir40': {'f': 40, 's': {'g': 80}}, 'dir41': {'f': 41, 's': {'g': 82}}, 'dir42': {'f': 42, 's': {'g': 84}}, 'dir43': {'f': 43, 's': {'g': 86}}, 'dir44': {'f': 44, 's': {'g': 88}}, 'dir45': {'f': 45, 's': {'g': 90}}, 'dir46': {'f': 46, 's': {'g': 92}}, 'dir47': {'f': 47, 's': {'g': 94}}, 'dir48': {'f': 48, 's': {'g': 96}}, 'dir49': {'f': 49, 's': {'g': 98}}}"
+expected_output = "{'/': 3675, '/dir0': 0, '/dir1': 3, '/dir2': 6, '/dir3': 9, '/dir4': 12, '/dir5': 15, '/dir6': 18, '/dir7': 21, '/dir8': 24, '/dir9': 27, '/dir10': 30, '/dir11': 33, '/dir12': 36, '/dir13': 39, '/dir14': 42, '/dir15': 45, '/dir16': 48, '/dir17': 51, '/dir18': 54, '/dir19': 57, '/dir20': 60, '/dir21': 63, '/dir22': 66, '/dir23': 69, '/dir24': 72, '/dir25': 75, '/dir26': 78, '/dir27': 81, '/dir28': 84, '/dir29': 87, '/dir30': 90, '/dir31': 93, '/dir32': 96, '/dir33': 99, '/dir34': 102, '/dir35': 105, '/dir36': 108, '/dir37': 111, '/dir38': 114, '/dir39': 117, '/dir40': 120, '/dir41': 123, '/dir42': 126, '/dir43': 129, '/dir44': 132, '/dir45': 135, '/dir46': 138, '/dir47': 141, '/dir48': 144, '/dir49': 147, '/dir49/s': 98, '/dir48/s': 96, '/dir47/s': 94, '/dir46/s': 92, '/dir45/s': 90, '/dir44/s': 88, '/dir43/s': 86, '/dir42/s': 84, '/dir41/s': 82, '/dir40/s': 80, '/dir39/s': 78, '/dir38/s': 76, '/dir37/s': 74, '/dir36/s': 72, '/dir35/s': 70, '/dir34/s': 68, '/dir33/s': 66, '/dir32/s': 64, '/dir31/s': 62, '/dir30/s': 60, '/dir29/s': 58, '/dir28/s': 56, '/dir27/s': 54, '/dir26/s': 52, '/dir25/s': 50, '/dir24/s': 48, '/dir23/s': 46, '/dir22/s': 44, '/dir21/s': 42, '/dir20/s': 40, '/dir19/s': 38, '/dir18/s': 36, '/dir17/s': 34, '/dir16/s': 32, '/dir15/s': 30, '/dir14/s': 28, '/dir13/s': 26, '/dir12/s': 24, '/dir11/s': 22, '/dir10/s': 20, '/dir9/s': 18, '/dir8/s': 16, '/dir7/s': 14, '/dir6/s': 12, '/dir5/s': 10, '/dir4/s': 8, '/dir3/s': 6, '/dir2/s': 4, '/dir1/s': 2, '/dir0/s': 0}"
+is_hidden = true

@@ -1,0 +1,125 @@
+uid = "problem:and-of-every-number-in-range"
+slug = "and-of-every-number-in-range"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "AND of Every Number in a Range"
+difficulty = "medium"
+function_name = "range_and"
+function_signature = "(low: int, high: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Math"]
+techniques = ["Bit Shift", "Counter Variable"]
+constraints = ["0 <= low <= high <= 10^18"]
+description = "<p>Return the bitwise AND of all integers from <code>low</code> to <code>high</code> inclusive. The range can be far too large to visit.</p>"
+starter_code = '''
+def range_and(low: int, high: int) -> int:
+    # Which leading bits never change across the range?
+    pass
+'''
+solution_code = '''
+def range_and(low: int, high: int) -> int:
+    shift = 0
+    while low != high:
+        low >>= 1
+        high >>= 1
+        shift += 1
+    return low << shift
+'''
+
+[[examples]]
+input = "low = 12, high = 15"
+output = "12"
+note = "12 to 15 all begin with 11, so the result is 1100."
+
+[[examples]]
+input = "low = 5, high = 7"
+output = "4"
+note = "101, 110 and 111 share only the leading bit."
+
+[[hints]]
+text = "<p>If a bit changes anywhere in the range, what is its AND?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only the common leading bits of <code>low</code> and <code>high</code> survive.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shift both right until equal, then shift back.</p>"
+
+[[approaches]]
+name = "Clear low bits of high"
+description = "<p>Repeatedly remove the lowest 1 bit of <code>high</code> until it is not above <code>low</code>.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(1)"
+code = '''
+def range_and(low: int, high: int) -> int:
+    while high > low:
+        high &= high - 1
+    return high
+'''
+pythonic = "<p><code>high & (high - 1)</code> drops the lowest set bit.</p>"
+
+[[approaches]]
+name = "Common prefix"
+description = "<p>Any position below the first differing bit takes both values within the range, so it ANDs to zero. Here <code>b</code> is the number of bits.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Counting the shifts lets <code>low << shift</code> put the shared prefix back in place.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Drop one bit from both ends."
+
+[[trace_notes]]
+line = 7
+note = "What remains is the shared prefix."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(low, shift)</code> the first time this line is about to run?"
+answer = "(3, 2)"
+
+[[test_cases]]
+input = "12, 15"
+expected_output = "12"
+
+[[test_cases]]
+input = "5, 7"
+expected_output = "4"
+
+[[test_cases]]
+input = "0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "7, 7"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "0, 9"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "8, 9"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "15, 16"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1000000000000, 1000000000100"
+expected_output = "1000000000000"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1000000000000000000"
+expected_output = "0"
+is_hidden = true

@@ -1,0 +1,131 @@
+uid = "problem:seats-with-empty-neighbours"
+slug = "seats-with-empty-neighbours"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Seats With Room on Every Side"
+function_name = "roomy_seats"
+function_signature = "(hall: list[str]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Counting"]
+techniques = ["Grid Neighbours", "Builtins", "Counter Variable"]
+constraints = ["1 <= number of rows, number of columns <= 100", "hall rows are strings of \".\" (empty) and \"X\" (taken)"]
+description = "<p>Return how many empty seats have no taken seat directly in front, behind, left or right.</p>"
+starter_code = '''
+def roomy_seats(hall: list[str]) -> int:
+    # Check the neighbours that exist.
+    pass
+'''
+solution_code = '''
+def roomy_seats(hall: list[str]) -> int:
+    taken = {(r, c) for r, row in enumerate(hall) for c, seat in enumerate(row) if seat == "X"}
+    count = 0
+    for r, row in enumerate(hall):
+        for c, seat in enumerate(row):
+            near = {(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)}
+            if seat == "." and not near & taken:
+                count += 1
+    return count
+'''
+
+[[examples]]
+input = "hall = ['X..', '...', '..X']"
+output = "3"
+note = "Three empty seats touch no taken one."
+
+[[examples]]
+input = "hall = ['.X.']"
+output = "0"
+note = "Both empty seats touch the X."
+
+[[hints]]
+text = "<p>Which four positions matter for a seat?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Above, below, left and right.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Collect taken positions in a set; positions off the hall are simply not in it.</p>"
+
+[[approaches]]
+name = "Pad the hall"
+description = "<p>Add a border of empty seats so that all four neighbours always exist.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def roomy_seats(hall: list[str]) -> int:
+    edge = "." * (len(hall[0]) + 2)
+    padded = [edge, *(f".{row}." for row in hall), edge]
+    return sum(
+        padded[r][c] == "."
+        and "X" not in (padded[r - 1][c], padded[r + 1][c], padded[r][c - 1], padded[r][c + 1])
+        for r in range(1, len(hall) + 1)
+        for c in range(1, len(hall[0]) + 1)
+    )
+'''
+pythonic = "<p><code>not in</code> tests all four neighbours at once.</p>"
+
+[[approaches]]
+name = "Set of taken seats"
+description = "<p>Each empty seat needs one small intersection.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p><code>near & taken</code> is empty exactly when no neighbour is occupied.</p>"
+
+[[trace_notes]]
+line = 6
+note = "The four neighbouring positions."
+
+[[trace_notes]]
+line = 8
+note = "Empty, with nobody adjacent."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(r, c)</code> the first time this line is about to run?"
+answer = "(0, 2)"
+
+[[test_cases]]
+input = "['X..', '...', '..X']"
+expected_output = "3"
+
+[[test_cases]]
+input = "['.X.']"
+expected_output = "0"
+
+[[test_cases]]
+input = "['.']"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "['X']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['...', '...']"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "['X.X.X']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['.X', 'X.']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['XX', 'XX']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['X............X............X...', '..X............X............X.', '....X............X............', '......X............X..........', '........X............X........', '..........X............X......', '............X............X....', '.X............X............X..', '...X............X............X', '.....X............X...........', '.......X............X.........', '.........X............X.......', '...........X............X.....', 'X............X............X...', '..X............X............X.', '....X............X............', '......X............X..........', '........X............X........', '..........X............X......', '............X............X....']"
+expected_output = "378"
+is_hidden = true

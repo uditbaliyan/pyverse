@@ -1,0 +1,125 @@
+uid = "problem:find-the-balance-point"
+slug = "find-the-balance-point"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Find the Balance Point"
+function_name = "balance_point"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Prefix Sum", "Arrays"]
+techniques = ["Running Counter", "Early Return"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return the first index where the sum of the elements before it equals the sum of the elements after it, or <code>-1</code> if there is none.</p>"
+starter_code = '''
+def balance_point(nums: list[int]) -> int:
+    # Keep the left sum and derive the right one.
+    pass
+'''
+solution_code = '''
+def balance_point(nums: list[int]) -> int:
+    total = sum(nums)
+    left = 0
+    for i, value in enumerate(nums):
+        if left == total - left - value:
+            return i
+        left += value
+    return -1
+'''
+
+[[examples]]
+input = "nums = [2, 3, 5, 4, 1]"
+output = "2"
+note = "2 + 3 = 4 + 1."
+
+[[examples]]
+input = "nums = [1, 2, 3]"
+output = "-1"
+note = "No index balances."
+
+[[hints]]
+text = "<p>If you know the total and the left sum, what is the right sum?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>total - left - value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Test before adding the current value to the left sum.</p>"
+
+[[approaches]]
+name = "Sum both sides each time"
+description = "<p>Slice and add both sides at every index.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def balance_point(nums: list[int]) -> int:
+    return next(
+        (i for i in range(len(nums)) if sum(nums[:i]) == sum(nums[i + 1 :])), -1
+    )
+'''
+pythonic = "<p><code>next</code> returns the first index that passes.</p>"
+
+[[approaches]]
+name = "Running left sum"
+description = "<p>One pass after computing the total.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> supplies the index to return.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Do the two sides match here?"
+
+[[trace_notes]]
+line = 7
+note = "This value joins the left side."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(i, left)</code> the first time this line is about to run?"
+answer = "(0, 0)"
+
+[[test_cases]]
+input = "[2, 3, 5, 4, 1]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[9]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 1, 7]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -1, 1, -1, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+expected_output = "150"
+is_hidden = true

@@ -1,0 +1,135 @@
+uid = "problem:dice-sequences-for-a-total"
+slug = "dice-sequences-for-a-total"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Dice Sequences for a Total"
+function_name = "dice_sequences"
+function_signature = "(dice: int, total: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Backtracking", "Combinatorics"]
+techniques = ["Recursion", "Backtracking"]
+constraints = ["1 <= dice <= 6", "0 <= total <= 40"]
+description = "<p>Roll <code>dice</code> six-sided dice one after another. Return every sequence of faces whose sum is <code>total</code>, in dictionary order. Order matters, so <code>[1, 2]</code> and <code>[2, 1]</code> are different.</p>"
+starter_code = '''
+def dice_sequences(dice: int, total: int) -> list[list[int]]:
+    # Stop early when the total cannot be reached.
+    pass
+'''
+solution_code = '''
+def dice_sequences(dice: int, total: int) -> list[list[int]]:
+    results = []
+    faces = []
+
+    def roll(left: int, need: int) -> None:
+        if not left <= need <= 6 * left:
+            return
+        if left == 0:
+            results.append(faces[:])
+            return
+        for face in range(1, 7):
+            faces.append(face)
+            roll(left - 1, need - face)
+            faces.pop()
+
+    roll(dice, total)
+    return results
+'''
+
+[[examples]]
+input = "dice = 2, total = 4"
+output = "[[1, 3], [2, 2], [3, 1]]"
+note = "The three ordered pairs that make 4."
+
+[[examples]]
+input = "dice = 2, total = 7"
+output = "[[1, 6], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1]]"
+note = "Six pairs make 7."
+
+[[hints]]
+text = "<p>After one roll, what is left to reach?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Recurse with one die fewer and a smaller target.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>With k dice left the reachable sums run from k to 6k; return at once outside that range.</p>"
+
+[[approaches]]
+name = "Try every outcome"
+description = "<p>Generate all rolls and keep those with the right sum.</p>"
+time_complexity = "O(d * 6^d)"
+space_complexity = "O(d * 6^d)"
+code = '''
+from itertools import product
+
+def dice_sequences(dice: int, total: int) -> list[list[int]]:
+    faces = range(1, 7)
+    return [list(roll) for roll in product(faces, repeat=dice) if sum(roll) == total]
+'''
+pythonic = "<p><code>product</code> already yields outcomes in dictionary order.</p>"
+
+[[approaches]]
+name = "Backtracking with range pruning"
+description = "<p>A branch is abandoned as soon as the remaining dice cannot make the remaining sum.</p>"
+time_complexity = "O(d * 6^d)"
+space_complexity = "O(d * 6^d)"
+is_optimal = true
+pythonic = "<p>The chained comparison <code>left <= need <= 6 * left</code> states the reachable range.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Impossible targets are cut immediately."
+
+[[trace_notes]]
+line = 9
+note = "All dice used and nothing left to reach."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>faces</code> the first time this line is about to run?"
+answer = "[1, 3]"
+
+[[test_cases]]
+input = "2, 4"
+expected_output = "[[1, 3], [2, 2], [3, 1]]"
+
+[[test_cases]]
+input = "2, 7"
+expected_output = "[[1, 6], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1]]"
+
+[[test_cases]]
+input = "1, 3"
+expected_output = "[[3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 7"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 3"
+expected_output = "[[1, 1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 18"
+expected_output = "[[6, 6, 6]]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 6"
+expected_output = "[[1, 1, 1, 3], [1, 1, 2, 2], [1, 1, 3, 1], [1, 2, 1, 2], [1, 2, 2, 1], [1, 3, 1, 1], [2, 1, 1, 2], [2, 1, 2, 1], [2, 2, 1, 1], [3, 1, 1, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 14"
+expected_output = "[[1, 1, 6, 6], [1, 2, 5, 6], [1, 2, 6, 5], [1, 3, 4, 6], [1, 3, 5, 5], [1, 3, 6, 4], [1, 4, 3, 6], [1, 4, 4, 5], [1, 4, 5, 4], [1, 4, 6, 3], [1, 5, 2, 6], [1, 5, 3, 5], [1, 5, 4, 4], [1, 5, 5, 3], [1, 5, 6, 2], [1, 6, 1, 6], [1, 6, 2, 5], [1, 6, 3, 4], [1, 6, 4, 3], [1, 6, 5, 2], [1, 6, 6, 1], [2, 1, 5, 6], [2, 1, 6, 5], [2, 2, 4, 6], [2, 2, 5, 5], [2, 2, 6, 4], [2, 3, 3, 6], [2, 3, 4, 5], [2, 3, 5, 4], [2, 3, 6, 3], [2, 4, 2, 6], [2, 4, 3, 5], [2, 4, 4, 4], [2, 4, 5, 3], [2, 4, 6, 2], [2, 5, 1, 6], [2, 5, 2, 5], [2, 5, 3, 4], [2, 5, 4, 3], [2, 5, 5, 2], [2, 5, 6, 1], [2, 6, 1, 5], [2, 6, 2, 4], [2, 6, 3, 3], [2, 6, 4, 2], [2, 6, 5, 1], [3, 1, 4, 6], [3, 1, 5, 5], [3, 1, 6, 4], [3, 2, 3, 6], [3, 2, 4, 5], [3, 2, 5, 4], [3, 2, 6, 3], [3, 3, 2, 6], [3, 3, 3, 5], [3, 3, 4, 4], [3, 3, 5, 3], [3, 3, 6, 2], [3, 4, 1, 6], [3, 4, 2, 5], [3, 4, 3, 4], [3, 4, 4, 3], [3, 4, 5, 2], [3, 4, 6, 1], [3, 5, 1, 5], [3, 5, 2, 4], [3, 5, 3, 3], [3, 5, 4, 2], [3, 5, 5, 1], [3, 6, 1, 4], [3, 6, 2, 3], [3, 6, 3, 2], [3, 6, 4, 1], [4, 1, 3, 6], [4, 1, 4, 5], [4, 1, 5, 4], [4, 1, 6, 3], [4, 2, 2, 6], [4, 2, 3, 5], [4, 2, 4, 4], [4, 2, 5, 3], [4, 2, 6, 2], [4, 3, 1, 6], [4, 3, 2, 5], [4, 3, 3, 4], [4, 3, 4, 3], [4, 3, 5, 2], [4, 3, 6, 1], [4, 4, 1, 5], [4, 4, 2, 4], [4, 4, 3, 3], [4, 4, 4, 2], [4, 4, 5, 1], [4, 5, 1, 4], [4, 5, 2, 3], [4, 5, 3, 2], [4, 5, 4, 1], [4, 6, 1, 3], [4, 6, 2, 2], [4, 6, 3, 1], [5, 1, 2, 6], [5, 1, 3, 5], [5, 1, 4, 4], [5, 1, 5, 3], [5, 1, 6, 2], [5, 2, 1, 6], [5, 2, 2, 5], [5, 2, 3, 4], [5, 2, 4, 3], [5, 2, 5, 2], [5, 2, 6, 1], [5, 3, 1, 5], [5, 3, 2, 4], [5, 3, 3, 3], [5, 3, 4, 2], [5, 3, 5, 1], [5, 4, 1, 4], [5, 4, 2, 3], [5, 4, 3, 2], [5, 4, 4, 1], [5, 5, 1, 3], [5, 5, 2, 2], [5, 5, 3, 1], [5, 6, 1, 2], [5, 6, 2, 1], [6, 1, 1, 6], [6, 1, 2, 5], [6, 1, 3, 4], [6, 1, 4, 3], [6, 1, 5, 2], [6, 1, 6, 1], [6, 2, 1, 5], [6, 2, 2, 4], [6, 2, 3, 3], [6, 2, 4, 2], [6, 2, 5, 1], [6, 3, 1, 4], [6, 3, 2, 3], [6, 3, 3, 2], [6, 3, 4, 1], [6, 4, 1, 3], [6, 4, 2, 2], [6, 4, 3, 1], [6, 5, 1, 2], [6, 5, 2, 1], [6, 6, 1, 1]]"
+is_hidden = true

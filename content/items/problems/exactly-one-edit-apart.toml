@@ -1,0 +1,129 @@
+uid = "problem:exactly-one-edit-apart"
+slug = "exactly-one-edit-apart"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Exactly One Edit Apart"
+function_name = "one_edit_apart"
+function_signature = "(a: str, b: str) -> bool"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Slicing", "Index Arithmetic", "Early Return"]
+constraints = ["0 <= len(a), len(b) <= 10^5", "Strings hold lowercase letters"]
+description = "<p>An edit inserts, deletes or replaces one character. Return <code>True</code> if exactly one edit turns <code>a</code> into <code>b</code>.</p>"
+starter_code = '''
+def one_edit_apart(a: str, b: str) -> bool:
+    # Skip the common start, then compare the rest.
+    pass
+'''
+solution_code = '''
+def one_edit_apart(a: str, b: str) -> bool:
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    if len(a) == len(b):
+        return i < len(a) and a[i + 1 :] == b[i + 1 :]
+    return a[i:] == b[i + 1 :]
+'''
+
+[[examples]]
+input = "a = 'cat', b = 'cut'"
+output = "True"
+note = "One letter replaced."
+
+[[examples]]
+input = "a = 'cat', b = 'cart'"
+output = "True"
+note = "One letter inserted."
+
+[[hints]]
+text = "<p>Where must the single edit be?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>At the first place the strings differ.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After it, the remaining parts must be identical, skipping one character in the longer string.</p>"
+
+[[approaches]]
+name = "Try every edit position"
+description = "<p>For each index, test a replacement or an insertion there.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def one_edit_apart(a: str, b: str) -> bool:
+    if len(a) > len(b):
+        a, b = b, a
+    if a == b or len(b) - len(a) > 1:
+        return False
+    skip = len(a) == len(b)
+    return any(a[:i] + b[i] + a[i + skip :] == b for i in range(len(b)))
+'''
+pythonic = "<p>A boolean used in a slice index counts as 0 or 1.</p>"
+
+[[approaches]]
+name = "Check at the first difference"
+description = "<p>Only one position needs testing.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Swapping so that <code>a</code> is never longer leaves just two cases.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Still identical."
+
+[[trace_notes]]
+line = 7
+note = "Equal lengths mean a replacement; otherwise an insertion."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(i, a, b)</code> the first time this line is about to run?"
+answer = "(1, 'cat', 'cut')"
+
+[[test_cases]]
+input = "'cat', 'cut'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'cat', 'cart'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'', ''"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'', 'a'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'abc'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab', 'ba'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'a'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'hello', 'hell'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+expected_output = "True"
+is_hidden = true

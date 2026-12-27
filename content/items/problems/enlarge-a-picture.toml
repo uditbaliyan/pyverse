@@ -1,0 +1,125 @@
+uid = "problem:enlarge-a-picture"
+slug = "enlarge-a-picture"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Enlarge a Picture"
+function_name = "enlarge"
+function_signature = "(picture: list[list[int]], factor: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Iteration"]
+techniques = ["List Comprehension", "List Multiplication"]
+constraints = ["1 <= number of rows, number of columns <= 50", "1 <= factor <= 8", "0 <= picture[r][c] <= 255"]
+description = "<p>Scale a picture up so that each pixel becomes a <code>factor</code> by <code>factor</code> block of the same value. Return the new grid without modifying the input.</p>"
+starter_code = '''
+def enlarge(picture: list[list[int]], factor: int) -> list[list[int]]:
+    # Widen each row, then repeat it.
+    pass
+'''
+solution_code = '''
+def enlarge(picture: list[list[int]], factor: int) -> list[list[int]]:
+    result = []
+    for row in picture:
+        wide = [pixel for pixel in row for _ in range(factor)]
+        result.extend(wide[:] for _ in range(factor))
+    return result
+'''
+
+[[examples]]
+input = "picture = [[1, 2], [3, 4]], factor = 2"
+output = "[[1, 1, 2, 2], [1, 1, 2, 2], [3, 3, 4, 4], [3, 3, 4, 4]]"
+note = "Each value fills a 2 by 2 block."
+
+[[examples]]
+input = "picture = [[7]], factor = 3"
+output = "[[7, 7, 7], [7, 7, 7], [7, 7, 7]]"
+note = "One pixel becomes nine."
+
+[[hints]]
+text = "<p>Treat width and height separately.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>First repeat every pixel within its row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Then repeat the widened row, copying it each time.</p>"
+
+[[approaches]]
+name = "Compute each output cell"
+description = "<p>Loop over the new size and map every position back to its source pixel.</p>"
+time_complexity = "O(r * c * f^2)"
+space_complexity = "O(r * c * f^2)"
+code = '''
+def enlarge(picture: list[list[int]], factor: int) -> list[list[int]]:
+    height, width = len(picture) * factor, len(picture[0]) * factor
+    return [
+        [picture[r // factor][c // factor] for c in range(width)]
+        for r in range(height)
+    ]
+'''
+pythonic = "<p>Integer division maps a large coordinate back to a small one.</p>"
+
+[[approaches]]
+name = "Widen then repeat"
+description = "<p>Each row is widened once and copied, which is proportional to the output size. Here <code>f</code> is the factor.</p>"
+time_complexity = "O(r * c * f^2)"
+space_complexity = "O(r * c * f^2)"
+is_optimal = true
+pythonic = "<p><code>wide[:]</code> makes separate copies so rows do not share one list.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Each pixel repeated sideways."
+
+[[trace_notes]]
+line = 5
+note = "The widened row repeated downward."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>wide</code> the first time this line is about to run?"
+answer = "[1, 1, 2, 2]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]], 2"
+expected_output = "[[1, 1, 2, 2], [1, 1, 2, 2], [3, 3, 4, 4], [3, 3, 4, 4]]"
+
+[[test_cases]]
+input = "[[7]], 3"
+expected_output = "[[7, 7, 7], [7, 7, 7], [7, 7, 7]]"
+
+[[test_cases]]
+input = "[[1, 2, 3]], 1"
+expected_output = "[[1, 2, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0]], 1"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5], [6]], 2"
+expected_output = "[[5, 5], [5, 5], [6, 6], [6, 6]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 9], [9, 9]], 2"
+expected_output = "[[9, 9, 9, 9], [9, 9, 9, 9], [9, 9, 9, 9], [9, 9, 9, 9]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 255]], 4"
+expected_output = "[[0, 0, 0, 0, 255, 255, 255, 255], [0, 0, 0, 0, 255, 255, 255, 255], [0, 0, 0, 0, 255, 255, 255, 255], [0, 0, 0, 0, 255, 255, 255, 255]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [3, 4], [5, 6]], 3"
+expected_output = "[[1, 1, 1, 2, 2, 2], [1, 1, 1, 2, 2, 2], [1, 1, 1, 2, 2, 2], [3, 3, 3, 4, 4, 4], [3, 3, 3, 4, 4, 4], [3, 3, 3, 4, 4, 4], [5, 5, 5, 6, 6, 6], [5, 5, 5, 6, 6, 6], [5, 5, 5, 6, 6, 6]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [7, 8, 9, 10, 11, 12, 13, 14, 15, 16], [14, 15, 16, 17, 18, 19, 20, 21, 22, 23], [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], [28, 29, 30, 31, 32, 33, 34, 35, 36, 37], [35, 36, 37, 38, 39, 40, 41, 42, 43, 44], [42, 43, 44, 45, 46, 47, 48, 49, 50, 51], [49, 50, 51, 52, 53, 54, 55, 56, 57, 58]], 3"
+expected_output = "[[0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9], [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9], [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9], [7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16], [7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16], [7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16], [14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23], [14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23], [14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23], [21, 21, 21, 22, 22, 22, 23, 23, 23, 24, 24, 24, 25, 25, 25, 26, 26, 26, 27, 27, 27, 28, 28, 28, 29, 29, 29, 30, 30, 30], [21, 21, 21, 22, 22, 22, 23, 23, 23, 24, 24, 24, 25, 25, 25, 26, 26, 26, 27, 27, 27, 28, 28, 28, 29, 29, 29, 30, 30, 30], [21, 21, 21, 22, 22, 22, 23, 23, 23, 24, 24, 24, 25, 25, 25, 26, 26, 26, 27, 27, 27, 28, 28, 28, 29, 29, 29, 30, 30, 30], [28, 28, 28, 29, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37], [28, 28, 28, 29, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37], [28, 28, 28, 29, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37], [35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38, 38, 39, 39, 39, 40, 40, 40, 41, 41, 41, 42, 42, 42, 43, 43, 43, 44, 44, 44], [35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38, 38, 39, 39, 39, 40, 40, 40, 41, 41, 41, 42, 42, 42, 43, 43, 43, 44, 44, 44], [35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38, 38, 39, 39, 39, 40, 40, 40, 41, 41, 41, 42, 42, 42, 43, 43, 43, 44, 44, 44], [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48, 49, 49, 49, 50, 50, 50, 51, 51, 51], [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48, 49, 49, 49, 50, 50, 50, 51, 51, 51], [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48, 49, 49, 49, 50, 50, 50, 51, 51, 51], [49, 49, 49, 50, 50, 50, 51, 51, 51, 52, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 58, 58, 58], [49, 49, 49, 50, 50, 50, 51, 51, 51, 52, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 58, 58, 58], [49, 49, 49, 50, 50, 50, 51, 51, 51, 52, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 58, 58, 58]]"
+is_hidden = true

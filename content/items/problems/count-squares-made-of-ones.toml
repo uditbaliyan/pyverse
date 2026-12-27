@@ -1,0 +1,139 @@
+uid = "problem:count-squares-made-of-ones"
+slug = "count-squares-made-of-ones"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Count the Squares Made of Ones"
+difficulty = "medium"
+function_name = "count_one_squares"
+function_signature = "(grid: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Dynamic Programming"]
+techniques = ["Accumulator", "Builtins", "Index Arithmetic"]
+constraints = ["1 <= number of rows, number of columns <= 200", "grid[r][c] is 0 or 1"]
+description = "<p>Count every square block of cells, of any size, that consists entirely of ones.</p>"
+starter_code = '''
+def count_one_squares(grid: list[list[int]]) -> int:
+    # How large a square can end at each cell?
+    pass
+'''
+solution_code = '''
+def count_one_squares(grid: list[list[int]]) -> int:
+    total = 0
+    above = [0] * (len(grid[0]) + 1)
+    for row in grid:
+        current = [0]
+        for c, value in enumerate(row, start=1):
+            side = 1 + min(above[c - 1], above[c], current[-1]) if value else 0
+            current.append(side)
+            total += side
+        above = current
+    return total
+'''
+
+[[examples]]
+input = "grid = [[1, 1], [1, 1]]"
+output = "5"
+note = "Four single cells and one 2 by 2 square."
+
+[[examples]]
+input = "grid = [[0, 1, 1], [1, 1, 1]]"
+output = "6"
+note = "Five single cells and one 2 by 2 square."
+
+[[hints]]
+text = "<p>Count each square at its bottom-right cell.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The number of squares ending there equals the side of the largest one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>That side is 1 plus the smallest of the values above, left and diagonal.</p>"
+
+[[approaches]]
+name = "Grow a square from each corner"
+description = "<p>From each top-left cell, extend the side while the new edge is all ones.</p>"
+time_complexity = "O(r * c * s^2)"
+space_complexity = "O(1)"
+code = '''
+def count_one_squares(grid: list[list[int]]) -> int:
+    rows, cols = len(grid), len(grid[0])
+    total = 0
+    for r in range(rows):
+        for c in range(cols):
+            side = 0
+            while r + side < rows and c + side < cols:
+                bottom = grid[r + side][c : c + side + 1]
+                right = [grid[r + i][c + side] for i in range(side)]
+                if not all(bottom) or not all(right):
+                    break
+                side += 1
+                total += 1
+    return total
+'''
+pythonic = "<p><code>all</code> checks just the newly added edge.</p>"
+
+[[approaches]]
+name = "Side of the largest square per cell"
+description = "<p>A square of side k needs three overlapping squares of side k - 1. Only the previous row is kept.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(c)"
+is_optimal = true
+pythonic = "<p><code>enumerate(row, start=1)</code> lines up with the extra zero column.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Limited by the weakest of three neighbours."
+
+[[trace_notes]]
+line = 9
+note = "One square for every size up to side."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(c, side, above)</code> the first time this line is about to run?"
+answer = "(1, 1, [0, 0, 0])"
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[[0, 1, 1], [1, 1, 1]]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1]]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+expected_output = "14"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0], [0, 1]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1]]"
+expected_output = "733"
+is_hidden = true

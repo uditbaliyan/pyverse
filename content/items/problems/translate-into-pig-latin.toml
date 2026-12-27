@@ -1,0 +1,132 @@
+uid = "problem:translate-into-pig-latin"
+slug = "translate-into-pig-latin"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Translate Into Pig Latin"
+function_name = "pig_latin"
+function_signature = "(sentence: str) -> str"
+trace_case = 1
+patterns = ["Strings", "Simulation"]
+techniques = ["Slicing", "String Join", "String Methods"]
+constraints = ["0 <= len(sentence) <= 1000", "sentence holds lowercase words separated by single spaces"]
+description = "<p>Change each word: if it starts with a vowel (<code>a e i o u</code>), add <code>way</code>. Otherwise move the leading consonants to the end and add <code>ay</code>. A word with no vowel just gets <code>ay</code>.</p>"
+starter_code = '''
+def pig_latin(sentence: str) -> str:
+    # Find the first vowel of each word.
+    pass
+'''
+solution_code = '''
+def pig_latin(sentence: str) -> str:
+    converted = []
+    for word in sentence.split():
+        cut = next((i for i, char in enumerate(word) if char in "aeiou"), len(word))
+        tail = "way" if cut == 0 else "ay"
+        converted.append(word[cut:] + word[:cut] + tail)
+    return " ".join(converted)
+'''
+
+[[examples]]
+input = "sentence = 'hello apple'"
+output = "'ellohay appleway'"
+note = "h moves to the end; apple just gains way."
+
+[[examples]]
+input = "sentence = 'string theory'"
+output = "'ingstray eorythay'"
+note = "str and th are moved whole."
+
+[[hints]]
+text = "<p>What decides where to cut a word?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The position of its first vowel.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use the word length when there is no vowel, so the whole word rotates onto itself.</p>"
+
+[[approaches]]
+name = "Move one consonant at a time"
+description = "<p>Rotate the word until a vowel leads, stopping after a full turn.</p>"
+time_complexity = "O(n * w)"
+space_complexity = "O(n)"
+code = '''
+def pig_latin(sentence: str) -> str:
+    converted = []
+    for word in sentence.split():
+        if word[0] in "aeiou":
+            converted.append(word + "way")
+            continue
+        for _ in word:
+            if word[0] in "aeiou":
+                break
+            word = word[1:] + word[0]
+        converted.append(word + "ay")
+    return " ".join(converted)
+'''
+pythonic = "<p>Each rotation copies the word.</p>"
+
+[[approaches]]
+name = "Cut once at the first vowel"
+description = "<p>Each word is scanned and rebuilt once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>next</code> with a default returns the word length when no vowel exists.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Where the first vowel is."
+
+[[trace_notes]]
+line = 6
+note = "Vowel part first, moved consonants next."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(word, cut)</code> the first time this line is about to run?"
+answer = "('hello', 1)"
+
+[[test_cases]]
+input = "'hello apple'"
+expected_output = "'ellohay appleway'"
+
+[[test_cases]]
+input = "'string theory'"
+expected_output = "'ingstray eorythay'"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'away'"
+is_hidden = true
+
+[[test_cases]]
+input = "'b'"
+expected_output = "'bay'"
+is_hidden = true
+
+[[test_cases]]
+input = "'rhythm'"
+expected_output = "'rhythmay'"
+is_hidden = true
+
+[[test_cases]]
+input = "'egg eat ox'"
+expected_output = "'eggway eatway oxway'"
+is_hidden = true
+
+[[test_cases]]
+input = "'the quick brown fox'"
+expected_output = "'ethay uickqay ownbray oxfay'"
+is_hidden = true
+
+[[test_cases]]
+input = "'programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun programming is fun ok'"
+expected_output = "'ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay ogrammingpray isway unfay okway'"
+is_hidden = true

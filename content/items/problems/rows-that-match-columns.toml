@@ -1,0 +1,122 @@
+uid = "problem:rows-that-match-columns"
+slug = "rows-that-match-columns"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Rows That Match Columns"
+function_name = "matching_pairs"
+function_signature = "(grid: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Hash Map", "Counting"]
+techniques = ["Transpose", "Dictionary Counting"]
+constraints = ["1 <= n <= 200, where grid has n rows and n columns", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>Count the pairs <code>(r, c)</code> for which row <code>r</code> and column <code>c</code> of the square grid hold the same values in the same order.</p>"
+starter_code = '''
+def matching_pairs(grid: list[list[int]]) -> int:
+    # Turn rows and columns into comparable keys.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def matching_pairs(grid: list[list[int]]) -> int:
+    rows = Counter(map(tuple, grid))
+    columns = zip(*grid)
+    return sum(rows[column] for column in columns)
+'''
+
+[[examples]]
+input = "grid = [[3, 1], [1, 1]]"
+output = "2"
+note = "Each row equals the column with the same number."
+
+[[examples]]
+input = "grid = [[1, 2], [3, 4]]"
+output = "0"
+note = "No row appears as a column."
+
+[[hints]]
+text = "<p>How can a whole row be used as a dictionary key?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Make it a tuple.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count the row tuples, then look up every column from <code>zip(*grid)</code>.</p>"
+
+[[approaches]]
+name = "Compare every row with every column"
+description = "<p>Build each column once and compare it with all rows.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n^2)"
+code = '''
+def matching_pairs(grid: list[list[int]]) -> int:
+    columns = [list(column) for column in zip(*grid)]
+    return sum(row == column for row in grid for column in columns)
+'''
+pythonic = "<p>List equality compares element by element.</p>"
+
+[[approaches]]
+name = "Count rows, look up columns"
+description = "<p>Hashing a line costs <code>n</code>, and there are <code>2n</code> lines.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> returns 0 for a column that matches no row.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Each distinct row and how often it occurs."
+
+[[trace_notes]]
+line = 6
+note = "Every column collects its matches."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>dict(rows)</code> the first time this line is about to run?"
+answer = "{(3, 1): 1, (1, 1): 1}"
+
+[[test_cases]]
+input = "[[3, 1], [1, 1]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 2], [2, 2]]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 0], [0, -1]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1], [2, 2, 2], [1, 1, 1]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 0], [1, 0, 1], [0, 1, 0]]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]]"
+expected_output = "300"
+is_hidden = true

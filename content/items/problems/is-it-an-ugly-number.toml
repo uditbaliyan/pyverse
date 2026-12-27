@@ -1,0 +1,137 @@
+uid = "problem:is-it-an-ugly-number"
+slug = "is-it-an-ugly-number"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Only Twos, Threes and Fives"
+function_name = "only_small_factors"
+function_signature = "(n: int) -> bool"
+trace_case = 1
+patterns = ["Math"]
+techniques = ["Modulo", "Early Return", "Integer Division"]
+constraints = ["-10^18 <= n <= 10^18"]
+description = "<p>Return <code>True</code> if <code>n</code> is positive and has no prime factor other than 2, 3 or 5. The number 1 qualifies.</p>"
+starter_code = '''
+def only_small_factors(n: int) -> bool:
+    # Divide the allowed factors out.
+    pass
+'''
+solution_code = '''
+def only_small_factors(n: int) -> bool:
+    if n < 1:
+        return False
+    for factor in (2, 3, 5):
+        while n % factor == 0:
+            n //= factor
+    return n == 1
+'''
+
+[[examples]]
+input = "n = 60"
+output = "True"
+note = "60 = 2 * 2 * 3 * 5."
+
+[[examples]]
+input = "n = 14"
+output = "False"
+note = "14 has the factor 7."
+
+[[hints]]
+text = "<p>What remains after removing every 2, 3 and 5?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep dividing by each while it divides evenly.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The answer is whether 1 is left.</p>"
+
+[[approaches]]
+name = "Find every prime factor"
+description = "<p>Factorise by trial division and check the factors.</p>"
+time_complexity = "O(sqrt(n))"
+space_complexity = "O(log n)"
+code = '''
+def only_small_factors(n: int) -> bool:
+    if n < 1:
+        return False
+    found = set()
+    for small in (2, 3, 5):
+        while n % small == 0:
+            found.add(small)
+            n //= small
+    d = 7
+    while d * d <= n:
+        while n % d == 0:
+            found.add(d)
+            n //= d
+        d += 2
+    if n > 1:
+        found.add(n)
+    return found <= {2, 3, 5}
+'''
+pythonic = "<p><code><=</code> between sets tests for a subset.</p>"
+
+[[approaches]]
+name = "Divide them out"
+description = "<p>Only three divisors matter, and each division shrinks the number.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Looping over the tuple <code>(2, 3, 5)</code> avoids three copies of the loop.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Remove one copy of this factor."
+
+[[trace_notes]]
+line = 7
+note = "Anything left over is another prime."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(n, factor)</code> the first time this line is about to run?"
+answer = "(60, 2)"
+
+[[test_cases]]
+input = "60"
+expected_output = "True"
+
+[[test_cases]]
+input = "14"
+expected_output = "False"
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "-6"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "1000000"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "193491763200000"
+expected_output = "True"
+is_hidden = true

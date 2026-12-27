@@ -1,0 +1,130 @@
+uid = "problem:count-triples-that-form-triangles"
+slug = "count-triples-that-form-triangles"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Count Triples That Form Triangles"
+difficulty = "medium"
+function_name = "count_triangles"
+function_signature = "(sides: list[int]) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Sorting", "Combinatorics"]
+techniques = ["Sorting", "Contribution Technique"]
+constraints = ["0 <= len(sides) <= 2000", "0 <= sides[i] <= 10^6"]
+description = "<p>Return the number of triples of positions whose lengths can form a triangle with positive area.</p>"
+starter_code = '''
+def count_triangles(sides: list[int]) -> int:
+    # Fix the longest side.
+    pass
+'''
+solution_code = '''
+def count_triangles(sides: list[int]) -> int:
+    ordered = sorted(sides)
+    total = 0
+    for longest in range(2, len(ordered)):
+        left, right = 0, longest - 1
+        while left < right:
+            if ordered[left] + ordered[right] > ordered[longest]:
+                total += right - left
+                right -= 1
+            else:
+                left += 1
+    return total
+'''
+
+[[examples]]
+input = "sides = [2, 2, 3, 4]"
+output = "3"
+note = "Two copies of (2,3,4) and one (2,2,3)."
+
+[[examples]]
+input = "sides = [4, 2, 3, 4]"
+output = "4"
+note = "All four triples qualify."
+
+[[hints]]
+text = "<p>For sorted sides a <= b <= c, which inequality needs checking?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only a + b > c.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>With c fixed, move two pointers; if the smallest works with b, so does everything between.</p>"
+
+[[approaches]]
+name = "Check every triple"
+description = "<p>Test each combination.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def count_triangles(sides: list[int]) -> int:
+    return sum(sum(triple) > 2 * max(triple) for triple in combinations(sides, 3))
+'''
+pythonic = "<p>A triangle exists when the sum exceeds twice the longest side.</p>"
+
+[[approaches]]
+name = "Sort and two pointers"
+description = "<p>Each longest side is handled with a single inward sweep.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>total += right - left</code> counts many shortest sides at once.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Every index from left to right - 1 works with this pair."
+
+[[trace_notes]]
+line = 11
+note = "The shortest side is too small."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(left, right, longest)</code> the first time this line is about to run?"
+answer = "(0, 1, 2)"
+
+[[test_cases]]
+input = "[2, 2, 3, 4]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[4, 2, 3, 4]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5, 5]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 38, 75, 12, 49, 86, 23, 60, 97, 34, 71, 8, 45, 82, 19, 56, 93, 30, 67, 4, 41, 78, 15, 52, 89, 26, 63, 100, 37, 74, 11, 48, 85, 22, 59, 96, 33, 70, 7, 44, 81, 18, 55, 92, 29, 66, 3, 40, 77, 14, 51, 88, 25, 62, 99, 36, 73, 10, 47, 84]"
+expected_output = "16549"
+is_hidden = true

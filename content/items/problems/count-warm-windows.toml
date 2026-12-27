@@ -1,0 +1,125 @@
+uid = "problem:count-warm-windows"
+slug = "count-warm-windows"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Count the Warm Stretches"
+function_name = "count_warm_windows"
+function_signature = "(temps: list[int], k: int, threshold: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window"]
+techniques = ["Accumulator", "Counter Variable"]
+constraints = ["1 <= k <= len(temps) <= 10^5", "-100 <= temps[i] <= 100", "-100 <= threshold <= 100"]
+description = "<p>Return how many stretches of <code>k</code> consecutive days have an average temperature of at least <code>threshold</code>.</p>"
+starter_code = '''
+def count_warm_windows(temps: list[int], k: int, threshold: int) -> int:
+    # Keep the sum of the current k days.
+    pass
+'''
+solution_code = '''
+def count_warm_windows(temps: list[int], k: int, threshold: int) -> int:
+    window = sum(temps[:k])
+    needed = k * threshold
+    count = int(window >= needed)
+    for incoming, outgoing in zip(temps[k:], temps):
+        window += incoming - outgoing
+        if window >= needed:
+            count += 1
+    return count
+'''
+
+[[examples]]
+input = "temps = [20, 22, 25, 19, 30, 28], k = 3, threshold = 24"
+output = "2"
+note = "The stretches 25,19,30 and 19,30,28 average at least 24."
+
+[[examples]]
+input = "temps = [5, 5, 5, 5], k = 2, threshold = 5"
+output = "3"
+note = "Every pair averages exactly 5."
+
+[[hints]]
+text = "<p>How does the sum change when the window moves one day?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Add the new day and subtract the one that left.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare sums with <code>k * threshold</code> to avoid dividing.</p>"
+
+[[approaches]]
+name = "Sum every window"
+description = "<p>Add each stretch from scratch.</p>"
+time_complexity = "O(n * k)"
+space_complexity = "O(k)"
+code = '''
+def count_warm_windows(temps: list[int], k: int, threshold: int) -> int:
+    starts = range(len(temps) - k + 1)
+    return sum(sum(temps[i : i + k]) >= k * threshold for i in starts)
+'''
+pythonic = "<p>The outer <code>sum</code> counts how many comparisons are true.</p>"
+
+[[approaches]]
+name = "Fixed-size sliding window"
+description = "<p>Each step updates the sum with two values, so no window is added twice.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>zip(temps[k:], temps)</code> pairs each arriving value with the departing one.</p>"
+
+[[trace_notes]]
+line = 6
+note = "One day enters and one leaves."
+
+[[trace_notes]]
+line = 9
+note = "Every stretch has been checked once."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(window, incoming, outgoing)</code> the first time this line is about to run?"
+answer = "(67, 19, 20)"
+
+[[test_cases]]
+input = "[20, 22, 25, 19, 30, 28], 3, 24"
+expected_output = "2"
+
+[[test_cases]]
+input = "[5, 5, 5, 5], 2, 5"
+expected_output = "3"
+
+[[test_cases]]
+input = "[7], 1, 7"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], 1, 8"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -1, -8], 2, -4"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 3, 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 0, 10, 0], 2, 6"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], 1, 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9, -15, 2, 19, -5, 12, -12, 5, -19, -2, 15, -9, 8, -16, 1, 18, -6, 11, -13, 4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20], 7, 0"
+expected_output = "151"
+is_hidden = true

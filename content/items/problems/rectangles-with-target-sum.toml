@@ -1,0 +1,140 @@
+uid = "problem:rectangles-with-target-sum"
+slug = "rectangles-with-target-sum"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Rectangles With a Target Sum"
+difficulty = "hard"
+function_name = "count_rectangles"
+function_signature = "(grid: list[list[int]], target: int) -> int"
+trace_case = 1
+patterns = ["Matrix", "Prefix Sum", "Hash Map"]
+techniques = ["Dictionary Counting", "Accumulator"]
+constraints = ["1 <= number of rows, number of columns <= 60", "-1000 <= grid[r][c] <= 1000", "-10^6 <= target <= 10^6"]
+description = "<p>Count the axis-aligned rectangular blocks of cells in <code>grid</code> whose values add up to exactly <code>target</code>. A block is defined by its top row, bottom row, left column and right column, so two blocks in different places are counted separately.</p>"
+starter_code = '''
+def count_rectangles(grid: list[list[int]], target: int) -> int:
+    # Count blocks whose sum equals target.
+    pass
+'''
+solution_code = '''
+def count_rectangles(grid: list[list[int]], target: int) -> int:
+    rows, cols = len(grid), len(grid[0])
+    found = 0
+    for top in range(rows):
+        sums = [0] * cols
+        for bottom in range(top, rows):
+            sums = [s + v for s, v in zip(sums, grid[bottom])]
+            seen = {0: 1}
+            running = 0
+            for value in sums:
+                running += value
+                found += seen.get(running - target, 0)
+                seen[running] = seen.get(running, 0) + 1
+    return found
+'''
+
+[[examples]]
+input = "grid = [[1, -1], [-1, 1]], target = 0"
+output = "5"
+note = "Two rows of two, two columns of two, and the whole grid sum to 0."
+
+[[examples]]
+input = "grid = [[2, 2], [2, 2]], target = 4"
+output = "4"
+note = "The four blocks of two equal cells sum to 4."
+
+[[hints]]
+text = "<p>Fix the top and bottom rows. What one-dimensional problem is left?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Squash the rows between them into one column total per column, then count subarrays of that list with the target sum.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a dictionary of prefix sums seen so far and add <code>seen.get(running - target, 0)</code> at each step.</p>"
+
+[[approaches]]
+name = "2D prefix sums"
+description = "<p>Precompute the sum of every top-left block, then evaluate each of the possible rectangles in constant time.</p>"
+time_complexity = "O(r^2 * c^2)"
+space_complexity = "O(r * c)"
+code = '''
+from itertools import accumulate, combinations
+
+def count_rectangles(grid: list[list[int]], target: int) -> int:
+    table = [[0] * (len(grid[0]) + 1)]
+    for row in grid:
+        running = accumulate(row, initial=0)
+        table.append([above + here for above, here in zip(table[-1], running)])
+    return sum(
+        low[right] - low[left] - high[right] + high[left] == target
+        for high, low in combinations(table, 2)
+        for left, right in combinations(range(len(grid[0]) + 1), 2)
+    )
+'''
+pythonic = "<p><code>accumulate(row, initial=0)</code> builds row prefixes with a leading zero, and <code>combinations</code> picks each pair of boundaries once.</p>"
+
+[[approaches]]
+name = "Row pairs plus prefix-sum counting"
+description = "<p>For every pair of boundary rows, keep the column totals up to date and count matching column ranges with a dictionary of prefix sums. This removes one factor of <code>c</code>. Negative values are fine because no window is assumed to grow monotonically.</p>"
+time_complexity = "O(r^2 * c)"
+space_complexity = "O(c)"
+is_optimal = true
+pythonic = "<p>Rebuilding <code>sums</code> with <code>zip</code> adds one new row at a time, and <code>seen.get(running - target, 0)</code> counts every matching left edge at once.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Widening the band by one row only needs one addition per column."
+
+[[trace_notes]]
+line = 12
+note = "Each earlier prefix equal to running - target marks one rectangle ending here."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>sums</code> the first time this line is about to run?"
+answer = "[1, -1]"
+
+[[test_cases]]
+input = "[[1, -1], [-1, 1]], 0"
+expected_output = "5"
+
+[[test_cases]]
+input = "[[2, 2], [2, 2]], 4"
+expected_output = "4"
+
+[[test_cases]]
+input = "[[5]], 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5]], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, 0, 0]], 0"
+expected_output = "18"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-3, -2, -1]], -3"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6]], 100"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 1], [0, 1, 0], [1, 0, 1]], 2"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1], [0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1], [1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0], [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1], [0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1], [1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0], [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1], [0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1], [1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0], [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1], [0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1], [1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0]], 0"
+expected_output = "3988"
+is_hidden = true

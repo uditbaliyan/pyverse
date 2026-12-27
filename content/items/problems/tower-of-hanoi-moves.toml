@@ -1,0 +1,135 @@
+uid = "problem:tower-of-hanoi-moves"
+slug = "tower-of-hanoi-moves"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Tower of Hanoi Moves"
+difficulty = "medium"
+function_name = "hanoi_moves"
+function_signature = "(disks: int) -> list[list[str]]"
+trace_case = 1
+patterns = ["Recursion", "Divide And Conquer"]
+techniques = ["Recursion", "Nested Functions"]
+constraints = ["0 <= disks <= 10"]
+description = "<p>Three pegs are named <code>\"A\"</code>, <code>\"B\"</code> and <code>\"C\"</code>. A stack of <code>disks</code> disks sits on A, largest at the bottom. Move one top disk at a time, never placing a larger disk on a smaller one.</p><p>Return the shortest sequence of moves that transfers the whole stack to C, each move written as <code>[from_peg, to_peg]</code>. The shortest sequence is unique.</p>"
+starter_code = '''
+def hanoi_moves(disks: int) -> list[list[str]]:
+    # Clear the way, move the largest, rebuild.
+    pass
+'''
+solution_code = '''
+def hanoi_moves(disks: int) -> list[list[str]]:
+    moves: list[list[str]] = []
+
+    def move(count: int, source: str, spare: str, target: str) -> None:
+        if count == 0:
+            return
+        move(count - 1, source, target, spare)
+        moves.append([source, target])
+        move(count - 1, spare, source, target)
+
+    move(disks, "A", "B", "C")
+    return moves
+'''
+
+[[examples]]
+input = "disks = 2"
+output = "[['A', 'B'], ['A', 'C'], ['B', 'C']]"
+note = "Park the small disk on B, move the large one, then bring the small one over."
+
+[[examples]]
+input = "disks = 3"
+output = "[['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C']]"
+note = "Seven moves for three disks."
+
+[[hints]]
+text = "<p>Before the largest disk can move, where must all the others be?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Move <code>count - 1</code> disks to the spare peg, move the largest, then move those disks onto it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The two recursive calls swap the roles of the pegs.</p>"
+
+[[approaches]]
+name = "Build whole lists and relabel"
+description = "<p>Return the moves for a smaller stack as a list and rename the pegs for each half. It is direct but copies lists at every level.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(2^n)"
+code = '''
+def hanoi_moves(disks: int) -> list[list[str]]:
+    if disks == 0:
+        return []
+    smaller = hanoi_moves(disks - 1)
+    to_spare = str.maketrans("BC", "CB")
+    from_spare = str.maketrans("AB", "BA")
+    before = [[peg.translate(to_spare) for peg in step] for step in smaller]
+    after = [[peg.translate(from_spare) for peg in step] for step in smaller]
+    return [*before, ["A", "C"], *after]
+'''
+pythonic = "<p><code>str.maketrans</code> and <code>translate</code> swap two peg names in one go.</p>"
+
+[[approaches]]
+name = "Recursive moves with shared output"
+description = "<p>Each call appends to one list, so nothing is copied. There are <code>2^n - 1</code> moves, so no method can be faster.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(2^n)"
+is_optimal = true
+pythonic = "<p>The nested function appends to <code>moves</code> from the enclosing scope, which keeps the peg arguments as the only changing state.</p>"
+
+[[trace_notes]]
+line = 7
+note = "First get the smaller disks out of the way onto the spare peg."
+
+[[trace_notes]]
+line = 8
+note = "Only now is the largest disk of this subproblem free to move."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(count, source, target)</code> the first time this line is about to run?"
+answer = "(1, 'A', 'B')"
+
+[[test_cases]]
+input = "2"
+expected_output = "[['A', 'B'], ['A', 'C'], ['B', 'C']]"
+
+[[test_cases]]
+input = "3"
+expected_output = "[['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C']]"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "[['A', 'C']]"
+is_hidden = true
+
+[[test_cases]]
+input = "4"
+expected_output = "[['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C']]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C']]"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "[['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C']]"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "[['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['C', 'B'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['B', 'A'], ['C', 'B'], ['C', 'A'], ['B', 'A'], ['B', 'C'], ['A', 'C'], ['A', 'B'], ['C', 'B'], ['A', 'C'], ['B', 'A'], ['B', 'C'], ['A', 'C']]"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "[['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['C', 'A'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'A'], ['C', 'A'], ['B', 'C'], ['A', 'B'], ['A', 'C'], ['B', 'C']]"
+is_hidden = true

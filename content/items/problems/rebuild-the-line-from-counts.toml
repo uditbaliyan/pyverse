@@ -1,0 +1,129 @@
+uid = "problem:rebuild-the-line-from-counts"
+slug = "rebuild-the-line-from-counts"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Rebuild the Line From Counts"
+difficulty = "medium"
+function_name = "rebuild_line"
+function_signature = "(people: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Sorting", "Greedy"]
+techniques = ["Sorting", "Precomputed Keys", "List Methods"]
+constraints = ["0 <= len(people) <= 2000", "people[i] = [height, ahead]", "The data describes at least one real queue."]
+description = "<p>A queue was shuffled. Each person remembers their <code>height</code> and how many people <code>ahead</code> of them were at least as tall. Return the queue in its original order.</p>"
+starter_code = '''
+def rebuild_line(people: list[list[int]]) -> list[list[int]]:
+    # Place the tallest first.
+    pass
+'''
+solution_code = '''
+def rebuild_line(people: list[list[int]]) -> list[list[int]]:
+    line = []
+    for height, ahead in sorted(people, key=lambda person: (-person[0], person[1])):
+        line.insert(ahead, [height, ahead])
+    return line
+'''
+
+[[examples]]
+input = "people = [[6, 1], [5, 0], [5, 2], [7, 0]]"
+output = "[[5, 0], [7, 0], [5, 2], [6, 1]]"
+note = "Each count matches the number of people in front who are at least as tall."
+
+[[examples]]
+input = "people = [[2, 1], [1, 2], [3, 0]]"
+output = "[[3, 0], [2, 1], [1, 2]]"
+note = "Everyone is shorter than those ahead, so counts rise."
+
+[[hints]]
+text = "<p>Whose counts are unaffected by shorter people?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The tallest. Place them first; adding shorter people later changes nothing for them.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sort by height descending then count, and insert each at index ahead.</p>"
+
+[[approaches]]
+name = "Pick the next person from the front"
+description = "<p>Repeatedly choose the shortest person whose count equals the number of taller-or-equal people already placed.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n)"
+code = '''
+def rebuild_line(people: list[list[int]]) -> list[list[int]]:
+    waiting = sorted(people)
+    line: list[list[int]] = []
+    while waiting:
+        for person in waiting:
+            if sum(other[0] >= person[0] for other in line) == person[1]:
+                line.append(person)
+                waiting.remove(person)
+                break
+    return line
+'''
+pythonic = "<p><code>break</code> restarts the search after each placement.</p>"
+
+[[approaches]]
+name = "Insert tallest first"
+description = "<p>Everyone already in the line is at least as tall, so the count is exactly the insertion index.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>The key <code>(-person[0], person[1])</code> sorts height downward and count upward.</p>"
+
+[[trace_notes]]
+line = 4
+note = "ahead is the position among those already placed."
+
+[[trace_notes]]
+line = 5
+note = "The queue is restored."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(height, ahead, line)</code> the first time this line is about to run?"
+answer = "(7, 0, [])"
+
+[[test_cases]]
+input = "[[6, 1], [5, 0], [5, 2], [7, 0]]"
+expected_output = "[[5, 0], [7, 0], [5, 2], [6, 1]]"
+
+[[test_cases]]
+input = "[[2, 1], [1, 2], [3, 0]]"
+expected_output = "[[3, 0], [2, 1], [1, 2]]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 0]]"
+expected_output = "[[4, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 1], [2, 2], [2, 0]]"
+expected_output = "[[2, 0], [2, 1], [2, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 0], [1, 0], [3, 0], [2, 0]]"
+expected_output = "[[1, 0], [2, 0], [3, 0], [4, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[6, 1], [1, 3], [6, 2], [6, 0], [1, 1]]"
+expected_output = "[[6, 0], [1, 1], [6, 1], [1, 3], [6, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 1], [7, 3], [9, 2], [9, 0], [8, 1]]"
+expected_output = "[[9, 0], [8, 1], [9, 1], [7, 3], [9, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[12, 19], [9, 20], [10, 31], [1, 51], [6, 3], [9, 11], [6, 27], [8, 6], [5, 8], [13, 24], [5, 34], [12, 13], [4, 69], [4, 41], [2, 90], [3, 79], [7, 43], [4, 13], [16, 9], [4, 27], [14, 6], [15, 9], [17, 5], [10, 47], [13, 19], [3, 4], [14, 14], [11, 32], [3, 34], [2, 74], [17, 1], [8, 56], [13, 9], [3, 64], [11, 11], [13, 14], [10, 15], [2, 42], [12, 7], [12, 31], [11, 18], [1, 68], [5, 73], [6, 15], [14, 2], [4, 55], [16, 5], [10, 39], [2, 10], [17, 0], [14, 10], [15, 15], [9, 47], [12, 25], [15, 3], [5, 60], [9, 38], [11, 25], [8, 26], [5, 47], [3, 19], [10, 7], [15, 6], [11, 39], [3, 49], [2, 26], [13, 29], [9, 29], [5, 21], [6, 63], [15, 0], [15, 12], [17, 4], [12, 1], [1, 85], [17, 2], [13, 4], [14, 18], [16, 3], [1, 34], [14, 22], [1, 0], [8, 46], [6, 39], [7, 32], [9, 2], [2, 58], [16, 1], [8, 16], [10, 23], [7, 54], [8, 36], [17, 3], [16, 7], [7, 10], [7, 21], [11, 4], [16, 11], [6, 51], [1, 17]]"
+expected_output = "[[1, 0], [15, 0], [12, 1], [9, 2], [6, 3], [3, 4], [17, 0], [14, 2], [11, 4], [8, 6], [5, 8], [2, 10], [16, 1], [13, 4], [10, 7], [7, 10], [4, 13], [1, 17], [15, 3], [12, 7], [9, 11], [6, 15], [3, 19], [17, 1], [14, 6], [11, 11], [8, 16], [5, 21], [2, 26], [16, 3], [13, 9], [10, 15], [7, 21], [4, 27], [1, 34], [15, 6], [12, 13], [9, 20], [6, 27], [3, 34], [17, 2], [14, 10], [11, 18], [8, 26], [5, 34], [2, 42], [16, 5], [13, 14], [10, 23], [7, 32], [4, 41], [1, 51], [15, 9], [12, 19], [9, 29], [6, 39], [3, 49], [17, 3], [14, 14], [11, 25], [8, 36], [5, 47], [2, 58], [16, 7], [13, 19], [10, 31], [7, 43], [4, 55], [1, 68], [15, 12], [12, 25], [9, 38], [6, 51], [3, 64], [17, 4], [14, 18], [11, 32], [8, 46], [5, 60], [2, 74], [16, 9], [13, 24], [10, 39], [7, 54], [4, 69], [1, 85], [15, 15], [12, 31], [9, 47], [6, 63], [3, 79], [17, 5], [14, 22], [11, 39], [8, 56], [5, 73], [2, 90], [16, 11], [13, 29], [10, 47]]"
+is_hidden = true

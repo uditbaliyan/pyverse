@@ -1,0 +1,142 @@
+uid = "problem:smaller-values-to-the-right"
+slug = "smaller-values-to-the-right"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Smaller Values to the Right"
+difficulty = "hard"
+function_name = "smaller_to_the_right"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting", "Divide And Conquer", "Merge"]
+techniques = ["Recursion", "Index Arithmetic"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a list where entry <code>i</code> is the number of values after position <code>i</code> that are strictly smaller than <code>nums[i]</code>. Comparing every pair is too slow for the largest inputs.</p>"
+starter_code = '''
+def smaller_to_the_right(nums: list[int]) -> list[int]:
+    # Count while merge sorting.
+    pass
+'''
+solution_code = '''
+def smaller_to_the_right(nums: list[int]) -> list[int]:
+    counts = [0] * len(nums)
+
+    def sort(indexes: list[int]) -> list[int]:
+        if len(indexes) <= 1:
+            return indexes
+        mid = len(indexes) // 2
+        left, right = sort(indexes[:mid]), sort(indexes[mid:])
+        merged, j = [], 0
+        for i in left:
+            while j < len(right) and nums[right[j]] < nums[i]:
+                merged.append(right[j])
+                j += 1
+            counts[i] += j
+            merged.append(i)
+        return merged + right[j:]
+
+    sort(list(range(len(nums))))
+    return counts
+'''
+
+[[examples]]
+input = "nums = [5, 2, 6, 1]"
+output = "[2, 1, 1, 0]"
+note = "After 5 come 2 and 1; after 2 comes 1; after 6 comes 1."
+
+[[examples]]
+input = "nums = [2, 2, 2]"
+output = "[0, 0, 0]"
+note = "Equal values are not smaller."
+
+[[hints]]
+text = "<p>While merge sorting, when does an element from the right half pass one from the left half?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort positions by value. Each right-half item placed before a left-half item is a smaller value on its right.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When a left item is placed, add the number of right items already taken.</p>"
+
+[[approaches]]
+name = "Sorted list of seen values"
+description = "<p>Scan from the right, keeping the values seen in sorted order. Binary search gives the count, but inserting into a list shifts elements.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+from bisect import bisect_left, insort
+
+def smaller_to_the_right(nums: list[int]) -> list[int]:
+    seen: list[int] = []
+    result = []
+    for value in reversed(nums):
+        result.append(bisect_left(seen, value))
+        insort(seen, value)
+    return result[::-1]
+'''
+pythonic = "<p><code>bisect_left</code> counts the strictly smaller values and <code>insort</code> keeps the list ordered.</p>"
+
+[[approaches]]
+name = "Merge sort with counting"
+description = "<p>Every pair is separated into left and right halves exactly once, and the merge counts all such pairs together.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>The nested <code>sort</code> function works on positions, so <code>counts[i]</code> can be updated even though values move.</p>"
+
+[[trace_notes]]
+line = 11
+note = "Right-half values that are smaller jump ahead of this one."
+
+[[trace_notes]]
+line = 14
+note = "j right-half values have overtaken position i."
+
+[[trace_predictions]]
+line = 14
+question = "What is <code>(i, j, right)</code> the first time this line is about to run?"
+answer = "(0, 1, [1])"
+
+[[test_cases]]
+input = "[5, 2, 6, 1]"
+expected_output = "[2, 1, 1, 0]"
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "[0, 0, 0]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[0, 0, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 3, 2, 1]"
+expected_output = "[3, 2, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -1, -3]"
+expected_output = "[2, 1, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, -1000000000, 0]"
+expected_output = "[2, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-99, -10, 79, -31, 58, -52, 37, -73, 16, -94, -5, 84, -26, 63, -47, 42, -68, 21, -89, 0, 89, -21, 68, -42, 47, -63, 26, -84, 5, 94, -16, 73, -37, 52, -58, 31, -79, 10, 99, -11, 78, -32, 57, -53, 36, -74, 15, -95, -6, 83, -27, 62, -48, 41, -69, 20, -90, -1, 88, -22, 67, -43, 46, -64, 25, -85, 4, 93, -17, 72, -38, 51, -59, 30, -80, 9, 98, -12, 77, -33, 56, -54, 35, -75, 14, -96, -7, 82, -28, 61, -49, 40, -70, 19, -91, -2, 87, -23, 66, -44, 45, -65, 24, -86, 3, 92, -18, 71, -39, 50, -60, 29, -81, 8, 97, -13, 76, -34, 55, -55, 34, -76, 13, -97, -8, 81, -29, 60, -50, 39, -71, 18, -92, -3, 86, -24, 65, -45, 44, -66, 23, -87, 2, 91, -19, 70, -40, 49, -61, 28, -82, 7, 96, -14, 75, -35, 54, -56, 33, -77, 12, -98, -9, 80, -30, 59, -51, 38, -72, 17, -93, -4, 85, -25, 64, -46, 43, -67, 22, -88, 1, 90, -20, 69, -41, 48, -62, 27, -83, 6, 95, -15, 74, -36, 53, -57, 32, -78, 11, -99, -10, 79, -31, 58, -52, 37, -73, 16, -94, -5, 84, -26, 63, -47, 42, -68, 21, -89, 0, 89, -21, 68, -42, 47, -63, 26, -84, 5, 94, -16, 73, -37, 52, -58, 31, -79, 10, 99, -11, 78, -32, 57, -53, 36, -74, 15, -95, -6, 83, -27]"
+expected_output = "[0, 111, 221, 84, 194, 58, 167, 32, 140, 6, 113, 219, 87, 192, 61, 166, 36, 140, 11, 114, 216, 89, 190, 64, 165, 40, 140, 16, 115, 213, 91, 188, 67, 164, 44, 140, 21, 116, 210, 93, 186, 70, 163, 48, 140, 26, 117, 4, 94, 183, 72, 161, 51, 139, 30, 117, 9, 95, 180, 74, 158, 53, 137, 33, 116, 13, 95, 176, 75, 155, 55, 135, 36, 115, 17, 95, 172, 76, 152, 57, 133, 39, 114, 21, 95, 3, 76, 148, 58, 130, 41, 112, 24, 94, 7, 76, 144, 59, 126, 42, 109, 26, 92, 10, 75, 139, 59, 122, 43, 106, 28, 90, 13, 74, 134, 59, 118, 44, 103, 30, 88, 16, 73, 2, 58, 113, 44, 99, 31, 85, 18, 71, 5, 57, 108, 44, 94, 31, 81, 19, 68, 7, 55, 102, 43, 89, 31, 77, 20, 65, 9, 53, 96, 42, 84, 31, 73, 21, 62, 11, 51, 1, 40, 78, 30, 68, 21, 58, 12, 48, 3, 38, 72, 29, 62, 20, 53, 12, 44, 4, 35, 65, 27, 56, 19, 48, 12, 40, 5, 32, 58, 25, 50, 18, 43, 12, 36, 6, 29, 0, 22, 43, 16, 37, 11, 31, 6, 25, 1, 19, 36, 14, 30, 9, 25, 5, 20, 1, 15, 28, 11, 23, 7, 19, 4, 15, 1, 11, 20, 8, 16, 5, 13, 3, 10, 1, 7, 12, 5, 9, 3, 7, 2, 5, 1, 3, 0, 1, 1, 0]"
+is_hidden = true

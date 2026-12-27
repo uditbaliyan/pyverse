@@ -1,0 +1,125 @@
+uid = "problem:column-widths-for-printing"
+slug = "column-widths-for-printing"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Column Widths for Printing"
+function_name = "column_widths"
+function_signature = "(grid: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Matrix", "Strings"]
+techniques = ["Type Conversion", "Builtins", "Transpose"]
+constraints = ["1 <= number of rows, number of columns <= 100", "-10^12 <= grid[r][c] <= 10^12"]
+description = "<p>To print the grid in neat columns, each column must be as wide as its longest number, counting a minus sign. Return the width of every column.</p>"
+starter_code = '''
+def column_widths(grid: list[list[int]]) -> list[int]:
+    # Measure the text of each value.
+    pass
+'''
+solution_code = '''
+def column_widths(grid: list[list[int]]) -> list[int]:
+    widths = []
+    for column in zip(*grid):
+        lengths = [len(str(value)) for value in column]
+        widths.append(max(lengths))
+    return widths
+'''
+
+[[examples]]
+input = "grid = [[1, -20], [300, 4], [5, 6]]"
+output = "[3, 3]"
+note = "The widest entries are 300 and -20."
+
+[[examples]]
+input = "grid = [[0]]"
+output = "[1]"
+note = "One digit needs width 1."
+
+[[hints]]
+text = "<p>How long is a number when written?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Convert it to a string and take the length.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Transpose with <code>zip(*grid)</code> and take the maximum per column.</p>"
+
+[[approaches]]
+name = "Track widths row by row"
+description = "<p>Keep a running width for each column and update it cell by cell. It avoids transposing but is written with indexes.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(c)"
+code = '''
+def column_widths(grid: list[list[int]]) -> list[int]:
+    widths = [0] * len(grid[0])
+    for row in grid:
+        for c, value in enumerate(row):
+            widths[c] = max(widths[c], len(str(value)))
+    return widths
+'''
+pythonic = "<p><code>str</code> includes the minus sign.</p>"
+
+[[approaches]]
+name = "Per-column maximum"
+description = "<p>Each column is measured as a whole.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r + c)"
+is_optimal = true
+pythonic = "<p><code>zip(*grid)</code> hands over one column at a time.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Text length of every value in the column."
+
+[[trace_notes]]
+line = 5
+note = "The widest one wins."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(column, lengths)</code> the first time this line is about to run?"
+answer = "((1, 300, 5), [1, 3, 1])"
+
+[[test_cases]]
+input = "[[1, -20], [300, 4], [5, 6]]"
+expected_output = "[3, 3]"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[[-1, -1]]"
+expected_output = "[2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[7], [77], [777]]"
+expected_output = "[3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[10, 10], [10, 10]]"
+expected_output = "[2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1000000000000, -1000000000000]]"
+expected_output = "[13, 14]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5, -5]]"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, -100, 0]]"
+expected_output = "[1, 4, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-270, -640, -1250, -2160, -3430, -5120, -7290, -10000, -13310, -17280, -21970, -27440, -33750, -40960, -49130], [-243, -576, -1125, -1944, -3087, -4608, -6561, -9000, -11979, -15552, -19773, -24696, -30375, -36864, -44217], [-216, -512, -1000, -1728, -2744, -4096, -5832, -8000, -10648, -13824, -17576, -21952, -27000, -32768, -39304], [-189, -448, -875, -1512, -2401, -3584, -5103, -7000, -9317, -12096, -15379, -19208, -23625, -28672, -34391], [-162, -384, -750, -1296, -2058, -3072, -4374, -6000, -7986, -10368, -13182, -16464, -20250, -24576, -29478], [-135, -320, -625, -1080, -1715, -2560, -3645, -5000, -6655, -8640, -10985, -13720, -16875, -20480, -24565], [-108, -256, -500, -864, -1372, -2048, -2916, -4000, -5324, -6912, -8788, -10976, -13500, -16384, -19652], [-81, -192, -375, -648, -1029, -1536, -2187, -3000, -3993, -5184, -6591, -8232, -10125, -12288, -14739], [-54, -128, -250, -432, -686, -1024, -1458, -2000, -2662, -3456, -4394, -5488, -6750, -8192, -9826], [-27, -64, -125, -216, -343, -512, -729, -1000, -1331, -1728, -2197, -2744, -3375, -4096, -4913], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728, 2197, 2744, 3375, 4096, 4913], [54, 128, 250, 432, 686, 1024, 1458, 2000, 2662, 3456, 4394, 5488, 6750, 8192, 9826], [81, 192, 375, 648, 1029, 1536, 2187, 3000, 3993, 5184, 6591, 8232, 10125, 12288, 14739], [108, 256, 500, 864, 1372, 2048, 2916, 4000, 5324, 6912, 8788, 10976, 13500, 16384, 19652], [135, 320, 625, 1080, 1715, 2560, 3645, 5000, 6655, 8640, 10985, 13720, 16875, 20480, 24565], [162, 384, 750, 1296, 2058, 3072, 4374, 6000, 7986, 10368, 13182, 16464, 20250, 24576, 29478], [189, 448, 875, 1512, 2401, 3584, 5103, 7000, 9317, 12096, 15379, 19208, 23625, 28672, 34391], [216, 512, 1000, 1728, 2744, 4096, 5832, 8000, 10648, 13824, 17576, 21952, 27000, 32768, 39304], [243, 576, 1125, 1944, 3087, 4608, 6561, 9000, 11979, 15552, 19773, 24696, 30375, 36864, 44217]]"
+expected_output = "[4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6]"
+is_hidden = true

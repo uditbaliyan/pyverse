@@ -38,6 +38,7 @@ YouTube link from the sheet file, else a YouTube search for the question and the
         </ul>
       {% endif %}
     </header>
+    <div data-lf data-lf-facets="level:Level,topic:Topic" data-lf-progress>
     <div class="sh-tablewrap">
       <table class="sh-table" data-sheet-questions="{{ slugs }}">
         <caption class="sh-sr">Questions in {{ sheet.title }}</caption>
@@ -53,7 +54,7 @@ YouTube link from the sheet file, else a YouTube search for the question and the
         </thead>
         <tbody>
           {% for item in items %}
-            <tr data-slug="{{ item.row.slug }}">
+            <tr data-slug="{{ item.row.slug }}" data-lf-item data-title="{{ item.row.title }}" data-level="{{ item.row.difficulty }}" data-topic="{{ item.row.subject_title }}">
               <td class="sh-n">{{ item.n }}</td>
               <td>
                 <span class="sh-mark" aria-hidden="true"></span>
@@ -74,10 +75,12 @@ YouTube link from the sheet file, else a YouTube search for the question and the
         </tbody>
       </table>
     </div>
+    </div>
     <p class="card-meta sh-back"><a href="/sheets/">← All sheets</a></p>
   </div>
 {% endblock content %}
 {% block extra_js %}
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
   <script src="{% static 'js/sheets.js' %}" defer></script>
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
 {% endblock extra_js %}

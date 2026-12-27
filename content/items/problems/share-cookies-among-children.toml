@@ -1,0 +1,129 @@
+uid = "problem:share-cookies-among-children"
+slug = "share-cookies-among-children"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Share the Cookies"
+function_name = "happy_children"
+function_signature = "(appetites: list[int], cookies: list[int]) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Greedy", "Sorting"]
+techniques = ["Sorting", "Running Counter"]
+constraints = ["0 <= len(appetites), len(cookies) <= 10^4", "1 <= appetites[i], cookies[j] <= 10^9"]
+description = "<p>Child <code>i</code> is happy with a single cookie of size at least <code>appetites[i]</code>. Each child gets at most one cookie. Return the largest number of happy children.</p>"
+starter_code = '''
+def happy_children(appetites: list[int], cookies: list[int]) -> int:
+    # Serve the smallest appetite with the smallest cookie that fits.
+    pass
+'''
+solution_code = '''
+def happy_children(appetites: list[int], cookies: list[int]) -> int:
+    wants = sorted(appetites)
+    served = 0
+    for cookie in sorted(cookies):
+        if served < len(wants) and cookie >= wants[served]:
+            served += 1
+    return served
+'''
+
+[[examples]]
+input = "appetites = [2, 5, 3], cookies = [3, 1, 4]"
+output = "2"
+note = "Cookies 3 and 4 satisfy the children wanting 2 and 3."
+
+[[examples]]
+input = "appetites = [1, 2], cookies = [1, 2, 3]"
+output = "2"
+note = "Both children get one."
+
+[[hints]]
+text = "<p>Which child is easiest to satisfy?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort both lists.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Walk through the cookies; advance to the next child each time one fits.</p>"
+
+[[approaches]]
+name = "Search for each child"
+description = "<p>Give each child, smallest appetite first, the smallest remaining cookie that fits.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(m)"
+code = '''
+def happy_children(appetites: list[int], cookies: list[int]) -> int:
+    jar = sorted(cookies)
+    served = 0
+    for want in sorted(appetites):
+        fit = next((size for size in jar if size >= want), None)
+        if fit is not None:
+            jar.remove(fit)
+            served += 1
+    return served
+'''
+pythonic = "<p><code>next</code> with a default returns <code>None</code> when nothing fits.</p>"
+
+[[approaches]]
+name = "Sort and match"
+description = "<p>A cookie too small for the least hungry waiting child is useless, so one pass suffices.</p>"
+time_complexity = "O(n log n + m log m)"
+space_complexity = "O(n + m)"
+is_optimal = true
+pythonic = "<p>The variable <code>served</code> doubles as the index of the next child.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Does this cookie satisfy the next child?"
+
+[[trace_notes]]
+line = 6
+note = "Yes, move on to the next child."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(cookie, served)</code> the first time this line is about to run?"
+answer = "(3, 0)"
+
+[[test_cases]]
+input = "[2, 5, 3], [3, 1, 4]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 2], [1, 2, 3]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[], [1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], []"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5], [4, 4]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3], [3]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 1, 1], [1, 1]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], [9, 9]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 14, 27, 40, 53, 66, 79, 92, 8, 21, 34, 47, 60, 73, 86, 2, 15, 28, 41, 54, 67, 80, 93, 9, 22, 35, 48, 61, 74, 87, 3, 16, 29, 42, 55, 68, 81, 94, 10, 23, 36, 49, 62, 75, 88, 4, 17, 30, 43, 56, 69, 82, 95, 11, 24, 37, 50, 63, 76, 89, 5, 18, 31, 44, 57, 70, 83, 96, 12, 25, 38, 51, 64, 77, 90, 6, 19, 32, 45, 58, 71, 84, 97, 13, 26, 39, 52, 65, 78, 91, 7, 20, 33, 46, 59, 72, 85, 1, 14, 27, 40, 53, 66, 79, 92, 8, 21, 34, 47, 60, 73, 86, 2, 15, 28, 41, 54, 67, 80, 93, 9, 22, 35, 48, 61, 74, 87, 3, 16, 29, 42, 55, 68, 81, 94, 10, 23, 36, 49, 62, 75, 88, 4, 17, 30, 43, 56, 69, 82, 95, 11, 24, 37, 50, 63, 76, 89, 5, 18, 31, 44, 57, 70, 83, 96, 12, 25, 38, 51, 64, 77, 90, 6, 19, 32, 45, 58, 71, 84, 97, 13, 26, 39, 52, 65, 78, 91, 7, 20, 33, 46, 59, 72, 85, 1, 14, 27, 40, 53, 66], [1, 30, 59, 88, 28, 57, 86, 26, 55, 84, 24, 53, 82, 22, 51, 80, 20, 49, 78, 18, 47, 76, 16, 45, 74, 14, 43, 72, 12, 41, 70, 10, 39, 68, 8, 37, 66, 6, 35, 64, 4, 33, 62, 2, 31, 60, 89, 29, 58, 87, 27, 56, 85, 25, 54, 83, 23, 52, 81, 21, 50, 79, 19, 48, 77, 17, 46, 75, 15, 44, 73, 13, 42, 71, 11, 40, 69, 9, 38, 67, 7, 36, 65, 5, 34, 63, 3, 32, 61, 1, 30, 59, 88, 28, 57, 86, 26, 55, 84, 24, 53, 82, 22, 51, 80, 20, 49, 78, 18, 47, 76, 16, 45, 74, 14, 43, 72, 12, 41, 70, 10, 39, 68, 8, 37, 66, 6, 35, 64, 4, 33, 62, 2, 31, 60, 89, 29, 58, 87, 27, 56, 85, 25, 54, 83, 23, 52, 81, 21, 50, 79, 19, 48, 77, 17, 46, 75, 15, 44, 73, 13, 42, 71, 11, 40, 69, 9, 38, 67, 7, 36, 65, 5, 34, 63, 3, 32, 61, 1, 30]"
+expected_output = "180"
+is_hidden = true

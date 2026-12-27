@@ -1,0 +1,129 @@
+uid = "problem:shortest-palindrome-by-adding-in-front"
+slug = "shortest-palindrome-by-adding-in-front"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Shortest Palindrome by Adding in Front"
+difficulty = "hard"
+function_name = "complete_palindrome"
+function_signature = "(text: str) -> str"
+trace_case = 1
+patterns = ["Strings", "Dynamic Programming"]
+techniques = ["Reverse Slice", "String Indexing"]
+constraints = ["0 <= len(text) <= 5 * 10^4", "text holds lowercase letters"]
+description = "<p>You may add characters only to the front of <code>text</code>. Return the shortest palindrome that can be made this way.</p>"
+starter_code = '''
+def complete_palindrome(text: str) -> str:
+    # Find the longest palindromic prefix quickly.
+    pass
+'''
+solution_code = '''
+def complete_palindrome(text: str) -> str:
+    joined = text + "#" + text[::-1]
+    border = [0] * len(joined)
+    for i in range(1, len(joined)):
+        k = border[i - 1]
+        while k and joined[i] != joined[k]:
+            k = border[k - 1]
+        border[i] = k + (joined[i] == joined[k])
+    keep = border[-1]
+    return text[keep:][::-1] + text
+'''
+
+[[examples]]
+input = "text = 'abab'"
+output = "'babab'"
+note = "The longest palindromic prefix is aba, so only b goes in front."
+
+[[examples]]
+input = "text = 'aacecaaa'"
+output = "'aaacecaaa'"
+note = "aacecaa is already a palindrome, so one a is added."
+
+[[hints]]
+text = "<p>What part of the text can stay as the middle and end of the answer?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>You need the longest prefix that is a palindrome. It equals a suffix of the reversed text.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The prefix function of text + \"#\" + reversed text gives that length.</p>"
+
+[[approaches]]
+name = "Test prefixes from longest"
+description = "<p>Check each prefix for being a palindrome, longest first.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def complete_palindrome(text: str) -> str:
+    for size in range(len(text), -1, -1):
+        if text[:size] == text[:size][::-1]:
+            break
+    return text[size:][::-1] + text
+'''
+pythonic = "<p>The empty prefix is a palindrome, so the loop always breaks.</p>"
+
+[[approaches]]
+name = "Prefix function"
+description = "<p>The last value of the border table is the longest prefix of the text that also ends the reversed text, which is exactly the longest palindromic prefix.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>text[::-1]</code> reverses the string, and the <code>#</code> stops a border from crossing the join.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Fall back to the next shorter border."
+
+[[trace_notes]]
+line = 9
+note = "Length of the palindromic prefix."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>border</code> the first time this line is about to run?"
+answer = "[0, 0, 1, 2, 0, 0, 1, 2, 3]"
+
+[[test_cases]]
+input = "'abab'"
+expected_output = "'babab'"
+
+[[test_cases]]
+input = "'aacecaaa'"
+expected_output = "'aaacecaaa'"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "'aaaa'"
+is_hidden = true
+
+[[test_cases]]
+input = "'abacaba'"
+expected_output = "'abacaba'"
+is_hidden = true
+
+[[test_cases]]
+input = "'race'"
+expected_output = "'ecarace'"
+is_hidden = true
+
+[[test_cases]]
+input = "'abbab'"
+expected_output = "'babbab'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+expected_output = "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+is_hidden = true

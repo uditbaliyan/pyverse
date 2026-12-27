@@ -1,0 +1,137 @@
+uid = "problem:is-the-byte-stream-well-formed"
+slug = "is-the-byte-stream-well-formed"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Is the Byte Stream Well Formed?"
+difficulty = "medium"
+function_name = "valid_stream"
+function_signature = "(data: list[int]) -> bool"
+trace_case = 1
+patterns = ["Bit Manipulation", "Parsing"]
+techniques = ["Bit Shift", "Counter Variable", "Early Return"]
+constraints = ["0 <= len(data) <= 10^5", "0 <= data[i] <= 255"]
+description = "<p>A character is stored in 1 to 4 bytes. A single byte begins with bit <code>0</code>. An <code>n</code>-byte character, for n from 2 to 4, begins with a byte whose top bits are <code>n</code> ones then a zero, followed by <code>n - 1</code> bytes that each begin <code>10</code>. Return <code>True</code> if <code>data</code> splits exactly into such characters. Only these bit patterns matter.</p>"
+starter_code = '''
+def valid_stream(data: list[int]) -> bool:
+    # Track how many continuation bytes are owed.
+    pass
+'''
+solution_code = '''
+def valid_stream(data: list[int]) -> bool:
+    owed = 0
+    for byte in data:
+        if owed:
+            if byte >> 6 != 0b10:
+                return False
+            owed -= 1
+        elif byte >> 5 == 0b110:
+            owed = 1
+        elif byte >> 4 == 0b1110:
+            owed = 2
+        elif byte >> 3 == 0b11110:
+            owed = 3
+        elif byte >> 7:
+            return False
+    return owed == 0
+'''
+
+[[examples]]
+input = "data = [226, 130, 172, 65]"
+output = "True"
+note = "A three-byte character followed by a plain one."
+
+[[examples]]
+input = "data = [195, 40]"
+output = "False"
+note = "The second byte should begin with 10."
+
+[[hints]]
+text = "<p>What does the first byte of a character tell you?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>How many continuation bytes follow.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shift right to compare just the leading bits, and finish with nothing owed.</p>"
+
+[[approaches]]
+name = "Match the bit text"
+description = "<p>Write every byte as eight characters and match a regular expression over the whole stream.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+import re
+
+def valid_stream(data: list[int]) -> bool:
+    text = "".join(format(byte, "08b") for byte in data)
+    shapes = ["0[01]{7}"]
+    shapes += [f"{'1' * n}0[01]{{{7 - n}}}(?:10[01]{{6}}){{{n - 1}}}" for n in (2, 3, 4)]
+    return re.fullmatch(f"(?:{'|'.join(shapes)})*", text) is not None
+'''
+pythonic = "<p><code>fullmatch</code> requires the whole string to fit the pattern.</p>"
+
+[[approaches]]
+name = "One pass with a counter"
+description = "<p>Each byte is either an expected continuation or the start of a new character.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Shifts such as <code>byte >> 6</code> isolate the leading bits, and <code>0b10</code> writes the pattern plainly.</p>"
+
+[[trace_notes]]
+line = 5
+note = "A continuation byte must start with 10."
+
+[[trace_notes]]
+line = 16
+note = "A character cut off at the end is invalid."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(byte, owed)</code> the first time this line is about to run?"
+answer = "(130, 2)"
+
+[[test_cases]]
+input = "[226, 130, 172, 65]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[195, 40]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[128]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[240, 144, 128, 128]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[255]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[194]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169, 65, 194, 169]"
+expected_output = "True"
+is_hidden = true

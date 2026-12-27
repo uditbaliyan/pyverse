@@ -1,0 +1,128 @@
+uid = "problem:count-windows-with-no-repeats"
+slug = "count-windows-with-no-repeats"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Count Windows With No Repeats"
+function_name = "count_distinct_windows"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Hash Map"]
+techniques = ["Dictionary Counting", "Counter Variable"]
+constraints = ["1 <= k <= 10^5", "0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return how many blocks of <code>k</code> consecutive elements of <code>nums</code> contain no repeated value. If <code>k</code> exceeds the length, the answer is <code>0</code>.</p>"
+starter_code = '''
+def count_distinct_windows(nums: list[int], k: int) -> int:
+    # Track counts inside the window.
+    pass
+'''
+solution_code = '''
+def count_distinct_windows(nums: list[int], k: int) -> int:
+    inside = {}
+    total = 0
+    for i, value in enumerate(nums):
+        inside[value] = inside.get(value, 0) + 1
+        if i >= k:
+            old = nums[i - k]
+            inside[old] -= 1
+            if not inside[old]:
+                del inside[old]
+        if len(inside) == k:
+            total += 1
+    return total
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 2, 4, 5], k = 3"
+output = "3"
+note = "1,2,3 and 3,2,4 and 2,4,5 have no repeats."
+
+[[examples]]
+input = "nums = [7, 7, 7], k = 2"
+output = "0"
+note = "Every pair repeats 7."
+
+[[hints]]
+text = "<p>A window of k items has no repeat exactly when it has k different values.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a dictionary of counts for the window.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Delete a key when its count drops to zero so that the size stays accurate.</p>"
+
+[[approaches]]
+name = "Make a set of each window"
+description = "<p>Convert every block to a set and compare sizes.</p>"
+time_complexity = "O(n * k)"
+space_complexity = "O(k)"
+code = '''
+def count_distinct_windows(nums: list[int], k: int) -> int:
+    return sum(len(set(nums[i : i + k])) == k for i in range(len(nums) - k + 1))
+'''
+pythonic = "<p>A <code>set</code> keeps one copy of each value.</p>"
+
+[[approaches]]
+name = "Window of counts"
+description = "<p>The number of keys is the number of distinct values in the window.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+pythonic = "<p><code>inside.get(value, 0)</code> handles a first appearance.</p>"
+
+[[trace_notes]]
+line = 8
+note = "The oldest value leaves."
+
+[[trace_notes]]
+line = 12
+note = "k distinct values in k slots means no repeats."
+
+[[trace_predictions]]
+line = 12
+question = "What is <code>inside</code> the first time this line is about to run?"
+answer = "{1: 1, 2: 1, 3: 1}"
+
+[[test_cases]]
+input = "[1, 2, 3, 2, 4, 5], 3"
+expected_output = "3"
+
+[[test_cases]]
+input = "[7, 7, 7], 2"
+expected_output = "0"
+
+[[test_cases]]
+input = "[], 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 3"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -1], 2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 5, 6, 7], 4"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 2, 2, 3, 3], 2"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28, 7, 19, 2, 18, 5, 25, 16, 9, 4, 1, 0, 1, 4, 9, 16, 25, 5, 18, 2, 19, 7, 28, 20, 14, 10, 8, 8, 10, 14, 20, 28], 5"
+expected_output = "229"
+is_hidden = true

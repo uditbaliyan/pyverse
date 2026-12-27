@@ -1,0 +1,145 @@
+uid = "problem:spread-the-stalls-apart"
+slug = "spread-the-stalls-apart"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Spread the Stalls Apart"
+difficulty = "medium"
+function_name = "widest_min_distance"
+function_signature = "(spots: list[int], stalls: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Greedy", "Sorting"]
+techniques = ["Integer Division", "Counter Variable"]
+constraints = ["2 <= stalls <= len(spots) <= 10^5", "0 <= spots[i] <= 10^9, all different"]
+description = "<p>Choose <code>stalls</code> of the positions in <code>spots</code> so that the smallest distance between any two chosen positions is as large as possible. Return that distance.</p>"
+starter_code = '''
+def widest_min_distance(spots: list[int], stalls: int) -> int:
+    # Search over the distance and check it greedily.
+    pass
+'''
+solution_code = '''
+def widest_min_distance(spots: list[int], stalls: int) -> int:
+    ordered = sorted(spots)
+
+    def fits(gap: int) -> bool:
+        placed, last = 1, ordered[0]
+        for spot in ordered:
+            if spot - last >= gap:
+                placed, last = placed + 1, spot
+        return placed >= stalls
+
+    low, high = 1, ordered[-1] - ordered[0]
+    while low < high:
+        mid = (low + high + 1) // 2
+        if fits(mid):
+            low = mid
+        else:
+            high = mid - 1
+    return low
+'''
+
+[[examples]]
+input = "spots = [1, 2, 8, 4, 9], stalls = 3"
+output = "3"
+note = "Choosing 1, 4 and 8 keeps them at least 3 apart."
+
+[[examples]]
+input = "spots = [0, 10], stalls = 2"
+output = "10"
+note = "Only two spots exist."
+
+[[hints]]
+text = "<p>If a distance d is achievable, what about smaller distances?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Binary search on d; for a fixed d, place stalls as early as possible.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count how many can be placed and compare with the number needed.</p>"
+
+[[approaches]]
+name = "Try each distance in turn"
+description = "<p>Increase the distance from 1 until the greedy placement fails.</p>"
+time_complexity = "O(n * D)"
+space_complexity = "O(n)"
+code = '''
+def widest_min_distance(spots: list[int], stalls: int) -> int:
+    ordered = sorted(spots)
+    best = 0
+    gap = 1
+    while True:
+        placed, last = 1, ordered[0]
+        for spot in ordered:
+            if spot - last >= gap:
+                placed, last = placed + 1, spot
+        if placed < stalls:
+            return best
+        best = gap
+        gap += 1
+'''
+pythonic = "<p>Tuple assignment advances the count and position together.</p>"
+
+[[approaches]]
+name = "Binary search on the answer"
+description = "<p>Feasibility switches from yes to no once, so the largest feasible distance can be bisected. <code>D</code> is the span of the positions.</p>"
+time_complexity = "O(n log D)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Rounding <code>mid</code> upward prevents a loop that never shrinks when <code>low = mid</code>.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Place a stall as soon as it is far enough."
+
+[[trace_notes]]
+line = 14
+note = "Feasible distances are kept."
+
+[[trace_predictions]]
+line = 14
+question = "What is <code>(low, mid, high)</code> the first time this line is about to run?"
+answer = "(1, 5, 8)"
+
+[[test_cases]]
+input = "[1, 2, 8, 4, 9], 3"
+expected_output = "3"
+
+[[test_cases]]
+input = "[0, 10], 2"
+expected_output = "10"
+
+[[test_cases]]
+input = "[5, 4, 3, 2, 1], 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 100, 200], 2"
+expected_output = "200"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 7, 8, 9], 2"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 3, 4, 7, 10], 4"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, 0, 500000000], 3"
+expected_output = "500000000"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 4, 6, 8, 10, 12], 3"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 97, 194, 291, 388, 485, 582, 679, 776, 873, 970, 58, 155, 252, 349, 446], 6"
+expected_output = "194"
+is_hidden = true

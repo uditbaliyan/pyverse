@@ -1,0 +1,135 @@
+uid = "problem:around-the-fuel-circuit"
+slug = "around-the-fuel-circuit"
+subject = "python-basics/lists"
+topic = "practice/array-play"
+title = "Around the Fuel Circuit"
+difficulty = "medium"
+function_name = "start_station"
+function_signature = "(fuel: list[int], cost: list[int]) -> int"
+trace_case = 1
+patterns = ["Greedy", "Arrays"]
+techniques = ["Accumulator", "Early Return"]
+constraints = ["1 <= len(fuel) == len(cost) <= 10^5", "0 <= fuel[i], cost[i] <= 10^4"]
+description = "<p>Stations stand on a circle. At station <code>i</code> you collect <code>fuel[i]</code>, and driving to the next station uses <code>cost[i]</code>. Starting with an empty tank, return the smallest station index from which you can complete one full lap without the tank going below zero, or <code>-1</code> if none works.</p>"
+starter_code = '''
+def start_station(fuel: list[int], cost: list[int]) -> int:
+    # A failed stretch rules out every start inside it.
+    pass
+'''
+solution_code = '''
+def start_station(fuel: list[int], cost: list[int]) -> int:
+    if sum(fuel) < sum(cost):
+        return -1
+    start = tank = 0
+    for i, (gain, spend) in enumerate(zip(fuel, cost)):
+        tank += gain - spend
+        if tank < 0:
+            start, tank = i + 1, 0
+    return start
+'''
+
+[[examples]]
+input = "fuel = [1, 5, 2, 4], cost = [3, 2, 4, 2]"
+output = "1"
+note = "Starting at station 1 the tank stays non-negative."
+
+[[examples]]
+input = "fuel = [2, 3], cost = [3, 3]"
+output = "-1"
+note = "There is not enough fuel in total."
+
+[[hints]]
+text = "<p>When can no start possibly work?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>If the total fuel is less than the total cost. Otherwise, where must a start be?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If the tank goes negative at i, no start up to i works; begin again at i + 1.</p>"
+
+[[approaches]]
+name = "Simulate every start"
+description = "<p>Drive a full lap from each station until one succeeds.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def start_station(fuel: list[int], cost: list[int]) -> int:
+    n = len(fuel)
+    for start in range(n):
+        tank = 0
+        for step in range(n):
+            i = (start + step) % n
+            tank += fuel[i] - cost[i]
+            if tank < 0:
+                break
+        else:
+            return start
+    return -1
+'''
+pythonic = "<p>The <code>else</code> of a <code>for</code> loop runs only when no <code>break</code> happened.</p>"
+
+[[approaches]]
+name = "Single greedy pass"
+description = "<p>Any start inside a failed stretch arrives at the failure with even less fuel, so all can be skipped. Enough total fuel guarantees the final candidate completes the lap.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>zip</code> pairs each station’s gain and cost, and <code>enumerate</code> numbers them.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Net change on this leg."
+
+[[trace_notes]]
+line = 8
+note = "Everything up to here is ruled out."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(i, tank)</code> the first time this line is about to run?"
+answer = "(0, -2)"
+
+[[test_cases]]
+input = "[1, 5, 2, 4], [3, 2, 4, 2]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[2, 3], [3, 3]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[5], [4]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], [2]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3], [3, 3, 3]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 9], [3, 3, 3]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 0, 0, 4], [2, 2, 2, 2]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], [3, 4, 5, 1, 2]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 500], [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1]"
+expected_output = "200"
+is_hidden = true

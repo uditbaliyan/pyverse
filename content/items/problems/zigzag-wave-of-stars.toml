@@ -1,0 +1,135 @@
+uid = "problem:zigzag-wave-of-stars"
+slug = "zigzag-wave-of-stars"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Zigzag Wave"
+function_name = "wave_rows"
+function_signature = "(height: int, width: int) -> list[str]"
+trace_case = 1
+patterns = ["Simulation", "Strings"]
+techniques = ["List Comprehension", "String Join", "State Flag"]
+constraints = ["2 <= height <= 20", "0 <= width <= 100"]
+description = "<p>Draw a wave <code>width</code> columns wide and <code>height</code> rows tall, one star per column. The star starts on the bottom row, climbs one row per column to the top, descends again, and so on. Every row keeps its full width.</p>"
+starter_code = '''
+def wave_rows(height: int, width: int) -> list[str]:
+    # Work out what one row looks like.
+    pass
+'''
+solution_code = '''
+def wave_rows(height: int, width: int) -> list[str]:
+    grid = [[" "] * width for _ in range(height)]
+    row, step = height - 1, -1
+    for col in range(width):
+        grid[row][col] = "*"
+        if row == 0:
+            step = 1
+        elif row == height - 1:
+            step = -1
+        row += step
+    return ["".join(line) for line in grid]
+'''
+
+[[examples]]
+input = "height = 3, width = 9"
+output = "['  *   *  ', ' * * * * ', '*   *   *']"
+note = "Peaks every four columns."
+
+[[examples]]
+input = "height = 2, width = 4"
+output = "[' * *', '* * ']"
+note = "Two rows alternate."
+
+[[hints]]
+text = "<p>Where does the direction change?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>At the top and bottom rows.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the current row and a step of -1 or 1.</p>"
+
+[[approaches]]
+name = "Compute each row from the column"
+description = "<p>The height repeats every <code>2h - 2</code> columns.</p>"
+time_complexity = "O(h * w)"
+space_complexity = "O(h * w)"
+code = '''
+def wave_rows(height: int, width: int) -> list[str]:
+    period = 2 * height - 2
+    rows = []
+    for r in range(height):
+        line = ""
+        for col in range(width):
+            climb = col % period
+            level = min(climb, period - climb)
+            line += "*" if r == height - 1 - level else " "
+        rows.append(line)
+    return rows
+'''
+pythonic = "<p><code>%</code> folds every column into one period.</p>"
+
+[[approaches]]
+name = "Walk the wave"
+description = "<p>Place one star per column into a blank grid.</p>"
+time_complexity = "O(h * w)"
+space_complexity = "O(h * w)"
+is_optimal = true
+pythonic = "<p><code>\"\".join</code> turns each row of cells into a string.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Bounce off the top."
+
+[[trace_notes]]
+line = 5
+note = "One star in this column."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(row, col, step)</code> the first time this line is about to run?"
+answer = "(2, 0, -1)"
+
+[[test_cases]]
+input = "3, 9"
+expected_output = "['  *   *  ', ' * * * * ', '*   *   *']"
+
+[[test_cases]]
+input = "2, 4"
+expected_output = "[' * *', '* * ']"
+
+[[test_cases]]
+input = "2, 0"
+expected_output = "['', '']"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 1"
+expected_output = "[' ', '*']"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 3"
+expected_output = "['   ', '   ', '  *', ' * ', '*  ']"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 12"
+expected_output = "['   *     *  ', '  * *   * * ', ' *   * *   *', '*     *     ']"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 1"
+expected_output = "[' ', ' ', '*']"
+is_hidden = true
+
+[[test_cases]]
+input = "6, 11"
+expected_output = "['     *     ', '    * *    ', '   *   *   ', '  *     *  ', ' *       * ', '*         *']"
+is_hidden = true
+
+[[test_cases]]
+input = "10, 60"
+expected_output = "['         *                 *                 *              ', '        * *               * *               * *             ', '       *   *             *   *             *   *            ', '      *     *           *     *           *     *           ', '     *       *         *       *         *       *         *', '    *         *       *         *       *         *       * ', '   *           *     *           *     *           *     *  ', '  *             *   *             *   *             *   *   ', ' *               * *               * *               * *    ', '*                 *                 *                 *     ']"
+is_hidden = true

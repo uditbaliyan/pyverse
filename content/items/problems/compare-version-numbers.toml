@@ -1,0 +1,131 @@
+uid = "problem:compare-version-numbers"
+slug = "compare-version-numbers"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Compare Version Numbers"
+function_name = "compare_versions"
+function_signature = "(a: str, b: str) -> int"
+trace_case = 1
+patterns = ["Parsing", "Two Pointers"]
+techniques = ["String Methods", "Early Return"]
+constraints = ["1 <= len(a), len(b) <= 500", "Each version is digit groups separated by single dots", "Leading zeros in a group are allowed"]
+description = "<p>Compare two version strings group by group from the left, reading each group as a number. A missing group counts as <code>0</code>. Return <code>-1</code> if <code>a</code> is older than <code>b</code>, <code>1</code> if it is newer, and <code>0</code> if they are equal.</p>"
+starter_code = '''
+def compare_versions(a: str, b: str) -> int:
+    # Compare matching groups as integers.
+    pass
+'''
+solution_code = '''
+def compare_versions(a: str, b: str) -> int:
+    left = a.split(".")
+    right = b.split(".")
+    for i in range(max(len(left), len(right))):
+        x = int(left[i]) if i < len(left) else 0
+        y = int(right[i]) if i < len(right) else 0
+        if x != y:
+            return -1 if x < y else 1
+    return 0
+'''
+
+[[examples]]
+input = "a = '1.2.10', b = '1.2.9'"
+output = "1"
+note = "The third groups are 10 and 9."
+
+[[examples]]
+input = "a = '1.0', b = '1.0.0'"
+output = "0"
+note = "The extra group is 0."
+
+[[hints]]
+text = "<p>Why would comparing the two strings directly go wrong?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Split on dots and compare the groups as integers, position by position.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>0</code> when one version runs out of groups.</p>"
+
+[[approaches]]
+name = "Strip trailing zeros and compare lists"
+description = "<p>Convert each version to a list of integers, drop zeros from the end, and let list comparison do the work.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(n + m)"
+code = '''
+def compare_versions(a: str, b: str) -> int:
+    def key(version: str) -> list[int]:
+        parts = [int(group) for group in version.split(".")]
+        while parts and parts[-1] == 0:
+            parts.pop()
+        return parts
+
+    x, y = key(a), key(b)
+    return (x > y) - (x < y)
+'''
+pythonic = "<p>Lists compare element by element, and <code>(x > y) - (x < y)</code> turns the result into -1, 0 or 1.</p>"
+
+[[approaches]]
+name = "Walk both group lists"
+description = "<p>One index moves through both lists together and returns at the first difference.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(n + m)"
+is_optimal = true
+pythonic = "<p>A conditional expression supplies <code>0</code> for a missing group, so both versions look equally long.</p>"
+
+[[trace_notes]]
+line = 7
+note = "The first differing group decides everything."
+
+[[trace_notes]]
+line = 6
+note = "A version that has run out of groups counts as 0 here."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(x, y)</code> the first time this line is about to run?"
+answer = "(1, 1)"
+
+[[test_cases]]
+input = "'1.2.10', '1.2.9'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'1.0', '1.0.0'"
+expected_output = "0"
+
+[[test_cases]]
+input = "'0', '0'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'2', '10'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'1.01', '1.001'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'1.0.1', '1'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'3.4.5', '3.4.5'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'1', '1.0.0.0.1'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7', '7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.8'"
+expected_output = "-1"
+is_hidden = true

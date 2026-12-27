@@ -1,0 +1,124 @@
+uid = "problem:rotate-the-bits-left"
+slug = "rotate-the-bits-left"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Rotate the Bits Left"
+function_name = "rotate_left"
+function_signature = "(value: int, steps: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Shift", "Bit Mask", "Bitwise OR"]
+constraints = ["0 <= value < 2^32", "0 <= steps <= 10^9"]
+description = "<p>Treat <code>value</code> as 32 bits. Rotate them left by <code>steps</code> places, so that bits leaving the top re-enter at the bottom. Return the result as an unsigned number.</p>"
+starter_code = '''
+def rotate_left(value: int, steps: int) -> int:
+    # Two shifts and a mask.
+    pass
+'''
+solution_code = '''
+def rotate_left(value: int, steps: int) -> int:
+    shift = steps % 32
+    mask = 0xFFFFFFFF
+    high = (value << shift) & mask
+    low = value >> (32 - shift)
+    return high | low
+'''
+
+[[examples]]
+input = "value = 1, steps = 1"
+output = "2"
+note = "The single bit moves up one place."
+
+[[examples]]
+input = "value = 2147483648, steps = 1"
+output = "1"
+note = "The top bit wraps to the bottom."
+
+[[hints]]
+text = "<p>How many rotations make a full turn?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>32, so reduce steps first.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shift left and mask, shift right by the remainder, and combine.</p>"
+
+[[approaches]]
+name = "One step at a time"
+description = "<p>Rotate a single place repeatedly.</p>"
+time_complexity = "O(s)"
+space_complexity = "O(1)"
+code = '''
+def rotate_left(value: int, steps: int) -> int:
+    for _ in range(steps % 32):
+        top = value >> 31
+        value = ((value << 1) & 0xFFFFFFFF) | top
+    return value
+'''
+pythonic = "<p><code>value >> 31</code> is the bit about to fall off.</p>"
+
+[[approaches]]
+name = "Shift both parts"
+description = "<p>The two pieces of the word are moved into place at once.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>& mask</code> discards anything above bit 31, since Python integers do not overflow.</p>"
+
+[[trace_notes]]
+line = 4
+note = "The part that stays inside after shifting left."
+
+[[trace_notes]]
+line = 5
+note = "The part that wrapped around."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(high, low)</code> the first time this line is about to run?"
+answer = "(2, 0)"
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "2"
+
+[[test_cases]]
+input = "2147483648, 1"
+expected_output = "1"
+
+[[test_cases]]
+input = "0, 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 0"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 32"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "4294967295, 7"
+expected_output = "4294967295"
+is_hidden = true
+
+[[test_cases]]
+input = "305419896, 8"
+expected_output = "878082066"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 31"
+expected_output = "2147483649"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 1000000000"
+expected_output = "1"
+is_hidden = true

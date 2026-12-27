@@ -1,0 +1,141 @@
+uid = "problem:earliest-day-for-bouquets"
+slug = "earliest-day-for-bouquets"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Earliest Day for the Bouquets"
+difficulty = "medium"
+function_name = "earliest_bouquet_day"
+function_signature = "(bloom: list[int], bouquets: int, size: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Greedy"]
+techniques = ["Running Counter", "Early Return"]
+constraints = ["1 <= len(bloom) <= 10^5", "1 <= bloom[i] <= 10^9", "1 <= bouquets, size <= 10^5"]
+description = "<p>Flower <code>i</code> opens on day <code>bloom[i]</code> and stays open. One bouquet needs <code>size</code> open flowers that are next to each other, and a flower can be used once.</p><p>Return the earliest day on which <code>bouquets</code> bouquets can be made, or <code>-1</code> if that is impossible.</p>"
+starter_code = '''
+def earliest_bouquet_day(bloom: list[int], bouquets: int, size: int) -> int:
+    # Search over the answer: the day.
+    pass
+'''
+solution_code = '''
+def earliest_bouquet_day(bloom: list[int], bouquets: int, size: int) -> int:
+    if bouquets * size > len(bloom):
+        return -1
+
+    def enough(day: int) -> bool:
+        made = run = 0
+        for opens in bloom:
+            run = run + 1 if opens <= day else 0
+            if run == size:
+                made += 1
+                run = 0
+        return made >= bouquets
+
+    low, high = min(bloom), max(bloom)
+    while low < high:
+        mid = (low + high) // 2
+        if enough(mid):
+            high = mid
+        else:
+            low = mid + 1
+    return low
+'''
+
+[[examples]]
+input = "bloom = [4, 9, 4, 2, 8], bouquets = 2, size = 2"
+output = "9"
+note = "On day 8 only one adjacent pair exists; day 9 opens every flower, giving two pairs."
+
+[[examples]]
+input = "bloom = [1, 2, 3], bouquets = 2, size = 2"
+output = "-1"
+note = "Two bouquets of two need four flowers, but there are three."
+
+[[hints]]
+text = "<p>If it can be done on some day, what about later days?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Write a check for one fixed day, then binary search for the first day that passes.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>In the check, count a run of open neighbours and cut a bouquet whenever the run reaches <code>size</code>.</p>"
+
+[[approaches]]
+name = "Try each bloom day"
+description = "<p>The answer must be one of the bloom days. Test them in increasing order until one works.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def earliest_bouquet_day(bloom: list[int], bouquets: int, size: int) -> int:
+    for day in sorted(set(bloom)):
+        flags = "".join("1" if opens <= day else "0" for opens in bloom)
+        if flags.count("1" * size) >= bouquets:
+            return day
+    return -1
+'''
+pythonic = "<p><code>count</code> on a string counts non-overlapping matches from the left, which is exactly the greedy way to cut bouquets.</p>"
+
+[[approaches]]
+name = "Binary search on the day"
+description = "<p>Feasibility only switches from no to yes as days pass. A greedy pass checks one day in linear time, and binary search finds the switch.</p>"
+time_complexity = "O(n log D)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>The conditional expression <code>run + 1 if opens <= day else 0</code> extends or resets the run in one line.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Without enough flowers no day can work."
+
+[[trace_notes]]
+line = 17
+note = "A feasible day is kept as a candidate; an infeasible one and everything earlier is dropped."
+
+[[trace_predictions]]
+line = 17
+question = "What is <code>(low, mid, high)</code> the first time this line is about to run?"
+answer = "(2, 5, 9)"
+
+[[test_cases]]
+input = "[4, 9, 4, 2, 8], 2, 2"
+expected_output = "9"
+
+[[test_cases]]
+input = "[1, 2, 3], 2, 2"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[5], 1, 1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 2, 1"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3, 3], 2, 2"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 100, 1, 100, 1], 3, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 100, 1, 100, 1], 1, 2"
+expected_output = "100"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, 1], 1, 2"
+expected_output = "1000000000"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 38, 75, 11, 48, 85, 21, 58, 95, 31, 68, 4, 41, 78, 14, 51, 88, 24, 61, 98, 34, 71, 7, 44, 81, 17, 54, 91, 27, 64, 101, 37, 74, 10, 47, 84, 20, 57, 94, 30, 67, 3, 40, 77, 13, 50, 87, 23, 60, 97, 33, 70, 6, 43, 80, 16, 53, 90, 26, 63, 100, 36, 73, 9, 46, 83, 19, 56, 93, 29, 66, 2, 39, 76, 12, 49, 86, 22, 59, 96, 32, 69, 5, 42, 79, 15, 52, 89, 25, 62, 99, 35, 72, 8, 45, 82, 18, 55, 92, 28, 65, 1, 38, 75, 11, 48, 85, 21, 58, 95, 31, 68, 4, 41, 78, 14, 51, 88, 24, 61, 98, 34, 71, 7, 44, 81, 17, 54, 91, 27, 64, 101, 37, 74, 10, 47, 84, 20, 57, 94, 30, 67, 3, 40, 77, 13, 50, 87, 23, 60, 97, 33, 70, 6, 43, 80, 16, 53, 90, 26, 63, 100, 36, 73, 9, 46, 83, 19, 56, 93, 29, 66, 2, 39, 76, 12, 49, 86, 22, 59, 96, 32, 69, 5, 42, 79, 15, 52, 89, 25, 62, 99, 35, 72, 8, 45, 82, 18, 55, 92], 10, 3"
+expected_output = "70"
+is_hidden = true

@@ -1,0 +1,130 @@
+uid = "problem:pairs-with-small-xor"
+slug = "pairs-with-small-xor"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Count Pairs With a Small XOR"
+difficulty = "hard"
+function_name = "count_small_xor_pairs"
+function_signature = "(nums: list[int], limit: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Hash Map", "Counting"]
+techniques = ["Bit Shift", "Bitwise XOR", "Dictionary Counting"]
+constraints = ["0 <= len(nums) <= 10^5", "0 <= nums[i] < 2^20", "0 <= limit <= 2^20"]
+description = "<p>Return the number of pairs of positions <code>i < j</code> with <code>nums[i] ^ nums[j] < limit</code>. Comparing all pairs is too slow for the largest inputs.</p>"
+starter_code = '''
+def count_small_xor_pairs(nums: list[int], limit: int) -> int:
+    # Count by shared prefixes.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def count_small_xor_pairs(nums: list[int], limit: int) -> int:
+    width = max([limit, *nums]).bit_length()
+    ordered = 0
+    for bit in range(width - 1, -1, -1):
+        if not limit >> bit & 1:
+            continue
+        counts = Counter(x >> bit for x in nums)
+        wanted = (limit >> bit) ^ 1
+        ordered += sum(n * counts[prefix ^ wanted] for prefix, n in counts.items())
+    return (ordered - len(nums)) // 2 if limit else 0
+'''
+
+[[examples]]
+input = "nums = [1, 4, 2, 7], limit = 5"
+output = "2"
+note = "Only 1 ^ 2 = 3 and 4 ^ 7 = 3 are below 5."
+
+[[examples]]
+input = "nums = [3, 3, 3], limit = 1"
+output = "3"
+note = "Equal values XOR to 0."
+
+[[hints]]
+text = "<p>When is x < limit, looking at bits from the top?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>When they agree on a prefix and then x has 0 where limit has 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each 1 bit of limit, count pairs whose XOR prefix equals that of limit with the last bit flipped.</p>"
+
+[[approaches]]
+name = "Check all pairs"
+description = "<p>XOR every pair and compare with the limit.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def count_small_xor_pairs(nums: list[int], limit: int) -> int:
+    return sum(a ^ b < limit for a, b in combinations(nums, 2))
+'''
+pythonic = "<p><code>sum</code> counts the true comparisons.</p>"
+
+[[approaches]]
+name = "Prefix counts per bit of the limit"
+description = "<p>Every XOR below the limit first differs from it at exactly one bit where the limit has a 1, so the groups never overlap. The count holds both orders of each pair and each value with itself, so those are removed before halving. There are <code>b</code> bits.</p>"
+time_complexity = "O(n * b)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> groups values by prefix, and a missing partner simply counts as 0.</p>"
+
+[[trace_notes]]
+line = 10
+note = "The XOR prefix that is certainly smaller than the limit."
+
+[[trace_notes]]
+line = 11
+note = "Match every prefix group with its partner group."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>(bit, wanted)</code> the first time this line is about to run?"
+answer = "(2, 0)"
+
+[[test_cases]]
+input = "[1, 4, 2, 7], 5"
+expected_output = "2"
+
+[[test_cases]]
+input = "[3, 3, 3], 1"
+expected_output = "3"
+
+[[test_cases]]
+input = "[], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[9], 100"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 10, 15], 16"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[8, 1, 8, 1], 9"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 751, 478, 205, 956, 683, 410, 137, 888, 615, 342, 69, 820, 547, 274, 1, 752, 479, 206, 957, 684, 411, 138, 889, 616, 343, 70, 821, 548, 275, 2, 753, 480, 207, 958, 685, 412, 139, 890, 617, 344, 71, 822, 549, 276, 3, 754, 481, 208, 959, 686, 413, 140, 891, 618, 345, 72, 823, 550, 277, 4, 755, 482, 209, 960, 687, 414, 141, 892, 619, 346, 73, 824, 551, 278, 5, 756, 483, 210, 961, 688, 415, 142, 893, 620, 347, 74, 825, 552, 279, 6, 757, 484, 211, 962, 689, 416, 143, 894, 621, 348, 75, 826, 553, 280, 7, 758, 485, 212, 963, 690, 417, 144, 895, 622, 349, 76, 827, 554, 281, 8, 759, 486, 213, 964, 691, 418, 145, 896, 623, 350, 77, 828, 555, 282, 9, 760, 487, 214, 965, 692, 419, 146, 897, 624, 351, 78, 829, 556, 283, 10, 761, 488, 215, 966, 693, 420, 147, 898, 625, 352, 79, 830, 557, 284, 11, 762, 489, 216, 967, 694, 421, 148, 899, 626, 353, 80, 831, 558, 285, 12, 763, 490, 217, 968, 695, 422, 149, 900, 627, 354, 81, 832, 559, 286, 13, 764, 491, 218, 969], 300"
+expected_output = "5785"
+is_hidden = true

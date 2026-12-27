@@ -1,0 +1,134 @@
+uid = "problem:longest-uphill-walk"
+slug = "longest-uphill-walk"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Longest Uphill Walk"
+difficulty = "hard"
+function_name = "longest_climb"
+function_signature = "(heights: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Dynamic Programming", "Sorting"]
+techniques = ["Grid Neighbours", "Sorting", "Dict Lookup"]
+constraints = ["1 <= number of rows, number of columns <= 200", "-10^9 <= heights[r][c] <= 10^9"]
+description = "<p>A walk moves up, down, left or right, and every step must go to a strictly higher cell. Return the number of cells in the longest walk, starting anywhere.</p>"
+starter_code = '''
+def longest_climb(heights: list[list[int]]) -> int:
+    # Solve low cells before high ones.
+    pass
+'''
+solution_code = '''
+def longest_climb(heights: list[list[int]]) -> int:
+    cells = sorted((v, r, c) for r, row in enumerate(heights) for c, v in enumerate(row))
+    longest = {}
+    for value, r, c in cells:
+        best = 1
+        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if (x, y) in longest and heights[x][y] < value:
+                best = max(best, longest[x, y] + 1)
+        longest[r, c] = best
+    return max(longest.values())
+'''
+
+[[examples]]
+input = "heights = [[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
+output = "9"
+note = "The walk can follow 1 to 9 around the spiral."
+
+[[examples]]
+input = "heights = [[3, 3], [3, 3]]"
+output = "1"
+note = "Equal heights cannot be stepped between."
+
+[[hints]]
+text = "<p>Can a strictly uphill walk ever revisit a cell?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>No, so the best walk ending at a cell depends only on lower neighbours.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Process cells from lowest to highest.</p>"
+
+[[approaches]]
+name = "Explore every walk"
+description = "<p>Depth-first search from each cell without remembering results.</p>"
+time_complexity = "O(r * c * 3^(r * c))"
+space_complexity = "O(r * c)"
+code = '''
+def longest_climb(heights: list[list[int]]) -> int:
+    def climb(r: int, c: int) -> int:
+        best = 1
+        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if 0 <= x < len(heights) and 0 <= y < len(heights[0]):
+                if heights[x][y] > heights[r][c]:
+                    best = max(best, 1 + climb(x, y))
+        return best
+
+    return max(climb(r, c) for r in range(len(heights)) for c in range(len(heights[0])))
+'''
+pythonic = "<p>The strict increase stops the recursion from looping.</p>"
+
+[[approaches]]
+name = "Dynamic programming in height order"
+description = "<p>Sorting guarantees every lower neighbour is finished first, so no recursion is needed.</p>"
+time_complexity = "O(r * c log(r * c))"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>Tuples sort by height first, and <code>(x, y) in longest</code> also rules out cells outside the grid.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Extend a walk arriving from a lower neighbour."
+
+[[trace_notes]]
+line = 9
+note = "This cell is settled."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(value, best)</code> the first time this line is about to run?"
+answer = "(2, 1)"
+
+[[test_cases]]
+input = "[[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
+expected_output = "9"
+
+[[test_cases]]
+input = "[[3, 3], [3, 3]]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[[7]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4]]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4], [3], [2]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, -4], [0, -3]]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 3, 1], [3, 5, 3], [1, 3, 1]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 1, 9], [1, 9, 1]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 17, 34, 51, 68, 85, 5, 22, 39, 56, 73, 90, 10, 27, 44], [31, 48, 65, 82, 2, 19, 36, 53, 70, 87, 7, 24, 41, 58, 75], [62, 79, 96, 16, 33, 50, 67, 84, 4, 21, 38, 55, 72, 89, 9], [93, 13, 30, 47, 64, 81, 1, 18, 35, 52, 69, 86, 6, 23, 40], [27, 44, 61, 78, 95, 15, 32, 49, 66, 83, 3, 20, 37, 54, 71], [58, 75, 92, 12, 29, 46, 63, 80, 0, 17, 34, 51, 68, 85, 5], [89, 9, 26, 43, 60, 77, 94, 14, 31, 48, 65, 82, 2, 19, 36], [23, 40, 57, 74, 91, 11, 28, 45, 62, 79, 96, 16, 33, 50, 67], [54, 71, 88, 8, 25, 42, 59, 76, 93, 13, 30, 47, 64, 81, 1], [85, 5, 22, 39, 56, 73, 90, 10, 27, 44, 61, 78, 95, 15, 32], [19, 36, 53, 70, 87, 7, 24, 41, 58, 75, 92, 12, 29, 46, 63], [50, 67, 84, 4, 21, 38, 55, 72, 89, 9, 26, 43, 60, 77, 94], [81, 1, 18, 35, 52, 69, 86, 6, 23, 40, 57, 74, 91, 11, 28], [15, 32, 49, 66, 83, 3, 20, 37, 54, 71, 88, 8, 25, 42, 59], [46, 63, 80, 0, 17, 34, 51, 68, 85, 5, 22, 39, 56, 73, 90]]"
+expected_output = "6"
+is_hidden = true

@@ -1,0 +1,147 @@
+uid = "problem:best-median-of-a-long-stretch"
+slug = "best-median-of-a-long-stretch"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Best Median of a Long Stretch"
+difficulty = "hard"
+function_name = "best_median"
+function_signature = "(nums: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Prefix Sum"]
+techniques = ["Accumulator", "Running Maximum", "Ceiling Division"]
+constraints = ["1 <= k <= len(nums) <= 10^5", "1 <= nums[i] <= 10^9"]
+description = "<p>The median of a list of length <code>s</code> is the value at index <code>(s - 1) // 2</code> after sorting, so the lower middle for even lengths. Return the largest median of any contiguous stretch with at least <code>k</code> elements.</p>"
+starter_code = '''
+def best_median(nums: list[int], k: int) -> int:
+    # Ask: can the median be at least x?
+    pass
+'''
+solution_code = '''
+def best_median(nums: list[int], k: int) -> int:
+    ordered = sorted(set(nums))
+
+    def reachable(x: int) -> bool:
+        prefix = [0]
+        lowest = 0
+        for i, value in enumerate(nums, start=1):
+            prefix.append(prefix[-1] + (1 if value >= x else -1))
+            if i >= k:
+                lowest = min(lowest, prefix[i - k])
+                if prefix[i] - lowest > 0:
+                    return True
+        return False
+
+    low, high = 0, len(ordered) - 1
+    while low < high:
+        mid = (low + high + 1) // 2
+        if reachable(ordered[mid]):
+            low = mid
+        else:
+            high = mid - 1
+    return ordered[low]
+'''
+
+[[examples]]
+input = "nums = [1, 9, 2, 8, 7], k = 3"
+output = "8"
+note = "The stretch 9, 2, 8 has lower median 8."
+
+[[examples]]
+input = "nums = [5, 5, 5], k = 2"
+output = "5"
+note = "Every stretch has median 5."
+
+[[hints]]
+text = "<p>Replace each value by +1 if it is at least x and -1 otherwise. What does a median of at least x mean?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The stretch sum is positive.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check for a positive sum of length at least k with prefix sums and a running minimum, and binary search x.</p>"
+
+[[approaches]]
+name = "Sort every stretch"
+description = "<p>Extend from each start keeping the values ordered, and read the median.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n)"
+code = '''
+from bisect import insort
+
+def best_median(nums: list[int], k: int) -> int:
+    best = 0
+    for start in range(len(nums)):
+        window: list[int] = []
+        for value in nums[start:]:
+            insort(window, value)
+            if len(window) >= k:
+                best = max(best, window[(len(window) - 1) // 2])
+    return best
+'''
+pythonic = "<p><code>insort</code> keeps the window sorted as it grows.</p>"
+
+[[approaches]]
+name = "Binary search with a sign transform"
+description = "<p>Whether a median of at least <code>x</code> exists only changes once as <code>x</code> rises, and each check is linear.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>set</code> and <code>sorted</code> limit the search to values that occur.</p>"
+
+[[trace_notes]]
+line = 8
+note = "+1 for large enough values, -1 for the rest."
+
+[[trace_notes]]
+line = 18
+note = "This median is achievable, so aim higher."
+
+[[trace_predictions]]
+line = 18
+question = "What is <code>ordered[mid]</code> the first time this line is about to run?"
+answer = "7"
+
+[[test_cases]]
+input = "[1, 9, 2, 8, 7], 3"
+expected_output = "8"
+
+[[test_cases]]
+input = "[5, 5, 5], 2"
+expected_output = "5"
+
+[[test_cases]]
+input = "[4], 1"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 4"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 1"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 1, 1, 1, 9], 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1], 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 7, 3, 7, 3], 4"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 54, 10, 63, 19, 72, 28, 81, 37, 90, 46, 2, 55, 11, 64, 20, 73, 29, 82, 38, 91, 47, 3, 56, 12, 65, 21, 74, 30, 83, 39, 92, 48, 4, 57, 13, 66, 22, 75, 31, 84, 40, 93, 49, 5, 58, 14, 67, 23, 76, 32, 85, 41, 94, 50, 6, 59, 15, 68, 24, 77, 33, 86, 42, 95, 51, 7, 60, 16, 69, 25, 78, 34, 87, 43, 96, 52, 8, 61, 17, 70, 26, 79, 35, 88, 44, 97, 53, 9, 62, 18, 71, 27, 80, 36, 89, 45, 1, 54, 10, 63, 19, 72, 28, 81, 37, 90, 46, 2, 55, 11, 64, 20, 73, 29, 82, 38, 91, 47, 3], 10"
+expected_output = "53"
+is_hidden = true

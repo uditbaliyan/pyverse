@@ -17,12 +17,14 @@
   <div class="page-container pv-practice pt-7 pb-[90px]">
     {% include "catalog/_crumbs.html" %}
     {% include "components/page_header.html" with title="SQL sheet" meta="Solve them in order. Each problem has a solution." %}
+    <div data-lf data-lf-facets="level:Level,topic:Topic">
     {% regroup rows by category as sections %}
     {% for section in sections %}
+      <section data-lf-group>
       <h2 class="mb-3 mt-8 font-black text-2xl text-ink">{{ section.grouper }} ({{ section.list|length }})</h2>
       <ol class="m-0 list-none border-[3px] border-ink bg-bg p-0 shadow-card">
         {% for c in section.list %}
-          <li class="border-t-[3px] border-ink first:border-t-0">
+          <li class="border-t-[3px] border-ink first:border-t-0" data-lf-item data-title="{{ c.title }}" data-level="{{ c.difficulty }}" data-topic="{{ c.category }}">
             <a href="{% url 'playground:sql-problem' c.id %}"
                class="pv-row grid min-h-11 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 px-3 py-3 no-underline hover:bg-bg-2">
               <span class="font-mono text-xs text-muted">{{ forloop.counter }}</span>
@@ -32,7 +34,10 @@
           </li>
         {% endfor %}
       </ol>
+      </section>
     {% endfor %}
+    </div>
     <p class="mt-4 font-mono text-xs text-muted">The sections after Interview classics are from <a class="underline" href="https://pgexercises.com" target="_blank" rel="noopener">PostgreSQL Exercises</a> by Alisdair Owens (<a class="underline" href="https://github.com/AlisdairO/pgexercises" target="_blank" rel="noopener">source</a>), <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Adapted for SQLite; the adapted text is under the same licence.</p>
   </div>
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
 {% endblock content %}

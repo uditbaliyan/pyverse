@@ -1,0 +1,125 @@
+uid = "problem:collatz-step-count"
+slug = "collatz-step-count"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Collatz Step Count"
+function_name = "collatz_steps"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Recursion", "Math"]
+techniques = ["Recursion", "Conditional Expression", "Modulo"]
+constraints = ["1 <= n <= 10^6"]
+description = "<p>Starting from <code>n</code>, halve the number if it is even, or replace it with <code>3 * n + 1</code> if it is odd. Return how many such steps it takes to reach <code>1</code>.</p>"
+starter_code = '''
+def collatz_steps(n: int) -> int:
+    # One step, then the rest of the journey.
+    pass
+'''
+solution_code = '''
+def collatz_steps(n: int) -> int:
+    if n == 1:
+        return 0
+    following = n // 2 if n % 2 == 0 else 3 * n + 1
+    return 1 + collatz_steps(following)
+'''
+
+[[examples]]
+input = "n = 6"
+output = "8"
+note = "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1."
+
+[[examples]]
+input = "n = 5"
+output = "5"
+note = "5 → 16 → 8 → 4 → 2 → 1."
+
+[[hints]]
+text = "<p>Once you take one step, what problem is left?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The count for <code>n</code> is one more than the count for the next number.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The base case is <code>n == 1</code>, which needs zero steps.</p>"
+
+[[approaches]]
+name = "Build the whole sequence"
+description = "<p>Recursively build the list of values visited and count its items, less one for the start. Copying the list at every level makes it quadratic in the number of steps <code>s</code>.</p>"
+time_complexity = "O(s^2)"
+space_complexity = "O(s^2)"
+code = '''
+def collatz_steps(n: int) -> int:
+    def sequence(value: int) -> list[int]:
+        if value == 1:
+            return [1]
+        return [value, *sequence(3 * value + 1 if value % 2 else value // 2)]
+
+    return len(sequence(n)) - 1
+'''
+pythonic = "<p><code>value % 2</code> is truthy for odd numbers, so no comparison with zero is needed.</p>"
+
+[[approaches]]
+name = "Count on the way back"
+description = "<p>The step count follows its own definition: zero at 1, otherwise one plus the count from the next value. Only one number is kept per call, where <code>s</code> is the number of steps.</p>"
+time_complexity = "O(s)"
+space_complexity = "O(s)"
+is_optimal = true
+pythonic = "<p>A conditional expression picks the next value, and <code>n // 2</code> keeps it an integer.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Even numbers are halved; odd ones are tripled and increased by one."
+
+[[trace_notes]]
+line = 5
+note = "This step is counted on the way back up."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>following</code> the first time this line is about to run?"
+answer = "3"
+
+[[test_cases]]
+input = "6"
+expected_output = "8"
+
+[[test_cases]]
+input = "5"
+expected_output = "5"
+
+[[test_cases]]
+input = "1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "16"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "7"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "27"
+expected_output = "111"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "111"
+is_hidden = true
+
+[[test_cases]]
+input = "837799"
+expected_output = "524"
+is_hidden = true

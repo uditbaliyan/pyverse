@@ -30,11 +30,13 @@ their practice and video links. Cards are plain links; progress is added by shee
         questions, practice each one in your browser, and watch a video walkthrough.
       </p>
     </header>
+    <div data-lf data-lf-facets="kind:Type,group:Group">
     {% for title, cards in groups %}
+      <section data-lf-group>
       <h2 class="sh-group">{{ title }}</h2>
       <ul class="pgh-grid sh-grid">
         {% for card in cards %}
-          <li>
+          <li data-lf-item data-title="{{ card.title }}" data-kind="{{ card.kind }}" data-group="{{ title }}">
             <a class="card group no-underline" href="{{ card.path }}" data-sheet-slugs="{{ card.slugs }}">
               <p class="card-eyebrow mt-2">{{ card.kind }}</p>
               <h3 class="card-title">{{ card.title }}</h3>
@@ -49,12 +51,15 @@ their practice and video links. Cards are plain links; progress is added by shee
           </li>
         {% endfor %}
       </ul>
+      </section>
     {% empty %}
       <p class="pgh-lede">No sheets yet.</p>
     {% endfor %}
+    </div>
   </div>
 {% endblock content %}
 {% block extra_js %}
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>
   <script src="{% static 'js/sheets.js' %}" defer></script>
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
 {% endblock extra_js %}

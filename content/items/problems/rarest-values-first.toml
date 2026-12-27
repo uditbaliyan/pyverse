@@ -1,0 +1,120 @@
+uid = "problem:rarest-values-first"
+slug = "rarest-values-first"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Rarest Values First"
+function_name = "rarest_first"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting", "Counting"]
+techniques = ["Dictionary Counting", "Precomputed Keys"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Rearrange <code>nums</code> so that values appearing fewer times come first. Values with the same count are ordered from small to large, and copies of a value stay together.</p>"
+starter_code = '''
+def rarest_first(nums: list[int]) -> list[int]:
+    # Count first, then sort by count.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def rarest_first(nums: list[int]) -> list[int]:
+    counts = Counter(nums)
+    return sorted(nums, key=lambda x: (counts[x], x))
+'''
+
+[[examples]]
+input = "nums = [4, 4, 1, 2, 2, 2, 3]"
+output = "[1, 3, 4, 4, 2, 2, 2]"
+note = "1 and 3 appear once, 4 twice and 2 three times."
+
+[[examples]]
+input = "nums = [5, 5, 5]"
+output = "[5, 5, 5]"
+note = "Only one distinct value."
+
+[[hints]]
+text = "<p>The sort order depends on something you can measure in one pass.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count occurrences, then sort using the count as the main key.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use the value itself as the second key so copies stay together.</p>"
+
+[[approaches]]
+name = "Count while sorting"
+description = "<p>Ask the list for the count inside the key. It is short but rescans the list for every element.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def rarest_first(nums: list[int]) -> list[int]:
+    return sorted(nums, key=lambda x: (nums.count(x), x))
+'''
+pythonic = "<p><code>count</code> is convenient, but each call is a full pass.</p>"
+
+[[approaches]]
+name = "Counter then sort"
+description = "<p>One pass builds the counts, and the sort looks each one up in constant time.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> does the tallying, and the tuple key orders by count then value.</p>"
+
+[[trace_notes]]
+line = 4
+note = "One pass gives every frequency."
+
+[[trace_notes]]
+line = 5
+note = "Equal values share a key, so they end up adjacent."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>dict(counts)</code> the first time this line is about to run?"
+answer = "{4: 2, 1: 1, 2: 3, 3: 1}"
+
+[[test_cases]]
+input = "[4, 4, 1, 2, 2, 2, 3]"
+expected_output = "[1, 3, 4, 4, 2, 2, 2]"
+
+[[test_cases]]
+input = "[5, 5, 5]"
+expected_output = "[5, 5, 5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 1]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, -2, -2]"
+expected_output = "[-2, -2, -1, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 9, 0]"
+expected_output = "[9, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 2, 1, 3, 3]"
+expected_output = "[1, 1, 2, 2, 3, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2, 8, 16, 9, 4, 1, 0, 1, 4, 9, 16, 8, 2, 15, 13, 13, 15, 2]"
+expected_output = "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]"
+is_hidden = true

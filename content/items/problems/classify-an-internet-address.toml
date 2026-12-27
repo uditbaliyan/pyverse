@@ -1,0 +1,142 @@
+uid = "problem:classify-an-internet-address"
+slug = "classify-an-internet-address"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "What Kind of Address Is It?"
+difficulty = "medium"
+function_name = "address_kind"
+function_signature = "(text: str) -> str"
+trace_case = 1
+patterns = ["Parsing", "Strings"]
+techniques = ["String Methods", "Early Return", "Builtins"]
+constraints = ["0 <= len(text) <= 100"]
+description = "<p>Return <code>\"IPv4\"</code>, <code>\"IPv6\"</code> or <code>\"neither\"</code>. IPv4 here is four numbers from 0 to 255 joined by dots, without leading zeros. IPv6 here is eight groups of 1 to 4 hexadecimal digits joined by colons; shortened forms are not allowed.</p>"
+starter_code = '''
+def address_kind(text: str) -> str:
+    # Split on the separator and validate every part.
+    pass
+'''
+solution_code = '''
+def address_kind(text: str) -> str:
+    digits = "0123456789"
+    hexadecimal = digits + "abcdefABCDEF"
+    parts = text.split(".")
+    if len(parts) == 4 and all(
+        part
+        and all(c in digits for c in part)
+        and str(int(part)) == part
+        and int(part) <= 255
+        for part in parts
+    ):
+        return "IPv4"
+    groups = text.split(":")
+    if len(groups) == 8 and all(
+        1 <= len(group) <= 4 and all(c in hexadecimal for c in group)
+        for group in groups
+    ):
+        return "IPv6"
+    return "neither"
+'''
+
+[[examples]]
+input = "text = '192.168.0.1'"
+output = "'IPv4'"
+note = "Four numbers in range."
+
+[[examples]]
+input = "text = '2001:db8:0:0:0:0:2:1'"
+output = "'IPv6'"
+note = "Eight valid groups."
+
+[[hints]]
+text = "<p>Which separator tells the two apart?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Split, check the number of parts, then check each part.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Comparing with <code>str(int(part))</code> rejects leading zeros.</p>"
+
+[[approaches]]
+name = "One regular expression each"
+description = "<p>Write both formats as patterns.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+code = '''
+import re
+
+def address_kind(text: str) -> str:
+    octet = "(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])"
+    if re.fullmatch(rf"{octet}(\.{octet}){{3}}", text):
+        return "IPv4"
+    if re.fullmatch("[0-9a-fA-F]{1,4}(:[0-9a-fA-F]{1,4}){7}", text):
+        return "IPv6"
+    return "neither"
+'''
+pythonic = "<p><code>fullmatch</code> rejects extra characters at either end.</p>"
+
+[[approaches]]
+name = "Split and validate"
+description = "<p>Each rule appears as a readable condition.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>all</code> stops at the first bad part, and testing <code>part</code> first guards against empty pieces.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Try the dotted form first."
+
+[[trace_notes]]
+line = 12
+note = "Four good numbers."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>parts</code> the first time this line is about to run?"
+answer = "['192', '168', '0', '1']"
+
+[[test_cases]]
+input = "'192.168.0.1'"
+expected_output = "'IPv4'"
+
+[[test_cases]]
+input = "'2001:db8:0:0:0:0:2:1'"
+expected_output = "'IPv6'"
+
+[[test_cases]]
+input = "''"
+expected_output = "'neither'"
+is_hidden = true
+
+[[test_cases]]
+input = "'0.0.0.0'"
+expected_output = "'IPv4'"
+is_hidden = true
+
+[[test_cases]]
+input = "'256.1.1.1'"
+expected_output = "'neither'"
+is_hidden = true
+
+[[test_cases]]
+input = "'01.2.3.4'"
+expected_output = "'neither'"
+is_hidden = true
+
+[[test_cases]]
+input = "'1.2.3'"
+expected_output = "'neither'"
+is_hidden = true
+
+[[test_cases]]
+input = "'2001:db8::1'"
+expected_output = "'neither'"
+is_hidden = true
+
+[[test_cases]]
+input = "'ABCD:ef01:2345:6789:abcd:EF01:2345:6789'"
+expected_output = "'IPv6'"
+is_hidden = true

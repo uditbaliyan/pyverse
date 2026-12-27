@@ -1,0 +1,125 @@
+uid = "problem:butterfly-of-stars"
+slug = "butterfly-of-stars"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Butterfly"
+function_name = "butterfly_rows"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Repetition", "Reverse Slice"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Draw a butterfly of size <code>n</code>: <code>2n - 1</code> rows, each <code>2n</code> wide. Row <code>i</code> counted from 1 up to <code>n</code> has <code>i</code> stars at the left and <code>i</code> at the right with spaces between; the rows below mirror those above. For <code>n = 0</code> return an empty list.</p>"
+starter_code = '''
+def butterfly_rows(n: int) -> list[str]:
+    # Work out what one row looks like.
+    pass
+'''
+solution_code = '''
+def butterfly_rows(n: int) -> list[str]:
+    top = []
+    for i in range(1, n + 1):
+        wing = "*" * i
+        top.append(wing + " " * (2 * (n - i)) + wing)
+    return top + top[-2::-1]
+'''
+
+[[examples]]
+input = "n = 3"
+output = "['*    *', '**  **', '******', '**  **', '*    *']"
+note = "Wings meet in the middle row."
+
+[[examples]]
+input = "n = 4"
+output = "['*      *', '**    **', '***  ***', '********', '***  ***', '**    **', '*      *']"
+note = "The pattern is symmetric both ways."
+
+[[hints]]
+text = "<p>How does the gap change as the wings grow?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It shrinks by two each row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Build the top half and add it reversed, without repeating the middle row.</p>"
+
+[[approaches]]
+name = "Cell by cell"
+description = "<p>Decide each position from its distance to the sides.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def butterfly_rows(n: int) -> list[str]:
+    rows = []
+    for r in range(2 * n - 1):
+        wing = min(r + 1, 2 * n - 1 - r)
+        rows.append("".join("*" if c < wing or c >= 2 * n - wing else " " for c in range(2 * n)))
+    return rows
+'''
+pythonic = "<p><code>min</code> gives the wing width for both halves.</p>"
+
+[[approaches]]
+name = "Mirror the top half"
+description = "<p>Only the top half is built.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>top[-2::-1]</code> is the top reversed without its last row.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Wing, gap, wing."
+
+[[trace_notes]]
+line = 6
+note = "Mirror downward."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>top</code> the first time this line is about to run?"
+answer = "['*    *', '**  **', '******']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['*    *', '**  **', '******', '**  **', '*    *']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['*      *', '**    **', '***  ***', '********', '***  ***', '**    **', '*      *']"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "['**']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['*  *', '****', '*  *']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['*        *', '**      **', '***    ***', '****  ****', '**********', '****  ****', '***    ***', '**      **', '*        *']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['*          *', '**        **', '***      ***', '****    ****', '*****  *****', '************', '*****  *****', '****    ****', '***      ***', '**        **', '*          *']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['*                *', '**              **', '***            ***', '****          ****', '*****        *****', '******      ******', '*******    *******', '********  ********', '******************', '********  ********', '*******    *******', '******      ******', '*****        *****', '****          ****', '***            ***', '**              **', '*                *']"
+is_hidden = true
+
+[[test_cases]]
+input = "20"
+expected_output = "['*                                      *', '**                                    **', '***                                  ***', '****                                ****', '*****                              *****', '******                            ******', '*******                          *******', '********                        ********', '*********                      *********', '**********                    **********', '***********                  ***********', '************                ************', '*************              *************', '**************            **************', '***************          ***************', '****************        ****************', '*****************      *****************', '******************    ******************', '*******************  *******************', '****************************************', '*******************  *******************', '******************    ******************', '*****************      *****************', '****************        ****************', '***************          ***************', '**************            **************', '*************              *************', '************                ************', '***********                  ***********', '**********                    **********', '*********                      *********', '********                        ********', '*******                          *******', '******                            ******', '*****                              *****', '****                                ****', '***                                  ***', '**                                    **', '*                                      *']"
+is_hidden = true

@@ -1,0 +1,124 @@
+uid = "problem:xor-of-many-ranges"
+slug = "xor-of-many-ranges"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "XOR of Many Ranges"
+difficulty = "medium"
+function_name = "range_xors"
+function_signature = "(nums: list[int], queries: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Bit Manipulation", "Prefix Sum"]
+techniques = ["Bitwise XOR", "Accumulator", "List Comprehension"]
+constraints = ["1 <= len(nums) <= 10^5", "0 <= len(queries) <= 10^5", "queries[i] = [l, r] with 0 <= l <= r < len(nums)", "0 <= nums[i] < 2^30"]
+description = "<p>For each query <code>[l, r]</code>, return the XOR of the values from index <code>l</code> to <code>r</code> inclusive.</p>"
+starter_code = '''
+def range_xors(nums: list[int], queries: list[list[int]]) -> list[int]:
+    # XOR cancels itself.
+    pass
+'''
+solution_code = '''
+def range_xors(nums: list[int], queries: list[list[int]]) -> list[int]:
+    prefix = [0]
+    for value in nums:
+        prefix.append(prefix[-1] ^ value)
+    return [prefix[r + 1] ^ prefix[l] for l, r in queries]
+'''
+
+[[examples]]
+input = "nums = [1, 3, 4, 8], queries = [[0, 1], [1, 2], [0, 3]]"
+output = "[2, 7, 14]"
+note = "1^3 = 2, 3^4 = 7 and 1^3^4^8 = 14."
+
+[[examples]]
+input = "nums = [5, 5], queries = [[0, 1]]"
+output = "[0]"
+note = "Equal values cancel."
+
+[[hints]]
+text = "<p>Is there an analogue of prefix sums for XOR?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Yes: XOR of a prefix.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The range is prefix[r + 1] ^ prefix[l].</p>"
+
+[[approaches]]
+name = "Fold each range"
+description = "<p>XOR the slice of every query.</p>"
+time_complexity = "O(q * n)"
+space_complexity = "O(n)"
+code = '''
+from functools import reduce
+from operator import xor
+
+def range_xors(nums: list[int], queries: list[list[int]]) -> list[int]:
+    return [reduce(xor, nums[l : r + 1], 0) for l, r in queries]
+'''
+pythonic = "<p><code>reduce</code> applies <code>xor</code> across the slice.</p>"
+
+[[approaches]]
+name = "Prefix XOR"
+description = "<p>The shared beginning appears twice and cancels out.</p>"
+time_complexity = "O(n + q)"
+space_complexity = "O(n + q)"
+is_optimal = true
+pythonic = "<p><code>prefix[-1] ^ value</code> extends the running XOR.</p>"
+
+[[trace_notes]]
+line = 4
+note = "XOR of everything so far."
+
+[[trace_notes]]
+line = 5
+note = "Two lookups per query."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>prefix</code> the first time this line is about to run?"
+answer = "[0, 1, 2, 6, 14]"
+
+[[test_cases]]
+input = "[1, 3, 4, 8], [[0, 1], [1, 2], [0, 3]]"
+expected_output = "[2, 7, 14]"
+
+[[test_cases]]
+input = "[5, 5], [[0, 1]]"
+expected_output = "[0]"
+
+[[test_cases]]
+input = "[7], []"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], [[0, 0]]"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], [[0, 2], [1, 1]]"
+expected_output = "[0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 4, 8], [[3, 3], [2, 3]]"
+expected_output = "[8, 12]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1023, 511, 255], [[0, 2]]"
+expected_output = "[767]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 9, 9, 9, 9], [[0, 4], [1, 4]]"
+expected_output = "[9, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 506952113, 1013904226, 447114515, 954066628, 387276917, 894229030, 327439319, 834391432, 267601721, 774553834, 207764123, 714716236, 147926525, 654878638, 88088927, 595041040, 28251329, 535203442, 1042155555, 475365844, 982317957, 415528246, 922480359, 355690648, 862642761, 295853050, 802805163, 236015452, 742967565, 176177854, 683129967, 116340256, 623292369, 56502658, 563454771, 1070406884, 503617173, 1010569286, 443779575, 950731688, 383941977, 890894090, 324104379, 831056492, 264266781, 771218894, 204429183, 711381296, 144591585, 651543698, 84753987, 591706100, 24916389, 531868502, 1038820615, 472030904, 978983017, 412193306, 919145419, 352355708, 859307821, 292518110, 799470223, 232680512, 739632625, 172842914, 679795027, 113005316, 619957429, 53167718, 560119831, 1067071944, 500282233, 1007234346, 440444635, 947396748, 380607037, 887559150, 320769439, 827721552, 260931841, 767883954, 201094243, 708046356, 141256645, 648208758, 81419047, 588371160, 21581449, 528533562, 1035485675, 468695964, 975648077, 408858366, 915810479, 349020768, 855972881, 289183170, 796135283, 229345572, 736297685, 169507974, 676460087, 109670376, 616622489, 49832778, 556784891, 1063737004, 496947293, 1003899406, 437109695, 944061808, 377272097, 884224210, 317434499, 824386612, 257596901, 764549014, 197759303, 704711416, 137921705, 644873818, 78084107, 585036220, 18246509, 525198622, 1032150735, 465361024, 972313137, 405523426, 912475539, 345685828, 852637941, 285848230, 792800343, 226010632, 732962745, 166173034, 673125147, 106335436, 613287549, 46497838, 553449951, 1060402064, 493612353, 1000564466, 433774755, 940726868, 373937157], [[0, 149], [1, 148], [2, 147], [3, 146], [4, 145], [5, 144], [6, 143], [7, 142], [8, 141], [9, 140], [10, 139], [11, 138], [12, 137], [13, 136], [14, 135], [15, 134], [16, 133], [17, 132], [18, 131], [19, 130], [20, 129], [21, 128], [22, 127], [23, 126], [24, 125], [25, 124], [26, 123], [27, 122], [28, 121], [29, 120], [30, 119], [31, 118], [32, 117], [33, 116], [34, 115], [35, 114], [36, 113], [37, 112], [38, 111], [39, 110], [40, 109], [41, 108], [42, 107], [43, 106], [44, 105], [45, 104], [46, 103], [47, 102], [48, 101], [49, 100], [50, 99], [51, 98], [52, 97], [53, 96], [54, 95], [55, 94], [56, 93], [57, 92], [58, 91], [59, 90]]"
+expected_output = "[340993489, 35320276, 608162353, 25936368, 546228753, 87605652, 756666993, 950661512, 703079025, 1021176196, 897065585, 860746112, 919097969, 937556356, 843608689, 973207944, 776497777, 1072548244, 718823953, 56470000, 627599921, 13220308, 570006225, 79212840, 755940049, 959166756, 681552593, 1033537824, 875340497, 839215396, 877439697, 889551144, 807457489, 966097172, 764474097, 1009086960, 688185873, 11880916, 653582897, 12923336, 560001585, 72688068, 768608817, 971383232, 676278833, 1023881668, 877541937, 837292488, 937245233, 911796692, 862792209, 986505712, 788351601, 1052565908, 722301521, 36237736, 664631889, 26792356, 539849297, 84189600]"
+is_hidden = true

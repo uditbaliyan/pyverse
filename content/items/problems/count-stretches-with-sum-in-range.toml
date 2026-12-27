@@ -1,0 +1,142 @@
+uid = "problem:count-stretches-with-sum-in-range"
+slug = "count-stretches-with-sum-in-range"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Stretches With a Sum in Range"
+difficulty = "hard"
+function_name = "count_range_sums"
+function_signature = "(nums: list[int], low: int, high: int) -> int"
+trace_case = 1
+patterns = ["Divide And Conquer", "Prefix Sum", "Merge"]
+techniques = ["Recursion", "Accumulator", "Two Pointers"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9", "low <= high"]
+description = "<p>Count the contiguous stretches whose sum lies between <code>low</code> and <code>high</code>, inclusive. Values may be negative, and checking every stretch is too slow for the largest inputs.</p>"
+starter_code = '''
+def count_range_sums(nums: list[int], low: int, high: int) -> int:
+    # Count pairs of prefix sums while merge sorting them.
+    pass
+'''
+solution_code = '''
+from itertools import accumulate
+
+def count_range_sums(nums: list[int], low: int, high: int) -> int:
+    def solve(sums: list[int]) -> tuple[int, list[int]]:
+        if len(sums) <= 1:
+            return 0, sums
+        mid = len(sums) // 2
+        left_count, left = solve(sums[:mid])
+        right_count, right = solve(sums[mid:])
+        found = left_count + right_count
+        start = end = 0
+        for value in left:
+            while start < len(right) and right[start] - value < low:
+                start += 1
+            while end < len(right) and right[end] - value <= high:
+                end += 1
+            found += end - start
+        return found, sorted(left + right)
+
+    return solve(list(accumulate(nums, initial=0)))[0]
+'''
+
+[[examples]]
+input = "nums = [-2, 5, -1], low = -2, high = 2"
+output = "3"
+note = "The stretches -2, -1 and the whole list."
+
+[[examples]]
+input = "nums = [1, 1, 1], low = 2, high = 2"
+output = "2"
+note = "The two pairs of ones."
+
+[[hints]]
+text = "<p>A stretch sum is a difference of two prefix sums.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count pairs i < j with low <= p[j] - p[i] <= high.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>In merge sort, for each left value two pointers into the sorted right half bound the valid partners.</p>"
+
+[[approaches]]
+name = "Check every pair of prefixes"
+description = "<p>Compare each prefix sum with all earlier ones.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def count_range_sums(nums: list[int], low: int, high: int) -> int:
+    seen = [0]
+    running = found = 0
+    for value in nums:
+        running += value
+        found += sum(low <= running - earlier <= high for earlier in seen)
+        seen.append(running)
+    return found
+'''
+pythonic = "<p>A chained comparison states the range test.</p>"
+
+[[approaches]]
+name = "Divide and conquer on prefix sums"
+description = "<p>Pairs across the middle are counted with two forward-only pointers. Sorting two already sorted halves is linear for Python’s sort.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>accumulate</code> with <code>initial=0</code> builds the prefixes, and <code>sorted</code> merges the two runs.</p>"
+
+[[trace_notes]]
+line = 13
+note = "Skip partners that give too small a sum."
+
+[[trace_notes]]
+line = 17
+note = "All partners in this window qualify."
+
+[[trace_predictions]]
+line = 17
+question = "What is <code>(value, start, end)</code> the first time this line is about to run?"
+answer = "(0, 0, 1)"
+
+[[test_cases]]
+input = "[-2, 5, -1], -2, 2"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 1, 1], 2, 2"
+expected_output = "2"
+
+[[test_cases]]
+input = "[], 0, 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0], 0, 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 1, 4"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], 0, 0"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, -1], -2, -1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, -3, 3, -3], 0, 0"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[-10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3, -2, -7, 9, 4, -1, -6, 10, 5, 0, -5, -10, 6, 1, -4, -9, 7, 2, -3, -8, 8, 3], -5, 5"
+expected_output = "8996"
+is_hidden = true

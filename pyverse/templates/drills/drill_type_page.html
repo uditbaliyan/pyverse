@@ -16,7 +16,8 @@ client-side (practice-nav.js); without JavaScript every topic is listed.
     {% include "components/stripe.html" %}
     {% if topics %}
       {% if show_filter %}
-        <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+        <div class="mb-8 grid max-w-2xl gap-4 sm:grid-cols-2" data-topic-filter-wrap hidden>
+          <div>
           <label for="topic-filter" class="form-label">Find a topic</label>
           <input id="topic-filter"
                  type="search"
@@ -27,10 +28,20 @@ client-side (practice-nav.js); without JavaScript every topic is listed.
              role="status"
              aria-live="polite"
              data-topic-status></p>
+          </div>
+          {% if areas|length > 1 %}
+          <div>
+          <label for="topic-select" class="form-label">Area</label>
+          <select id="topic-select" class="form-select" data-topic-select>
+            <option value="">All</option>
+            {% for area in areas %}<option value="{{ area.title }}">{{ area.title|default:"Other" }}</option>{% endfor %}
+          </select>
+        </div>
+          {% endif %}
         </div>
       {% endif %}
       {% for area in areas %}
-        <section class="mb-10" data-area>
+        <section class="mb-10" data-area data-group="{{ area.title }}">
           {% if area.title and areas|length > 1 %}
             <h2 class="pv-area-h font-black text-2xl tracking-tight text-ink">{{ area.title }}</h2>
           {% endif %}

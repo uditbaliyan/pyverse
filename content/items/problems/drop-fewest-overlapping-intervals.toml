@@ -1,0 +1,130 @@
+uid = "problem:drop-fewest-overlapping-intervals"
+slug = "drop-fewest-overlapping-intervals"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Drop the Fewest Intervals"
+difficulty = "medium"
+function_name = "fewest_removals"
+function_signature = "(intervals: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Sorting", "Greedy"]
+techniques = ["Sorting", "Precomputed Keys", "Counter Variable"]
+constraints = ["0 <= len(intervals) <= 10^5", "intervals[i] = [start, end] with start < end", "-10^9 <= start, end <= 10^9"]
+description = "<p>Return the smallest number of intervals to remove so that no two of the rest overlap. Intervals that only touch at an end do not overlap.</p>"
+starter_code = '''
+def fewest_removals(intervals: list[list[int]]) -> int:
+    # Prefer the interval that finishes first.
+    pass
+'''
+solution_code = '''
+def fewest_removals(intervals: list[list[int]]) -> int:
+    free_from = float("-inf")
+    removed = 0
+    for start, end in sorted(intervals, key=lambda pair: pair[1]):
+        if start >= free_from:
+            free_from = end
+        else:
+            removed += 1
+    return removed
+'''
+
+[[examples]]
+input = "intervals = [[1, 4], [2, 3], [3, 5], [6, 8]]"
+output = "1"
+note = "Removing [1, 4] leaves three that do not clash."
+
+[[examples]]
+input = "intervals = [[1, 2], [1, 2], [1, 2]]"
+output = "2"
+note = "Only one copy can stay."
+
+[[hints]]
+text = "<p>Equivalently, how many can you keep?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keeping the interval that ends earliest leaves the most room.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sort by end and count those that start before the last kept one finishes.</p>"
+
+[[approaches]]
+name = "Longest compatible chain"
+description = "<p>For each interval in order of end, find the longest non-overlapping chain finishing with it.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def fewest_removals(intervals: list[list[int]]) -> int:
+    ordered = sorted(intervals, key=lambda pair: pair[1])
+    longest = []
+    for start, _ in ordered:
+        before = [size for (_, end), size in zip(ordered, longest) if end <= start]
+        longest.append(1 + max(before, default=0))
+    return len(ordered) - max(longest, default=0)
+'''
+pythonic = "<p><code>max</code> with <code>default=0</code> handles an empty list of predecessors.</p>"
+
+[[approaches]]
+name = "Greedy by end time"
+description = "<p>An earliest-ending choice can replace any other first choice without loss.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A <code>lambda</code> key sorts by the second element, and <code>float(\"-inf\")</code> accepts the first interval.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Compatible with everything kept so far."
+
+[[trace_notes]]
+line = 8
+note = "It overlaps and ends later, so drop it."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(start, end, free_from)</code> the first time this line is about to run?"
+answer = "(1, 4, 3)"
+
+[[test_cases]]
+input = "[[1, 4], [2, 3], [3, 5], [6, 8]]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[[1, 2], [1, 2], [1, 2]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [2, 3], [3, 4]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, 5], [-4, -3], [-2, -1], [0, 1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 10], [2, 11], [3, 12]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5, 6], [1, 3], [2, 4]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8], [6, 9], [7, 10], [8, 11]]"
+expected_output = "6"
+is_hidden = true

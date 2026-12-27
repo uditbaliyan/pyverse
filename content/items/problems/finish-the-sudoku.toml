@@ -1,0 +1,168 @@
+uid = "problem:finish-the-sudoku"
+slug = "finish-the-sudoku"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Finish the Sudoku"
+difficulty = "hard"
+function_name = "solve_sudoku"
+function_signature = "(board: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Backtracking", "Matrix", "Hash Set"]
+techniques = ["Recursion", "Backtracking", "Sets"]
+constraints = ["board has 9 strings of length 9, using digits 1-9 and \".\" for blanks", "The puzzle has exactly one solution."]
+description = "<p>Fill every <code>\".\"</code> so that each row, each column and each of the nine 3 by 3 boxes holds the digits <code>1</code> to <code>9</code> once. Return the completed board as nine strings.</p>"
+starter_code = '''
+def solve_sudoku(board: list[str]) -> list[str]:
+    # Always fill the most constrained blank next.
+    pass
+'''
+solution_code = '''
+def solve_sudoku(board: list[str]) -> list[str]:
+    cells = [list(row) for row in board]
+
+    def options(r: int, c: int) -> set[str]:
+        top, left = 3 * (r // 3), 3 * (c // 3)
+        taken = set(cells[r])
+        taken.update(row[c] for row in cells)
+        for row in cells[top : top + 3]:
+            taken.update(row[left : left + 3])
+        return set("123456789") - taken
+
+    def fill(blanks: list[tuple[int, int]]) -> bool:
+        if not blanks:
+            return True
+        r, c = min(blanks, key=lambda cell: len(options(*cell)))
+        rest = [cell for cell in blanks if cell != (r, c)]
+        for digit in options(r, c):
+            cells[r][c] = digit
+            if fill(rest):
+                return True
+        cells[r][c] = "."
+        return False
+
+    fill([(r, c) for r, row in enumerate(cells) for c, v in enumerate(row) if v == "."])
+    return ["".join(row) for row in cells]
+'''
+
+[[examples]]
+input = "board = ['534678912', '672195348', '198342567', '859761423', '4268.3791', '713924856', '961537284', '287419635', '345286179']"
+output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+note = "The centre blank can only be 5."
+
+[[examples]]
+input = "board = ['.34678912', '672195348', '198342567', '859761423', '4268.3791', '713924856', '961537284', '287419635', '345286179']"
+output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+note = "Each of the two blanks has just one digit left."
+
+[[hints]]
+text = "<p>Which digits are still possible for a blank cell?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Try a digit, recurse, and undo it if the rest cannot be completed.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Choosing the blank with the fewest options first cuts the search enormously.</p>"
+
+[[approaches]]
+name = "Fill blanks in reading order"
+description = "<p>Plain backtracking: take the first blank and try each legal digit. It visits far more dead ends on sparse puzzles.</p>"
+time_complexity = "O(9^e)"
+space_complexity = "O(e)"
+code = '''
+def solve_sudoku(board: list[str]) -> list[str]:
+    cells = [list(row) for row in board]
+    blanks = [(r, c) for r in range(9) for c in range(9) if cells[r][c] == "."]
+
+    def legal(r: int, c: int, digit: str) -> bool:
+        if digit in cells[r] or any(row[c] == digit for row in cells):
+            return False
+        top, left = 3 * (r // 3), 3 * (c // 3)
+        return all(digit not in row[left : left + 3] for row in cells[top : top + 3])
+
+    def fill(i: int) -> bool:
+        if i == len(blanks):
+            return True
+        r, c = blanks[i]
+        for digit in "123456789":
+            if legal(r, c, digit):
+                cells[r][c] = digit
+                if fill(i + 1):
+                    return True
+                cells[r][c] = "."
+        return False
+
+    fill(0)
+    return ["".join(row) for row in cells]
+'''
+pythonic = "<p><code>any</code> and <code>all</code> stop as soon as the answer is known.</p>"
+
+[[approaches]]
+name = "Most constrained cell first"
+description = "<p>Picking the blank with the fewest candidates finds forced moves immediately and fails early on wrong guesses. With <code>e</code> blanks the worst case stays exponential.</p>"
+time_complexity = "O(9^e)"
+space_complexity = "O(e)"
+is_optimal = true
+pythonic = "<p><code>min</code> with a <code>key</code> picks the tightest cell, and set difference lists its candidates.</p>"
+
+[[trace_notes]]
+line = 15
+note = "The blank with the fewest candidates goes first."
+
+[[trace_notes]]
+line = 18
+note = "Place a candidate and search on."
+
+[[trace_predictions]]
+line = 18
+question = "What is <code>(r, c, digit)</code> the first time this line is about to run?"
+answer = "(4, 4, '5')"
+
+[[test_cases]]
+input = "['534678912', '672195348', '198342567', '859761423', '4268.3791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+
+[[test_cases]]
+input = "['.34678912', '672195348', '198342567', '859761423', '4268.3791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+
+[[test_cases]]
+input = "['..4678912', '..2195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '34528617.']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['.........', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['.34678912', '6.2195348', '19.342567', '859.61423', '4268.3791', '71392.856', '961537.84', '2874196.5', '34528617.']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['..4.78.1.', '672.9..4.', '19.34256.', '85976.4.3', '4.685.791', '7.3..4.56', '..1.37.8.', '..7.19635', '.4..86179']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['5.46.89..', '6..19..48', '19..4..67', '.5.76....', '426.537..', '7...2.8.6', '9..5.7..4', '2..4196..', '...286..9']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true
+
+[[test_cases]]
+input = "['...6.8.1.', '..21.53..', '1.8.4...7', '....61.23', '...8.3.91', '71....85.', '9.1....84', '2..4.....', '.4...6...']"
+expected_output = "['534678912', '672195348', '198342567', '859761423', '426853791', '713924856', '961537284', '287419635', '345286179']"
+is_hidden = true

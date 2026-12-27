@@ -1,0 +1,125 @@
+uid = "problem:diagonal-stripes-grid"
+slug = "diagonal-stripes-grid"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Diagonal Stripes"
+function_name = "diagonal_stripes"
+function_signature = "(rows: int, cols: int, colors: int) -> list[str]"
+trace_case = 1
+patterns = ["Matrix", "Math"]
+techniques = ["Modulo", "List Comprehension"]
+constraints = ["1 <= rows, cols <= 100", "1 <= colors <= 26"]
+description = "<p>Return <code>rows</code> strings of length <code>cols</code>. The cell at row <code>r</code>, column <code>c</code> uses the letter number <code>(r + c) % colors</code>, where 0 is <code>a</code>, 1 is <code>b</code> and so on. The letters form stripes running from bottom-left to top-right.</p>"
+starter_code = '''
+def diagonal_stripes(rows: int, cols: int, colors: int) -> list[str]:
+    # Turn a position into a letter.
+    pass
+'''
+solution_code = '''
+def diagonal_stripes(rows: int, cols: int, colors: int) -> list[str]:
+    stripes = []
+    for r in range(rows):
+        line = "".join(chr(ord("a") + (r + c) % colors) for c in range(cols))
+        stripes.append(line)
+    return stripes
+'''
+
+[[examples]]
+input = "rows = 3, cols = 4, colors = 3"
+output = "['abca', 'bcab', 'cabc']"
+note = "Each row starts one letter later than the row above."
+
+[[examples]]
+input = "rows = 2, cols = 2, colors = 2"
+output = "['ab', 'ba']"
+note = "Two colours give a checker pattern."
+
+[[hints]]
+text = "<p>What do cells on the same stripe have in common?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Their value of <code>r + c</code> is equal; take it modulo the number of colours.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Convert with <code>chr(ord(\"a\") + k)</code>.</p>"
+
+[[approaches]]
+name = "Rotate one repeating line"
+description = "<p>Make a long repeating alphabet and slice a window for each row.</p>"
+time_complexity = "O(rows * cols)"
+space_complexity = "O(rows + cols)"
+code = '''
+from string import ascii_lowercase
+
+def diagonal_stripes(rows: int, cols: int, colors: int) -> list[str]:
+    length = rows + cols
+    tape = (ascii_lowercase[:colors] * (length // colors + 1))[:length]
+    return [tape[r : r + cols] for r in range(rows)]
+'''
+pythonic = "<p>Slicing a repeated string avoids computing each cell.</p>"
+
+[[approaches]]
+name = "Compute each letter"
+description = "<p>The letter depends only on <code>r + c</code>, so every cell is independent.</p>"
+time_complexity = "O(rows * cols)"
+space_complexity = "O(rows * cols)"
+is_optimal = true
+pythonic = "<p><code>\"\".join</code> builds each row in one step, and <code>ord</code> with <code>chr</code> shifts letters.</p>"
+
+[[trace_notes]]
+line = 4
+note = "All cells in a row are built from r + c."
+
+[[trace_notes]]
+line = 6
+note = "Rows are shifted copies of one another."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>line</code> the first time this line is about to run?"
+answer = "'abca'"
+
+[[test_cases]]
+input = "3, 4, 3"
+expected_output = "['abca', 'bcab', 'cabc']"
+
+[[test_cases]]
+input = "2, 2, 2"
+expected_output = "['ab', 'ba']"
+
+[[test_cases]]
+input = "1, 1, 1"
+expected_output = "['a']"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 4, 1"
+expected_output = "['aaaa', 'aaaa', 'aaaa', 'aaaa']"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 7, 3"
+expected_output = "['abcabca']"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 1, 2"
+expected_output = "['a', 'b', 'a', 'b', 'a']"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 3, 26"
+expected_output = "['abc', 'bcd', 'cde']"
+is_hidden = true
+
+[[test_cases]]
+input = "6, 9, 4"
+expected_output = "['abcdabcda', 'bcdabcdab', 'cdabcdabc', 'dabcdabcd', 'abcdabcda', 'bcdabcdab']"
+is_hidden = true
+
+[[test_cases]]
+input = "20, 40, 26"
+expected_output = "['abcdefghijklmnopqrstuvwxyzabcdefghijklmn', 'bcdefghijklmnopqrstuvwxyzabcdefghijklmno', 'cdefghijklmnopqrstuvwxyzabcdefghijklmnop', 'defghijklmnopqrstuvwxyzabcdefghijklmnopq', 'efghijklmnopqrstuvwxyzabcdefghijklmnopqr', 'fghijklmnopqrstuvwxyzabcdefghijklmnopqrs', 'ghijklmnopqrstuvwxyzabcdefghijklmnopqrst', 'hijklmnopqrstuvwxyzabcdefghijklmnopqrstu', 'ijklmnopqrstuvwxyzabcdefghijklmnopqrstuv', 'jklmnopqrstuvwxyzabcdefghijklmnopqrstuvw', 'klmnopqrstuvwxyzabcdefghijklmnopqrstuvwx', 'lmnopqrstuvwxyzabcdefghijklmnopqrstuvwxy', 'mnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz', 'nopqrstuvwxyzabcdefghijklmnopqrstuvwxyza', 'opqrstuvwxyzabcdefghijklmnopqrstuvwxyzab', 'pqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc', 'qrstuvwxyzabcdefghijklmnopqrstuvwxyzabcd', 'rstuvwxyzabcdefghijklmnopqrstuvwxyzabcde', 'stuvwxyzabcdefghijklmnopqrstuvwxyzabcdef', 'tuvwxyzabcdefghijklmnopqrstuvwxyzabcdefg']"
+is_hidden = true

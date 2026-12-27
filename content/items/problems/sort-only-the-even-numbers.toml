@@ -1,0 +1,127 @@
+uid = "problem:sort-only-the-even-numbers"
+slug = "sort-only-the-even-numbers"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Sort Only the Even Numbers"
+function_name = "sort_evens"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting"]
+techniques = ["Sorting", "List Comprehension", "Modulo"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a list where the odd numbers stay exactly where they were and the even numbers are rearranged, in their own positions, into increasing order.</p>"
+starter_code = '''
+def sort_evens(nums: list[int]) -> list[int]:
+    # Sort the evens, then hand them back one by one.
+    pass
+'''
+solution_code = '''
+def sort_evens(nums: list[int]) -> list[int]:
+    evens = iter(sorted(x for x in nums if x % 2 == 0))
+    result = []
+    for x in nums:
+        value = x if x % 2 else next(evens)
+        result.append(value)
+    return result
+'''
+
+[[examples]]
+input = "nums = [8, 3, 2, 7, 4]"
+output = "[2, 3, 4, 7, 8]"
+note = "8, 2, 4 become 2, 4, 8 in the same three slots."
+
+[[examples]]
+input = "nums = [1, 3, 5]"
+output = "[1, 3, 5]"
+note = "There are no even numbers."
+
+[[hints]]
+text = "<p>Which positions may change?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only those holding even numbers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sort the evens and pull the next one each time you meet an even position.</p>"
+
+[[approaches]]
+name = "Selection sort over even positions"
+description = "<p>Swap values among the even positions with a quadratic sort.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def sort_evens(nums: list[int]) -> list[int]:
+    result = nums.copy()
+    slots = [i for i, x in enumerate(result) if x % 2 == 0]
+    for at, i in enumerate(slots):
+        j = min(slots[at:], key=result.__getitem__)
+        result[i], result[j] = result[j], result[i]
+    return result
+'''
+pythonic = "<p><code>key=result.__getitem__</code> compares positions by their values.</p>"
+
+[[approaches]]
+name = "Sort a separate stream"
+description = "<p>The sorted evens are consumed in order while rebuilding the list.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>iter</code> with <code>next</code> hands out one value at a time, and <code>x % 2</code> is truthy for odd numbers.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Odd stays; even takes the next smallest."
+
+[[trace_notes]]
+line = 7
+note = "Rebuilt."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(x, value)</code> the first time this line is about to run?"
+answer = "(8, 2)"
+
+[[test_cases]]
+input = "[8, 3, 2, 7, 4]"
+expected_output = "[2, 3, 4, 7, 8]"
+
+[[test_cases]]
+input = "[1, 3, 5]"
+expected_output = "[1, 3, 5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2]"
+expected_output = "[2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[6, 4, 2]"
+expected_output = "[2, 4, 6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 5, -8, 0]"
+expected_output = "[-8, 5, -2, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 1, 4]"
+expected_output = "[4, 4, 1, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 10, 9, 0]"
+expected_output = "[7, 0, 9, 10]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-99, -38, 23, 84, -54, 7, 68, -70, -9, 52, -86, -25, 36, 97, -41, 20, 81, -57, 4, 65, -73, -12, 49, -89, -28, 33, 94, -44, 17, 78, -60, 1, 62, -76, -15, 46, -92, -31, 30, 91, -47, 14, 75, -63, -2, 59, -79, -18, 43, -95, -34, 27, 88, -50, 11, 72, -66, -5, 56, -82, -21, 40, -98, -37, 24, 85, -53, 8, 69, -69, -8, 53, -85, -24, 37, 98, -40, 21, 82, -56, 5, 66, -72, -11, 50, -88, -27, 34, 95, -43, 18, 79, -59, 2, 63, -75, -14, 47, -91, -30, 31, 92, -46, 15, 76, -62, -1, 60, -78, -17, 44, -94, -33, 28, 89, -49, 12, 73, -65, -4, 57, -81, -20, 41, -97, -36, 25, 86, -52, 9, 70, -68, -7, 54, -84, -23, 38, 99, -39, 22, 83, -55, 6, 67, -71, -10, 51, -87, -26, 35, 96, -42, 19, 80, -58, 3, 64, -74, -13, 48, -90, -29, 32, 93, -45, 16, 77, -61, 0, 61, -77, -16, 45, -93, -32, 29, 90, -48, 13, 74, -64, -3, 58, -80, -19, 42, -96, -35, 26, 87, -51, 10, 71, -67, -6, 55, -83, -22, 39, -99]"
+expected_output = "[-99, -98, 23, -96, -94, 7, -92, -90, -9, -88, -86, -25, -84, 97, -41, -82, 81, -57, -80, 65, -73, -78, 49, -89, -76, 33, -74, -72, 17, -70, -68, 1, -66, -64, -15, -62, -60, -31, -58, 91, -47, -56, 75, -63, -54, 59, -79, -52, 43, -95, -50, 27, -48, -46, 11, -44, -42, -5, -40, -38, -21, -36, -34, -37, -32, 85, -53, -30, 69, -69, -28, 53, -85, -26, 37, -24, -22, 21, -20, -18, 5, -16, -14, -11, -12, -10, -27, -8, 95, -43, -6, 79, -59, -4, 63, -75, -2, 47, -91, 0, 31, 2, 4, 15, 6, 8, -1, 10, 12, -17, 14, 16, -33, 18, 89, -49, 20, 73, -65, 22, 57, -81, 24, 41, -97, 26, 25, 28, 30, 9, 32, 34, -7, 36, 38, -23, 40, 99, -39, 42, 83, -55, 44, 67, -71, 46, 51, -87, 48, 35, 50, 52, 19, 54, 56, 3, 58, 60, -13, 62, 64, -29, 66, 93, -45, 68, 77, -61, 70, 61, -77, 72, 45, -93, 74, 29, 76, 78, 13, 80, 82, -3, 84, 86, -19, 88, 90, -35, 92, 87, -51, 94, 71, -67, 96, 55, -83, 98, 39, -99]"
+is_hidden = true

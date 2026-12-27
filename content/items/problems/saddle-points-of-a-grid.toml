@@ -1,0 +1,130 @@
+uid = "problem:saddle-points-of-a-grid"
+slug = "saddle-points-of-a-grid"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Saddle Points of a Grid"
+function_name = "saddle_points"
+function_signature = "(grid: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Builtins", "Precomputed Keys"]
+constraints = ["1 <= number of rows, number of columns <= 100", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>A saddle point is a cell that is a smallest value in its row and also a largest value in its column. Return every saddle point as <code>[row, col]</code>, ordered by row and then column.</p>"
+starter_code = '''
+def saddle_points(grid: list[list[int]]) -> list[list[int]]:
+    # Know each row minimum and column maximum first.
+    pass
+'''
+solution_code = '''
+def saddle_points(grid: list[list[int]]) -> list[list[int]]:
+    lows = [min(row) for row in grid]
+    highs = [max(column) for column in zip(*grid)]
+    found = [
+        [r, c]
+        for r, row in enumerate(grid)
+        for c, value in enumerate(row)
+        if value == lows[r] and value == highs[c]
+    ]
+    return found
+'''
+
+[[examples]]
+input = "grid = [[3, 8], [5, 9]]"
+output = "[[1, 0]]"
+note = "5 is the smallest in its row and the largest in its column."
+
+[[examples]]
+input = "grid = [[2, 2], [2, 2]]"
+output = "[[0, 0], [0, 1], [1, 0], [1, 1]]"
+note = "Every cell ties for both."
+
+[[hints]]
+text = "<p>Which facts about a row and a column does each cell need?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compute all row minima and column maxima once.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep a cell when it equals both.</p>"
+
+[[approaches]]
+name = "Recheck row and column per cell"
+description = "<p>For every cell, scan its whole row and column again.</p>"
+time_complexity = "O(r * c * (r + c))"
+space_complexity = "O(r)"
+code = '''
+def saddle_points(grid: list[list[int]]) -> list[list[int]]:
+    return [
+        [r, c]
+        for r, row in enumerate(grid)
+        for c, value in enumerate(row)
+        if value == min(row) and value == max(other[c] for other in grid)
+    ]
+'''
+pythonic = "<p><code>and</code> skips the column scan when the row test already fails.</p>"
+
+[[approaches]]
+name = "Precompute the extremes"
+description = "<p>One pass finds the row minima and column maxima, and a second tests each cell in constant time.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r + c)"
+is_optimal = true
+pythonic = "<p><code>zip(*grid)</code> yields the columns for <code>max</code>.</p>"
+
+[[trace_notes]]
+line = 3
+note = "Columns are read by transposing."
+
+[[trace_notes]]
+line = 8
+note = "A cell must be both a row minimum and a column maximum."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(lows, highs)</code> the first time this line is about to run?"
+answer = "([3, 5], [5, 9])"
+
+[[test_cases]]
+input = "[[3, 8], [5, 9]]"
+expected_output = "[[1, 0]]"
+
+[[test_cases]]
+input = "[[2, 2], [2, 2]]"
+expected_output = "[[0, 0], [0, 1], [1, 0], [1, 1]]"
+
+[[test_cases]]
+input = "[[7]]"
+expected_output = "[[0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [2, 1]]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, -4], [-3, -2]]"
+expected_output = "[[1, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 6, 4], [3, 9, 3]]"
+expected_output = "[[0, 0], [0, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3]]"
+expected_output = "[[0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [2], [3]]"
+expected_output = "[[2, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5], [5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10], [10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2], [2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7], [7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12], [12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4], [4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9], [9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1], [1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6], [6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11], [11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3], [3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8], [8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0], [0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5], [5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10], [10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2], [2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7], [7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12], [12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4], [4, 7, 10, 0, 3, 6, 9, 12, 2, 5, 8, 11, 1, 4, 7, 10, 0, 3, 6, 9]]"
+expected_output = "[]"
+is_hidden = true

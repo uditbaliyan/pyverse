@@ -1,0 +1,122 @@
+uid = "problem:do-the-bits-alternate"
+slug = "do-the-bits-alternate"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Do the Bits Alternate?"
+function_name = "bits_alternate"
+function_signature = "(n: int) -> bool"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Shift", "Bitwise AND", "Early Return"]
+constraints = ["0 <= n <= 10^18"]
+description = "<p>Return <code>True</code> if no two neighbouring bits in the binary form of <code>n</code> are equal. Numbers with a single bit, including 0, count as alternating.</p>"
+starter_code = '''
+def bits_alternate(n: int) -> bool:
+    # Compare each bit with the next.
+    pass
+'''
+solution_code = '''
+def bits_alternate(n: int) -> bool:
+    while n > 1:
+        if (n & 1) == (n >> 1 & 1):
+            return False
+        n >>= 1
+    return True
+'''
+
+[[examples]]
+input = "n = 42"
+output = "True"
+note = "42 is 101010."
+
+[[examples]]
+input = "n = 7"
+output = "False"
+note = "7 is 111."
+
+[[hints]]
+text = "<p>Which two bits do you need at each step?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compare the lowest bit with the one above it, then shift.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop as soon as a matching pair appears.</p>"
+
+[[approaches]]
+name = "Search the text form"
+description = "<p>Convert to binary and look for two equal digits in a row.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(b)"
+code = '''
+def bits_alternate(n: int) -> bool:
+    text = format(n, "b")
+    return "00" not in text and "11" not in text
+'''
+pythonic = "<p><code>in</code> searches for a substring directly.</p>"
+
+[[approaches]]
+name = "Compare while shifting"
+description = "<p>Walk up the number one bit at a time, where <code>b</code> is the bit count, using no extra memory.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>n >> 1 & 1</code> reads the second-lowest bit.</p>"
+
+[[trace_notes]]
+line = 3
+note = "Two equal neighbours end the search."
+
+[[trace_notes]]
+line = 5
+note = "Move up by one bit."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>n</code> the first time this line is about to run?"
+answer = "42"
+
+[[test_cases]]
+input = "42"
+expected_output = "True"
+
+[[test_cases]]
+input = "7"
+expected_output = "False"
+
+[[test_cases]]
+input = "0"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "3"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "11"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "192153584101141162"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "1000000000000000000"
+expected_output = "False"
+is_hidden = true

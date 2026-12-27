@@ -1,0 +1,136 @@
+uid = "problem:longest-pair-of-words-sharing-no-letter"
+slug = "longest-pair-of-words-sharing-no-letter"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Two Words With No Letter in Common"
+difficulty = "medium"
+function_name = "best_word_product"
+function_signature = "(words: list[str]) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Hash Map", "Strings"]
+techniques = ["Bit Mask", "Bitwise OR", "Running Maximum"]
+constraints = ["0 <= len(words) <= 1000", "1 <= len(words[i]) <= 1000", "Words hold lowercase letters"]
+description = "<p>Return the largest product <code>len(a) * len(b)</code> over pairs of words that share no letter, or <code>0</code> if there is no such pair.</p>"
+starter_code = '''
+def best_word_product(words: list[str]) -> int:
+    # Describe each word’s letters as one number.
+    pass
+'''
+solution_code = '''
+from itertools import combinations
+
+def best_word_product(words: list[str]) -> int:
+    longest = {}
+    for word in words:
+        mask = 0
+        for letter in word:
+            mask |= 1 << (ord(letter) - ord("a"))
+        longest[mask] = max(longest.get(mask, 0), len(word))
+    best = 0
+    for (m, x), (n, y) in combinations(longest.items(), 2):
+        if not m & n:
+            best = max(best, x * y)
+    return best
+'''
+
+[[examples]]
+input = "words = ['abc', 'de', 'fghij', 'ab']"
+output = "15"
+note = "fghij and abc share nothing: 5 * 3."
+
+[[examples]]
+input = "words = ['a', 'aa', 'aaa']"
+output = "0"
+note = "Every word uses a."
+
+[[hints]]
+text = "<p>How could two letter sets be compared in one operation?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Give each letter a bit.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Two words are disjoint when the AND of their masks is zero; keep only the longest word per mask.</p>"
+
+[[approaches]]
+name = "Compare sets for every pair"
+description = "<p>Build the letter sets and test each pair for overlap.</p>"
+time_complexity = "O(n^2 * w)"
+space_complexity = "O(n * w)"
+code = '''
+def best_word_product(words: list[str]) -> int:
+    letters = [(set(word), len(word)) for word in words]
+    best = 0
+    for i, (a, x) in enumerate(letters):
+        for b, y in letters[i + 1 :]:
+            if a.isdisjoint(b):
+                best = max(best, x * y)
+    return best
+'''
+pythonic = "<p><code>isdisjoint</code> tests for no common element.</p>"
+
+[[approaches]]
+name = "Bit masks"
+description = "<p>Disjointness becomes a single AND. Words with the same letters collapse to one entry. <code>s</code> is the total length.</p>"
+time_complexity = "O(s + n^2)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>combinations</code> pairs the dictionary items, and <code>mask |= 1 << ...</code> sets a letter’s bit.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Best length for this set of letters."
+
+[[trace_notes]]
+line = 12
+note = "No shared bit means no shared letter."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(word, mask)</code> the first time this line is about to run?"
+answer = "('abc', 7)"
+
+[[test_cases]]
+input = "['abc', 'de', 'fghij', 'ab']"
+expected_output = "15"
+
+[[test_cases]]
+input = "['a', 'aa', 'aaa']"
+expected_output = "0"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['x']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['a', 'b']"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "['abcd', 'efgh', 'ijkl']"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "['ab', 'ab', 'cd', 'cd']"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "['zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy', 'zy']"
+expected_output = "2000"
+is_hidden = true
+
+[[test_cases]]
+input = "['a', 'bc', 'ceg', 'dgjm', 'eimdh', 'fkchme', 'gmflekd', 'h', 'id', 'jfb', 'kheb', 'ljhfd', 'mlkjih', 'aaaaaaa', 'b', 'ce', 'dgj', 'eimd', 'fkchm', 'gmflek', 'hbicjdk', 'i', 'jf', 'khe', 'ljhf', 'mlkji', 'aaaaaa', 'bcdefgh', 'c', 'dg', 'eim', 'fkch', 'gmfle', 'hbicjd', 'idlgbje', 'j', 'kh', 'ljh', 'mlkj', 'aaaaa', 'bcdefg', 'cegikmb', 'd', 'ei', 'fkc', 'gmfl', 'hbicj', 'idlgbj', 'jfbkgcl', 'k', 'lj', 'mlk', 'aaaa', 'bcdef', 'cegikm', 'dgjmcfi', 'e', 'fk', 'gmf', 'hbic', 'idlgb', 'jfbkgc', 'kheblif', 'l', 'ml', 'aaa', 'bcde', 'cegik', 'dgjmcf', 'eimdhlc', 'f', 'gm', 'hbi', 'idlg', 'jfbkg', 'khebli', 'ljhfdbm', 'm', 'aa', 'bcd', 'cegi', 'dgjmc', 'eimdhl', 'fkchmej', 'g', 'hb', 'idl', 'jfbk', 'khebl', 'ljhfdb', 'mlkjihg', 'a', 'bc', 'ceg', 'dgjm', 'eimdh', 'fkchme', 'gmflekd', 'h', 'id', 'jfb', 'kheb', 'ljhfd', 'mlkjih', 'aaaaaaa', 'b', 'ce', 'dgj', 'eimd', 'fkchm', 'gmflek', 'hbicjdk', 'i', 'jf', 'khe', 'ljhf', 'mlkji', 'aaaaaa', 'bcdefgh', 'c']"
+expected_output = "49"
+is_hidden = true

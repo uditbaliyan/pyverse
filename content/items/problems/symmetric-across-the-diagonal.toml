@@ -1,0 +1,121 @@
+uid = "problem:symmetric-across-the-diagonal"
+slug = "symmetric-across-the-diagonal"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Symmetric Across the Diagonal"
+function_name = "is_symmetric_grid"
+function_signature = "(grid: list[list[int]]) -> bool"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Nested Loops", "Early Return"]
+constraints = ["1 <= n <= 200, where grid has n rows and n columns", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>Return <code>True</code> if the square grid reads the same after swapping rows with columns, that is, <code>grid[r][c] == grid[c][r]</code> for every cell.</p>"
+starter_code = '''
+def is_symmetric_grid(grid: list[list[int]]) -> bool:
+    # Compare each cell with its mirror.
+    pass
+'''
+solution_code = '''
+def is_symmetric_grid(grid: list[list[int]]) -> bool:
+    for r, row in enumerate(grid):
+        for c in range(r):
+            if row[c] != grid[c][r]:
+                return False
+    return True
+'''
+
+[[examples]]
+input = "grid = [[1, 2, 3], [2, 4, 5], [3, 5, 6]]"
+output = "True"
+note = "Each value matches its mirror across the main diagonal."
+
+[[examples]]
+input = "grid = [[1, 2], [3, 1]]"
+output = "False"
+note = "2 and 3 differ."
+
+[[hints]]
+text = "<p>Which cell is the mirror partner of row r, column c?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Compare the cell at row r, column c with <code>grid[c][r]</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Only cells below the diagonal need checking.</p>"
+
+[[approaches]]
+name = "Build the transpose"
+description = "<p>Create the swapped grid and compare the two as whole lists.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def is_symmetric_grid(grid: list[list[int]]) -> bool:
+    return grid == [list(column) for column in zip(*grid)]
+'''
+pythonic = "<p><code>zip(*grid)</code> yields columns, and list equality compares everything.</p>"
+
+[[approaches]]
+name = "Check below the diagonal"
+description = "<p>Each mirrored pair is compared once, stopping at the first mismatch.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>range(r)</code> covers exactly the cells left of the diagonal in row <code>r</code>.</p>"
+
+[[trace_notes]]
+line = 4
+note = "A cell and its mirror are compared once."
+
+[[trace_notes]]
+line = 6
+note = "No pair differed."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>(r, c)</code> the first time this line is about to run?"
+answer = "(1, 0)"
+
+[[test_cases]]
+input = "[[1, 2, 3], [2, 4, 5], [3, 5, 6]]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 2], [3, 1]]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, -2], [-2, -1]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 7, 3], [7, 1, 4], [3, 9, 1]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 1], [1, 9]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2], [1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3], [2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4], [3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5], [4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6], [5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7], [6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8], [7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0], [8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2], [1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3], [2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4], [3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5], [4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6], [5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7], [6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8], [7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0], [8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2], [1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3], [2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4], [3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5], [4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6], [5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7], [6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8], [7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0], [8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1], [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2], [1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3], [2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4]]"
+expected_output = "True"
+is_hidden = true

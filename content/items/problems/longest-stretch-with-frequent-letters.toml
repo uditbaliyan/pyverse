@@ -1,0 +1,139 @@
+uid = "problem:longest-stretch-with-frequent-letters"
+slug = "longest-stretch-with-frequent-letters"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Stretch of Frequent Letters"
+difficulty = "hard"
+function_name = "longest_frequent_stretch"
+function_signature = "(text: str, k: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Counting", "Strings"]
+techniques = ["Shrinking Window", "Dictionary Counting"]
+constraints = ["0 <= len(text) <= 10^4", "text holds lowercase English letters", "1 <= k <= 10^4"]
+description = "<p>Return the length of the longest substring of <code>text</code> in which every letter that appears does so at least <code>k</code> times, or <code>0</code> if there is none.</p>"
+starter_code = '''
+def longest_frequent_stretch(text: str, k: int) -> int:
+    # Fix how many different letters the window may hold.
+    pass
+'''
+solution_code = '''
+def longest_frequent_stretch(text: str, k: int) -> int:
+    best = 0
+    for kinds in range(1, len(set(text)) + 1):
+        counts = {}
+        left = enough = 0
+        for right, char in enumerate(text):
+            counts[char] = counts.get(char, 0) + 1
+            if counts[char] == k:
+                enough += 1
+            while len(counts) > kinds:
+                old = text[left]
+                if counts[old] == k:
+                    enough -= 1
+                counts[old] -= 1
+                if not counts[old]:
+                    del counts[old]
+                left += 1
+            if enough == kinds == len(counts):
+                best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "text = 'aabbbc', k = 2"
+output = "5"
+note = "aabbb has two a’s and three b’s; the single c must be left out."
+
+[[examples]]
+input = "text = 'abab', k = 2"
+output = "4"
+note = "The whole string works."
+
+[[hints]]
+text = "<p>A plain sliding window fails because validity is not monotonic. What could you hold fixed?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Run one window pass for each possible number of distinct letters.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Within a pass, track how many letters have reached k; record the window when that equals the number of kinds.</p>"
+
+[[approaches]]
+name = "Split on rare letters"
+description = "<p>A letter occurring fewer than k times in the whole string can never be used, so split there and solve each piece the same way.</p>"
+time_complexity = "O(26 * n)"
+space_complexity = "O(26 * n)"
+code = '''
+def longest_frequent_stretch(text: str, k: int) -> int:
+    for char in set(text):
+        if text.count(char) < k:
+            return max(longest_frequent_stretch(part, k) for part in text.split(char))
+    return len(text)
+'''
+pythonic = "<p><code>split</code> removes the unusable letter and returns the pieces to recurse on.</p>"
+
+[[approaches]]
+name = "One window per letter-kind count"
+description = "<p>With the number of distinct letters fixed, the window can shrink whenever it holds too many, which restores monotonic behaviour. There are at most 26 passes.</p>"
+time_complexity = "O(26 * n)"
+space_complexity = "O(26)"
+is_optimal = true
+pythonic = "<p>The chained test <code>enough == kinds == len(counts)</code> checks both conditions at once.</p>"
+
+[[trace_notes]]
+line = 9
+note = "This letter has just reached k copies."
+
+[[trace_notes]]
+line = 19
+note = "Every letter in the window appears at least k times."
+
+[[trace_predictions]]
+line = 19
+question = "What is <code>(kinds, left, right)</code> the first time this line is about to run?"
+answer = "(1, 0, 1)"
+
+[[test_cases]]
+input = "'aabbbc', 2"
+expected_output = "5"
+
+[[test_cases]]
+input = "'abab', 2"
+expected_output = "4"
+
+[[test_cases]]
+input = "'', 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 2"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'zzzz', 4"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcde', 1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaacbbbbb', 3"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcdddddddddd', 4"
+expected_output = "250"
+is_hidden = true

@@ -1,0 +1,139 @@
+uid = "problem:digit-at-a-position-in-the-number-line"
+slug = "digit-at-a-position-in-the-number-line"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "The Digit at Position N"
+difficulty = "hard"
+function_name = "nth_digit"
+function_signature = "(n: int) -> int"
+trace_case = 1
+patterns = ["Math", "Counting"]
+techniques = ["Integer Division", "Modulo", "Type Conversion"]
+constraints = ["1 <= n <= 10^15"]
+description = "<p>Write the positive integers one after another: <code>123456789101112...</code>. Return the <code>n</code>-th digit, counting from 1. Building the string is far too slow.</p>"
+starter_code = '''
+def nth_digit(n: int) -> int:
+    # Skip whole blocks of equal-length numbers.
+    pass
+'''
+solution_code = '''
+def nth_digit(n: int) -> int:
+    length = 1
+    first = 1
+    while n > 9 * first * length:
+        n -= 9 * first * length
+        length += 1
+        first *= 10
+    offset, position = divmod(n - 1, length)
+    return int(str(first + offset)[position])
+'''
+
+[[examples]]
+input = "n = 15"
+output = "2"
+note = "Position 15 falls inside 12."
+
+[[examples]]
+input = "n = 11"
+output = "0"
+note = "The digits run 123456789 then 10, 11: position 11 is the 0 of 10."
+
+[[hints]]
+text = "<p>How many digits do all the one-digit numbers take? All the two-digit ones?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>9, then 180, then 2700.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Subtract whole blocks, then use division to find the number and the digit inside it.</p>"
+
+[[approaches]]
+name = "Binary search for the number"
+description = "<p>Count how many digits it takes to write 1 to x, and search for the first x that reaches position n. Every probe recounts all the blocks.</p>"
+time_complexity = "O(log^2 n)"
+space_complexity = "O(log n)"
+code = '''
+def nth_digit(n: int) -> int:
+    def written(x: int) -> int:
+        total, length, first = 0, 1, 1
+        while first <= x:
+            total += (min(x, first * 10 - 1) - first + 1) * length
+            length, first = length + 1, first * 10
+        return total
+
+    low, high = 1, n
+    while low < high:
+        mid = (low + high) // 2
+        if written(mid) >= n:
+            high = mid
+        else:
+            low = mid + 1
+    return int(str(low)[n - written(low - 1) - 1])
+'''
+pythonic = "<p><code>min</code> caps the last block at x.</p>"
+
+[[approaches]]
+name = "Skip blocks, then divide"
+description = "<p>There is one block per digit length, so only a few subtractions are needed.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(log n)"
+is_optimal = true
+pythonic = "<p><code>divmod</code> gives which number in the block and which digit of it.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Skip every number of this length."
+
+[[trace_notes]]
+line = 8
+note = "Locate the number and the digit."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(n, length, first)</code> the first time this line is about to run?"
+answer = "(6, 2, 10)"
+
+[[test_cases]]
+input = "15"
+expected_output = "2"
+
+[[test_cases]]
+input = "11"
+expected_output = "0"
+
+[[test_cases]]
+input = "1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "10"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "189"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "190"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1000"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "1000000000000000"
+expected_output = "2"
+is_hidden = true

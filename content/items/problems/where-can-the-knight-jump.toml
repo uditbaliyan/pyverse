@@ -1,0 +1,127 @@
+uid = "problem:where-can-the-knight-jump"
+slug = "where-can-the-knight-jump"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Where Can the Knight Jump?"
+function_name = "knight_jumps"
+function_signature = "(size: int, row: int, col: int) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Simulation"]
+techniques = ["Grid Neighbours", "Tuple Unpacking"]
+constraints = ["1 <= size <= 100", "0 <= row, col < size"]
+description = "<p>A knight stands at <code>(row, col)</code> on a <code>size</code> by <code>size</code> board. Return every square it can jump to, each as <code>[r, c]</code>, ordered by row and then column.</p>"
+starter_code = '''
+def knight_jumps(size: int, row: int, col: int) -> list[list[int]]:
+    # There are at most eight candidates.
+    pass
+'''
+solution_code = '''
+def knight_jumps(size: int, row: int, col: int) -> list[list[int]]:
+    jumps = []
+    for dr, dc in ((-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)):
+        r, c = row + dr, col + dc
+        if 0 <= r < size and 0 <= c < size:
+            jumps.append([r, c])
+    return jumps
+'''
+
+[[examples]]
+input = "size = 8, row = 0, col = 0"
+output = "[[1, 2], [2, 1]]"
+note = "A corner offers two jumps."
+
+[[examples]]
+input = "size = 8, row = 3, col = 3"
+output = "[[1, 2], [1, 4], [2, 1], [2, 5], [4, 1], [4, 5], [5, 2], [5, 4]]"
+note = "From the middle all eight are on the board."
+
+[[hints]]
+text = "<p>What shape is a knight’s move?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Two squares one way and one the other.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>List the eight offsets in order and keep those on the board.</p>"
+
+[[approaches]]
+name = "Test every square"
+description = "<p>Scan the board for squares at the right distance.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def knight_jumps(size: int, row: int, col: int) -> list[list[int]]:
+    return [
+        [r, c]
+        for r in range(size)
+        for c in range(size)
+        if {abs(r - row), abs(c - col)} == {1, 2}
+    ]
+'''
+pythonic = "<p>Comparing sets ignores which difference is which.</p>"
+
+[[approaches]]
+name = "Try the eight offsets"
+description = "<p>The work does not depend on the board size.</p>"
+time_complexity = "O(1)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Listing offsets by row then column yields the required order without sorting.</p>"
+
+[[trace_notes]]
+line = 4
+note = "One candidate square."
+
+[[trace_notes]]
+line = 6
+note = "It is on the board."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(r, c)</code> the first time this line is about to run?"
+answer = "(1, 2)"
+
+[[test_cases]]
+input = "8, 0, 0"
+expected_output = "[[1, 2], [2, 1]]"
+
+[[test_cases]]
+input = "8, 3, 3"
+expected_output = "[[1, 2], [1, 4], [2, 1], [2, 5], [4, 1], [4, 5], [5, 2], [5, 4]]"
+
+[[test_cases]]
+input = "1, 0, 0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 1, 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 0, 0"
+expected_output = "[[1, 2], [2, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "8, 7, 7"
+expected_output = "[[5, 6], [6, 5]]"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 2, 2"
+expected_output = "[[0, 1], [0, 3], [1, 0], [1, 4], [3, 0], [3, 4], [4, 1], [4, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 0, 3"
+expected_output = "[[1, 1], [2, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 50, 50"
+expected_output = "[[48, 49], [48, 51], [49, 48], [49, 52], [51, 48], [51, 52], [52, 49], [52, 51]]"
+is_hidden = true

@@ -1,0 +1,141 @@
+uid = "problem:look-up-a-value-at-a-past-time"
+slug = "look-up-a-value-at-a-past-time"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Look Up a Value at a Past Time"
+difficulty = "medium"
+function_name = "run_history"
+function_signature = "(operations: list[list]) -> list[str]"
+trace_case = 1
+patterns = ["Binary Search", "Hash Map", "Simulation"]
+techniques = ["Dict of Lists", "Tuple Unpacking"]
+constraints = ["0 <= len(operations) <= 10^4", "Each operation is [\"set\", key, value, time] or [\"get\", key, time]", "Times of \"set\" operations strictly increase; values are non-empty strings"]
+description = "<p>A store remembers every value a key has had. <code>\"set\"</code> records a value from a given time on. <code>\"get\"</code> asks for the value the key had at a time: the latest one set at or before it, or an empty string. Return the answers to the gets in order.</p>"
+starter_code = '''
+def run_history(operations: list[list]) -> list[str]:
+    # Keep each key’s times in a sorted list.
+    pass
+'''
+solution_code = '''
+from bisect import bisect_right
+from collections import defaultdict
+
+def run_history(operations: list[list]) -> list[str]:
+    times = defaultdict(list)
+    values = defaultdict(list)
+    answers = []
+    for name, key, *rest in operations:
+        if name == "set":
+            value, time = rest
+            values[key].append(value)
+            times[key].append(time)
+        else:
+            i = bisect_right(times[key], rest[0])
+            answers.append(values[key][i - 1] if i else "")
+    return answers
+'''
+
+[[examples]]
+input = "operations = [['set', 'a', 'x', 1], ['get', 'a', 1], ['get', 'a', 3], ['set', 'a', 'y', 4], ['get', 'a', 4], ['get', 'a', 3]]"
+output = "['x', 'x', 'y', 'x']"
+note = "x is current until y arrives at time 4."
+
+[[examples]]
+input = "operations = [['set', 'k', 'v', 5], ['get', 'k', 4], ['get', 'z', 9]]"
+output = "['', '']"
+note = "Nothing was set by time 4, and z was never set."
+
+[[hints]]
+text = "<p>Set times only grow. What does that mean for each key’s list?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It is already sorted, so it can be binary searched.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>bisect_right</code> counts entries at or before the time.</p>"
+
+[[approaches]]
+name = "Scan the history backwards"
+description = "<p>For each get, walk the key’s records from newest to oldest.</p>"
+time_complexity = "O(q^2)"
+space_complexity = "O(q)"
+code = '''
+def run_history(operations: list[list]) -> list[str]:
+    history: dict[str, list[tuple[int, str]]] = {}
+    answers = []
+    for name, key, *rest in operations:
+        if name == "set":
+            value, time = rest
+            history.setdefault(key, []).append((time, value))
+        else:
+            records = reversed(history.get(key, []))
+            answers.append(next((v for t, v in records if t <= rest[0]), ""))
+    return answers
+'''
+pythonic = "<p><code>next</code> returns the first record old enough.</p>"
+
+[[approaches]]
+name = "Binary search per key"
+description = "<p>Appending keeps the times sorted, so each get costs a logarithmic search. <code>q</code> is the number of operations.</p>"
+time_complexity = "O(q log q)"
+space_complexity = "O(q)"
+is_optimal = true
+pythonic = "<p><code>bisect_right</code> places equal times to the left, so a value set exactly then is included.</p>"
+
+[[trace_notes]]
+line = 12
+note = "Times stay sorted because they only increase."
+
+[[trace_notes]]
+line = 14
+note = "Count the records at or before the asked time."
+
+[[trace_predictions]]
+line = 14
+question = "What is <code>(key, times[key], rest)</code> the first time this line is about to run?"
+answer = "('a', [1], [1])"
+
+[[test_cases]]
+input = "[['set', 'a', 'x', 1], ['get', 'a', 1], ['get', 'a', 3], ['set', 'a', 'y', 4], ['get', 'a', 4], ['get', 'a', 3]]"
+expected_output = "['x', 'x', 'y', 'x']"
+
+[[test_cases]]
+input = "[['set', 'k', 'v', 5], ['get', 'k', 4], ['get', 'z', 9]]"
+expected_output = "['', '']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[['get', 'a', 0]]"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['set', 'a', 'x', 1], ['set', 'b', 'y', 2], ['get', 'a', 2], ['get', 'b', 1]]"
+expected_output = "['x', '']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['set', 'a', 'x', 1], ['set', 'a', 'x', 2], ['get', 'a', 99]]"
+expected_output = "['x']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['set', 'a', 'p', 10], ['get', 'a', 10], ['get', 'a', 9]]"
+expected_output = "['p', '']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['set', 'a', '1', 1], ['set', 'a', '2', 2], ['set', 'a', '3', 3], ['get', 'a', 2]]"
+expected_output = "['2']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['set', 'k', '1', 2], ['set', 'k', '2', 4], ['set', 'k', '3', 6], ['set', 'k', '4', 8], ['set', 'k', '5', 10], ['set', 'k', '6', 12], ['set', 'k', '7', 14], ['set', 'k', '8', 16], ['set', 'k', '9', 18], ['set', 'k', '10', 20], ['set', 'k', '11', 22], ['set', 'k', '12', 24], ['set', 'k', '13', 26], ['set', 'k', '14', 28], ['set', 'k', '15', 30], ['set', 'k', '16', 32], ['set', 'k', '17', 34], ['set', 'k', '18', 36], ['set', 'k', '19', 38], ['set', 'k', '20', 40], ['set', 'k', '21', 42], ['set', 'k', '22', 44], ['set', 'k', '23', 46], ['set', 'k', '24', 48], ['set', 'k', '25', 50], ['set', 'k', '26', 52], ['set', 'k', '27', 54], ['set', 'k', '28', 56], ['set', 'k', '29', 58], ['set', 'k', '30', 60], ['set', 'k', '31', 62], ['set', 'k', '32', 64], ['set', 'k', '33', 66], ['set', 'k', '34', 68], ['set', 'k', '35', 70], ['set', 'k', '36', 72], ['set', 'k', '37', 74], ['set', 'k', '38', 76], ['set', 'k', '39', 78], ['set', 'k', '40', 80], ['set', 'k', '41', 82], ['set', 'k', '42', 84], ['set', 'k', '43', 86], ['set', 'k', '44', 88], ['set', 'k', '45', 90], ['set', 'k', '46', 92], ['set', 'k', '47', 94], ['set', 'k', '48', 96], ['set', 'k', '49', 98], ['set', 'k', '50', 100], ['set', 'k', '51', 102], ['set', 'k', '52', 104], ['set', 'k', '53', 106], ['set', 'k', '54', 108], ['set', 'k', '55', 110], ['set', 'k', '56', 112], ['set', 'k', '57', 114], ['set', 'k', '58', 116], ['set', 'k', '59', 118], ['set', 'k', '60', 120], ['set', 'k', '61', 122], ['set', 'k', '62', 124], ['set', 'k', '63', 126], ['set', 'k', '64', 128], ['set', 'k', '65', 130], ['set', 'k', '66', 132], ['set', 'k', '67', 134], ['set', 'k', '68', 136], ['set', 'k', '69', 138], ['set', 'k', '70', 140], ['set', 'k', '71', 142], ['set', 'k', '72', 144], ['set', 'k', '73', 146], ['set', 'k', '74', 148], ['set', 'k', '75', 150], ['set', 'k', '76', 152], ['set', 'k', '77', 154], ['set', 'k', '78', 156], ['set', 'k', '79', 158], ['get', 'k', 0], ['get', 'k', 3], ['get', 'k', 6], ['get', 'k', 9], ['get', 'k', 12], ['get', 'k', 15], ['get', 'k', 18], ['get', 'k', 21], ['get', 'k', 24], ['get', 'k', 27], ['get', 'k', 30], ['get', 'k', 33], ['get', 'k', 36], ['get', 'k', 39], ['get', 'k', 42], ['get', 'k', 45], ['get', 'k', 48], ['get', 'k', 51], ['get', 'k', 54], ['get', 'k', 57], ['get', 'k', 60], ['get', 'k', 63], ['get', 'k', 66], ['get', 'k', 69], ['get', 'k', 72], ['get', 'k', 75], ['get', 'k', 78], ['get', 'k', 81], ['get', 'k', 84], ['get', 'k', 87], ['get', 'k', 90], ['get', 'k', 93], ['get', 'k', 96], ['get', 'k', 99], ['get', 'k', 102], ['get', 'k', 105], ['get', 'k', 108], ['get', 'k', 111], ['get', 'k', 114], ['get', 'k', 117], ['get', 'k', 120], ['get', 'k', 123], ['get', 'k', 126], ['get', 'k', 129], ['get', 'k', 132], ['get', 'k', 135], ['get', 'k', 138], ['get', 'k', 141], ['get', 'k', 144], ['get', 'k', 147], ['get', 'k', 150], ['get', 'k', 153], ['get', 'k', 156], ['get', 'k', 159], ['get', 'k', 162], ['get', 'k', 165], ['get', 'k', 168], ['get', 'k', 171], ['get', 'k', 174], ['get', 'k', 177]]"
+expected_output = "['', '1', '3', '4', '6', '7', '9', '10', '12', '13', '15', '16', '18', '19', '21', '22', '24', '25', '27', '28', '30', '31', '33', '34', '36', '37', '39', '40', '42', '43', '45', '46', '48', '49', '51', '52', '54', '55', '57', '58', '60', '61', '63', '64', '66', '67', '69', '70', '72', '73', '75', '76', '78', '79', '79', '79', '79', '79', '79', '79']"
+is_hidden = true

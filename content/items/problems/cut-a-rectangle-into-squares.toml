@@ -1,0 +1,129 @@
+uid = "problem:cut-a-rectangle-into-squares"
+slug = "cut-a-rectangle-into-squares"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Cut a Rectangle Into Squares"
+function_name = "square_cuts"
+function_signature = "(width: int, height: int) -> list[int]"
+trace_case = 1
+patterns = ["Recursion", "Math"]
+techniques = ["Recursion", "Builtins"]
+constraints = ["1 <= width, height <= 500"]
+description = "<p>From a <code>width</code> by <code>height</code> rectangle, repeatedly cut off the largest possible square until the remainder is itself a square. Return the side lengths in the order cut, including the last one.</p>"
+starter_code = '''
+def square_cuts(width: int, height: int) -> list[int]:
+    # One cut leaves a smaller rectangle.
+    pass
+'''
+solution_code = '''
+def square_cuts(width: int, height: int) -> list[int]:
+    sides = []
+    while width and height:
+        side = min(width, height)
+        sides.append(side)
+        if width > height:
+            width -= side
+        else:
+            height -= side
+    return sides
+'''
+
+[[examples]]
+input = "width = 8, height = 5"
+output = "[5, 3, 2, 1, 1]"
+note = "Squares of 5, 3, 2, 1 and 1 fill the rectangle."
+
+[[examples]]
+input = "width = 6, height = 4"
+output = "[4, 2, 2]"
+note = "A 4, then two 2s."
+
+[[hints]]
+text = "<p>How big is the first square?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Its side is the shorter side; what rectangle is left?</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop when both sides are equal.</p>"
+
+[[approaches]]
+name = "Recursive cuts"
+description = "<p>Cut one square and recurse on what is left. It mirrors the description but copies the list at every level.</p>"
+time_complexity = "O(k^2)"
+space_complexity = "O(k^2)"
+code = '''
+def square_cuts(width: int, height: int) -> list[int]:
+    short = min(width, height)
+    long = max(width, height)
+    if short == long:
+        return [short]
+    return [short, *square_cuts(short, long - short)]
+'''
+pythonic = "<p><code>*</code> unpacks the rest of the cuts after the first.</p>"
+
+[[approaches]]
+name = "Loop and subtract"
+description = "<p>Each pass records one square and shrinks the longer side. <code>k</code> is the number of squares.</p>"
+time_complexity = "O(k)"
+space_complexity = "O(k)"
+is_optimal = true
+pythonic = "<p><code>width and height</code> stops when either side is used up.</p>"
+
+[[trace_notes]]
+line = 4
+note = "The next square is as wide as the shorter side."
+
+[[trace_notes]]
+line = 10
+note = "Nothing is left of the rectangle."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(width, height)</code> the first time this line is about to run?"
+answer = "(8, 5)"
+
+[[test_cases]]
+input = "8, 5"
+expected_output = "[5, 3, 2, 1, 1]"
+
+[[test_cases]]
+input = "6, 4"
+expected_output = "[4, 2, 2]"
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "7, 7"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 5"
+expected_output = "[1, 1, 1, 1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 1"
+expected_output = "[1, 1, 1, 1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "13, 8"
+expected_output = "[8, 5, 3, 2, 1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "100, 30"
+expected_output = "[30, 30, 30, 10, 10, 10]"
+is_hidden = true
+
+[[test_cases]]
+input = "500, 1"
+expected_output = "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+is_hidden = true

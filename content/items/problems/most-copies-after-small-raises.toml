@@ -1,0 +1,136 @@
+uid = "problem:most-copies-after-small-raises"
+slug = "most-copies-after-small-raises"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Most Copies After Small Raises"
+difficulty = "medium"
+function_name = "most_copies"
+function_signature = "(nums: list[int], budget: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Sorting", "Greedy"]
+techniques = ["Sorting", "Shrinking Window", "Accumulator"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9", "0 <= budget <= 10^9"]
+description = "<p>One operation raises one number by 1. With at most <code>budget</code> operations, return the largest possible number of equal values.</p>"
+starter_code = '''
+def most_copies(nums: list[int], budget: int) -> int:
+    # Make a sorted block equal to its largest member.
+    pass
+'''
+solution_code = '''
+def most_copies(nums: list[int], budget: int) -> int:
+    ordered = sorted(nums)
+    left = total = best = 0
+    for right, value in enumerate(ordered):
+        total += value
+        while value * (right - left + 1) - total > budget:
+            total -= ordered[left]
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "nums = [3, 9, 6], budget = 2"
+output = "1"
+note = "Nothing is close enough to match."
+
+[[examples]]
+input = "nums = [1, 2, 4], budget = 5"
+output = "3"
+note = "Raise 1 by 3 and 2 by 2: three 4s."
+
+[[hints]]
+text = "<p>Which value should a group be raised to?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The largest in the group, so groups are neighbours in sorted order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The cost is max * size - sum; shrink from the left when it exceeds the budget.</p>"
+
+[[approaches]]
+name = "Extend downward from each value"
+description = "<p>For each target, add smaller values from nearest to farthest while the budget lasts.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def most_copies(nums: list[int], budget: int) -> int:
+    ordered = sorted(nums)
+    best = 0
+    for i, target in enumerate(ordered):
+        cost = count = 0
+        for value in ordered[i::-1]:
+            cost += target - value
+            if cost > budget:
+                break
+            count += 1
+        best = max(best, count)
+    return best
+'''
+pythonic = "<p><code>ordered[i::-1]</code> walks from index i down to the start.</p>"
+
+[[approaches]]
+name = "Sorted sliding window"
+description = "<p>The cost of a window updates in constant time from its sum, and each index leaves at most once.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> gives the right edge, and the running <code>total</code> avoids re-adding the window.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Take in the new target."
+
+[[trace_notes]]
+line = 7
+note = "Too expensive: drop the smallest."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(left, right, total)</code> the first time this line is about to run?"
+answer = "(0, 0, 3)"
+
+[[test_cases]]
+input = "[3, 9, 6], 2"
+expected_output = "1"
+
+[[test_cases]]
+input = "[1, 2, 4], 5"
+expected_output = "3"
+
+[[test_cases]]
+input = "[], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], 0"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, -3, -1], 6"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 10], 3"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 4, 8, 13], 5"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 29, 58, 87, 19, 48, 77, 9, 38, 67, 96, 28], 40"
+expected_output = "4"
+is_hidden = true

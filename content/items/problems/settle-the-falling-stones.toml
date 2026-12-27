@@ -1,0 +1,137 @@
+uid = "problem:settle-the-falling-stones"
+slug = "settle-the-falling-stones"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Settle the Falling Stones"
+difficulty = "medium"
+function_name = "settle_stones"
+function_signature = "(grid: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Matrix", "Simulation", "Two Pointers"]
+techniques = ["Read/Write Pointers", "Reverse Iteration"]
+constraints = ["1 <= number of rows, number of columns <= 100", "Each row is a string of equal length made of \"o\" (stone), \"#\" (wall) and \".\" (empty)"]
+description = "<p>In the grid, stones fall straight down until they rest on the floor, a wall or another stone. Walls never move. Return the grid after every stone has settled, as a list of strings.</p>"
+starter_code = '''
+def settle_stones(grid: list[str]) -> list[str]:
+    # Handle each column from the bottom up.
+    pass
+'''
+solution_code = '''
+def settle_stones(grid: list[str]) -> list[str]:
+    cells = [list(row) for row in grid]
+    for c in range(len(cells[0])):
+        landing = len(cells) - 1
+        for r in range(len(cells) - 1, -1, -1):
+            if cells[r][c] == "#":
+                landing = r - 1
+            elif cells[r][c] == "o":
+                cells[r][c] = "."
+                cells[landing][c] = "o"
+                landing -= 1
+    return ["".join(row) for row in cells]
+'''
+
+[[examples]]
+input = "grid = ['o.o', '...', '.#.']"
+output = "['...', '...', 'o#o']"
+note = "The left stone reaches the floor; the right one too."
+
+[[examples]]
+input = "grid = ['o', 'o', '.', '.']"
+output = "['.', '.', 'o', 'o']"
+note = "Both stones stack at the bottom."
+
+[[hints]]
+text = "<p>Can stones in one column affect another column?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Scan a column from the bottom, remembering the lowest free spot.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A wall resets that spot to the cell just above it.</p>"
+
+[[approaches]]
+name = "Let stones fall one step at a time"
+description = "<p>Repeat passes, moving any stone with empty space below, until nothing changes.</p>"
+time_complexity = "O(r^2 * c)"
+space_complexity = "O(r * c)"
+code = '''
+def settle_stones(grid: list[str]) -> list[str]:
+    cells = [list(row) for row in grid]
+    moved = True
+    while moved:
+        moved = False
+        for upper, lower in zip(cells, cells[1:]):
+            for c, item in enumerate(upper):
+                if item == "o" and lower[c] == ".":
+                    upper[c], lower[c] = ".", "o"
+                    moved = True
+    return ["".join(row) for row in cells]
+'''
+pythonic = "<p><code>zip(cells, cells[1:])</code> pairs each row with the one below.</p>"
+
+[[approaches]]
+name = "Write pointer per column"
+description = "<p>One pointer marks where the next stone will land, so each stone moves straight to its final cell.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>Strings cannot be changed, so <code>list(row)</code> makes editable cells and <code>\"\".join</code> rebuilds them.</p>"
+
+[[trace_notes]]
+line = 10
+note = "The stone goes straight to the lowest free spot."
+
+[[trace_notes]]
+line = 11
+note = "That spot is now taken."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>(r, c, landing)</code> the first time this line is about to run?"
+answer = "(0, 0, 2)"
+
+[[test_cases]]
+input = "['o.o', '...', '.#.']"
+expected_output = "['...', '...', 'o#o']"
+
+[[test_cases]]
+input = "['o', 'o', '.', '.']"
+expected_output = "['.', '.', 'o', 'o']"
+
+[[test_cases]]
+input = "['.']"
+expected_output = "['.']"
+is_hidden = true
+
+[[test_cases]]
+input = "['o']"
+expected_output = "['o']"
+is_hidden = true
+
+[[test_cases]]
+input = "['o', '#', '.']"
+expected_output = "['o', '#', '.']"
+is_hidden = true
+
+[[test_cases]]
+input = "['ooo', '...', 'ooo']"
+expected_output = "['...', 'ooo', 'ooo']"
+is_hidden = true
+
+[[test_cases]]
+input = "['###', 'o.o', '...']"
+expected_output = "['###', '...', 'o.o']"
+is_hidden = true
+
+[[test_cases]]
+input = "['o', '.', '#', 'o', '.']"
+expected_output = "['.', 'o', '#', '.', 'o']"
+is_hidden = true
+
+[[test_cases]]
+input = "['o....o....o#...', '..o#...o....o.#', '....o.#..o....o', '.o....o..#.o...', '.#.o....o...#o.', 'o...#o....o....', '..o....o....o..', '....o....o#...o', '.o#...o....o.#.', '...o.#..o....o.', 'o....o..#.o....', '#.o....o...#o..', '...#o....o....o', '.o....o....o...', '...o....o#...o.']"
+expected_output = "['...........#...', '...#..........#', '......#..o.....', '.o.......#..o..', '.#..o.......#..', '....#.....o....', '..o.......o....', '..o..o....#..o.', 'o.#..o..o....#.', 'o....#..o..o...', 'o..o....#..o...', '#..o.......#...', '...#..oo.o....o', '.o..o.oo.o..ooo', '.oooooooo#ooooo']"
+is_hidden = true

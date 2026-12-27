@@ -1,0 +1,127 @@
+uid = "problem:held-a-key-too-long"
+slug = "held-a-key-too-long"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Was a Key Held Too Long?"
+function_name = "is_long_press"
+function_signature = "(name: str, typed: str) -> bool"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "Early Return"]
+constraints = ["0 <= len(name), len(typed) <= 10^4", "Strings hold lowercase letters"]
+description = "<p>Someone typed <code>name</code>, but some keys may have been held so that a letter appears extra times. Return <code>True</code> if <code>typed</code> could have come from <code>name</code>.</p>"
+starter_code = '''
+def is_long_press(name: str, typed: str) -> bool:
+    # Match each typed letter or treat it as a repeat.
+    pass
+'''
+solution_code = '''
+def is_long_press(name: str, typed: str) -> bool:
+    i = 0
+    for j, char in enumerate(typed):
+        if i < len(name) and name[i] == char:
+            i += 1
+        elif j == 0 or typed[j - 1] != char:
+            return False
+    return i == len(name)
+'''
+
+[[examples]]
+input = "name = 'alex', typed = 'aaleex'"
+output = "True"
+note = "a and e were held."
+
+[[examples]]
+input = "name = 'saeed', typed = 'ssaaedd'"
+output = "False"
+note = "name has two e’s in a row but typed has only one."
+
+[[hints]]
+text = "<p>What can an extra letter in typed look like?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It equals the typed letter just before it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Advance in name on a match; otherwise require a repeat.</p>"
+
+[[approaches]]
+name = "Compare runs of letters"
+description = "<p>Group both strings into runs and check that each typed run has the same letter and is at least as long.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(n + m)"
+code = '''
+from itertools import groupby
+
+def is_long_press(name: str, typed: str) -> bool:
+    a = [(char, len(list(run))) for char, run in groupby(name)]
+    b = [(char, len(list(run))) for char, run in groupby(typed)]
+    return len(a) == len(b) and all(c == d and m <= n for (c, m), (d, n) in zip(a, b))
+'''
+pythonic = "<p><code>groupby</code> yields each run of equal letters.</p>"
+
+[[approaches]]
+name = "Two indexes"
+description = "<p>One pass over the typed text, with a second index following the name.</p>"
+time_complexity = "O(n + m)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> gives the position needed to look at the previous letter.</p>"
+
+[[trace_notes]]
+line = 5
+note = "This letter matches the next one in the name."
+
+[[trace_notes]]
+line = 8
+note = "All of the name must have been matched."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>i</code> the first time this line is about to run?"
+answer = "4"
+
+[[test_cases]]
+input = "'alex', 'aaleex'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'saeed', 'ssaaedd'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'', ''"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', ''"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'', 'a'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa', 'a'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'abccc'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'leo', 'lleeeo'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab', 'aabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbb'"
+expected_output = "True"
+is_hidden = true

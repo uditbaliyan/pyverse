@@ -1,0 +1,137 @@
+uid = "problem:numbers-with-a-fixed-digit-step"
+slug = "numbers-with-a-fixed-digit-step"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Numbers With a Fixed Digit Step"
+difficulty = "medium"
+function_name = "step_numbers"
+function_signature = "(length: int, step: int) -> list[int]"
+trace_case = 1
+patterns = ["Backtracking", "Math"]
+techniques = ["Recursion", "Modulo"]
+constraints = ["1 <= length <= 9", "0 <= step <= 9"]
+description = "<p>Return, in increasing order, every number with exactly <code>length</code> digits in which each pair of neighbouring digits differs by exactly <code>step</code>. Numbers do not start with 0, but the single digit 0 counts when <code>length</code> is 1.</p>"
+starter_code = '''
+def step_numbers(length: int, step: int) -> list[int]:
+    # Grow a number one digit at a time.
+    pass
+'''
+solution_code = '''
+def step_numbers(length: int, step: int) -> list[int]:
+    found = []
+
+    def grow(number: int, size: int) -> None:
+        if size == length:
+            found.append(number)
+            return
+        last = number % 10
+        for digit in sorted({last - step, last + step}):
+            if 0 <= digit <= 9:
+                grow(number * 10 + digit, size + 1)
+
+    for first in range(0 if length == 1 else 1, 10):
+        grow(first, 1)
+    return found
+'''
+
+[[examples]]
+input = "length = 2, step = 7"
+output = "[18, 29, 70, 81, 92]"
+note = "18, 29, 70, 81 and 92."
+
+[[examples]]
+input = "length = 3, step = 0"
+output = "[111, 222, 333, 444, 555, 666, 777, 888, 999]"
+note = "Every digit is the same."
+
+[[hints]]
+text = "<p>Given the last digit, which digits can follow?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>last - step and last + step, if they are digits.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When step is 0 the two choices coincide; use a set.</p>"
+
+[[approaches]]
+name = "Check every number"
+description = "<p>Test each number with the right number of digits.</p>"
+time_complexity = "O(n * 10^n)"
+space_complexity = "O(f)"
+code = '''
+def step_numbers(length: int, step: int) -> list[int]:
+    low = 0 if length == 1 else 10 ** (length - 1)
+    found = []
+    for number in range(low, 10**length):
+        digits = str(number)
+        if all(abs(int(a) - int(b)) == step for a, b in zip(digits, digits[1:])):
+            found.append(number)
+    return found
+'''
+pythonic = "<p><code>zip(digits, digits[1:])</code> pairs neighbouring digits.</p>"
+
+[[approaches]]
+name = "Build only matching numbers"
+description = "<p>Each node has at most two children, so the search has at most about <code>9 * 2^n</code> leaves.</p>"
+time_complexity = "O(2^n)"
+space_complexity = "O(2^n)"
+is_optimal = true
+pythonic = "<p>A set removes the duplicate choice when <code>step</code> is 0, and <code>sorted</code> keeps the output in order.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Only the final digit limits the next one."
+
+[[trace_notes]]
+line = 6
+note = "Long enough."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>number</code> the first time this line is about to run?"
+answer = "18"
+
+[[test_cases]]
+input = "2, 7"
+expected_output = "[18, 29, 70, 81, 92]"
+
+[[test_cases]]
+input = "3, 0"
+expected_output = "[111, 222, 333, 444, 555, 666, 777, 888, 999]"
+
+[[test_cases]]
+input = "1, 5"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 0"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 0"
+expected_output = "[11, 22, 33, 44, 55, 66, 77, 88, 99]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 9"
+expected_output = "[90]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 4"
+expected_output = "[151, 159, 262, 373, 404, 484, 515, 595, 626, 737, 840, 848, 951, 959]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 1"
+expected_output = "[1010, 1012, 1210, 1212, 1232, 1234, 2101, 2121, 2123, 2321, 2323, 2343, 2345, 3210, 3212, 3232, 3234, 3432, 3434, 3454, 3456, 4321, 4323, 4343, 4345, 4543, 4545, 4565, 4567, 5432, 5434, 5454, 5456, 5654, 5656, 5676, 5678, 6543, 6545, 6565, 6567, 6765, 6767, 6787, 6789, 7654, 7656, 7676, 7678, 7876, 7878, 7898, 8765, 8767, 8787, 8789, 8987, 8989, 9876, 9878, 9898]"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 5"
+expected_output = "[16161, 27272, 38383, 49494, 50505, 61616, 72727, 83838, 94949]"
+is_hidden = true

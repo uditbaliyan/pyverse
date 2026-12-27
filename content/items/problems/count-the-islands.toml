@@ -1,0 +1,138 @@
+uid = "problem:count-the-islands"
+slug = "count-the-islands"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Count the Islands"
+difficulty = "medium"
+function_name = "count_islands"
+function_signature = "(grid: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Searching"]
+techniques = ["Grid Neighbours", "Stack", "Sets"]
+constraints = ["1 <= number of rows, number of columns <= 100", "grid[r][c] is 0 (water) or 1 (land)"]
+description = "<p>An island is a group of land cells connected up, down, left or right. Return how many islands the grid holds. Do not modify the input.</p>"
+starter_code = '''
+def count_islands(grid: list[list[int]]) -> int:
+    # Flood each island once.
+    pass
+'''
+solution_code = '''
+def count_islands(grid: list[list[int]]) -> int:
+    land = {(r, c) for r, row in enumerate(grid) for c, v in enumerate(row) if v}
+    islands = 0
+    while land:
+        stack = [land.pop()]
+        islands += 1
+        while stack:
+            r, c = stack.pop()
+            for near in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if near in land:
+                    land.remove(near)
+                    stack.append(near)
+    return islands
+'''
+
+[[examples]]
+input = "grid = [[1, 1, 0], [0, 0, 0], [0, 1, 1]]"
+output = "2"
+note = "Two separate pairs."
+
+[[examples]]
+input = "grid = [[1, 0], [0, 1]]"
+output = "2"
+note = "Diagonal cells do not connect."
+
+[[hints]]
+text = "<p>Starting from one land cell, which cells belong with it?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Explore neighbours until none are left; that is one island.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Remove visited cells so no island is counted twice.</p>"
+
+[[approaches]]
+name = "Spread labels until stable"
+description = "<p>Give every land cell its own number and repeatedly copy the smallest neighbouring number.</p>"
+time_complexity = "O((r * c)^2)"
+space_complexity = "O(r * c)"
+code = '''
+def count_islands(grid: list[list[int]]) -> int:
+    label = {(r, c): (r, c) for r, row in enumerate(grid) for c, v in enumerate(row) if v}
+    changed = True
+    while changed:
+        changed = False
+        for r, c in label:
+            for near in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if near in label and label[near] < label[r, c]:
+                    label[r, c] = label[near]
+                    changed = True
+    return len(set(label.values()))
+'''
+pythonic = "<p>Tuples compare element by element, so they work as labels.</p>"
+
+[[approaches]]
+name = "Flood fill with a stack"
+description = "<p>Each land cell is removed from the set exactly once.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>A set of coordinates gives bounds checking for free: outside cells are simply absent.</p>"
+
+[[trace_notes]]
+line = 6
+note = "A cell not yet reached starts a new island."
+
+[[trace_notes]]
+line = 11
+note = "Claim the neighbour for this island."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>near</code> the first time this line is about to run?"
+answer = "(0, 0)"
+
+[[test_cases]]
+input = "[[1, 1, 0], [0, 0, 0], [0, 1, 1]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[[1, 0], [0, 1]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 1, 0, 1]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1], [1, 0, 1], [1, 1, 1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1]]"
+expected_output = "160"
+is_hidden = true

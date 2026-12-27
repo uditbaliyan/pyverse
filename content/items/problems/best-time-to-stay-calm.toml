@@ -1,0 +1,132 @@
+uid = "problem:best-time-to-stay-calm"
+slug = "best-time-to-stay-calm"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "The Best Time to Stay Calm"
+difficulty = "medium"
+function_name = "most_satisfied"
+function_signature = "(customers: list[int], grumpy: list[int], calm: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Greedy"]
+techniques = ["Accumulator", "Running Maximum"]
+constraints = ["1 <= len(customers) == len(grumpy) <= 10^5", "0 <= customers[i] <= 1000", "grumpy[i] is 0 or 1", "0 <= calm <= len(customers)"]
+description = "<p>In minute <code>i</code>, <code>customers[i]</code> people visit a shop. They leave happy unless the owner is grumpy then (<code>grumpy[i] = 1</code>). Once, the owner can stay calm for up to <code>calm</code> consecutive minutes. Return the largest possible number of happy customers.</p>"
+starter_code = '''
+def most_satisfied(customers: list[int], grumpy: list[int], calm: int) -> int:
+    # Separate what is already happy from what calm can win back.
+    pass
+'''
+solution_code = '''
+def most_satisfied(customers: list[int], grumpy: list[int], calm: int) -> int:
+    happy = rescued = best = 0
+    for i, (people, bad) in enumerate(zip(customers, grumpy)):
+        happy += people * (1 - bad)
+        rescued += people * bad
+        if i >= calm:
+            rescued -= customers[i - calm] * grumpy[i - calm]
+        best = max(best, rescued)
+    return happy + best
+'''
+
+[[examples]]
+input = "customers = [3, 5, 2, 4, 1], grumpy = [0, 1, 1, 0, 1], calm = 2"
+output = "14"
+note = "7 are happy anyway and calming the second and third minutes wins 7 more."
+
+[[examples]]
+input = "customers = [4, 4], grumpy = [1, 1], calm = 2"
+output = "8"
+note = "Both minutes can be calmed."
+
+[[hints]]
+text = "<p>Which customers are happy no matter what you do?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count them once. The calm period only adds customers from grumpy minutes.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Find the window of that length with the most grumpy-minute customers.</p>"
+
+[[approaches]]
+name = "Try every starting minute"
+description = "<p>For each placement of the calm period, total the happy customers.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def most_satisfied(customers: list[int], grumpy: list[int], calm: int) -> int:
+    return max(
+        sum(
+            people
+            for i, (people, bad) in enumerate(zip(customers, grumpy))
+            if not bad or start <= i < start + calm
+        )
+        for start in range(len(customers) + 1)
+    )
+'''
+pythonic = "<p>The condition <code>start <= i < start + calm</code> describes the calm window.</p>"
+
+[[approaches]]
+name = "Base total plus best window"
+description = "<p>The fixed happy total is separate from a maximum-sum window over the recoverable customers.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Multiplying by <code>bad</code> or <code>1 - bad</code> selects a group without branching.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Customers that calm would win back."
+
+[[trace_notes]]
+line = 8
+note = "The best window seen so far."
+
+[[trace_predictions]]
+line = 9
+question = "What is <code>(happy, best)</code> the first time this line is about to run?"
+answer = "(7, 7)"
+
+[[test_cases]]
+input = "[3, 5, 2, 4, 1], [0, 1, 1, 0, 1], 2"
+expected_output = "14"
+
+[[test_cases]]
+input = "[4, 4], [1, 1], 2"
+expected_output = "8"
+
+[[test_cases]]
+input = "[5], [1], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], [0], 1"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], [1, 1, 1], 1"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], [0, 0, 0], 2"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 1, 1, 9], [1, 0, 0, 1], 1"
+expected_output = "11"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0], [1, 1], 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8, 5, 2, 9, 6, 3], [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1], 17"
+expected_output = "696"
+is_hidden = true

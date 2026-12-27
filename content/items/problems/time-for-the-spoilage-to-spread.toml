@@ -1,0 +1,145 @@
+uid = "problem:time-for-the-spoilage-to-spread"
+slug = "time-for-the-spoilage-to-spread"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "How Long Until All the Fruit Spoils?"
+difficulty = "medium"
+function_name = "spoil_time"
+function_signature = "(crate: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Searching", "Simulation"]
+techniques = ["Sets", "Grid Neighbours", "Counter Variable"]
+constraints = ["1 <= number of rows, number of columns <= 100", "crate[r][c] is 0 (empty), 1 (fresh) or 2 (spoiled)"]
+description = "<p>Each minute every fresh fruit next to a spoiled one, up, down, left or right, spoils too. Return the minutes until no fresh fruit remains, or <code>-1</code> if some never spoils.</p>"
+starter_code = '''
+def spoil_time(crate: list[list[int]]) -> int:
+    # Spread from all spoiled fruit at once.
+    pass
+'''
+solution_code = '''
+def spoil_time(crate: list[list[int]]) -> int:
+    cells = {(r, c): v for r, row in enumerate(crate) for c, v in enumerate(row)}
+    fresh = {spot for spot, v in cells.items() if v == 1}
+    edge = {spot for spot, v in cells.items() if v == 2}
+    minutes = 0
+    while fresh and edge:
+        edge = {
+            near
+            for r, c in edge
+            for near in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1))
+            if near in fresh
+        }
+        fresh -= edge
+        if edge:
+            minutes += 1
+    return -1 if fresh else minutes
+'''
+
+[[examples]]
+input = "crate = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]"
+output = "4"
+note = "The last fruit spoils in minute 4."
+
+[[examples]]
+input = "crate = [[2, 1, 0], [0, 0, 1]]"
+output = "-1"
+note = "One fruit is cut off by empty spaces."
+
+[[hints]]
+text = "<p>All spoiled fruit act at the same time. How does that shape the search?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Breadth-first search starting from every spoiled cell together.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the newly spoiled cells as the next frontier and count rounds.</p>"
+
+[[approaches]]
+name = "Rescan the crate each minute"
+description = "<p>Repeat full passes, spoiling neighbours, until a pass changes nothing.</p>"
+time_complexity = "O((r * c)^2)"
+space_complexity = "O(r * c)"
+code = '''
+def spoil_time(crate: list[list[int]]) -> int:
+    board = {(r, c): v for r, row in enumerate(crate) for c, v in enumerate(row)}
+    minutes = 0
+    while True:
+        turning = [
+            (r, c)
+            for (r, c), v in board.items()
+            if v == 1
+            and 2 in (board.get((r + 1, c)), board.get((r - 1, c)), board.get((r, c + 1)), board.get((r, c - 1)))
+        ]
+        if not turning:
+            return -1 if 1 in board.values() else minutes
+        for spot in turning:
+            board[spot] = 2
+        minutes += 1
+'''
+pythonic = "<p><code>get</code> returns nothing for positions outside the crate.</p>"
+
+[[approaches]]
+name = "Multi-source breadth-first search"
+description = "<p>Each cell joins the frontier at most once.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p>Set comprehension builds the next frontier without duplicates, and <code>-=</code> removes it from the fresh set.</p>"
+
+[[trace_notes]]
+line = 4
+note = "The fruit that spoils this minute."
+
+[[trace_notes]]
+line = 15
+note = "A minute in which something changed."
+
+[[trace_predictions]]
+line = 13
+question = "What is <code>edge</code> the first time this line is about to run?"
+answer = "{(1, 0), (0, 1)}"
+
+[[test_cases]]
+input = "[[2, 1, 1], [1, 1, 0], [0, 1, 1]]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[[2, 1, 0], [0, 0, 1]]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[[0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 2]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 1, 1, 1, 2]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]"
+expected_output = "33"
+is_hidden = true

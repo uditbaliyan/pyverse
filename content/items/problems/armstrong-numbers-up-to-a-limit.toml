@@ -1,0 +1,134 @@
+uid = "problem:armstrong-numbers-up-to-a-limit"
+slug = "armstrong-numbers-up-to-a-limit"
+subject = "python-basics/numbers"
+topic = "practice/number-play"
+title = "Armstrong Numbers Up to a Limit"
+function_name = "armstrong_numbers"
+function_signature = "(limit: int) -> list[int]"
+trace_case = 1
+patterns = ["Math", "Iteration"]
+techniques = ["Type Conversion", "List Comprehension"]
+constraints = ["0 <= limit <= 10^5"]
+description = "<p>A positive number with <code>d</code> digits is an Armstrong number if the sum of the <code>d</code>-th powers of its digits equals the number. Return all Armstrong numbers from 1 to <code>limit</code> in increasing order.</p>"
+starter_code = '''
+def armstrong_numbers(limit: int) -> list[int]:
+    # Check each number by its digits.
+    pass
+'''
+solution_code = '''
+def armstrong_numbers(limit: int) -> list[int]:
+    found = []
+    for number in range(1, limit + 1):
+        digits = str(number)
+        total = sum(int(d) ** len(digits) for d in digits)
+        if total == number:
+            found.append(number)
+    return found
+'''
+
+[[examples]]
+input = "limit = 10"
+output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+note = "Every single digit qualifies."
+
+[[examples]]
+input = "limit = 20"
+output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+note = "No two-digit number does."
+
+[[hints]]
+text = "<p>How do you get the digits of a number?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Convert to a string; its length is the power.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Sum each digit raised to that power and compare.</p>"
+
+[[approaches]]
+name = "Peel digits arithmetically"
+description = "<p>Count the digits, then take them off with divmod.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n)"
+code = '''
+def armstrong_numbers(limit: int) -> list[int]:
+    found = []
+    for number in range(1, limit + 1):
+        size, rest = 0, number
+        while rest:
+            size, rest = size + 1, rest // 10
+        total, rest = 0, number
+        while rest:
+            rest, digit = divmod(rest, 10)
+            total += digit**size
+        if total == number:
+            found.append(number)
+    return found
+'''
+pythonic = "<p><code>divmod</code> returns the remaining number and the last digit.</p>"
+
+[[approaches]]
+name = "Digits from the string"
+description = "<p>Each number is checked in time proportional to its digit count <code>d</code>.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A generator inside <code>sum</code> raises each digit to the same power.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Sum of digit powers."
+
+[[trace_notes]]
+line = 7
+note = "The sum matches the number itself."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>digits</code> the first time this line is about to run?"
+answer = "'1'"
+
+[[test_cases]]
+input = "10"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+
+[[test_cases]]
+input = "20"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "152"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+is_hidden = true
+
+[[test_cases]]
+input = "153"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 153]"
+is_hidden = true
+
+[[test_cases]]
+input = "500"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 153, 370, 371, 407]"
+is_hidden = true
+
+[[test_cases]]
+input = "10000"
+expected_output = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 153, 370, 371, 407, 1634, 8208, 9474]"
+is_hidden = true

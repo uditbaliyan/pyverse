@@ -1,0 +1,128 @@
+uid = "problem:concentric-number-rings"
+slug = "concentric-number-rings"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Concentric Number Rings"
+difficulty = "medium"
+function_name = "ring_rows"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Matrix", "Math"]
+techniques = ["Index Arithmetic", "String Join", "Builtins"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Build a square of side <code>2n - 1</code> made of nested rings. The outer ring holds <code>n</code>, the next <code>n - 1</code>, down to <code>1</code> in the centre. Return each row as numbers separated by single spaces. For <code>n = 0</code> return an empty list.</p>"
+starter_code = '''
+def ring_rows(n: int) -> list[str]:
+    # Build one row at a time.
+    pass
+'''
+solution_code = '''
+def ring_rows(n: int) -> list[str]:
+    size = 2 * n - 1
+    rows = []
+    for r in range(size):
+        values = [n - min(r, c, size - 1 - r, size - 1 - c) for c in range(size)]
+        rows.append(" ".join(map(str, values)))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "['3 3 3 3 3', '3 2 2 2 3', '3 2 1 2 3', '3 2 2 2 3', '3 3 3 3 3']"
+note = "3 around 2 around 1."
+
+[[examples]]
+input = "n = 4"
+output = "['4 4 4 4 4 4 4', '4 3 3 3 3 3 4', '4 3 2 2 2 3 4', '4 3 2 1 2 3 4', '4 3 2 2 2 3 4', '4 3 3 3 3 3 4', '4 4 4 4 4 4 4']"
+note = "Four rings."
+
+[[hints]]
+text = "<p>What decides which ring a cell is in?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Its distance to the nearest edge.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The value is n minus that distance.</p>"
+
+[[approaches]]
+name = "Paint ring by ring"
+description = "<p>Fill the whole square with n, then overwrite ever smaller inner squares.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n^2)"
+code = '''
+def ring_rows(n: int) -> list[str]:
+    size = 2 * n - 1
+    grid = [[n] * size for _ in range(size)]
+    for depth in range(1, n):
+        for row in grid[depth : size - depth]:
+            row[depth : size - depth] = [n - depth] * (size - 2 * depth)
+    return [" ".join(map(str, row)) for row in grid]
+'''
+pythonic = "<p>Slice assignment overwrites a whole run of cells.</p>"
+
+[[approaches]]
+name = "Distance to the edge"
+description = "<p>Each cell is computed independently from its four edge distances.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>min</code> takes all four distances at once, and <code>map(str, values)</code> prepares them for <code>join</code>.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Ring number from the nearest edge."
+
+[[trace_notes]]
+line = 7
+note = "Every row done."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>values</code> the first time this line is about to run?"
+answer = "[3, 3, 3, 3, 3]"
+
+[[test_cases]]
+input = "3"
+expected_output = "['3 3 3 3 3', '3 2 2 2 3', '3 2 1 2 3', '3 2 2 2 3', '3 3 3 3 3']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['4 4 4 4 4 4 4', '4 3 3 3 3 3 4', '4 3 2 2 2 3 4', '4 3 2 1 2 3 4', '4 3 2 2 2 3 4', '4 3 3 3 3 3 4', '4 4 4 4 4 4 4']"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "['1']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['2 2 2', '2 1 2', '2 2 2']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['5 5 5 5 5 5 5 5 5', '5 4 4 4 4 4 4 4 5', '5 4 3 3 3 3 3 4 5', '5 4 3 2 2 2 3 4 5', '5 4 3 2 1 2 3 4 5', '5 4 3 2 2 2 3 4 5', '5 4 3 3 3 3 3 4 5', '5 4 4 4 4 4 4 4 5', '5 5 5 5 5 5 5 5 5']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['6 6 6 6 6 6 6 6 6 6 6', '6 5 5 5 5 5 5 5 5 5 6', '6 5 4 4 4 4 4 4 4 5 6', '6 5 4 3 3 3 3 3 4 5 6', '6 5 4 3 2 2 2 3 4 5 6', '6 5 4 3 2 1 2 3 4 5 6', '6 5 4 3 2 2 2 3 4 5 6', '6 5 4 3 3 3 3 3 4 5 6', '6 5 4 4 4 4 4 4 4 5 6', '6 5 5 5 5 5 5 5 5 5 6', '6 6 6 6 6 6 6 6 6 6 6']"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "['8 8 8 8 8 8 8 8 8 8 8 8 8 8 8', '8 7 7 7 7 7 7 7 7 7 7 7 7 7 8', '8 7 6 6 6 6 6 6 6 6 6 6 6 7 8', '8 7 6 5 5 5 5 5 5 5 5 5 6 7 8', '8 7 6 5 4 4 4 4 4 4 4 5 6 7 8', '8 7 6 5 4 3 3 3 3 3 4 5 6 7 8', '8 7 6 5 4 3 2 2 2 3 4 5 6 7 8', '8 7 6 5 4 3 2 1 2 3 4 5 6 7 8', '8 7 6 5 4 3 2 2 2 3 4 5 6 7 8', '8 7 6 5 4 3 3 3 3 3 4 5 6 7 8', '8 7 6 5 4 4 4 4 4 4 4 5 6 7 8', '8 7 6 5 5 5 5 5 5 5 5 5 6 7 8', '8 7 6 6 6 6 6 6 6 6 6 6 6 7 8', '8 7 7 7 7 7 7 7 7 7 7 7 7 7 8', '8 8 8 8 8 8 8 8 8 8 8 8 8 8 8']"
+is_hidden = true
+
+[[test_cases]]
+input = "15"
+expected_output = "['15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15', '15 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 15', '15 14 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 14 15', '15 14 13 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 13 14 15', '15 14 13 12 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 12 13 14 15', '15 14 13 12 11 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 11 12 13 14 15', '15 14 13 12 11 10 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9 10 11 12 13 14 15', '15 14 13 12 11 10 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 10 11 12 13 14 15', '15 14 13 12 11 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 11 12 13 14 15', '15 14 13 12 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 12 13 14 15', '15 14 13 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 13 14 15', '15 14 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 14 15', '15 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 15', '15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15']"
+is_hidden = true

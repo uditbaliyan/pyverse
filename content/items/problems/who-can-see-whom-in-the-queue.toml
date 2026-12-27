@@ -1,0 +1,140 @@
+uid = "problem:who-can-see-whom-in-the-queue"
+slug = "who-can-see-whom-in-the-queue"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "People Visible in the Queue"
+difficulty = "hard"
+function_name = "visible_counts"
+function_signature = "(heights: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Monotonic Stack", "Stack"]
+techniques = ["Decreasing Stack", "Reverse Iteration"]
+constraints = ["0 <= len(heights) <= 10^5", "1 <= heights[i] <= 10^9"]
+description = "<p>People stand in a queue facing right. Person <code>i</code> can see a later person <code>j</code> if everyone between them is shorter than both of them. Return how many people each person can see.</p>"
+starter_code = '''
+def visible_counts(heights: list[int]) -> list[int]:
+    # Scan from the back, discarding people who become hidden.
+    pass
+'''
+solution_code = '''
+def visible_counts(heights: list[int]) -> list[int]:
+    counts = [0] * len(heights)
+    stack = []
+    for i in range(len(heights) - 1, -1, -1):
+        current = heights[i]
+        while stack and stack[-1] < current:
+            stack.pop()
+            counts[i] += 1
+        if stack:
+            counts[i] += 1
+            if stack[-1] == current:
+                stack.pop()
+        stack.append(current)
+    return counts
+'''
+
+[[examples]]
+input = "heights = [10, 6, 8, 5, 11, 9]"
+output = "[3, 1, 2, 1, 1, 0]"
+note = "The first person sees heights 6, 8 and 11."
+
+[[examples]]
+input = "heights = [5, 1, 2, 3, 10]"
+output = "[4, 1, 1, 1, 0]"
+note = "The first person sees everyone up to the 10."
+
+[[hints]]
+text = "<p>Once a taller person stands in front, can a shorter one behind them be seen from further left?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk from right to left keeping the people still visible on a stack.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Pop everyone shorter, counting each; the next one up is visible too. Equal height blocks the view beyond.</p>"
+
+[[approaches]]
+name = "Look forward from each person"
+description = "<p>Scan right while tracking the tallest person in between, stopping when someone at least as tall appears.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def visible_counts(heights: list[int]) -> list[int]:
+    counts = []
+    for i, mine in enumerate(heights):
+        seen = tallest = 0
+        for other in heights[i + 1 :]:
+            if tallest < min(mine, other):
+                seen += 1
+            tallest = max(tallest, other)
+            if tallest >= mine:
+                break
+        counts.append(seen)
+    return counts
+'''
+pythonic = "<p><code>break</code> ends the scan once the view is blocked.</p>"
+
+[[approaches]]
+name = "Monotonic stack from the right"
+description = "<p>Each person is pushed once and popped at most once, and every pop is one visible person.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>range(len(heights) - 1, -1, -1)</code> counts indexes downward.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Shorter people are seen, then hidden by the current one."
+
+[[trace_notes]]
+line = 11
+note = "An equal height replaces the one behind it."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(i, current, stack)</code> the first time this line is about to run?"
+answer = "(4, 11, [9])"
+
+[[test_cases]]
+input = "[10, 6, 8, 5, 11, 9]"
+expected_output = "[3, 1, 2, 1, 1, 0]"
+
+[[test_cases]]
+input = "[5, 1, 2, 3, 10]"
+expected_output = "[4, 1, 1, 1, 0]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 1, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 3, 2, 1]"
+expected_output = "[1, 1, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "[1, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 2, 5, 2, 5]"
+expected_output = "[2, 1, 2, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 68, 34, 101, 67, 33, 100, 66, 32, 99, 65, 31, 98, 64, 30, 97, 63, 29, 96, 62, 28, 95, 61, 27, 94, 60, 26, 93, 59, 25, 92, 58, 24, 91, 57, 23, 90, 56, 22, 89, 55, 21, 88, 54, 20, 87, 53, 19, 86, 52, 18, 85, 51, 17, 84, 50, 16, 83, 49, 15, 82, 48, 14, 81, 47, 13, 80, 46, 12, 79, 45, 11, 78, 44, 10, 77, 43, 9, 76, 42, 8, 75, 41, 7, 74, 40, 6, 73, 39, 5, 72, 38, 4, 71, 37, 3, 70, 36, 2, 69, 35, 1, 68, 34, 101, 67, 33, 100, 66, 32, 99, 65, 31, 98, 64, 30, 97, 63, 29, 96, 62, 28, 95, 61, 27, 94, 60, 26, 93, 59, 25, 92, 58, 24, 91, 57, 23, 90, 56, 22, 89, 55, 21, 88, 54, 20, 87, 53, 19, 86, 52, 18, 85, 51, 17, 84, 50, 16, 83, 49, 15, 82, 48, 14, 81, 47, 13, 80, 46, 12, 79, 45, 11, 78, 44, 10, 77, 43, 9, 76, 42, 8, 75, 41, 7, 74, 40, 6, 73, 39, 5, 72, 38, 4, 71, 37, 3, 70, 36, 2, 69, 35, 1, 68, 34, 101, 67, 33, 100, 66, 32, 99, 65, 31, 98, 64, 30, 97, 63, 29, 96, 62, 28, 95, 61, 27, 94, 60, 26, 93, 59, 25, 92, 58, 24, 91, 57, 23, 90, 56, 22, 89, 55, 21, 88, 54, 20, 87, 53, 19]"
+expected_output = "[1, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 1, 0]"
+is_hidden = true

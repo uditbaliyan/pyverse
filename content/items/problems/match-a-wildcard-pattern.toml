@@ -1,0 +1,144 @@
+uid = "problem:match-a-wildcard-pattern"
+slug = "match-a-wildcard-pattern"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Match a Wildcard Pattern"
+difficulty = "hard"
+function_name = "wildcard_match"
+function_signature = "(text: str, pattern: str) -> bool"
+trace_case = 1
+patterns = ["Strings", "Two Pointers", "Greedy"]
+techniques = ["Two Pointers", "Index Arithmetic"]
+constraints = ["0 <= len(text), len(pattern) <= 2000", "text holds lowercase letters; pattern holds lowercase letters, ? and *"]
+description = "<p>In <code>pattern</code>, <code>?</code> matches any one character and <code>*</code> matches any run of characters, including none. Return <code>True</code> if the pattern matches the whole of <code>text</code>.</p>"
+starter_code = '''
+def wildcard_match(text: str, pattern: str) -> bool:
+    # Remember only the most recent star.
+    pass
+'''
+solution_code = '''
+def wildcard_match(text: str, pattern: str) -> bool:
+    i = j = 0
+    star = -1
+    resume = 0
+    while i < len(text):
+        if j < len(pattern) and pattern[j] in ("?", text[i]):
+            i += 1
+            j += 1
+        elif j < len(pattern) and pattern[j] == "*":
+            star, resume = j, i
+            j += 1
+        elif star >= 0:
+            resume += 1
+            i, j = resume, star + 1
+        else:
+            return False
+    return all(char == "*" for char in pattern[j:])
+'''
+
+[[examples]]
+input = "text = 'adceb', pattern = '*a*b'"
+output = "True"
+note = "The first star takes nothing and the second takes \"dce\"."
+
+[[examples]]
+input = "text = 'cb', pattern = '?a'"
+output = "False"
+note = "? takes c but a does not match b."
+
+[[hints]]
+text = "<p>Matching letters is easy. What makes a star hard?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>You do not know how much it should absorb. Start with nothing.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>On a mismatch, go back to the last star and let it absorb one more character; earlier stars never need revisiting.</p>"
+
+[[approaches]]
+name = "Table of prefixes"
+description = "<p>Record for every pair of prefixes whether they match, one row per text character.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(m)"
+code = '''
+def wildcard_match(text: str, pattern: str) -> bool:
+    row = [True]
+    for symbol in pattern:
+        row.append(row[-1] and symbol == "*")
+    for char in text:
+        fresh = [False]
+        for j, symbol in enumerate(pattern):
+            if symbol == "*":
+                fresh.append(fresh[j] or row[j + 1])
+            else:
+                fresh.append(row[j] and symbol in ("?", char))
+        row = fresh
+    return row[-1]
+'''
+pythonic = "<p>Only the previous row is needed at any time.</p>"
+
+[[approaches]]
+name = "Greedy with one backtrack point"
+description = "<p>A later star can absorb anything an earlier one could, so only the latest matters. The worst case is still proportional to the product, but no table is stored.</p>"
+time_complexity = "O(n * m)"
+space_complexity = "O(n + m)"
+is_optimal = true
+pythonic = "<p><code>pattern[j] in (\"?\", text[i])</code> tests the wildcard and the literal together.</p>"
+
+[[trace_notes]]
+line = 10
+note = "Note the star and where it started matching."
+
+[[trace_notes]]
+line = 13
+note = "Let the star swallow one more character."
+
+[[trace_predictions]]
+line = 13
+question = "What is <code>(i, j, star, resume)</code> the first time this line is about to run?"
+answer = "(1, 3, 2, 1)"
+
+[[test_cases]]
+input = "'adceb', '*a*b'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'cb', '?a'"
+expected_output = "False"
+
+[[test_cases]]
+input = "'', ''"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'', '*'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', ''"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'aa', 'a'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcde', 'a*?e'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'mississippi', 'm*iss*p?'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab', '*a*a*a*b'"
+expected_output = "True"
+is_hidden = true

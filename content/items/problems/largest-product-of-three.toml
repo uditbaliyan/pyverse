@@ -1,0 +1,123 @@
+uid = "problem:largest-product-of-three"
+slug = "largest-product-of-three"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Largest Product of Three"
+function_name = "largest_triple_product"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Sorting", "Math"]
+techniques = ["Sorting", "Indexing"]
+constraints = ["3 <= len(nums) <= 10^5", "-1000 <= nums[i] <= 1000"]
+description = "<p>Return the largest product obtainable by multiplying three numbers taken from three different positions of <code>nums</code>.</p>"
+starter_code = '''
+def largest_triple_product(nums: list[int]) -> int:
+    # Think about which values can matter.
+    pass
+'''
+solution_code = '''
+def largest_triple_product(nums: list[int]) -> int:
+    s = sorted(nums)
+    top = s[-1] * s[-2] * s[-3]
+    mixed = s[0] * s[1] * s[-1]
+    return max(top, mixed)
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4]"
+output = "24"
+note = "2 * 3 * 4 = 24."
+
+[[examples]]
+input = "nums = [-10, -9, 1, 2, 3]"
+output = "270"
+note = "(-10) * (-9) * 3 = 270 beats 6."
+
+[[hints]]
+text = "<p>Two negative numbers multiply to a positive one.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>After sorting, only values at the two ends can be part of the best triple.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare the three largest with the two smallest times the largest.</p>"
+
+[[approaches]]
+name = "Try every triple"
+description = "<p>Multiply each combination of three and keep the largest.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+from math import prod
+
+def largest_triple_product(nums: list[int]) -> int:
+    return max(map(prod, combinations(nums, 3)))
+'''
+pythonic = "<p><code>prod</code> multiplies a tuple, and <code>map</code> applies it lazily.</p>"
+
+[[approaches]]
+name = "Check the two candidates"
+description = "<p>The best triple is either the three largest values, or the two most negative together with the largest.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Negative indexes such as <code>s[-1]</code> read from the large end.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Sorting puts the extreme values at both ends."
+
+[[trace_notes]]
+line = 5
+note = "Only two triples can win."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(top, mixed)</code> the first time this line is about to run?"
+answer = "(24, 8)"
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "24"
+
+[[test_cases]]
+input = "[-10, -9, 1, 2, 3]"
+expected_output = "270"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "6"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -3]"
+expected_output = "-6"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, 0, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-4, -3, -2, 5]"
+expected_output = "60"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 7, 7]"
+expected_output = "343"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1000, -903, -806, -709, -612, -515, -418, -321, -224, -127, -30, 67, 164, 261, 358, 455, 552, 649, 746, 843, 940, -964, -867, -770, -673, -576, -479, -382, -285, -188, -91, 6, 103, 200, 297, 394, 491, 588, 685, 782, 879, 976, -928, -831, -734, -637, -540, -443, -346, -249, -152, -55, 42, 139, 236, 333, 430, 527, 624, 721, 818, 915, -989, -892, -795, -698, -601, -504, -407, -310, -213, -116, -19, 78, 175, 272, 369, 466, 563, 660, 757, 854, 951, -953, -856, -759, -662, -565, -468, -371, -274, -177, -80, 17, 114, 211, 308, 405, 502, 599, 696, 793, 890, 987, -917, -820, -723, -626, -529, -432, -335, -238, -141, -44, 53, 150, 247, 344, 441, 538, 635, 732, 829, 926, -978, -881, -784, -687, -590, -493, -396, -299, -202, -105, -8, 89, 186, 283, 380, 477, 574, 671, 768, 865, 962, -942, -845, -748, -651, -554, -457, -360, -263, -166, -69, 28, 125, 222, 319, 416, 513, 610, 707, 804, 901, 998, -906, -809, -712, -615, -518, -421, -324, -227, -130, -33, 64, 161, 258, 355, 452, 549, 646, 743, 840, 937, -967, -870, -773, -676, -579, -482, -385, -288, -191, -94, 3, 100, 197, 294, 391, 488, 585, 682, 779, 876, 973, -931, -834, -737, -640, -543, -446, -349, -252, -155, -58, 39, 136, 233, 330, 427, 524, 621, 718, 815, 912, -992, -895, -798, -701, -604, -507, -410, -313, -216, -119, -22, 75, 172, 269, 366, 463, 560, 657, 754, 851, 948, -956, -859, -762, -665, -568, -471, -374, -277, -180, -83, 14, 111, 208, 305, 402, 499, 596, 693, 790, 887, 984, -920, -823, -726, -629, -532, -435, -338, -241, -144, -47, 50, 147, 244, 341, 438, 535, 632, 729, 826, 923, -981, -884, -787, -690, -593, -496, -399, -302, -205, -108, -11]"
+expected_output = "990016000"
+is_hidden = true

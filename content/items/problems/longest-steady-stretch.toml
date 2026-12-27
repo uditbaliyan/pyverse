@@ -1,0 +1,144 @@
+uid = "problem:longest-steady-stretch"
+slug = "longest-steady-stretch"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Longest Steady Stretch"
+difficulty = "medium"
+function_name = "longest_steady"
+function_signature = "(nums: list[int], limit: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Monotonic Stack"]
+techniques = ["Monotonic Deque", "Shrinking Window"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9", "0 <= limit <= 10^9"]
+description = "<p>Return the length of the longest contiguous stretch in which the largest and smallest values differ by at most <code>limit</code>.</p>"
+starter_code = '''
+def longest_steady(nums: list[int], limit: int) -> int:
+    # Keep track of the window maximum and minimum.
+    pass
+'''
+solution_code = '''
+from collections import deque
+
+def longest_steady(nums: list[int], limit: int) -> int:
+    highs, lows = deque(), deque()
+    left = best = 0
+    for right, value in enumerate(nums):
+        while highs and nums[highs[-1]] <= value:
+            highs.pop()
+        highs.append(right)
+        while lows and nums[lows[-1]] >= value:
+            lows.pop()
+        lows.append(right)
+        while nums[highs[0]] - nums[lows[0]] > limit:
+            left += 1
+            if highs[0] < left:
+                highs.popleft()
+            if lows[0] < left:
+                lows.popleft()
+        best = max(best, right - left + 1)
+    return best
+'''
+
+[[examples]]
+input = "nums = [8, 2, 4, 7], limit = 4"
+output = "2"
+note = "2, 4 and 4, 7 both fit; no three neighbouring values stay within 4."
+
+[[examples]]
+input = "nums = [5, 5, 5], limit = 0"
+output = "3"
+note = "All values are equal."
+
+[[hints]]
+text = "<p>A longer window can only widen the gap between max and min.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Slide a window, shrinking from the left while the gap is too large.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Two deques of indexes give the maximum and minimum at the front.</p>"
+
+[[approaches]]
+name = "Extend from every start"
+description = "<p>Grow each stretch while tracking its extremes.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def longest_steady(nums: list[int], limit: int) -> int:
+    best = 0
+    for start, first in enumerate(nums):
+        low = high = first
+        for end in range(start, len(nums)):
+            low, high = min(low, nums[end]), max(high, nums[end])
+            if high - low > limit:
+                break
+            best = max(best, end - start + 1)
+    return best
+'''
+pythonic = "<p>Tuple assignment updates both extremes on one line.</p>"
+
+[[approaches]]
+name = "Two monotonic deques"
+description = "<p>Each index enters and leaves each deque at most once, and the fronts give the current extremes.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>deque</code> removes from both ends in constant time.</p>"
+
+[[trace_notes]]
+line = 8
+note = "A smaller older value can never be the maximum again."
+
+[[trace_notes]]
+line = 14
+note = "The gap is too wide, so shrink."
+
+[[trace_predictions]]
+line = 19
+question = "What is <code>(left, right)</code> the first time this line is about to run?"
+answer = "(0, 0)"
+
+[[test_cases]]
+input = "[8, 2, 4, 7], 4"
+expected_output = "2"
+
+[[test_cases]]
+input = "[5, 5, 5], 0"
+expected_output = "3"
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[-4, -2, -6, -3], 3"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 1, 10, 1], 100"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2, 3, 9], 2"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39, 23, 7, 44, 28, 12, 49, 33, 17, 1, 38, 22, 6, 43, 27, 11, 48, 32, 16, 0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39, 23, 7, 44, 28, 12, 49, 33, 17, 1, 38, 22, 6, 43, 27, 11, 48, 32, 16, 0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39, 23, 7, 44, 28, 12, 49, 33, 17, 1, 38, 22, 6, 43, 27, 11, 48, 32, 16, 0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39, 23, 7, 44, 28, 12, 49, 33, 17, 1, 38, 22, 6, 43, 27, 11, 48, 32, 16, 0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39, 23, 7, 44, 28, 12, 49, 33, 17, 1, 38, 22, 6, 43, 27, 11, 48, 32, 16, 0, 37, 21, 5, 42, 26, 10, 47, 31, 15, 52, 36, 20, 4, 41, 25, 9, 46, 30, 14, 51, 35, 19, 3, 40, 24, 8, 45, 29, 13, 50, 34, 18, 2, 39], 20"
+expected_output = "2"
+is_hidden = true

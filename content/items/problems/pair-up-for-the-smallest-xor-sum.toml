@@ -1,0 +1,127 @@
+uid = "problem:pair-up-for-the-smallest-xor-sum"
+slug = "pair-up-for-the-smallest-xor-sum"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Pair Up for the Smallest XOR Sum"
+difficulty = "hard"
+function_name = "smallest_xor_sum"
+function_signature = "(a: list[int], b: list[int]) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Dynamic Programming"]
+techniques = ["Bit Mask", "Builtins", "Bitwise XOR"]
+constraints = ["0 <= len(a) == len(b) <= 14", "0 <= values < 2^24"]
+description = "<p>Match every element of <code>a</code> with a different element of <code>b</code>. Return the smallest possible sum of <code>a[i] ^ b[j]</code> over the matched pairs.</p>"
+starter_code = '''
+def smallest_xor_sum(a: list[int], b: list[int]) -> int:
+    # The set of used elements of b says how far you are.
+    pass
+'''
+solution_code = '''
+def smallest_xor_sum(a: list[int], b: list[int]) -> int:
+    size = len(b)
+    best = [0] + [None] * ((1 << size) - 1)
+    for used in range(1, 1 << size):
+        value = a[used.bit_count() - 1]
+        best[used] = min(
+            best[used ^ (1 << j)] + (value ^ b[j]) for j in range(size) if used >> j & 1
+        )
+    return best[-1]
+'''
+
+[[examples]]
+input = "a = [1, 2], b = [2, 3]"
+output = "2"
+note = "Pair 1 with 3 and 2 with 2."
+
+[[examples]]
+input = "a = [1, 0, 3], b = [5, 3, 4]"
+output = "8"
+note = "Each element finds a close partner."
+
+[[hints]]
+text = "<p>Trying all matchings is factorial. What do partial matchings have in common?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Handle a in order; only which b elements are used matters.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each mask of used b, the next a element is number popcount(mask) - 1.</p>"
+
+[[approaches]]
+name = "Try every matching"
+description = "<p>Evaluate each ordering of b.</p>"
+time_complexity = "O(n! * n)"
+space_complexity = "O(n)"
+code = '''
+from itertools import permutations
+
+def smallest_xor_sum(a: list[int], b: list[int]) -> int:
+    return min(sum(x ^ y for x, y in zip(a, order)) for order in permutations(b))
+'''
+pythonic = "<p><code>zip</code> pairs a with one arrangement of b.</p>"
+
+[[approaches]]
+name = "Bitmask dynamic programming"
+description = "<p>Each subset of <code>b</code> is solved once from the subsets one smaller.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(2^n)"
+is_optimal = true
+pythonic = "<p><code>used.bit_count()</code> tells which element of <code>a</code> is being placed.</p>"
+
+[[trace_notes]]
+line = 5
+note = "The element of a that this subset size corresponds to."
+
+[[trace_notes]]
+line = 6
+note = "Choose which b element it takes."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(used, value)</code> the first time this line is about to run?"
+answer = "(1, 1)"
+
+[[test_cases]]
+input = "[1, 2], [2, 3]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 0, 3], [5, 3, 4]"
+expected_output = "8"
+
+[[test_cases]]
+input = "[], []"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], [7]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0], [0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], [3, 2, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[16777215], [0]"
+expected_output = "16777215"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5], [1, 2, 3]"
+expected_output = "17"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 9, 14, 27, 33, 48, 51], [2, 8, 15, 26, 32, 49, 50]"
+expected_output = "7"
+is_hidden = true

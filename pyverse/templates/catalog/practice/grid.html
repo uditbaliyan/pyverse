@@ -25,7 +25,8 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
     {% include "components/page_header.html" with title=label meta=meta %}
     {% include "components/stripe.html" %}
     {% if areas %}
-      <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+      <div class="mb-8 grid max-w-2xl gap-4 sm:grid-cols-2" data-topic-filter-wrap hidden>
+        <div>
         <label for="topic-filter" class="form-label">Find a topic</label>
         <input id="topic-filter"
                type="search"
@@ -36,11 +37,22 @@ JavaScript every topic is simply listed. Empty subjects are never passed in.
            role="status"
            aria-live="polite"
            data-topic-status></p>
+        </div>
+        {% if areas|length > 1 %}
+        <div>
+          <label for="topic-select" class="form-label">Subject</label>
+          <select id="topic-select" class="form-select" data-topic-select>
+            <option value="">All</option>
+            {% for area in areas %}<option value="{{ area.subject.slug }}">{{ area.title }}</option>{% endfor %}
+          </select>
+        </div>
+        {% endif %}
       </div>
       {% for area in areas %}
         <section class="mb-10"
                  aria-labelledby="area-{{ area.subject.slug }}"
-                 data-area>
+                 data-area
+                 data-group="{{ area.subject.slug }}">
           {% if single_area %}
             <h2 id="area-{{ area.subject.slug }}" class="sr-only">{{ area.title }}</h2>
           {% else %}

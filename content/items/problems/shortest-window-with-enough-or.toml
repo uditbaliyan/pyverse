@@ -1,0 +1,142 @@
+uid = "problem:shortest-window-with-enough-or"
+slug = "shortest-window-with-enough-or"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Shortest Window With Enough OR"
+difficulty = "hard"
+function_name = "shortest_or_window"
+function_signature = "(nums: list[int], target: int) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Sliding Window"]
+techniques = ["Bitwise OR", "Shrinking Window"]
+constraints = ["1 <= len(nums) <= 10^5", "0 <= nums[i] <= 10^9", "0 <= target <= 10^9"]
+description = "<p>Return the length of the shortest non-empty contiguous block of <code>nums</code> whose bitwise OR is at least <code>target</code>, or <code>-1</code> if there is none.</p>"
+starter_code = '''
+def shortest_or_window(nums: list[int], target: int) -> int:
+    # OR cannot be undone. Count bits instead.
+    pass
+'''
+solution_code = '''
+def shortest_or_window(nums: list[int], target: int) -> int:
+    width = max(nums).bit_length()
+    counts = [0] * width
+    left = current = 0
+    best = len(nums) + 1
+    for right, value in enumerate(nums):
+        for bit in range(width):
+            counts[bit] += value >> bit & 1
+        current |= value
+        while left <= right and current >= target:
+            best = min(best, right - left + 1)
+            for bit in range(width):
+                counts[bit] -= nums[left] >> bit & 1
+                if not counts[bit]:
+                    current &= ~(1 << bit)
+            left += 1
+    return best if best <= len(nums) else -1
+'''
+
+[[examples]]
+input = "nums = [1, 2, 4], target = 6"
+output = "2"
+note = "2 | 4 = 6 uses two items."
+
+[[examples]]
+input = "nums = [1, 1, 1], target = 2"
+output = "-1"
+note = "OR of ones is always 1."
+
+[[hints]]
+text = "<p>Extending a block never lowers its OR. What does that allow?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use a sliding window, but you need a way to remove the left value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep, for each bit, how many values in the window have it set.</p>"
+
+[[approaches]]
+name = "Extend from every start"
+description = "<p>For each start, keep OR-ing values until the target is reached.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def shortest_or_window(nums: list[int], target: int) -> int:
+    best = None
+    for start in range(len(nums)):
+        total = 0
+        for end in range(start, len(nums)):
+            total |= nums[end]
+            if total >= target:
+                if best is None or end - start + 1 < best:
+                    best = end - start + 1
+                break
+    return -1 if best is None else best
+'''
+pythonic = "<p><code>|=</code> accumulates the OR, and <code>break</code> stops once longer blocks cannot help.</p>"
+
+[[approaches]]
+name = "Sliding window with bit counts"
+description = "<p>A bit stays in the window OR exactly while its count is positive, which makes removal possible. Each index enters and leaves once, over the <code>b</code> bits of the largest value.</p>"
+time_complexity = "O(n * b)"
+space_complexity = "O(b)"
+is_optimal = true
+pythonic = "<p><code>current &= ~(1 << bit)</code> clears a bit once no value in the window supplies it.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Adding a value can only switch bits on."
+
+[[trace_notes]]
+line = 15
+note = "The last value holding this bit has left."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>(left, right, current)</code> the first time this line is about to run?"
+answer = "(0, 2, 7)"
+
+[[test_cases]]
+input = "[1, 2, 4], 6"
+expected_output = "2"
+
+[[test_cases]]
+input = "[1, 1, 1], 2"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 6"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[3], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2, 8], 10"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[8, 1, 2, 4], 7"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0], 0"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288], 1048575"
+expected_output = "20"
+is_hidden = true

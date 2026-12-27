@@ -1,0 +1,131 @@
+uid = "problem:double-every-zero-in-place"
+slug = "double-every-zero-in-place"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Double Every Zero, Keep the Length"
+function_name = "double_zeros"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers", "Arrays"]
+techniques = ["Read/Write Pointers", "Early Exit"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return the list obtained by writing every zero twice and everything else once, cut off at the original length.</p>"
+starter_code = '''
+def double_zeros(nums: list[int]) -> list[int]:
+    # Stop as soon as the output is full.
+    pass
+'''
+solution_code = '''
+def double_zeros(nums: list[int]) -> list[int]:
+    result = [0] * len(nums)
+    write = 0
+    for value in nums:
+        if write >= len(nums):
+            break
+        result[write] = value
+        write += 2 if value == 0 else 1
+    return result
+'''
+
+[[examples]]
+input = "nums = [1, 0, 2, 3, 0, 4]"
+output = "[1, 0, 0, 2, 3, 0]"
+note = "Each zero pushes the later values along; 3 and 4 lose room."
+
+[[examples]]
+input = "nums = [0, 0, 0]"
+output = "[0, 0, 0]"
+note = "The length stays three."
+
+[[hints]]
+text = "<p>How far does the write position move for each value?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Two for a zero, one otherwise.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start with zeros, so the second zero is already there.</p>"
+
+[[approaches]]
+name = "Insert extra zeros"
+description = "<p>Insert a zero after each zero in a copy, then trim.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def double_zeros(nums: list[int]) -> list[int]:
+    result = nums[:]
+    i = 0
+    while i < len(result):
+        if result[i] == 0:
+            result.insert(i, 0)
+            i += 1
+        i += 1
+    return result[: len(nums)]
+'''
+pythonic = "<p>Skipping past the inserted zero prevents an endless loop.</p>"
+
+[[approaches]]
+name = "Separate write position"
+description = "<p>Reading and writing advance at different rates in one pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Because <code>result</code> starts filled with zeros, only the position needs to skip.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Copy the value."
+
+[[trace_notes]]
+line = 8
+note = "A zero takes two slots."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(value, write)</code> the first time this line is about to run?"
+answer = "(1, 0)"
+
+[[test_cases]]
+input = "[1, 0, 2, 3, 0, 4]"
+expected_output = "[1, 0, 0, 2, 3, 0]"
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "[0, 0, 0]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0]"
+expected_output = "[1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, 0, -2, 0]"
+expected_output = "[-1, 0, 0, -2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]"
+expected_output = "[0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3, 0, 0, 1, 2, 3]"
+is_hidden = true

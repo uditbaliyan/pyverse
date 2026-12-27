@@ -15,6 +15,7 @@ a live region so a screen reader hears "Running…" and the result.
     <span class="font-mono text-xs text-body-txt"
           role="status"
           data-notebook-status>Loading Python runtime…</span>
+    {% include "playground/open_in_playground.html" with code=playground_code %}
     <button type="button" class="btn btn-sm" data-notebook-run disabled>▶ Run</button>
   </div>
   <div class="space-y-3 p-4">

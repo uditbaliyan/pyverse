@@ -6,6 +6,7 @@ quietly depends on another notebook fails the build instead of reaching learners
 """
 
 import json
+import re
 import subprocess
 import sys
 from http import HTTPStatus
@@ -26,7 +27,9 @@ from pyverse.lms.coursepacks import runnable_checks
 from pyverse.lms.coursepacks import to_stream
 from pyverse.lms.models import CoursePage
 from pyverse.lms.models import LessonPage
+from pyverse.lms.models import NotebookBlock
 from pyverse.lms.models import TopicPage
+from pyverse.playground import hashcodec
 
 SHIPPED = load_packs()
 SHIPPED_LESSONS = [
@@ -143,6 +146,7 @@ def test_an_exercise_becomes_starter_plus_tests_and_reveals_its_solution_after()
     assert "assert f() == 1" in source
     assert "# tests" not in source
     assert stream[1]["value"]["title"] == "Solution"
+    assert stream[2]["value"]["filename"] == coursepacks.SOLUTION_FILENAME
 
 
 def test_skip_blocks_are_shown_but_not_executed():
@@ -326,6 +330,7 @@ def test_seeded_lessons_store_the_expected_blocks(db, one_pack):
     assert [block.block_type for block in body] == ["text", "code_example", "notebook"]
     assert body[1].value["code"] == "print('hi')"
     assert len(body[2].value["cells"]) == 1
+    assert body[2].value["cells"][0]["source"] == "print('run me')"
 
 
 def test_seeded_pages_render(db, client, one_pack):
@@ -521,3 +526,25 @@ def test_json_round_trips_for_every_shipped_lesson():
     for pack in SHIPPED:
         for lesson in pack.lessons:
             assert json.loads(json.dumps(lesson.stream())) == lesson.stream()
+
+
+def test_a_notebook_links_to_the_playground_with_the_same_code():
+    block = NotebookBlock()
+    value = block.to_python(
+        {
+            "cells": [
+                {
+                    "type": "item",
+                    "id": str(n),
+                    "value": {"cell_type": "code", "source": source},
+                }
+                for n, source in enumerate(("a = 1", "print(a)"))
+            ],
+        },
+    )
+
+    page = block.render(value)
+
+    match = re.search(r'href="/playground/python/#code=([^"]+)"', page)
+    assert match
+    assert hashcodec.decode(match[1]) == "a = 1\n\nprint(a)"

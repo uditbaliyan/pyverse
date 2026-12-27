@@ -1,0 +1,122 @@
+uid = "problem:star-cross"
+slug = "star-cross"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Cross of Stars"
+function_name = "cross_rows"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["List Multiplication", "String Join"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Return the rows of an <code>n</code> by <code>n</code> square showing an X: stars on both diagonals and spaces elsewhere. Keep trailing spaces so every row has length <code>n</code>.</p>"
+starter_code = '''
+def cross_rows(n: int) -> list[str]:
+    # Build one row at a time.
+    pass
+'''
+solution_code = '''
+def cross_rows(n: int) -> list[str]:
+    rows = []
+    for r in range(n):
+        row = [" "] * n
+        row[r] = row[n - 1 - r] = "*"
+        rows.append("".join(row))
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "['* *', ' * ', '* *']"
+note = "The diagonals meet in the middle."
+
+[[examples]]
+input = "n = 4"
+output = "['*  *', ' ** ', ' ** ', '*  *']"
+note = "With an even size they do not share a cell."
+
+[[hints]]
+text = "<p>Which columns have stars in row r?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Columns r and n - 1 - r.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start from a row of spaces and set both positions.</p>"
+
+[[approaches]]
+name = "Decide cell by cell"
+description = "<p>Test every position for being on a diagonal.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def cross_rows(n: int) -> list[str]:
+    return ["".join("*" if c in (r, n - 1 - r) else " " for c in range(n)) for r in range(n)]
+'''
+pythonic = "<p><code>c in (r, n - 1 - r)</code> tests both diagonals.</p>"
+
+[[approaches]]
+name = "Set two cells per row"
+description = "<p>Only the two star positions are written into a blank row.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>[\" \"] * n</code> makes the blank row, and one chained assignment places both stars.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Both diagonal positions of this row."
+
+[[trace_notes]]
+line = 6
+note = "Join the characters into a row."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>row</code> the first time this line is about to run?"
+answer = "['*', ' ', '*']"
+
+[[test_cases]]
+input = "3"
+expected_output = "['* *', ' * ', '* *']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['*  *', ' ** ', ' ** ', '*  *']"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['**', '**']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['*   *', ' * * ', '  *  ', ' * * ', '*   *']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['*    *', ' *  * ', '  **  ', '  **  ', ' *  * ', '*    *']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['*       *', ' *     * ', '  *   *  ', '   * *   ', '    *    ', '   * *   ', '  *   *  ', ' *     * ', '*       *']"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "['*                            *', ' *                          * ', '  *                        *  ', '   *                      *   ', '    *                    *    ', '     *                  *     ', '      *                *      ', '       *              *       ', '        *            *        ', '         *          *         ', '          *        *          ', '           *      *           ', '            *    *            ', '             *  *             ', '              **              ', '              **              ', '             *  *             ', '            *    *            ', '           *      *           ', '          *        *          ', '         *          *         ', '        *            *        ', '       *              *       ', '      *                *      ', '     *                  *     ', '    *                    *    ', '   *                      *   ', '  *                        *  ', ' *                          * ', '*                            *']"
+is_hidden = true

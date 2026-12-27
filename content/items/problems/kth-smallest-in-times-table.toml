@@ -1,0 +1,135 @@
+uid = "problem:kth-smallest-in-times-table"
+slug = "kth-smallest-in-times-table"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "K-th Smallest in a Times Table"
+difficulty = "hard"
+function_name = "kth_in_table"
+function_signature = "(m: int, n: int, k: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Math", "Counting"]
+techniques = ["Integer Division", "Builtins"]
+constraints = ["1 <= m, n <= 3 * 10^4", "1 <= k <= m * n"]
+description = "<p>A multiplication table has <code>m</code> rows and <code>n</code> columns, and the cell in row <code>i</code>, column <code>j</code> (both counted from 1) holds <code>i * j</code>. If all <code>m * n</code> entries are listed in non-decreasing order, repeats included, return the <code>k</code>-th one. The table is too large to build.</p>"
+starter_code = '''
+def kth_in_table(m: int, n: int, k: int) -> int:
+    # Count how many entries are at most a given value.
+    pass
+'''
+solution_code = '''
+def kth_in_table(m: int, n: int, k: int) -> int:
+    low, high = 1, m * n
+    while low < high:
+        mid = (low + high) // 2
+        count = sum(min(n, mid // row) for row in range(1, m + 1))
+        if count >= k:
+            high = mid
+        else:
+            low = mid + 1
+    return low
+'''
+
+[[examples]]
+input = "m = 3, n = 4, k = 7"
+output = "4"
+note = "The sorted entries are 1,2,2,3,3,4,4,6,... and the 7th is 4."
+
+[[examples]]
+input = "m = 2, n = 2, k = 3"
+output = "2"
+note = "The sorted entries are 1,2,2,4."
+
+[[hints]]
+text = "<p>Turn the question around: for a value x, how many entries are at most x?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Row <code>i</code> holds multiples of <code>i</code>, so it contributes <code>min(n, x // i)</code> entries. Binary search on <code>x</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Find the smallest <code>x</code> whose count is at least <code>k</code>; that value is always in the table.</p>"
+
+[[approaches]]
+name = "Merge the rows with a heap"
+description = "<p>Each row is sorted, so a heap of the next value from every row yields entries in order. Pop <code>k</code> times.</p>"
+time_complexity = "O(k log m)"
+space_complexity = "O(m)"
+code = '''
+import heapq
+
+def kth_in_table(m: int, n: int, k: int) -> int:
+    heap = [(row, row) for row in range(1, m + 1)]
+    for _ in range(k - 1):
+        value, row = heap[0]
+        if value < row * n:
+            heapq.heapreplace(heap, (value + row, row))
+        else:
+            heapq.heappop(heap)
+    return heap[0][0]
+'''
+pythonic = "<p><code>heapreplace</code> pops and pushes in one step, and the initial list is already a valid heap because it is sorted.</p>"
+
+[[approaches]]
+name = "Binary search on the value"
+description = "<p>Counting entries up to <code>x</code> takes one pass over the rows. The count rises with <code>x</code>, and the first value where it reaches <code>k</code> must itself be an entry, because the count only increases at entries.</p>"
+time_complexity = "O(m log(m * n))"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>A generator inside <code>sum</code> counts row by row without building a list, and <code>mid // row</code> counts the multiples of <code>row</code>.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Each row contributes its multiples up to mid, capped at n columns."
+
+[[trace_notes]]
+line = 6
+note = "Enough entries are at most mid, so the answer is mid or smaller."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(mid, count)</code> the first time this line is about to run?"
+answer = "(6, 9)"
+
+[[test_cases]]
+input = "3, 4, 7"
+expected_output = "4"
+
+[[test_cases]]
+input = "2, 2, 3"
+expected_output = "2"
+
+[[test_cases]]
+input = "1, 1, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 10, 7"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "10, 1, 4"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 5, 25"
+expected_output = "25"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 5, 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 3, 4"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "200, 300, 30000"
+expected_output = "11322"
+is_hidden = true

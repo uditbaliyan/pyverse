@@ -1,0 +1,129 @@
+uid = "problem:snake-to-camel-case"
+slug = "snake-to-camel-case"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Snake Case to Camel Case"
+function_name = "to_camel_case"
+function_signature = "(name: str) -> str"
+trace_case = 1
+patterns = ["Strings", "Parsing"]
+techniques = ["String Methods", "String Join"]
+constraints = ["0 <= len(name) <= 1000", "name holds lowercase letters, digits and underscores"]
+description = "<p>Convert a snake_case name to camelCase. Underscores separate words; empty words from repeated, leading or trailing underscores are ignored. The first word stays lowercase and each later word has its first character uppercased.</p>"
+starter_code = '''
+def to_camel_case(name: str) -> str:
+    # Split, then treat the first word differently.
+    pass
+'''
+solution_code = '''
+def to_camel_case(name: str) -> str:
+    words = [word for word in name.split("_") if word]
+    if not words:
+        return ""
+    first, *rest = words
+    return first + "".join(word[0].upper() + word[1:] for word in rest)
+'''
+
+[[examples]]
+input = "name = 'user_first_name'"
+output = "'userFirstName'"
+note = "Each later word is capitalised."
+
+[[examples]]
+input = "name = '_private__value_'"
+output = "'privateValue'"
+note = "Extra underscores disappear."
+
+[[hints]]
+text = "<p>What are the words?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Split on underscores and drop empty pieces.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Uppercase only the first character of the later words.</p>"
+
+[[approaches]]
+name = "Character by character"
+description = "<p>Walk the string with a flag saying the next letter starts a word, growing the result one character at a time.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def to_camel_case(name: str) -> str:
+    result = ""
+    boundary = False
+    for char in name:
+        if char == "_":
+            boundary = True
+        else:
+            result += char.upper() if boundary and result else char
+            boundary = False
+    return result
+'''
+pythonic = "<p><code>boundary and result</code> keeps the very first letter lowercase.</p>"
+
+[[approaches]]
+name = "Split and join"
+description = "<p>Splitting gives the words directly, and joining builds the result once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>first, *rest = words</code> separates the first word from the others.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Empty pieces are filtered out."
+
+[[trace_notes]]
+line = 6
+note = "Join the first word to the capitalised rest."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(first, rest)</code> the first time this line is about to run?"
+answer = "('user', ['first', 'name'])"
+
+[[test_cases]]
+input = "'user_first_name'"
+expected_output = "'userFirstName'"
+
+[[test_cases]]
+input = "'_private__value_'"
+expected_output = "'privateValue'"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'___'"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'single'"
+expected_output = "'single'"
+is_hidden = true
+
+[[test_cases]]
+input = "'a_b_c'"
+expected_output = "'aBC'"
+is_hidden = true
+
+[[test_cases]]
+input = "'version_2_final'"
+expected_output = "'version2Final'"
+is_hidden = true
+
+[[test_cases]]
+input = "'x_'"
+expected_output = "'x'"
+is_hidden = true
+
+[[test_cases]]
+input = "'word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word_word'"
+expected_output = "'wordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWord'"
+is_hidden = true

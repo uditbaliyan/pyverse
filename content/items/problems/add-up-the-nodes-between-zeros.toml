@@ -1,0 +1,126 @@
+uid = "problem:add-up-the-nodes-between-zeros"
+slug = "add-up-the-nodes-between-zeros"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Add Up the Nodes Between Zeros"
+function_name = "sum_segments"
+function_signature = "(values: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Accumulator", "List Methods"]
+constraints = ["len(values) is 0, or at least 2 with a 0 at both ends", "0 <= values[i] <= 1000, and no two zeros are next to each other"]
+description = "<p>A linked list, given head first, uses zeros as separators. Return a list with the sum of each stretch of nodes between consecutive zeros.</p>"
+starter_code = '''
+def sum_segments(values: list[int]) -> list[int]:
+    # Total until you meet a zero.
+    pass
+'''
+solution_code = '''
+def sum_segments(values: list[int]) -> list[int]:
+    sums = []
+    running = 0
+    for value in values[1:]:
+        if value == 0:
+            sums.append(running)
+            running = 0
+        else:
+            running += value
+    return sums
+'''
+
+[[examples]]
+input = "values = [0, 3, 1, 0, 4, 5, 2, 0]"
+output = "[4, 11]"
+note = "3 + 1 and 4 + 5 + 2."
+
+[[examples]]
+input = "values = [0, 7, 0]"
+output = "[7]"
+note = "One stretch."
+
+[[hints]]
+text = "<p>What tells you a stretch has ended?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A zero.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Skip the first zero, then append and reset at each later one.</p>"
+
+[[approaches]]
+name = "Find the zeros, then slice"
+description = "<p>Collect the positions of the zeros and sum between each pair.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def sum_segments(values: list[int]) -> list[int]:
+    zeros = [i for i, value in enumerate(values) if value == 0]
+    return [sum(values[a + 1 : b]) for a, b in zip(zeros, zeros[1:])]
+'''
+pythonic = "<p><code>zip(zeros, zeros[1:])</code> pairs neighbouring separators.</p>"
+
+[[approaches]]
+name = "Running total"
+description = "<p>One pass emits a sum at every separator.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Iterating over <code>values[1:]</code> skips the opening zero.</p>"
+
+[[trace_notes]]
+line = 6
+note = "A separator closes the stretch."
+
+[[trace_notes]]
+line = 9
+note = "Still inside a stretch."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(running, sums)</code> the first time this line is about to run?"
+answer = "(4, [])"
+
+[[test_cases]]
+input = "[0, 3, 1, 0, 4, 5, 2, 0]"
+expected_output = "[4, 11]"
+
+[[test_cases]]
+input = "[0, 7, 0]"
+expected_output = "[7]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 0]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 2, 2, 2, 0]"
+expected_output = "[6]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 5, 0, 5, 0]"
+expected_output = "[5, 5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1000, 1000, 0]"
+expected_output = "[2000]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 0, 2, 0, 3, 0]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7, 0, 7, 8, 0, 8, 9, 0, 9, 10, 0, 10, 11, 0, 11, 12, 0, 12, 13, 0, 13, 14, 0, 14, 15, 0, 15, 16, 0, 16, 17, 0, 17, 18, 0, 18, 19, 0, 19, 20, 0, 20, 21, 0, 21, 22, 0, 22, 23, 0, 23, 24, 0, 24, 25, 0, 25, 26, 0, 26, 27, 0, 27, 28, 0, 28, 29, 0, 29, 30, 0, 30, 31, 0, 31, 32, 0, 32, 33, 0, 33, 34, 0, 34, 35, 0, 35, 36, 0, 36, 37, 0, 37, 38, 0, 38, 39, 0, 39, 40, 0, 40, 41, 0, 41, 42, 0, 42, 43, 0, 43, 44, 0, 44, 45, 0, 45, 46, 0, 46, 47, 0, 47, 48, 0, 48, 49, 0, 49, 50, 0, 50, 51, 0, 51, 52, 0, 52, 53, 0, 53, 54, 0, 54, 55, 0, 55, 56, 0, 56, 57, 0, 57, 58, 0, 58, 59, 0, 59, 60, 0, 60, 61, 0, 61, 62, 0, 62, 63, 0, 63, 64, 0, 64, 65, 0, 65, 66, 0, 66, 67, 0, 67, 68, 0, 68, 69, 0, 69, 70, 0, 70, 71, 0, 71, 72, 0, 72, 73, 0, 73, 74, 0, 74, 75, 0, 75, 76, 0, 76, 77, 0, 77, 78, 0, 78, 79, 0, 79, 80, 0]"
+expected_output = "[3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]"
+is_hidden = true

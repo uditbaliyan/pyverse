@@ -1,0 +1,119 @@
+uid = "problem:order-by-distance-from-zero"
+slug = "order-by-distance-from-zero"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Order by Distance From Zero"
+function_name = "by_distance_from_zero"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting"]
+techniques = ["Sorting", "Precomputed Keys"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return the numbers ordered by their distance from zero, nearest first. When a negative and a positive number are equally far, the negative one comes first.</p>"
+starter_code = '''
+def by_distance_from_zero(nums: list[int]) -> list[int]:
+    # Choose a sort key with a tie-breaker.
+    pass
+'''
+solution_code = '''
+def by_distance_from_zero(nums: list[int]) -> list[int]:
+    return sorted(nums, key=lambda x: (abs(x), x))
+'''
+
+[[examples]]
+input = "nums = [4, -2, 2, -1, 0]"
+output = "[0, -1, -2, 2, 4]"
+note = "0 and -1 come first, then -2 before 2."
+
+[[examples]]
+input = "nums = [5, -5, 5, -5]"
+output = "[-5, -5, 5, 5]"
+note = "All are equally far, so negatives lead."
+
+[[hints]]
+text = "<p>What two things decide which number comes first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort by a pair: the absolute value, then the number itself.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>key=lambda x: (abs(x), x)</code> expresses both rules.</p>"
+
+[[approaches]]
+name = "Selection by repeated minimum"
+description = "<p>Repeatedly take out the remaining number that should come next.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def by_distance_from_zero(nums: list[int]) -> list[int]:
+    waiting = nums.copy()
+    result = []
+    while waiting:
+        nearest = min(waiting, key=lambda x: (abs(x), x))
+        waiting.remove(nearest)
+        result.append(nearest)
+    return result
+'''
+pythonic = "<p><code>min</code> accepts the same <code>key</code> function that sorting does.</p>"
+
+[[approaches]]
+name = "Sort with a tuple key"
+description = "<p>Tuples compare item by item, so the second item only matters on equal distance.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A <code>lambda</code> returning a tuple handles the tie without a second pass.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Each number is compared as the pair (distance, value)."
+
+[[trace_predictions]]
+line = 2
+question = "What is <code>nums</code> the first time this line is about to run?"
+answer = "[4, -2, 2, -1, 0]"
+
+[[test_cases]]
+input = "[4, -2, 2, -1, 0]"
+expected_output = "[0, -1, -2, 2, 4]"
+
+[[test_cases]]
+input = "[5, -5, 5, -5]"
+expected_output = "[-5, -5, 5, 5]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-9]"
+expected_output = "[-9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, -1, -2]"
+expected_output = "[-1, -2, -3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "[0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, -1000000000, 1]"
+expected_output = "[1, -1000000000, 1000000000]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-50, -3, 44, -10, 37, -17, 30, -24, 23, -31, 16, -38, 9, -45, 2, 49, -5, 42, -12, 35, -19, 28, -26, 21, -33, 14, -40, 7, -47, 0, 47, -7, 40, -14, 33, -21, 26, -28, 19, -35, 12, -42, 5, -49, -2, 45, -9, 38, -16, 31, -23, 24, -30, 17, -37, 10, -44, 3, 50, -4, 43, -11, 36, -18, 29, -25, 22, -32, 15, -39, 8, -46, 1, 48, -6, 41, -13, 34, -20, 27, -27, 20, -34, 13, -41, 6, -48, -1, 46, -8, 39, -15, 32, -22, 25, -29, 18, -36, 11, -43, 4, -50, -3, 44, -10, 37, -17, 30, -24, 23, -31, 16, -38, 9, -45, 2, 49, -5, 42, -12, 35, -19, 28, -26, 21, -33, 14, -40, 7, -47, 0, 47, -7, 40, -14, 33, -21, 26, -28, 19, -35, 12, -42, 5, -49, -2, 45, -9, 38, -16, 31, -23, 24, -30, 17, -37, 10, -44, 3, 50, -4, 43, -11, 36, -18, 29, -25, 22, -32, 15, -39, 8, -46, 1, 48, -6, 41, -13, 34, -20, 27, -27, 20, -34, 13, -41, 6, -48, -1, 46, -8, 39, -15, 32, -22, 25, -29, 18, -36, 11, -43, 4, -50, -3, 44, -10, 37, -17, 30, -24, 23, -31, 16, -38, 9, -45, 2, 49, -5, 42, -12, 35, -19, 28, -26, 21, -33, 14, -40, 7, -47, 0, 47, -7, 40, -14, 33, -21, 26, -28, 19, -35, 12, -42, 5, -49, -2, 45, -9, 38]"
+expected_output = "[0, 0, 0, -1, -1, 1, 1, -2, -2, -2, 2, 2, 2, -3, -3, -3, 3, 3, -4, -4, 4, 4, -5, -5, -5, 5, 5, 5, -6, -6, 6, 6, -7, -7, -7, 7, 7, 7, -8, -8, 8, 8, -9, -9, -9, 9, 9, 9, -10, -10, -10, 10, 10, -11, -11, 11, 11, -12, -12, -12, 12, 12, 12, -13, -13, 13, 13, -14, -14, -14, 14, 14, 14, -15, -15, 15, 15, -16, -16, 16, 16, 16, -17, -17, -17, 17, 17, -18, -18, 18, 18, -19, -19, -19, 19, 19, 19, -20, -20, 20, 20, -21, -21, -21, 21, 21, 21, -22, -22, 22, 22, -23, -23, 23, 23, 23, -24, -24, -24, 24, 24, -25, -25, 25, 25, -26, -26, -26, 26, 26, 26, -27, -27, 27, 27, -28, -28, -28, 28, 28, 28, -29, -29, 29, 29, -30, -30, 30, 30, 30, -31, -31, -31, 31, 31, -32, -32, 32, 32, -33, -33, -33, 33, 33, 33, -34, -34, 34, 34, -35, -35, -35, 35, 35, 35, -36, -36, 36, 36, -37, -37, 37, 37, 37, -38, -38, -38, 38, 38, 38, -39, -39, 39, 39, -40, -40, -40, 40, 40, 40, -41, -41, 41, 41, -42, -42, -42, 42, 42, 42, -43, -43, 43, 43, -44, -44, 44, 44, 44, -45, -45, -45, 45, 45, 45, -46, -46, 46, 46, -47, -47, -47, 47, 47, 47, -48, -48, 48, 48, -49, -49, -49, 49, 49, 49, -50, -50, -50, 50, 50]"
+is_hidden = true

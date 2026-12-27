@@ -1,0 +1,151 @@
+uid = "problem:shortest-way-through-breaking-walls"
+slug = "shortest-way-through-breaking-walls"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Shortest Way, Breaking a Few Walls"
+difficulty = "hard"
+function_name = "shortest_with_breaks"
+function_signature = "(grid: list[list[int]], k: int) -> int"
+trace_case = 1
+patterns = ["Matrix", "Searching"]
+techniques = ["Sets", "Grid Neighbours", "Early Return"]
+constraints = ["1 <= number of rows, number of columns <= 40", "grid[r][c] is 0 (open) or 1 (wall); the first and last cells are open", "0 <= k <= 1600"]
+description = "<p>Walk from the top-left to the bottom-right cell, moving up, down, left or right. You may break through at most <code>k</code> walls along the way. Return the fewest steps, or <code>-1</code> if it cannot be done.</p>"
+starter_code = '''
+def shortest_with_breaks(grid: list[list[int]], k: int) -> int:
+    # The number of breaks left is part of where you are.
+    pass
+'''
+solution_code = '''
+from collections import deque
+
+def shortest_with_breaks(grid: list[list[int]], k: int) -> int:
+    rows, cols = len(grid), len(grid[0])
+    queue = deque([(0, 0, k, 0)])
+    best_left = {(0, 0): k}
+    while queue:
+        r, c, left, steps = queue.popleft()
+        if r == rows - 1 and c == cols - 1:
+            return steps
+        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if 0 <= x < rows and 0 <= y < cols:
+                remaining = left - grid[x][y]
+                if remaining > best_left.get((x, y), -1):
+                    best_left[x, y] = remaining
+                    queue.append((x, y, remaining, steps + 1))
+    return -1
+'''
+
+[[examples]]
+input = "grid = [[0, 1, 0], [0, 1, 0], [0, 0, 0]], k = 1"
+output = "4"
+note = "Breaking one wall gives a direct route of four steps."
+
+[[examples]]
+input = "grid = [[0, 1], [1, 0]], k = 0"
+output = "-1"
+note = "Both neighbours of the start are walls."
+
+[[hints]]
+text = "<p>Arriving at a cell with more breaks left is different from arriving with fewer.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Breadth-first search over (row, column, breaks left).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Revisit a cell only if you now have strictly more breaks than any earlier visit.</p>"
+
+[[approaches]]
+name = "One search per break count"
+description = "<p>Track visited states of cell and breaks used, keeping every combination.</p>"
+time_complexity = "O(r * c * k)"
+space_complexity = "O(r * c * k)"
+code = '''
+def shortest_with_breaks(grid: list[list[int]], k: int) -> int:
+    rows, cols = len(grid), len(grid[0])
+    k = min(k, rows + cols)
+    frontier = {(0, 0, 0)}
+    seen = set(frontier)
+    steps = 0
+    while frontier:
+        if any(r == rows - 1 and c == cols - 1 for r, c, _ in frontier):
+            return steps
+        following = set()
+        for r, c, used in frontier:
+            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= x < rows and 0 <= y < cols:
+                    state = (x, y, used + grid[x][y])
+                    if state[2] <= k and state not in seen:
+                        seen.add(state)
+                        following.add(state)
+        frontier = following
+        steps += 1
+    return -1
+'''
+pythonic = "<p>Sets of states make each level a single step.</p>"
+
+[[approaches]]
+name = "Breadth-first search with pruning"
+description = "<p>Steps grow level by level, so the first arrival at the goal is shortest. A later visit is useful only with more breaks left.</p>"
+time_complexity = "O(r * c * k)"
+space_complexity = "O(r * c)"
+is_optimal = true
+pythonic = "<p><code>deque</code> gives constant-time removal from the front, and <code>best_left</code> prunes dominated states.</p>"
+
+[[trace_notes]]
+line = 13
+note = "Entering a wall uses one break."
+
+[[trace_notes]]
+line = 15
+note = "A better way to reach this cell."
+
+[[trace_predictions]]
+line = 15
+question = "What is <code>(x, y, remaining, steps)</code> the first time this line is about to run?"
+answer = "(1, 0, 1, 0)"
+
+[[test_cases]]
+input = "[[0, 1, 0], [0, 1, 0], [0, 0, 0]], 1"
+expected_output = "4"
+
+[[test_cases]]
+input = "[[0, 1], [1, 0]], 0"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[[0]], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1], [1, 0]], 1"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0, 0]], 0"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 1, 0]], 1"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 1, 0]], 2"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 0], [0, 1, 0], [0, 1, 0]], 5"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]], 0"
+expected_output = "57"
+is_hidden = true

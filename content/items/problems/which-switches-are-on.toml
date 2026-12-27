@@ -1,0 +1,124 @@
+uid = "problem:which-switches-are-on"
+slug = "which-switches-are-on"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Which Switches Are On?"
+function_name = "on_switches"
+function_signature = "(state: int) -> list[int]"
+trace_case = 1
+patterns = ["Bit Manipulation"]
+techniques = ["Bit Shift", "Bitwise AND", "Counter Variable"]
+constraints = ["0 <= state < 2^60"]
+description = "<p>Bit <code>i</code> of <code>state</code> records whether switch <code>i</code> is on. Return the numbers of the switches that are on, in increasing order.</p>"
+starter_code = '''
+def on_switches(state: int) -> list[int]:
+    # Read the lowest bit, then shift.
+    pass
+'''
+solution_code = '''
+def on_switches(state: int) -> list[int]:
+    found = []
+    index = 0
+    while state:
+        if state & 1:
+            found.append(index)
+        state >>= 1
+        index += 1
+    return found
+'''
+
+[[examples]]
+input = "state = 22"
+output = "[1, 2, 4]"
+note = "22 is 10110, so switches 1, 2 and 4."
+
+[[examples]]
+input = "state = 1"
+output = "[0]"
+note = "Only switch 0."
+
+[[hints]]
+text = "<p>How do you test the lowest bit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>state & 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Shift right and count the position until nothing is left.</p>"
+
+[[approaches]]
+name = "Read the binary text backwards"
+description = "<p>Format as binary and pick the positions of the ones.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(b)"
+code = '''
+def on_switches(state: int) -> list[int]:
+    return [i for i, bit in enumerate(reversed(format(state, "b"))) if bit == "1"]
+'''
+pythonic = "<p><code>reversed</code> puts bit 0 first.</p>"
+
+[[approaches]]
+name = "Shift and test"
+description = "<p>No text is built; each of the <code>b</code> bits is examined once.</p>"
+time_complexity = "O(b)"
+space_complexity = "O(b)"
+is_optimal = true
+pythonic = "<p><code>state >>= 1</code> discards the bit just read.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Is this switch on?"
+
+[[trace_notes]]
+line = 7
+note = "Move to the next switch."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(index, state)</code> the first time this line is about to run?"
+answer = "(1, 11)"
+
+[[test_cases]]
+input = "22"
+expected_output = "[1, 2, 4]"
+
+[[test_cases]]
+input = "1"
+expected_output = "[0]"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "8"
+expected_output = "[3]"
+is_hidden = true
+
+[[test_cases]]
+input = "255"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7]"
+is_hidden = true
+
+[[test_cases]]
+input = "1024"
+expected_output = "[10]"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "[0, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "576460752303423488"
+expected_output = "[59]"
+is_hidden = true
+
+[[test_cases]]
+input = "1152921504606846975"
+expected_output = "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]"
+is_hidden = true

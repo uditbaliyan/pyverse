@@ -1,0 +1,120 @@
+uid = "problem:binary-number-from-a-chain"
+slug = "binary-number-from-a-chain"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Binary Number From a Chain"
+function_name = "chain_to_number"
+function_signature = "(bits: list[int]) -> int"
+trace_case = 1
+patterns = ["Iteration", "Bit Manipulation"]
+techniques = ["Bit Shift", "Accumulator"]
+constraints = ["0 <= len(bits) <= 60", "bits[i] is 0 or 1"]
+description = "<p>The nodes of a linked list, head first, hold the binary digits of a number with the most significant digit at the head. Return the number, reading the list once. An empty list is <code>0</code>.</p>"
+starter_code = '''
+def chain_to_number(bits: list[int]) -> int:
+    # Each new digit doubles what you have.
+    pass
+'''
+solution_code = '''
+def chain_to_number(bits: list[int]) -> int:
+    number = 0
+    for bit in bits:
+        number = (number << 1) | bit
+    return number
+'''
+
+[[examples]]
+input = "bits = [1, 0, 1]"
+output = "5"
+note = "101 is five."
+
+[[examples]]
+input = "bits = [1, 1, 1, 1]"
+output = "15"
+note = "1111 is fifteen."
+
+[[hints]]
+text = "<p>You cannot know a digit’s place value until you reach the end. Do you need to?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep the value of the digits read so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each new digit, shift left once and add it.</p>"
+
+[[approaches]]
+name = "Go through text"
+description = "<p>Join the digits into a string and parse it in base 2.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def chain_to_number(bits: list[int]) -> int:
+    return int("".join(map(str, bits)) or "0", 2)
+'''
+pythonic = "<p><code>or \"0\"</code> supplies a digit when the string is empty.</p>"
+
+[[approaches]]
+name = "Shift and add"
+description = "<p>One variable holds the value of the prefix read so far.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code><<</code> doubles the value and <code>|</code> fills the new low bit.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Double, then add the digit."
+
+[[trace_notes]]
+line = 5
+note = "All digits consumed."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>number</code> the first time this line is about to run?"
+answer = "5"
+
+[[test_cases]]
+input = "[1, 0, 1]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[1, 1, 1, 1]"
+expected_output = "15"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 1, 0]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0, 0, 0, 0]"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]"
+expected_output = "768614336404564650"
+is_hidden = true

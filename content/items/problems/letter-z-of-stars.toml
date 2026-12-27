@@ -1,0 +1,125 @@
+uid = "problem:letter-z-of-stars"
+slug = "letter-z-of-stars"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw the Letter Z"
+function_name = "z_rows"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Repetition"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Return the rows of a letter Z of size <code>n</code>: the first and last rows are <code>n</code> stars, and each row between has one star on the diagonal running from top-right to bottom-left. No trailing spaces.</p>"
+starter_code = '''
+def z_rows(n: int) -> list[str]:
+    # Build one row at a time.
+    pass
+'''
+solution_code = '''
+def z_rows(n: int) -> list[str]:
+    rows = []
+    for r in range(n):
+        edge = r == 0 or r == n - 1
+        line = "*" * n if edge else " " * (n - 1 - r) + "*"
+        rows.append(line)
+    return rows
+'''
+
+[[examples]]
+input = "n = 3"
+output = "['***', ' *', '***']"
+note = "The diagonal steps left each row."
+
+[[examples]]
+input = "n = 4"
+output = "['****', '  *', ' *', '****']"
+note = "Two middle rows."
+
+[[hints]]
+text = "<p>Which rows are full?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The first and last; others have one star.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The star in row r is preceded by n - 1 - r spaces.</p>"
+
+[[approaches]]
+name = "Test each cell"
+description = "<p>Check each position for edge row or diagonal and trim.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def z_rows(n: int) -> list[str]:
+    return [
+        "".join("*" if r in (0, n - 1) or r + c == n - 1 else " " for c in range(n)).rstrip()
+        for r in range(n)
+    ]
+'''
+pythonic = "<p><code>rstrip</code> removes the trailing blanks.</p>"
+
+[[approaches]]
+name = "Two row shapes"
+description = "<p>Each row is either full or an indented single star.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p>A conditional expression chooses the shape with string repetition.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Full row at the edges, one star in between."
+
+[[trace_notes]]
+line = 7
+note = "All rows built."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(r, edge)</code> the first time this line is about to run?"
+answer = "(0, True)"
+
+[[test_cases]]
+input = "3"
+expected_output = "['***', ' *', '***']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['****', '  *', ' *', '****']"
+
+[[test_cases]]
+input = "0"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['**', '**']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['*****', '   *', '  *', ' *', '*****']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['******', '    *', '   *', '  *', ' *', '******']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['*********', '       *', '      *', '     *', '    *', '   *', '  *', ' *', '*********']"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "['******************************', '                            *', '                           *', '                          *', '                         *', '                        *', '                       *', '                      *', '                     *', '                    *', '                   *', '                  *', '                 *', '                *', '               *', '              *', '             *', '            *', '           *', '          *', '         *', '        *', '       *', '      *', '     *', '    *', '   *', '  *', ' *', '******************************']"
+is_hidden = true

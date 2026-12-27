@@ -51,6 +51,7 @@ import html
 import json
 import re
 import tomllib
+import uuid
 from dataclasses import dataclass
 from dataclasses import field
 from pathlib import Path
@@ -61,6 +62,8 @@ CODE_LANGUAGES = {"python", "sql", "javascript", "bash", "html", "css"}
 CALLOUT_STYLES = {"info", "tip", "warning", "danger", "note"}
 TESTS_MARKER = "# tests"
 SOLUTION_INTRO = "<p>Try the exercise first, then compare with this one.</p>"
+# code_example.html folds a block with this filename behind "Show solution".
+SOLUTION_FILENAME = "solution.py"
 
 DIFFICULTIES = {"beginner", "intermediate", "advanced", "all_levels"}
 COURSE_TYPES = {"course", "micro", "workshop"}
@@ -346,7 +349,7 @@ def to_stream(blocks: list[Block]) -> list[dict]:
             out.append(_notebook([f"{starter}\n\n{tests}"]))
         elif block.kind == "solution":
             out.append(_callout("tip", "Solution", SOLUTION_INTRO))
-            out.append(_code_example(block.text, "python", ""))
+            out.append(_code_example(block.text, "python", SOLUTION_FILENAME))
     return out
 
 
@@ -380,9 +383,15 @@ def _code_example(code: str, language: str, filename: str) -> dict:
 
 
 def _notebook(sources: list[str]) -> dict:
+    # ListBlock only reads an item as one when it has an "id"; without it every
+    # cell loads as None. Derived from the content, so reseeding is stable.
     cells = [
-        {"type": "item", "value": {"cell_type": "code", "source": source}}
-        for source in sources
+        {
+            "type": "item",
+            "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{n}:{source}")),
+            "value": {"cell_type": "code", "source": source},
+        }
+        for n, source in enumerate(sources)
     ]
     return {"type": "notebook", "value": {"cells": cells}}
 

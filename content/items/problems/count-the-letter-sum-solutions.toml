@@ -1,0 +1,167 @@
+uid = "problem:count-the-letter-sum-solutions"
+slug = "count-the-letter-sum-solutions"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Solve the Letter Sum"
+difficulty = "hard"
+function_name = "count_cryptarithm"
+function_signature = "(a: str, b: str, c: str) -> int"
+trace_case = 1
+patterns = ["Backtracking", "Math", "Hash Map"]
+techniques = ["Recursion", "Backtracking", "Carry"]
+constraints = ["1 <= len(a), len(b), len(c) <= 8", "Words use capital letters, at most 10 different ones in total"]
+description = "<p>In the sum <code>a + b = c</code> every letter stands for a digit, different letters for different digits, and no word of two or more letters starts with 0. Return how many assignments make the sum true.</p>"
+starter_code = '''
+def count_cryptarithm(a: str, b: str, c: str) -> int:
+    # Work column by column from the right and check each column early.
+    pass
+'''
+solution_code = '''
+def count_cryptarithm(a: str, b: str, c: str) -> int:
+    if len(c) < max(len(a), len(b)) or len(c) > max(len(a), len(b)) + 1:
+        return 0
+    leading = {word[0] for word in (a, b, c) if len(word) > 1}
+    columns = [
+        [w[-i] if i <= len(w) else "" for w in (a, b, c)] for i in range(1, len(c) + 1)
+    ]
+    digit = {}
+
+    def solve(col: int, pos: int, carry: int) -> int:
+        if col == len(columns):
+            return int(carry == 0)
+        x, y, z = columns[col]
+        if pos < 2:
+            letter = columns[col][pos]
+            if not letter or letter in digit:
+                return solve(col, pos + 1, carry)
+            return sum(try_digit(letter, d, col, pos + 1, carry) for d in range(10))
+        carry_out, needed = divmod(digit.get(x, 0) + digit.get(y, 0) + carry, 10)
+        if z in digit:
+            return solve(col + 1, 0, carry_out) if digit[z] == needed else 0
+        return try_digit(z, needed, col + 1, 0, carry_out)
+
+    def try_digit(letter: str, d: int, col: int, pos: int, carry: int) -> int:
+        if d in digit.values() or (d == 0 and letter in leading):
+            return 0
+        digit[letter] = d
+        total = solve(col, pos, carry)
+        del digit[letter]
+        return total
+
+    return solve(0, 0, 0)
+'''
+
+[[examples]]
+input = "a = 'A', b = 'A', c = 'A'"
+output = "1"
+note = "Only A = 0 satisfies A + A = A."
+
+[[examples]]
+input = "a = 'SEND', b = 'MORE', c = 'MONEY'"
+output = "1"
+note = "Only 9567 + 1085 = 10652 works."
+
+[[hints]]
+text = "<p>Which letters are determined by others?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>In each column the result digit follows from the two addends and the carry.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Assign the addend letters, compute the required result digit, and reject a clash at once.</p>"
+
+[[approaches]]
+name = "Try all assignments"
+description = "<p>Turn the equation into one weight per letter, then test every arrangement of distinct digits for a weighted sum of zero.</p>"
+time_complexity = "O(10! * u)"
+space_complexity = "O(u)"
+code = '''
+from itertools import permutations
+from operator import mul
+
+def count_cryptarithm(a: str, b: str, c: str) -> int:
+    weight = {}
+    for word, sign in ((a, 1), (b, 1), (c, -1)):
+        for place, letter in enumerate(word[::-1]):
+            weight[letter] = weight.get(letter, 0) + sign * 10**place
+    letters = list(weight)
+    values = list(weight.values())
+    leading = [letters.index(w[0]) for w in (a, b, c) if len(w) > 1]
+    found = 0
+    for digits in permutations(range(10), len(letters)):
+        if not sum(map(mul, values, digits)) and all(digits[i] for i in leading):
+            found += 1
+    return found
+'''
+pythonic = "<p><code>map</code> with <code>mul</code> multiplies weights by digits pairwise, and <code>u</code> is the number of distinct letters.</p>"
+
+[[approaches]]
+name = "Column-wise backtracking"
+description = "<p>Each column is verified as soon as its letters are known, and the result digit is never guessed, which removes almost all dead branches.</p>"
+time_complexity = "O(10!)"
+space_complexity = "O(L)"
+is_optimal = true
+pythonic = "<p><code>divmod</code> yields the carry and the required digit, and <code>digit.get(x, 0)</code> covers words that have run out of letters.</p>"
+
+[[trace_notes]]
+line = 19
+note = "The column fixes the result digit and the carry."
+
+[[trace_notes]]
+line = 27
+note = "Tentatively assign, then undo after the search."
+
+[[trace_predictions]]
+line = 19
+question = "What is <code>(x, y, carry)</code> the first time this line is about to run?"
+answer = "('A', 'A', 0)"
+
+[[test_cases]]
+input = "'A', 'A', 'A'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'SEND', 'MORE', 'MONEY'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'AB', 'B', 'BA'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'A', 'B', 'C'"
+expected_output = "32"
+is_hidden = true
+
+[[test_cases]]
+input = "'A', 'A', 'B'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'AB', 'AB', 'AB'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'TWO', 'TWO', 'FOUR'"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "'ODD', 'ODD', 'EVEN'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'A', 'B', 'CDE'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'BASE', 'BALL', 'GAMES'"
+expected_output = "1"
+is_hidden = true

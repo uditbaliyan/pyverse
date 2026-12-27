@@ -239,6 +239,14 @@ class NotebookBlock(blocks.StructBlock):
 
     cells = blocks.ListBlock(NotebookCellBlock())
 
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        # The code cells as one program: they already share a namespace.
+        context["playground_code"] = "\n\n".join(
+            cell["source"] for cell in value["cells"] if cell["cell_type"] == "code"
+        )
+        return context
+
     class Meta:
         icon = "doc-full"
         template = "lms/blocks/notebook.html"

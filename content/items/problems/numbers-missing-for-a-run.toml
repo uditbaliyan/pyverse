@@ -1,0 +1,122 @@
+uid = "problem:numbers-missing-for-a-run"
+slug = "numbers-missing-for-a-run"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "How Many to Complete the Run?"
+function_name = "needed_for_run"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Sorting", "Hash Set", "Math"]
+techniques = ["Sets", "Builtins"]
+constraints = ["0 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return how many integers must be added so that the values form an unbroken run from the smallest to the largest. Repeats do not count twice.</p>"
+starter_code = '''
+def needed_for_run(nums: list[int]) -> int:
+    # Compare the span with the number of distinct values.
+    pass
+'''
+solution_code = '''
+def needed_for_run(nums: list[int]) -> int:
+    distinct = set(nums)
+    if not distinct:
+        return 0
+    span = max(distinct) - min(distinct) + 1
+    return span - len(distinct)
+'''
+
+[[examples]]
+input = "nums = [6, 2, 3, 8]"
+output = "3"
+note = "4, 5 and 7 are missing."
+
+[[examples]]
+input = "nums = [4, 5, 6]"
+output = "0"
+note = "Already unbroken."
+
+[[hints]]
+text = "<p>How long should the finished run be?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>max - min + 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Subtract how many different values you already have.</p>"
+
+[[approaches]]
+name = "Sum the gaps after sorting"
+description = "<p>Sort the distinct values and add up what is missing between neighbours.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+code = '''
+def needed_for_run(nums: list[int]) -> int:
+    ordered = sorted(set(nums))
+    return sum(b - a - 1 for a, b in zip(ordered, ordered[1:]))
+'''
+pythonic = "<p><code>zip</code> pairs neighbouring values.</p>"
+
+[[approaches]]
+name = "Span minus count"
+description = "<p>No ordering is needed, only the extremes and the number of distinct values.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>set</code> removes the repeats.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Length of the complete run."
+
+[[trace_notes]]
+line = 6
+note = "What is not yet present."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(span, distinct)</code> the first time this line is about to run?"
+answer = "(7, {8, 2, 3, 6})"
+
+[[test_cases]]
+input = "[6, 2, 3, 8]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[4, 5, 6]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, 3]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 3, 1]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, -1000000000]"
+expected_output = "1999999999"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 14, 28, 42, 56, 70, 84, 98, 112, 126, 140, 154, 168, 182, 196, 210, 224, 238, 252, 266, 280, 294, 308, 322, 336, 350, 364, 378, 392, 406, 420, 434, 448, 462, 476, 490, 4, 18, 32, 46, 60, 74, 88, 102, 116, 130, 144, 158, 172, 186, 200, 214, 228, 242, 256, 270, 284, 298, 312, 326, 340, 354, 368, 382, 396, 410, 424, 438, 452, 466, 480, 494, 8, 22, 36, 50, 64, 78, 92, 106, 120, 134, 148, 162, 176, 190, 204, 218, 232, 246, 260, 274, 288, 302, 316, 330, 344, 358, 372, 386, 400, 414, 428, 442, 456, 470, 484, 498, 12, 26, 40, 54, 68, 82, 96, 110, 124, 138, 152, 166, 180, 194, 208, 222, 236, 250, 264, 278, 292, 306, 320, 334, 348, 362, 376, 390, 404, 418, 432, 446, 460, 474, 488, 2, 16, 30, 44, 58, 72, 86]"
+expected_output = "349"
+is_hidden = true

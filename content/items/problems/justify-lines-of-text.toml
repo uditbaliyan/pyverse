@@ -1,0 +1,147 @@
+uid = "problem:justify-lines-of-text"
+slug = "justify-lines-of-text"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Justify Lines of Text"
+difficulty = "medium"
+function_name = "justify_lines"
+function_signature = "(words: list[str], width: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Greedy", "Simulation"]
+techniques = ["String Repetition", "Integer Division", "String Join"]
+constraints = ["0 <= len(words) <= 300", "1 <= len(words[i]) <= width <= 100"]
+description = "<p>Fill lines greedily with as many words as fit in <code>width</code> characters with at least one space between words. Pad every line to exactly <code>width</code>. In all lines but the last, spread the spaces as evenly as possible between words, giving the extra ones to the leftmost gaps. The last line, and any line with one word, is left aligned.</p>"
+starter_code = '''
+def justify_lines(words: list[str], width: int) -> list[str]:
+    # Collect a line, then format it.
+    pass
+'''
+solution_code = '''
+def justify_lines(words: list[str], width: int) -> list[str]:
+    lines = []
+    row = []
+    letters = 0
+    for word in words:
+        if row and letters + len(row) + len(word) > width:
+            gaps = max(len(row) - 1, 1)
+            each, extra = divmod(width - letters, gaps)
+            padded = [w + " " * (each + (i < extra)) for i, w in enumerate(row[:gaps])]
+            lines.append("".join(padded + row[gaps:]))
+            row, letters = [], 0
+        row.append(word)
+        letters += len(word)
+    if row:
+        lines.append(" ".join(row).ljust(width))
+    return lines
+'''
+
+[[examples]]
+input = "words = ['the', 'quick', 'brown', 'fox', 'jumps'], width = 11"
+output = "['the   quick', 'brown   fox', 'jumps      ']"
+note = "Words are packed greedily and padded to 11 characters."
+
+[[examples]]
+input = "words = ['a', 'b', 'c', 'd'], width = 4"
+output = "['a  b', 'c d ']"
+note = "Two words fit per line."
+
+[[hints]]
+text = "<p>When does the next word not fit?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Track the letters in the line; the minimum length adds one space per gap.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>divmod</code> to share the spaces, and treat one-word lines as having one gap.</p>"
+
+[[approaches]]
+name = "Add spaces one at a time"
+description = "<p>Start each full line with single spaces and keep adding one to the next gap in turn until it is wide enough.</p>"
+time_complexity = "O(n * width^2)"
+space_complexity = "O(n * width)"
+code = '''
+def justify_lines(words: list[str], width: int) -> list[str]:
+    rows: list[list[str]] = []
+    for word in words:
+        if rows and len(" ".join([*rows[-1], word])) <= width:
+            rows[-1].append(word)
+        else:
+            rows.append([word])
+    lines = []
+    for row in rows[:-1]:
+        pieces = [w + " " for w in row[:-1]] + row[-1:]
+        turn = 0
+        while len(row) > 1 and len("".join(pieces)) < width:
+            pieces[turn % (len(row) - 1)] += " "
+            turn += 1
+        lines.append("".join(pieces).ljust(width))
+    lines.extend(" ".join(row).ljust(width) for row in rows[-1:])
+    return lines
+'''
+pythonic = "<p><code>ljust</code> pads with spaces on the right.</p>"
+
+[[approaches]]
+name = "Greedy fill with computed gaps"
+description = "<p>Each line is formatted once, with the space counts calculated directly. The work is proportional to the output size.</p>"
+time_complexity = "O(n * width)"
+space_complexity = "O(n * width)"
+is_optimal = true
+pythonic = "<p><code>i < extra</code> adds one space to each of the leftmost gaps.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Share the spare spaces between the gaps."
+
+[[trace_notes]]
+line = 12
+note = "The word joins the current line."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(row, letters, gaps)</code> the first time this line is about to run?"
+answer = "(['the', 'quick'], 8, 1)"
+
+[[test_cases]]
+input = "['the', 'quick', 'brown', 'fox', 'jumps'], 11"
+expected_output = "['the   quick', 'brown   fox', 'jumps      ']"
+
+[[test_cases]]
+input = "['a', 'b', 'c', 'd'], 4"
+expected_output = "['a  b', 'c d ']"
+
+[[test_cases]]
+input = "[], 10"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['hello'], 5"
+expected_output = "['hello']"
+is_hidden = true
+
+[[test_cases]]
+input = "['hi'], 6"
+expected_output = "['hi    ']"
+is_hidden = true
+
+[[test_cases]]
+input = "['one', 'two', 'six'], 11"
+expected_output = "['one two six']"
+is_hidden = true
+
+[[test_cases]]
+input = "['abc', 'de', 'f', 'ghij'], 10"
+expected_output = "['abc  de  f', 'ghij      ']"
+is_hidden = true
+
+[[test_cases]]
+input = "['x', 'x', 'x', 'x', 'x', 'x'], 3"
+expected_output = "['x x', 'x x', 'x x']"
+is_hidden = true
+
+[[test_cases]]
+input = "['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'lorem', 'ipsum', 'dolor', 'sit', 'amet'], 24"
+expected_output = "['lorem  ipsum  dolor  sit', 'amet  lorem  ipsum dolor', 'sit   amet  lorem  ipsum', 'dolor   sit  amet  lorem', 'ipsum   dolor  sit  amet', 'lorem  ipsum  dolor  sit', 'amet  lorem  ipsum dolor', 'sit   amet  lorem  ipsum', 'dolor   sit  amet  lorem', 'ipsum   dolor  sit  amet', 'lorem  ipsum  dolor  sit', 'amet  lorem  ipsum dolor', 'sit   amet  lorem  ipsum', 'dolor   sit  amet  lorem', 'ipsum   dolor  sit  amet', 'lorem  ipsum  dolor  sit', 'amet  lorem  ipsum dolor', 'sit   amet  lorem  ipsum', 'dolor   sit  amet  lorem', 'ipsum   dolor  sit  amet', 'lorem  ipsum  dolor  sit', 'amet  lorem  ipsum dolor', 'sit   amet  lorem  ipsum', 'dolor   sit  amet  lorem', 'ipsum dolor sit amet    ']"
+is_hidden = true

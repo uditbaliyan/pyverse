@@ -1,0 +1,130 @@
+uid = "problem:score-of-nested-brackets"
+slug = "score-of-nested-brackets"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Score of Nested Brackets"
+difficulty = "medium"
+function_name = "bracket_score"
+function_signature = "(brackets: str) -> int"
+trace_case = 1
+patterns = ["Stack", "Strings"]
+techniques = ["Stack", "Bit Shift"]
+constraints = ["0 <= len(brackets) <= 60", "brackets is a balanced string of ( and )"]
+description = "<p>Score a balanced bracket string: <code>()</code> is worth 1, strings side by side add their scores, and wrapping a non-empty balanced string in brackets doubles it. An empty string scores 0. Return the score.</p>"
+starter_code = '''
+def bracket_score(brackets: str) -> int:
+    # Keep a running score for each open level.
+    pass
+'''
+solution_code = '''
+def bracket_score(brackets: str) -> int:
+    levels = [0]
+    for char in brackets:
+        if char == "(":
+            levels.append(0)
+        else:
+            inner = levels.pop()
+            levels[-1] += max(2 * inner, 1)
+    return levels[0]
+'''
+
+[[examples]]
+input = "brackets = '(()(()))'"
+output = "6"
+note = "Inside are 1 and 2, giving 3, doubled to 6."
+
+[[examples]]
+input = "brackets = '()()'"
+output = "2"
+note = "Two units side by side."
+
+[[hints]]
+text = "<p>A pair’s score depends only on what is inside it.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Push a new total at each opening bracket.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>On closing, pop the inner total and add max(2 * inner, 1) to the level below.</p>"
+
+[[approaches]]
+name = "Weigh each innermost pair"
+description = "<p>Every <code>()</code> contributes 2 to the power of its depth. Find the depth by recounting the prefix.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def bracket_score(brackets: str) -> int:
+    total = 0
+    for i in range(len(brackets) - 1):
+        if brackets[i : i + 2] == "()":
+            before = brackets[:i]
+            total += 1 << (before.count("(") - before.count(")"))
+    return total
+'''
+pythonic = "<p>A left shift is a quick way to get a power of two.</p>"
+
+[[approaches]]
+name = "Stack of level totals"
+description = "<p>Each character is processed once, and a closing bracket folds a finished level into its parent.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>max(2 * inner, 1)</code> covers both the empty pair and a wrapped group.</p>"
+
+[[trace_notes]]
+line = 5
+note = "A new level starts with nothing."
+
+[[trace_notes]]
+line = 8
+note = "The finished group joins its parent."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(inner, levels)</code> the first time this line is about to run?"
+answer = "(0, [0, 0])"
+
+[[test_cases]]
+input = "'(()(()))'"
+expected_output = "6"
+
+[[test_cases]]
+input = "'()()'"
+expected_output = "2"
+
+[[test_cases]]
+input = "''"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'()'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'(())'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'((()))'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'(()())'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'()(())'"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "'((((((((((((((((((((((((()))))))))))))))))))))))))'"
+expected_output = "16777216"
+is_hidden = true

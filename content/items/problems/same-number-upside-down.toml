@@ -1,0 +1,125 @@
+uid = "problem:same-number-upside-down"
+slug = "same-number-upside-down"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "The Same Number Upside Down"
+function_name = "reads_upside_down"
+function_signature = "(number: str) -> bool"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Two Pointers", "Dict Lookup", "Early Return"]
+constraints = ["1 <= len(number) <= 10^5", "number holds digits only"]
+description = "<p>Turning a page upside down maps <code>0, 1, 8</code> to themselves and swaps <code>6</code> with <code>9</code>; other digits become unreadable. Return <code>True</code> if the digit string reads the same after being turned.</p>"
+starter_code = '''
+def reads_upside_down(number: str) -> bool:
+    # Match the ends and move inward.
+    pass
+'''
+solution_code = '''
+def reads_upside_down(number: str) -> bool:
+    turned = {"0": "0", "1": "1", "6": "9", "8": "8", "9": "6"}
+    left, right = 0, len(number) - 1
+    while left <= right:
+        if turned.get(number[left]) != number[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+'''
+
+[[examples]]
+input = "number = '69'"
+output = "True"
+note = "6 and 9 swap places."
+
+[[examples]]
+input = "number = '818'"
+output = "True"
+note = "Each digit maps to itself in mirrored positions."
+
+[[hints]]
+text = "<p>Which digit must sit opposite a 6?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A 9.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare the turned left digit with the right digit, including the middle one with itself.</p>"
+
+[[approaches]]
+name = "Build the turned string"
+description = "<p>Construct the whole rotated number and compare.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def reads_upside_down(number: str) -> bool:
+    turned = {"0": "0", "1": "1", "6": "9", "8": "8", "9": "6"}
+    return "".join(turned.get(digit, "?") for digit in reversed(number)) == number
+'''
+pythonic = "<p><code>get</code> with a placeholder makes unreadable digits fail the comparison.</p>"
+
+[[approaches]]
+name = "Two pointers"
+description = "<p>Mismatches are found early and nothing is built.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>turned.get</code> gives nothing for unreadable digits, which never equals a character.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Does the left digit turn into the right one?"
+
+[[trace_notes]]
+line = 9
+note = "Every pair matched."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(number[left], number[right])</code> the first time this line is about to run?"
+answer = "('6', '9')"
+
+[[test_cases]]
+input = "'69'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'818'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'2'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'6'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'8'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'962'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'1001'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'66'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'6969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969'"
+expected_output = "True"
+is_hidden = true

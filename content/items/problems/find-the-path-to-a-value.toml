@@ -1,0 +1,133 @@
+uid = "problem:find-the-path-to-a-value"
+slug = "find-the-path-to-a-value"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Find the Path to a Value"
+function_name = "path_to_value"
+function_signature = "(data: dict, target: int) -> list[str]"
+trace_case = 1
+patterns = ["Recursion", "Searching"]
+techniques = ["Recursion", "Early Return"]
+constraints = ["data is a dictionary whose values are integers or dictionaries, nested at most 20 deep"]
+description = "<p>Search the nested dictionary depth first, visiting keys in their stored order, for the first integer equal to <code>target</code>. Return the list of keys leading to it, or an empty list if it is absent.</p>"
+starter_code = '''
+def path_to_value(data: dict, target: int) -> list[str]:
+    # Return as soon as a branch succeeds.
+    pass
+'''
+solution_code = '''
+def path_to_value(data: dict, target: int) -> list[str]:
+    for key, value in data.items():
+        if isinstance(value, dict):
+            rest = path_to_value(value, target)
+            if rest:
+                return [key, *rest]
+        elif value == target:
+            return [key]
+    return []
+'''
+
+[[examples]]
+input = "data = {'a': 1, 'b': {'c': 2, 'd': {'e': 3}}}, target = 3"
+output = "['b', 'd', 'e']"
+note = "b, then d, then e."
+
+[[examples]]
+input = "data = {'x': {'y': 5}, 'z': 5}, target = 5"
+output = "['x', 'y']"
+note = "The first match in order is inside x."
+
+[[hints]]
+text = "<p>What should a recursive call return when it finds nothing?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>An empty list, which is falsy.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When a child returns a path, put the current key in front.</p>"
+
+[[approaches]]
+name = "Collect every leaf first"
+description = "<p>List all paths with their values, then take the first match. It cannot stop early.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n * d)"
+code = '''
+def path_to_value(data: dict, target: int) -> list[str]:
+    def leaves(node: dict, path: list[str]) -> list[tuple[list[str], int]]:
+        found = []
+        for key, value in node.items():
+            if isinstance(value, dict):
+                found.extend(leaves(value, [*path, key]))
+            else:
+                found.append(([*path, key], value))
+        return found
+
+    return next((path for path, value in leaves(data, []) if value == target), [])
+'''
+pythonic = "<p><code>extend</code> merges the child results.</p>"
+
+[[approaches]]
+name = "Depth-first with early return"
+description = "<p>The search stops at the first hit and builds the path on the way back.</p>"
+time_complexity = "O(n + d^2)"
+space_complexity = "O(d^2)"
+is_optimal = true
+pythonic = "<p><code>[key, *rest]</code> prepends the current key.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Look inside this branch."
+
+[[trace_notes]]
+line = 8
+note = "Found it at this level."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>key</code> the first time this line is about to run?"
+answer = "'e'"
+
+[[test_cases]]
+input = "{'a': 1, 'b': {'c': 2, 'd': {'e': 3}}}, 3"
+expected_output = "['b', 'd', 'e']"
+
+[[test_cases]]
+input = "{'x': {'y': 5}, 'z': 5}, 5"
+expected_output = "['x', 'y']"
+
+[[test_cases]]
+input = "{}, 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1}, 1"
+expected_output = "['a']"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': 1}, 2"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {}, 'b': 4}, 4"
+expected_output = "['b']"
+is_hidden = true
+
+[[test_cases]]
+input = "{'p': {'q': {'r': {'s': 0}}}}, 0"
+expected_output = "['p', 'q', 'r', 's']"
+is_hidden = true
+
+[[test_cases]]
+input = "{'m': -1, 'n': {'o': -1}}, -1"
+expected_output = "['m']"
+is_hidden = true
+
+[[test_cases]]
+input = "{'k0': {'v': 0}, 'k1': {'v': 1}, 'k2': {'v': 2}, 'k3': {'v': 3}, 'k4': {'v': 4}, 'k5': {'v': 5}, 'k6': {'v': 6}, 'k7': {'v': 7}, 'k8': {'v': 8}, 'k9': {'v': 9}, 'k10': {'v': 10}, 'k11': {'v': 11}, 'k12': {'v': 12}, 'k13': {'v': 13}, 'k14': {'v': 14}, 'k15': {'v': 15}, 'k16': {'v': 16}, 'k17': {'v': 17}, 'k18': {'v': 18}, 'k19': {'v': 19}, 'k20': {'v': 20}, 'k21': {'v': 21}, 'k22': {'v': 22}, 'k23': {'v': 23}, 'k24': {'v': 24}, 'k25': {'v': 25}, 'k26': {'v': 26}, 'k27': {'v': 27}, 'k28': {'v': 28}, 'k29': {'v': 29}, 'k30': {'v': 30}, 'k31': {'v': 31}, 'k32': {'v': 32}, 'k33': {'v': 33}, 'k34': {'v': 34}, 'k35': {'v': 35}, 'k36': {'v': 36}, 'k37': {'v': 37}, 'k38': {'v': 38}, 'k39': {'v': 39}, 'k40': {'v': 40}, 'k41': {'v': 41}, 'k42': {'v': 42}, 'k43': {'v': 43}, 'k44': {'v': 44}, 'k45': {'v': 45}, 'k46': {'v': 46}, 'k47': {'v': 47}, 'k48': {'v': 48}, 'k49': {'v': 49}, 'k50': {'v': 50}, 'k51': {'v': 51}, 'k52': {'v': 52}, 'k53': {'v': 53}, 'k54': {'v': 54}, 'k55': {'v': 55}, 'k56': {'v': 56}, 'k57': {'v': 57}, 'k58': {'v': 58}, 'k59': {'v': 59}, 'k60': {'v': 60}, 'k61': {'v': 61}, 'k62': {'v': 62}, 'k63': {'v': 63}, 'k64': {'v': 64}, 'k65': {'v': 65}, 'k66': {'v': 66}, 'k67': {'v': 67}, 'k68': {'v': 68}, 'k69': {'v': 69}, 'k70': {'v': 70}, 'k71': {'v': 71}, 'k72': {'v': 72}, 'k73': {'v': 73}, 'k74': {'v': 74}, 'k75': {'v': 75}, 'k76': {'v': 76}, 'k77': {'v': 77}, 'k78': {'v': 78}, 'k79': {'v': 79}, 'k80': {'v': 80}, 'k81': {'v': 81}, 'k82': {'v': 82}, 'k83': {'v': 83}, 'k84': {'v': 84}, 'k85': {'v': 85}, 'k86': {'v': 86}, 'k87': {'v': 87}, 'k88': {'v': 88}, 'k89': {'v': 89}, 'k90': {'v': 90}, 'k91': {'v': 91}, 'k92': {'v': 92}, 'k93': {'v': 93}, 'k94': {'v': 94}, 'k95': {'v': 95}, 'k96': {'v': 96}, 'k97': {'v': 97}, 'k98': {'v': 98}, 'k99': {'v': 99}}, 77"
+expected_output = "['k77', 'v']"
+is_hidden = true

@@ -1,0 +1,135 @@
+uid = "problem:boats-for-the-crossing"
+slug = "boats-for-the-crossing"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Boats for the Crossing"
+difficulty = "medium"
+function_name = "min_boats"
+function_signature = "(weights: list[int], limit: int) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Greedy", "Sorting"]
+techniques = ["Sorting", "Counter Variable"]
+constraints = ["0 <= len(weights) <= 10^5", "1 <= weights[i] <= limit <= 10^9"]
+description = "<p>Each boat carries at most two people, with a total weight of no more than <code>limit</code>. Return the smallest number of boats that takes everyone across, one trip per boat.</p>"
+starter_code = '''
+def min_boats(weights: list[int], limit: int) -> int:
+    # Pair the heaviest with the lightest when possible.
+    pass
+'''
+solution_code = '''
+def min_boats(weights: list[int], limit: int) -> int:
+    ordered = sorted(weights)
+    light, heavy = 0, len(ordered) - 1
+    boats = 0
+    while light <= heavy:
+        if ordered[light] + ordered[heavy] <= limit:
+            light += 1
+        heavy -= 1
+        boats += 1
+    return boats
+'''
+
+[[examples]]
+input = "weights = [70, 50, 80, 50], limit = 120"
+output = "3"
+note = "50 and 70 share one boat; 80 and the other 50 each need their own."
+
+[[examples]]
+input = "weights = [3, 3, 3], limit = 6"
+output = "2"
+note = "Two can share; the third needs another boat."
+
+[[hints]]
+text = "<p>Who is hardest to place?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort, then try to seat the lightest person with the heaviest one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The heaviest always leaves in this boat; advance the light pointer only if both fit.</p>"
+
+[[approaches]]
+name = "Repeatedly pick the best partner"
+description = "<p>Take the heaviest remaining person and search for the heaviest partner who still fits.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def min_boats(weights: list[int], limit: int) -> int:
+    waiting = sorted(weights)
+    boats = 0
+    while waiting:
+        first = waiting.pop()
+        for i in reversed(range(len(waiting))):
+            if first + waiting[i] <= limit:
+                del waiting[i]
+                break
+        boats += 1
+    return boats
+'''
+pythonic = "<p><code>reversed(range(len(waiting)))</code> scans partners from heaviest to lightest without copying the list.</p>"
+
+[[approaches]]
+name = "Sort and close in from both ends"
+description = "<p>If the lightest person cannot join the heaviest, nobody can, so the heaviest goes alone. If they can, pairing them never costs an extra boat.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>sorted</code> leaves the caller list untouched, and <code>light <= heavy</code> includes the last lone passenger.</p>"
+
+[[trace_notes]]
+line = 6
+note = "The only question is whether the lightest fits beside the heaviest."
+
+[[trace_notes]]
+line = 8
+note = "The heaviest remaining person leaves in every iteration."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(ordered[light], ordered[heavy])</code> the first time this line is about to run?"
+answer = "(50, 80)"
+
+[[test_cases]]
+input = "[70, 50, 80, 50], 120"
+expected_output = "3"
+
+[[test_cases]]
+input = "[3, 3, 3], 6"
+expected_output = "2"
+
+[[test_cases]]
+input = "[], 10"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1], 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[6, 6, 6], 10"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 9, 4, 7, 1], 10"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4, 4], 7"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 54, 10, 63, 19, 72, 28, 81, 37, 90, 46, 2, 55, 11, 64, 20, 73, 29, 82, 38, 91, 47, 3, 56, 12, 65, 21, 74, 30, 83, 39, 92, 48, 4, 57, 13, 66, 22, 75, 31, 84, 40, 93, 49, 5, 58, 14, 67, 23, 76, 32, 85, 41, 94, 50, 6, 59, 15, 68, 24, 77, 33, 86, 42, 95, 51, 7, 60, 16, 69, 25, 78, 34, 87, 43, 96, 52, 8, 61, 17, 70, 26, 79, 35, 88, 44, 97, 53, 9, 62, 18, 71, 27, 80, 36, 89, 45, 1, 54, 10, 63, 19, 72, 28, 81, 37, 90, 46, 2, 55, 11, 64, 20, 73, 29, 82, 38, 91, 47, 3, 56, 12, 65, 21, 74, 30, 83, 39, 92, 48, 4, 57, 13, 66, 22, 75, 31, 84, 40, 93, 49, 5, 58, 14, 67, 23, 76, 32, 85, 41, 94, 50, 6, 59, 15, 68, 24, 77, 33, 86, 42, 95, 51, 7, 60, 16, 69, 25, 78, 34, 87, 43, 96, 52, 8, 61, 17, 70, 26, 79, 35, 88, 44, 97, 53, 9, 62, 18, 71, 27, 80, 36, 89, 45, 1, 54, 10, 63, 19, 72, 28, 81, 37, 90, 46, 2, 55, 11, 64, 20, 73, 29, 82, 38, 91, 47, 3, 56, 12, 65, 21, 74, 30, 83, 39, 92, 48, 4, 57, 13, 66, 22, 75, 31, 84, 40, 93, 49, 5, 58, 14, 67, 23, 76, 32, 85, 41, 94, 50, 6, 59, 15, 68, 24, 77, 33, 86, 42, 95, 51, 7, 60, 16, 69, 25, 78, 34, 87, 43, 96, 52, 8, 61, 17, 70, 26, 79, 35, 88, 44, 97, 53, 9, 62, 18, 71, 27, 80, 36, 89, 45, 1, 54, 10, 63, 19, 72, 28, 81, 37], 100"
+expected_output = "150"
+is_hidden = true

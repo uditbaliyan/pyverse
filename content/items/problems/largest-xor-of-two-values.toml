@@ -1,0 +1,127 @@
+uid = "problem:largest-xor-of-two-values"
+slug = "largest-xor-of-two-values"
+subject = "dsa/bit-manipulation"
+topic = "practice/bit-manipulation"
+title = "Largest XOR of Two Values"
+difficulty = "hard"
+function_name = "largest_xor"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Bit Manipulation", "Hash Set", "Greedy"]
+techniques = ["Bit Shift", "Bitwise XOR", "Sets"]
+constraints = ["1 <= len(nums) <= 10^5", "0 <= nums[i] < 2^31"]
+description = "<p>Return the largest value of <code>nums[i] ^ nums[j]</code> over all positions, where <code>i</code> may equal <code>j</code>. Comparing all pairs is too slow for the largest inputs.</p>"
+starter_code = '''
+def largest_xor(nums: list[int]) -> int:
+    # Decide the answer one bit at a time.
+    pass
+'''
+solution_code = '''
+def largest_xor(nums: list[int]) -> int:
+    best = 0
+    for bit in range(max(nums).bit_length() - 1, -1, -1):
+        prefixes = {x >> bit for x in nums}
+        best <<= 1
+        wanted = best | 1
+        if any(wanted ^ p in prefixes for p in prefixes):
+            best = wanted
+    return best
+'''
+
+[[examples]]
+input = "nums = [3, 10, 5, 25]"
+output = "28"
+note = "5 ^ 25 = 28."
+
+[[examples]]
+input = "nums = [8, 8]"
+output = "0"
+note = "A value XOR itself is 0."
+
+[[hints]]
+text = "<p>A 1 in a higher bit is worth more than all lower bits together.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Try to set the answer bit by bit from the top, checking whether some pair of prefixes achieves it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Since <code>a ^ b = w</code> means <code>w ^ a = b</code>, look each partner up in a set.</p>"
+
+[[approaches]]
+name = "All pairs"
+description = "<p>XOR every pair and keep the largest.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations_with_replacement
+
+def largest_xor(nums: list[int]) -> int:
+    return max(a ^ b for a, b in combinations_with_replacement(nums, 2))
+'''
+pythonic = "<p><code>combinations_with_replacement</code> includes pairing a value with itself.</p>"
+
+[[approaches]]
+name = "Greedy over prefixes"
+description = "<p>Keep the best achievable prefix. Starting at the highest bit of the largest value, assume a 1 and confirm it with a set lookup. The number of bits <code>b</code> is at most 31.</p>"
+time_complexity = "O(n * b)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>any</code> stops at the first prefix that has a partner in <code>prefixes</code>.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Only the bits from here upward are considered."
+
+[[trace_notes]]
+line = 8
+note = "Some pair achieves this 1 bit."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(bit, wanted)</code> the first time this line is about to run?"
+answer = "(4, 1)"
+
+[[test_cases]]
+input = "[3, 10, 5, 25]"
+expected_output = "28"
+
+[[test_cases]]
+input = "[8, 8]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 2147483647]"
+expected_output = "2147483647"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 6, 7]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[2147483647, 2147483646, 1]"
+expected_output = "2147483647"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 506952113, 1013904226, 1520856339, 2027808452, 387276917, 894229030, 1401181143, 1908133256, 267601721, 774553834, 1281505947, 1788458060, 147926525, 654878638, 1161830751, 1668782864, 28251329, 535203442, 1042155555, 1549107668, 2056059781, 415528246, 922480359, 1429432472, 1936384585, 295853050, 802805163, 1309757276, 1816709389, 176177854, 683129967, 1190082080, 1697034193, 56502658, 563454771, 1070406884, 1577358997, 2084311110, 443779575, 950731688, 1457683801, 1964635914, 324104379, 831056492, 1338008605, 1844960718, 204429183, 711381296, 1218333409, 1725285522, 84753987, 591706100, 1098658213, 1605610326, 2112562439, 472030904, 978983017, 1485935130, 1992887243, 352355708, 859307821, 1366259934, 1873212047, 232680512, 739632625, 1246584738, 1753536851, 113005316, 619957429, 1126909542, 1633861655, 2140813768, 500282233, 1007234346, 1514186459, 2021138572, 380607037, 887559150, 1394511263, 1901463376, 260931841, 767883954, 1274836067, 1781788180, 141256645, 648208758, 1155160871, 1662112984, 21581449, 528533562, 1035485675, 1542437788, 2049389901, 408858366, 915810479, 1422762592, 1929714705, 289183170, 796135283, 1303087396, 1810039509, 169507974, 676460087, 1183412200, 1690364313, 49832778, 556784891, 1063737004, 1570689117, 2077641230, 437109695, 944061808, 1451013921, 1957966034, 317434499, 824386612, 1331338725, 1838290838, 197759303, 704711416, 1211663529, 1718615642, 78084107, 585036220, 1091988333, 1598940446, 2105892559, 465361024, 972313137, 1479265250, 1986217363, 345685828, 852637941, 1359590054, 1866542167, 226010632, 732962745, 1239914858, 1746866971, 106335436, 613287549, 1120239662, 1627191775, 2134143888, 493612353, 1000564466, 1507516579, 2014468692, 373937157, 880889270, 1387841383, 1894793496, 254261961, 761214074, 1268166187, 1775118300, 134586765, 641538878, 1148490991, 1655443104, 14911569, 521863682, 1028815795, 1535767908, 2042720021, 402188486, 909140599, 1416092712, 1923044825, 282513290, 789465403, 1296417516, 1803369629, 162838094, 669790207, 1176742320, 1683694433, 43162898, 550115011, 1057067124, 1564019237, 2070971350, 430439815, 937391928, 1444344041, 1951296154, 310764619, 817716732, 1324668845, 1831620958, 191089423, 698041536, 1204993649, 1711945762, 71414227, 578366340, 1085318453, 1592270566, 2099222679, 458691144, 965643257, 1472595370, 1979547483, 339015948, 845968061, 1352920174, 1859872287, 219340752, 726292865, 1233244978, 1740197091, 99665556, 606617669, 1113569782, 1620521895, 2127474008, 486942473, 993894586, 1500846699, 2007798812, 367267277, 874219390, 1381171503, 1888123616, 247592081, 754544194, 1261496307, 1768448420, 127916885, 634868998, 1141821111, 1648773224, 8241689, 515193802, 1022145915, 1529098028, 2036050141, 395518606, 902470719, 1409422832, 1916374945, 275843410, 782795523, 1289747636, 1796699749, 156168214, 663120327, 1170072440, 1677024553]"
+expected_output = "2145911705"
+is_hidden = true

@@ -1,0 +1,124 @@
+uid = "problem:plus-sign-of-stars"
+slug = "plus-sign-of-stars"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Plus Sign"
+function_name = "plus_rows"
+function_signature = "(n: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Repetition", "List Multiplication"]
+constraints = ["0 <= n <= 30"]
+description = "<p>Return the rows of a plus sign with arms of length <code>n</code>: a square of side <code>2n + 1</code> whose middle row is all stars and whose other rows have one star in the middle column. Do not add trailing spaces.</p>"
+starter_code = '''
+def plus_rows(n: int) -> list[str]:
+    # Build one row at a time.
+    pass
+'''
+solution_code = '''
+def plus_rows(n: int) -> list[str]:
+    stem = " " * n + "*"
+    bar = "*" * (2 * n + 1)
+    arm = [stem] * n
+    return [*arm, bar, *arm]
+'''
+
+[[examples]]
+input = "n = 3"
+output = "['   *', '   *', '   *', '*******', '   *', '   *', '   *']"
+note = "Three stem rows above and below the bar."
+
+[[examples]]
+input = "n = 4"
+output = "['    *', '    *', '    *', '    *', '*********', '    *', '    *', '    *', '    *']"
+note = "Arms of length four."
+
+[[hints]]
+text = "<p>How many different kinds of row are there?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Just two: the stem row and the bar row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Repeat the stem n times above and below the bar.</p>"
+
+[[approaches]]
+name = "Test each cell"
+description = "<p>Fill the square by checking the middle row or column, then trim.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def plus_rows(n: int) -> list[str]:
+    size = 2 * n + 1
+    return [
+        "".join("*" if n in (r, c) else " " for c in range(size)).rstrip()
+        for r in range(size)
+    ]
+'''
+pythonic = "<p><code>n in (r, c)</code> is true on the middle row or column.</p>"
+
+[[approaches]]
+name = "Reuse two rows"
+description = "<p>Build each distinct row once and repeat it in a list.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>[*arm, bar, *arm]</code> splices the stem rows around the bar. Strings are immutable, so sharing them is safe.</p>"
+
+[[trace_notes]]
+line = 2
+note = "The row with a single centred star."
+
+[[trace_notes]]
+line = 5
+note = "Stems, bar, stems."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(stem, bar)</code> the first time this line is about to run?"
+answer = "('   *', '*******')"
+
+[[test_cases]]
+input = "3"
+expected_output = "['   *', '   *', '   *', '*******', '   *', '   *', '   *']"
+
+[[test_cases]]
+input = "4"
+expected_output = "['    *', '    *', '    *', '    *', '*********', '    *', '    *', '    *', '    *']"
+
+[[test_cases]]
+input = "0"
+expected_output = "['*']"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "[' *', '***', ' *']"
+is_hidden = true
+
+[[test_cases]]
+input = "2"
+expected_output = "['  *', '  *', '*****', '  *', '  *']"
+is_hidden = true
+
+[[test_cases]]
+input = "5"
+expected_output = "['     *', '     *', '     *', '     *', '     *', '***********', '     *', '     *', '     *', '     *', '     *']"
+is_hidden = true
+
+[[test_cases]]
+input = "6"
+expected_output = "['      *', '      *', '      *', '      *', '      *', '      *', '*************', '      *', '      *', '      *', '      *', '      *', '      *']"
+is_hidden = true
+
+[[test_cases]]
+input = "9"
+expected_output = "['         *', '         *', '         *', '         *', '         *', '         *', '         *', '         *', '         *', '*******************', '         *', '         *', '         *', '         *', '         *', '         *', '         *', '         *', '         *']"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "['                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '*************************************************************', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *', '                              *']"
+is_hidden = true

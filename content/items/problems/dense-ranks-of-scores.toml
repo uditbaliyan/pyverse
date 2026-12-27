@@ -1,0 +1,120 @@
+uid = "problem:dense-ranks-of-scores"
+slug = "dense-ranks-of-scores"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Dense Ranks of Scores"
+function_name = "dense_ranks"
+function_signature = "(scores: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Sorting", "Hash Map"]
+techniques = ["Sorting", "Deduplication", "Dict Lookup"]
+constraints = ["0 <= len(scores) <= 10^5", "-10^9 <= scores[i] <= 10^9"]
+description = "<p>Give every score a rank: the highest score has rank <code>1</code>, equal scores share a rank, and the next lower score takes the next whole number with no gaps. Return the ranks in the original order.</p>"
+starter_code = '''
+def dense_ranks(scores: list[int]) -> list[int]:
+    # Rank the distinct values once.
+    pass
+'''
+solution_code = '''
+def dense_ranks(scores: list[int]) -> list[int]:
+    ordered = sorted(set(scores), reverse=True)
+    rank = {score: place for place, score in enumerate(ordered, start=1)}
+    return [rank[score] for score in scores]
+'''
+
+[[examples]]
+input = "scores = [70, 90, 70, 50]"
+output = "[2, 1, 2, 3]"
+note = "90 is first, 70 is second and 50 is third."
+
+[[examples]]
+input = "scores = [3, 3, 3]"
+output = "[1, 1, 1]"
+note = "All scores are equal."
+
+[[hints]]
+text = "<p>Do repeated scores affect which number comes next?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort the distinct scores from high to low and number them.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Store value to rank in a dictionary and look every score up.</p>"
+
+[[approaches]]
+name = "Count the higher distinct scores"
+description = "<p>The rank of a score is one more than the number of different scores above it. Recount for every score.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def dense_ranks(scores: list[int]) -> list[int]:
+    distinct = set(scores)
+    return [1 + sum(other > score for other in distinct) for score in scores]
+'''
+pythonic = "<p><code>sum</code> over comparisons counts how many are true.</p>"
+
+[[approaches]]
+name = "Rank table"
+description = "<p>Sorting the distinct values once gives every rank; each score is then a single lookup.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>enumerate(ordered, start=1)</code> numbers the places from one inside a dictionary comprehension.</p>"
+
+[[trace_notes]]
+line = 2
+note = "set removes repeats, so ranks have no gaps."
+
+[[trace_notes]]
+line = 4
+note = "The original order is restored by looking up each score."
+
+[[trace_predictions]]
+line = 3
+question = "What is <code>ordered</code> the first time this line is about to run?"
+answer = "[90, 70, 50]"
+
+[[test_cases]]
+input = "[70, 90, 70, 50]"
+expected_output = "[2, 1, 2, 3]"
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "[1, 1, 1]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[8]"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[4, 3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -5, -1, 0]"
+expected_output = "[2, 3, 2, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 10, 9, 9, 8]"
+expected_output = "[1, 1, 2, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 4, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5, 13, 21, 6, 14, 22, 7, 15, 0, 8, 16, 1, 9, 17, 2, 10, 18, 3, 11, 19, 4, 12, 20, 5]"
+expected_output = "[23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18, 10, 2, 17, 9, 1, 16, 8, 23, 15, 7, 22, 14, 6, 21, 13, 5, 20, 12, 4, 19, 11, 3, 18]"
+is_hidden = true

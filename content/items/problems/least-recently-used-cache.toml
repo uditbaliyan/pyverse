@@ -1,0 +1,149 @@
+uid = "problem:least-recently-used-cache"
+slug = "least-recently-used-cache"
+subject = "dsa/linked-lists"
+topic = "practice/linked-list-play"
+title = "Least Recently Used Cache"
+difficulty = "hard"
+function_name = "run_cache"
+function_signature = "(capacity: int, operations: list[list]) -> list[int]"
+trace_case = 1
+patterns = ["Hash Map", "Simulation"]
+techniques = ["Dict Lookup", "List Methods"]
+constraints = ["1 <= capacity <= 3000", "0 <= len(operations) <= 10^4", "Each operation is [\"put\", key, value] or [\"get\", key]", "Keys and values are integers from 0 to 10^9"]
+description = "<p>Simulate a cache that holds at most <code>capacity</code> keys. <code>[\"put\", key, value]</code> stores or overwrites a value. <code>[\"get\", key]</code> reads it. Both count as using the key. When a new key would exceed the capacity, first discard the key that was used longest ago.</p><p>Return one result per <code>get</code>, in order, with <code>-1</code> for a key that is not stored. Each operation should take O(1) time.</p>"
+starter_code = '''
+def run_cache(capacity: int, operations: list[list]) -> list[int]:
+    # Keep keys in order of last use.
+    pass
+'''
+solution_code = '''
+from collections import OrderedDict
+
+def run_cache(capacity: int, operations: list[list]) -> list[int]:
+    cache: OrderedDict[int, int] = OrderedDict()
+    results = []
+    for name, key, *rest in operations:
+        if name == "put":
+            cache[key] = rest[0]
+            cache.move_to_end(key)
+            if len(cache) > capacity:
+                cache.popitem(last=False)
+        elif key in cache:
+            cache.move_to_end(key)
+            results.append(cache[key])
+        else:
+            results.append(-1)
+    return results
+'''
+
+[[examples]]
+input = "capacity = 2, operations = [['put', 1, 10], ['put', 2, 20], ['get', 1], ['put', 3, 30], ['get', 2], ['get', 3]]"
+output = "[10, -1, 30]"
+note = "Reading key 1 makes key 2 the oldest, so adding key 3 discards key 2."
+
+[[examples]]
+input = "capacity = 1, operations = [['put', 1, 1], ['put', 2, 2], ['get', 1], ['get', 2]]"
+output = "[-1, 2]"
+note = "With room for one key, the second put discards the first."
+
+[[hints]]
+text = "<p>You need fast lookup by key and a fast way to know which key is oldest.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A dictionary plus a doubly linked list does both. Python provides this pairing as <code>OrderedDict</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Move a key to the end on every use, and evict from the front with <code>popitem(last=False)</code>.</p>"
+
+[[approaches]]
+name = "Dictionary plus a usage list"
+description = "<p>Keep the order of use in an ordinary list. Removing a key from the middle of the list takes linear time.</p>"
+time_complexity = "O(q * c)"
+space_complexity = "O(c)"
+code = '''
+def run_cache(capacity: int, operations: list[list]) -> list[int]:
+    stored: dict[int, int] = {}
+    order: list[int] = []
+    results = []
+    for name, key, *rest in operations:
+        if name == "get" and key not in stored:
+            results.append(-1)
+            continue
+        if key in stored:
+            order.remove(key)
+        order.append(key)
+        if name == "put":
+            stored[key] = rest[0]
+            if len(stored) > capacity:
+                del stored[order.pop(0)]
+        else:
+            results.append(stored[key])
+    return results
+'''
+pythonic = "<p><code>name, key, *rest</code> unpacks both operation shapes with one loop header.</p>"
+
+[[approaches]]
+name = "Ordered dictionary"
+description = "<p><code>OrderedDict</code> is a hash table threaded with a doubly linked list, so lookup, moving a key to the newest end and removing the oldest are all constant time. There are <code>q</code> operations and <code>c</code> stored keys.</p>"
+time_complexity = "O(q)"
+space_complexity = "O(c)"
+is_optimal = true
+pythonic = "<p><code>move_to_end</code> records a use and <code>popitem(last=False)</code> removes the oldest entry, with no pointer code to get wrong.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Every use sends the key to the newest end."
+
+[[trace_notes]]
+line = 11
+note = "The oldest key is at the front."
+
+[[trace_predictions]]
+line = 11
+question = "What is <code>list(cache)</code> the first time this line is about to run?"
+answer = "[2, 1, 3]"
+
+[[test_cases]]
+input = "2, [['put', 1, 10], ['put', 2, 20], ['get', 1], ['put', 3, 30], ['get', 2], ['get', 3]]"
+expected_output = "[10, -1, 30]"
+
+[[test_cases]]
+input = "1, [['put', 1, 1], ['put', 2, 2], ['get', 1], ['get', 2]]"
+expected_output = "[-1, 2]"
+
+[[test_cases]]
+input = "1, []"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, [['get', 5]]"
+expected_output = "[-1]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, [['put', 1, 1], ['put', 1, 2], ['put', 2, 3], ['get', 1], ['get', 2]]"
+expected_output = "[2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, [['put', 1, 1], ['put', 2, 2], ['put', 1, 9], ['put', 3, 3], ['get', 1], ['get', 2]]"
+expected_output = "[9, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, [['put', 0, 0], ['get', 0], ['get', 0]]"
+expected_output = "[0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, [['put', 1, 1], ['put', 2, 2], ['get', 1], ['get', 1], ['put', 3, 3], ['get', 1], ['get', 2], ['get', 3]]"
+expected_output = "[1, 1, 1, -1, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "50, [['put', 0, 0], ['put', 1, 1], ['put', 2, 4], ['put', 3, 9], ['put', 4, 16], ['put', 5, 25], ['put', 6, 36], ['put', 7, 49], ['put', 8, 64], ['put', 9, 81], ['put', 10, 100], ['put', 11, 121], ['put', 12, 144], ['put', 13, 169], ['put', 14, 196], ['put', 15, 225], ['put', 16, 256], ['put', 17, 289], ['put', 18, 324], ['put', 19, 361], ['put', 20, 400], ['put', 21, 441], ['put', 22, 484], ['put', 23, 529], ['put', 24, 576], ['put', 25, 625], ['put', 26, 676], ['put', 27, 729], ['put', 28, 784], ['put', 29, 841], ['put', 30, 900], ['put', 31, 961], ['put', 32, 1024], ['put', 33, 1089], ['put', 34, 1156], ['put', 35, 1225], ['put', 36, 1296], ['put', 37, 1369], ['put', 38, 1444], ['put', 39, 1521], ['put', 40, 1600], ['put', 41, 1681], ['put', 42, 1764], ['put', 43, 1849], ['put', 44, 1936], ['put', 45, 2025], ['put', 46, 2116], ['put', 47, 2209], ['put', 48, 2304], ['put', 49, 2401], ['put', 50, 2500], ['put', 51, 2601], ['put', 52, 2704], ['put', 53, 2809], ['put', 54, 2916], ['put', 55, 3025], ['put', 56, 3136], ['put', 57, 3249], ['put', 58, 3364], ['put', 59, 3481], ['put', 60, 3600], ['put', 61, 3721], ['put', 62, 3844], ['put', 63, 3969], ['put', 64, 4096], ['put', 65, 4225], ['put', 66, 4356], ['put', 67, 4489], ['put', 68, 4624], ['put', 69, 4761], ['put', 70, 4900], ['put', 71, 5041], ['put', 72, 5184], ['put', 73, 5329], ['put', 74, 5476], ['put', 75, 5625], ['put', 76, 5776], ['put', 77, 5929], ['put', 78, 6084], ['put', 79, 6241], ['put', 80, 6400], ['put', 81, 6561], ['put', 82, 6724], ['put', 83, 6889], ['put', 84, 7056], ['put', 85, 7225], ['put', 86, 7396], ['put', 87, 7569], ['put', 88, 7744], ['put', 89, 7921], ['put', 90, 8100], ['put', 91, 8281], ['put', 92, 8464], ['put', 93, 8649], ['put', 94, 8836], ['put', 95, 9025], ['put', 96, 9216], ['put', 97, 9409], ['put', 98, 9604], ['put', 99, 9801], ['put', 100, 10000], ['put', 101, 10201], ['put', 102, 10404], ['put', 103, 10609], ['put', 104, 10816], ['put', 105, 11025], ['put', 106, 11236], ['put', 107, 11449], ['put', 108, 11664], ['put', 109, 11881], ['put', 110, 12100], ['put', 111, 12321], ['put', 112, 12544], ['put', 113, 12769], ['put', 114, 12996], ['put', 115, 13225], ['put', 116, 13456], ['put', 117, 13689], ['put', 118, 13924], ['put', 119, 14161], ['get', 0], ['get', 3], ['get', 6], ['get', 9], ['get', 12], ['get', 15], ['get', 18], ['get', 21], ['get', 24], ['get', 27], ['get', 30], ['get', 33], ['get', 36], ['get', 39], ['get', 42], ['get', 45], ['get', 48], ['get', 51], ['get', 54], ['get', 57], ['get', 60], ['get', 63], ['get', 66], ['get', 69], ['get', 72], ['get', 75], ['get', 78], ['get', 81], ['get', 84], ['get', 87], ['get', 90], ['get', 93], ['get', 96], ['get', 99], ['get', 102], ['get', 105], ['get', 108], ['get', 111], ['get', 114], ['get', 117]]"
+expected_output = "[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5184, 5625, 6084, 6561, 7056, 7569, 8100, 8649, 9216, 9801, 10404, 11025, 11664, 12321, 12996, 13689]"
+is_hidden = true

@@ -1,0 +1,126 @@
+uid = "problem:k-closest-values-to-a-target"
+slug = "k-closest-values-to-a-target"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "The K Closest Values"
+difficulty = "medium"
+function_name = "k_closest"
+function_signature = "(nums: list[int], k: int, target: int) -> list[int]"
+trace_case = 1
+patterns = ["Binary Search", "Sliding Window"]
+techniques = ["Integer Division", "Slicing"]
+constraints = ["1 <= k <= len(nums) <= 10^5", "nums is sorted in non-decreasing order", "-10^9 <= nums[i], target <= 10^9"]
+description = "<p>Return the <code>k</code> values of <code>nums</code> closest to <code>target</code>, in increasing order. When two are equally close, prefer the smaller.</p>"
+starter_code = '''
+def k_closest(nums: list[int], k: int, target: int) -> list[int]:
+    # The answer is a contiguous block. Search for where it starts.
+    pass
+'''
+solution_code = '''
+def k_closest(nums: list[int], k: int, target: int) -> list[int]:
+    low, high = 0, len(nums) - k
+    while low < high:
+        mid = (low + high) // 2
+        if target - nums[mid] > nums[mid + k] - target:
+            low = mid + 1
+        else:
+            high = mid
+    return nums[low : low + k]
+'''
+
+[[examples]]
+input = "nums = [1, 2, 3, 4, 5], k = 4, target = 3"
+output = "[1, 2, 3, 4]"
+note = "1 and 5 are equally far from 3; the smaller is kept."
+
+[[examples]]
+input = "nums = [1, 5, 9], k = 2, target = 7"
+output = "[5, 9]"
+note = "5 and 9 are both 2 away."
+
+[[hints]]
+text = "<p>Can the chosen values skip over an element?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>No, they are neighbours. Only the start index is unknown.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare the element leaving, nums[mid], with the one entering, nums[mid + k].</p>"
+
+[[approaches]]
+name = "Sort by distance"
+description = "<p>Order everything by distance, take k, and sort those.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+code = '''
+def k_closest(nums: list[int], k: int, target: int) -> list[int]:
+    nearest = sorted(nums, key=lambda x: (abs(x - target), x))[:k]
+    return sorted(nearest)
+'''
+pythonic = "<p>The tuple key breaks ties toward the smaller value.</p>"
+
+[[approaches]]
+name = "Binary search for the window start"
+description = "<p>Sliding the block right is worthwhile exactly while the incoming value is strictly closer than the outgoing one.</p>"
+time_complexity = "O(log(n - k) + k)"
+space_complexity = "O(k)"
+is_optimal = true
+pythonic = "<p>The final slice <code>nums[low : low + k]</code> is the whole answer.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Is the block better shifted right?"
+
+[[trace_notes]]
+line = 9
+note = "The best window."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(mid, nums[mid], nums[mid + k])</code> the first time this line is about to run?"
+answer = "(0, 1, 5)"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 4, 3"
+expected_output = "[1, 2, 3, 4]"
+
+[[test_cases]]
+input = "[1, 5, 9], 2, 7"
+expected_output = "[5, 9]"
+
+[[test_cases]]
+input = "[7], 1, 0"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 3, 10"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2, 2], 2, 2"
+expected_output = "[2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-9, -4, 0, 6], 2, -3"
+expected_output = "[-4, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 10, 20, 30], 1, 16"
+expected_output = "[20]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5], 2, -100"
+expected_output = "[1, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129, 132, 135, 138, 141, 144, 147, 150, 153, 156, 159, 162, 165, 168, 171, 174, 177, 180, 183, 186, 189, 192, 195, 198, 201, 204, 207, 210, 213, 216, 219, 222, 225, 228, 231, 234, 237, 240, 243, 246, 249, 252, 255, 258, 261, 264, 267, 270, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 312, 315, 318, 321, 324, 327, 330, 333, 336, 339, 342, 345, 348, 351, 354, 357, 360, 363, 366, 369, 372, 375, 378, 381, 384, 387, 390, 393, 396, 399, 402, 405, 408, 411, 414, 417, 420, 423, 426, 429, 432, 435, 438, 441, 444, 447, 450, 453, 456, 459, 462, 465, 468, 471, 474, 477, 480, 483, 486, 489, 492, 495, 498, 501, 504, 507, 510, 513, 516, 519, 522, 525, 528, 531, 534, 537, 540, 543, 546, 549, 552, 555, 558, 561, 564, 567, 570, 573, 576, 579, 582, 585, 588, 591, 594, 597, 600, 603, 606, 609, 612, 615, 618, 621, 624, 627, 630, 633, 636, 639, 642, 645, 648, 651, 654, 657, 660, 663, 666, 669, 672, 675, 678, 681, 684, 687, 690, 693, 696, 699, 702, 705, 708, 711, 714, 717, 720, 723, 726, 729, 732, 735, 738, 741, 744, 747, 750, 753, 756, 759, 762, 765, 768, 771, 774, 777, 780, 783, 786, 789, 792, 795, 798, 801, 804, 807, 810, 813, 816, 819, 822, 825, 828, 831, 834, 837, 840, 843, 846, 849, 852, 855, 858, 861, 864, 867, 870, 873, 876, 879, 882, 885, 888, 891, 894, 897], 12, 451"
+expected_output = "[435, 438, 441, 444, 447, 450, 453, 456, 459, 462, 465, 468]"
+is_hidden = true

@@ -1,0 +1,121 @@
+uid = "problem:read-uneven-rows-by-column"
+slug = "read-uneven-rows-by-column"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Read Uneven Rows by Column"
+function_name = "read_by_column"
+function_signature = "(rows: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Matrix", "Strings"]
+techniques = ["Transpose", "String Join"]
+constraints = ["0 <= len(rows) <= 100", "0 <= len(rows[i]) <= 100", "Rows hold lowercase letters"]
+description = "<p>The rows have different lengths. Read them column by column, top to bottom, skipping rows too short to reach the column. Return one string per column.</p>"
+starter_code = '''
+def read_by_column(rows: list[str]) -> list[str]:
+    # Pad in your head, then skip the gaps.
+    pass
+'''
+solution_code = '''
+from itertools import zip_longest
+
+def read_by_column(rows: list[str]) -> list[str]:
+    columns = ["".join(letters) for letters in zip_longest(*rows, fillvalue="")]
+    return columns
+'''
+
+[[examples]]
+input = "rows = ['abc', 'd', 'ef']"
+output = "['ade', 'bf', 'c']"
+note = "Column 0 is ade, column 1 bf, column 2 c."
+
+[[examples]]
+input = "rows = ['hello', 'hi']"
+output = "['hh', 'ei', 'l', 'l', 'o']"
+note = "The longer word continues alone."
+
+[[hints]]
+text = "<p>Ordinary <code>zip</code> stops at the shortest row. What keeps going?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p><code>zip_longest</code> from itertools.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Fill missing places with an empty string so that joining ignores them.</p>"
+
+[[approaches]]
+name = "Index every column"
+description = "<p>Find the longest row and test each row at each column.</p>"
+time_complexity = "O(r * w)"
+space_complexity = "O(r * w)"
+code = '''
+def read_by_column(rows: list[str]) -> list[str]:
+    width = max(map(len, rows), default=0)
+    return ["".join(row[i] for row in rows if i < len(row)) for i in range(width)]
+'''
+pythonic = "<p>The condition <code>i < len(row)</code> skips short rows.</p>"
+
+[[approaches]]
+name = "zip_longest"
+description = "<p>The library walks all rows together until the longest ends.</p>"
+time_complexity = "O(r * w)"
+space_complexity = "O(r * w)"
+is_optimal = true
+pythonic = "<p><code>fillvalue=\"\"</code> makes gaps disappear on joining.</p>"
+
+[[trace_notes]]
+line = 4
+note = "One joined string per column."
+
+[[trace_notes]]
+line = 5
+note = "Longest row exhausted."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>columns</code> the first time this line is about to run?"
+answer = "['ade', 'bf', 'c']"
+
+[[test_cases]]
+input = "['abc', 'd', 'ef']"
+expected_output = "['ade', 'bf', 'c']"
+
+[[test_cases]]
+input = "['hello', 'hi']"
+expected_output = "['hh', 'ei', 'l', 'l', 'o']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['']"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['a']"
+expected_output = "['a']"
+is_hidden = true
+
+[[test_cases]]
+input = "['', 'xy', '']"
+expected_output = "['x', 'y']"
+is_hidden = true
+
+[[test_cases]]
+input = "['ab', 'cd']"
+expected_output = "['ac', 'bd']"
+is_hidden = true
+
+[[test_cases]]
+input = "['z', 'zz', 'zzz']"
+expected_output = "['zzz', 'zz', 'z']"
+is_hidden = true
+
+[[test_cases]]
+input = "['', 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef', 'abcdefg', 'abcdefgh', 'abcdefghi', 'abcdefghij', '', 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef', 'abcdefg', 'abcdefgh', 'abcdefghi', 'abcdefghij', '', 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef', 'abcdefg', 'abcdefgh', 'abcdefghi', 'abcdefghij', '', 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef', 'abcdefg', 'abcdefgh', 'abcdefghi', 'abcdefghij', '', 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef', 'abcdefg', 'abcdefgh', 'abcdefghi', 'abcdefghij', '', 'a', 'ab', 'abc', 'abcd']"
+expected_output = "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccc', 'dddddddddddddddddddddddddddddddddddd', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeee', 'fffffffffffffffffffffffff', 'gggggggggggggggggggg', 'hhhhhhhhhhhhhhh', 'iiiiiiiiii', 'jjjjj']"
+is_hidden = true

@@ -1,0 +1,132 @@
+uid = "problem:grid-of-empty-boxes"
+slug = "grid-of-empty-boxes"
+subject = "python-basics/pattern-printing"
+topic = "practice/pattern-printing"
+title = "Draw a Grid of Boxes"
+function_name = "box_grid"
+function_signature = "(rows: int, cols: int) -> list[str]"
+trace_case = 1
+patterns = ["Strings", "Iteration"]
+techniques = ["String Repetition"]
+constraints = ["1 <= rows, cols <= 30"]
+description = "<p>Draw <code>rows</code> by <code>cols</code> boxes that share their walls. Corners are <code>+</code>, each horizontal wall piece is <code>--</code>, vertical walls are <code>|</code> and each box interior is two spaces.</p>"
+starter_code = '''
+def box_grid(rows: int, cols: int) -> list[str]:
+    # Work out what one row looks like.
+    pass
+'''
+solution_code = '''
+def box_grid(rows: int, cols: int) -> list[str]:
+    edge = "+" + "--+" * cols
+    middle = "|" + "  |" * cols
+    drawing = [edge]
+    for _ in range(rows):
+        drawing.append(middle)
+        drawing.append(edge)
+    return drawing
+'''
+
+[[examples]]
+input = "rows = 2, cols = 3"
+output = "['+--+--+--+', '|  |  |  |', '+--+--+--+', '|  |  |  |', '+--+--+--+']"
+note = "Two rows of three boxes."
+
+[[examples]]
+input = "rows = 1, cols = 1"
+output = "['+--+', '|  |', '+--+']"
+note = "A single box."
+
+[[hints]]
+text = "<p>How many different kinds of line are there?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Two: a wall line and an interior line.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Build each once and repeat them.</p>"
+
+[[approaches]]
+name = "Character by character"
+description = "<p>Decide every position from its row and column.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def box_grid(rows: int, cols: int) -> list[str]:
+    drawing = []
+    for y in range(2 * rows + 1):
+        line = ""
+        for x in range(3 * cols + 1):
+            if y % 2 == 0:
+                line += "+" if x % 3 == 0 else "-"
+            else:
+                line += "|" if x % 3 == 0 else " "
+        drawing.append(line)
+    return drawing
+'''
+pythonic = "<p>Remainders identify walls and corners.</p>"
+
+[[approaches]]
+name = "Repeat two lines"
+description = "<p>Both line shapes are built once and reused.</p>"
+time_complexity = "O(r + c)"
+space_complexity = "O(r + c)"
+is_optimal = true
+pythonic = "<p><code>\"--+\" * cols</code> tiles one wall piece across the width.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The inside of one row of boxes."
+
+[[trace_notes]]
+line = 7
+note = "Close this row of boxes."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(edge, middle)</code> the first time this line is about to run?"
+answer = "('+--+--+--+', '|  |  |  |')"
+
+[[test_cases]]
+input = "2, 3"
+expected_output = "['+--+--+--+', '|  |  |  |', '+--+--+--+', '|  |  |  |', '+--+--+--+']"
+
+[[test_cases]]
+input = "1, 1"
+expected_output = "['+--+', '|  |', '+--+']"
+
+[[test_cases]]
+input = "1, 4"
+expected_output = "['+--+--+--+--+', '|  |  |  |  |', '+--+--+--+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "3, 1"
+expected_output = "['+--+', '|  |', '+--+', '|  |', '+--+', '|  |', '+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 2"
+expected_output = "['+--+--+', '|  |  |', '+--+--+', '|  |  |', '+--+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "4, 4"
+expected_output = "['+--+--+--+--+', '|  |  |  |  |', '+--+--+--+--+', '|  |  |  |  |', '+--+--+--+--+', '|  |  |  |  |', '+--+--+--+--+', '|  |  |  |  |', '+--+--+--+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "5, 2"
+expected_output = "['+--+--+', '|  |  |', '+--+--+', '|  |  |', '+--+--+', '|  |  |', '+--+--+', '|  |  |', '+--+--+', '|  |  |', '+--+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "2, 7"
+expected_output = "['+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+']"
+is_hidden = true
+
+[[test_cases]]
+input = "20, 20"
+expected_output = "['+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+', '|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |', '+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+']"
+is_hidden = true

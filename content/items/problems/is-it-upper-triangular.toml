@@ -1,0 +1,125 @@
+uid = "problem:is-it-upper-triangular"
+slug = "is-it-upper-triangular"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Is It Upper Triangular?"
+function_name = "is_upper_triangular"
+function_signature = "(grid: list[list[int]]) -> bool"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Early Return", "Builtins", "Indexing"]
+constraints = ["1 <= n <= 200, where grid has n rows and n columns", "-1000 <= grid[r][c] <= 1000"]
+description = "<p>Return <code>True</code> if every cell below the main diagonal of the square grid is zero.</p>"
+starter_code = '''
+def is_upper_triangular(grid: list[list[int]]) -> bool:
+    # Row r has r cells below the diagonal.
+    pass
+'''
+solution_code = '''
+def is_upper_triangular(grid: list[list[int]]) -> bool:
+    for r, row in enumerate(grid):
+        if any(row[c] for c in range(r)):
+            return False
+    return True
+'''
+
+[[examples]]
+input = "grid = [[1, 2, 3], [0, 4, 5], [0, 0, 6]]"
+output = "True"
+note = "All three cells below the diagonal are zero."
+
+[[examples]]
+input = "grid = [[1, 0], [1, 1]]"
+output = "False"
+note = "The bottom-left cell is 1."
+
+[[hints]]
+text = "<p>Which cells of row r lie below the diagonal?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Columns 0 to r - 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use <code>any</code> over those columns.</p>"
+
+[[approaches]]
+name = "Test each cell"
+description = "<p>Loop over every position and check those with a larger row than column.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def is_upper_triangular(grid: list[list[int]]) -> bool:
+    return all(
+        value == 0
+        for r, row in enumerate(grid)
+        for c, value in enumerate(row)
+        if r > c
+    )
+'''
+pythonic = "<p><code>all</code> stops at the first failure.</p>"
+
+[[approaches]]
+name = "Check left of the diagonal"
+description = "<p>Only the relevant part of each row is examined, and nothing is copied.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>any</code> treats any non-zero number as true.</p>"
+
+[[trace_notes]]
+line = 3
+note = "Everything left of the diagonal must be zero."
+
+[[trace_notes]]
+line = 5
+note = "No row broke the rule."
+
+[[trace_predictions]]
+line = 3
+question = "What is <code>(r, row)</code> the first time this line is about to run?"
+answer = "(0, [1, 2, 3])"
+
+[[test_cases]]
+input = "[[1, 2, 3], [0, 4, 5], [0, 0, 6]]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 0], [1, 1]]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[[9]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [0, 3]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [0, 4, 5], [0, -1, 6]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 7, 7], [0, 0, 7], [0, 0, 0]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 0, 0], [0, 1, 0], [1, 0, 1]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]"
+expected_output = "True"
+is_hidden = true

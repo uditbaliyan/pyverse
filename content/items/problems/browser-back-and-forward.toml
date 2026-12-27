@@ -1,0 +1,145 @@
+uid = "problem:browser-back-and-forward"
+slug = "browser-back-and-forward"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Browser Back and Forward"
+function_name = "browse"
+function_signature = "(actions: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Stack", "Simulation"]
+techniques = ["Stack", "List Methods"]
+constraints = ["0 <= len(actions) <= 1000", "Each action is \"visit NAME\", \"back\" or \"forward\""]
+description = "<p>A tab starts on <code>\"home\"</code>. <code>\"visit NAME\"</code> opens a page and clears the forward history. <code>\"back\"</code> and <code>\"forward\"</code> move one page if possible and otherwise do nothing. Return the page shown after each action.</p>"
+starter_code = '''
+def browse(actions: list[str]) -> list[str]:
+    # Use one stack for each direction.
+    pass
+'''
+solution_code = '''
+def browse(actions: list[str]) -> list[str]:
+    current = "home"
+    past, future, shown = [], [], []
+    for action in actions:
+        if action == "back":
+            if past:
+                future.append(current)
+                current = past.pop()
+        elif action == "forward":
+            if future:
+                past.append(current)
+                current = future.pop()
+        else:
+            past.append(current)
+            current = action.split()[1]
+            future.clear()
+        shown.append(current)
+    return shown
+'''
+
+[[examples]]
+input = "actions = ['visit news', 'visit mail', 'back', 'forward']"
+output = "['news', 'mail', 'news', 'mail']"
+note = "Back returns to news, forward to mail again."
+
+[[examples]]
+input = "actions = ['visit a', 'back', 'visit b', 'forward']"
+output = "['a', 'home', 'b', 'b']"
+note = "Visiting b discards the way forward to a."
+
+[[hints]]
+text = "<p>Which pages can Back return to, and in what order?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep one stack behind you and one ahead.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Move the current page to the other stack as you step.</p>"
+
+[[approaches]]
+name = "One list and a position"
+description = "<p>Store the whole history and an index. Visiting cuts off the tail, which costs time.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+def browse(actions: list[str]) -> list[str]:
+    pages = ["home"]
+    at = 0
+    shown = []
+    for action in actions:
+        if action == "back":
+            at = max(at - 1, 0)
+        elif action == "forward":
+            at = min(at + 1, len(pages) - 1)
+        else:
+            pages = [*pages[: at + 1], action.split()[1]]
+            at += 1
+        shown.append(pages[at])
+    return shown
+'''
+pythonic = "<p><code>max</code> and <code>min</code> keep the index in range.</p>"
+
+[[approaches]]
+name = "Two stacks"
+description = "<p>Each move pushes and pops once, and visiting empties the forward stack.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>future.clear()</code> empties the list in place.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Step back one page."
+
+[[trace_notes]]
+line = 16
+note = "A new visit drops the forward pages."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(past, current)</code> the first time this line is about to run?"
+answer = "(['home', 'news'], 'mail')"
+
+[[test_cases]]
+input = "['visit news', 'visit mail', 'back', 'forward']"
+expected_output = "['news', 'mail', 'news', 'mail']"
+
+[[test_cases]]
+input = "['visit a', 'back', 'visit b', 'forward']"
+expected_output = "['a', 'home', 'b', 'b']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['back']"
+expected_output = "['home']"
+is_hidden = true
+
+[[test_cases]]
+input = "['forward', 'forward']"
+expected_output = "['home', 'home']"
+is_hidden = true
+
+[[test_cases]]
+input = "['visit a', 'visit a', 'back']"
+expected_output = "['a', 'a', 'a']"
+is_hidden = true
+
+[[test_cases]]
+input = "['visit x', 'back', 'back']"
+expected_output = "['x', 'home', 'home']"
+is_hidden = true
+
+[[test_cases]]
+input = "['visit p', 'visit q', 'back', 'back', 'forward', 'forward', 'forward']"
+expected_output = "['p', 'q', 'p', 'home', 'p', 'q', 'q']"
+is_hidden = true
+
+[[test_cases]]
+input = "['visit s0', 'visit s1', 'visit s2', 'visit s3', 'visit s4', 'visit s5', 'visit s6', 'visit s7', 'visit s8', 'visit s9', 'visit s10', 'visit s11', 'visit s12', 'visit s13', 'visit s14', 'visit s15', 'visit s16', 'visit s17', 'visit s18', 'visit s19', 'visit s20', 'visit s21', 'visit s22', 'visit s23', 'visit s24', 'visit s25', 'visit s26', 'visit s27', 'visit s28', 'visit s29', 'visit s30', 'visit s31', 'visit s32', 'visit s33', 'visit s34', 'visit s35', 'visit s36', 'visit s37', 'visit s38', 'visit s39', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'back', 'forward', 'forward', 'forward', 'forward', 'forward', 'forward', 'forward', 'forward', 'forward', 'forward']"
+expected_output = "['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30', 's31', 's32', 's33', 's34', 's35', 's36', 's37', 's38', 's39', 's38', 's37', 's36', 's35', 's34', 's33', 's32', 's31', 's30', 's29', 's28', 's27', 's26', 's25', 's24', 's23', 's22', 's21', 's20', 's19', 's18', 's17', 's16', 's15', 's14', 's13', 's12', 's11', 's10', 's9', 's8', 's7', 's6', 's5', 's4', 's3', 's2', 's1', 's0', 'home', 'home', 'home', 'home', 'home', 'home', 's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']"
+is_hidden = true

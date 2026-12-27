@@ -1,0 +1,135 @@
+uid = "problem:squares-a-queen-attacks"
+slug = "squares-a-queen-attacks"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "How Far Does the Queen Reach?"
+function_name = "queen_reach"
+function_signature = "(board: list[str]) -> int"
+trace_case = 1
+patterns = ["Matrix", "Simulation"]
+techniques = ["Grid Neighbours", "Counter Variable"]
+constraints = ["1 <= number of rows, number of columns <= 100", "board rows are strings of \".\", \"#\" and exactly one \"Q\""]
+description = "<p>A queen slides along rows, columns and diagonals until the edge of the board or a blocker <code>#</code>. Return how many empty squares she attacks.</p>"
+starter_code = '''
+def queen_reach(board: list[str]) -> int:
+    # Walk each of the eight directions.
+    pass
+'''
+solution_code = '''
+def queen_reach(board: list[str]) -> int:
+    queen = next((r, row.index("Q")) for r, row in enumerate(board) if "Q" in row)
+    reach = 0
+    for dr, dc in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)):
+        r, c = queen[0] + dr, queen[1] + dc
+        while 0 <= r < len(board) and 0 <= c < len(board[0]) and board[r][c] == ".":
+            reach += 1
+            r, c = r + dr, c + dc
+    return reach
+'''
+
+[[examples]]
+input = "board = ['...', '.Q.', '...']"
+output = "8"
+note = "All eight neighbours are free."
+
+[[examples]]
+input = "board = ['Q.#.', '....']"
+output = "3"
+note = "The blocker cuts off the rest of the first row."
+
+[[hints]]
+text = "<p>How can one loop handle all eight directions?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use row and column steps of -1, 0 and 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep stepping while the square is on the board and empty.</p>"
+
+[[approaches]]
+name = "Test every square for a clear line"
+description = "<p>For each empty square, check alignment with the queen and walk back toward her.</p>"
+time_complexity = "O(r * c * max(r, c))"
+space_complexity = "O(1)"
+code = '''
+def queen_reach(board: list[str]) -> int:
+    qr, qc = next((r, row.index("Q")) for r, row in enumerate(board) if "Q" in row)
+    reach = 0
+    for r, row in enumerate(board):
+        for c, cell in enumerate(row):
+            dr, dc = r - qr, c - qc
+            if cell != "." or (dr and dc and abs(dr) != abs(dc)):
+                continue
+            length = max(abs(dr), abs(dc))
+            step_r, step_c = dr // length, dc // length
+            if all(board[qr + i * step_r][qc + i * step_c] == "." for i in range(1, length)):
+                reach += 1
+    return reach
+'''
+pythonic = "<p>Dividing by the length gives the unit step toward the square.</p>"
+
+[[approaches]]
+name = "Ray casting"
+description = "<p>Only squares on the eight rays are visited.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>next</code> finds the queen in one expression.</p>"
+
+[[trace_notes]]
+line = 7
+note = "One more square along this ray."
+
+[[trace_notes]]
+line = 9
+note = "All eight rays walked."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>(r, c, reach)</code> the first time this line is about to run?"
+answer = "(0, 0, 0)"
+
+[[test_cases]]
+input = "['...', '.Q.', '...']"
+expected_output = "8"
+
+[[test_cases]]
+input = "['Q.#.', '....']"
+expected_output = "3"
+
+[[test_cases]]
+input = "['Q']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['#Q#']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['Q....']"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "['.', '.', 'Q']"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "['###', '#Q#', '###']"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['.....', '.....', '..Q..', '.....', '.....']"
+expected_output = "16"
+is_hidden = true
+
+[[test_cases]]
+input = "['..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............Q...............', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................', '..............................']"
+expected_output = "115"
+is_hidden = true

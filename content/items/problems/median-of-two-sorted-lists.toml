@@ -1,0 +1,141 @@
+uid = "problem:median-of-two-sorted-lists"
+slug = "median-of-two-sorted-lists"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Median of Two Sorted Lists"
+difficulty = "hard"
+function_name = "joint_median"
+function_signature = "(a: list[int], b: list[int]) -> float"
+trace_case = 1
+patterns = ["Binary Search", "Divide And Conquer"]
+techniques = ["Partitioning", "Integer Division", "Sentinel Value"]
+constraints = ["0 <= len(a), len(b) <= 10^5 and len(a) + len(b) >= 1", "-10^9 <= values <= 10^9", "Both lists are sorted in non-decreasing order."]
+description = "<p>Return the median of all values in <code>a</code> and <code>b</code> together, as a float. For an even count it is the mean of the two middle values. Aim for O(log(min(n, m))) time, without merging.</p>"
+starter_code = '''
+def joint_median(a: list[int], b: list[int]) -> float:
+    # Cut both lists so that the left side holds half.
+    pass
+'''
+solution_code = '''
+def joint_median(a: list[int], b: list[int]) -> float:
+    if len(a) > len(b):
+        a, b = b, a
+    total = len(a) + len(b)
+    half = (total + 1) // 2
+    low, high = 0, len(a)
+    while True:
+        i = (low + high) // 2
+        j = half - i
+        a_left = a[i - 1] if i else float("-inf")
+        a_right = a[i] if i < len(a) else float("inf")
+        b_left = b[j - 1] if j else float("-inf")
+        b_right = b[j] if j < len(b) else float("inf")
+        if a_left > b_right:
+            high = i - 1
+        elif b_left > a_right:
+            low = i + 1
+        elif total % 2:
+            return float(max(a_left, b_left))
+        else:
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2
+'''
+
+[[examples]]
+input = "a = [1, 3, 8], b = [2, 9]"
+output = "3.0"
+note = "The merged list is 1, 2, 3, 8, 9."
+
+[[examples]]
+input = "a = [1, 2], b = [3, 4]"
+output = "2.5"
+note = "The two middle values are 2 and 3."
+
+[[hints]]
+text = "<p>The median splits everything into two halves. How many items does the left half take from each list?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Choosing the count from the shorter list fixes the count from the other.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The split is right when each left edge is no larger than the other list’s right edge.</p>"
+
+[[approaches]]
+name = "Sort the combination"
+description = "<p>Join and sort, then read the middle.</p>"
+time_complexity = "O((n + m) log(n + m))"
+space_complexity = "O(n + m)"
+code = '''
+def joint_median(a: list[int], b: list[int]) -> float:
+    both = sorted(a + b)
+    middle = len(both) // 2
+    if len(both) % 2:
+        return float(both[middle])
+    return (both[middle - 1] + both[middle]) / 2
+'''
+pythonic = "<p><code>a + b</code> makes a new list, leaving both inputs alone.</p>"
+
+[[approaches]]
+name = "Binary search on the cut"
+description = "<p>Only the number of items taken from the shorter list is unknown, and too many or too few can be detected from four boundary values.</p>"
+time_complexity = "O(log(min(n, m)))"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>float(\"-inf\")</code> and <code>float(\"inf\")</code> stand in for missing neighbours, and swapping <code>a, b</code> keeps the search on the shorter list.</p>"
+
+[[trace_notes]]
+line = 14
+note = "Took too many from a."
+
+[[trace_notes]]
+line = 18
+note = "The cut is valid; an odd total has its median on the left."
+
+[[trace_predictions]]
+line = 14
+question = "What is <code>(i, j)</code> the first time this line is about to run?"
+answer = "(1, 2)"
+
+[[test_cases]]
+input = "[1, 3, 8], [2, 9]"
+expected_output = "3.0"
+
+[[test_cases]]
+input = "[1, 2], [3, 4]"
+expected_output = "2.5"
+
+[[test_cases]]
+input = "[], [5]"
+expected_output = "5.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7], []"
+expected_output = "7.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], [2, 2]"
+expected_output = "2.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, -3], [-4]"
+expected_output = "-4.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[100], [1, 2, 3, 4, 5]"
+expected_output = "3.5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], [10, 11, 12]"
+expected_output = "6.5"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129, 132, 135, 138, 141, 144, 147, 150, 153, 156, 159, 162, 165, 168, 171, 174, 177, 180, 183, 186, 189, 192, 195, 198, 201, 204, 207, 210, 213, 216, 219, 222, 225, 228, 231, 234, 237, 240, 243, 246, 249, 252, 255, 258, 261, 264, 267, 270, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 312, 315, 318, 321, 324, 327, 330, 333, 336, 339, 342, 345, 348, 351, 354, 357, 360, 363, 366, 369, 372, 375, 378, 381, 384, 387, 390, 393, 396, 399, 402, 405, 408, 411, 414, 417, 420, 423, 426, 429, 432, 435, 438, 441, 444, 447], [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375, 380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595]"
+expected_output = "251.0"
+is_hidden = true

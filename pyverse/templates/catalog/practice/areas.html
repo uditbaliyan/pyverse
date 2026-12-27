@@ -25,7 +25,8 @@ many topics the bank grows to. The filter appears only on a long list.
     {% include "components/stripe.html" %}
     {% if areas %}
       {% if show_filter %}
-        <div class="mb-8 max-w-md" data-topic-filter-wrap hidden>
+        <div class="mb-8 grid max-w-2xl gap-4 sm:grid-cols-2" data-topic-filter-wrap hidden>
+          <div>
           <label for="topic-filter" class="form-label">Find a subject</label>
           <input id="topic-filter"
                  type="search"
@@ -36,11 +37,19 @@ many topics the bank grows to. The filter appears only on a long list.
              role="status"
              aria-live="polite"
              data-topic-status></p>
+          </div>
+          <div>
+          <label for="topic-select" class="form-label">Subject</label>
+          <select id="topic-select" class="form-select" data-topic-select>
+            <option value="">All</option>
+            {% for area in areas %}<option value="{{ area.subject.slug }}">{{ area.title }}</option>{% endfor %}
+          </select>
+        </div>
         </div>
       {% endif %}
       <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {% for area in areas %}
-          <li data-topic-item data-topic-name="{{ area.title|lower }}">
+          <li data-group="{{ area.subject.slug }}" data-topic-item data-topic-name="{{ area.title|lower }}">
             <a href="{{ area.url }}"
                class="pv-topic pv-tile pv-press flex min-h-11 flex-col gap-1 border-[3px] border-ink bg-bg-2 p-4 no-underline">
               <span class="flex items-baseline justify-between gap-3">

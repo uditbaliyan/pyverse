@@ -1,0 +1,132 @@
+uid = "problem:shift-letters-by-a-key"
+slug = "shift-letters-by-a-key"
+subject = "python-basics/strings"
+topic = "practice/string-play"
+title = "Shift the Letters"
+function_name = "shift_letters"
+function_signature = "(message: str, key: int) -> str"
+trace_case = 1
+patterns = ["Strings", "Math"]
+techniques = ["Character Codes", "Modulo", "String Join"]
+constraints = ["0 <= len(message) <= 10^4", "-10^9 <= key <= 10^9"]
+description = "<p>Move every English letter of <code>message</code> forward by <code>key</code> places in the alphabet, wrapping around and keeping its case. A negative key moves backwards. All other characters stay as they are.</p>"
+starter_code = '''
+def shift_letters(message: str, key: int) -> str:
+    # Work with positions 0 to 25.
+    pass
+'''
+solution_code = '''
+def shift_letters(message: str, key: int) -> str:
+    result = []
+    for char in message:
+        if char.isascii() and char.isalpha():
+            base = ord("a") if char.islower() else ord("A")
+            char = chr(base + (ord(char) - base + key) % 26)
+        result.append(char)
+    return "".join(result)
+'''
+
+[[examples]]
+input = "message = 'Hello, World!', key = 3"
+output = "'Khoor, Zruog!'"
+note = "Each letter moves three places; punctuation is unchanged."
+
+[[examples]]
+input = "message = 'abc', key = -1"
+output = "'zab'"
+note = "a wraps back to z."
+
+[[hints]]
+text = "<p>How can a letter be turned into a number?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Subtract the code of a or A, add the key, and wrap with <code>% 26</code>.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Python’s <code>%</code> already gives a non-negative result for negative keys.</p>"
+
+[[approaches]]
+name = "Look up in the alphabet"
+description = "<p>Find each letter’s position by searching the alphabet string.</p>"
+time_complexity = "O(26 * n)"
+space_complexity = "O(n)"
+code = '''
+from string import ascii_lowercase, ascii_uppercase
+
+def shift_letters(message: str, key: int) -> str:
+    result = ""
+    for char in message:
+        for letters in (ascii_lowercase, ascii_uppercase):
+            if char in letters:
+                char = letters[(letters.index(char) + key) % 26]
+                break
+        result += char
+    return result
+'''
+pythonic = "<p><code>index</code> finds the position and <code>break</code> avoids shifting twice.</p>"
+
+[[approaches]]
+name = "Arithmetic on character codes"
+description = "<p>Each letter is converted, shifted and converted back in constant time.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>ord</code> and <code>chr</code> move between characters and codes.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Shift within the 26 letters of the same case."
+
+[[trace_notes]]
+line = 7
+note = "Non-letters pass straight through."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(char, base)</code> the first time this line is about to run?"
+answer = "('H', 65)"
+
+[[test_cases]]
+input = "'Hello, World!', 3"
+expected_output = "'Khoor, Zruog!'"
+
+[[test_cases]]
+input = "'abc', -1"
+expected_output = "'zab'"
+
+[[test_cases]]
+input = "'', 5"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'z', 1"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'Zebra', 0"
+expected_output = "'Zebra'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaAA', 26"
+expected_output = "'aaAA'"
+is_hidden = true
+
+[[test_cases]]
+input = "'123 !?', 9"
+expected_output = "'123 !?'"
+is_hidden = true
+
+[[test_cases]]
+input = "'xyz', -27"
+expected_output = "'wxy'"
+is_hidden = true
+
+[[test_cases]]
+input = "'The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. The quick brown fox. ', 13"
+expected_output = "'Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. Gur dhvpx oebja sbk. '"
+is_hidden = true

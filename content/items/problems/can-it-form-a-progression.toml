@@ -1,0 +1,128 @@
+uid = "problem:can-it-form-a-progression"
+slug = "can-it-form-a-progression"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Can It Form a Progression?"
+function_name = "can_form_progression"
+function_signature = "(nums: list[int]) -> bool"
+trace_case = 1
+patterns = ["Sorting", "Math"]
+techniques = ["Sorting", "Early Return"]
+constraints = ["2 <= len(nums) <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return <code>True</code> if the numbers can be rearranged so that the difference between neighbours is the same everywhere.</p>"
+starter_code = '''
+def can_form_progression(nums: list[int]) -> bool:
+    # Only one order could work.
+    pass
+'''
+solution_code = '''
+def can_form_progression(nums: list[int]) -> bool:
+    ordered = sorted(nums)
+    step = ordered[1] - ordered[0]
+    for a, b in zip(ordered, ordered[1:]):
+        if b - a != step:
+            return False
+    return True
+'''
+
+[[examples]]
+input = "nums = [7, 1, 4, 10]"
+output = "True"
+note = "Sorted: 1, 4, 7, 10."
+
+[[examples]]
+input = "nums = [1, 2, 4]"
+output = "False"
+note = "The gaps are 1 and 2."
+
+[[hints]]
+text = "<p>In what order would a progression appear?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sorted order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Compare every neighbouring gap with the first.</p>"
+
+[[approaches]]
+name = "Look up each expected term"
+description = "<p>Derive the step from the smallest and largest values, then search the list for every term.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def can_form_progression(nums: list[int]) -> bool:
+    low, high = min(nums), max(nums)
+    step, rest = divmod(high - low, len(nums) - 1)
+    if rest:
+        return False
+    if step == 0:
+        return True
+    return all(low + i * step in nums for i in range(len(nums)))
+'''
+pythonic = "<p><code>in</code> on a list is a linear search.</p>"
+
+[[approaches]]
+name = "Sort and check gaps"
+description = "<p>After sorting, a progression must show one constant gap.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>zip(ordered, ordered[1:])</code> yields neighbouring pairs.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The first gap sets the expectation."
+
+[[trace_notes]]
+line = 5
+note = "Every later gap must match."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(ordered, step)</code> the first time this line is about to run?"
+answer = "([1, 4, 7, 10], 3)"
+
+[[test_cases]]
+input = "[7, 1, 4, 10]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 4]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[5, 5]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 3, 3]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 2]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 4, 1, -5]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, -1000000000, 0]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[900, 897, 894, 891, 888, 885, 882, 879, 876, 873, 870, 867, 864, 861, 858, 855, 852, 849, 846, 843, 840, 837, 834, 831, 828, 825, 822, 819, 816, 813, 810, 807, 804, 801, 798, 795, 792, 789, 786, 783, 780, 777, 774, 771, 768, 765, 762, 759, 756, 753, 750, 747, 744, 741, 738, 735, 732, 729, 726, 723, 720, 717, 714, 711, 708, 705, 702, 699, 696, 693, 690, 687, 684, 681, 678, 675, 672, 669, 666, 663, 660, 657, 654, 651, 648, 645, 642, 639, 636, 633, 630, 627, 624, 621, 618, 615, 612, 609, 606, 603, 600, 597, 594, 591, 588, 585, 582, 579, 576, 573, 570, 567, 564, 561, 558, 555, 552, 549, 546, 543, 540, 537, 534, 531, 528, 525, 522, 519, 516, 513, 510, 507, 504, 501, 498, 495, 492, 489, 486, 483, 480, 477, 474, 471, 468, 465, 462, 459, 456, 453, 450, 447, 444, 441, 438, 435, 432, 429, 426, 423, 420, 417, 414, 411, 408, 405, 402, 399, 396, 393, 390, 387, 384, 381, 378, 375, 372, 369, 366, 363, 360, 357, 354, 351, 348, 345, 342, 339, 336, 333, 330, 327, 324, 321, 318, 315, 312, 309, 306, 303, 300, 297, 294, 291, 288, 285, 282, 279, 276, 273, 270, 267, 264, 261, 258, 255, 252, 249, 246, 243, 240, 237, 234, 231, 228, 225, 222, 219, 216, 213, 210, 207, 204, 201, 198, 195, 192, 189, 186, 183, 180, 177, 174, 171, 168, 165, 162, 159, 156, 153, 150, 147, 144, 141, 138, 135, 132, 129, 126, 123, 120, 117, 114, 111, 108, 105, 102, 99, 96, 93, 90, 87, 84, 81, 78, 75, 72, 69, 66, 63, 60, 57, 54, 51, 48, 45, 42, 39, 36, 33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3]"
+expected_output = "True"
+is_hidden = true

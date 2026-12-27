@@ -1,0 +1,128 @@
+uid = "problem:rooms-needed-for-meetings"
+slug = "rooms-needed-for-meetings"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Rooms Needed for Meetings"
+difficulty = "medium"
+function_name = "rooms_needed"
+function_signature = "(meetings: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Sorting", "Two Pointers"]
+techniques = ["Sorting", "Running Counter", "Running Maximum"]
+constraints = ["0 <= len(meetings) <= 10^5", "meetings[i] = [start, end] with 0 <= start < end <= 10^9"]
+description = "<p>Return the smallest number of rooms that lets every meeting <code>[start, end]</code> take place. A room freed at time <code>t</code> can be used by a meeting starting at <code>t</code>.</p>"
+starter_code = '''
+def rooms_needed(meetings: list[list[int]]) -> int:
+    # Find the busiest moment.
+    pass
+'''
+solution_code = '''
+def rooms_needed(meetings: list[list[int]]) -> int:
+    starts = sorted(start for start, _ in meetings)
+    ends = sorted(end for _, end in meetings)
+    freed = busiest = 0
+    for i, start in enumerate(starts):
+        while ends[freed] <= start:
+            freed += 1
+        busiest = max(busiest, i + 1 - freed)
+    return busiest
+'''
+
+[[examples]]
+input = "meetings = [[0, 30], [5, 10], [15, 20]]"
+output = "2"
+note = "The long meeting overlaps each short one, but the short ones do not overlap each other."
+
+[[examples]]
+input = "meetings = [[1, 5], [5, 9]]"
+output = "1"
+note = "The second starts as the first ends."
+
+[[hints]]
+text = "<p>The answer is the largest number of meetings running at once.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort start times and end times separately.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Before counting a new start, release every meeting that has ended by then.</p>"
+
+[[approaches]]
+name = "Count at every start"
+description = "<p>The peak happens at some start time. For each start, count meetings covering it.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(1)"
+code = '''
+def rooms_needed(meetings: list[list[int]]) -> int:
+    return max(
+        (sum(a <= moment < b for a, b in meetings) for moment, _ in meetings),
+        default=0,
+    )
+'''
+pythonic = "<p>A chained comparison <code>a <= moment < b</code> reads as the half-open interval it is.</p>"
+
+[[approaches]]
+name = "Sweep sorted starts and ends"
+description = "<p>Which meeting ends does not matter, only how many have ended, so the two lists can be sorted independently.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>i + 1 - freed</code> is the number running right now, and <code>max</code> remembers the peak.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Meetings finished by now give their rooms back."
+
+[[trace_notes]]
+line = 8
+note = "Started minus finished is the number of rooms in use."
+
+[[trace_predictions]]
+line = 8
+question = "What is <code>(start, i, freed)</code> the first time this line is about to run?"
+answer = "(0, 0, 0)"
+
+[[test_cases]]
+input = "[[0, 30], [5, 10], [15, 20]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[[1, 5], [5, 9]]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 3]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 4], [1, 4], [1, 4]]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 10], [2, 9], [3, 8], [4, 7]]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[[6, 7], [1, 2], [3, 4]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1000000000], [0, 1]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 20], [1, 21], [2, 22], [3, 23], [4, 24], [5, 25], [6, 26], [7, 27], [8, 28], [9, 29], [10, 30], [11, 31], [12, 32], [13, 33], [14, 34], [15, 35], [16, 36], [17, 37], [18, 38], [19, 39], [20, 40], [21, 41], [22, 42], [23, 43], [24, 44], [25, 45], [26, 46], [27, 47], [28, 48], [29, 49], [30, 50], [31, 51], [32, 52], [33, 53], [34, 54], [35, 55], [36, 56], [37, 57], [38, 58], [39, 59], [40, 60], [41, 61], [42, 62], [43, 63], [44, 64], [45, 65], [46, 66], [47, 67], [48, 68], [49, 69], [50, 70], [51, 71], [52, 72], [53, 73], [54, 74], [55, 75], [56, 76], [57, 77], [58, 78], [59, 79], [60, 80], [61, 81], [62, 82], [63, 83], [64, 84], [65, 85], [66, 86], [67, 87], [68, 88], [69, 89], [70, 90], [71, 91], [72, 92], [73, 93], [74, 94], [75, 95], [76, 96], [77, 97], [78, 98], [79, 99], [80, 100], [81, 101], [82, 102], [83, 103], [84, 104], [85, 105], [86, 106], [87, 107], [88, 108], [89, 109], [90, 110], [91, 111], [92, 112], [93, 113], [94, 114], [95, 115], [96, 116], [97, 117], [98, 118], [99, 119], [100, 120], [101, 121], [102, 122], [103, 123], [104, 124], [105, 125], [106, 126], [107, 127], [108, 128], [109, 129], [110, 130], [111, 131], [112, 132], [113, 133], [114, 134], [115, 135], [116, 136], [117, 137], [118, 138], [119, 139], [120, 140], [121, 141], [122, 142], [123, 143], [124, 144], [125, 145], [126, 146], [127, 147], [128, 148], [129, 149], [130, 150], [131, 151], [132, 152], [133, 153], [134, 154], [135, 155], [136, 156], [137, 157], [138, 158], [139, 159], [140, 160], [141, 161], [142, 162], [143, 163], [144, 164], [145, 165], [146, 166], [147, 167], [148, 168], [149, 169], [150, 170], [151, 171], [152, 172], [153, 173], [154, 174], [155, 175], [156, 176], [157, 177], [158, 178], [159, 179], [160, 180], [161, 181], [162, 182], [163, 183], [164, 184], [165, 185], [166, 186], [167, 187], [168, 188], [169, 189], [170, 190], [171, 191], [172, 192], [173, 193], [174, 194], [175, 195], [176, 196], [177, 197], [178, 198], [179, 199], [180, 200], [181, 201], [182, 202], [183, 203], [184, 204], [185, 205], [186, 206], [187, 207], [188, 208], [189, 209], [190, 210], [191, 211], [192, 212], [193, 213], [194, 214], [195, 215], [196, 216], [197, 217], [198, 218], [199, 219]]"
+expected_output = "20"
+is_hidden = true

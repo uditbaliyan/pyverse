@@ -1,0 +1,136 @@
+uid = "problem:count-local-peaks-in-grid"
+slug = "count-local-peaks-in-grid"
+subject = "python-basics/matrices"
+topic = "practice/grid-play"
+title = "Count the Peaks on a Height Map"
+function_name = "count_peaks"
+function_signature = "(heights: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Matrix"]
+techniques = ["Grid Neighbours", "Counter Variable"]
+constraints = ["1 <= number of rows, number of columns <= 100", "-1000 <= heights[r][c] <= 1000"]
+description = "<p>A cell is a peak if it is strictly higher than every neighbour directly above, below, left and right of it. Cells on the edge only compare with the neighbours they have. Return the number of peaks.</p>"
+starter_code = '''
+def count_peaks(heights: list[list[int]]) -> int:
+    # Check the neighbours that exist.
+    pass
+'''
+solution_code = '''
+def count_peaks(heights: list[list[int]]) -> int:
+    rows, cols = len(heights), len(heights[0])
+    peaks = 0
+    for r in range(rows):
+        for c in range(cols):
+            around = ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1))
+            if all(
+                heights[r][c] > heights[x][y]
+                for x, y in around
+                if 0 <= x < rows and 0 <= y < cols
+            ):
+                peaks += 1
+    return peaks
+'''
+
+[[examples]]
+input = "heights = [[1, 3, 2], [4, 2, 1], [0, 1, 5]]"
+output = "3"
+note = "3, 4 and 5 are each higher than their neighbours."
+
+[[examples]]
+input = "heights = [[2, 2], [2, 2]]"
+output = "0"
+note = "Equal neighbours are not strictly lower."
+
+[[hints]]
+text = "<p>Which positions are next to a given cell, and do they all exist?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>List four candidate neighbours and ignore those outside the grid.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count the cell when <code>all</code> remaining neighbours are lower.</p>"
+
+[[approaches]]
+name = "Pad with a low border"
+description = "<p>Surround the map with very low cells so every original cell has four neighbours. It needs a second grid.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(r * c)"
+code = '''
+def count_peaks(heights: list[list[int]]) -> int:
+    low = float("-inf")
+    edge = [low] * (len(heights[0]) + 2)
+    padded = [edge, *([low, *row, low] for row in heights), edge]
+    return sum(
+        padded[r][c]
+        > max(padded[r - 1][c], padded[r + 1][c], padded[r][c - 1], padded[r][c + 1])
+        for r in range(1, len(heights) + 1)
+        for c in range(1, len(heights[0]) + 1)
+    )
+'''
+pythonic = "<p>A border of <code>float(\"-inf\")</code> removes all bounds checks.</p>"
+
+[[approaches]]
+name = "Bounds-checked neighbours"
+description = "<p>Each cell examines at most four neighbours, with no extra grid.</p>"
+time_complexity = "O(r * c)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>all</code> stops at the first neighbour that is not lower.</p>"
+
+[[trace_notes]]
+line = 6
+note = "These are the four possible neighbours."
+
+[[trace_notes]]
+line = 12
+note = "Every existing neighbour was strictly lower."
+
+[[trace_predictions]]
+line = 12
+question = "What is <code>(r, c)</code> the first time this line is about to run?"
+answer = "(0, 1)"
+
+[[test_cases]]
+input = "[[1, 3, 2], [4, 2, 1], [0, 1, 5]]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[[2, 2], [2, 2]]"
+expected_output = "0"
+
+[[test_cases]]
+input = "[[7]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3, 4]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[5], [1], [5]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-3, -2], [-4, -5]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[9, 0, 9], [0, 9, 0], [9, 0, 9]]"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1, 0]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2], [7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9], [3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5], [10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1], [6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8], [2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4], [9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0], [5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7], [1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3], [8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10], [4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6], [0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2], [7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9], [3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5], [10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1], [6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8], [2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4], [9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0], [5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7], [1, 4, 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0, 3]]"
+expected_output = "111"
+is_hidden = true

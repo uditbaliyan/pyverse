@@ -1,0 +1,124 @@
+uid = "problem:trimmed-average"
+slug = "trimmed-average"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "The Trimmed Average"
+function_name = "trimmed_mean"
+function_signature = "(scores: list[int], k: int) -> float"
+trace_case = 1
+patterns = ["Sorting", "Math"]
+techniques = ["Sorting", "Slicing", "Float Arithmetic"]
+constraints = ["1 <= len(scores) <= 10^5", "0 <= k and 2 * k < len(scores)", "-10^6 <= scores[i] <= 10^6"]
+description = "<p>Discard the <code>k</code> smallest and the <code>k</code> largest scores and return the mean of the rest as a float.</p>"
+starter_code = '''
+def trimmed_mean(scores: list[int], k: int) -> float:
+    # Sorting puts the extremes at the ends.
+    pass
+'''
+solution_code = '''
+def trimmed_mean(scores: list[int], k: int) -> float:
+    ordered = sorted(scores)
+    kept = ordered[k : len(ordered) - k]
+    total = sum(kept)
+    return total / len(kept)
+'''
+
+[[examples]]
+input = "scores = [90, 10, 70, 80, 100], k = 1"
+output = "80.0"
+note = "10 and 100 are dropped; 70, 80 and 90 average 80."
+
+[[examples]]
+input = "scores = [1, 2, 3, 4], k = 0"
+output = "2.5"
+note = "Nothing is dropped."
+
+[[hints]]
+text = "<p>Where are the smallest and largest after sorting?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>At the two ends.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Slice from k to len - k; a slice ending at -0 would be empty, so use the length.</p>"
+
+[[approaches]]
+name = "Remove extremes one at a time"
+description = "<p>Delete the current minimum and maximum k times.</p>"
+time_complexity = "O(k * n)"
+space_complexity = "O(n)"
+code = '''
+def trimmed_mean(scores: list[int], k: int) -> float:
+    kept = scores.copy()
+    for _ in range(k):
+        kept.remove(min(kept))
+        kept.remove(max(kept))
+    return sum(kept) / len(kept)
+'''
+pythonic = "<p><code>remove</code> deletes just one occurrence.</p>"
+
+[[approaches]]
+name = "Sort and slice"
+description = "<p>One sort and one slice isolate the middle.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Writing the end as <code>len(ordered) - k</code> stays correct when <code>k</code> is 0.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The middle section."
+
+[[trace_notes]]
+line = 5
+note = "Mean of what remains."
+
+[[trace_predictions]]
+line = 4
+question = "What is <code>kept</code> the first time this line is about to run?"
+answer = "[70, 80, 90]"
+
+[[test_cases]]
+input = "[90, 10, 70, 80, 100], 1"
+expected_output = "80.0"
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 0"
+expected_output = "2.5"
+
+[[test_cases]]
+input = "[5], 0"
+expected_output = "5.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 7], 1"
+expected_output = "7.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[-10, 0, 10], 1"
+expected_output = "0.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2], 0"
+expected_output = "1.5"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 1, 8, 2, 7, 3], 2"
+expected_output = "5.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 100, -100, 4], 1"
+expected_output = "4.0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 37, 74, 10, 47, 84, 20, 57, 94, 30, 67, 3, 40, 77, 13, 50, 87, 23, 60, 97, 33, 70, 6, 43, 80, 16, 53, 90, 26, 63, 100, 36, 73, 9, 46, 83, 19, 56, 93, 29, 66, 2, 39, 76, 12, 49, 86, 22, 59, 96, 32, 69, 5, 42, 79, 15, 52, 89, 25, 62, 99, 35, 72, 8, 45, 82, 18, 55, 92, 28, 65, 1, 38, 75, 11, 48, 85, 21, 58, 95, 31, 68, 4, 41, 78, 14, 51, 88, 24, 61, 98, 34, 71, 7, 44, 81, 17, 54, 91, 27, 64, 0, 37, 74, 10, 47, 84, 20, 57, 94, 30, 67, 3, 40, 77, 13, 50, 87, 23, 60, 97, 33, 70, 6, 43, 80, 16, 53, 90, 26, 63, 100, 36, 73, 9, 46, 83, 19, 56, 93, 29, 66, 2, 39, 76, 12, 49, 86, 22, 59, 96, 32, 69, 5, 42, 79, 15, 52, 89, 25, 62, 99, 35, 72, 8, 45, 82, 18, 55, 92, 28, 65, 1, 38, 75, 11, 48, 85, 21, 58, 95, 31, 68, 4, 41, 78, 14, 51, 88, 24, 61, 98, 34, 71, 7, 44, 81, 17, 54, 91], 10"
+expected_output = "50.05"
+is_hidden = true

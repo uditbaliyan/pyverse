@@ -1,0 +1,141 @@
+uid = "problem:fewest-end-removals-to-reach-zero"
+slug = "fewest-end-removals-to-reach-zero"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Spend Exactly From the Ends"
+difficulty = "medium"
+function_name = "fewest_coins_taken"
+function_signature = "(coins: list[int], price: int) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Prefix Sum"]
+techniques = ["Shrinking Window", "Running Counter"]
+constraints = ["0 <= len(coins) <= 10^5", "1 <= coins[i] <= 10^4", "0 <= price <= 10^9"]
+description = "<p>Coins lie in a row and you may only take the leftmost or rightmost remaining one. Return the fewest coins whose values add to exactly <code>price</code>, or <code>-1</code> if it cannot be done.</p>"
+starter_code = '''
+def fewest_coins_taken(coins: list[int], price: int) -> int:
+    # What is left behind is one contiguous block.
+    pass
+'''
+solution_code = '''
+def fewest_coins_taken(coins: list[int], price: int) -> int:
+    keep = sum(coins) - price
+    if keep < 0:
+        return -1
+    left = window = 0
+    longest = -1
+    for right, value in enumerate(coins):
+        window += value
+        while window > keep:
+            window -= coins[left]
+            left += 1
+        if window == keep:
+            longest = max(longest, right - left + 1)
+    if keep == 0:
+        return len(coins)
+    return -1 if longest < 0 else len(coins) - longest
+'''
+
+[[examples]]
+input = "coins = [1, 5, 2, 3], price = 4"
+output = "2"
+note = "Take 1 from the left and 3 from the right."
+
+[[examples]]
+input = "coins = [2, 2, 2], price = 3"
+output = "-1"
+note = "No end selection totals 3."
+
+[[hints]]
+text = "<p>After taking from both ends, what remains?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>One contiguous block with sum total - price.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Find the longest such block with a sliding window.</p>"
+
+[[approaches]]
+name = "Try every left and right count"
+description = "<p>Check each split between the two ends using prefix sums.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n)"
+code = '''
+from itertools import accumulate
+
+def fewest_coins_taken(coins: list[int], price: int) -> int:
+    front = list(accumulate(coins, initial=0))
+    back = list(accumulate(coins[::-1], initial=0))
+    best = -1
+    for i, a in enumerate(front):
+        for j, b in enumerate(back[: len(coins) - i + 1]):
+            if a + b == price and (best < 0 or i + j < best):
+                best = i + j
+    return best
+'''
+pythonic = "<p><code>accumulate</code> with <code>initial=0</code> gives the sum of taking no coins.</p>"
+
+[[approaches]]
+name = "Longest block to keep"
+description = "<p>Positive values make the window sum monotonic, so one pass finds the longest block with the required sum.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Starting <code>longest</code> at -1 separates no block found from a real length.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Grow the block to keep."
+
+[[trace_notes]]
+line = 13
+note = "A block with the right sum."
+
+[[trace_predictions]]
+line = 13
+question = "What is <code>(left, right, window)</code> the first time this line is about to run?"
+answer = "(1, 2, 7)"
+
+[[test_cases]]
+input = "[1, 5, 2, 3], 4"
+expected_output = "2"
+
+[[test_cases]]
+input = "[2, 2, 2], 3"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[], 5"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 6"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 1, 1, 4], 8"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 2, 20, 1, 1, 3], 10"
+expected_output = "5"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 150"
+expected_output = "150"
+is_hidden = true

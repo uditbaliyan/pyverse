@@ -1,0 +1,140 @@
+uid = "problem:sort-names-the-human-way"
+slug = "sort-names-the-human-way"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Sort File Names the Human Way"
+difficulty = "medium"
+function_name = "natural_sort"
+function_signature = "(names: list[str]) -> list[str]"
+trace_case = 1
+patterns = ["Sorting", "Parsing", "Strings"]
+techniques = ["Precomputed Keys", "Type Conversion"]
+constraints = ["0 <= len(names) <= 10^4", "1 <= len(names[i]) <= 50", "Names hold lowercase letters and digits"]
+description = "<p>Order the names so that runs of digits compare as numbers: <code>file2</code> comes before <code>file10</code>. Split each name into runs of digits and runs of letters. Compare run by run; a digit run comes before a letter run, and a name that runs out first comes first. Names that still tie are ordered as plain strings.</p>"
+starter_code = '''
+def natural_sort(names: list[str]) -> list[str]:
+    # Build a key from the runs.
+    pass
+'''
+solution_code = '''
+from re import findall
+
+def natural_sort(names: list[str]) -> list[str]:
+    def key(name: str) -> tuple:
+        runs = findall(r"[0-9]+|[a-z]+", name)
+        parts = [(0, int(run), "") if run.isdigit() else (1, 0, run) for run in runs]
+        return parts, name
+
+    return sorted(names, key=key)
+'''
+
+[[examples]]
+input = "names = ['file10', 'file2', 'file1']"
+output = "['file1', 'file2', 'file10']"
+note = "1, 2 and 10 are compared as numbers."
+
+[[examples]]
+input = "names = ['b1', 'a2', 'a10']"
+output = "['a2', 'a10', 'b1']"
+note = "Letters decide first, then the numbers."
+
+[[hints]]
+text = "<p>Why does plain sorting put 10 before 2?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It compares characters. Convert digit runs to integers.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Make a key that is a list of tagged tuples, so numbers and text never get compared directly.</p>"
+
+[[approaches]]
+name = "Insertion sort with a comparison"
+description = "<p>Insert each name in its place by comparing keys one at a time.</p>"
+time_complexity = "O(n^2 * w)"
+space_complexity = "O(n * w)"
+code = '''
+from itertools import groupby
+
+def natural_sort(names: list[str]) -> list[str]:
+    def key(name: str) -> tuple:
+        parts = []
+        for digits, run in groupby(name, str.isdigit):
+            text = "".join(run)
+            parts.append((0, int(text), "") if digits else (1, 0, text))
+        return parts, name
+
+    ordered: list[str] = []
+    for name in names:
+        at = 0
+        while at < len(ordered) and key(ordered[at]) <= key(name):
+            at += 1
+        ordered.insert(at, name)
+    return ordered
+'''
+pythonic = "<p><code>groupby</code> with <code>str.isdigit</code> splits into the two kinds of run.</p>"
+
+[[approaches]]
+name = "Sort with a structured key"
+description = "<p>Each key is built once, and Python compares the lists of tuples item by item.</p>"
+time_complexity = "O(n log n * w)"
+space_complexity = "O(n * w)"
+is_optimal = true
+pythonic = "<p><code>findall</code> extracts the runs, and the leading 0 or 1 orders digits before letters.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Split into numbers and words."
+
+[[trace_notes]]
+line = 7
+note = "The full name breaks remaining ties."
+
+[[trace_predictions]]
+line = 7
+question = "What is <code>parts</code> the first time this line is about to run?"
+answer = "[(1, 0, 'file'), (0, 10, '')]"
+
+[[test_cases]]
+input = "['file10', 'file2', 'file1']"
+expected_output = "['file1', 'file2', 'file10']"
+
+[[test_cases]]
+input = "['b1', 'a2', 'a10']"
+expected_output = "['a2', 'a10', 'b1']"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['x']"
+expected_output = "['x']"
+is_hidden = true
+
+[[test_cases]]
+input = "['7', '07', '007']"
+expected_output = "['007', '07', '7']"
+is_hidden = true
+
+[[test_cases]]
+input = "['a', '1', 'a1', '1a']"
+expected_output = "['1', '1a', 'a', 'a1']"
+is_hidden = true
+
+[[test_cases]]
+input = "['v2', 'v2b', 'v2a']"
+expected_output = "['v2', 'v2a', 'v2b']"
+is_hidden = true
+
+[[test_cases]]
+input = "['img9', 'img10', 'img100', 'img11']"
+expected_output = "['img9', 'img10', 'img11', 'img100']"
+is_hidden = true
+
+[[test_cases]]
+input = "['item0', 'item37', 'item74', 'item10', 'item47', 'item84', 'item20', 'item57', 'item94', 'item30', 'item67', 'item3', 'item40', 'item77', 'item13', 'item50', 'item87', 'item23', 'item60', 'item97', 'item33', 'item70', 'item6', 'item43', 'item80', 'item16', 'item53', 'item90', 'item26', 'item63', 'item100', 'item36', 'item73', 'item9', 'item46', 'item83', 'item19', 'item56', 'item93', 'item29', 'item66', 'item2', 'item39', 'item76', 'item12', 'item49', 'item86', 'item22', 'item59', 'item96', 'item32', 'item69', 'item5', 'item42', 'item79', 'item15', 'item52', 'item89', 'item25', 'item62', 'item99', 'item35', 'item72', 'item8', 'item45', 'item82', 'item18', 'item55', 'item92', 'item28', 'item65', 'item1', 'item38', 'item75', 'item11', 'item48', 'item85', 'item21', 'item58', 'item95', 'item31', 'item68', 'item4', 'item41', 'item78', 'item14', 'item51', 'item88', 'item24', 'item61', 'item98', 'item34', 'item71', 'item7', 'item44', 'item81', 'item17', 'item54', 'item91', 'item27']"
+expected_output = "['item0', 'item1', 'item2', 'item3', 'item4', 'item5', 'item6', 'item7', 'item8', 'item9', 'item10', 'item11', 'item12', 'item13', 'item14', 'item15', 'item16', 'item17', 'item18', 'item19', 'item20', 'item21', 'item22', 'item23', 'item24', 'item25', 'item26', 'item27', 'item28', 'item29', 'item30', 'item31', 'item32', 'item33', 'item34', 'item35', 'item36', 'item37', 'item38', 'item39', 'item40', 'item41', 'item42', 'item43', 'item44', 'item45', 'item46', 'item47', 'item48', 'item49', 'item50', 'item51', 'item52', 'item53', 'item54', 'item55', 'item56', 'item57', 'item58', 'item59', 'item60', 'item61', 'item62', 'item63', 'item65', 'item66', 'item67', 'item68', 'item69', 'item70', 'item71', 'item72', 'item73', 'item74', 'item75', 'item76', 'item77', 'item78', 'item79', 'item80', 'item81', 'item82', 'item83', 'item84', 'item85', 'item86', 'item87', 'item88', 'item89', 'item90', 'item91', 'item92', 'item93', 'item94', 'item95', 'item96', 'item97', 'item98', 'item99', 'item100']"
+is_hidden = true

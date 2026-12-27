@@ -1,0 +1,157 @@
+uid = "problem:bracketings-that-make-it-true"
+slug = "bracketings-that-make-it-true"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Bracketings That Make It True"
+difficulty = "hard"
+function_name = "count_true_bracketings"
+function_signature = "(expression: str) -> int"
+trace_case = 1
+patterns = ["Recursion", "Dynamic Programming", "Divide And Conquer"]
+techniques = ["Recursion", "Nested Functions", "Accumulator"]
+constraints = ["expression alternates operands \"T\" or \"F\" with operators \"&\", \"|\", \"^\"", "1 <= number of operands <= 30"]
+description = "<p>Return the number of different ways to fully bracket <code>expression</code> so that it evaluates to true. Every operator joins exactly two parts.</p>"
+starter_code = '''
+def count_true_bracketings(expression: str) -> int:
+    # Choose which operator is applied last.
+    pass
+'''
+solution_code = '''
+from functools import cache
+
+def count_true_bracketings(expression: str) -> int:
+    values = expression[::2]
+    operators = expression[1::2]
+
+    @cache
+    def count(i: int, j: int) -> tuple[int, int]:
+        if i == j:
+            return (1, 0) if values[i] == "T" else (0, 1)
+        true = false = 0
+        for k in range(i, j):
+            lt, lf = count(i, k)
+            rt, rf = count(k + 1, j)
+            ways = (lt + lf) * (rt + rf)
+            if operators[k] == "&":
+                hits = lt * rt
+            elif operators[k] == "|":
+                hits = ways - lf * rf
+            else:
+                hits = lt * rf + lf * rt
+            true += hits
+            false += ways - hits
+        return true, false
+
+    return count(0, len(values) - 1)[0]
+'''
+
+[[examples]]
+input = "expression = 'T^F|F'"
+output = "2"
+note = "Both bracketings give true."
+
+[[examples]]
+input = "expression = 'T|T&F'"
+output = "1"
+note = "Only T|(T&F) is true."
+
+[[hints]]
+text = "<p>In any bracketing, one operator is applied last. What are the two sides?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For each part, count both the true and the false ways.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Combine left and right counts according to the operator, and cache by range.</p>"
+
+[[approaches]]
+name = "Recurse without a cache"
+description = "<p>The same split logic, but every range is recomputed each time it appears.</p>"
+time_complexity = "O(c * n)"
+space_complexity = "O(n^2)"
+code = '''
+def count_true_bracketings(expression: str) -> int:
+    def results(part: str) -> list[bool]:
+        if len(part) == 1:
+            return [part == "T"]
+        found = []
+        for k in range(1, len(part), 2):
+            for a in results(part[:k]):
+                for b in results(part[k + 1 :]):
+                    if part[k] == "&":
+                        found.append(a and b)
+                    elif part[k] == "|":
+                        found.append(a or b)
+                    else:
+                        found.append(a != b)
+        return found
+
+    return sum(results(expression))
+'''
+pythonic = "<p>For booleans, <code>a != b</code> is exclusive or.</p>"
+
+[[approaches]]
+name = "Interval recursion with memory"
+description = "<p>Counting true and false separately lets two parts combine by multiplication, and each range is solved once.</p>"
+time_complexity = "O(n^3)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>cache</code> memoises on the pair of indexes, and slicing with step 2 separates operands from operators.</p>"
+
+[[trace_notes]]
+line = 15
+note = "All pairings of a left and right bracketing."
+
+[[trace_notes]]
+line = 22
+note = "Add the true ones for this last operator."
+
+[[trace_predictions]]
+line = 22
+question = "What is <code>(i, k, j, hits)</code> the first time this line is about to run?"
+answer = "(1, 1, 2, 0)"
+
+[[test_cases]]
+input = "'T^F|F'"
+expected_output = "2"
+
+[[test_cases]]
+input = "'T|T&F'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'T'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'F'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'T&T'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'F^F'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'F|F|F'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'T^T^F|T'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'T|F&T^T|F&T^F'"
+expected_output = "76"
+is_hidden = true

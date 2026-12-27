@@ -1,0 +1,135 @@
+uid = "problem:flatten-nested-keys"
+slug = "flatten-nested-keys"
+subject = "dsa/recursion"
+topic = "practice/recursion"
+title = "Flatten Nested Keys"
+function_name = "flatten_keys"
+function_signature = "(data: dict) -> dict"
+trace_case = 1
+patterns = ["Recursion", "Hash Map"]
+techniques = ["Recursion", "String Formatting", "Dict Lookup"]
+constraints = ["data is a dictionary with string keys without dots; values are integers or dictionaries, nested at most 20 deep"]
+description = "<p>Turn a nested dictionary into a flat one whose keys are the paths joined by dots. Empty dictionaries contribute nothing.</p>"
+starter_code = '''
+def flatten_keys(data: dict) -> dict:
+    # Carry the path down as you recurse.
+    pass
+'''
+solution_code = '''
+def flatten_keys(data: dict) -> dict:
+    flat = {}
+
+    def visit(node: dict, prefix: str) -> None:
+        for key, value in node.items():
+            path = f"{prefix}.{key}" if prefix else key
+            if isinstance(value, dict):
+                visit(value, path)
+            else:
+                flat[path] = value
+
+    visit(data, "")
+    return flat
+'''
+
+[[examples]]
+input = "data = {'a': 1, 'b': {'c': 2, 'd': {'e': 3}}}"
+output = "{'b.d.e': 3, 'b.c': 2, 'a': 1}"
+note = "Each leaf gets its full path."
+
+[[examples]]
+input = "data = {'x': {'y': 0}, 'z': -1}"
+output = "{'z': -1, 'x.y': 0}"
+note = "The nested y becomes x.y."
+
+[[hints]]
+text = "<p>What extra information must the recursive call receive?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The path so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Join with a dot only when the prefix is not empty.</p>"
+
+[[approaches]]
+name = "Return and re-prefix"
+description = "<p>Flatten each child on its own, then add the parent key to every returned path. Paths are rebuilt at every level.</p>"
+time_complexity = "O(n * d^2)"
+space_complexity = "O(n * d)"
+code = '''
+def flatten_keys(data: dict) -> dict:
+    flat = {}
+    for key, value in data.items():
+        if isinstance(value, dict):
+            inner = flatten_keys(value)
+            flat.update({f"{key}.{rest}": leaf for rest, leaf in inner.items()})
+        else:
+            flat[key] = value
+    return flat
+'''
+pythonic = "<p>A dictionary comprehension renames all child paths at once.</p>"
+
+[[approaches]]
+name = "Pass the prefix down"
+description = "<p>Each leaf path is built once and written into a shared dictionary.</p>"
+time_complexity = "O(n * d)"
+space_complexity = "O(n * d)"
+is_optimal = true
+pythonic = "<p>An f-string joins the parts, and <code>items()</code> gives key and value together.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Go one level deeper with a longer prefix."
+
+[[trace_notes]]
+line = 10
+note = "A leaf is recorded."
+
+[[trace_predictions]]
+line = 10
+question = "What is <code>path</code> the first time this line is about to run?"
+answer = "'a'"
+
+[[test_cases]]
+input = "{'a': 1, 'b': {'c': 2, 'd': {'e': 3}}}"
+expected_output = "{'b.d.e': 3, 'b.c': 2, 'a': 1}"
+
+[[test_cases]]
+input = "{'x': {'y': 0}, 'z': -1}"
+expected_output = "{'z': -1, 'x.y': 0}"
+
+[[test_cases]]
+input = "{}"
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'k': 5}"
+expected_output = "{'k': 5}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {}}"
+expected_output = "{}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'a': {'a': {'a': 7}}}"
+expected_output = "{'a.a.a': 7}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'p': 1, 'q': 1}"
+expected_output = "{'q': 1, 'p': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'m': {'n': 1}, 'o': {'n': 1}}"
+expected_output = "{'o.n': 1, 'm.n': 1}"
+is_hidden = true
+
+[[test_cases]]
+input = "{'k0': {'v': 0, 'w': {'u': 0}}, 'k1': {'v': 1, 'w': {'u': -1}}, 'k2': {'v': 2, 'w': {'u': -2}}, 'k3': {'v': 3, 'w': {'u': -3}}, 'k4': {'v': 4, 'w': {'u': -4}}, 'k5': {'v': 5, 'w': {'u': -5}}, 'k6': {'v': 6, 'w': {'u': -6}}, 'k7': {'v': 7, 'w': {'u': -7}}, 'k8': {'v': 8, 'w': {'u': -8}}, 'k9': {'v': 9, 'w': {'u': -9}}, 'k10': {'v': 10, 'w': {'u': -10}}, 'k11': {'v': 11, 'w': {'u': -11}}, 'k12': {'v': 12, 'w': {'u': -12}}, 'k13': {'v': 13, 'w': {'u': -13}}, 'k14': {'v': 14, 'w': {'u': -14}}, 'k15': {'v': 15, 'w': {'u': -15}}, 'k16': {'v': 16, 'w': {'u': -16}}, 'k17': {'v': 17, 'w': {'u': -17}}, 'k18': {'v': 18, 'w': {'u': -18}}, 'k19': {'v': 19, 'w': {'u': -19}}, 'k20': {'v': 20, 'w': {'u': -20}}, 'k21': {'v': 21, 'w': {'u': -21}}, 'k22': {'v': 22, 'w': {'u': -22}}, 'k23': {'v': 23, 'w': {'u': -23}}, 'k24': {'v': 24, 'w': {'u': -24}}, 'k25': {'v': 25, 'w': {'u': -25}}, 'k26': {'v': 26, 'w': {'u': -26}}, 'k27': {'v': 27, 'w': {'u': -27}}, 'k28': {'v': 28, 'w': {'u': -28}}, 'k29': {'v': 29, 'w': {'u': -29}}, 'k30': {'v': 30, 'w': {'u': -30}}, 'k31': {'v': 31, 'w': {'u': -31}}, 'k32': {'v': 32, 'w': {'u': -32}}, 'k33': {'v': 33, 'w': {'u': -33}}, 'k34': {'v': 34, 'w': {'u': -34}}, 'k35': {'v': 35, 'w': {'u': -35}}, 'k36': {'v': 36, 'w': {'u': -36}}, 'k37': {'v': 37, 'w': {'u': -37}}, 'k38': {'v': 38, 'w': {'u': -38}}, 'k39': {'v': 39, 'w': {'u': -39}}, 'k40': {'v': 40, 'w': {'u': -40}}, 'k41': {'v': 41, 'w': {'u': -41}}, 'k42': {'v': 42, 'w': {'u': -42}}, 'k43': {'v': 43, 'w': {'u': -43}}, 'k44': {'v': 44, 'w': {'u': -44}}, 'k45': {'v': 45, 'w': {'u': -45}}, 'k46': {'v': 46, 'w': {'u': -46}}, 'k47': {'v': 47, 'w': {'u': -47}}, 'k48': {'v': 48, 'w': {'u': -48}}, 'k49': {'v': 49, 'w': {'u': -49}}, 'k50': {'v': 50, 'w': {'u': -50}}, 'k51': {'v': 51, 'w': {'u': -51}}, 'k52': {'v': 52, 'w': {'u': -52}}, 'k53': {'v': 53, 'w': {'u': -53}}, 'k54': {'v': 54, 'w': {'u': -54}}, 'k55': {'v': 55, 'w': {'u': -55}}, 'k56': {'v': 56, 'w': {'u': -56}}, 'k57': {'v': 57, 'w': {'u': -57}}, 'k58': {'v': 58, 'w': {'u': -58}}, 'k59': {'v': 59, 'w': {'u': -59}}}"
+expected_output = "{'k59.w.u': -59, 'k59.v': 59, 'k58.w.u': -58, 'k58.v': 58, 'k57.w.u': -57, 'k57.v': 57, 'k56.w.u': -56, 'k56.v': 56, 'k55.w.u': -55, 'k55.v': 55, 'k54.w.u': -54, 'k54.v': 54, 'k53.w.u': -53, 'k53.v': 53, 'k52.w.u': -52, 'k52.v': 52, 'k51.w.u': -51, 'k51.v': 51, 'k50.w.u': -50, 'k50.v': 50, 'k49.w.u': -49, 'k49.v': 49, 'k48.w.u': -48, 'k48.v': 48, 'k47.w.u': -47, 'k47.v': 47, 'k46.w.u': -46, 'k46.v': 46, 'k45.w.u': -45, 'k45.v': 45, 'k44.w.u': -44, 'k44.v': 44, 'k43.w.u': -43, 'k43.v': 43, 'k42.w.u': -42, 'k42.v': 42, 'k41.w.u': -41, 'k41.v': 41, 'k40.w.u': -40, 'k40.v': 40, 'k39.w.u': -39, 'k39.v': 39, 'k38.w.u': -38, 'k38.v': 38, 'k37.w.u': -37, 'k37.v': 37, 'k36.w.u': -36, 'k36.v': 36, 'k35.w.u': -35, 'k35.v': 35, 'k34.w.u': -34, 'k34.v': 34, 'k33.w.u': -33, 'k33.v': 33, 'k32.w.u': -32, 'k32.v': 32, 'k31.w.u': -31, 'k31.v': 31, 'k30.w.u': -30, 'k30.v': 30, 'k29.w.u': -29, 'k29.v': 29, 'k28.w.u': -28, 'k28.v': 28, 'k27.w.u': -27, 'k27.v': 27, 'k26.w.u': -26, 'k26.v': 26, 'k25.w.u': -25, 'k25.v': 25, 'k24.w.u': -24, 'k24.v': 24, 'k23.w.u': -23, 'k23.v': 23, 'k22.w.u': -22, 'k22.v': 22, 'k21.w.u': -21, 'k21.v': 21, 'k20.w.u': -20, 'k20.v': 20, 'k19.w.u': -19, 'k19.v': 19, 'k18.w.u': -18, 'k18.v': 18, 'k17.w.u': -17, 'k17.v': 17, 'k16.w.u': -16, 'k16.v': 16, 'k15.w.u': -15, 'k15.v': 15, 'k14.w.u': -14, 'k14.v': 14, 'k13.w.u': -13, 'k13.v': 13, 'k12.w.u': -12, 'k12.v': 12, 'k11.w.u': -11, 'k11.v': 11, 'k10.w.u': -10, 'k10.v': 10, 'k9.w.u': -9, 'k9.v': 9, 'k8.w.u': -8, 'k8.v': 8, 'k7.w.u': -7, 'k7.v': 7, 'k6.w.u': -6, 'k6.v': 6, 'k5.w.u': -5, 'k5.v': 5, 'k4.w.u': -4, 'k4.v': 4, 'k3.w.u': -3, 'k3.v': 3, 'k2.w.u': -2, 'k2.v': 2, 'k1.w.u': -1, 'k1.v': 1, 'k0.w.u': 0, 'k0.v': 0}"
+is_hidden = true

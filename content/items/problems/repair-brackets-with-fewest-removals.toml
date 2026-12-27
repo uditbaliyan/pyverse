@@ -1,0 +1,167 @@
+uid = "problem:repair-brackets-with-fewest-removals"
+slug = "repair-brackets-with-fewest-removals"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Repair the Brackets"
+difficulty = "hard"
+function_name = "repair_brackets"
+function_signature = "(text: str) -> list[str]"
+trace_case = 1
+patterns = ["Backtracking", "Strings"]
+techniques = ["Recursion", "Counter Variable", "Sets"]
+constraints = ["0 <= len(text) <= 18", "text holds (, ) and lowercase letters"]
+description = "<p>Remove as few brackets as possible so that the rest are correctly matched. Return every different string that can result, in sorted order. Letters are never removed.</p>"
+starter_code = '''
+def repair_brackets(text: str) -> list[str]:
+    # Work out first how many of each bracket must go.
+    pass
+'''
+solution_code = '''
+def repair_brackets(text: str) -> list[str]:
+    extra_open = extra_close = 0
+    for char in text:
+        if char == "(":
+            extra_open += 1
+        elif char == ")":
+            if extra_open:
+                extra_open -= 1
+            else:
+                extra_close += 1
+    found = set()
+
+    def search(i: int, kept: str, depth: int, drop_open: int, drop_close: int) -> None:
+        if i == len(text):
+            if depth == 0 and drop_open == 0 and drop_close == 0:
+                found.add(kept)
+            return
+        char = text[i]
+        if char == "(":
+            if drop_open:
+                search(i + 1, kept, depth, drop_open - 1, drop_close)
+            search(i + 1, kept + char, depth + 1, drop_open, drop_close)
+        elif char == ")":
+            if drop_close:
+                search(i + 1, kept, depth, drop_open, drop_close - 1)
+            if depth:
+                search(i + 1, kept + char, depth - 1, drop_open, drop_close)
+        else:
+            search(i + 1, kept + char, depth, drop_open, drop_close)
+
+    search(0, "", 0, extra_open, extra_close)
+    return sorted(found)
+'''
+
+[[examples]]
+input = "text = '()())()'"
+output = "['(())()', '()()()']"
+note = "One closing bracket must go, and there are two distinct outcomes."
+
+[[examples]]
+input = "text = '(a)())()'"
+output = "['(a())()', '(a)()()']"
+note = "The same, with a letter kept in place."
+
+[[hints]]
+text = "<p>Can you tell how many brackets must be removed before searching?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Yes: unmatched closers and unmatched openers, from one scan.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Search only removals within that budget, never letting the depth go negative, and collect into a set.</p>"
+
+[[approaches]]
+name = "Try removal counts in order"
+description = "<p>For 0, 1, 2 removals and so on, test every choice until some result is balanced.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+code = '''
+from itertools import combinations
+
+def repair_brackets(text: str) -> list[str]:
+    def balanced(word: str) -> bool:
+        depth = 0
+        for char in word:
+            depth += (char == "(") - (char == ")")
+            if depth < 0:
+                return False
+        return depth == 0
+
+    brackets = [i for i, char in enumerate(text) if char in "()"]
+    for count in range(len(brackets) + 1):
+        found = set()
+        for gone in combinations(brackets, count):
+            word = "".join(c for i, c in enumerate(text) if i not in gone)
+            if balanced(word):
+                found.add(word)
+        if found:
+            return sorted(found)
+    return [text]
+'''
+pythonic = "<p>Subtracting two comparisons moves the depth up or down.</p>"
+
+[[approaches]]
+name = "Backtracking with a removal budget"
+description = "<p>Knowing the minimum in advance, together with the depth test, prunes branches that cannot succeed.</p>"
+time_complexity = "O(n * 2^n)"
+space_complexity = "O(n * 2^n)"
+is_optimal = true
+pythonic = "<p>A <code>set</code> merges identical results reached by removing different brackets.</p>"
+
+[[trace_notes]]
+line = 10
+note = "A closer with nothing to match must be removed."
+
+[[trace_notes]]
+line = 16
+note = "Balanced, with the whole budget used."
+
+[[trace_predictions]]
+line = 31
+question = "What is <code>(extra_open, extra_close)</code> the first time this line is about to run?"
+answer = "(0, 1)"
+
+[[test_cases]]
+input = "'()())()'"
+expected_output = "['(())()', '()()()']"
+
+[[test_cases]]
+input = "'(a)())()'"
+expected_output = "['(a())()', '(a)()()']"
+
+[[test_cases]]
+input = "''"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "')('"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "['abc']"
+is_hidden = true
+
+[[test_cases]]
+input = "'(((('"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "'(a(b)'"
+expected_output = "['(ab)', 'a(b)']"
+is_hidden = true
+
+[[test_cases]]
+input = "'))(())(('"
+expected_output = "['(())']"
+is_hidden = true
+
+[[test_cases]]
+input = "'(()(()(()(()(()('"
+expected_output = "['(()(()()))', '(()(())())', '(()(()))()', '(()()(()))', '(()()()())', '(()()())()', '(()())(())', '(()())()()', '(())(()())', '(())(())()', '(())()(())', '(())()()()', '()(()(()))', '()(()()())', '()(()())()', '()(())(())', '()(())()()', '()()(()())', '()()(())()', '()()()(())', '()()()()()']"
+is_hidden = true

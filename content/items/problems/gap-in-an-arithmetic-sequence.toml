@@ -1,0 +1,126 @@
+uid = "problem:gap-in-an-arithmetic-sequence"
+slug = "gap-in-an-arithmetic-sequence"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "The Gap in an Arithmetic Sequence"
+function_name = "missing_term"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Math"]
+techniques = ["Integer Division", "Index Arithmetic"]
+constraints = ["3 <= len(nums) <= 10^5", "-10^12 <= nums[i] <= 10^12", "Exactly one term, not the first or last, was removed from a sequence with a non-zero common difference."]
+description = "<p><code>nums</code> was an arithmetic sequence until one term from the middle was removed. Return the missing term in O(log n) time.</p>"
+starter_code = '''
+def missing_term(nums: list[int]) -> int:
+    # Where do values stop matching their positions?
+    pass
+'''
+solution_code = '''
+def missing_term(nums: list[int]) -> int:
+    step = (nums[-1] - nums[0]) // len(nums)
+    low, high = 0, len(nums) - 1
+    while low < high:
+        mid = (low + high) // 2
+        if nums[mid] == nums[0] + mid * step:
+            low = mid + 1
+        else:
+            high = mid
+    return nums[0] + low * step
+'''
+
+[[examples]]
+input = "nums = [2, 4, 8, 10, 12]"
+output = "6"
+note = "The step is 2 and 6 is missing."
+
+[[examples]]
+input = "nums = [15, 12, 9, 3]"
+output = "6"
+note = "The step is -3 and 6 is missing."
+
+[[hints]]
+text = "<p>The full sequence had one more term. How large is its step?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Before the gap, <code>nums[i]</code> equals first plus i times step; after it, it does not.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Binary search for the first index where that equality fails.</p>"
+
+[[approaches]]
+name = "Check neighbours"
+description = "<p>Walk the list until a jump is not one step.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+code = '''
+def missing_term(nums: list[int]) -> int:
+    step = (nums[-1] - nums[0]) // len(nums)
+    return next(a + step for a, b in zip(nums, nums[1:]) if b - a != step)
+'''
+pythonic = "<p><code>next</code> takes the first bad pair.</p>"
+
+[[approaches]]
+name = "Binary search on position"
+description = "<p>Matching positions form a prefix of the list, so the boundary can be found by halving.</p>"
+time_complexity = "O(log n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>//</code> is exact here because the difference is a multiple of the list length.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Is this term still where it should be?"
+
+[[trace_notes]]
+line = 10
+note = "low is the position of the missing term."
+
+[[trace_predictions]]
+line = 6
+question = "What is <code>(mid, step)</code> the first time this line is about to run?"
+answer = "(2, 2)"
+
+[[test_cases]]
+input = "[2, 4, 8, 10, 12]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[15, 12, 9, 3]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[1, 2, 4]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[-7, -3, 5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 30, 40]"
+expected_output = "20"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 5, 15, 20, 25, 30]"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "[100, 70, 40, -20]"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 7, 11]"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129, 132, 135, 138, 141, 144, 147, 150, 153, 156, 159, 162, 165, 168, 171, 174, 177, 180, 183, 186, 189, 192, 195, 198, 201, 204, 207, 210, 213, 216, 219, 222, 225, 228, 231, 234, 237, 240, 243, 246, 249, 252, 255, 258, 261, 264, 267, 270, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 312, 315, 318, 321, 324, 327, 330, 333, 336, 339, 342, 345, 348, 351, 354, 357, 360, 363, 366, 369, 372, 375, 378, 381, 384, 387, 390, 393, 396, 399, 402, 405, 408, 411, 414, 417, 420, 423, 426, 429, 432, 435, 438, 441, 444, 447, 450, 453, 456, 459, 462, 465, 468, 471, 474, 477, 480, 483, 486, 489, 492, 495, 498, 501, 504, 507, 510, 513, 516, 522, 525, 528, 531, 534, 537, 540, 543, 546, 549, 552, 555, 558, 561, 564, 567, 570, 573, 576, 579, 582, 585, 588, 591, 594, 597, 600, 603, 606, 609, 612, 615, 618, 621, 624, 627, 630, 633, 636, 639, 642, 645, 648, 651, 654, 657, 660, 663, 666, 669, 672, 675, 678, 681, 684, 687, 690, 693, 696, 699, 702, 705, 708, 711, 714, 717, 720, 723, 726, 729, 732, 735, 738, 741, 744, 747, 750, 753, 756, 759, 762, 765, 768, 771, 774, 777, 780, 783, 786, 789, 792, 795, 798, 801, 804, 807, 810, 813, 816, 819, 822, 825, 828, 831, 834, 837, 840, 843, 846, 849, 852, 855, 858, 861, 864, 867, 870, 873, 876, 879, 882, 885, 888, 891, 894, 897]"
+expected_output = "519"
+is_hidden = true

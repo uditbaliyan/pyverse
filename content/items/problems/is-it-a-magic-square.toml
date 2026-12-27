@@ -1,0 +1,128 @@
+uid = "problem:is-it-a-magic-square"
+slug = "is-it-a-magic-square"
+subject = "python-basics/matrices"
+topic = "practice/matrix-patterns"
+title = "Is It a Magic Square?"
+function_name = "is_magic_square"
+function_signature = "(grid: list[list[int]]) -> bool"
+trace_case = 1
+patterns = ["Matrix", "Math"]
+techniques = ["Builtins", "Early Return"]
+constraints = ["1 <= n <= 100, where grid has n rows and n columns", "-10^4 <= grid[r][c] <= 10^4"]
+description = "<p>Return <code>True</code> if every row, every column and both main diagonals of the square grid add up to the same total. Values may repeat.</p>"
+starter_code = '''
+def is_magic_square(grid: list[list[int]]) -> bool:
+    # Gather all the line sums.
+    pass
+'''
+solution_code = '''
+def is_magic_square(grid: list[list[int]]) -> bool:
+    n = len(grid)
+    target = sum(grid[0])
+    for line in [*grid, *zip(*grid)]:
+        if sum(line) != target:
+            return False
+    down = sum(grid[i][i] for i in range(n))
+    up = sum(grid[i][n - 1 - i] for i in range(n))
+    return down == target == up
+'''
+
+[[examples]]
+input = "grid = [[2, 7, 6], [9, 5, 1], [4, 3, 8]]"
+output = "True"
+note = "All eight lines total 15."
+
+[[examples]]
+input = "grid = [[1, 2], [2, 1]]"
+output = "False"
+note = "Rows and columns total 3, but one diagonal totals 2."
+
+[[hints]]
+text = "<p>How many lines must agree, and what are they?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Use the first row as the target and compare every other line with it.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The anti-diagonal uses column <code>n - 1 - i</code>.</p>"
+
+[[approaches]]
+name = "Collect every sum in a set"
+description = "<p>Put all line sums into a set and check that it has one member. It never stops early.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+code = '''
+def is_magic_square(grid: list[list[int]]) -> bool:
+    n = len(grid)
+    lines = [*grid, *zip(*grid)]
+    lines.append([grid[i][i] for i in range(n)])
+    lines.append([grid[i][n - 1 - i] for i in range(n)])
+    return len({sum(line) for line in lines}) == 1
+'''
+pythonic = "<p>A set comprehension removes equal sums automatically.</p>"
+
+[[approaches]]
+name = "Stop at the first mismatch"
+description = "<p>Compare rows and columns against the first row, then check the two diagonals.</p>"
+time_complexity = "O(n^2)"
+space_complexity = "O(n^2)"
+is_optimal = true
+pythonic = "<p><code>[*grid, *zip(*grid)]</code> joins rows and columns into one list, and <code>down == target == up</code> chains the final test.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Rows first, then columns."
+
+[[trace_notes]]
+line = 9
+note = "The diagonals are the last two lines."
+
+[[trace_predictions]]
+line = 5
+question = "What is <code>(line, target)</code> the first time this line is about to run?"
+answer = "([2, 7, 6], 15)"
+
+[[test_cases]]
+input = "[[2, 7, 6], [9, 5, 1], [4, 3, 8]]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 2], [2, 1]]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[3, 3], [3, 3]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 1], [1, -1]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 5, 9], [6, 7, 2], [8, 3, 4]]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[8, 1, 6], [3, 5, 7], [4, 9, 2]]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]]"
+expected_output = "True"
+is_hidden = true
