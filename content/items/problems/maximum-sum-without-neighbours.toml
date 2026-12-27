@@ -1,0 +1,108 @@
+uid = "problem:maximum-sum-without-neighbours"
+slug = "maximum-sum-without-neighbours"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Largest Sum With No Two Adjacent"
+difficulty = "medium"
+function_name = "max_non_adjacent"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["Running Maximum"]
+constraints = ["1 <= nums.length <= 10^5", "0 <= nums[i] <= 10^4"]
+description = "<p>Choose elements of <code>nums</code>, never two neighbours, and return the largest possible sum.</p>"
+starter_code = '''
+def max_non_adjacent(nums: list[int]) -> int:
+    # Max sum of non-adjacent elements.
+    pass
+'''
+solution_code = '''
+def max_non_adjacent(nums: list[int]) -> int:
+    take, skip = 0, 0
+    for x in nums:
+        take, skip = skip + x, max(take, skip)
+    return max(take, skip)
+'''
+
+[[examples]]
+input = "nums = [5, 5, 10, 100, 10, 5]"
+output = "110"
+
+[[examples]]
+input = "nums = [3, 2, 7, 10]"
+output = "13"
+
+[[hints]]
+text = "<p>At each element you either take it or skip it.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Taking it forces skipping the one before.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the best with and without the previous element.</p>"
+
+[[approaches]]
+name = "Take or skip"
+description = "<p>Recurse on both choices.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(n)"
+code = '''
+def max_non_adjacent(nums: list[int]) -> int:
+    def best(i):
+        if i >= len(nums):
+            return 0
+        return max(best(i + 1), nums[i] + best(i + 2))
+    return best(0)
+'''
+pythonic = "<p>Skipping two indices after taking enforces the rule.</p>"
+
+[[approaches]]
+name = "Two running values"
+description = "<p>Constant space.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Tuple assignment uses both old values at once.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Taking x must build on a skip."
+
+[[trace_notes]]
+line = 5
+note = "The last element may be taken or not."
+
+[[trace_predictions]]
+line = 4
+question = "What is take after the first element 5?"
+answer = "5"
+
+[[test_cases]]
+input = "[5, 5, 10, 100, 10, 5]"
+expected_output = "110"
+
+[[test_cases]]
+input = "[3, 2, 7, 10]"
+expected_output = "13"
+
+[[test_cases]]
+input = "[4]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1, 1, 2]"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 1]"
+expected_output = "4"
+is_hidden = true

@@ -1,0 +1,105 @@
+uid = "problem:all-subsequences-of-a-string"
+slug = "all-subsequences-of-a-string"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "All Subsequences of a String"
+difficulty = "medium"
+function_name = "subsequences"
+function_signature = "(s: str) -> list[str]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Backtracking", "Recursion"]
+techniques = ["Backtracking"]
+constraints = ["0 <= s.length <= 15"]
+description = "<p>Return every subsequence of <code>s</code>, including the empty string. Choose by position, so repeated characters can give repeated entries. Any order is accepted.</p>"
+starter_code = '''
+def subsequences(s: str) -> list[str]:
+    # All 2^n subsequences, duplicates included.
+    pass
+'''
+solution_code = '''
+def subsequences(s: str) -> list[str]:
+    found = [""]
+    for ch in s:
+        found += [part + ch for part in found]
+    return found
+'''
+
+[[examples]]
+input = "s = 'abc'"
+output = "['', 'a', 'b', 'ab', 'c', 'ac', 'bc', 'abc']"
+
+[[examples]]
+input = "s = 'aa'"
+output = "['', 'a', 'a', 'aa']"
+
+[[hints]]
+text = "<p>Each character is either kept or dropped.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Extend every subsequence found so far with the next character.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Start with [''] and double the list once per character.</p>"
+
+[[approaches]]
+name = "Bit masks"
+description = "<p>Each number below 2ⁿ selects positions.</p>"
+time_complexity = "O(n·2ⁿ)"
+space_complexity = "O(n·2ⁿ)"
+code = '''
+def subsequences(s: str) -> list[str]:
+    return ["".join(ch for i, ch in enumerate(s) if mask >> i & 1) for mask in range(1 << len(s))]
+'''
+pythonic = "<p><code>mask &gt;&gt; i &amp; 1</code> reads bit <code>i</code>.</p>"
+
+[[approaches]]
+name = "Doubling"
+description = "<p>Each character copies the list with itself appended.</p>"
+time_complexity = "O(n·2ⁿ)"
+space_complexity = "O(n·2ⁿ)"
+is_optimal = true
+pythonic = "<p>The comprehension is built fully before <code>+=</code> extends the list.</p>"
+
+[[trace_notes]]
+line = 2
+note = "The empty subsequence always exists."
+
+[[trace_notes]]
+line = 4
+note = "Old entries drop ch, new ones keep it."
+
+[[trace_predictions]]
+line = 4
+question = "What is found after the first character of 'abc'?"
+answer = "['', 'a']"
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "['', 'a', 'b', 'ab', 'c', 'ac', 'bc', 'abc']"
+
+[[test_cases]]
+input = "'aa'"
+expected_output = "['', 'a', 'a', 'aa']"
+
+[[test_cases]]
+input = "''"
+expected_output = "['']"
+is_hidden = true
+
+[[test_cases]]
+input = "'z'"
+expected_output = "['', 'z']"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcd'"
+expected_output = "['', 'a', 'b', 'ab', 'c', 'ac', 'bc', 'abc', 'd', 'ad', 'bd', 'abd', 'cd', 'acd', 'bcd', 'abcd']"
+is_hidden = true
+
+[[test_cases]]
+input = "'aba'"
+expected_output = "['', 'a', 'b', 'ab', 'a', 'aa', 'ba', 'aba']"
+is_hidden = true

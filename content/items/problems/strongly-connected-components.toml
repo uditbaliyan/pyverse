@@ -1,0 +1,145 @@
+uid = "problem:strongly-connected-components"
+slug = "strongly-connected-components"
+subject = "dsa/graphs"
+topic = "practice/graphs"
+title = "Strongly Connected Components"
+difficulty = "hard"
+function_name = "components"
+function_signature = "(n: int, edges: list[list[int]]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Stack"]
+techniques = ["Stack", "Two Pass"]
+constraints = ["1 <= n <= 500", "0 <= edges.length <= 5000"]
+description = "<p>A strongly connected component of a directed graph is a largest group of vertices in which each one can reach every other.</p><p>Vertices are numbered from 0 to <code>n - 1</code> and <code>[u, v]</code> is an edge from <code>u</code> to <code>v</code>. Return all components, each sorted, ordered by their smallest vertex.</p>"
+starter_code = '''
+def components(n: int, edges: list[list[int]]) -> list[list[int]]:
+    # Sorted components, ordered by smallest member.
+    pass
+'''
+solution_code = '''
+def components(n: int, edges: list[list[int]]) -> list[list[int]]:
+    forward = [[] for _ in range(n)]
+    backward = [[] for _ in range(n)]
+    for u, v in edges:
+        forward[u].append(v)
+        backward[v].append(u)
+
+    order, seen = [], set()
+    for start in range(n):
+        stack = [(start, False)]
+        while stack:
+            u, done = stack.pop()
+            if done:
+                order.append(u)
+            elif u not in seen:
+                seen.add(u)
+                stack.append((u, True))
+                stack.extend((v, False) for v in forward[u])
+
+    result, placed = [], set()
+    for start in reversed(order):
+        if start in placed:
+            continue
+        group, stack = [], [start]
+        placed.add(start)
+        while stack:
+            u = stack.pop()
+            group.append(u)
+            for v in backward[u]:
+                if v not in placed:
+                    placed.add(v)
+                    stack.append(v)
+        result.append(sorted(group))
+    return sorted(result)
+'''
+
+[[examples]]
+input = "n = 5, edges = [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4]]"
+output = "[[0, 1, 2], [3], [4]]"
+
+[[examples]]
+input = "n = 3, edges = [[0, 1], [1, 0]]"
+output = "[[0, 1], [2]]"
+
+[[hints]]
+text = "<p>Vertices u and v belong together when each can reach the other.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Kosaraju: record vertices by DFS finishing time, then search the reversed graph.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Process the reversed graph in decreasing finishing order; each new search collects one component.</p>"
+
+[[approaches]]
+name = "Mutual reachability"
+description = "<p>Compute what each vertex reaches and group mutual pairs.</p>"
+time_complexity = "O(n²·e)"
+space_complexity = "O(n²)"
+code = '''
+def components(n: int, edges: list[list[int]]) -> list[list[int]]:
+    reach = []
+    for start in range(n):
+        seen = {start}
+        stack = [start]
+        while stack:
+            u = stack.pop()
+            for a, b in edges:
+                if a == u and b not in seen:
+                    seen.add(b)
+                    stack.append(b)
+        reach.append(seen)
+    groups = {tuple(v for v in range(n) if v in reach[u] and u in reach[v]) for u in range(n)}
+    return [list(g) for g in sorted(groups)]
+'''
+pythonic = "<p>Tuples are hashable, so a set comprehension removes duplicate groups.</p>"
+
+[[approaches]]
+name = "Kosaraju"
+description = "<p>Two depth-first passes, the second on reversed edges.</p>"
+time_complexity = "O(n + e) plus sorting"
+space_complexity = "O(n + e)"
+is_optimal = true
+pythonic = "<p>Stack entries that pair a vertex with a <code>done</code> flag replace recursion: the <code>True</code> entry is popped only after all descendants.</p>"
+
+[[trace_notes]]
+line = 14
+note = "Finished vertices are recorded after their descendants."
+
+[[trace_notes]]
+line = 33
+note = "One search of the reversed graph is exactly one component."
+
+[[trace_predictions]]
+line = 33
+question = "What is the first component found?"
+answer = "[0, 1, 2]"
+
+[[test_cases]]
+input = "5, [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4]]"
+expected_output = "[[0, 1, 2], [3], [4]]"
+
+[[test_cases]]
+input = "3, [[0, 1], [1, 0]]"
+expected_output = "[[0, 1], [2]]"
+
+[[test_cases]]
+input = "1, []"
+expected_output = "[[0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, []"
+expected_output = "[[0], [1], [2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, [[0, 1], [1, 2], [2, 3], [3, 0]]"
+expected_output = "[[0, 1, 2, 3]]"
+is_hidden = true
+
+[[test_cases]]
+input = "6, [[0, 1], [1, 0], [2, 3], [3, 4], [4, 2], [4, 5]]"
+expected_output = "[[0, 1], [2, 3, 4], [5]]"
+is_hidden = true

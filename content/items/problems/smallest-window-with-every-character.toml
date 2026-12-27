@@ -1,0 +1,121 @@
+uid = "problem:smallest-window-with-every-character"
+slug = "smallest-window-with-every-character"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Smallest Window With Every Character"
+difficulty = "medium"
+function_name = "smallest_window"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Sliding Window", "Hash Map"]
+techniques = ["Dict Counting", "Shrinking Window"]
+constraints = ["1 <= s.length <= 10^5"]
+description = "<p>Return the length of the shortest substring of <code>s</code> that contains every distinct character of <code>s</code> at least once.</p>"
+starter_code = '''
+def smallest_window(s: str) -> int:
+    # Length of the shortest substring with all distinct characters.
+    pass
+'''
+solution_code = '''
+def smallest_window(s: str) -> int:
+    need = len(set(s))
+    counts: dict[str, int] = {}
+    best, left = len(s), 0
+    for right, ch in enumerate(s):
+        counts[ch] = counts.get(ch, 0) + 1
+        while len(counts) == need:
+            best = min(best, right - left + 1)
+            counts[s[left]] -= 1
+            if not counts[s[left]]:
+                del counts[s[left]]
+            left += 1
+    return best
+'''
+
+[[examples]]
+input = "s = 'aabcbcdbca'"
+output = "4"
+
+[[examples]]
+input = "s = 'aaab'"
+output = "2"
+
+[[hints]]
+text = "<p>First find how many distinct characters there are.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Grow a window until it has them all.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Then shrink from the left while it still does.</p>"
+
+[[approaches]]
+name = "Every start"
+description = "<p>Extend until complete.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(k)"
+code = '''
+def smallest_window(s: str) -> int:
+    need = len(set(s))
+    best = len(s)
+    for i in range(len(s)):
+        seen = set()
+        for j in range(i, len(s)):
+            seen.add(s[j])
+            if len(seen) == need:
+                best = min(best, j - i + 1)
+                break
+    return best
+'''
+pythonic = "<p><code>break</code> stops at the shortest window for this start.</p>"
+
+[[approaches]]
+name = "Grow and shrink"
+description = "<p>Each index enters and leaves once.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+pythonic = "<p>Deleting empty keys keeps <code>len(counts)</code> meaningful.</p>"
+
+[[trace_notes]]
+line = 6
+note = "The window takes in one character."
+
+[[trace_notes]]
+line = 8
+note = "A complete window: record it, then try shorter."
+
+[[trace_predictions]]
+line = 2
+question = "How many distinct characters are in 'aabcbcdbca'?"
+answer = "4"
+
+[[test_cases]]
+input = "'aabcbcdbca'"
+expected_output = "4"
+
+[[test_cases]]
+input = "'aaab'"
+expected_output = "2"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'abacaba'"
+expected_output = "3"
+is_hidden = true

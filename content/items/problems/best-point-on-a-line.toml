@@ -1,0 +1,120 @@
+uid = "problem:best-point-on-a-line"
+slug = "best-point-on-a-line"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Best Meeting Point on a Line"
+difficulty = "hard"
+function_name = "best_total_distance"
+function_signature = "(points: list[list[int]], a: int, b: int, c: int) -> float"
+comparator = "float_tolerance"
+trace_case = 2
+patterns = ["Binary Search", "Math"]
+techniques = ["Pivot Search"]
+constraints = ["1 <= points.length <= 100", "-100 <= coordinates, a, b, c <= 100", "b is not 0."]
+description = "<p>Choose a point on the line <code>a·x + b·y + c = 0</code> that minimises the sum of straight-line distances to all <code>points</code>. Return that minimum sum.</p>"
+starter_code = '''
+def best_total_distance(points: list[list[int]], a: int, b: int, c: int) -> float:
+    # Minimum total distance from a point on ax+by+c=0.
+    pass
+'''
+solution_code = '''
+from math import hypot
+
+def best_total_distance(points: list[list[int]], a: int, b: int, c: int) -> float:
+    total = lambda x: sum(hypot(x - px, -(a * x + c) / b - py) for px, py in points)
+    feet = [(b * (b * px - a * py) - a * c) / (a * a + b * b) for px, py in points]
+    low, high = min(feet), max(feet)
+    while high - low > 1e-7:
+        third = (high - low) / 3
+        low, high = (low, high - third) if total(low + third) < total(high - third) else (low + third, high)
+    return total(low)
+'''
+
+[[examples]]
+input = "points = [[1, 1], [5, 1]], a = 0, b = 1, c = -1"
+output = "4.0"
+
+[[examples]]
+input = "points = [[0, 1], [0, -1]], a = 0, b = 1, c = 0"
+output = "2.0"
+
+[[hints]]
+text = "<p>Express the point by its x coordinate alone.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The total distance is a convex function of x.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Ternary search between the perpendicular feet: compare two interior points and discard the worse third.</p>"
+
+[[approaches]]
+name = "Refine a grid"
+description = "<p>Sample, then zoom around the best sample.</p>"
+time_complexity = "O(rounds·samples·n)"
+space_complexity = "O(1)"
+code = '''
+from math import hypot
+
+def best_total_distance(points: list[list[int]], a: int, b: int, c: int) -> float:
+    def total(x):
+        y = -(a * x + c) / b
+        return sum(hypot(x - px, y - py) for px, py in points)
+    low, high = -100000.0, 100000.0
+    for _ in range(25):
+        step = (high - low) / 100
+        best = min((low + i * step for i in range(101)), key=total)
+        low, high = best - step, best + step
+    return total(best)
+'''
+pythonic = "<p><code>min</code> with a <code>key</code> picks the best sample.</p>"
+
+[[approaches]]
+name = "Ternary search"
+description = "<p>The best point lies between the outermost feet of the perpendiculars; shrink that range by a third each step.</p>"
+time_complexity = "O(n·log(range/eps))"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>hypot</code> gives the Euclidean length, and a conditional expression picks which third to drop.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Each point's perpendicular foot on the line; the optimum lies between the extreme ones."
+
+[[trace_notes]]
+line = 10
+note = "Both feet coincide here, so the range already has zero width and no narrowing is needed."
+
+[[trace_predictions]]
+line = 6
+question = "For points (0, 1) and (0, -1) on the line y = 0, how wide is the starting range?"
+answer = "0"
+
+[[test_cases]]
+input = "[[1, 1], [5, 1]], 0, 1, -1"
+expected_output = "4.0"
+
+[[test_cases]]
+input = "[[0, 1], [0, -1]], 0, 1, 0"
+expected_output = "2.0"
+
+[[test_cases]]
+input = "[[-3, -2], [-1, 0], [-1, 2], [1, 2], [3, 4]], 1, -1, -3"
+expected_output = "20.765235034641613"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0]], 0, 1, 0"
+expected_output = "2.8049677803698125e-22"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 3]], 1, 1, 0"
+expected_output = "3.5355339059327378"
+is_hidden = true
+
+[[test_cases]]
+input = "[[4, 4], [-4, 4], [0, -4]], 2, 1, 5"
+expected_output = "16.59328075370928"
+is_hidden = true

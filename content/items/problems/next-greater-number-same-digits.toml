@@ -1,0 +1,115 @@
+uid = "problem:next-greater-number-same-digits"
+slug = "next-greater-number-same-digits"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Next Greater Number With the Same Digits"
+difficulty = "medium"
+function_name = "next_greater_number"
+function_signature = "(number: str) -> str"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Pivot Search", "Reverse Slice"]
+constraints = ["1 <= number.length <= 10^5", "number contains only digits and has no leading zero."]
+description = "<p>Rearrange the digits of <code>number</code> into the smallest number that is strictly larger. Return it as a string, or <code>\"-1\"</code> if none exists.</p>"
+starter_code = '''
+def next_greater_number(number: str) -> str:
+    # Next larger arrangement of the digits, or "-1".
+    pass
+'''
+solution_code = '''
+def next_greater_number(number: str) -> str:
+    digits = list(number)
+    pivot = len(digits) - 2
+    while pivot >= 0 and digits[pivot] >= digits[pivot + 1]:
+        pivot -= 1
+    if pivot < 0:
+        return "-1"
+    other = len(digits) - 1
+    while digits[other] <= digits[pivot]:
+        other -= 1
+    digits[pivot], digits[other] = digits[other], digits[pivot]
+    digits[pivot + 1:] = digits[pivot + 1:][::-1]
+    return "".join(digits)
+'''
+
+[[examples]]
+input = "number = '218765'"
+output = "'251678'"
+
+[[examples]]
+input = "number = '1234'"
+output = "'1243'"
+
+[[hints]]
+text = "<p>The change should be as far to the right as possible.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Find the last digit that is smaller than its right neighbour.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Swap it with the smallest larger digit to its right, then reverse the tail.</p>"
+
+[[approaches]]
+name = "All arrangements"
+description = "<p>Take the smallest permutation above the input.</p>"
+time_complexity = "O(n·n!)"
+space_complexity = "O(n·n!)"
+code = '''
+from itertools import permutations
+
+def next_greater_number(number: str) -> str:
+    larger = ("".join(p) for p in permutations(number))
+    return min((c for c in larger if c > number), default="-1")
+'''
+pythonic = "<p>Equal-length digit strings compare like numbers.</p>"
+
+[[approaches]]
+name = "Pivot, swap, reverse"
+description = "<p>The next-permutation steps.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Assigning to a slice replaces the tail in place.</p>"
+
+[[trace_notes]]
+line = 5
+note = "This tail is already as large as it can be."
+
+[[trace_notes]]
+line = 12
+note = "The tail becomes as small as possible."
+
+[[trace_predictions]]
+line = 11
+question = "For 218765, what are the digits right after the swap?"
+answer = "['2', '5', '8', '7', '6', '1']"
+
+[[test_cases]]
+input = "'218765'"
+expected_output = "'251678'"
+
+[[test_cases]]
+input = "'1234'"
+expected_output = "'1243'"
+
+[[test_cases]]
+input = "'4321'"
+expected_output = "'-1'"
+is_hidden = true
+
+[[test_cases]]
+input = "'7'"
+expected_output = "'-1'"
+is_hidden = true
+
+[[test_cases]]
+input = "'534976'"
+expected_output = "'536479'"
+is_hidden = true
+
+[[test_cases]]
+input = "'115'"
+expected_output = "'151'"
+is_hidden = true

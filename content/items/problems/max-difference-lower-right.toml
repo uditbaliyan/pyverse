@@ -1,0 +1,113 @@
+uid = "problem:max-difference-lower-right"
+slug = "max-difference-lower-right"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Best Difference Down and to the Right"
+difficulty = "medium"
+function_name = "best_difference"
+function_signature = "(matrix: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming", "Matrix"]
+techniques = ["Reverse Iteration"]
+constraints = ["2 <= rows, columns <= 500", "-10^6 <= value <= 10^6"]
+description = "<p>Pick two cells <code>(a, b)</code> and <code>(c, d)</code> with <code>c &gt; a</code> and <code>d &gt; b</code>. Return the largest possible value of <code>matrix[c][d] - matrix[a][b]</code>. It may be negative.</p>"
+starter_code = '''
+def best_difference(matrix: list[list[int]]) -> int:
+    # Max of matrix[c][d] - matrix[a][b] with c > a and d > b.
+    pass
+'''
+solution_code = '''
+def best_difference(matrix: list[list[int]]) -> int:
+    cols = len(matrix[0])
+    below = [float("-inf")] * (cols + 1)
+    answer = float("-inf")
+    for row in reversed(matrix):
+        current = [float("-inf")] * (cols + 1)
+        for j in range(cols - 1, -1, -1):
+            answer = max(answer, below[j + 1] - row[j])
+            current[j] = max(row[j], below[j], current[j + 1])
+        below = current
+    return answer
+'''
+
+[[examples]]
+input = "matrix = [[1, 2], [3, 4]]"
+output = "3"
+
+[[examples]]
+input = "matrix = [[1, 2, -1, -4], [-8, -3, 4, 2], [3, 8, 6, 1]]"
+output = "16"
+
+[[hints]]
+text = "<p>For a fixed top-left cell you only need the largest value strictly below and right.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Precompute, from the bottom-right, the maximum of every bottom-right block.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>best[i][j] is the max of the cell and the two neighbouring blocks below and right.</p>"
+
+[[approaches]]
+name = "All pairs"
+description = "<p>Compare every valid pair.</p>"
+time_complexity = "O(r²c²)"
+space_complexity = "O(1)"
+code = '''
+def best_difference(matrix: list[list[int]]) -> int:
+    r, c = len(matrix), len(matrix[0])
+    return max(matrix[x][y] - matrix[a][b]
+               for a in range(r) for b in range(c)
+               for x in range(a + 1, r) for y in range(b + 1, c))
+'''
+pythonic = "<p>Chained <code>for</code> clauses express four nested loops.</p>"
+
+[[approaches]]
+name = "Suffix maxima"
+description = "<p>One sweep from the bottom-right keeps the best value of each block.</p>"
+time_complexity = "O(rc)"
+space_complexity = "O(c)"
+is_optimal = true
+pythonic = "<p><code>reversed(matrix)</code> walks rows bottom-up without copying.</p>"
+
+[[trace_notes]]
+line = 8
+note = "below[j + 1] is the largest value strictly down and right."
+
+[[trace_notes]]
+line = 10
+note = "This row becomes the block below the next one."
+
+[[trace_predictions]]
+line = 8
+question = "On the bottom row, what is answer after the first update?"
+answer = "-inf"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[[1, 2, -1, -4], [-8, -3, 4, 2], [3, 8, 6, 1]]"
+expected_output = "16"
+
+[[test_cases]]
+input = "[[9, 9], [9, 1]]"
+expected_output = "-8"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, 0, 0]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, 0], [0, 5]]"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+expected_output = "8"
+is_hidden = true

@@ -1,0 +1,112 @@
+uid = "problem:factorial-of-large-number"
+slug = "factorial-of-large-number"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Factorial as a List of Digits"
+difficulty = "medium"
+function_name = "factorial_digits"
+function_signature = "(n: int) -> list[int]"
+trace_case = 1
+patterns = ["Math", "Simulation"]
+techniques = ["Carry"]
+constraints = ["0 <= n <= 500"]
+description = "<p>Return the digits of <code>n!</code> as a list, most significant digit first.</p><p>Python integers never overflow, but the point of this exercise is to do the multiplication digit by digit, the way you would in a fixed-width language.</p>"
+starter_code = '''
+def factorial_digits(n: int) -> list[int]:
+    # Return the digits of n! from left to right.
+    pass
+'''
+solution_code = '''
+def factorial_digits(n: int) -> list[int]:
+    digits = [1]
+    for factor in range(2, n + 1):
+        carry = 0
+        for i, digit in enumerate(digits):
+            carry, digits[i] = divmod(digit * factor + carry, 10)
+        while carry:
+            carry, last = divmod(carry, 10)
+            digits.append(last)
+    return digits[::-1]
+'''
+
+[[examples]]
+input = "n = 5"
+output = "[1, 2, 0]"
+
+[[examples]]
+input = "n = 10"
+output = "[3, 6, 2, 8, 8, 0, 0]"
+
+[[hints]]
+text = "<p>Store the number as digits, with the ones place first.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Multiply every digit by the next factor and push the overflow to the left as a carry.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>After the digits are processed, keep appending <code>carry % 10</code> until the carry is 0, then reverse.</p>"
+
+[[approaches]]
+name = "Built-in big integer"
+description = "<p>Multiply with a Python int and split the text form.</p>"
+time_complexity = "O(n²·log n) digit work"
+space_complexity = "O(n log n)"
+code = '''
+def factorial_digits(n: int) -> list[int]:
+    total = 1
+    for factor in range(2, n + 1):
+        total *= factor
+    return [int(ch) for ch in str(total)]
+'''
+pythonic = "<p><code>str()</code> turns the big integer into characters that can be converted one by one.</p>"
+
+[[approaches]]
+name = "Digit array with carry"
+description = "<p>Do schoolbook multiplication on a little-endian digit list.</p>"
+time_complexity = "O(n²·log n)"
+space_complexity = "O(n log n)"
+is_optimal = true
+pythonic = "<p><code>divmod</code> gives the carry and the digit in one step; <code>[::-1]</code> returns a reversed copy.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Each place keeps one digit and passes the rest on."
+
+[[trace_notes]]
+line = 9
+note = "A leftover carry makes the number longer."
+
+[[trace_predictions]]
+line = 10
+question = "Before reversing, how are the digits of 5! = 120 stored?"
+answer = "[0, 2, 1]"
+
+[[test_cases]]
+input = "5"
+expected_output = "[1, 2, 0]"
+
+[[test_cases]]
+input = "10"
+expected_output = "[3, 6, 2, 8, 8, 0, 0]"
+
+[[test_cases]]
+input = "0"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "1"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "20"
+expected_output = "[2, 4, 3, 2, 9, 0, 2, 0, 0, 8, 1, 7, 6, 6, 4, 0, 0, 0, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "30"
+expected_output = "[2, 6, 5, 2, 5, 2, 8, 5, 9, 8, 1, 2, 1, 9, 1, 0, 5, 8, 6, 3, 6, 3, 0, 8, 4, 8, 0, 0, 0, 0, 0, 0, 0]"
+is_hidden = true

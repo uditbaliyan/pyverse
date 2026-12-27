@@ -1,0 +1,115 @@
+uid = "problem:floor-in-a-bst"
+slug = "floor-in-a-bst"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Floor in a BST"
+function_name = "floor_in_bst"
+function_signature = "(root: list[int | None], key: int) -> int | None"
+trace_case = 1
+patterns = ["Binary Search"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Return the largest value in the tree that is less than or equal to <code>key</code>, or <code>None</code> if every value is larger.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p><p>It is a binary search tree with distinct values: smaller keys are on the left, larger keys on the right.</p>"
+starter_code = '''
+def floor_in_bst(root: list[int | None], key: int) -> int | None:
+    # Largest value <= key, or None.
+    pass
+'''
+solution_code = '''
+def floor_in_bst(root: list[int | None], key: int) -> int | None:
+    best = None
+    i = 0
+    while i < len(root) and root[i] is not None:
+        if root[i] == key:
+            return key
+        if root[i] < key:
+            best = root[i]
+            i = 2 * i + 2
+        else:
+            i = 2 * i + 1
+    return best
+'''
+
+[[examples]]
+input = "root = [10, 5, 15, 2, 7, 12, 20], key = 8"
+output = "7"
+
+[[examples]]
+input = "root = [10, 5, 15, 2, 7, 12, 20], key = 10"
+output = "10"
+
+[[hints]]
+text = "<p>The ordering of a BST tells you which half can be ignored.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk down from the root, remembering the best qualifying value so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the current value qualifies, save it and move towards key; otherwise move the other way.</p>"
+
+[[approaches]]
+name = "Scan every node"
+description = "<p>Ignore the ordering and filter all values.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def floor_in_bst(root: list[int | None], key: int) -> int | None:
+    return max((x for x in root if x is not None and x <= key), default=None)
+'''
+pythonic = "<p><code>default=None</code> covers the case where nothing qualifies.</p>"
+
+[[approaches]]
+name = "Walk down the tree"
+description = "<p>Follow a single root-to-leaf path.</p>"
+time_complexity = "O(h)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Children are reached by index arithmetic, so no helper structure is needed.</p>"
+
+[[trace_notes]]
+line = 8
+note = "This value qualifies; look for one closer to key."
+
+[[trace_notes]]
+line = 5
+note = "An exact match cannot be beaten."
+
+[[trace_predictions]]
+line = 8
+question = "What is the first candidate kept?"
+answer = "5"
+
+[[test_cases]]
+input = "[10, 5, 15, 2, 7, 12, 20], 8"
+expected_output = "7"
+
+[[test_cases]]
+input = "[10, 5, 15, 2, 7, 12, 20], 10"
+expected_output = "10"
+
+[[test_cases]]
+input = "[10, 5, 15], 1"
+expected_output = "None"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 5, 15], 99"
+expected_output = "15"
+is_hidden = true
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "None"
+is_hidden = true
+
+[[test_cases]]
+input = "[4], 4"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[8, 4, 12, 2, 6, 10, 14], 13"
+expected_output = "12"
+is_hidden = true

@@ -1,0 +1,103 @@
+uid = "problem:common-elements-in-all-rows"
+slug = "common-elements-in-all-rows"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Values Present in Every Row"
+function_name = "common_in_rows"
+function_signature = "(matrix: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Hash Set", "Matrix"]
+techniques = ["Set"]
+constraints = ["1 <= rows, columns <= 400"]
+description = "<p>Return the values that appear in <strong>every</strong> row of <code>matrix</code>, each once, in increasing order.</p>"
+starter_code = '''
+def common_in_rows(matrix: list[list[int]]) -> list[int]:
+    # Sorted values common to all rows.
+    pass
+'''
+solution_code = '''
+def common_in_rows(matrix: list[list[int]]) -> list[int]:
+    common = set(matrix[0])
+    for row in matrix[1:]:
+        common &= set(row)
+    return sorted(common)
+'''
+
+[[examples]]
+input = "matrix = [[1, 2, 1, 4, 8], [3, 7, 8, 5, 4], [8, 7, 7, 4, 1], [8, 4, 9, 3, 2]]"
+output = "[4, 8]"
+
+[[examples]]
+input = "matrix = [[1, 2], [3, 4]]"
+output = "[]"
+
+[[hints]]
+text = "<p>Start with the values of the first row.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Each further row can only remove candidates.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Intersect the candidate set with every row.</p>"
+
+[[approaches]]
+name = "Check each candidate"
+description = "<p>Test each first-row value against all rows.</p>"
+time_complexity = "O(r·c²)"
+space_complexity = "O(c)"
+code = '''
+def common_in_rows(matrix: list[list[int]]) -> list[int]:
+    return sorted({x for x in matrix[0] if all(x in row for row in matrix)})
+'''
+pythonic = "<p><code>all</code> stops at the first row missing the value.</p>"
+
+[[approaches]]
+name = "Set intersection"
+description = "<p>Shrink one candidate set row by row.</p>"
+time_complexity = "O(rc)"
+space_complexity = "O(c)"
+is_optimal = true
+pythonic = "<p><code>&amp;=</code> keeps only members found in both sets.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Only first-row values can qualify."
+
+[[trace_notes]]
+line = 4
+note = "Drop whatever this row lacks."
+
+[[trace_predictions]]
+line = 4
+question = "After intersecting with the second row, what remains?"
+answer = "{4, 8}"
+
+[[test_cases]]
+input = "[[1, 2, 1, 4, 8], [3, 7, 8, 5, 4], [8, 7, 7, 4, 1], [8, 4, 9, 3, 2]]"
+expected_output = "[4, 8]"
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[2, 2], [2, 2]]"
+expected_output = "[2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[3, 1, 2]]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-1, 0], [0, -1]]"
+expected_output = "[-1, 0]"
+is_hidden = true

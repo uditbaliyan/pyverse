@@ -1,0 +1,125 @@
+uid = "problem:topological-sort"
+slug = "topological-sort"
+subject = "dsa/graphs"
+topic = "practice/graphs"
+title = "Topological Order of a Directed Graph"
+difficulty = "medium"
+function_name = "topological_order"
+function_signature = "(n: int, edges: list[list[int]]) -> list[int]"
+trace_case = 1
+patterns = ["Greedy"]
+techniques = ["Greedy", "Running Counter"]
+constraints = ["1 <= n <= 10^4", "0 <= edges.length <= 2 * 10^4"]
+description = "<p>There are <code>n</code> vertices numbered from 0. Each edge <code>[u, v]</code> says <code>u</code> must come before <code>v</code>.</p><p>Return the <strong>lexicographically smallest</strong> ordering of all vertices that respects every edge, or <code>[]</code> if a cycle makes it impossible.</p>"
+starter_code = '''
+def topological_order(n: int, edges: list[list[int]]) -> list[int]:
+    # Smallest valid ordering, or [] when there is a cycle.
+    pass
+'''
+solution_code = '''
+from heapq import heappop, heappush
+
+def topological_order(n: int, edges: list[list[int]]) -> list[int]:
+    following = [[] for _ in range(n)]
+    waiting = [0] * n
+    for u, v in edges:
+        following[u].append(v)
+        waiting[v] += 1
+    ready = [v for v in range(n) if waiting[v] == 0]
+    order = []
+    while ready:
+        u = heappop(ready)
+        order.append(u)
+        for v in following[u]:
+            waiting[v] -= 1
+            if waiting[v] == 0:
+                heappush(ready, v)
+    return order if len(order) == n else []
+'''
+
+[[examples]]
+input = "n = 6, edges = [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]"
+output = "[4, 5, 0, 2, 3, 1]"
+
+[[examples]]
+input = "n = 3, edges = [[0, 1], [1, 2], [2, 0]]"
+output = "[]"
+
+[[hints]]
+text = "<p>Which vertices could go first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count incoming edges. A vertex is available when its count reaches zero.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep the available vertices in a min-heap; if fewer than n come out, there is a cycle.</p>"
+
+[[approaches]]
+name = "Rescan for the smallest free vertex"
+description = "<p>Repeatedly pick the smallest vertex with no unplaced predecessor.</p>"
+time_complexity = "O(n²·e)"
+space_complexity = "O(n)"
+code = '''
+def topological_order(n: int, edges: list[list[int]]) -> list[int]:
+    left = set(range(n))
+    order = []
+    while left:
+        free = [v for v in left if not any(u in left and w == v for u, w in edges)]
+        if not free:
+            return []
+        order.append(min(free))
+        left.remove(order[-1])
+    return order
+'''
+pythonic = "<p>Set membership makes it cheap to ask whether a predecessor is still unplaced.</p>"
+
+[[approaches]]
+name = "Kahn with a min-heap"
+description = "<p>Release vertices as their prerequisites are placed.</p>"
+time_complexity = "O((n + e) log n)"
+space_complexity = "O(n + e)"
+is_optimal = true
+pythonic = "<p><code>heappop</code> always returns the smallest ready vertex. A list built in increasing order is already a valid heap.</p>"
+
+[[trace_notes]]
+line = 9
+note = "These have no prerequisites."
+
+[[trace_notes]]
+line = 1
+note = "All prerequisites of v are now placed."
+
+[[trace_predictions]]
+line = 12
+question = "Which vertex is placed first?"
+answer = "4"
+
+[[test_cases]]
+input = "6, [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]"
+expected_output = "[4, 5, 0, 2, 3, 1]"
+
+[[test_cases]]
+input = "3, [[0, 1], [1, 2], [2, 0]]"
+expected_output = "[]"
+
+[[test_cases]]
+input = "1, []"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, []"
+expected_output = "[0, 1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, [[2, 1], [1, 0]]"
+expected_output = "[2, 1, 0]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, [[0, 1], [2, 3], [3, 2]]"
+expected_output = "[]"
+is_hidden = true

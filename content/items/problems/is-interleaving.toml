@@ -1,0 +1,120 @@
+uid = "problem:is-interleaving"
+slug = "is-interleaving"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Is It a Shuffle of Two Strings?"
+difficulty = "medium"
+function_name = "is_shuffle"
+function_signature = "(a: str, b: str, c: str) -> bool"
+trace_case = 1
+patterns = ["Dynamic Programming", "Strings"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= a.length, b.length <= 100", "0 <= c.length <= 200"]
+description = "<p>Return <code>True</code> if <code>c</code> can be formed by interleaving <code>a</code> and <code>b</code>: it uses every character of both exactly once and keeps the characters of each in their original order.</p>"
+starter_code = '''
+def is_shuffle(a: str, b: str, c: str) -> bool:
+    # True if c interleaves a and b.
+    pass
+'''
+solution_code = '''
+def is_shuffle(a: str, b: str, c: str) -> bool:
+    if len(a) + len(b) != len(c):
+        return False
+    reach = [False] * (len(b) + 1)
+    for i in range(len(a) + 1):
+        for j in range(len(b) + 1):
+            if i == 0 and j == 0:
+                reach[j] = True
+                continue
+            from_a = i > 0 and reach[j] and a[i - 1] == c[i + j - 1]
+            from_b = j > 0 and reach[j - 1] and b[j - 1] == c[i + j - 1]
+            reach[j] = from_a or from_b
+    return reach[-1]
+'''
+
+[[examples]]
+input = "a = 'abc', b = 'de', c = 'adbec'"
+output = "True"
+
+[[examples]]
+input = "a = 'ab', b = 'cd', c = 'acdb'"
+output = "True"
+
+[[hints]]
+text = "<p>Greedy choice fails when both strings offer the same next character.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The state is how many characters of a and of b are used.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>c[i + j - 1] must come from a[i - 1] or b[j - 1].</p>"
+
+[[approaches]]
+name = "Try both sources"
+description = "<p>Recurse on whichever string can supply the next character.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(n)"
+code = '''
+def is_shuffle(a: str, b: str, c: str) -> bool:
+    if not c:
+        return not a and not b
+    return (a[:1] == c[0] and is_shuffle(a[1:], b, c[1:])) or (
+        b[:1] == c[0] and is_shuffle(a, b[1:], c[1:]))
+'''
+pythonic = "<p><code>a[:1]</code> is safe on an empty string.</p>"
+
+[[approaches]]
+name = "One-row table"
+description = "<p>reach[j] says whether the current prefix of a and j characters of b fit.</p>"
+time_complexity = "O(mn)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>and</code> short-circuits, so out-of-range indices are never read.</p>"
+
+[[trace_notes]]
+line = 10
+note = "The last character comes from a."
+
+[[trace_notes]]
+line = 11
+note = "Or from b."
+
+[[trace_predictions]]
+line = 8
+question = "What does the empty prefix report?"
+answer = "True"
+
+[[test_cases]]
+input = "'abc', 'de', 'adbec'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'ab', 'cd', 'acdb'"
+expected_output = "True"
+
+[[test_cases]]
+input = "'', '', ''"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', 'b', 'ab'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab', 'cd', 'badc'"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab', 'aac', 'aaabac'"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'a', '', 'b'"
+expected_output = "False"
+is_hidden = true

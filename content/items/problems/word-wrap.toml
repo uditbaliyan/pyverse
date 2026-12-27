@@ -1,0 +1,120 @@
+uid = "problem:word-wrap"
+slug = "word-wrap"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Word Wrap"
+difficulty = "hard"
+function_name = "wrap_cost"
+function_signature = "(lengths: list[int], width: int) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["Reverse Iteration"]
+constraints = ["1 <= lengths.length <= 500", "1 <= lengths[i] <= width <= 2000"]
+description = "<p>Words with the given <code>lengths</code> are placed in order on lines of <code>width</code> characters, one space between neighbours. A word cannot be split.</p><p>A line's cost is the square of its unused characters; the <strong>last line costs nothing</strong>. Return the smallest total cost.</p>"
+starter_code = '''
+def wrap_cost(lengths: list[int], width: int) -> int:
+    # Minimum sum of squared leftover space, last line free.
+    pass
+'''
+solution_code = '''
+def wrap_cost(lengths: list[int], width: int) -> int:
+    n = len(lengths)
+    best = [float("inf")] * n + [0]
+    for i in range(n - 1, -1, -1):
+        used = -1
+        for j in range(i, n):
+            used += lengths[j] + 1
+            if used > width:
+                break
+            cost = 0 if j == n - 1 else (width - used) ** 2 + best[j + 1]
+            best[i] = min(best[i], cost)
+    return best[0]
+'''
+
+[[examples]]
+input = "lengths = [3, 2, 2, 5], width = 6"
+output = "10"
+
+[[examples]]
+input = "lengths = [3, 2, 2], width = 4"
+output = "5"
+
+[[hints]]
+text = "<p>Filling each line greedily is not always best.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Decide where the first line ends, then solve the rest.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>best[i] is the cheapest layout of words i onwards.</p>"
+
+[[approaches]]
+name = "Try every break"
+description = "<p>Recurse over all first-line choices.</p>"
+time_complexity = "O(2ⁿ)"
+space_complexity = "O(n)"
+code = '''
+def wrap_cost(lengths: list[int], width: int) -> int:
+    def solve(i):
+        best, used = float("inf"), -1
+        for j in range(i, len(lengths)):
+            used += lengths[j] + 1
+            if used > width:
+                break
+            cost = 0 if j == len(lengths) - 1 else (width - used) ** 2 + solve(j + 1)
+            best = min(best, cost)
+        return best
+    return solve(0)
+'''
+pythonic = "<p>Starting <code>used</code> at -1 cancels the space before the first word.</p>"
+
+[[approaches]]
+name = "Suffix table"
+description = "<p>Solve from the last word backwards.</p>"
+time_complexity = "O(n·width)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>break</code> ends the line as soon as the next word no longer fits.</p>"
+
+[[trace_notes]]
+line = 7
+note = "Each word brings one separating space."
+
+[[trace_notes]]
+line = 10
+note = "The final line is free."
+
+[[trace_predictions]]
+line = 10
+question = "What does it cost if the last word sits alone on the final line?"
+answer = "0"
+
+[[test_cases]]
+input = "[3, 2, 2, 5], 6"
+expected_output = "10"
+
+[[test_cases]]
+input = "[3, 2, 2], 4"
+expected_output = "5"
+
+[[test_cases]]
+input = "[5], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], 10"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4], 4"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 3, 1, 5, 2], 7"
+expected_output = "1"
+is_hidden = true

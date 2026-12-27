@@ -1,0 +1,114 @@
+uid = "problem:buy-and-sell-stock-twice"
+slug = "buy-and-sell-stock-twice"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Buy and Sell Stock at Most Twice"
+difficulty = "hard"
+function_name = "max_profit_two_trades"
+function_signature = "(prices: list[int]) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["State Flag"]
+constraints = ["1 <= prices.length <= 10^5", "0 <= prices[i] <= 10^5"]
+description = "<p><code>prices[i]</code> is a share price on day <code>i</code>. You may complete at most two buy-then-sell trades and can hold only one share at a time.</p><p>Return the largest total profit, which is 0 if no trade helps.</p>"
+starter_code = '''
+def max_profit_two_trades(prices: list[int]) -> int:
+    # Best profit from at most two non-overlapping trades.
+    pass
+'''
+solution_code = '''
+def max_profit_two_trades(prices: list[int]) -> int:
+    buy1 = buy2 = float("-inf")
+    sell1 = sell2 = 0
+    for price in prices:
+        buy1 = max(buy1, -price)
+        sell1 = max(sell1, buy1 + price)
+        buy2 = max(buy2, sell1 - price)
+        sell2 = max(sell2, buy2 + price)
+    return sell2
+'''
+
+[[examples]]
+input = "prices = [3, 3, 5, 0, 0, 3, 1, 4]"
+output = "6"
+
+[[examples]]
+input = "prices = [1, 2, 3, 4, 5]"
+output = "4"
+
+[[hints]]
+text = "<p>At any moment you are in one of a few states: before, holding or after each trade.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Track the best cash balance for each state: first buy, first sell, second buy, second sell.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each price, update the four states in order with <code>max</code>.</p>"
+
+[[approaches]]
+name = "Split the days"
+description = "<p>Try every day as the boundary between the two trades.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def max_profit_two_trades(prices: list[int]) -> int:
+    def one(part):
+        low, best = float("inf"), 0
+        for price in part:
+            low = min(low, price)
+            best = max(best, price - low)
+        return best
+    return max(one(prices[:i]) + one(prices[i:]) for i in range(len(prices) + 1))
+'''
+pythonic = "<p>A nested helper solves the single-trade problem on each half.</p>"
+
+[[approaches]]
+name = "Four states"
+description = "<p>Carry the best balance for each stage of two trades.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>float(\"-inf\")</code> marks a state that has not been reached yet.</p>"
+
+[[trace_notes]]
+line = 7
+note = "The second purchase is paid for partly by the first profit."
+
+[[trace_notes]]
+line = 9
+note = "sell2 also covers one trade or none."
+
+[[trace_predictions]]
+line = 5
+question = "After the first price 3, what is buy1?"
+answer = "-3"
+
+[[test_cases]]
+input = "[3, 3, 5, 0, 0, 3, 1, 4]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5]"
+expected_output = "4"
+
+[[test_cases]]
+input = "[7, 6, 4, 3, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 5, 1, 5]"
+expected_output = "8"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 4, 1]"
+expected_output = "2"
+is_hidden = true

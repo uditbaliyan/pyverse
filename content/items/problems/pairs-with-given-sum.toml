@@ -1,0 +1,120 @@
+uid = "problem:pairs-with-given-sum"
+slug = "pairs-with-given-sum"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "All Pairs With a Given Sum"
+function_name = "pairs_with_sum"
+function_signature = "(nums: list[int], target: int) -> list[list[int]]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Hash Map"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= nums.length <= 1000", "-10^6 <= nums[i] <= 10^6"]
+description = "<p>List every pair of positions <code>i &lt; j</code> whose values add to <code>target</code>. For each one return the two values as <code>[smaller, larger]</code>.</p><p>Equal values at different positions give separate pairs. The pairs may be in any order.</p>"
+starter_code = '''
+def pairs_with_sum(nums: list[int], target: int) -> list[list[int]]:
+    # One [smaller, larger] entry for every index pair adding to target.
+    pass
+'''
+solution_code = '''
+def pairs_with_sum(nums: list[int], target: int) -> list[list[int]]:
+    seen: dict[int, int] = {}
+    pairs = []
+    for x in nums:
+        y = target - x
+        for _ in range(seen.get(y, 0)):
+            pairs.append([min(x, y), max(x, y)])
+        seen[x] = seen.get(x, 0) + 1
+    return pairs
+'''
+
+[[examples]]
+input = "nums = [1, 5, 7, -1, 5], target = 6"
+output = "[[1, 5], [-1, 7], [1, 5]]"
+
+[[examples]]
+input = "nums = [1, 1, 1], target = 2"
+output = "[[1, 1], [1, 1], [1, 1]]"
+
+[[hints]]
+text = "<p>For the current number, you know exactly which partner it needs.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Remember how many times each earlier value has appeared.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Before counting <code>x</code>, append <code>[min(x, y), max(x, y)]</code> once per earlier <code>y = target - x</code>.</p>"
+
+[[approaches]]
+name = "Check every pair"
+description = "<p>Test all position pairs.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1) plus output"
+code = '''
+from itertools import combinations
+
+def pairs_with_sum(nums: list[int], target: int) -> list[list[int]]:
+    return [sorted(pair) for pair in combinations(nums, 2) if sum(pair) == target]
+'''
+pythonic = "<p><code>combinations(nums, 2)</code> pairs positions, not distinct values, so repeats are kept.</p>"
+
+[[approaches]]
+name = "Count partners"
+description = "<p>Scan once, emitting one pair for every earlier copy of the needed partner.</p>"
+time_complexity = "O(n + p) for p pairs"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic_code = '''
+def pairs_with_sum(nums: list[int], target: int) -> list[list[int]]:
+    seen: dict[int, int] = {}
+    pairs = []
+    for x in nums:
+        y = target - x
+        pairs.extend([min(x, y), max(x, y)] for _ in range(seen.get(y, 0)))
+        seen[x] = seen.get(x, 0) + 1
+    return pairs
+'''
+pythonic = "<p><code>extend</code> takes a generator, so one line adds a fresh pair per earlier copy; <code>range(seen.get(y, 0))</code> is empty when the partner has not appeared.</p>"
+
+[[trace_notes]]
+line = 5
+note = "y is the only value that can pair with x."
+
+[[trace_notes]]
+line = 8
+note = "x is counted afterwards, so it never pairs with itself."
+
+[[trace_predictions]]
+line = 7
+question = "What is the first pair found?"
+answer = "[1, 5]"
+
+[[test_cases]]
+input = "[1, 5, 7, -1, 5], 6"
+expected_output = "[[1, 5], [-1, 7], [1, 5]]"
+
+[[test_cases]]
+input = "[1, 1, 1], 2"
+expected_output = "[[1, 1], [1, 1], [1, 1]]"
+
+[[test_cases]]
+input = "[3], 6"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 10"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-2, 2, 0, 4], 2"
+expected_output = "[[0, 2], [-2, 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4, 4], 8"
+expected_output = "[[4, 4], [4, 4], [4, 4], [4, 4], [4, 4], [4, 4]]"
+is_hidden = true

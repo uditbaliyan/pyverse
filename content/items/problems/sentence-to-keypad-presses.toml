@@ -1,0 +1,112 @@
+uid = "problem:sentence-to-keypad-presses"
+slug = "sentence-to-keypad-presses"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Sentence to Keypad Presses"
+function_name = "keypad_presses"
+function_signature = "(sentence: str) -> str"
+trace_case = 1
+patterns = ["Hash Map", "Strings"]
+techniques = ["Dict Lookup"]
+constraints = ["1 <= sentence.length <= 10^4", "Only uppercase letters and spaces."]
+description = "<p>On an old phone keypad the keys hold <code>2:ABC 3:DEF 4:GHI 5:JKL 6:MNO 7:PQRS 8:TUV 9:WXYZ</code>. Typing a letter means pressing its key once per position, so <code>B</code> is <code>22</code>. A space is <code>0</code>.</p><p>Return the digits pressed to type <code>sentence</code>.</p>"
+starter_code = '''
+def keypad_presses(sentence: str) -> str:
+    # Digits pressed on a multi-tap keypad.
+    pass
+'''
+solution_code = '''
+def keypad_presses(sentence: str) -> str:
+    keys = ["ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"]
+    table = {" ": "0"}
+    for digit, letters in enumerate(keys, 2):
+        for presses, letter in enumerate(letters, 1):
+            table[letter] = str(digit) * presses
+    return "".join(table[ch] for ch in sentence)
+'''
+
+[[examples]]
+input = "sentence = 'HELLO WORLD'"
+output = "'4433555555666096667775553'"
+
+[[examples]]
+input = "sentence = 'GEEKS'"
+output = "'43333557777'"
+
+[[hints]]
+text = "<p>Each character always maps to the same digits.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build the table once from the key groups.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Join the lookups for every character.</p>"
+
+[[approaches]]
+name = "Search the groups"
+description = "<p>Find the key holding each letter.</p>"
+time_complexity = "O(26n)"
+space_complexity = "O(n)"
+code = '''
+def keypad_presses(sentence: str) -> str:
+    keys = ["ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"]
+    out = []
+    for ch in sentence:
+        if ch == " ":
+            out.append("0")
+            continue
+        out.extend(str(d) * (group.index(ch) + 1) for d, group in enumerate(keys, 2) if ch in group)
+    return "".join(out)
+'''
+pythonic = "<p><code>enumerate(keys, 2)</code> numbers the groups from 2.</p>"
+
+[[approaches]]
+name = "Lookup table"
+description = "<p>Build a dict once, then translate.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Multiplying a string repeats it; <code>join</code> glues the pieces.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The space is the one special case."
+
+[[trace_notes]]
+line = 6
+note = "Position in the group is the press count."
+
+[[trace_predictions]]
+line = 6
+question = "What is stored for 'A'?"
+answer = "'2'"
+
+[[test_cases]]
+input = "'HELLO WORLD'"
+expected_output = "'4433555555666096667775553'"
+
+[[test_cases]]
+input = "'GEEKS'"
+expected_output = "'43333557777'"
+
+[[test_cases]]
+input = "'A'"
+expected_output = "'2'"
+is_hidden = true
+
+[[test_cases]]
+input = "' '"
+expected_output = "'0'"
+is_hidden = true
+
+[[test_cases]]
+input = "'ZZ'"
+expected_output = "'99999999'"
+is_hidden = true
+
+[[test_cases]]
+input = "'CAB'"
+expected_output = "'222222'"
+is_hidden = true

@@ -1,0 +1,113 @@
+uid = "problem:palindrome-partitioning-min-cuts"
+slug = "palindrome-partitioning-min-cuts"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Fewest Cuts Into Palindromes"
+difficulty = "hard"
+function_name = "min_cuts"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming", "Expand Around Center"]
+techniques = ["Two Pointers"]
+constraints = ["1 <= s.length <= 2000", "s consists of lowercase English letters."]
+description = "<p>Cut the string <code>s</code> into pieces so that every piece is a palindrome. Return the smallest number of cuts that achieves this.</p>"
+starter_code = '''
+def min_cuts(s: str) -> int:
+    # Minimum cuts so that every piece is a palindrome.
+    pass
+'''
+solution_code = '''
+def min_cuts(s: str) -> int:
+    cuts = list(range(-1, len(s)))
+    for center in range(len(s)):
+        for left, right in ((center, center), (center, center + 1)):
+            while left >= 0 and right < len(s) and s[left] == s[right]:
+                cuts[right + 1] = min(cuts[right + 1], cuts[left] + 1)
+                left -= 1
+                right += 1
+    return cuts[-1]
+'''
+
+[[examples]]
+input = "s = 'aab'"
+output = "1"
+
+[[examples]]
+input = "s = 'noonabbad'"
+output = "2"
+
+[[hints]]
+text = "<p>If the last piece is a palindrome, the rest is a smaller copy of the problem.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Let cuts[i] be the answer for the first i characters.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Grow palindromes outward from every centre and relax cuts at their right end.</p>"
+
+[[approaches]]
+name = "Try every first piece"
+description = "<p>Recursively split after each palindromic prefix.</p>"
+time_complexity = "O(2ⁿ·n)"
+space_complexity = "O(n)"
+code = '''
+def min_cuts(s: str) -> int:
+    def solve(start):
+        if start == len(s):
+            return -1
+        return min(1 + solve(end) for end in range(start + 1, len(s) + 1)
+                   if s[start:end] == s[start:end][::-1])
+    return solve(0)
+'''
+pythonic = "<p>Starting at -1 cancels the extra count for the final piece.</p>"
+
+[[approaches]]
+name = "Expand around centres"
+description = "<p>Each palindrome found improves the answer for the prefix it ends.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>list(range(-1, len(s)))</code> starts with the worst case of cutting everywhere.</p>"
+
+[[trace_notes]]
+line = 2
+note = "cuts[0] = -1 so a palindromic prefix needs zero cuts."
+
+[[trace_notes]]
+line = 6
+note = "s[left..right] is a palindrome, so it can be the last piece."
+
+[[trace_predictions]]
+line = 2
+question = "What is cuts for a string of length 3 at the start?"
+answer = "[-1, 0, 1, 2]"
+
+[[test_cases]]
+input = "'aab'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'noonabbad'"
+expected_output = "2"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcde'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'racecar'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'ababbbabbababa'"
+expected_output = "3"
+is_hidden = true

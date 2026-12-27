@@ -1,0 +1,116 @@
+uid = "problem:sentences-from-word-lists"
+slug = "sentences-from-word-lists"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Every Sentence From Word Lists"
+difficulty = "medium"
+function_name = "all_sentences"
+function_signature = "(lists: list[list[str]]) -> list[str]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Backtracking", "Recursion"]
+techniques = ["Recursion"]
+constraints = ["1 <= lists.length <= 6", "1 <= words per list <= 5"]
+description = "<p>Form sentences by taking one word from each list, in list order, joined by single spaces. Return all of them; any order is accepted.</p>"
+starter_code = '''
+def all_sentences(lists: list[list[str]]) -> list[str]:
+    # All sentences with one word from each list.
+    pass
+'''
+solution_code = '''
+from itertools import product
+
+def all_sentences(lists: list[list[str]]) -> list[str]:
+    sentences = []
+    for words in product(*lists):
+        line = " ".join(words)
+        sentences.append(line)
+    return sentences
+'''
+
+[[examples]]
+input = "lists = [['you', 'we'], ['have', 'are']]"
+output = "['you have', 'you are', 'we have', 'we are']"
+
+[[examples]]
+input = "lists = [['a']]"
+output = "['a']"
+
+[[hints]]
+text = "<p>The first word has several choices; each leads to the same smaller problem.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Extend every partial sentence with every word of the next list.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>That is a Cartesian product.</p>"
+
+[[approaches]]
+name = "Recursion"
+description = "<p>Choose a word, then recurse.</p>"
+time_complexity = "O(total output)"
+space_complexity = "O(depth)"
+code = '''
+def all_sentences(lists: list[list[str]]) -> list[str]:
+    result = []
+    def build(i, chosen):
+        if i == len(lists):
+            result.append(" ".join(chosen))
+            return
+        for word in lists[i]:
+            build(i + 1, chosen + [word])
+    build(0, [])
+    return result
+'''
+pythonic = "<p><code>chosen + [word]</code> makes a fresh list per branch.</p>"
+
+[[approaches]]
+name = "Cartesian product"
+description = "<p>itertools does the enumeration.</p>"
+time_complexity = "O(total output)"
+space_complexity = "O(total output)"
+is_optimal = true
+pythonic = "<p><code>product(*lists)</code> takes one item from each list.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Each tuple is one choice per list."
+
+[[trace_notes]]
+line = 6
+note = "Join the tuple into a sentence."
+
+[[trace_predictions]]
+line = 6
+question = "What is the first sentence?"
+answer = "'you have'"
+
+[[test_cases]]
+input = "[['you', 'we'], ['have', 'are']]"
+expected_output = "['you have', 'you are', 'we have', 'we are']"
+
+[[test_cases]]
+input = "[['a']]"
+expected_output = "['a']"
+
+[[test_cases]]
+input = "[['x', 'y', 'z']]"
+expected_output = "['x', 'y', 'z']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['a'], ['b'], ['c']]"
+expected_output = "['a b c']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['hi', 'hi'], ['all']]"
+expected_output = "['hi all', 'hi all']"
+is_hidden = true
+
+[[test_cases]]
+input = "[['i', 'we'], ['eat', 'cook'], ['rice', 'dal']]"
+expected_output = "['i eat rice', 'i eat dal', 'i cook rice', 'i cook dal', 'we eat rice', 'we eat dal', 'we cook rice', 'we cook dal']"
+is_hidden = true

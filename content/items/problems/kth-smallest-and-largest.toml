@@ -1,0 +1,108 @@
+uid = "problem:kth-smallest-and-largest"
+slug = "kth-smallest-and-largest"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "K-th Smallest and K-th Largest"
+difficulty = "medium"
+function_name = "kth_extremes"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+trace_case = 1
+patterns = ["Sorting"]
+techniques = ["Sorting"]
+constraints = ["1 <= k <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return <code>[kth_smallest, kth_largest]</code> of <code>nums</code>, counting from 1. Repeated values occupy separate positions, so in <code>[5, 5, 2]</code> the 2nd largest is <code>5</code>.</p>"
+starter_code = '''
+def kth_extremes(nums: list[int], k: int) -> list[int]:
+    # Return [k-th smallest, k-th largest]; k starts at 1.
+    pass
+'''
+solution_code = '''
+def kth_extremes(nums: list[int], k: int) -> list[int]:
+    ordered = sorted(nums)
+    smallest = ordered[k - 1]
+    largest = ordered[-k]
+    return [smallest, largest]
+'''
+
+[[examples]]
+input = "nums = [7, 10, 4, 3, 20, 15], k = 3"
+output = "[7, 10]"
+
+[[examples]]
+input = "nums = [5, 5, 2], k = 2"
+output = "[5, 5]"
+
+[[hints]]
+text = "<p>Where would these two values sit if the list were in order?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Sort once. One answer is counted from the front and the other from the back.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return <code>[ordered[k - 1], ordered[-k]]</code>.</p>"
+
+[[approaches]]
+name = "Remove one at a time"
+description = "<p>Delete the current minimum k-1 times, then do the same for the maximum.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(n)"
+code = '''
+def kth_extremes(nums: list[int], k: int) -> list[int]:
+    low, high = list(nums), list(nums)
+    for _ in range(k - 1):
+        low.remove(min(low))
+        high.remove(max(high))
+    return [min(low), max(high)]
+'''
+pythonic = "<p><code>list.remove</code> deletes only the first match, so duplicates still count one each.</p>"
+
+[[approaches]]
+name = "Sort once"
+description = "<p>Sort and index from both ends.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Negative indexing makes <code>ordered[-k]</code> the k-th item from the end without using the length.</p>"
+
+[[trace_notes]]
+line = 2
+note = "After sorting, rank and position are the same thing."
+
+[[trace_notes]]
+line = 4
+note = "-k counts from the back, where the large values are."
+
+[[trace_predictions]]
+line = 3
+question = "For k = 3, which value is the 3rd smallest?"
+answer = "7"
+
+[[test_cases]]
+input = "[7, 10, 4, 3, 20, 15], 3"
+expected_output = "[7, 10]"
+
+[[test_cases]]
+input = "[5, 5, 2], 2"
+expected_output = "[5, 5]"
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "[1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9, 8, 7], 3"
+expected_output = "[9, 7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -5, 0, 2], 1"
+expected_output = "[-5, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4, 4, 4], 4"
+expected_output = "[4, 4]"
+is_hidden = true

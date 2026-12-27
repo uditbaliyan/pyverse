@@ -1,0 +1,2890 @@
+From 4e169bc75557ad7fbedb83f656f50ac65d126f95 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 13:17:53 +0000
+Subject: [PATCH 5/7] content: SET_1 batch 4 (#61-80)
+
+---
+ ...e-to-buy-and-sell-stock-with-cooldown.toml | 114 +++++++++++
+ content/items/problems/burst-balloons.toml    | 123 ++++++++++++
+ .../items/problems/course-schedule-ii.toml    | 131 +++++++++++++
+ content/items/problems/decode-ways.toml       | 128 +++++++++++++
+ ...n-add-and-search-words-data-structure.toml | 130 +++++++++++++
+ content/items/problems/design-twitter.toml    | 133 +++++++++++++
+ .../items/problems/distinct-subsequences.toml | 115 +++++++++++
+ content/items/problems/graph-valid-tree.toml  | 121 ++++++++++++
+ .../problems/k-closest-points-to-origin.toml  | 100 ++++++++++
+ .../items/problems/network-delay-time.toml    | 123 ++++++++++++
+ .../problems/pacific-atlantic-water-flow.toml | 130 +++++++++++++
+ .../problems/subtree-of-another-tree.toml     | 180 ++++++++++++++++++
+ .../items/problems/surrounded-regions.toml    | 131 +++++++++++++
+ .../items/problems/swim-in-rising-water.toml  | 127 ++++++++++++
+ content/items/problems/target-sum.toml        | 113 +++++++++++
+ content/items/problems/word-search-ii.toml    | 139 ++++++++++++++
+ docs/sheets/MISSING.md                        |  74 +------
+ docs/sheets/aliases.json                      |   7 +-
+ pyverse/catalog/sheets/blind-75.toml          |   8 +
+ pyverse/catalog/sheets/grind-75.toml          |   2 +
+ pyverse/catalog/sheets/neetcode-150.toml      |  19 ++
+ pyverse/catalog/sheets/striver-a2z.toml       |   9 +
+ pyverse/playground/bughunt.json               | 176 +++++++++++++++++
+ 23 files changed, 2266 insertions(+), 67 deletions(-)
+ create mode 100644 content/items/problems/best-time-to-buy-and-sell-stock-with-cooldown.toml
+ create mode 100644 content/items/problems/burst-balloons.toml
+ create mode 100644 content/items/problems/course-schedule-ii.toml
+ create mode 100644 content/items/problems/decode-ways.toml
+ create mode 100644 content/items/problems/design-add-and-search-words-data-structure.toml
+ create mode 100644 content/items/problems/design-twitter.toml
+ create mode 100644 content/items/problems/distinct-subsequences.toml
+ create mode 100644 content/items/problems/graph-valid-tree.toml
+ create mode 100644 content/items/problems/k-closest-points-to-origin.toml
+ create mode 100644 content/items/problems/network-delay-time.toml
+ create mode 100644 content/items/problems/pacific-atlantic-water-flow.toml
+ create mode 100644 content/items/problems/subtree-of-another-tree.toml
+ create mode 100644 content/items/problems/surrounded-regions.toml
+ create mode 100644 content/items/problems/swim-in-rising-water.toml
+ create mode 100644 content/items/problems/target-sum.toml
+ create mode 100644 content/items/problems/word-search-ii.toml
+
+diff --git a/content/items/problems/best-time-to-buy-and-sell-stock-with-cooldown.toml b/content/items/problems/best-time-to-buy-and-sell-stock-with-cooldown.toml
+new file mode 100644
+index 0000000..04fc047
+--- /dev/null
++++ b/content/items/problems/best-time-to-buy-and-sell-stock-with-cooldown.toml
+@@ -0,0 +1,114 @@
++uid = "problem:best-time-to-buy-and-sell-stock-with-cooldown"
++slug = "best-time-to-buy-and-sell-stock-with-cooldown"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Stock Trading With Cooldown"
++difficulty = "medium"
++function_name = "max_profit_cooldown"
++function_signature = "(prices: list[int]) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming"]
++constraints = ["1 <= len(prices) <= 5000", "0 <= prices[i] <= 1000"]
++description = "<p><code>prices[i]</code> is a share price on day <code>i</code>. Trade as often as you like, holding at most one share, but you cannot buy on the day after selling. Return the greatest profit.</p>"
++starter_code = '''
++def max_profit_cooldown(prices: list[int]) -> int:
++    # Track three states: holding, just sold, and free.
++    pass
++'''
++solution_code = '''
++def max_profit_cooldown(prices: list[int]) -> int:
++    hold, sold, free = float("-inf"), 0, 0
++    for price in prices:
++        hold, sold, free = max(hold, free - price), hold + price, max(free, sold)
++    return max(sold, free)
++'''
++
++[[examples]]
++input = "prices = [1, 2, 3, 0, 2]"
++output = "3"
++note = "Buy 1, sell 2, rest, buy 0, sell 2."
++
++[[examples]]
++input = "prices = [1]"
++output = "0"
++note = "No trade possible."
++
++[[hints]]
++text = "<p>What situations can you be in at the end of a day?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Holding, just sold, or free to buy.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>hold = max(hold, free − price); sold = hold + price; free = max(free, sold).</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try buying, selling or waiting on each day.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(n)"
++code = '''
++def max_profit_cooldown(prices: list[int]) -> int:
++    def best(day, holding):
++        if day >= len(prices):
++            return 0
++        skip = best(day + 1, holding)
++        if holding:
++            return max(skip, prices[day] + best(day + 2, False))
++        return max(skip, best(day + 1, True) - prices[day])
++
++    return best(0, False)
++'''
++pythonic = "<p>Selling jumps to <code>day + 2</code>, which enforces the cooldown.</p>"
++
++[[approaches]]
++name = "Three-state DP"
++description = "<p>Each state’s best profit follows from yesterday’s states.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p>One tuple assignment updates all three from the old values.</p>"
++
++[[trace_notes]]
++line = 3
++note = "One update per day."
++
++[[trace_notes]]
++line = 4
++note = "Buying is only allowed from free."
++every_visit = true
++
++[[trace_predictions]]
++line = 5
++question = "For [1, 2, 3, 0, 2], what is returned?"
++answer = "3"
++
++[[test_cases]]
++input = "[1, 2, 3, 0, 2]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "0"
++
++[[test_cases]]
++input = "[5, 4, 3]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 4]"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 1, 4]"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "[6, 1, 3, 2, 4, 7]"
++expected_output = "6"
++is_hidden = true
+diff --git a/content/items/problems/burst-balloons.toml b/content/items/problems/burst-balloons.toml
+new file mode 100644
+index 0000000..0c18d57
+--- /dev/null
++++ b/content/items/problems/burst-balloons.toml
+@@ -0,0 +1,123 @@
++uid = "problem:burst-balloons"
++slug = "burst-balloons"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Burst Balloons"
++difficulty = "hard"
++function_name = "max_coins"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Divide And Conquer"]
++constraints = ["1 <= len(nums) <= 300", "0 <= nums[i] <= 100"]
++description = "<p>Bursting balloon <code>i</code> earns its number times the numbers of its current left and right neighbours; a missing neighbour counts as 1. The neighbours then become adjacent. Return the most you can earn by bursting them all.</p>"
++starter_code = '''
++def max_coins(nums: list[int]) -> int:
++    # Choose which balloon in a range bursts last.
++    pass
++'''
++solution_code = '''
++def max_coins(nums: list[int]) -> int:
++    values = [1] + nums + [1]
++    n = len(values)
++    best = [[0] * n for _ in range(n)]
++    for width in range(2, n):
++        for left in range(n - width):
++            right = left + width
++            best[left][right] = max(
++                best[left][last] + values[left] * values[last] * values[right] + best[last][right]
++                for last in range(left + 1, right)
++            )
++    return best[0][-1]
++'''
++
++[[examples]]
++input = "nums = [3, 1, 5, 8]"
++output = "167"
++note = "Burst 1, 5, 3, then 8."
++
++[[examples]]
++input = "nums = [1, 5]"
++output = "10"
++note = "Burst 1 first, then 5."
++
++[[hints]]
++text = "<p>Choosing the first balloon to burst couples the two sides. What about the last?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Solve every open interval between two surviving balloons.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>best[l][r] = max over last of best[l][last] + v[l]·v[last]·v[r] + best[last][r].</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every bursting order.</p>"
++time_complexity = "O(n! · n)"
++space_complexity = "O(n²)"
++code = '''
++def max_coins(nums: list[int]) -> int:
++    best = 0
++    for i, value in enumerate(nums):
++        left = nums[i - 1] if i else 1
++        right = nums[i + 1] if i + 1 < len(nums) else 1
++        best = max(best, left * value * right + max_coins(nums[:i] + nums[i + 1 :]))
++    return best
++'''
++pythonic = "<p><code>nums[:i] + nums[i + 1 :]</code> is the list without balloon i.</p>"
++
++[[approaches]]
++name = "Interval DP on the last burst"
++description = "<p>Fixing the last balloon makes the two sides independent.</p>"
++time_complexity = "O(n³)"
++space_complexity = "O(n²)"
++is_optimal = true
++pythonic = "<p>Padding with <code>[1] + nums + [1]</code> removes all edge cases.</p>"
++
++[[trace_notes]]
++line = 5
++note = "Short intervals first."
++
++[[trace_notes]]
++line = 8
++note = "left and right are still standing when the last one bursts."
++every_visit = true
++
++[[trace_predictions]]
++line = 12
++question = "For [3, 1, 5, 8], what is returned?"
++answer = "167"
++
++[[test_cases]]
++input = "[3, 1, 5, 8]"
++expected_output = "167"
++
++[[test_cases]]
++input = "[1, 5]"
++expected_output = "10"
++
++[[test_cases]]
++input = "[7]"
++expected_output = "7"
++is_hidden = true
++
++[[test_cases]]
++input = "[0]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 0, 2]"
++expected_output = "6"
++is_hidden = true
++
++[[test_cases]]
++input = "[9, 76, 64, 21]"
++expected_output = "116718"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1, 1, 1, 1]"
++expected_output = "5"
++is_hidden = true
+diff --git a/content/items/problems/course-schedule-ii.toml b/content/items/problems/course-schedule-ii.toml
+new file mode 100644
+index 0000000..53a7b7e
+--- /dev/null
++++ b/content/items/problems/course-schedule-ii.toml
+@@ -0,0 +1,131 @@
++uid = "problem:course-schedule-ii"
++slug = "course-schedule-ii"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Course Schedule II"
++difficulty = "medium"
++function_name = "find_order"
++function_signature = "(n: int, prerequisites: list[list[int]]) -> list[int]"
++trace_case = 1
++patterns = ["Simulation"]
++constraints = ["1 <= n <= 2000", "0 <= len(prerequisites) <= 5000", "All pairs are different."]
++description = "<p>Courses are numbered <code>0</code> to <code>n - 1</code>, and <code>[course, needed]</code> means <code>needed</code> comes first. Return an order that takes every course, choosing the smallest available course number at each step. Return an empty list if it is impossible.</p>"
++starter_code = '''
++def find_order(n: int, prerequisites: list[list[int]]) -> list[int]:
++    # Always take the smallest course that is ready.
++    pass
++'''
++solution_code = '''
++from heapq import heappop, heappush
++
++def find_order(n: int, prerequisites: list[list[int]]) -> list[int]:
++    unlocks = [[] for _ in range(n)]
++    waiting = [0] * n
++    for course, needed in prerequisites:
++        unlocks[needed].append(course)
++        waiting[course] += 1
++    ready = [course for course in range(n) if waiting[course] == 0]
++    order = []
++    while ready:
++        done = heappop(ready)
++        order.append(done)
++        for course in unlocks[done]:
++            waiting[course] -= 1
++            if waiting[course] == 0:
++                heappush(ready, course)
++    return order if len(order) == n else []
++'''
++
++[[examples]]
++input = "n = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]"
++output = "[0, 1, 2, 3]"
++note = "0 first, then 1 and 2, then 3."
++
++[[examples]]
++input = "n = 2, prerequisites = [[0, 1], [1, 0]]"
++output = "[]"
++note = "A cycle."
++
++[[hints]]
++text = "<p>Which courses can be taken first?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Track how many prerequisites each course still needs.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Keep ready courses in a min-heap; a short result means a cycle.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Repeatedly scan for the smallest course whose prerequisites are done.</p>"
++time_complexity = "O(n² · E)"
++space_complexity = "O(n)"
++code = '''
++def find_order(n: int, prerequisites: list[list[int]]) -> list[int]:
++    order, taken = [], set()
++    while len(order) < n:
++        ready = [c for c in range(n) if c not in taken and all(need in taken for course, need in prerequisites if course == c)]
++        if not ready:
++            return []
++        order.append(ready[0])
++        taken.add(ready[0])
++    return order
++'''
++pythonic = "<p><code>all</code> is True for a course with no prerequisites.</p>"
++
++[[approaches]]
++name = "Kahn’s algorithm with a heap"
++description = "<p>Ready courses wait in a min-heap; finishing one may release others.</p>"
++time_complexity = "O((n + E) log n)"
++space_complexity = "O(n + E)"
++is_optimal = true
++pythonic = "<p>A list built in increasing order is already a valid heap, so it can be used as one directly.</p>"
++
++[[trace_notes]]
++line = 12
++note = "The smallest ready course goes next."
++every_visit = true
++
++[[trace_notes]]
++line = 18
++note = "Courses on a cycle never become ready."
++
++[[trace_predictions]]
++line = 18
++question = "For the first example, what is returned?"
++answer = "[0, 1, 2, 3]"
++
++[[test_cases]]
++input = "4, [[1, 0], [2, 0], [3, 1], [3, 2]]"
++expected_output = "[0, 1, 2, 3]"
++
++[[test_cases]]
++input = "2, [[0, 1], [1, 0]]"
++expected_output = "[]"
++
++[[test_cases]]
++input = "1, []"
++expected_output = "[0]"
++is_hidden = true
++
++[[test_cases]]
++input = "3, []"
++expected_output = "[0, 1, 2]"
++is_hidden = true
++
++[[test_cases]]
++input = "3, [[0, 2]]"
++expected_output = "[1, 2, 0]"
++is_hidden = true
++
++[[test_cases]]
++input = "4, [[1, 0], [2, 1], [1, 2]]"
++expected_output = "[]"
++is_hidden = true
++
++[[test_cases]]
++input = "5, [[0, 4], [1, 4]]"
++expected_output = "[2, 3, 4, 0, 1]"
++is_hidden = true
+diff --git a/content/items/problems/decode-ways.toml b/content/items/problems/decode-ways.toml
+new file mode 100644
+index 0000000..5d303ae
+--- /dev/null
++++ b/content/items/problems/decode-ways.toml
+@@ -0,0 +1,128 @@
++uid = "problem:decode-ways"
++slug = "decode-ways"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Decode Ways"
++difficulty = "medium"
++function_name = "num_decodings"
++function_signature = "(s: str) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Strings"]
++constraints = ["1 <= len(s) <= 100", "s contains only digits."]
++description = "<p>Letters are coded as numbers: A is <code>1</code>, B is <code>2</code>, up to Z as <code>26</code>. Return how many ways the digit string <code>s</code> can be split back into letters. A code may not start with 0.</p>"
++starter_code = '''
++def num_decodings(s: str) -> int:
++    # Each position ends with either a one-digit or a two-digit code.
++    pass
++'''
++solution_code = '''
++def num_decodings(s: str) -> int:
++    before, ways = 0, 1
++    for i, digit in enumerate(s):
++        total = ways if digit != "0" else 0
++        if i and "10" <= s[i - 1 : i + 1] <= "26":
++            total += before
++        before, ways = ways, total
++    return ways
++'''
++
++[[examples]]
++input = "s = '226'"
++output = "3"
++note = "2-2-6, 22-6 and 2-26."
++
++[[examples]]
++input = "s = '06'"
++output = "0"
++note = "A code cannot start with 0."
++
++[[hints]]
++text = "<p>What can the last letter’s code look like?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Add the counts for dropping one digit and, if valid, two.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>A 0 cannot stand alone; 10 to 26 are the two-digit codes.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try a one-digit and a two-digit code at the front, then recurse.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(n²)"
++code = '''
++def num_decodings(s: str) -> int:
++    if not s:
++        return 1
++    codes = {str(number) for number in range(1, 27)}
++    return sum(num_decodings(s[size:]) for size in (1, 2) if size <= len(s) and s[:size] in codes)
++'''
++pythonic = "<p>A set of valid code strings rejects leading zeros for free.</p>"
++
++[[approaches]]
++name = "Two running counts"
++description = "<p>The ways to decode a prefix come from the prefixes one and two digits shorter.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p>Two-character strings compare in order, so <code>\"10\" &lt;= s[i - 1 : i + 1] &lt;= \"26\"</code> checks the range.</p>"
++
++[[trace_notes]]
++line = 4
++note = "A lone zero contributes nothing."
++every_visit = true
++
++[[trace_notes]]
++line = 6
++note = "The last two digits form one letter."
++every_visit = true
++
++[[trace_predictions]]
++line = 8
++question = "For s = \"226\", what is returned?"
++answer = "3"
++
++[[test_cases]]
++input = "'226'"
++expected_output = "3"
++
++[[test_cases]]
++input = "'06'"
++expected_output = "0"
++
++[[test_cases]]
++input = "'12'"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "'0'"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "'10'"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "'2101'"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "'1111111'"
++expected_output = "21"
++is_hidden = true
++
++[[test_cases]]
++input = "'100'"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "'27'"
++expected_output = "1"
++is_hidden = true
+diff --git a/content/items/problems/design-add-and-search-words-data-structure.toml b/content/items/problems/design-add-and-search-words-data-structure.toml
+new file mode 100644
+index 0000000..9336da6
+--- /dev/null
++++ b/content/items/problems/design-add-and-search-words-data-structure.toml
+@@ -0,0 +1,130 @@
++uid = "problem:design-add-and-search-words-data-structure"
++slug = "design-add-and-search-words-data-structure"
++subject = "dsa/tries"
++topic = "practice/tries"
++title = "Add and Search Words"
++difficulty = "medium"
++function_name = "run_word_dictionary"
++function_signature = "(ops: list[str], args: list[str]) -> list[bool | None]"
++trace_case = 1
++patterns = ["Strings", "Backtracking"]
++constraints = ["1 <= len(ops) == len(args) <= 10^4", "ops[i] is \"add_word\" or \"search\".", "1 <= len(args[i]) <= 25", "Added words are lowercase; search text may also contain '.'."]
++description = "<p>Build a word store and run operations on it. <code>add_word</code> saves a word and yields <code>None</code>. <code>search</code> yields <code>True</code> if a saved word matches the text, where <code>.</code> stands for any one letter. Return the results.</p>"
++starter_code = '''
++def run_word_dictionary(ops: list[str], args: list[str]) -> list[bool | None]:
++    # A dot means: try every child.
++    pass
++'''
++solution_code = '''
++def run_word_dictionary(ops: list[str], args: list[str]) -> list[bool | None]:
++    root = {}
++
++    def match(node, text, i):
++        if i == len(text):
++            return "$" in node
++        if text[i] == ".":
++            return any(match(child, text, i + 1) for key, child in node.items() if key != "$")
++        return text[i] in node and match(node[text[i]], text, i + 1)
++
++    results = []
++    for op, text in zip(ops, args):
++        if op == "add_word":
++            node = root
++            for letter in text:
++                node = node.setdefault(letter, {})
++            node["$"] = True
++            results.append(None)
++        else:
++            results.append(match(root, text, 0))
++    return results
++'''
++
++[[examples]]
++input = "ops = ['add_word', 'add_word', 'add_word', 'search', 'search', 'search', 'search'], args = ['bad', 'dad', 'mad', 'pad', 'bad', '.ad', 'b..']"
++output = "[None, None, None, False, True, True, True]"
++note = "The dot matches b, d or m."
++
++[[examples]]
++input = "ops = ['search', 'add_word', 'search', 'search'], args = ['a', 'a', '.', 'a.']"
++output = "[False, None, True, False]"
++note = "Lengths must match."
++
++[[hints]]
++text = "<p>Which structure shares common prefixes?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Use a trie, and search it recursively.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>On a dot, recurse into every child except the end marker.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compare the search text with every saved word.</p>"
++time_complexity = "O(words · length) per search"
++space_complexity = "O(total letters)"
++code = '''
++def run_word_dictionary(ops: list[str], args: list[str]) -> list[bool | None]:
++    words, results = [], []
++    for op, text in zip(ops, args):
++        if op == "add_word":
++            words.append(text)
++            results.append(None)
++        else:
++            results.append(any(len(w) == len(text) and all(t in (".", c) for t, c in zip(text, w)) for w in words))
++    return results
++'''
++pythonic = "<p><code>t in (\".\", c)</code> accepts either a wildcard or the exact letter.</p>"
++
++[[approaches]]
++name = "Trie with branching"
++description = "<p>Follow one child for a letter and all children for a dot.</p>"
++time_complexity = "O(length) without dots; up to all nodes with many dots"
++space_complexity = "O(total letters)"
++is_optimal = true
++pythonic = "<p><code>setdefault</code> creates missing nodes, and <code>any</code> stops at the first branch that matches.</p>"
++
++[[trace_notes]]
++line = 7
++note = "A wildcard branches into all children."
++every_visit = true
++
++[[trace_notes]]
++line = 6
++note = "A word must end exactly here."
++every_visit = true
++
++[[trace_predictions]]
++line = 21
++question = "For the first example, what does the search for \".ad\" give?"
++answer = "True"
++
++[[test_cases]]
++input = "['add_word', 'add_word', 'add_word', 'search', 'search', 'search', 'search'], ['bad', 'dad', 'mad', 'pad', 'bad', '.ad', 'b..']"
++expected_output = "[None, None, None, False, True, True, True]"
++
++[[test_cases]]
++input = "['search', 'add_word', 'search', 'search'], ['a', 'a', '.', 'a.']"
++expected_output = "[False, None, True, False]"
++
++[[test_cases]]
++input = "['add_word', 'search'], ['ab', 'a']"
++expected_output = "[None, False]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add_word', 'search'], ['a', 'aa']"
++expected_output = "[None, False]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add_word', 'add_word', 'search', 'search'], ['abc', 'abd', 'ab.', '..e']"
++expected_output = "[None, None, True, False]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add_word', 'search'], ['xyz', '...']"
++expected_output = "[None, True]"
++is_hidden = true
+diff --git a/content/items/problems/design-twitter.toml b/content/items/problems/design-twitter.toml
+new file mode 100644
+index 0000000..6cd052d
+--- /dev/null
++++ b/content/items/problems/design-twitter.toml
+@@ -0,0 +1,133 @@
++uid = "problem:design-twitter"
++slug = "design-twitter"
++subject = "dsa/heaps"
++topic = "practice/heaps"
++title = "Design Twitter"
++difficulty = "medium"
++function_name = "run_twitter"
++function_signature = "(ops: list[str], args: list[list[int]]) -> list[list[int] | None]"
++trace_case = 1
++patterns = ["Hash Map", "Hash Set", "Merge"]
++constraints = ["1 <= len(ops) == len(args) <= 3 * 10^4", "Tweet ids are unique.", "A user never follows or unfollows themselves."]
++description = "<p>Run the operations of a tiny social feed. <code>post</code> [user, tweet] publishes; <code>follow</code> and <code>unfollow</code> [user, other] change who a user follows; these yield <code>None</code>. <code>feed</code> [user] yields up to 10 tweet ids, newest first, from the user and everyone they follow. Return the results.</p>"
++starter_code = '''
++def run_twitter(ops: list[str], args: list[list[int]]) -> list[list[int] | None]:
++    # Merge the newest tweets of the people involved.
++    pass
++'''
++solution_code = '''
++from heapq import nlargest
++
++def run_twitter(ops: list[str], args: list[list[int]]) -> list[list[int] | None]:
++    posts, follows, results = {}, {}, []
++    for clock, (op, arg) in enumerate(zip(ops, args)):
++        user, out = arg[0], None
++        if op == "post":
++            posts.setdefault(user, []).append((clock, arg[1]))
++        elif op == "follow":
++            follows.setdefault(user, set()).add(arg[1])
++        elif op == "unfollow":
++            follows.get(user, set()).discard(arg[1])
++        else:
++            people = follows.get(user, set()) | {user}
++            recent = [tweet for person in people for tweet in posts.get(person, [])[-10:]]
++            out = [tweet_id for _, tweet_id in nlargest(10, recent)]
++        results.append(out)
++    return results
++'''
++
++[[examples]]
++input = "ops = ['post', 'feed', 'follow', 'post', 'feed', 'unfollow', 'feed'], args = [[1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]"
++output = "[None, [5], None, None, [6, 5], None, [5]]"
++note = "Tweet 6 appears only while 1 follows 2."
++
++[[examples]]
++input = "ops = ['feed', 'unfollow', 'feed'], args = [[1], [1, 2], [1]]"
++output = "[[], None, []]"
++note = "Nothing has been posted."
++
++[[hints]]
++text = "<p>How many tweets from one author can ever appear in a feed?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Store tweets per user with a time stamp.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Gather up to 10 from each, then take the 10 largest stamps.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Keep one global timeline and filter it from newest to oldest.</p>"
++time_complexity = "O(all tweets) per feed"
++space_complexity = "O(tweets + follows)"
++code = '''
++def run_twitter(ops: list[str], args: list[list[int]]) -> list[list[int] | None]:
++    timeline, links, results = [], set(), []
++    for op, arg in zip(ops, args):
++        out = None
++        if op == "post":
++            timeline.append(arg)
++        elif op == "follow":
++            links.add(tuple(arg))
++        elif op == "unfollow":
++            links.discard(tuple(arg))
++        else:
++            user = arg[0]
++            out = [tweet for author, tweet in reversed(timeline) if author == user or (user, author) in links][:10]
++        results.append(out)
++    return results
++'''
++pythonic = "<p><code>reversed</code> walks from the newest tweet without copying the list.</p>"
++
++[[approaches]]
++name = "Per-user lists and a heap"
++description = "<p>Only the last 10 tweets of each followed user can appear in a feed.</p>"
++time_complexity = "O(f log 10) per feed for f followed users"
++space_complexity = "O(tweets + follows)"
++is_optimal = true
++pythonic = "<p><code>[-10:]</code> takes each author’s latest tweets and <code>discard</code> never raises for a missing item.</p>"
++
++[[trace_notes]]
++line = 14
++note = "Users always see their own tweets."
++every_visit = true
++
++[[trace_notes]]
++line = 16
++note = "Newest first by time stamp."
++every_visit = true
++
++[[trace_predictions]]
++line = 18
++question = "For the first example, what is the last feed?"
++answer = "[5]"
++
++[[test_cases]]
++input = "['post', 'feed', 'follow', 'post', 'feed', 'unfollow', 'feed'], [[1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]"
++expected_output = "[None, [5], None, None, [6, 5], None, [5]]"
++
++[[test_cases]]
++input = "['feed', 'unfollow', 'feed'], [[1], [1, 2], [1]]"
++expected_output = "[[], None, []]"
++
++[[test_cases]]
++input = "['post', 'post', 'post', 'post', 'post', 'post', 'post', 'post', 'post', 'post', 'post', 'post', 'feed'], [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1]]"
++expected_output = "[None, None, None, None, None, None, None, None, None, None, None, None, [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]]"
++is_hidden = true
++
++[[test_cases]]
++input = "['post', 'post', 'follow', 'follow', 'feed'], [[2, 7], [1, 8], [1, 2], [1, 2], [1]]"
++expected_output = "[None, None, None, None, [8, 7]]"
++is_hidden = true
++
++[[test_cases]]
++input = "['follow', 'post', 'feed'], [[3, 4], [4, 1], [3]]"
++expected_output = "[None, None, [1]]"
++is_hidden = true
++
++[[test_cases]]
++input = "['post', 'feed'], [[1, 1], [2]]"
++expected_output = "[None, []]"
++is_hidden = true
+diff --git a/content/items/problems/distinct-subsequences.toml b/content/items/problems/distinct-subsequences.toml
+new file mode 100644
+index 0000000..fe4c3c0
+--- /dev/null
++++ b/content/items/problems/distinct-subsequences.toml
+@@ -0,0 +1,115 @@
++uid = "problem:distinct-subsequences"
++slug = "distinct-subsequences"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Distinct Subsequences"
++difficulty = "hard"
++function_name = "num_distinct"
++function_signature = "(s: str, t: str) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Strings"]
++constraints = ["1 <= len(s), len(t) <= 1000", "English letters only.", "The answer fits in a 32-bit integer."]
++description = "<p>Return the number of ways to delete characters from <code>s</code> so that exactly <code>t</code> remains. Different sets of kept positions count separately.</p>"
++starter_code = '''
++def num_distinct(s: str, t: str) -> int:
++    # ways[j] counts the matches of the first j characters of t.
++    pass
++'''
++solution_code = '''
++def num_distinct(s: str, t: str) -> int:
++    ways = [1] + [0] * len(t)
++    for char in s:
++        for j in range(len(t), 0, -1):
++            if t[j - 1] == char:
++                ways[j] += ways[j - 1]
++    return ways[-1]
++'''
++
++[[examples]]
++input = "s = 'rabbbit', t = 'rabbit'"
++output = "3"
++note = "Any one of the three b’s can be dropped."
++
++[[examples]]
++input = "s = 'babgbag', t = 'bag'"
++output = "5"
++note = "Five position choices."
++
++[[hints]]
++text = "<p>When s has a new character, which counts can grow?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Count matches for every prefix of t.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Update ways[j] += ways[j − 1] from right to left on a match.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Look at every subsequence of the right length.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(len(t))"
++code = '''
++from itertools import combinations
++
++def num_distinct(s: str, t: str) -> int:
++    return sum("".join(chosen) == t for chosen in combinations(s, len(t)))
++'''
++pythonic = "<p><code>combinations</code> picks positions in order, and True counts as 1 in <code>sum</code>.</p>"
++
++[[approaches]]
++name = "One-row DP"
++description = "<p>Each character of s can extend the matches that end just before it.</p>"
++time_complexity = "O(len(s) · len(t))"
++space_complexity = "O(len(t))"
++is_optimal = true
++pythonic = "<p><code>range(len(t), 0, -1)</code> runs backwards so one character is not used twice.</p>"
++
++[[trace_notes]]
++line = 2
++note = "The empty string matches once."
++
++[[trace_notes]]
++line = 6
++note = "Use this character as the j-th of t."
++every_visit = true
++
++[[trace_predictions]]
++line = 7
++question = "For s = \"rabbbit\", t = \"rabbit\", what is returned?"
++answer = "3"
++
++[[test_cases]]
++input = "'rabbbit', 'rabbit'"
++expected_output = "3"
++
++[[test_cases]]
++input = "'babgbag', 'bag'"
++expected_output = "5"
++
++[[test_cases]]
++input = "'a', 'a'"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "'a', 'b'"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "'aaaa', 'aa'"
++expected_output = "6"
++is_hidden = true
++
++[[test_cases]]
++input = "'ab', 'abc'"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "'abab', 'ab'"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/graph-valid-tree.toml b/content/items/problems/graph-valid-tree.toml
+new file mode 100644
+index 0000000..39c93a7
+--- /dev/null
++++ b/content/items/problems/graph-valid-tree.toml
+@@ -0,0 +1,121 @@
++uid = "problem:graph-valid-tree"
++slug = "graph-valid-tree"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Graph Valid Tree"
++difficulty = "medium"
++function_name = "valid_tree"
++function_signature = "(n: int, edges: list[list[int]]) -> bool"
++trace_case = 1
++patterns = ["Searching"]
++constraints = ["1 <= n <= 2000", "0 <= len(edges) <= 5000", "No self-loops or repeated edges."]
++description = "<p>A graph has nodes <code>0</code> to <code>n - 1</code> and undirected <code>edges</code>. Return <code>True</code> if it is a tree: all nodes connected and no cycle.</p>"
++starter_code = '''
++def valid_tree(n: int, edges: list[list[int]]) -> bool:
++    # A tree has exactly n - 1 edges and is connected.
++    pass
++'''
++solution_code = '''
++def valid_tree(n: int, edges: list[list[int]]) -> bool:
++    if len(edges) != n - 1:
++        return False
++    links = [[] for _ in range(n)]
++    for a, b in edges:
++        links[a].append(b)
++        links[b].append(a)
++    seen, stack = {0}, [0]
++    while stack:
++        for other in links[stack.pop()]:
++            if other not in seen:
++                seen.add(other)
++                stack.append(other)
++    return len(seen) == n
++'''
++
++[[examples]]
++input = "n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]"
++output = "True"
++note = "Connected with 4 edges."
++
++[[examples]]
++input = "n = 5, edges = [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]"
++output = "False"
++note = "1, 2 and 3 form a cycle."
++
++[[hints]]
++text = "<p>How many edges does a tree on n nodes have?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Check that count first.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Then search from node 0 and see whether everything is reached.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Merge group labels edge by edge; an edge inside one group closes a cycle.</p>"
++time_complexity = "O(n · E)"
++space_complexity = "O(n)"
++code = '''
++def valid_tree(n: int, edges: list[list[int]]) -> bool:
++    label = list(range(n))
++    for a, b in edges:
++        if label[a] == label[b]:
++            return False
++        old, new = label[a], label[b]
++        label = [new if value == old else value for value in label]
++    return len(set(label)) == 1
++'''
++pythonic = "<p>The comprehension relabels a whole group at once.</p>"
++
++[[approaches]]
++name = "Edge count plus one search"
++description = "<p>With n − 1 edges, being connected already rules out cycles.</p>"
++time_complexity = "O(n + E)"
++space_complexity = "O(n + E)"
++is_optimal = true
++pythonic = "<p><code>stack.pop()</code> is used directly as the index of the next node to expand.</p>"
++
++[[trace_notes]]
++line = 2
++note = "Too few disconnects, too many makes a cycle."
++
++[[trace_notes]]
++line = 12
++note = "Mark on discovery."
++every_visit = true
++
++[[trace_predictions]]
++line = 14
++question = "For the first example, how many nodes are seen?"
++answer = "5"
++
++[[test_cases]]
++input = "5, [[0, 1], [0, 2], [0, 3], [1, 4]]"
++expected_output = "True"
++
++[[test_cases]]
++input = "5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]"
++expected_output = "False"
++
++[[test_cases]]
++input = "1, []"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "2, []"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "4, [[0, 1], [1, 2], [2, 0]]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "3, [[2, 1], [1, 0]]"
++expected_output = "True"
++is_hidden = true
+diff --git a/content/items/problems/k-closest-points-to-origin.toml b/content/items/problems/k-closest-points-to-origin.toml
+new file mode 100644
+index 0000000..9cf4a4d
+--- /dev/null
++++ b/content/items/problems/k-closest-points-to-origin.toml
+@@ -0,0 +1,100 @@
++uid = "problem:k-closest-points-to-origin"
++slug = "k-closest-points-to-origin"
++subject = "dsa/heaps"
++topic = "practice/heaps"
++title = "K Closest Points to Origin"
++difficulty = "medium"
++function_name = "k_closest"
++function_signature = "(points: list[list[int]], k: int) -> list[list[int]]"
++trace_case = 1
++patterns = ["Sorting", "Math"]
++constraints = ["1 <= k <= len(points) <= 10^4", "-10^4 <= x, y <= 10^4"]
++description = "<p>Return the <code>k</code> points nearest to the origin by straight-line distance, nearest first. Order points at equal distance by x and then y.</p>"
++starter_code = '''
++def k_closest(points: list[list[int]], k: int) -> list[list[int]]:
++    # Squared distances compare the same way as distances.
++    pass
++'''
++solution_code = '''
++from heapq import nsmallest
++
++def k_closest(points: list[list[int]], k: int) -> list[list[int]]:
++    return nsmallest(k, points, key=lambda p: (p[0] * p[0] + p[1] * p[1], p))
++'''
++
++[[examples]]
++input = "points = [[1, 3], [-2, 2]], k = 1"
++output = "[[-2, 2]]"
++note = "8 is less than 10."
++
++[[examples]]
++input = "points = [[3, 3], [5, -1], [-2, 4]], k = 2"
++output = "[[3, 3], [-2, 4]]"
++note = "Squared distances 18, 26 and 20."
++
++[[hints]]
++text = "<p>Do you need square roots?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>You only need the k best, not a full ordering.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p><code>heapq.nsmallest</code> with a key, or a heap of size k.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Sort every point by squared distance and take the first k.</p>"
++time_complexity = "O(n log n)"
++space_complexity = "O(n)"
++code = '''
++def k_closest(points: list[list[int]], k: int) -> list[list[int]]:
++    return sorted(points, key=lambda p: (p[0] * p[0] + p[1] * p[1], p))[:k]
++'''
++pythonic = "<p>The tuple key breaks distance ties by the point itself.</p>"
++
++[[approaches]]
++name = "Heap selection"
++description = "<p>heapq keeps a heap of the best k while scanning.</p>"
++time_complexity = "O(n log k)"
++space_complexity = "O(k)"
++is_optimal = true
++pythonic = "<p><code>nsmallest</code> accepts a <code>key</code> function, just as sorting does.</p>"
++
++[[trace_notes]]
++line = 4
++note = "No square root is needed to compare distances."
++
++[[trace_predictions]]
++line = 4
++question = "For [[1, 3], [-2, 2]] and k = 1, which point wins?"
++answer = "[-2, 2], since 8 < 10."
++
++[[test_cases]]
++input = "[[1, 3], [-2, 2]], 1"
++expected_output = "[[-2, 2]]"
++
++[[test_cases]]
++input = "[[3, 3], [5, -1], [-2, 4]], 2"
++expected_output = "[[3, 3], [-2, 4]]"
++
++[[test_cases]]
++input = "[[0, 0]], 1"
++expected_output = "[[0, 0]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 0], [0, 1], [-1, 0]], 2"
++expected_output = "[[-1, 0], [0, 1]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[2, 2], [2, 2], [1, 1]], 3"
++expected_output = "[[1, 1], [2, 2], [2, 2]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[10, 10], [-1, -1]], 1"
++expected_output = "[[-1, -1]]"
++is_hidden = true
+diff --git a/content/items/problems/network-delay-time.toml b/content/items/problems/network-delay-time.toml
+new file mode 100644
+index 0000000..c862dcb
+--- /dev/null
++++ b/content/items/problems/network-delay-time.toml
+@@ -0,0 +1,123 @@
++uid = "problem:network-delay-time"
++slug = "network-delay-time"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Network Delay Time"
++difficulty = "medium"
++function_name = "network_delay_time"
++function_signature = "(times: list[list[int]], n: int, k: int) -> int"
++trace_case = 1
++patterns = ["Greedy"]
++constraints = ["1 <= k <= n <= 100", "Each entry is [from, to, time] with 0 <= time <= 100.", "No repeated (from, to) pair."]
++description = "<p>Nodes are numbered <code>1</code> to <code>n</code> and <code>times</code> lists one-way links with their travel time. A signal starts at node <code>k</code>. Return the time until every node has received it, or <code>-1</code> if some node never does.</p>"
++starter_code = '''
++def network_delay_time(times: list[list[int]], n: int, k: int) -> int:
++    # Settle nodes in order of arrival time.
++    pass
++'''
++solution_code = '''
++from heapq import heappop, heappush
++
++def network_delay_time(times: list[list[int]], n: int, k: int) -> int:
++    links = {}
++    for start, end, cost in times:
++        links.setdefault(start, []).append((end, cost))
++    arrival = {}
++    queue = [(0, k)]
++    while queue:
++        moment, node = heappop(queue)
++        if node in arrival:
++            continue
++        arrival[node] = moment
++        for other, cost in links.get(node, []):
++            heappush(queue, (moment + cost, other))
++    return max(arrival.values()) if len(arrival) == n else -1
++'''
++
++[[examples]]
++input = "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2"
++output = "2"
++note = "Node 4 hears last, at time 2."
++
++[[examples]]
++input = "times = [[1, 2, 1]], n = 2, k = 2"
++output = "-1"
++note = "Node 1 cannot be reached."
++
++[[hints]]
++text = "<p>What is each node’s arrival time?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Find shortest paths from k.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Use Dijkstra, then take the maximum.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Relax every link n times (Bellman-Ford).</p>"
++time_complexity = "O(n · E)"
++space_complexity = "O(n)"
++code = '''
++def network_delay_time(times: list[list[int]], n: int, k: int) -> int:
++    best = {k: 0}
++    for _ in range(n):
++        for start, end, cost in times:
++            if start in best:
++                best[end] = min(best.get(end, float("inf")), best[start] + cost)
++    return max(best.values()) if len(best) == n else -1
++'''
++pythonic = "<p><code>best.get(end, float(\"inf\"))</code> treats an unreached node as infinitely far.</p>"
++
++[[approaches]]
++name = "Dijkstra"
++description = "<p>The first time a node leaves the heap is its shortest arrival time.</p>"
++time_complexity = "O(E log E)"
++space_complexity = "O(n + E)"
++is_optimal = true
++pythonic = "<p>Tuples <code>(moment + cost, other)</code> order the heap by time.</p>"
++
++[[trace_notes]]
++line = 11
++note = "An earlier, shorter arrival already won."
++every_visit = true
++
++[[trace_notes]]
++line = 13
++note = "This time is final."
++every_visit = true
++
++[[trace_predictions]]
++line = 16
++question = "For the first example, what is returned?"
++answer = "2"
++
++[[test_cases]]
++input = "[[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2"
++expected_output = "2"
++
++[[test_cases]]
++input = "[[1, 2, 1]], 2, 2"
++expected_output = "-1"
++
++[[test_cases]]
++input = "[], 1, 1"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 2, 5], [1, 3, 1], [3, 2, 1]], 3, 1"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 2, 0]], 2, 1"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 2, 1], [2, 1, 3]], 2, 2"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/pacific-atlantic-water-flow.toml b/content/items/problems/pacific-atlantic-water-flow.toml
+new file mode 100644
+index 0000000..3855a2a
+--- /dev/null
++++ b/content/items/problems/pacific-atlantic-water-flow.toml
+@@ -0,0 +1,130 @@
++uid = "problem:pacific-atlantic-water-flow"
++slug = "pacific-atlantic-water-flow"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Pacific Atlantic Water Flow"
++difficulty = "medium"
++function_name = "pacific_atlantic"
++function_signature = "(heights: list[list[int]]) -> list[list[int]]"
++trace_case = 1
++patterns = ["Matrix", "Searching"]
++constraints = ["1 <= rows, columns <= 200", "0 <= heights[r][c] <= 10^5"]
++description = "<p>Rain falls on an island given by <code>heights</code>. Water moves up, down, left or right to a cell of equal or lower height. The Pacific touches the top and left edges, the Atlantic the bottom and right edges. Return every <code>[r, c]</code> from which water can reach both, ordered by row and then column.</p>"
++starter_code = '''
++def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
++    # Start at each ocean and climb uphill.
++    pass
++'''
++solution_code = '''
++def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
++    rows, cols = len(heights), len(heights[0])
++
++    def climb(starts):
++        seen = set(starts)
++        stack = list(starts)
++        while stack:
++            r, c = stack.pop()
++            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++                if 0 <= x < rows and 0 <= y < cols and (x, y) not in seen and heights[x][y] >= heights[r][c]:
++                    seen.add((x, y))
++                    stack.append((x, y))
++        return seen
++
++    pacific = climb([(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)])
++    atlantic = climb([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)])
++    return [list(cell) for cell in sorted(pacific & atlantic)]
++'''
++
++[[examples]]
++input = "heights = [[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
++output = "[[0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]"
++note = "The spiral drains to both from its higher cells."
++
++[[examples]]
++input = "heights = [[1]]"
++output = "[[0, 0]]"
++note = "One cell touches both oceans."
++
++[[hints]]
++text = "<p>Searching from every cell repeats work. Can you search backwards?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>From an ocean, move to neighbours that are at least as high.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Run it for both coasts and intersect.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Follow the water downhill from every cell.</p>"
++time_complexity = "O((rows · cols)²)"
++space_complexity = "O(rows · cols)"
++code = '''
++def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
++    rows, cols = len(heights), len(heights[0])
++
++    def flows(start):
++        seen, stack = {start}, [start]
++        while stack:
++            r, c = stack.pop()
++            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++                if 0 <= x < rows and 0 <= y < cols and (x, y) not in seen and heights[x][y] <= heights[r][c]:
++                    seen.add((x, y))
++                    stack.append((x, y))
++        return any(r == 0 or c == 0 for r, c in seen) and any(r == rows - 1 or c == cols - 1 for r, c in seen)
++
++    return [[r, c] for r in range(rows) for c in range(cols) if flows((r, c))]
++'''
++pythonic = "<p>The final comprehension visits cells in row order, so no sort is needed.</p>"
++
++[[approaches]]
++name = "Search inward from the oceans"
++description = "<p>Climb from each coast; cells reached by both searches are the answer.</p>"
++time_complexity = "O(rows · cols · log) including the sort"
++space_complexity = "O(rows · cols)"
++is_optimal = true
++pythonic = "<p><code>pacific &amp; atlantic</code> is the set intersection.</p>"
++
++[[trace_notes]]
++line = 11
++note = "Water could flow from here down to the coast."
++every_visit = true
++
++[[trace_notes]]
++line = 17
++note = "Cells that drain both ways."
++
++[[trace_predictions]]
++line = 17
++question = "For [[1, 2, 3], [8, 9, 4], [7, 6, 5]], can the peak 9 reach both oceans?"
++answer = "Yes: up to 2 for the Pacific and right to 4 for the Atlantic."
++
++[[test_cases]]
++input = "[[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
++expected_output = "[[0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]"
++
++[[test_cases]]
++input = "[[1]]"
++expected_output = "[[0, 0]]"
++
++[[test_cases]]
++input = "[[1, 1], [1, 1]]"
++expected_output = "[[0, 0], [0, 1], [1, 0], [1, 1]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[10, 1, 10]]"
++expected_output = "[[0, 0], [0, 1], [0, 2]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[3, 3, 3], [3, 1, 3], [3, 3, 3]]"
++expected_output = "[[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]"
++expected_output = "[[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]"
++is_hidden = true
+diff --git a/content/items/problems/subtree-of-another-tree.toml b/content/items/problems/subtree-of-another-tree.toml
+new file mode 100644
+index 0000000..8780dd6
+--- /dev/null
++++ b/content/items/problems/subtree-of-another-tree.toml
+@@ -0,0 +1,180 @@
++uid = "problem:subtree-of-another-tree"
++slug = "subtree-of-another-tree"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Subtree of Another Tree"
++difficulty = "easy"
++function_name = "is_subtree"
++function_signature = "(root: list[int | None], sub: list[int | None]) -> bool"
++trace_case = 1
++patterns = ["Recursion"]
++techniques = ["Recursion"]
++constraints = ["1 <= nodes in each tree <= 500"]
++description = "<p>Return <code>True</code> if some node of <code>root</code>, together with everything below it, is identical in shape and values to the tree <code>sub</code>.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_subtree(root: list[int | None], sub: list[int | None]) -> bool:
++    # Try to match sub at every node of root.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_subtree(root: list[int | None], sub: list[int | None]) -> bool:
++    def same(a, b):
++        if a is None or b is None:
++            return a is b
++        return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)
++
++    target = build(sub)
++
++    def search(node):
++        if node is None:
++            return False
++        return same(node, target) or search(node.left) or search(node.right)
++
++    return search(build(root))
++'''
++
++[[examples]]
++input = "root = [3, 4, 5, 1, 2], sub = [4, 1, 2]"
++output = "True"
++note = "The left child of 3 matches."
++
++[[examples]]
++input = "root = [3, 4, 5, 1, 2, None, None, None, None, 0], sub = [4, 1, 2]"
++output = "False"
++note = "An extra 0 below 2 spoils the match."
++
++[[hints]]
++text = "<p>You already know how to test whether two trees are identical.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Apply that test with each node of the big tree as the root.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>search(node) = same(node, sub) or search(left) or search(right).</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Write each tree as a bracketed string and look for one inside the other.</p>"
++time_complexity = "O(n²) from string building"
++space_complexity = "O(n²)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_subtree(root: list[int | None], sub: list[int | None]) -> bool:
++    def text(node):
++        return "#" if node is None else f"({node.val},{text(node.left)},{text(node.right)})"
++
++    return text(build(sub)) in text(build(root))
++'''
++pythonic = "<p>The brackets and <code>#</code> markers make sure a substring match is a real subtree match.</p>"
++
++[[approaches]]
++name = "Match at each node"
++description = "<p>Walk the big tree and run a same-tree comparison at every node.</p>"
++time_complexity = "O(n · m)"
++space_complexity = "O(n + m)"
++is_optimal = true
++pythonic = "<p><code>or</code> stops the search as soon as one node matches.</p>"
++
++[[trace_notes]]
++line = 24
++note = "One side ran out: both must have."
++every_visit = true
++
++[[trace_notes]]
++line = 32
++note = "Match here, or lower down."
++every_visit = true
++
++[[trace_predictions]]
++line = 34
++question = "For the first example, at which node does the match happen?"
++answer = "At the node with value 4."
++
++[[test_cases]]
++input = "[3, 4, 5, 1, 2], [4, 1, 2]"
++expected_output = "True"
++
++[[test_cases]]
++input = "[3, 4, 5, 1, 2, None, None, None, None, 0], [4, 1, 2]"
++expected_output = "False"
++
++[[test_cases]]
++input = "[1], [1]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1], [1]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[12], [2]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3], [1, 2]"
++expected_output = "False"
++is_hidden = true
+diff --git a/content/items/problems/surrounded-regions.toml b/content/items/problems/surrounded-regions.toml
+new file mode 100644
+index 0000000..9499383
+--- /dev/null
++++ b/content/items/problems/surrounded-regions.toml
+@@ -0,0 +1,131 @@
++uid = "problem:surrounded-regions"
++slug = "surrounded-regions"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Surrounded Regions"
++difficulty = "medium"
++function_name = "capture_regions"
++function_signature = "(board: list[str]) -> list[str]"
++trace_case = 1
++patterns = ["Matrix", "Searching"]
++constraints = ["1 <= rows, columns <= 200", "Each character is 'X' or 'O'."]
++description = "<p>A region is a group of <code>O</code> cells connected up, down, left or right. Turn every region that does not touch the edge of the board into <code>X</code>, and return the board.</p>"
++starter_code = '''
++def capture_regions(board: list[str]) -> list[str]:
++    # Find the regions that must survive, starting from the edge.
++    pass
++'''
++solution_code = '''
++def capture_regions(board: list[str]) -> list[str]:
++    open_cells = {(r, c) for r, row in enumerate(board) for c, v in enumerate(row) if v == "O"}
++    rows, cols = len(board), len(board[0])
++    stack = [(r, c) for r, c in open_cells if r in (0, rows - 1) or c in (0, cols - 1)]
++    safe = set(stack)
++    while stack:
++        r, c = stack.pop()
++        for cell in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++            if cell in open_cells and cell not in safe:
++                safe.add(cell)
++                stack.append(cell)
++    return ["".join("O" if (r, c) in safe else "X" for c in range(cols)) for r in range(rows)]
++'''
++
++[[examples]]
++input = "board = ['XOXXX', 'XOXOX', 'XXXXX']"
++output = "['XOXXX', 'XOXXX', 'XXXXX']"
++note = "The left pair reaches the edge; the single O on the right is enclosed."
++
++[[examples]]
++input = "board = ['X']"
++output = "['X']"
++note = "Nothing to capture."
++
++[[hints]]
++text = "<p>Which regions can never be captured?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Search from the O cells on the edge.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Mark what you reach, then rewrite the board.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Grow the safe set by rescanning until it stops changing.</p>"
++time_complexity = "O((rows · cols)²)"
++space_complexity = "O(rows · cols)"
++code = '''
++def capture_regions(board: list[str]) -> list[str]:
++    rows, cols = len(board), len(board[0])
++    safe = set()
++    changed = True
++    while changed:
++        changed = False
++        for r in range(rows):
++            for c in range(cols):
++                if board[r][c] != "O" or (r, c) in safe:
++                    continue
++                edge = r in (0, rows - 1) or c in (0, cols - 1)
++                if edge or {(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)} & safe:
++                    safe.add((r, c))
++                    changed = True
++    return ["".join("O" if (r, c) in safe else "X" for c in range(cols)) for r in range(rows)]
++'''
++pythonic = "<p>A set intersection with <code>&amp;</code> asks whether any neighbour is safe.</p>"
++
++[[approaches]]
++name = "Search from the border"
++description = "<p>Everything reachable from an edge O survives; all else becomes X.</p>"
++time_complexity = "O(rows · cols)"
++space_complexity = "O(rows · cols)"
++is_optimal = true
++pythonic = "<p><code>\"\".join</code> over a generator rebuilds each row string.</p>"
++
++[[trace_notes]]
++line = 5
++note = "Edge cells can never be surrounded."
++
++[[trace_notes]]
++line = 10
++note = "Connected to the edge."
++every_visit = true
++
++[[trace_predictions]]
++line = 12
++question = "For the first example, what happens to the O at row 1, column 3?"
++answer = "It becomes X because nothing links it to the edge."
++
++[[test_cases]]
++input = "['XOXXX', 'XOXOX', 'XXXXX']"
++expected_output = "['XOXXX', 'XOXXX', 'XXXXX']"
++
++[[test_cases]]
++input = "['X']"
++expected_output = "['X']"
++
++[[test_cases]]
++input = "['XXXX', 'XOOX', 'XXOX', 'XOXX']"
++expected_output = "['XXXX', 'XXXX', 'XXXX', 'XOXX']"
++is_hidden = true
++
++[[test_cases]]
++input = "['O']"
++expected_output = "['O']"
++is_hidden = true
++
++[[test_cases]]
++input = "['OOO', 'OOO']"
++expected_output = "['OOO', 'OOO']"
++is_hidden = true
++
++[[test_cases]]
++input = "['XXX', 'XOX', 'XXX']"
++expected_output = "['XXX', 'XXX', 'XXX']"
++is_hidden = true
++
++[[test_cases]]
++input = "['XOX', 'XOX', 'XXX']"
++expected_output = "['XOX', 'XOX', 'XXX']"
++is_hidden = true
+diff --git a/content/items/problems/swim-in-rising-water.toml b/content/items/problems/swim-in-rising-water.toml
+new file mode 100644
+index 0000000..1f04518
+--- /dev/null
++++ b/content/items/problems/swim-in-rising-water.toml
+@@ -0,0 +1,127 @@
++uid = "problem:swim-in-rising-water"
++slug = "swim-in-rising-water"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Swim in Rising Water"
++difficulty = "hard"
++function_name = "swim_in_water"
++function_signature = "(grid: list[list[int]]) -> int"
++trace_case = 1
++patterns = ["Matrix", "Greedy"]
++constraints = ["1 <= n <= 50 for an n × n grid", "The values are 0 to n² - 1, each once."]
++description = "<p><code>grid[r][c]</code> is a height. At time <code>t</code> you may move between neighbouring cells whose heights are both at most <code>t</code>, and moving takes no time. Return the earliest time at which you can get from the top-left to the bottom-right cell.</p>"
++starter_code = '''
++def swim_in_water(grid: list[list[int]]) -> int:
++    # Minimise the highest cell on the path.
++    pass
++'''
++solution_code = '''
++from heapq import heappop, heappush
++
++def swim_in_water(grid: list[list[int]]) -> int:
++    n = len(grid)
++    queue = [(grid[0][0], 0, 0)]
++    seen = {(0, 0)}
++    level = 0
++    while queue:
++        height, r, c = heappop(queue)
++        level = max(level, height)
++        if r == c == n - 1:
++            return level
++        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++            if 0 <= x < n and 0 <= y < n and (x, y) not in seen:
++                seen.add((x, y))
++                heappush(queue, (grid[x][y], x, y))
++'''
++
++[[examples]]
++input = "grid = [[0, 2], [1, 3]]"
++output = "3"
++note = "The last cell has height 3."
++
++[[examples]]
++input = "grid = [[0, 1, 2], [7, 8, 3], [6, 5, 4]]"
++output = "4"
++note = "Go round the edge."
++
++[[hints]]
++text = "<p>What limits the time for one particular path?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>It is the highest cell on it; find the path where that is smallest.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Expand from a min-heap and track the running maximum.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Raise the water one step at a time and search each time.</p>"
++time_complexity = "O(n⁴)"
++space_complexity = "O(n²)"
++code = '''
++def swim_in_water(grid: list[list[int]]) -> int:
++    n = len(grid)
++    for limit in range(grid[0][0], n * n):
++        seen, stack = {(0, 0)}, [(0, 0)]
++        while stack:
++            r, c = stack.pop()
++            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++                if 0 <= x < n and 0 <= y < n and (x, y) not in seen and grid[x][y] <= limit:
++                    seen.add((x, y))
++                    stack.append((x, y))
++        if (n - 1, n - 1) in seen:
++            return limit
++'''
++pythonic = "<p>The first limit that connects the corners is returned straight away.</p>"
++
++[[approaches]]
++name = "Lowest frontier first"
++description = "<p>Always expand the lowest cell on the frontier and remember the highest one used.</p>"
++time_complexity = "O(n² log n)"
++space_complexity = "O(n²)"
++is_optimal = true
++pythonic = "<p>The chained comparison <code>r == c == n - 1</code> tests for the last cell.</p>"
++
++[[trace_notes]]
++line = 10
++note = "The water must reach this height."
++every_visit = true
++
++[[trace_notes]]
++line = 12
++note = "First arrival is the best."
++
++[[trace_predictions]]
++line = 12
++question = "For [[0, 2], [1, 3]], what is returned?"
++answer = "3"
++
++[[test_cases]]
++input = "[[0, 2], [1, 3]]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[[0, 1, 2], [7, 8, 3], [6, 5, 4]]"
++expected_output = "4"
++
++[[test_cases]]
++input = "[[0]]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[[3, 2], [0, 1]]"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "[[0, 3], [2, 1]]"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[[8, 0, 1], [2, 3, 4], [5, 6, 7]]"
++expected_output = "8"
++is_hidden = true
+diff --git a/content/items/problems/target-sum.toml b/content/items/problems/target-sum.toml
+new file mode 100644
+index 0000000..01dda60
+--- /dev/null
++++ b/content/items/problems/target-sum.toml
+@@ -0,0 +1,113 @@
++uid = "problem:target-sum"
++slug = "target-sum"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Target Sum"
++difficulty = "medium"
++function_name = "find_target_sum_ways"
++function_signature = "(nums: list[int], target: int) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Counting"]
++techniques = ["Dict Lookup"]
++constraints = ["1 <= len(nums) <= 20", "0 <= nums[i] <= 1000", "-1000 <= target <= 1000"]
++description = "<p>Put a <code>+</code> or <code>-</code> sign before every number in <code>nums</code>. Return how many of the sign choices give a total equal to <code>target</code>.</p>"
++starter_code = '''
++def find_target_sum_ways(nums: list[int], target: int) -> int:
++    # Count how many ways each running total can be reached.
++    pass
++'''
++solution_code = '''
++def find_target_sum_ways(nums: list[int], target: int) -> int:
++    ways = {0: 1}
++    for value in nums:
++        following = {}
++        for total, count in ways.items():
++            for step in (value, -value):
++                following[total + step] = following.get(total + step, 0) + count
++        ways = following
++    return ways.get(target, 0)
++'''
++
++[[examples]]
++input = "nums = [1, 1, 1, 1, 1], target = 3"
++output = "5"
++note = "Exactly one of the five is negative."
++
++[[examples]]
++input = "nums = [1], target = 2"
++output = "0"
++note = "Unreachable."
++
++[[hints]]
++text = "<p>Different sign choices often give the same running total.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Store a count for each total.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>For each number, move every count up and down by it.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every combination of signs.</p>"
++time_complexity = "O(2ⁿ · n)"
++space_complexity = "O(n)"
++code = '''
++from itertools import product
++
++def find_target_sum_ways(nums: list[int], target: int) -> int:
++    return sum(sum(s * v for s, v in zip(signs, nums)) == target for signs in product((1, -1), repeat=len(nums)))
++'''
++pythonic = "<p><code>product((1, -1), repeat=len(nums))</code> lists every sign pattern.</p>"
++
++[[approaches]]
++name = "Counts by total"
++description = "<p>Merge paths that reach the same total.</p>"
++time_complexity = "O(n · S) for S distinct totals"
++space_complexity = "O(S)"
++is_optimal = true
++pythonic = "<p><code>following.get(total + step, 0)</code> starts a new total at zero.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Two choices, even when the value is 0."
++every_visit = true
++
++[[trace_notes]]
++line = 9
++note = "Zero if the target was never reached."
++
++[[trace_predictions]]
++line = 9
++question = "For five 1s and target 3, what is returned?"
++answer = "5"
++
++[[test_cases]]
++input = "[1, 1, 1, 1, 1], 3"
++expected_output = "5"
++
++[[test_cases]]
++input = "[1], 2"
++expected_output = "0"
++
++[[test_cases]]
++input = "[1], -1"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 0, 0], 0"
++expected_output = "8"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 3, 5], 0"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[1000], 1000"
++expected_output = "1"
++is_hidden = true
+diff --git a/content/items/problems/word-search-ii.toml b/content/items/problems/word-search-ii.toml
+new file mode 100644
+index 0000000..4738b21
+--- /dev/null
++++ b/content/items/problems/word-search-ii.toml
+@@ -0,0 +1,139 @@
++uid = "problem:word-search-ii"
++slug = "word-search-ii"
++subject = "dsa/tries"
++topic = "practice/tries"
++title = "Word Search II"
++difficulty = "hard"
++function_name = "find_words"
++function_signature = "(board: list[str], words: list[str]) -> list[str]"
++trace_case = 1
++patterns = ["Backtracking", "Matrix"]
++constraints = ["1 <= rows, columns <= 12", "1 <= len(words) <= 3 * 10^4", "1 <= len(words[i]) <= 10", "All words are different and lowercase."]
++description = "<p>Return every word from <code>words</code> that can be traced in the letter grid <code>board</code> by moving up, down, left or right, using each cell at most once per word. List the found words in alphabetical order.</p>"
++starter_code = '''
++def find_words(board: list[str], words: list[str]) -> list[str]:
++    # Search the board once, guided by all the words together.
++    pass
++'''
++solution_code = '''
++def find_words(board: list[str], words: list[str]) -> list[str]:
++    root = {}
++    for word in words:
++        node = root
++        for letter in word:
++            node = node.setdefault(letter, {})
++        node["$"] = word
++    grid = {(r, c): v for r, row in enumerate(board) for c, v in enumerate(row)}
++    found = set()
++
++    def walk(cell, parent):
++        letter = grid.get(cell)
++        if letter not in parent:
++            return
++        node = parent[letter]
++        if "$" in node:
++            found.add(node["$"])
++        grid[cell] = "#"
++        r, c = cell
++        for near in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++            walk(near, node)
++        grid[cell] = letter
++
++    for cell in grid:
++        walk(cell, root)
++    return sorted(found)
++'''
++
++[[examples]]
++input = "board = ['ab', 'cd'], words = ['ab', 'cb', 'ac']"
++output = "['ab', 'ac']"
++note = "c and b are only diagonal neighbours."
++
++[[examples]]
++input = "board = ['oaan', 'etae', 'ihkr', 'iflv'], words = ['oath', 'pea', 'eat', 'rain']"
++output = "['eat', 'oath']"
++note = "Two of the four can be traced."
++
++[[hints]]
++text = "<p>Many words share prefixes. Why search for them one at a time?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Build a trie and prune any path that is not a prefix.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Mark the cell, recurse into neighbours, restore it.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Search the board separately for each word.</p>"
++time_complexity = "O(words · cells · 3^length)"
++space_complexity = "O(length²)"
++code = '''
++def find_words(board: list[str], words: list[str]) -> list[str]:
++    grid = {(r, c): v for r, row in enumerate(board) for c, v in enumerate(row)}
++
++    def trace(cell, word, used):
++        if grid.get(cell) != word[0] or cell in used:
++            return False
++        if len(word) == 1:
++            return True
++        r, c = cell
++        near = ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1))
++        return any(trace(n, word[1:], used | {cell}) for n in near)
++
++    return sorted(word for word in words if any(trace(cell, word, set()) for cell in grid))
++'''
++pythonic = "<p><code>used | {cell}</code> makes a new set, so nothing has to be undone.</p>"
++
++[[approaches]]
++name = "Trie-guided backtracking"
++description = "<p>Put all words in a trie and walk the board and trie together, stopping as soon as no word has the prefix.</p>"
++time_complexity = "O(cells · 3^length)"
++space_complexity = "O(total letters)"
++is_optimal = true
++pythonic = "<p>A dict of cells lets <code>grid.get</code> handle off-board cells without bounds checks.</p>"
++
++[[trace_notes]]
++line = 7
++note = "Store the whole word where it ends."
++every_visit = true
++
++[[trace_notes]]
++line = 18
++note = "Block reuse during this path."
++every_visit = true
++
++[[trace_predictions]]
++line = 26
++question = "For board [\"ab\", \"cd\"] and words ab, cb, ac, what is returned?"
++answer = "['ab', 'ac']"
++
++[[test_cases]]
++input = "['ab', 'cd'], ['ab', 'cb', 'ac']"
++expected_output = "['ab', 'ac']"
++
++[[test_cases]]
++input = "['oaan', 'etae', 'ihkr', 'iflv'], ['oath', 'pea', 'eat', 'rain']"
++expected_output = "['eat', 'oath']"
++
++[[test_cases]]
++input = "['a'], ['a']"
++expected_output = "['a']"
++is_hidden = true
++
++[[test_cases]]
++input = "['a'], ['aa']"
++expected_output = "[]"
++is_hidden = true
++
++[[test_cases]]
++input = "['aaa'], ['aaaa', 'aaa', 'a']"
++expected_output = "['a', 'aaa']"
++is_hidden = true
++
++[[test_cases]]
++input = "['ab'], ['ba', 'ab', 'b']"
++expected_output = "['ab', 'b', 'ba']"
++is_hidden = true
+diff --git a/docs/sheets/MISSING.md b/docs/sheets/MISSING.md
+index ece84a2..11b86ae 100644
+--- a/docs/sheets/MISSING.md
++++ b/docs/sheets/MISSING.md
+@@ -4,16 +4,16 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ | Sheet | Canonical | Listed | Add uid | Author |
+ |---|---|---|---|---|
+-| blind-75 | 75 | 64 | 0 | 11 |
+-| neetcode-150 | 150 | 101 | 0 | 49 |
+-| grind-75 | 75 | 64 | 0 | 11 |
+-| striver-a2z | 455 | 173 | 0 | 282 |
++| blind-75 | 75 | 72 | 0 | 3 |
++| neetcode-150 | 150 | 121 | 0 | 29 |
++| grind-75 | 75 | 66 | 0 | 9 |
++| striver-a2z | 455 | 183 | 0 | 272 |
+ | striver-sde-sheet | 191 | 89 | 0 | 102 |
+ | love-babbar-450 | 448 | 48 | 0 | 400 |
+ 
+ ## blind-75
+ 
+-### Needs authoring (11)
++### Needs authoring (3)
+ 
+ **Arrays & Hashing**
+ 
+@@ -21,32 +21,15 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Trees**
+ 
+-- [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
+ - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ 
+-**Tries**
+-
+-- [ ] [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+-- [ ] [Word Search II](https://leetcode.com/problems/word-search-ii/)
+-
+ **Graphs**
+ 
+ - [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/)
+-- [ ] [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/)
+-- [ ] [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/)
+-
+-**1-D Dynamic Programming**
+-
+-- [ ] [Decode Ways](https://leetcode.com/problems/decode-ways/)
+-
+-**Intervals**
+-
+-- [ ] [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
+-- [ ] [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+ 
+ ## neetcode-150
+ 
+-### Needs authoring (49)
++### Needs authoring (29)
+ 
+ **Arrays & Hashing**
+ 
+@@ -61,64 +44,40 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ - [ ] [Car Fleet](https://leetcode.com/problems/car-fleet/)
+ 
+-**Binary Search**
+-
+-- [ ] [Time Based Key Value Store](https://leetcode.com/problems/time-based-key-value-store/)
+-
+ **Linked List**
+ 
+ - [ ] [Copy List With Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
+-- [ ] [Reverse Nodes in K Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+ 
+ **Trees**
+ 
+-- [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
+ - [ ] [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/)
+ - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ 
+-**Tries**
+-
+-- [ ] [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+-- [ ] [Word Search II](https://leetcode.com/problems/word-search-ii/)
+-
+ **Heap / Priority Queue**
+ 
+ - [ ] [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/)
+-- [ ] [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)
+-- [ ] [Design Twitter](https://leetcode.com/problems/design-twitter/)
+ 
+ **Graphs**
+ 
+ - [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/)
+ - [ ] [Max Area of Island](https://leetcode.com/problems/max-area-of-island/)
+-- [ ] [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/)
+-- [ ] [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/)
+ - [ ] [Walls and Gates](https://leetcode.com/problems/walls-and-gates/)
+-- [ ] [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
+ - [ ] [Redundant Connection](https://leetcode.com/problems/redundant-connection/)
+-- [ ] [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/)
+ 
+ **Advanced Graphs**
+ 
+ - [ ] [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/)
+ - [ ] [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/)
+-- [ ] [Network Delay Time](https://leetcode.com/problems/network-delay-time/)
+-- [ ] [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/)
+ 
+ **1-D Dynamic Programming**
+ 
+ - [ ] [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/)
+-- [ ] [Decode Ways](https://leetcode.com/problems/decode-ways/)
+ 
+ **2-D Dynamic Programming**
+ 
+-- [ ] [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+ - [ ] [Coin Change II](https://leetcode.com/problems/coin-change-ii/)
+-- [ ] [Target Sum](https://leetcode.com/problems/target-sum/)
+ - [ ] [Interleaving String](https://leetcode.com/problems/interleaving-string/)
+ - [ ] [Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/)
+-- [ ] [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/)
+-- [ ] [Burst Balloons](https://leetcode.com/problems/burst-balloons/)
+ - [ ] [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/)
+ 
+ **Greedy**
+@@ -132,8 +91,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Intervals**
+ 
+-- [ ] [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
+-- [ ] [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+ - [ ] [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/)
+ 
+ **Math & Geometry**
+@@ -144,7 +101,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## grind-75
+ 
+-### Needs authoring (11)
++### Needs authoring (9)
+ 
+ **Stack**
+ 
+@@ -161,7 +118,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Binary Search**
+ 
+ - [ ] [First Bad Version](https://leetcode.com/problems/first-bad-version/)
+-- [ ] [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/)
+ - [ ] [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/)
+ 
+ **Graph**
+@@ -171,13 +127,9 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
+ - [ ] [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/)
+ 
+-**Heap**
+-
+-- [ ] [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)
+-
+ ## striver-a2z
+ 
+-### Needs authoring (282)
++### Needs authoring (272)
+ 
+ **Step 1 : Learn the basics**
+ 
+@@ -327,7 +279,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Sort K sorted array
+ - [ ] Replace each array element by its corresponding rank
+ - [ ] [Hands of Straights](https://leetcode.com/problems/hand-of-straights/)
+-- [ ] [Design twitter](https://leetcode.com/problems/design-twitter/)
+ - [ ] Connect `n` ropes with minimal cost
+ - [ ] Maximum Sum Combination
+ 
+@@ -403,16 +354,13 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Cycle Detection in unirected Graph (bfs)
+ - [ ] Cycle Detection in undirected Graph (dfs)
+ - [ ] [0/1 Matrix (Bfs Problem)](https://leetcode.com/problems/01-matrix/)
+-- [ ] [Surrounded Regions (dfs)](https://leetcode.com/problems/surrounded-regions/)
+ - [ ] [Number of Enclaves [flood fill implementation - multisource]](https://leetcode.com/problems/number-of-enclaves/)
+ - [ ] [Word ladder - 2](https://leetcode.com/problems/word-ladder-ii/)
+ - [ ] [Number of Distinct Islands [dfs multisource]](https://leetcode.com/problems/number-of-distinct-islands-ii/)
+ - [ ] [Bipartite Graph (DFS)](https://leetcode.com/problems/is-graph-bipartite/)
+-- [ ] [Cycle Detection in Directed Graph (DFS)](https://leetcode.com/problems/course-schedule-ii/)
+ - [ ] Topo Sort
+ - [ ] Kahn's Algorithm
+ - [ ] Cycle Detection in Directed Graph (BFS)
+-- [ ] [Course Schedule - II](https://leetcode.com/problems/course-schedule-ii/)
+ - [ ] [Find eventual safe states](https://leetcode.com/problems/find-eventual-safe-states/)
+ - [ ] Shortest Path in UG with unit weights
+ - [ ] Shortest Path in DAG
+@@ -420,7 +368,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Why priority Queue is used in Djisktra's Algorithm
+ - [ ] [Shortest path in a binary maze](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
+ - [ ] [Path with minimum effort](https://leetcode.com/problems/path-with-minimum-effort/)
+-- [ ] [Network Delay time](https://leetcode.com/problems/network-delay-time/)
+ - [ ] [Number of ways to arrive at destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/)
+ - [ ] Minimum steps to reach end from start by performing multiplication and mod operations with array elements
+ - [ ] Bellman Ford Algorithm
+@@ -436,7 +383,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Accounts merge](https://leetcode.com/problems/accounts-merge/)
+ - [ ] [Number of island II](https://leetcode.com/problems/number-of-islands-ii/)
+ - [ ] [Making a Large Island](https://leetcode.com/problems/making-a-large-island/)
+-- [ ] [Swim in rising water](https://leetcode.com/problems/swim-in-rising-water/)
+ - [ ] [Bridges in Graph](https://leetcode.com/problems/critical-connections-in-a-network/)
+ - [ ] Articulation Point
+ - [ ] Kosaraju's Algorithm
+@@ -457,7 +403,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Count Subsets with Sum K (DP - 17)
+ - [ ] Count Partitions with Given Difference (DP - 18)
+ - [ ] [Assign Cookies](https://leetcode.com/problems/assign-cookies/)
+-- [ ] [Target Sum (DP - 21)](https://leetcode.com/problems/target-sum/)
+ - [ ] [Coin Change 2 (DP - 22)](https://leetcode.com/problems/coin-change-2/)
+ - [ ] Unbounded Knapsack (DP - 23)
+ - [ ] Rod Cutting Problem | (DP - 24)
+@@ -467,12 +412,10 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Minimum insertions to make string palindrome | DP-29](https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/)
+ - [ ] [Minimum Insertions/Deletions to Convert String | (DP- 30)](https://leetcode.com/problems/delete-operation-for-two-strings/)
+ - [ ] [Shortest Common Supersequence | (DP - 31)](https://leetcode.com/problems/shortest-common-supersequence/)
+-- [ ] [Distinct Subsequences| (DP-32)](https://leetcode.com/problems/distinct-subsequences/)
+ - [ ] [Wildcard Matching | (DP-34)](https://leetcode.com/problems/wildcard-matching/)
+ - [ ] [Buy and Sell Stock - II|(DP-36)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
+ - [ ] [Buy and Sell Stocks III|(DP-37)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/)
+ - [ ] [Buy and Stock Sell IV |(DP-38)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
+-- [ ] [Buy and Sell Stocks With Cooldown|(DP-39)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+ - [ ] [Buy and Sell Stocks With Transaction Fee|(DP-40)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/)
+ - [ ] Printing Longest Increasing Subsequence|(DP-42)
+ - [ ] Longest Increasing Subsequence |(DP-43)
+@@ -483,7 +426,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Matrix Chain Multiplication|(DP-48)
+ - [ ] Matrix Chain Multiplication | Bottom-Up|(DP-49)
+ - [ ] [Minimum Cost to Cut the Stick|(DP-50)](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
+-- [ ] [Burst Balloons|(DP-51)](https://leetcode.com/problems/burst-balloons/)
+ - [ ] [Evaluate Boolean Expression to True|(DP-52)](https://leetcode.com/problems/parsing-a-boolean-expression/)
+ - [ ] [Palindrome Partitioning - II|(DP-53)](https://leetcode.com/problems/palindrome-partitioning-ii/)
+ - [ ] [Partition Array for Maximum Sum|(DP-54)](https://leetcode.com/problems/partition-array-for-maximum-sum/)
+diff --git a/docs/sheets/aliases.json b/docs/sheets/aliases.json
+index 2634e8b..973a797 100644
+--- a/docs/sheets/aliases.json
++++ b/docs/sheets/aliases.json
+@@ -64,5 +64,10 @@
+  "Median of 2 sorted arrays": "median-of-two-sorted-lists",
+  "Median of Two Sorted Arrays": "median-of-two-sorted-lists",
+  "Sudoko Solver": "finish-the-sudoku",
+- "Sudoku Solver": "finish-the-sudoku"
++ "Sudoku Solver": "finish-the-sudoku",
++ "Reverse Nodes in K Group": "reverse-in-groups-of-k",
++ "Meeting Rooms II": "rooms-needed-for-meetings",
++ "Meeting Rooms": "can-attend-every-meeting",
++ "Time Based Key Value Store": "look-up-a-value-at-a-past-time",
++ "Time Based Key-Value Store": "look-up-a-value-at-a-past-time"
+ }
+diff --git a/pyverse/catalog/sheets/blind-75.toml b/pyverse/catalog/sheets/blind-75.toml
+index 48b4e03..cd5e865 100644
+--- a/pyverse/catalog/sheets/blind-75.toml
++++ b/pyverse/catalog/sheets/blind-75.toml
+@@ -11,6 +11,7 @@ uids = [
+     "problem:invert-binary-tree",
+     "problem:maximum-depth-of-binary-tree",
+     "problem:same-tree",
++    "problem:subtree-of-another-tree",
+     "problem:lowest-common-ancestor-of-a-binary-search-tree",
+     "problem:binary-tree-level-order-traversal",
+     "problem:validate-binary-search-tree",
+@@ -18,15 +19,20 @@ uids = [
+     "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
+     "problem:binary-tree-maximum-path-sum",
+     "problem:implement-trie-prefix-tree",
++    "problem:design-add-and-search-words-data-structure",
++    "problem:word-search-ii",
+     "problem:find-median-from-data-stream",
+     "problem:combination-sum",
+     "problem:count-the-islands",
++    "problem:pacific-atlantic-water-flow",
+     "problem:course-schedule",
+     "problem:number-of-connected-components-in-an-undirected-graph",
++    "problem:graph-valid-tree",
+     "problem:alien-dictionary",
+     "problem:house-robber",
+     "problem:house-robber-ii",
+     "problem:longest-palindromic-substring",
++    "problem:decode-ways",
+     "problem:coin-change",
+     "problem:maximum-product-subarray",
+     "problem:word-break",
+@@ -40,6 +46,8 @@ uids = [
+     "problem:container-with-most-water",
+     "problem:jump-game",
+     "problem:drop-fewest-overlapping-intervals",
++    "problem:can-attend-every-meeting",
++    "problem:rooms-needed-for-meetings",
+     "problem:sum-of-two-integers",
+     "problem:count-set-bits",
+     "problem:counting-bits",
+diff --git a/pyverse/catalog/sheets/grind-75.toml b/pyverse/catalog/sheets/grind-75.toml
+index 47eef3f..1069dfb 100644
+--- a/pyverse/catalog/sheets/grind-75.toml
++++ b/pyverse/catalog/sheets/grind-75.toml
+@@ -23,6 +23,7 @@ uids = [
+     "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
+     "problem:binary-search",
+     "problem:linked-list-cycle",
++    "problem:look-up-a-value-at-a-past-time",
+     "problem:flood-fill",
+     "problem:course-schedule",
+     "problem:count-the-islands",
+@@ -48,6 +49,7 @@ uids = [
+     "problem:product-of-array-except-self",
+     "problem:search-in-rotated-sorted-array",
+     "problem:combination-sum",
++    "problem:k-closest-points-to-origin",
+     "problem:task-scheduler",
+     "problem:find-median-from-data-stream",
+     "problem:merge-k-sorted-chains",
+diff --git a/pyverse/catalog/sheets/neetcode-150.toml b/pyverse/catalog/sheets/neetcode-150.toml
+index 51e058f..7ad012c 100644
+--- a/pyverse/catalog/sheets/neetcode-150.toml
++++ b/pyverse/catalog/sheets/neetcode-150.toml
+@@ -31,6 +31,7 @@ uids = [
+     "problem:koko-eating-bananas",
+     "problem:find-minimum-in-rotated-sorted-array",
+     "problem:search-in-rotated-sorted-array",
++    "problem:look-up-a-value-at-a-past-time",
+     "problem:median-of-two-sorted-lists",
+     "problem:reverse-linked-list",
+     "problem:merge-two-sorted-lists",
+@@ -45,6 +46,7 @@ uids = [
+     "problem:diameter-of-binary-tree",
+     "problem:balanced-binary-tree",
+     "problem:same-tree",
++    "problem:subtree-of-another-tree",
+     "problem:lowest-common-ancestor-of-a-binary-search-tree",
+     "problem:binary-tree-level-order-traversal",
+     "problem:binary-tree-right-side-view",
+@@ -53,9 +55,13 @@ uids = [
+     "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
+     "problem:binary-tree-maximum-path-sum",
+     "problem:implement-trie-prefix-tree",
++    "problem:design-add-and-search-words-data-structure",
++    "problem:word-search-ii",
+     "problem:kth-largest-element-in-a-stream",
++    "problem:k-closest-points-to-origin",
+     "problem:kth-largest-element-in-an-array",
+     "problem:task-scheduler",
++    "problem:design-twitter",
+     "problem:find-median-from-data-stream",
+     "problem:all-subsets",
+     "problem:combination-sum",
+@@ -67,15 +73,22 @@ uids = [
+     "problem:letter-combinations-of-a-phone-number",
+     "problem:n-queens",
+     "problem:count-the-islands",
++    "problem:pacific-atlantic-water-flow",
++    "problem:surrounded-regions",
+     "problem:time-for-the-spoilage-to-spread",
+     "problem:course-schedule",
++    "problem:course-schedule-ii",
+     "problem:number-of-connected-components-in-an-undirected-graph",
++    "problem:graph-valid-tree",
+     "problem:word-ladder",
++    "problem:network-delay-time",
++    "problem:swim-in-rising-water",
+     "problem:alien-dictionary",
+     "problem:cheapest-flights-within-k-stops",
+     "problem:house-robber",
+     "problem:house-robber-ii",
+     "problem:longest-palindromic-substring",
++    "problem:decode-ways",
+     "problem:coin-change",
+     "problem:maximum-product-subarray",
+     "problem:word-break",
+@@ -83,10 +96,16 @@ uids = [
+     "problem:partition-equal-subset-sum",
+     "problem:unique-paths",
+     "problem:longest-common-subsequence",
++    "problem:best-time-to-buy-and-sell-stock-with-cooldown",
++    "problem:target-sum",
++    "problem:distinct-subsequences",
+     "problem:edit-distance",
++    "problem:burst-balloons",
+     "problem:maximum-subarray-sum",
+     "problem:jump-game",
+     "problem:drop-fewest-overlapping-intervals",
++    "problem:can-attend-every-meeting",
++    "problem:rooms-needed-for-meetings",
+     "problem:rotate-matrix-by-90-degrees",
+     "problem:spiral-matrix",
+     "problem:set-matrix-zeroes",
+diff --git a/pyverse/catalog/sheets/striver-a2z.toml b/pyverse/catalog/sheets/striver-a2z.toml
+index a653798..d161d8d 100644
+--- a/pyverse/catalog/sheets/striver-a2z.toml
++++ b/pyverse/catalog/sheets/striver-a2z.toml
+@@ -139,6 +139,7 @@ uids = [
+     "problem:kth-largest-element-in-an-array",
+     "problem:merge-k-sorted-chains",
+     "problem:task-scheduler",
++    "problem:design-twitter",
+     "problem:kth-largest-element-in-a-stream",
+     "problem:find-median-from-data-stream",
+     "problem:top-k-frequent-elements",
+@@ -164,19 +165,27 @@ uids = [
+     "problem:number-of-connected-components-in-an-undirected-graph",
+     "problem:time-for-the-spoilage-to-spread",
+     "problem:flood-fill",
++    "problem:surrounded-regions",
+     "problem:word-ladder",
++    "problem:course-schedule-ii",
+     "problem:course-schedule",
+     "problem:alien-dictionary",
+     "problem:cheapest-flights-within-k-stops",
++    "problem:network-delay-time",
++    "problem:swim-in-rising-water",
+     "problem:climbing-stairs",
+     "problem:house-robber",
+     "problem:house-robber-ii",
+     "problem:unique-paths",
+     "problem:partition-equal-subset-sum",
+     "problem:coin-change",
++    "problem:target-sum",
+     "problem:longest-common-subsequence",
++    "problem:distinct-subsequences",
+     "problem:edit-distance",
++    "problem:best-time-to-buy-and-sell-stock-with-cooldown",
+     "problem:longest-increasing-subsequence",
++    "problem:burst-balloons",
+     "problem:implement-trie-prefix-tree",
+     "problem:count-and-say",
+     "problem:weave-front-and-back",
+diff --git a/pyverse/playground/bughunt.json b/pyverse/playground/bughunt.json
+index 380d61b..e551655 100644
+--- a/pyverse/playground/bughunt.json
++++ b/pyverse/playground/bughunt.json
+@@ -241,6 +241,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "best-time-to-buy-and-sell-stock-with-cooldown": {
++  "line": 4,
++  "fixed": "        hold, sold, free = max(hold, free - price), hold + price, max(free, sold)",
++  "broken": "        hold, sold, free = min(hold, free - price), hold + price, max(free, sold)",
++  "why": "The wrong extreme is kept.",
++  "failure": {
++   "input": "[1, 2, 3, 0, 2]",
++   "expected": "3",
++   "got": "0"
++  }
++ },
+  "best-time-to-stay-calm": {
+   "line": 9,
+   "fixed": "    return happy + best",
+@@ -362,6 +373,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "burst-balloons": {
++  "line": 10,
++  "fixed": "                for last in range(left + 1, right)",
++  "broken": "                for last in range(left, right)",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[3, 1, 5, 8]",
++   "expected": "167",
++   "got": "197"
++  }
++ },
+  "butterfly-of-stars": {
+   "line": 3,
+   "fixed": "    for i in range(1, n + 1):",
+@@ -1011,6 +1033,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "course-schedule-ii": {
++  "line": 8,
++  "fixed": "        waiting[course] += 1",
++  "broken": "        waiting[course] -= 1",
++  "why": "The value is updated in the wrong direction.",
++  "failure": {
++   "input": "4, [[1, 0], [2, 0], [3, 1], [3, 2]]",
++   "expected": "[0, 1, 2, 3]",
++   "got": "[]"
++  }
++ },
+  "course-schedule": {
+   "line": 11,
+   "fixed": "            if waiting[course] == 0:",
+@@ -1066,6 +1099,39 @@
+    "got": "'TypeError'"
+   }
+  },
++ "decode-ways": {
++  "line": 4,
++  "fixed": "        total = ways if digit != \"0\" else 0",
++  "broken": "        total = ways if digit == \"0\" else 0",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "'226'",
++   "expected": "3",
++   "got": "0"
++  }
++ },
++ "design-add-and-search-words-data-structure": {
++  "line": 13,
++  "fixed": "        if op == \"add_word\":",
++  "broken": "        if op != \"add_word\":",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "['add_word', 'add_word', 'add_word', 'search', 'search', 'search', 'search'], ['bad', 'dad', 'mad', 'pad', 'bad', '.ad', 'b..']",
++   "expected": "[None, None, None, False, True, True, True]",
++   "got": "[False, False, False, None, None, None, None]"
++  }
++ },
++ "design-twitter": {
++  "line": 11,
++  "fixed": "        elif op == \"unfollow\":",
++  "broken": "        elif op != \"unfollow\":",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "['post', 'feed', 'follow', 'post', 'feed', 'unfollow', 'feed'], [[1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]",
++   "expected": "[None, [5], None, None, [6, 5], None, [5]]",
++   "got": "'IndexError'"
++  }
++ },
+  "diagonal-stripes-grid": {
+   "line": 4,
+   "fixed": "        line = \"\".join(chr(ord(\"a\") + (r + c) % colors) for c in range(cols))",
+@@ -1165,6 +1231,17 @@
+    "got": "'ValueError'"
+   }
+  },
++ "distinct-subsequences": {
++  "line": 6,
++  "fixed": "                ways[j] += ways[j - 1]",
++  "broken": "                ways[j] += ways[j]",
++  "why": "A needed - 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "'rabbbit', 'rabbit'",
++   "expected": "3",
++   "got": "0"
++  }
++ },
+  "divide-two-integers": {
+   "line": 14,
+   "fixed": "    return min(max(quotient, -2**31), 2**31 - 1)",
+@@ -1704,6 +1781,17 @@
+    "got": "['(((())', '((()()', '((())(', '((()))', '(()(()', '(()()(', '(()())', '(())((', '(())()', '()((()', '()(()(', '()(())', '()()((', '()()()']"
+   }
+  },
++ "graph-valid-tree": {
++  "line": 14,
++  "fixed": "    return len(seen) == n",
++  "broken": "    return len(seen) != n",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "5, [[0, 1], [0, 2], [0, 3], [1, 4]]",
++   "expected": "True",
++   "got": "False"
++  }
++ },
+  "grid-of-empty-boxes": {
+   "line": 2,
+   "fixed": "    edge = \"+\" + \"--+\" * cols",
+@@ -2078,6 +2166,17 @@
+    "got": "['the quick brown fox jumps']"
+   }
+  },
++ "k-closest-points-to-origin": {
++  "line": 4,
++  "fixed": "    return nsmallest(k, points, key=lambda p: (p[0] * p[0] + p[1] * p[1], p))",
++  "broken": "    return nsmallest(k, points, key=lambda p: (p[0] * p[0] - p[1] * p[1], p))",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[[1, 3], [-2, 2]], 1",
++   "expected": "[[-2, 2]]",
++   "got": "[[1, 3]]"
++  }
++ },
+  "k-closest-values-to-a-target": {
+   "line": 9,
+   "fixed": "    return nums[low : low + k]",
+@@ -3156,6 +3255,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "network-delay-time": {
++  "line": 15,
++  "fixed": "            heappush(queue, (moment + cost, other))",
++  "broken": "            heappush(queue, (moment - cost, other))",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2",
++   "expected": "2",
++   "got": "0"
++  }
++ },
+  "next-greater-element-ii": {
+   "line": 7,
+   "fixed": "        while stack and nums[stack[-1]] < x:",
+@@ -3508,6 +3618,17 @@
+    "got": "[[1, 5], [5, 10], [8, 12], [13, 23], [15, 24]]"
+   }
+  },
++ "pacific-atlantic-water-flow": {
++  "line": 9,
++  "fixed": "            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "broken": "            for x, y in ((r - 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[[1, 2, 3], [8, 9, 4], [7, 6, 5]]",
++   "expected": "[[0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]",
++   "got": "[[0, 2], [1, 0], [1, 1], [2, 0]]"
++  }
++ },
+  "packed-letter-triangle": {
+   "line": 4,
+   "fixed": "    for size in range(1, n + 1):",
+@@ -4751,6 +4872,17 @@
+    "got": "[[], [1], [1, 2], [1, 2, 2], [1, 2], [2]]"
+   }
+  },
++ "subtree-of-another-tree": {
++  "line": 23,
++  "fixed": "        if a is None or b is None:",
++  "broken": "        if a is None and b is None:",
++  "why": "Either condition is enough; requiring both is too strict.",
++  "failure": {
++   "input": "[3, 4, 5, 1, 2, None, None, None, None, 0], [4, 1, 2]",
++   "expected": "False",
++   "got": "'AttributeError'"
++  }
++ },
+  "sum-of-digits": {
+   "line": 4,
+   "fixed": "        total += n % 10",
+@@ -4883,6 +5015,17 @@
+    "got": "0"
+   }
+  },
++ "surrounded-regions": {
++  "line": 4,
++  "fixed": "    stack = [(r, c) for r, c in open_cells if r in (0, rows - 1) or c in (0, cols - 1)]",
++  "broken": "    stack = [(r, c) for r, c in open_cells if r in (0, rows) or c in (0, cols - 1)]",
++  "why": "A needed - 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "['XXXX', 'XOOX', 'XXOX', 'XOXX']",
++   "expected": "['XXXX', 'XXXX', 'XXXX', 'XOXX']",
++   "got": "['XXXX', 'XXXX', 'XXXX', 'XXXX']"
++  }
++ },
+  "swap-the-kth-from-each-end": {
+   "line": 3,
+   "fixed": "    front = k - 1",
+@@ -4894,6 +5037,17 @@
+    "got": "[1, 2, 4, 3, 5]"
+   }
+  },
++ "swim-in-rising-water": {
++  "line": 11,
++  "fixed": "        if r == c == n - 1:",
++  "broken": "        if r != c == n - 1:",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "[[0, 2], [1, 3]]",
++   "expected": "3",
++   "got": "2"
++  }
++ },
+  "symmetric-across-the-diagonal": {
+   "line": 4,
+   "fixed": "            if row[c] != grid[c][r]:",
+@@ -4916,6 +5070,17 @@
+    "got": "[[0, -2, 0], [0, 0, -1]]"
+   }
+  },
++ "target-sum": {
++  "line": 7,
++  "fixed": "                following[total + step] = following.get(total + step, 0) + count",
++  "broken": "                following[total - step] = following.get(total + step, 0) + count",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[1, 1, 1, 1, 1], 3",
++   "expected": "5",
++   "got": "16"
++  }
++ },
+  "task-scheduler": {
+   "line": 6,
+   "fixed": "    ties = sum(1 for count in counts.values() if count == top)",
+@@ -5257,6 +5422,17 @@
+    "got": "True"
+   }
+  },
++ "word-search-ii": {
++  "line": 20,
++  "fixed": "        for near in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "broken": "        for near in ((r, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "['ab', 'cd'], ['ab', 'cb', 'ac']",
++   "expected": "['ab', 'ac']",
++   "got": "['ab']"
++  }
++ },
+  "word-search": {
+   "line": 12,
+   "fixed": "        found = walk(r + 1, c, i + 1) or walk(r - 1, c, i + 1) or walk(r, c + 1, i + 1) or walk(r, c - 1, i + 1)",
+-- 
+2.43.0
+

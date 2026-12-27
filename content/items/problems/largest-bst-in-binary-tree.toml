@@ -1,0 +1,131 @@
+uid = "problem:largest-bst-in-binary-tree"
+slug = "largest-bst-in-binary-tree"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Largest BST Inside a Binary Tree"
+difficulty = "hard"
+function_name = "largest_bst"
+function_signature = "(root: list[int | None]) -> int"
+trace_case = 1
+patterns = ["Recursion", "Dynamic Programming"]
+techniques = ["Recursion"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Find the largest subtree (a node together with all its descendants) that is a binary search tree, and return its number of nodes. Duplicate values are not allowed inside a BST.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p>"
+starter_code = '''
+def largest_bst(root: list[int | None]) -> int:
+    # Node count of the largest subtree that is a BST.
+    pass
+'''
+solution_code = '''
+def largest_bst(root: list[int | None]) -> int:
+    best = 0
+
+    def visit(i):
+        nonlocal best
+        if i >= len(root) or root[i] is None:
+            return 0, float("inf"), float("-inf")
+        ls, lmin, lmax = visit(2 * i + 1)
+        rs, rmin, rmax = visit(2 * i + 2)
+        value = root[i]
+        if lmax < value < rmin:
+            size = ls + rs + 1
+            best = max(best, size)
+            return size, min(lmin, value), max(rmax, value)
+        return 0, float("-inf"), float("inf")
+
+    visit(0)
+    return best
+'''
+
+[[examples]]
+input = "root = [10, 5, 15, 1, 8, None, 7]"
+output = "3"
+
+[[examples]]
+input = "root = [2, 1, 3]"
+output = "3"
+
+[[hints]]
+text = "<p>What does a parent need to know about each child to decide whether it is a BST?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Return size, minimum and maximum from every subtree.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A node forms a BST if left.max &lt; value &lt; right.min; otherwise mark the subtree invalid and keep the best size seen.</p>"
+
+[[approaches]]
+name = "Validate every subtree"
+description = "<p>List each subtree's values in inorder and check that they increase.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def largest_bst(root: list[int | None]) -> int:
+    def inorder(i):
+        if i >= len(root) or root[i] is None:
+            return []
+        return inorder(2 * i + 1) + [root[i]] + inorder(2 * i + 2)
+    best = 0
+    for i in range(len(root)):
+        values = inorder(i)
+        if all(a < b for a, b in zip(values, values[1:])):
+            best = max(best, len(values))
+    return best
+'''
+pythonic = "<p><code>zip(values, values[1:])</code> pairs neighbours for the increasing check.</p>"
+
+[[approaches]]
+name = "Bottom-up summaries"
+description = "<p>Each call reports whether its subtree is valid, so no node is revisited.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(h)"
+is_optimal = true
+pythonic = "<p><code>nonlocal</code> lets the inner function update <code>best</code>, and a chained comparison states the BST rule.</p>"
+
+[[trace_notes]]
+line = 11
+note = "The node must sit between everything on its left and right."
+
+[[trace_notes]]
+line = 15
+note = "Impossible bounds make every ancestor fail too."
+
+[[trace_predictions]]
+line = 13
+question = "What size does the first valid node report?"
+answer = "1"
+
+[[test_cases]]
+input = "[10, 5, 15, 1, 8, None, 7]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[2, 1, 3]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[50, 30, 60, 5, 20, 45, 70, None, None, None, None, None, None, 65, 80]"
+expected_output = "5"
+is_hidden = true

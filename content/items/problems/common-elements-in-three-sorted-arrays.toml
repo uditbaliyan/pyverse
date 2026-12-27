@@ -1,0 +1,113 @@
+uid = "problem:common-elements-in-three-sorted-arrays"
+slug = "common-elements-in-three-sorted-arrays"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Common Elements in Three Sorted Arrays"
+function_name = "common_in_three"
+function_signature = "(a: list[int], b: list[int], c: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Three Pointers"]
+constraints = ["1 <= a.length, b.length, c.length <= 10^5", "Each list is sorted in non-decreasing order."]
+description = "<p>Three lists are each sorted. Return the values that appear in all three, in increasing order, listing each value <strong>once</strong>.</p>"
+starter_code = '''
+def common_in_three(a: list[int], b: list[int], c: list[int]) -> list[int]:
+    # Values present in all three sorted lists, each once.
+    pass
+'''
+solution_code = '''
+def common_in_three(a: list[int], b: list[int], c: list[int]) -> list[int]:
+    i = j = k = 0
+    result = []
+    while i < len(a) and j < len(b) and k < len(c):
+        x, y, z = a[i], b[j], c[k]
+        if x == y == z:
+            if not result or result[-1] != x:
+                result.append(x)
+            i, j, k = i + 1, j + 1, k + 1
+        else:
+            low = min(x, y, z)
+            i += x == low
+            j += y == low
+            k += z == low
+    return result
+'''
+
+[[examples]]
+input = "a = [1, 5, 10, 20, 40, 80], b = [6, 7, 20, 80, 100], c = [3, 4, 15, 20, 30, 70, 80]"
+output = "[20, 80]"
+
+[[examples]]
+input = "a = [1, 1, 1], b = [1, 1], c = [1]"
+output = "[1]"
+
+[[hints]]
+text = "<p>If the three front values differ, the smallest one cannot be common.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep one index per list and advance the ones that point at the smallest value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When all three match, record the value unless it was the last one recorded.</p>"
+
+[[approaches]]
+name = "Membership tests"
+description = "<p>Check each value of the first list against the other two.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def common_in_three(a: list[int], b: list[int], c: list[int]) -> list[int]:
+    return sorted({x for x in a if x in b and x in c})
+'''
+pythonic = "<p>A set comprehension removes repeats before <code>sorted</code> orders them.</p>"
+
+[[approaches]]
+name = "Three pointers"
+description = "<p>Walk the lists together, advancing whichever is behind.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1) plus output"
+is_optimal = true
+pythonic = "<p><code>x == y == z</code> is a chained comparison. Adding a boolean adds 1 or 0.</p>"
+
+[[trace_notes]]
+line = 6
+note = "A value counts only when all three pointers agree."
+
+[[trace_notes]]
+line = 11
+note = "The smallest front value can never be matched later, so it is safe to drop."
+
+[[trace_predictions]]
+line = 8
+question = "Which value is recorded first?"
+answer = "20"
+
+[[test_cases]]
+input = "[1, 5, 10, 20, 40, 80], [6, 7, 20, 80, 100], [3, 4, 15, 20, 30, 70, 80]"
+expected_output = "[20, 80]"
+
+[[test_cases]]
+input = "[1, 1, 1], [1, 1], [1]"
+expected_output = "[1]"
+
+[[test_cases]]
+input = "[1, 2], [3, 4], [5, 6]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], [5], [5]"
+expected_output = "[5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-3, 0, 2], [-3, 2], [-3, 1, 2]"
+expected_output = "[-3, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], [1, 2, 3], [4]"
+expected_output = "[]"
+is_hidden = true

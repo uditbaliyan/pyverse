@@ -13,21 +13,28 @@
 {% block content %}
   <div class="page-container pgh pt-7 pb-[90px]">
     <header class="pgh-head">
-      <p class="pgh-eyebrow">{{ rows|length }} cards</p>
+      <p class="pgh-eyebrow">{{ total }} cards</p>
       <h1 class="pgh-title">{{ title }}</h1>
       <p class="pgh-lede">{{ lede }}</p>
     </header>
-    <ul class="pgh-grid sh-grid">
-      {% for row in rows %}
-        <li>
-          <a class="card group no-underline" href="/practice/{{ kind }}/{{ row.slug }}/">
-            <p class="card-eyebrow mt-2">{{ row.group|default:title }}</p>
-            <h2 class="card-title">{{ row.title }}</h2>
-            <span class="card-cta">Open →</span>
-          </a>
-        </li>
+    <div data-lf data-lf-url data-lf-page="24"{% if group_label %} data-lf-facets="group:{{ group_label }}"{% endif %}>
+      {% for section in sections %}
+        {% if section.name %}
+          <details class="mb-4 border-[3px] border-ink bg-bg p-4" data-lf-group{% if forloop.first %} open{% endif %}>
+            <summary class="min-h-11 cursor-pointer font-black text-xl text-ink">
+              {{ section.name|capfirst }}
+              <span class="font-mono text-xs text-muted" data-lf-count>{{ section.rows|length }}</span>
+            </summary>
+            {% include "playground/_collection_grid.html" %}
+          </details>
+        {% else %}
+          {% include "playground/_collection_grid.html" %}
+        {% endif %}
       {% endfor %}
-    </ul>
+    </div>
     {% include "playground/_credit.html" %}
   </div>
 {% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
+{% endblock extra_js %}

@@ -1,0 +1,111 @@
+uid = "problem:kth-largest-in-bst"
+slug = "kth-largest-in-bst"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "K-th Largest Value in a BST"
+difficulty = "medium"
+function_name = "kth_largest"
+function_signature = "(root: list[int | None], k: int) -> int"
+trace_case = 1
+patterns = ["Stack"]
+techniques = ["Stack", "Early Exit"]
+constraints = ["1 <= k <= number of nodes <= 10^4"]
+description = "<p>Return the <code>k</code>-th largest value in the tree, counting from 1.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p><p>It is a binary search tree with distinct values: smaller keys are on the left, larger keys on the right.</p>"
+starter_code = '''
+def kth_largest(root: list[int | None], k: int) -> int:
+    # The k-th largest value (k starts at 1).
+    pass
+'''
+solution_code = '''
+def kth_largest(root: list[int | None], k: int) -> int:
+    stack = []
+    i = 0
+    while True:
+        while i < len(root) and root[i] is not None:
+            stack.append(i)
+            i = 2 * i + 2
+        i = stack.pop()
+        k -= 1
+        if k == 0:
+            return root[i]
+        i = 2 * i + 1
+'''
+
+[[examples]]
+input = "root = [10, 5, 15, 2, 7, 12, 20], k = 3"
+output = "12"
+
+[[examples]]
+input = "root = [3, 1, 4, None, 2], k = 1"
+output = "4"
+
+[[hints]]
+text = "<p>In which order does an inorder walk visit BST values?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk right, node, left to see values from largest to smallest.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use an explicit stack and stop at the k-th value popped.</p>"
+
+[[approaches]]
+name = "Sort all values"
+description = "<p>Collect the values and index from the end.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+code = '''
+def kth_largest(root: list[int | None], k: int) -> int:
+    return sorted(x for x in root if x is not None)[-k]
+'''
+pythonic = "<p><code>sorted</code> accepts a generator directly.</p>"
+
+[[approaches]]
+name = "Reverse inorder"
+description = "<p>Stop as soon as k values have been seen.</p>"
+time_complexity = "O(h + k)"
+space_complexity = "O(h)"
+is_optimal = true
+pythonic = "<p>Counting <code>k</code> down removes the need for a separate counter.</p>"
+
+[[trace_notes]]
+line = 8
+note = "This is the largest value not yet counted."
+
+[[trace_notes]]
+line = 11
+note = "No need to visit the rest of the tree."
+
+[[trace_predictions]]
+line = 8
+question = "Which index is popped first, the home of the maximum 20?"
+answer = "6"
+
+[[test_cases]]
+input = "[10, 5, 15, 2, 7, 12, 20], 3"
+expected_output = "12"
+
+[[test_cases]]
+input = "[3, 1, 4, None, 2], 1"
+expected_output = "4"
+
+[[test_cases]]
+input = "[1], 1"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 3, 8], 3"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 1], 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, None, 2, None, None, None, 3], 2"
+expected_output = "2"
+is_hidden = true

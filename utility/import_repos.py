@@ -11,6 +11,14 @@ import markdown
 SRC, OUT = Path(sys.argv[1]), Path(__file__).parents[1] / "pyverse" / "playground" / "repos"
 OUT.mkdir(exist_ok=True)
 
+WTF = "https://github.com/satwikkansal/wtfpython/blob/master"
+
+def absolute(text):
+    """wtfpython's root-relative links and diagrams only resolve inside its own repo."""
+    text = re.sub(r'<picture>.*?srcset="(/[^"]*?)(?<!_dark_theme)\.svg".*?</picture>',
+                  rf'<a href="{WTF}\1.svg">View diagram</a>', text, flags=re.S)
+    return re.sub(r'(href="|\]\()/(?!/)', rf"\g<1>{WTF}/", text)
+
 def html(text):
     text = re.sub(r"<!--.*?-->|<p[^>]*>\s*<img.*?</p>|!\[[^\]]*\]\([^)]*\)|<img[^>]*>", "", text, flags=re.S)
     text = re.sub(r"\]\(#([^)]*)\)", "](https://github.com/donnemartin/system-design-primer#\\1)", text)
@@ -37,13 +45,19 @@ def save(name, items):
     print(name, len(out))
 
 def gotchas():
-    for part in re.split(r"^### ▶ ", (SRC / "wtfpython" / "README.md").read_text(), flags=re.M)[1:]:
+    group = ""
+    for part in re.split(r"^(?=## Section: |### ▶ )", (SRC / "wtfpython" / "README.md").read_text(), flags=re.M):
+        if part.startswith("## Section: "):
+            group = part.split("\n", 1)[0].removeprefix("## Section: ").strip().rstrip("!")
+        if not part.startswith("### ▶ "):
+            continue
+        part = part.removeprefix("### ▶ ")
         title, body = part.split("\n", 1)
         body = re.split(r"^---|^## ", body, flags=re.M)[0]
         pieces = re.split(r"^#### 💡 Explanation.*$", body, maxsplit=1, flags=re.M)
         if len(pieces) == 2 and "```" in pieces[0]:
             title = re.sub(r"\\?\*|\\", "", title).strip()
-            yield {"slug": slug(title), "title": title, "front": html(pieces[0]), "back": html(pieces[1])}
+            yield {"slug": slug(title), "title": title, "group": group, "front": html(absolute(pieces[0])), "back": html(absolute(pieces[1]))}
 
 def design():
     text = (SRC / "system-design-primer" / "README.md").read_text()
@@ -54,6 +68,9 @@ def design():
                "front": f"<p>Explain <b>{title.strip()}</b>: what is it, and what does it trade off?</p>"}
 
 def exercises():
+    config = json.loads((SRC / "python" / "config.json").read_text())
+    levels = {e["slug"]: "Easy" if e["difficulty"] <= 3 else "Medium" if e["difficulty"] <= 6 else "Hard"
+              for e in config["exercises"]["practice"]}
     for folder in sorted((SRC / "python" / "exercises" / "practice").iterdir()):
         mod = folder.name.replace("-", "_")
         stub, test, example = folder / f"{mod}.py", folder / f"{mod}_test.py", folder / ".meta" / "example.py"
@@ -68,7 +85,7 @@ def exercises():
         if not runs(example.read_text() + "\n" + tests):
             continue
         docs = "\n\n".join(p.read_text() for p in [folder / ".docs" / "instructions.md", folder / ".docs" / "instructions.append.md"] if p.exists())
-        yield {"slug": folder.name, "title": folder.name.replace("-", " ").title(), "html": html(docs),
+        yield {"slug": folder.name, "title": folder.name.replace("-", " ").title(), "group": levels[folder.name], "html": html(docs),
                "starter": stub.read_text(), "tests": "\n" + tests}
 
 def algorithms():

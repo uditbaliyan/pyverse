@@ -1,0 +1,122 @@
+uid = "problem:minimize-tower-height-difference"
+slug = "minimize-tower-height-difference"
+subject = "dsa/sorting"
+topic = "practice/sorting"
+title = "Minimise the Tower Height Gap"
+difficulty = "medium"
+function_name = "min_height_gap"
+function_signature = "(heights: list[int], k: int) -> int"
+trace_case = 1
+patterns = ["Sorting", "Greedy"]
+techniques = ["Sorting", "Greedy"]
+constraints = ["1 <= heights.length <= 10^5", "0 <= heights[i] <= 10^9", "0 <= k <= 10^9", "At least one valid choice exists."]
+description = "<p>You must change <em>every</em> tower exactly once: either add <code>k</code> to its height or subtract <code>k</code> from it. No tower may end up with a negative height.</p><p>Return the smallest possible difference between the tallest and shortest tower afterwards.</p>"
+starter_code = '''
+def min_height_gap(heights: list[int], k: int) -> int:
+    # Change every height by +k or -k (never below 0); minimise max - min.
+    pass
+'''
+solution_code = '''
+def min_height_gap(heights: list[int], k: int) -> int:
+    h = sorted(heights)
+    best = h[-1] - h[0]
+    for i in range(1, len(h)):
+        if h[i] < k:
+            continue
+        low = min(h[0] + k, h[i] - k)
+        high = max(h[i - 1] + k, h[-1] - k)
+        best = min(best, high - low)
+    return best
+'''
+
+[[examples]]
+input = "heights = [1, 5, 8, 10], k = 2"
+output = "5"
+
+[[examples]]
+input = "heights = [3, 9, 12, 16, 20], k = 3"
+output = "11"
+
+[[hints]]
+text = "<p>Order the towers by height. Which ones should go up and which down?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>After sorting, there is a cut point: everything before it gets +k and everything from it gets -k.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For each cut <code>i</code>, low = min(h[0]+k, h[i]-k) and high = max(h[i-1]+k, h[-1]-k). Skip cuts where h[i] &lt; k.</p>"
+
+[[approaches]]
+name = "Try every choice"
+description = "<p>Generate both options for each tower and keep the best valid combination.</p>"
+time_complexity = "O(2ⁿ·n)"
+space_complexity = "O(n)"
+code = '''
+from itertools import product
+
+def min_height_gap(heights: list[int], k: int) -> int:
+    best = None
+    for signs in product((k, -k), repeat=len(heights)):
+        new = [h + s for h, s in zip(heights, signs)]
+        if min(new) >= 0:
+            gap = max(new) - min(new)
+            best = gap if best is None else min(best, gap)
+    return best
+'''
+pythonic = "<p><code>product</code> with <code>repeat</code> set to the number of towers enumerates all 2ⁿ sign patterns.</p>"
+
+[[approaches]]
+name = "Sort and cut"
+description = "<p>In sorted order, raise a prefix and lower the suffix, trying every split.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>h[-1]</code> is the tallest tower; <code>continue</code> rejects a cut that would push a tower below zero.</p>"
+
+[[trace_notes]]
+line = 3
+note = "Raising or lowering everything leaves the gap unchanged, so this is a starting answer."
+
+[[trace_notes]]
+line = 9
+note = "Only four towers can be the new extremes for a given cut."
+
+[[trace_predictions]]
+line = 3
+question = "What is the starting gap for [1, 5, 8, 10]?"
+answer = "9"
+
+[[test_cases]]
+input = "[1, 5, 8, 10], 2"
+expected_output = "5"
+
+[[test_cases]]
+input = "[3, 9, 12, 16, 20], 3"
+expected_output = "11"
+
+[[test_cases]]
+input = "[4], 2"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], 5"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 10], 3"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 6, 3, 4, 7, 2, 10, 3, 2, 1], 5"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 8, 9], 0"
+expected_output = "2"
+is_hidden = true

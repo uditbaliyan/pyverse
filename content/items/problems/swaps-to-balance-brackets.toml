@@ -1,0 +1,124 @@
+uid = "problem:swaps-to-balance-brackets"
+slug = "swaps-to-balance-brackets"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Fewest Swaps to Balance Brackets"
+difficulty = "medium"
+function_name = "min_bracket_swaps"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Greedy", "Strings"]
+techniques = ["Running Counter"]
+constraints = ["0 <= s.length <= 10^5", "s holds equally many [ and ]."]
+description = "<p>One move swaps two <strong>neighbouring</strong> characters. Return the fewest moves that make the bracket string <code>s</code> balanced.</p>"
+starter_code = '''
+def min_bracket_swaps(s: str) -> int:
+    # Fewest adjacent swaps to balance equal [ and ].
+    pass
+'''
+solution_code = '''
+def min_bracket_swaps(s: str) -> int:
+    openers = [i for i, ch in enumerate(s) if ch == "["]
+    moves = 0
+    for k, position in enumerate(openers):
+        excess = max(0, position - 2 * k)
+        moves += excess
+    return moves
+'''
+
+[[examples]]
+input = "s = '[]][]['"
+output = "2"
+
+[[examples]]
+input = "s = '[[][]]'"
+output = "0"
+
+[[hints]]
+text = "<p>Think about where each [ is allowed to end up.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A balanced string has its k-th [ (from 0) at index 2k or earlier.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Add position - 2k for every [ that is later than that.</p>"
+
+[[approaches]]
+name = "Breadth-first search"
+description = "<p>Try every neighbouring swap, level by level, until balanced.</p>"
+time_complexity = "Exponential"
+space_complexity = "Exponential"
+code = '''
+def min_bracket_swaps(s: str) -> int:
+    def balanced(t):
+        depth = 0
+        for ch in t:
+            depth += 1 if ch == "[" else -1
+            if depth < 0:
+                return False
+        return True
+
+    frontier, seen, moves = [s], {s}, 0
+    while not any(balanced(t) for t in frontier):
+        following = []
+        for t in frontier:
+            for i in range(len(t) - 1):
+                u = t[:i] + t[i + 1] + t[i] + t[i + 2:]
+                if u not in seen:
+                    seen.add(u)
+                    following.append(u)
+        frontier, moves = following, moves + 1
+    return moves
+'''
+pythonic = "<p>Each BFS level is one more swap, so the first balanced string found is optimal.</p>"
+
+[[approaches]]
+name = "Latest allowed positions"
+description = "<p>The k-th opener must end up at index 2k or earlier.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> numbers the openers from 0, which gives each one its limit <code>2 * k</code>.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Openers never pass each other, so their order is fixed."
+
+[[trace_notes]]
+line = 5
+note = "How far this opener must move left."
+
+[[trace_predictions]]
+line = 2
+question = "What is openers for '[]][]['?"
+answer = "[0, 3, 5]"
+
+[[test_cases]]
+input = "'[]][]['"
+expected_output = "2"
+
+[[test_cases]]
+input = "'[[][]]'"
+expected_output = "0"
+
+[[test_cases]]
+input = "''"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "']['"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "']]]][[[['"
+expected_output = "10"
+is_hidden = true
+
+[[test_cases]]
+input = "'[]'"
+expected_output = "0"
+is_hidden = true

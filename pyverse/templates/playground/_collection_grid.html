@@ -1,0 +1,11 @@
+<ul class="pgh-grid sh-grid mt-4">
+  {% for row in section.rows %}
+    <li data-lf-item data-title="{{ row.title }}" data-group="{{ section.name }}" data-search="{{ section.name }}">
+      <a class="card group no-underline" href="/practice/{{ kind }}/{{ row.slug }}/">
+        <p class="card-eyebrow mt-2">{{ row.group|default:title }}</p>
+        <h2 class="card-title">{{ row.title }}</h2>
+        <span class="card-cta">Open →</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

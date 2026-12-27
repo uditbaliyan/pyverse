@@ -1,0 +1,106 @@
+uid = "problem:first-repeated-word"
+slug = "first-repeated-word"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "First Repeated Word"
+function_name = "first_repeated_word"
+function_signature = "(sentence: str) -> str"
+trace_case = 1
+patterns = ["Hash Set", "Strings"]
+techniques = ["Set", "Early Exit"]
+constraints = ["0 <= sentence.length <= 10^5", "Words are separated by spaces and are case-sensitive."]
+description = "<p>Reading left to right, return the first word that you have already seen earlier. Return an empty string if no word repeats.</p>"
+starter_code = '''
+def first_repeated_word(sentence: str) -> str:
+    # The first word seen for the second time, or ''.
+    pass
+'''
+solution_code = '''
+def first_repeated_word(sentence: str) -> str:
+    seen = set()
+    for word in sentence.split():
+        if word in seen:
+            return word
+        seen.add(word)
+    return ""
+'''
+
+[[examples]]
+input = "sentence = 'ravi had been saying that he had been there'"
+output = "'had'"
+
+[[examples]]
+input = "sentence = 'a b c'"
+output = "''"
+
+[[hints]]
+text = "<p>You only need to know what came before.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a set of words.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Return as soon as a word is already in it.</p>"
+
+[[approaches]]
+name = "Search the prefix"
+description = "<p>Check each word against the earlier slice.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def first_repeated_word(sentence: str) -> str:
+    words = sentence.split()
+    return next((w for i, w in enumerate(words) if w in words[:i]), "")
+'''
+pythonic = "<p><code>next</code> with a default handles the no-repeat case.</p>"
+
+[[approaches]]
+name = "Remember seen words"
+description = "<p>One pass with a set.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>split()</code> with no argument ignores extra spaces.</p>"
+
+[[trace_notes]]
+line = 4
+note = "This is the second sighting."
+
+[[trace_notes]]
+line = 6
+note = "Remember it for later."
+
+[[trace_predictions]]
+line = 6
+question = "What is seen after the first word of 'ravi had been saying that he had'?"
+answer = "{'ravi'}"
+
+[[test_cases]]
+input = "'ravi had been saying that he had been there'"
+expected_output = "'had'"
+
+[[test_cases]]
+input = "'a b c'"
+expected_output = "''"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'x x'"
+expected_output = "'x'"
+is_hidden = true
+
+[[test_cases]]
+input = "'a b b a'"
+expected_output = "'b'"
+is_hidden = true
+
+[[test_cases]]
+input = "'The the'"
+expected_output = "''"
+is_hidden = true

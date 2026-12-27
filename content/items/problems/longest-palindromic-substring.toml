@@ -1,0 +1,114 @@
+uid = "problem:longest-palindromic-substring"
+slug = "longest-palindromic-substring"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Longest Palindromic Substring"
+difficulty = "medium"
+function_name = "longest_palindrome"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Expand Around Center", "Strings"]
+techniques = ["Two Pointers"]
+constraints = ["1 <= s.length <= 2000"]
+description = "<p>Return the longest contiguous part of <code>s</code> that reads the same both ways. If several share that length, return the one that starts first.</p>"
+starter_code = '''
+def longest_palindrome(s: str) -> str:
+    # Longest palindromic substring; earliest on ties.
+    pass
+'''
+solution_code = '''
+def longest_palindrome(s: str) -> str:
+    best = ""
+    for center in range(2 * len(s) - 1):
+        left, right = center // 2, (center + 1) // 2
+        while left >= 0 and right < len(s) and s[left] == s[right]:
+            left -= 1
+            right += 1
+        if right - left - 1 > len(best):
+            best = s[left + 1:right]
+    return best
+'''
+
+[[examples]]
+input = "s = 'babad'"
+output = "'bab'"
+
+[[examples]]
+input = "s = 'cbbd'"
+output = "'bb'"
+
+[[hints]]
+text = "<p>A palindrome is symmetric around a centre.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>There are 2n - 1 centres: each character and each gap.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Expand from every centre and keep the first strictly longer result.</p>"
+
+[[approaches]]
+name = "Check every substring"
+description = "<p>Try lengths from long to short.</p>"
+time_complexity = "O(n³)"
+space_complexity = "O(n)"
+code = '''
+def longest_palindrome(s: str) -> str:
+    for size in range(len(s), 0, -1):
+        for start in range(len(s) - size + 1):
+            part = s[start:start + size]
+            if part == part[::-1]:
+                return part
+    return ""
+'''
+pythonic = "<p><code>part[::-1]</code> is the reversed slice.</p>"
+
+[[approaches]]
+name = "Expand around centres"
+description = "<p>Grow outward while the ends match.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>One loop covers odd and even centres through integer division.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Equal indices mean an odd length, adjacent ones an even length."
+
+[[trace_notes]]
+line = 9
+note = "Strictly longer only, so the earliest wins."
+
+[[trace_predictions]]
+line = 9
+question = "What is the first best found for 'babad'?"
+answer = "'b'"
+
+[[test_cases]]
+input = "'babad'"
+expected_output = "'bab'"
+
+[[test_cases]]
+input = "'cbbd'"
+expected_output = "'bb'"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'abacaba'"
+expected_output = "'abacaba'"
+is_hidden = true
+
+[[test_cases]]
+input = "'abcd'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "'aaaa'"
+is_hidden = true

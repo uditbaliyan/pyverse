@@ -1,0 +1,133 @@
+uid = "problem:morris-preorder-traversal"
+slug = "morris-preorder-traversal"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Morris Preorder Traversal"
+difficulty = "medium"
+function_name = "morris_preorder"
+function_signature = "(root: list[int | None]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Return the values of a binary tree in preorder (node, left subtree, right subtree).</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p><p>The classic Morris method does this with O(1) extra space by borrowing empty right links. Try it without recursion or a stack.</p>"
+starter_code = '''
+def morris_preorder(root: list[int | None]) -> list[int]:
+    # Preorder values; aim for O(1) extra space.
+    pass
+'''
+solution_code = '''
+def morris_preorder(root: list[int | None]) -> list[int]:
+    def child(i, side):
+        j = 2 * i + side
+        return j if j < len(root) and root[j] is not None else None
+
+    threads: dict[int, int] = {}
+    result = []
+    node = 0 if root and root[0] is not None else None
+    while node is not None:
+        left = child(node, 1)
+        if left is None:
+            result.append(root[node])
+            node = child(node, 2) if child(node, 2) is not None else threads.get(node)
+            continue
+        last = left
+        while child(last, 2) is not None:
+            last = child(last, 2)
+        if last not in threads:
+            threads[last] = node
+            result.append(root[node])
+            node = left
+        else:
+            del threads[last]
+            node = child(node, 2) if child(node, 2) is not None else threads.get(node)
+    return result
+'''
+
+[[examples]]
+input = "root = [1, 2, 3, 4, 5, None, 6]"
+output = "[1, 2, 4, 5, 3, 6]"
+
+[[examples]]
+input = "root = [1, None, 2]"
+output = "[1, 2]"
+
+[[hints]]
+text = "<p>After finishing a left subtree you need a way back to its parent without a stack.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The last node of the left subtree has a free right link. Point it at the current node for the trip back.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Record the value when you first create the thread; when you meet your own thread, remove it and go right.</p>"
+
+[[approaches]]
+name = "Recursive preorder"
+description = "<p>Visit the node, then recurse left and right.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(h)"
+code = '''
+def morris_preorder(root: list[int | None]) -> list[int]:
+    def walk(i):
+        if i >= len(root) or root[i] is None:
+            return []
+        return [root[i], *walk(2 * i + 1), *walk(2 * i + 2)]
+    return walk(0)
+'''
+pythonic = "<p>Starred unpacking splices the two child results into one list.</p>"
+
+[[approaches]]
+name = "Morris threading"
+description = "<p>Temporarily link each left subtree's rightmost node back to its parent. The links are kept in a dict here because the list itself cannot hold pointers.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(h) here, O(1) on real nodes"
+is_optimal = true
+pythonic = "<p>A small nested <code>child</code> function hides the index arithmetic, and <code>threads.get(node)</code> follows a thread if one exists.</p>"
+
+[[trace_notes]]
+line = 19
+note = "This is the way back up once the left subtree is done."
+
+[[trace_notes]]
+line = 23
+note = "Meeting the thread again means the left side is finished."
+
+[[trace_predictions]]
+line = 12
+question = "What is the first value recorded?"
+answer = "1"
+
+[[test_cases]]
+input = "[1, 2, 3, 4, 5, None, 6]"
+expected_output = "[1, 2, 4, 5, 3, 6]"
+
+[[test_cases]]
+input = "[1, None, 2]"
+expected_output = "[1, 2]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "[7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 3, 8, 1, 4]"
+expected_output = "[5, 3, 1, 4, 8]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, None, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -3]"
+expected_output = "[-1, -2, -3]"
+is_hidden = true

@@ -1,0 +1,120 @@
+uid = "problem:string-permutations"
+slug = "string-permutations"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Distinct Permutations of a String"
+difficulty = "medium"
+function_name = "string_permutations"
+function_signature = "(s: str) -> list[str]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Backtracking", "Recursion"]
+techniques = ["Backtracking", "Dict Counting"]
+constraints = ["1 <= s.length <= 8"]
+description = "<p>Return every <strong>distinct</strong> arrangement of the characters of <code>s</code>. Any order is accepted.</p>"
+starter_code = '''
+def string_permutations(s: str) -> list[str]:
+    # Distinct permutations of s.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def string_permutations(s: str) -> list[str]:
+    counts = Counter(s)
+    result = []
+
+    def build(prefix):
+        if len(prefix) == len(s):
+            result.append(prefix)
+            return
+        for ch in counts:
+            if counts[ch]:
+                counts[ch] -= 1
+                build(prefix + ch)
+                counts[ch] += 1
+
+    build("")
+    return result
+'''
+
+[[examples]]
+input = "s = 'aab'"
+output = "['aab', 'aba', 'baa']"
+
+[[examples]]
+input = "s = 'abc'"
+output = "['abc', 'acb', 'bac', 'bca', 'cab', 'cba']"
+
+[[hints]]
+text = "<p>Choose the first character, then arrange the rest.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Choosing by distinct character avoids duplicates.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep remaining counts; recurse for each character with a positive count, then restore it.</p>"
+
+[[approaches]]
+name = "Generate and deduplicate"
+description = "<p>Let itertools produce everything.</p>"
+time_complexity = "O(n·n!)"
+space_complexity = "O(n·n!)"
+code = '''
+from itertools import permutations
+
+def string_permutations(s: str) -> list[str]:
+    return list({"".join(p) for p in permutations(s)})
+'''
+pythonic = "<p>A set comprehension removes repeated arrangements.</p>"
+
+[[approaches]]
+name = "Backtrack over counts"
+description = "<p>Each distinct string is built exactly once.</p>"
+time_complexity = "O(n) per result"
+space_complexity = "O(n) plus output"
+is_optimal = true
+pythonic = "<p><code>Counter</code> tracks how many of each character are still unused.</p>"
+
+[[trace_notes]]
+line = 13
+note = "Use one copy."
+
+[[trace_notes]]
+line = 15
+note = "Give it back before trying the next."
+
+[[trace_predictions]]
+line = 9
+question = "What is the first permutation of 'aab' found?"
+answer = "'aab'"
+
+[[test_cases]]
+input = "'aab'"
+expected_output = "['aab', 'aba', 'baa']"
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "['abc', 'acb', 'bac', 'bca', 'cab', 'cba']"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "['a']"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaa'"
+expected_output = "['aaa']"
+is_hidden = true
+
+[[test_cases]]
+input = "'abab'"
+expected_output = "['aabb', 'abab', 'abba', 'baab', 'baba', 'bbaa']"
+is_hidden = true
+
+[[test_cases]]
+input = "'ba'"
+expected_output = "['ba', 'ab']"
+is_hidden = true

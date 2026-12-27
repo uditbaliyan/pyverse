@@ -1,0 +1,110 @@
+uid = "problem:kth-smallest-in-sorted-matrix"
+slug = "kth-smallest-in-sorted-matrix"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "K-th Smallest in a Sorted Matrix"
+difficulty = "medium"
+function_name = "kth_smallest"
+function_signature = "(matrix: list[list[int]], k: int) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Matrix"]
+techniques = ["Ceiling Division"]
+constraints = ["1 <= n <= 300 for an n by n matrix", "Rows and columns are sorted.", "1 <= k <= n * n"]
+description = "<p>Each row and column of the square <code>matrix</code> is sorted. Return the <code>k</code>-th smallest value, counting duplicates.</p>"
+starter_code = '''
+def kth_smallest(matrix: list[list[int]], k: int) -> int:
+    # k-th smallest value (k starts at 1).
+    pass
+'''
+solution_code = '''
+from bisect import bisect_right
+
+def kth_smallest(matrix: list[list[int]], k: int) -> int:
+    low, high = matrix[0][0], matrix[-1][-1]
+    while low < high:
+        mid = (low + high) // 2
+        if sum(bisect_right(row, mid) for row in matrix) < k:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+'''
+
+[[examples]]
+input = "matrix = [[10, 20, 30], [15, 25, 35], [24, 29, 37]], k = 3"
+output = "20"
+
+[[examples]]
+input = "matrix = [[1, 5, 9], [10, 11, 13], [12, 13, 15]], k = 8"
+output = "13"
+
+[[hints]]
+text = "<p>Search over the range of values.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count how many cells are at most the guess.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>The answer is the smallest value with a count of at least k.</p>"
+
+[[approaches]]
+name = "Flatten and sort"
+description = "<p>Sort all values and index.</p>"
+time_complexity = "O(n² log n)"
+space_complexity = "O(n²)"
+code = '''
+def kth_smallest(matrix: list[list[int]], k: int) -> int:
+    return sorted(x for row in matrix for x in row)[k - 1]
+'''
+pythonic = "<p>Lists index from 0, hence <code>k - 1</code>.</p>"
+
+[[approaches]]
+name = "Binary search on the value"
+description = "<p>Bisect each row to count.</p>"
+time_complexity = "O(n log n log V)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>The corners give the value range; <code>sum</code> adds the per-row counts.</p>"
+
+[[trace_notes]]
+line = 6
+note = "Guess a value, not a position."
+
+[[trace_notes]]
+line = 10
+note = "At least k cells fit, so the answer is no larger."
+
+[[trace_predictions]]
+line = 6
+question = "What is the first guess between 10 and 37?"
+answer = "23"
+
+[[test_cases]]
+input = "[[10, 20, 30], [15, 25, 35], [24, 29, 37]], 3"
+expected_output = "20"
+
+[[test_cases]]
+input = "[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8"
+expected_output = "13"
+
+[[test_cases]]
+input = "[[-5]], 1"
+expected_output = "-5"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [1, 3]], 2"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [1, 1]], 4"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[10, 20, 30], [15, 25, 35], [24, 29, 37]], 9"
+expected_output = "37"
+is_hidden = true

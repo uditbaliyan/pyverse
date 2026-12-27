@@ -1,0 +1,117 @@
+uid = "problem:all-three-tree-traversals"
+slug = "all-three-tree-traversals"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Preorder, Inorder and Postorder in One Pass"
+difficulty = "medium"
+function_name = "all_traversals"
+function_signature = "(root: list[int | None]) -> list[list[int]]"
+trace_case = 1
+patterns = ["Stack"]
+techniques = ["Stack", "State Flag"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Return <code>[preorder, inorder, postorder]</code> for a binary tree, building all three during a single traversal.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p>"
+starter_code = '''
+def all_traversals(root: list[int | None]) -> list[list[int]]:
+    # Return [preorder, inorder, postorder] from one traversal.
+    pass
+'''
+solution_code = '''
+def all_traversals(root: list[int | None]) -> list[list[int]]:
+    orders = [[], [], []]
+    stack = [(0, 0)]
+    while stack:
+        i, stage = stack.pop()
+        if i >= len(root) or root[i] is None:
+            continue
+        orders[stage].append(root[i])
+        if stage < 2:
+            stack.append((i, stage + 1))
+            stack.append((2 * i + 1 + stage, 0))
+    return orders
+'''
+
+[[examples]]
+input = "root = [1, 2, 3]"
+output = "[[1, 2, 3], [2, 1, 3], [2, 3, 1]]"
+
+[[examples]]
+input = "root = [1, 2, None, 4, 5]"
+output = "[[1, 2, 4, 5], [4, 2, 5, 1], [4, 5, 2, 1]]"
+
+[[hints]]
+text = "<p>A traversal touches every node three times: before, between and after its children.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a stack of (node, stage) and act according to the stage.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stage 1 records preorder and pushes left, stage 2 records inorder and pushes right, stage 3 records postorder.</p>"
+
+[[approaches]]
+name = "Three recursive walks"
+description = "<p>Traverse once per order.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def all_traversals(root: list[int | None]) -> list[list[int]]:
+    def walk(i, order):
+        if i >= len(root) or root[i] is None:
+            return []
+        parts = {"node": [root[i]], "left": walk(2 * i + 1, order), "right": walk(2 * i + 2, order)}
+        return [x for name in order for x in parts[name]]
+    orders = (("node", "left", "right"), ("left", "node", "right"), ("left", "right", "node"))
+    return [walk(0, order) for order in orders]
+'''
+pythonic = "<p>The visit order is passed in as data, so one helper covers all three.</p>"
+
+[[approaches]]
+name = "One stack with stages"
+description = "<p>Each stack entry remembers how far its node has progressed.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(h)"
+is_optimal = true
+pythonic = "<p>The stage number doubles as the index of the list to fill and the offset of the child to push.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Visit number decides which order receives the value."
+
+[[trace_notes]]
+line = 10
+note = "Come back to this node after the child."
+
+[[trace_predictions]]
+line = 8
+question = "Which value is appended first?"
+answer = "1"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[[1, 2, 3], [2, 1, 3], [2, 3, 1]]"
+
+[[test_cases]]
+input = "[1, 2, None, 4, 5]"
+expected_output = "[[1, 2, 4, 5], [4, 2, 5, 1], [4, 5, 2, 1]]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[[], [], []]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4]"
+expected_output = "[[4], [4], [4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, None, 2]"
+expected_output = "[[1, 2], [1, 2], [2, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 3, 8, 1, 4, 7, 9]"
+expected_output = "[[5, 3, 1, 4, 8, 7, 9], [1, 3, 4, 5, 7, 8, 9], [1, 4, 3, 7, 9, 8, 5]]"
+is_hidden = true

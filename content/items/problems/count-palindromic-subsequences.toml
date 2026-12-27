@@ -1,0 +1,117 @@
+uid = "problem:count-palindromic-subsequences"
+slug = "count-palindromic-subsequences"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Count Palindromic Subsequences"
+difficulty = "hard"
+function_name = "count_palindromes"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming", "Strings"]
+techniques = ["Reverse Iteration"]
+constraints = ["1 <= s.length <= 500"]
+description = "<p>Count the non-empty subsequences of <code>s</code> that are palindromes. Choices of different positions count separately, even if they spell the same text.</p>"
+starter_code = '''
+def count_palindromes(s: str) -> int:
+    # Number of palindromic subsequences, counted by position.
+    pass
+'''
+solution_code = '''
+def count_palindromes(s: str) -> int:
+    n = len(s)
+    ways = [[0] * (n + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(i + 1, n + 1):
+            if j == i + 1:
+                ways[i][j] = 1
+            elif s[i] == s[j - 1]:
+                ways[i][j] = ways[i + 1][j] + ways[i][j - 1] + 1
+            else:
+                ways[i][j] = ways[i + 1][j] + ways[i][j - 1] - ways[i + 1][j - 1]
+    return ways[0][n]
+'''
+
+[[examples]]
+input = "s = 'abcb'"
+output = "6"
+
+[[examples]]
+input = "s = 'aaa'"
+output = "7"
+
+[[hints]]
+text = "<p>Solve for every substring, shortest first.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Combine the substring without the first character and the one without the last; subtract their overlap.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If the end characters match, add 1 + count of the inside.</p>"
+
+[[approaches]]
+name = "Every subset"
+description = "<p>Test all position sets.</p>"
+time_complexity = "O(2ⁿ·n)"
+space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def count_palindromes(s: str) -> int:
+    total = 0
+    for size in range(1, len(s) + 1):
+        for picked in combinations(s, size):
+            total += picked == picked[::-1]
+    return total
+'''
+pythonic = "<p><code>combinations</code> picks by position, so repeats count separately.</p>"
+
+[[approaches]]
+name = "Interval table"
+description = "<p>Inclusion-exclusion over substrings.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n²)"
+is_optimal = true
+pythonic = "<p>Half-open ranges <code>[i, j)</code> make the empty interval a natural zero.</p>"
+
+[[trace_notes]]
+line = 7
+note = "One character has one palindromic subsequence."
+
+[[trace_notes]]
+line = 8
+note = "Matching ends can wrap any inner palindrome, or stand alone."
+
+[[trace_predictions]]
+line = 7
+question = "Which value is stored for a single character?"
+answer = "1"
+
+[[test_cases]]
+input = "'abcb'"
+expected_output = "6"
+
+[[test_cases]]
+input = "'aaa'"
+expected_output = "7"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "'abba'"
+expected_output = "9"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab'"
+expected_output = "4"
+is_hidden = true

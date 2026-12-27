@@ -1,0 +1,108 @@
+uid = "problem:move-negatives-to-front"
+slug = "move-negatives-to-front"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Move Negatives to the Front"
+function_name = "negatives_first"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Stable Partition"]
+constraints = ["1 <= nums.length <= 10^4", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Rearrange <code>nums</code> so every negative number comes before every non-negative one, and return the result.</p><p>Inside each of the two groups, keep the original order.</p>"
+starter_code = '''
+def negatives_first(nums: list[int]) -> list[int]:
+    # Negatives first, both groups in their original order.
+    pass
+'''
+solution_code = '''
+def negatives_first(nums: list[int]) -> list[int]:
+    negatives = [x for x in nums if x < 0]
+    others = [x for x in nums if x >= 0]
+    return negatives + others
+'''
+
+[[examples]]
+input = "nums = [3, -2, 7, -5, 0, -1]"
+output = "[-2, -5, -1, 3, 7, 0]"
+
+[[examples]]
+input = "nums = [1, 2, 3]"
+output = "[1, 2, 3]"
+
+[[hints]]
+text = "<p>The answer is two groups glued together.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Collect the negatives and the rest separately while keeping the order you met them.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Join two comprehensions: values below zero, then values at or above zero.</p>"
+
+[[approaches]]
+name = "Shift negatives left"
+description = "<p>Each time a negative is found, pop it and reinsert it after the earlier negatives.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def negatives_first(nums: list[int]) -> list[int]:
+    result = list(nums)
+    spot = 0
+    for i in range(len(result)):
+        if result[i] < 0:
+            result.insert(spot, result.pop(i))
+            spot += 1
+    return result
+'''
+pythonic = "<p><code>insert(spot, pop(i))</code> moves one item while the others keep their relative order.</p>"
+
+[[approaches]]
+name = "Two buckets"
+description = "<p>Make one pass for each group and concatenate.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Comprehensions preserve order, and <code>+</code> concatenates into a new list.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Filtering never reorders what it keeps."
+
+[[trace_notes]]
+line = 4
+note = "Gluing the two groups gives the answer."
+
+[[trace_predictions]]
+line = 2
+question = "What is in negatives?"
+answer = "[-2, -5, -1]"
+
+[[test_cases]]
+input = "[3, -2, 7, -5, 0, -1]"
+expected_output = "[-2, -5, -1, 3, 7, 0]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[-1, -2]"
+expected_output = "[-1, -2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-4, 4, -4, 4]"
+expected_output = "[-4, -4, 4, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, -5]"
+expected_output = "[-5, 5]"
+is_hidden = true

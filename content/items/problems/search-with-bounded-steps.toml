@@ -1,0 +1,106 @@
+uid = "problem:search-with-bounded-steps"
+slug = "search-with-bounded-steps"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Search Where Neighbours Differ by at Most K"
+function_name = "find_index"
+function_signature = "(nums: list[int], k: int, target: int) -> int"
+trace_case = 1
+patterns = ["Searching"]
+techniques = ["Index Arithmetic"]
+constraints = ["1 <= nums.length <= 10^5", "1 <= k <= 10^6", "Neighbouring elements differ by at most k."]
+description = "<p>Return the first index holding <code>target</code>, or <code>-1</code>. Use the bound on neighbouring differences to skip elements.</p>"
+starter_code = '''
+def find_index(nums: list[int], k: int, target: int) -> int:
+    # First index of target; neighbours differ by at most k.
+    pass
+'''
+solution_code = '''
+def find_index(nums: list[int], k: int, target: int) -> int:
+    i = 0
+    while i < len(nums):
+        if nums[i] == target:
+            return i
+        gap = abs(nums[i] - target)
+        i += max(1, gap // k)
+    return -1
+'''
+
+[[examples]]
+input = "nums = [4, 5, 6, 7, 6], k = 1, target = 6"
+output = "2"
+
+[[examples]]
+input = "nums = [20, 40, 50, 70, 70, 60], k = 20, target = 60"
+output = "5"
+
+[[hints]]
+text = "<p>If the current value is far from target, the next few cannot match.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A gap of d needs at least d / k steps to close.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Jump ahead by max(1, gap // k).</p>"
+
+[[approaches]]
+name = "Linear scan"
+description = "<p>Check every element.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+code = '''
+def find_index(nums: list[int], k: int, target: int) -> int:
+    return next((i for i, x in enumerate(nums) if x == target), -1)
+'''
+pythonic = "<p><code>next</code> returns the first match or the default.</p>"
+
+[[approaches]]
+name = "Jump by the gap"
+description = "<p>Skip positions that cannot match.</p>"
+time_complexity = "O(n) worst, often far less"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>max(1, ...)</code> guarantees progress.</p>"
+
+[[trace_notes]]
+line = 6
+note = "How far the value is from target."
+
+[[trace_notes]]
+line = 7
+note = "No closer position can hold it."
+
+[[trace_predictions]]
+line = 6
+question = "What is the first gap for target 6 starting at 4?"
+answer = "2"
+
+[[test_cases]]
+input = "[4, 5, 6, 7, 6], 1, 6"
+expected_output = "2"
+
+[[test_cases]]
+input = "[20, 40, 50, 70, 70, 60], 20, 60"
+expected_output = "5"
+
+[[test_cases]]
+input = "[1], 1, 1"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 1, 9"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 8, 6, 4, 2], 2, 2"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 5, 5], 1, 4"
+expected_output = "-1"
+is_hidden = true

@@ -1,0 +1,119 @@
+uid = "problem:bst-predecessor-and-successor"
+slug = "bst-predecessor-and-successor"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Inorder Predecessor and Successor in a BST"
+difficulty = "medium"
+function_name = "neighbours"
+function_signature = "(root: list[int | None], key: int) -> list[int | None]"
+trace_case = 1
+patterns = ["Binary Search"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Return <code>[predecessor, successor]</code>: the largest value strictly smaller than <code>key</code> and the smallest strictly larger. Use <code>None</code> where there is none. <code>key</code> itself need not be in the tree.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p><p>It is a binary search tree with distinct values: smaller keys are on the left, larger keys on the right.</p>"
+starter_code = '''
+def neighbours(root: list[int | None], key: int) -> list[int | None]:
+    # Return [largest value < key, smallest value > key].
+    pass
+'''
+solution_code = '''
+def neighbours(root: list[int | None], key: int) -> list[int | None]:
+    def search(smaller: bool):
+        i, best = 0, None
+        while i < len(root) and root[i] is not None:
+            fits = root[i] < key if smaller else root[i] > key
+            if fits:
+                best = root[i]
+            go_right = fits if smaller else not fits
+            i = 2 * i + 1 + go_right
+        return best
+
+    return [search(True), search(False)]
+'''
+
+[[examples]]
+input = "root = [10, 5, 15, 2, 7, 12, 20], key = 8"
+output = "[7, 10]"
+
+[[examples]]
+input = "root = [10, 5, 15, 2, 7, 12, 20], key = 10"
+output = "[7, 12]"
+
+[[hints]]
+text = "<p>The ordering of a BST tells you which half can be ignored.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Walk down from the root, remembering the best qualifying value so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the current value qualifies, save it and move towards key; otherwise move the other way.</p>"
+
+[[approaches]]
+name = "Scan every node"
+description = "<p>Ignore the ordering and filter all values.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def neighbours(root: list[int | None], key: int) -> list[int | None]:
+    values = [x for x in root if x is not None]
+    before = max((x for x in values if x < key), default=None)
+    after = min((x for x in values if x > key), default=None)
+    return [before, after]
+'''
+pythonic = "<p><code>default=None</code> covers the case where nothing qualifies.</p>"
+
+[[approaches]]
+name = "Walk down the tree"
+description = "<p>Follow a single root-to-leaf path.</p>"
+time_complexity = "O(h)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Children are reached by index arithmetic, so no helper structure is needed.</p>"
+
+[[trace_notes]]
+line = 7
+note = "A candidate; a closer one can only be further towards key."
+
+[[trace_notes]]
+line = 9
+note = "Adding the boolean picks the right child."
+
+[[trace_predictions]]
+line = 7
+question = "For key 8, what is the first predecessor candidate?"
+answer = "5"
+
+[[test_cases]]
+input = "[10, 5, 15, 2, 7, 12, 20], 8"
+expected_output = "[7, 10]"
+
+[[test_cases]]
+input = "[10, 5, 15, 2, 7, 12, 20], 10"
+expected_output = "[7, 12]"
+
+[[test_cases]]
+input = "[10, 5, 15], 1"
+expected_output = "[None, 5]"
+is_hidden = true
+
+[[test_cases]]
+input = "[10, 5, 15], 99"
+expected_output = "[15, None]"
+is_hidden = true
+
+[[test_cases]]
+input = "[], 3"
+expected_output = "[None, None]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4], 4"
+expected_output = "[None, None]"
+is_hidden = true
+
+[[test_cases]]
+input = "[8, 4, 12, 2, 6, 10, 14], 13"
+expected_output = "[12, 14]"
+is_hidden = true

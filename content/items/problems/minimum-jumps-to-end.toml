@@ -1,0 +1,120 @@
+uid = "problem:minimum-jumps-to-end"
+slug = "minimum-jumps-to-end"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Minimum Jumps to the End"
+difficulty = "medium"
+function_name = "min_jumps"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Greedy"]
+techniques = ["Greedy"]
+constraints = ["1 <= nums.length <= 10^5", "0 <= nums[i] <= 10^5"]
+description = "<p>You start at index 0. From index <code>i</code> you may jump forward by any distance from 1 up to <code>nums[i]</code>.</p><p>Return the fewest jumps needed to reach the last index, or <code>-1</code> if it cannot be reached.</p>"
+starter_code = '''
+def min_jumps(nums: list[int]) -> int:
+    # Fewest jumps from index 0 to the last index, or -1.
+    pass
+'''
+solution_code = '''
+def min_jumps(nums: list[int]) -> int:
+    jumps = end = reach = 0
+    for i in range(len(nums) - 1):
+        reach = max(reach, i + nums[i])
+        if i == end:
+            if reach <= i:
+                return -1
+            jumps += 1
+            end = reach
+    return jumps
+'''
+
+[[examples]]
+input = "nums = [2, 3, 1, 1, 4]"
+output = "2"
+
+[[examples]]
+input = "nums = [3, 2, 1, 0, 4]"
+output = "-1"
+
+[[hints]]
+text = "<p>All positions reachable with j jumps form one continuous stretch.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Scan the stretch and remember the farthest index any position in it can reach.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When the scan hits the end of the current stretch, count a jump. If the farthest reach has not moved past it, return -1.</p>"
+
+[[approaches]]
+name = "Dynamic programming"
+description = "<p>For each index, take one more than the best earlier index that can reach it.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def min_jumps(nums: list[int]) -> int:
+    n = len(nums)
+    best = [0] + [n] * (n - 1)
+    for i in range(1, n):
+        for j in range(i):
+            if j + nums[j] >= i:
+                best[i] = min(best[i], best[j] + 1)
+    return best[-1] if best[-1] < n else -1
+'''
+pythonic = "<p><code>n</code> works as an unreachable marker because no real route needs n jumps.</p>"
+
+[[approaches]]
+name = "Greedy stretches"
+description = "<p>Treat each jump count as a window of indices and grow the next window while scanning.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>The loop stops one short of the last index, so arriving there never costs an extra jump.</p>"
+
+[[trace_notes]]
+line = 4
+note = "reach is the farthest index one more jump could get to."
+
+[[trace_notes]]
+line = 8
+note = "The current stretch is used up, so another jump is unavoidable."
+
+[[trace_predictions]]
+line = 2
+question = "After the first jump is counted, where does the stretch end?"
+answer = "2"
+
+[[test_cases]]
+input = "[2, 3, 1, 1, 4]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[3, 2, 1, 0, 4]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[0]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1, 1]"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 0, 0, 0]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, 1]"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5, 8, 9, 2, 6, 7, 6, 8, 9]"
+expected_output = "3"
+is_hidden = true

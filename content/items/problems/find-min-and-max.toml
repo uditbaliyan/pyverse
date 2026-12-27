@@ -1,0 +1,107 @@
+uid = "problem:find-min-and-max"
+slug = "find-min-and-max"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Minimum and Maximum of a List"
+function_name = "min_and_max"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Running Maximum"]
+constraints = ["1 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Return a two-item list <code>[smallest, largest]</code> for the non-empty list <code>nums</code>.</p><p>Try to find both in a single pass.</p>"
+starter_code = '''
+def min_and_max(nums: list[int]) -> list[int]:
+    # Return [smallest, largest].
+    pass
+'''
+solution_code = '''
+def min_and_max(nums: list[int]) -> list[int]:
+    low = high = nums[0]
+    for value in nums:
+        if value < low:
+            low = value
+        elif value > high:
+            high = value
+    return [low, high]
+'''
+
+[[examples]]
+input = "nums = [5, 2, 9, 1, 7]"
+output = "[1, 9]"
+
+[[examples]]
+input = "nums = [4]"
+output = "[4, 4]"
+
+[[hints]]
+text = "<p>You can carry more than one running answer through the same loop.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Start both answers at the first element, then update them as you read each value.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep <code>low</code> and <code>high</code>; assign with <code>min(low, x)</code> and <code>max(high, x)</code>.</p>"
+
+[[approaches]]
+name = "Sort first"
+description = "<p>Sort a copy and read both ends.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+code = '''
+def min_and_max(nums: list[int]) -> list[int]:
+    ordered = sorted(nums)
+    return [ordered[0], ordered[-1]]
+'''
+pythonic = "<p><code>sorted()</code> returns a new list, and index <code>-1</code> is the last item.</p>"
+
+[[approaches]]
+name = "Single pass"
+description = "<p>Track the smallest and largest value seen so far.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Chained assignment starts both trackers at once. <code>elif</code> skips the second test whenever the first succeeds.</p>"
+
+[[trace_notes]]
+line = 2
+note = "Starting from a real element avoids inventing sentinel values."
+
+[[trace_notes]]
+line = 8
+note = "Both answers come out of one pass."
+
+[[trace_predictions]]
+line = 5
+question = "The first time low changes, what does it become?"
+answer = "2"
+
+[[test_cases]]
+input = "[5, 2, 9, 1, 7]"
+expected_output = "[1, 9]"
+
+[[test_cases]]
+input = "[4]"
+expected_output = "[4, 4]"
+
+[[test_cases]]
+input = "[-3, -8, -1]"
+expected_output = "[-8, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2]"
+expected_output = "[2, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4]"
+expected_output = "[1, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1000000000, -1000000000, 0]"
+expected_output = "[-1000000000, 1000000000]"
+is_hidden = true

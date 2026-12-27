@@ -1,0 +1,130 @@
+uid = "problem:minimum-merges-to-palindrome"
+slug = "minimum-merges-to-palindrome"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Minimum Merges to Make a Palindrome"
+difficulty = "medium"
+function_name = "min_merges"
+function_signature = "(nums: list[int]) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Greedy"]
+techniques = ["Two Pointers", "Greedy"]
+constraints = ["1 <= nums.length <= 10^5", "1 <= nums[i] <= 10^9"]
+description = "<p>One operation replaces two <strong>neighbouring</strong> elements with their sum.</p><p>Return the fewest operations needed to turn the list of positive integers <code>nums</code> into a palindrome.</p>"
+starter_code = '''
+def min_merges(nums: list[int]) -> int:
+    # Fewest adjacent merges that make nums a palindrome.
+    pass
+'''
+solution_code = '''
+def min_merges(nums: list[int]) -> int:
+    i, j = 0, len(nums) - 1
+    left, right = nums[i], nums[j]
+    moves = 0
+    while i < j:
+        if left < right:
+            i += 1
+            left += nums[i]
+            moves += 1
+        elif left > right:
+            j -= 1
+            right += nums[j]
+            moves += 1
+        else:
+            i += 1
+            j -= 1
+            left, right = nums[i], nums[j]
+    return moves
+'''
+
+[[examples]]
+input = "nums = [1, 4, 5, 1]"
+output = "1"
+
+[[examples]]
+input = "nums = [11, 14, 15, 99]"
+output = "3"
+
+[[hints]]
+text = "<p>Compare the two ends. What must happen if they differ?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The smaller end has to grow, and it can only grow by absorbing its neighbour.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Move two pointers inward when the sums match; otherwise add the next element to the smaller side and count one operation.</p>"
+
+[[approaches]]
+name = "Try every merge"
+description = "<p>Recursively merge each neighbouring pair until the list reads the same both ways.</p>"
+time_complexity = "Exponential"
+space_complexity = "O(n²)"
+code = '''
+from functools import cache
+
+def min_merges(nums: list[int]) -> int:
+    @cache
+    def solve(state: tuple) -> int:
+        if state == state[::-1]:
+            return 0
+        return 1 + min(solve(state[:i] + (state[i] + state[i + 1],) + state[i + 2:])
+                       for i in range(len(state) - 1))
+    return solve(tuple(nums))
+'''
+pythonic = "<p>Tuples are hashable, so <code>functools.cache</code> can remember solved states.</p>"
+
+[[approaches]]
+name = "Grow the smaller end"
+description = "<p>Keep a running sum at each end and merge on the lighter side.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>Only two running sums are kept; the list itself is never modified.</p>"
+
+[[trace_notes]]
+line = 8
+note = "The left block is too light, so it absorbs a neighbour."
+
+[[trace_notes]]
+line = 3
+note = "The ends match, so this pair is finished."
+
+[[trace_predictions]]
+line = 9
+question = "After the first merge, how many operations have been counted?"
+answer = "1"
+
+[[test_cases]]
+input = "[1, 4, 5, 1]"
+expected_output = "1"
+
+[[test_cases]]
+input = "[11, 14, 15, 99]"
+expected_output = "3"
+
+[[test_cases]]
+input = "[1, 2, 1]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[7]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, 3, 2, 5]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2, 2]"
+expected_output = "0"
+is_hidden = true

@@ -1,0 +1,2528 @@
+From 5a40b9c844283fa4b791a69377bd150c272ea2cb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 13:18:27 +0000
+Subject: [PATCH 6/7] content: SET_1 batch 5 (#81-100)
+
+---
+ content/items/problems/01-matrix.toml         | 112 +++++++++++++
+ content/items/problems/accounts-merge.toml    | 130 +++++++++++++++
+ content/items/problems/book-allocation.toml   | 125 ++++++++++++++
+ content/items/problems/count-inversions.toml  | 123 ++++++++++++++
+ .../problems/count-subarrays-with-xor-k.toml  | 119 ++++++++++++++
+ .../delete-node-in-a-linked-list.toml         | 106 ++++++++++++
+ content/items/problems/hand-of-straights.toml | 129 +++++++++++++++
+ content/items/problems/jump-game-ii.toml      | 119 ++++++++++++++
+ content/items/problems/matrix-median.toml     | 116 +++++++++++++
+ .../maximum-profit-in-job-scheduling.toml     | 120 ++++++++++++++
+ .../problems/palindrome-linked-list.toml      | 110 +++++++++++++
+ content/items/problems/reverse-pairs.toml     | 123 ++++++++++++++
+ .../problems/reverse-words-in-a-string.toml   | 116 +++++++++++++
+ .../problems/valid-parenthesis-string.toml    | 125 ++++++++++++++
+ docs/sheets/MISSING.md                        |  57 ++-----
+ docs/sheets/aliases.json                      |   9 +-
+ pyverse/catalog/sheets/grind-75.toml          |   3 +
+ pyverse/catalog/sheets/love-babbar-450.toml   |   3 +
+ pyverse/catalog/sheets/neetcode-150.toml      |   3 +
+ pyverse/catalog/sheets/striver-a2z.toml       |  15 ++
+ pyverse/catalog/sheets/striver-sde-sheet.toml |   8 +
+ pyverse/playground/bughunt.json               | 154 ++++++++++++++++++
+ 22 files changed, 1877 insertions(+), 48 deletions(-)
+ create mode 100644 content/items/problems/01-matrix.toml
+ create mode 100644 content/items/problems/accounts-merge.toml
+ create mode 100644 content/items/problems/book-allocation.toml
+ create mode 100644 content/items/problems/count-inversions.toml
+ create mode 100644 content/items/problems/count-subarrays-with-xor-k.toml
+ create mode 100644 content/items/problems/delete-node-in-a-linked-list.toml
+ create mode 100644 content/items/problems/hand-of-straights.toml
+ create mode 100644 content/items/problems/jump-game-ii.toml
+ create mode 100644 content/items/problems/matrix-median.toml
+ create mode 100644 content/items/problems/maximum-profit-in-job-scheduling.toml
+ create mode 100644 content/items/problems/palindrome-linked-list.toml
+ create mode 100644 content/items/problems/reverse-pairs.toml
+ create mode 100644 content/items/problems/reverse-words-in-a-string.toml
+ create mode 100644 content/items/problems/valid-parenthesis-string.toml
+
+diff --git a/content/items/problems/01-matrix.toml b/content/items/problems/01-matrix.toml
+new file mode 100644
+index 0000000..4bc3b25
+--- /dev/null
++++ b/content/items/problems/01-matrix.toml
+@@ -0,0 +1,112 @@
++uid = "problem:01-matrix"
++slug = "01-matrix"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "01 Matrix"
++difficulty = "medium"
++function_name = "update_matrix"
++function_signature = "(mat: list[list[int]]) -> list[list[int]]"
++trace_case = 1
++patterns = ["Matrix", "Searching"]
++constraints = ["1 <= rows, columns; rows * columns <= 10^4", "mat[r][c] is 0 or 1.", "At least one cell is 0."]
++description = "<p>For every cell of a binary matrix, return the number of up, down, left or right steps to the nearest <code>0</code>.</p>"
++starter_code = '''
++def update_matrix(mat: list[list[int]]) -> list[list[int]]:
++    # Spread outwards from all the zeros at once.
++    pass
++'''
++solution_code = '''
++def update_matrix(mat: list[list[int]]) -> list[list[int]]:
++    rows, cols = len(mat), len(mat[0])
++    queue = [(r, c) for r in range(rows) for c in range(cols) if mat[r][c] == 0]
++    distance = {cell: 0 for cell in queue}
++    for r, c in queue:
++        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
++            if 0 <= x < rows and 0 <= y < cols and (x, y) not in distance:
++                distance[x, y] = distance[r, c] + 1
++                queue.append((x, y))
++    return [[distance[r, c] for c in range(cols)] for r in range(rows)]
++'''
++
++[[examples]]
++input = "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]"
++output = "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]"
++note = "The bottom middle is two steps away."
++
++[[examples]]
++input = "mat = [[0]]"
++output = "[[0]]"
++note = "Already a zero."
++
++[[hints]]
++text = "<p>Searching from every 1 repeats work. Reverse the direction.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Begin from all zeros together.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>A cell's distance is one more than the cell that discovered it.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>With no walls, the distance is the smallest Manhattan distance to any zero.</p>"
++time_complexity = "O(cells · zeros)"
++space_complexity = "O(zeros)"
++code = '''
++def update_matrix(mat: list[list[int]]) -> list[list[int]]:
++    zeros = [(r, c) for r, row in enumerate(mat) for c, v in enumerate(row) if v == 0]
++    return [[min(abs(r - x) + abs(c - y) for x, y in zeros) for c in range(len(mat[0]))] for r in range(len(mat))]
++'''
++pythonic = "<p><code>abs</code> differences add up to the number of grid steps.</p>"
++
++[[approaches]]
++name = "Multi-source BFS"
++description = "<p>Start the queue with every zero; the first visit gives the shortest distance.</p>"
++time_complexity = "O(rows · cols)"
++space_complexity = "O(rows · cols)"
++is_optimal = true
++pythonic = "<p>Appending to <code>queue</code> while looping over it gives first-in, first-out order.</p>"
++
++[[trace_notes]]
++line = 4
++note = "All zeros are at distance 0."
++
++[[trace_notes]]
++line = 8
++note = "First discovery is the shortest."
++every_visit = true
++
++[[trace_predictions]]
++line = 10
++question = "For [[0, 0, 0], [0, 1, 0], [1, 1, 1]], what is the middle cell of the bottom row?"
++answer = "2"
++
++[[test_cases]]
++input = "[[0, 0, 0], [0, 1, 0], [1, 1, 1]]"
++expected_output = "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]"
++
++[[test_cases]]
++input = "[[0]]"
++expected_output = "[[0]]"
++
++[[test_cases]]
++input = "[[1, 1, 0]]"
++expected_output = "[[2, 1, 0]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[0], [1], [1], [1]]"
++expected_output = "[[0], [1], [2], [3]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 1, 1], [1, 1, 1], [1, 1, 0]]"
++expected_output = "[[4, 3, 2], [3, 2, 1], [2, 1, 0]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[[0, 1], [1, 0]]"
++expected_output = "[[0, 1], [1, 0]]"
++is_hidden = true
+diff --git a/content/items/problems/accounts-merge.toml b/content/items/problems/accounts-merge.toml
+new file mode 100644
+index 0000000..26d849d
+--- /dev/null
++++ b/content/items/problems/accounts-merge.toml
+@@ -0,0 +1,130 @@
++uid = "problem:accounts-merge"
++slug = "accounts-merge"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Accounts Merge"
++difficulty = "medium"
++function_name = "accounts_merge"
++function_signature = "(accounts: list[list[str]]) -> list[list[str]]"
++trace_case = 1
++patterns = ["Hash Map", "Searching", "Sorting"]
++constraints = ["1 <= len(accounts) <= 1000", "Each account is a name followed by at least one email.", "Accounts that share an email have the same name."]
++description = "<p>Accounts that share an email belong to the same person, directly or through other accounts. Merge them. Return each result as the name followed by that person’s distinct emails in sorted order, with the list of results itself sorted.</p>"
++starter_code = '''
++def accounts_merge(accounts: list[list[str]]) -> list[list[str]]:
++    # Emails are nodes; an account links its emails.
++    pass
++'''
++solution_code = '''
++def accounts_merge(accounts: list[list[str]]) -> list[list[str]]:
++    links, names = {}, {}
++    for name, first, *others in accounts:
++        for email in (first, *others):
++            names[email] = name
++            links.setdefault(email, set()).add(first)
++            links.setdefault(first, set()).add(email)
++    seen, merged = set(), []
++    for email in links:
++        if email not in seen:
++            seen.add(email)
++            group = [email]
++            for current in group:
++                for other in links[current] - seen:
++                    seen.add(other)
++                    group.append(other)
++            merged.append([names[email]] + sorted(group))
++    return sorted(merged)
++'''
++
++[[examples]]
++input = "accounts = [['Ann', 'a@x.com', 'b@x.com'], ['Ann', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]"
++output = "[['Ann', 'a@x.com', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]"
++note = "The two Ann accounts share b@x.com."
++
++[[examples]]
++input = "accounts = [['Ann', 'a@x.com'], ['Ann', 'z@x.com']]"
++output = "[['Ann', 'a@x.com'], ['Ann', 'z@x.com']]"
++note = "Same name alone does not merge."
++
++[[hints]]
++text = "<p>When are two emails the same person’s?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Build a graph of emails and find its connected parts.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Join every email to the first in its account, then search.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Add accounts one at a time, absorbing every existing group that overlaps.</p>"
++time_complexity = "O(a² · e)"
++space_complexity = "O(total emails)"
++code = '''
++def accounts_merge(accounts: list[list[str]]) -> list[list[str]]:
++    groups = []
++    for name, *emails in accounts:
++        mine = set(emails)
++        keep = []
++        for owner, others in groups:
++            if mine & others:
++                mine |= others
++            else:
++                keep.append((owner, others))
++        groups = keep + [(name, mine)]
++    return sorted([name] + sorted(emails) for name, emails in groups)
++'''
++pythonic = "<p><code>mine &amp; others</code> tests for a shared email and <code>|=</code> merges the sets.</p>"
++
++[[approaches]]
++name = "Connected components"
++description = "<p>Link every email to its account's first email, then collect each connected group.</p>"
++time_complexity = "O(E log E)"
++space_complexity = "O(E)"
++is_optimal = true
++pythonic = "<p><code>name, first, *others</code> unpacks an account of any length.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Link both ways to the first email."
++every_visit = true
++
++[[trace_notes]]
++line = 17
++note = "One component is one person."
++every_visit = true
++
++[[trace_predictions]]
++line = 18
++question = "For the first example, how many merged accounts are there?"
++answer = "2"
++
++[[test_cases]]
++input = "[['Ann', 'a@x.com', 'b@x.com'], ['Ann', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]"
++expected_output = "[['Ann', 'a@x.com', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]"
++
++[[test_cases]]
++input = "[['Ann', 'a@x.com'], ['Ann', 'z@x.com']]"
++expected_output = "[['Ann', 'a@x.com'], ['Ann', 'z@x.com']]"
++
++[[test_cases]]
++input = "[['A', 'a@x', 'a@x']]"
++expected_output = "[['A', 'a@x']]"
++is_hidden = true
++
++[[test_cases]]
++input = "[['A', '1@x'], ['A', '2@x'], ['A', '1@x', '2@x']]"
++expected_output = "[['A', '1@x', '2@x']]"
++is_hidden = true
++
++[[test_cases]]
++input = "[['B', 'q@x'], ['A', 'p@x']]"
++expected_output = "[['A', 'p@x'], ['B', 'q@x']]"
++is_hidden = true
++
++[[test_cases]]
++input = "[['C', 'c@x', 'd@x'], ['C', 'e@x', 'f@x'], ['C', 'd@x', 'e@x']]"
++expected_output = "[['C', 'c@x', 'd@x', 'e@x', 'f@x']]"
++is_hidden = true
+diff --git a/content/items/problems/book-allocation.toml b/content/items/problems/book-allocation.toml
+new file mode 100644
+index 0000000..3627f31
+--- /dev/null
++++ b/content/items/problems/book-allocation.toml
+@@ -0,0 +1,125 @@
++uid = "problem:book-allocation"
++slug = "book-allocation"
++subject = "dsa/binary-search"
++topic = "practice/binary-search"
++title = "Allocate Books"
++difficulty = "medium"
++function_name = "allocate_books"
++function_signature = "(pages: list[int], students: int) -> int"
++trace_case = 1
++patterns = ["Binary Search", "Greedy"]
++constraints = ["1 <= len(pages) <= 10^5", "1 <= pages[i] <= 10^4", "1 <= students <= 10^5"]
++description = "<p>Books are in a row and <code>pages[i]</code> is the size of book <code>i</code>. Give each student a non-empty block of neighbouring books, using every book. Return the smallest possible value of the largest number of pages any student gets, or <code>-1</code> if there are more students than books.</p>"
++starter_code = '''
++def allocate_books(pages: list[int], students: int) -> int:
++    # For a page limit, how many students are needed?
++    pass
++'''
++solution_code = '''
++def allocate_books(pages: list[int], students: int) -> int:
++    if students > len(pages):
++        return -1
++    low, high = max(pages), sum(pages)
++    while low < high:
++        limit = (low + high) // 2
++        needed, current = 1, 0
++        for size in pages:
++            if current + size > limit:
++                needed, current = needed + 1, 0
++            current += size
++        if needed > students:
++            low = limit + 1
++        else:
++            high = limit
++    return low
++'''
++
++[[examples]]
++input = "pages = [12, 34, 67, 90], students = 2"
++output = "113"
++note = "[12, 34, 67] and [90]."
++
++[[examples]]
++input = "pages = [5, 17], students = 3"
++output = "-1"
++note = "More students than books."
++
++[[hints]]
++text = "<p>Suppose no student may exceed L pages. Can you check that quickly?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Fill students greedily and binary search L.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>L lies between the largest book and the total.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every way of cutting the row into blocks.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(students)"
++code = '''
++from itertools import combinations
++
++def allocate_books(pages: list[int], students: int) -> int:
++    n = len(pages)
++    if students > n:
++        return -1
++    return min(
++        max(sum(pages[a:b]) for a, b in zip((0, *cuts), (*cuts, n)))
++        for cuts in combinations(range(1, n), students - 1)
++    )
++'''
++pythonic = "<p><code>(0, *cuts)</code> and <code>(*cuts, n)</code> give each block's two ends.</p>"
++
++[[approaches]]
++name = "Binary search on the limit"
++description = "<p>A larger limit never needs more students, so search for the smallest that works.</p>"
++time_complexity = "O(n log(total pages))"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>needed, current = needed + 1, 0</code> starts the next student's block.</p>"
++
++[[trace_notes]]
++line = 2
++note = "Someone would get no book."
++
++[[trace_notes]]
++line = 10
++note = "This book starts a new block."
++every_visit = true
++
++[[trace_predictions]]
++line = 16
++question = "For [12, 34, 67, 90] and 2 students, what is returned?"
++answer = "113"
++
++[[test_cases]]
++input = "[12, 34, 67, 90], 2"
++expected_output = "113"
++
++[[test_cases]]
++input = "[5, 17], 3"
++expected_output = "-1"
++
++[[test_cases]]
++input = "[10], 1"
++expected_output = "10"
++is_hidden = true
++
++[[test_cases]]
++input = "[10, 20, 30], 3"
++expected_output = "30"
++is_hidden = true
++
++[[test_cases]]
++input = "[25, 46, 28, 49, 24], 4"
++expected_output = "71"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1, 1, 1, 1, 1], 2"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/count-inversions.toml b/content/items/problems/count-inversions.toml
+new file mode 100644
+index 0000000..00eb462
+--- /dev/null
++++ b/content/items/problems/count-inversions.toml
+@@ -0,0 +1,123 @@
++uid = "problem:count-inversions"
++slug = "count-inversions"
++subject = "dsa/sorting"
++topic = "practice/sorting"
++title = "Count Inversions"
++difficulty = "medium"
++function_name = "count_inversions"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Divide And Conquer", "Merge", "Sorting"]
++constraints = ["1 <= len(nums) <= 5 * 10^4", "-2^31 <= nums[i] <= 2^31 - 1"]
++description = "<p>Return the number of index pairs <code>i &lt; j</code> with <code>nums[i] &gt; nums[j]</code>.</p>"
++starter_code = '''
++def count_inversions(nums: list[int]) -> int:
++    # Count across the two halves while merge sorting.
++    pass
++'''
++solution_code = '''
++def count_inversions(nums: list[int]) -> int:
++    def sort(low, high):
++        if high - low < 2:
++            return 0
++        mid = (low + high) // 2
++        count = sort(low, mid) + sort(mid, high)
++        right = mid
++        for left in range(low, mid):
++            while right < high and nums[left] > nums[right]:
++                right += 1
++            count += right - mid
++        nums[low:high] = sorted(nums[low:high])
++        return count
++
++    nums = list(nums)
++    return sort(0, len(nums))
++'''
++
++[[examples]]
++input = "nums = [2, 4, 1, 3, 5]"
++output = "3"
++note = "(2, 1), (4, 1) and (4, 3)."
++
++[[examples]]
++input = "nums = [5, 4, 3]"
++output = "3"
++note = "Every pair is out of order."
++
++[[hints]]
++text = "<p>Pairs are inside the left half, inside the right half, or across.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>If both halves are sorted, cross pairs are easy to count.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>For each left value, advance a right pointer while the condition holds.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compare every pair.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++def count_inversions(nums: list[int]) -> int:
++    return sum(a > b for i, a in enumerate(nums) for b in nums[i + 1 :])
++'''
++pythonic = "<p>Each comparison is a bool, and <code>sum</code> counts the True ones.</p>"
++
++[[approaches]]
++name = "Count during merge sort"
++description = "<p>With both halves sorted, one pointer in the right half only moves forward.</p>"
++time_complexity = "O(n log² n) as written, since sorted() merges the halves"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>sorted</code> on two sorted halves is fast because Timsort detects the runs.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Pairs inside each half come first."
++every_visit = true
++
++[[trace_notes]]
++line = 11
++note = "All right values passed so far form pairs."
++every_visit = true
++
++[[trace_predictions]]
++line = 16
++question = "For [2, 4, 1, 3, 5], what is returned?"
++answer = "3"
++
++[[test_cases]]
++input = "[2, 4, 1, 3, 5]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[5, 4, 3]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, 3, 3]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[-5, -5]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[10, 3, 8, 1, 2]"
++expected_output = "8"
++is_hidden = true
+diff --git a/content/items/problems/count-subarrays-with-xor-k.toml b/content/items/problems/count-subarrays-with-xor-k.toml
+new file mode 100644
+index 0000000..2d6c752
+--- /dev/null
++++ b/content/items/problems/count-subarrays-with-xor-k.toml
+@@ -0,0 +1,119 @@
++uid = "problem:count-subarrays-with-xor-k"
++slug = "count-subarrays-with-xor-k"
++subject = "dsa/arrays-and-hashing"
++topic = "practice/arrays-and-hashing"
++title = "Count Subarrays With XOR K"
++difficulty = "medium"
++function_name = "count_xor_subarrays"
++function_signature = "(nums: list[int], k: int) -> int"
++trace_case = 1
++patterns = ["Prefix Sum", "Hash Map"]
++techniques = ["Dict Lookup"]
++constraints = ["1 <= len(nums) <= 10^5", "0 <= nums[i], k <= 10^9"]
++description = "<p>Return how many non-empty runs of neighbouring elements have a bitwise XOR equal to <code>k</code>.</p>"
++starter_code = '''
++def count_xor_subarrays(nums: list[int], k: int) -> int:
++    # A run's XOR is the XOR of two prefixes.
++    pass
++'''
++solution_code = '''
++def count_xor_subarrays(nums: list[int], k: int) -> int:
++    seen = {0: 1}
++    prefix = total = 0
++    for value in nums:
++        prefix ^= value
++        total += seen.get(prefix ^ k, 0)
++        seen[prefix] = seen.get(prefix, 0) + 1
++    return total
++'''
++
++[[examples]]
++input = "nums = [4, 2, 2, 6, 4], k = 6"
++output = "4"
++note = "Four runs XOR to 6."
++
++[[examples]]
++input = "nums = [5, 6, 7, 8, 9], k = 5"
++output = "2"
++note = "Two runs."
++
++[[hints]]
++text = "<p>How does XOR of a run relate to XOR of prefixes?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>prefix[j] ^ prefix[i] is the run between them.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Count earlier prefixes equal to the current prefix ^ k.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compute the XOR of every run from every start.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++from itertools import accumulate
++from operator import xor
++
++def count_xor_subarrays(nums: list[int], k: int) -> int:
++    return sum(list(accumulate(nums[start:], xor)).count(k) for start in range(len(nums)))
++'''
++pythonic = "<p><code>accumulate(nums[start:], xor)</code> yields each running XOR.</p>"
++
++[[approaches]]
++name = "Prefix XOR counts"
++description = "<p>A run ending here equals k when an earlier prefix was prefix ^ k.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>seen.get(prefix ^ k, 0)</code> is zero when no earlier prefix matches.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Each match is one run ending here."
++every_visit = true
++
++[[trace_notes]]
++line = 7
++note = "Make this prefix available later."
++every_visit = true
++
++[[trace_predictions]]
++line = 8
++question = "For [4, 2, 2, 6, 4] and k = 6, what is returned?"
++answer = "4"
++
++[[test_cases]]
++input = "[4, 2, 2, 6, 4], 6"
++expected_output = "4"
++
++[[test_cases]]
++input = "[5, 6, 7, 8, 9], 5"
++expected_output = "2"
++
++[[test_cases]]
++input = "[1], 1"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[1], 0"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 0, 0], 0"
++expected_output = "6"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, 3, 3], 3"
++expected_output = "4"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3], 7"
++expected_output = "0"
++is_hidden = true
+diff --git a/content/items/problems/delete-node-in-a-linked-list.toml b/content/items/problems/delete-node-in-a-linked-list.toml
+new file mode 100644
+index 0000000..6948d03
+--- /dev/null
++++ b/content/items/problems/delete-node-in-a-linked-list.toml
+@@ -0,0 +1,106 @@
++uid = "problem:delete-node-in-a-linked-list"
++slug = "delete-node-in-a-linked-list"
++subject = "dsa/linked-lists"
++topic = "practice/linked-list-play"
++title = "Delete a Given Linked List Node"
++difficulty = "easy"
++function_name = "delete_node"
++function_signature = "(values: list[int], position: int) -> list[int]"
++trace_case = 1
++patterns = ["Simulation"]
++constraints = ["2 <= len(values) <= 1000", "0 <= position <= len(values) - 2"]
++description = "<p><code>values</code> holds a linked list. You are handed only the node at <code>position</code>, never the last one, and must remove it: on a real list you copy the next value into it and skip the next node. Return the resulting values.</p>"
++starter_code = '''
++def delete_node(values: list[int], position: int) -> list[int]:
++    # Copy each following value back one place, then drop the end.
++    pass
++'''
++solution_code = '''
++def delete_node(values: list[int], position: int) -> list[int]:
++    for i in range(position, len(values) - 1):
++        values[i] = values[i + 1]
++    values.pop()
++    return values
++'''
++
++[[examples]]
++input = "values = [4, 5, 1, 9], position = 1"
++output = "[4, 1, 9]"
++note = "The 5 is removed."
++
++[[examples]]
++input = "values = [4, 5, 1, 9], position = 2"
++output = "[4, 5, 9]"
++note = "The 1 is removed."
++
++[[hints]]
++text = "<p>You cannot reach the previous node. What can you change?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Make this node look like the next one.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Copy the next value, then remove the next node.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Join the parts before and after the node.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++code = '''
++def delete_node(values: list[int], position: int) -> list[int]:
++    return values[:position] + values[position + 1 :]
++'''
++pythonic = "<p>Slicing builds a new list without the item.</p>"
++
++[[approaches]]
++name = "Shift and drop the tail"
++description = "<p>Modify the list in place from the given node onwards.</p>"
++time_complexity = "O(n) on a list; O(1) on a real linked list"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>values.pop()</code> removes the last item in O(1).</p>"
++
++[[trace_notes]]
++line = 3
++note = "Take over the next value."
++every_visit = true
++
++[[trace_notes]]
++line = 4
++note = "The last slot is now a duplicate."
++
++[[trace_predictions]]
++line = 5
++question = "For [4, 5, 1, 9] and position 1, what is returned?"
++answer = "[4, 1, 9]"
++
++[[test_cases]]
++input = "[4, 5, 1, 9], 1"
++expected_output = "[4, 1, 9]"
++
++[[test_cases]]
++input = "[4, 5, 1, 9], 2"
++expected_output = "[4, 5, 9]"
++
++[[test_cases]]
++input = "[1, 2], 0"
++expected_output = "[2]"
++is_hidden = true
++
++[[test_cases]]
++input = "[7, 7, 7], 1"
++expected_output = "[7, 7]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3], 0"
++expected_output = "[2, 3]"
++is_hidden = true
++
++[[test_cases]]
++input = "[9, 8, 7, 6, 5], 3"
++expected_output = "[9, 8, 7, 5]"
++is_hidden = true
+diff --git a/content/items/problems/hand-of-straights.toml b/content/items/problems/hand-of-straights.toml
+new file mode 100644
+index 0000000..719c74e
+--- /dev/null
++++ b/content/items/problems/hand-of-straights.toml
+@@ -0,0 +1,129 @@
++uid = "problem:hand-of-straights"
++slug = "hand-of-straights"
++subject = "dsa/greedy"
++topic = "practice/greedy"
++title = "Hand of Straights"
++difficulty = "medium"
++function_name = "is_straight_hand"
++function_signature = "(hand: list[int], size: int) -> bool"
++trace_case = 1
++patterns = ["Greedy", "Counting"]
++constraints = ["1 <= len(hand) <= 10^4", "1 <= size <= len(hand)", "0 <= hand[i] <= 10^9"]
++description = "<p>Return <code>True</code> if the cards in <code>hand</code> can be split into groups of exactly <code>size</code> cards with consecutive values.</p>"
++starter_code = '''
++def is_straight_hand(hand: list[int], size: int) -> bool:
++    # The smallest card left must start a group.
++    pass
++'''
++solution_code = '''
++from collections import Counter
++
++def is_straight_hand(hand: list[int], size: int) -> bool:
++    if len(hand) % size:
++        return False
++    counts = Counter(hand)
++    for card in sorted(counts):
++        need = counts[card]
++        if need:
++            for value in range(card, card + size):
++                if counts[value] < need:
++                    return False
++                counts[value] -= need
++    return True
++'''
++
++[[examples]]
++input = "hand = [1, 2, 3, 2, 3, 4], size = 3"
++output = "True"
++note = "[1, 2, 3] and [2, 3, 4]."
++
++[[examples]]
++input = "hand = [1, 2, 3, 4, 5], size = 4"
++output = "False"
++note = "Five cards cannot make groups of four."
++
++[[hints]]
++text = "<p>Which group must the smallest card belong to?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Build runs from the smallest value upwards.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>If there are k copies of the smallest, each following value needs at least k.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Repeatedly remove a run that starts at the smallest card.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++def is_straight_hand(hand: list[int], size: int) -> bool:
++    if len(hand) % size:
++        return False
++    cards = sorted(hand)
++    while cards:
++        start = cards[0]
++        for value in range(start, start + size):
++            if value not in cards:
++                return False
++            cards.remove(value)
++    return True
++'''
++pythonic = "<p><code>cards.remove</code> deletes the first matching item.</p>"
++
++[[approaches]]
++name = "Counts in order"
++description = "<p>Start all the groups that begin at a value at the same time.</p>"
++time_complexity = "O(n log n + distinct · size)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p>A <code>Counter</code> returns 0 for a missing card, so gaps need no special case.</p>"
++
++[[trace_notes]]
++line = 4
++note = "The cards must divide evenly."
++
++[[trace_notes]]
++line = 13
++note = "Use these cards in all the runs at once."
++every_visit = true
++
++[[trace_predictions]]
++line = 14
++question = "For [1, 2, 3, 2, 3, 4] and size 3, what is returned?"
++answer = "True"
++
++[[test_cases]]
++input = "[1, 2, 3, 2, 3, 4], 3"
++expected_output = "True"
++
++[[test_cases]]
++input = "[1, 2, 3, 4, 5], 4"
++expected_output = "False"
++
++[[test_cases]]
++input = "[5], 1"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 4], 3"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[8, 10, 12], 3"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1, 2, 2, 3, 3], 3"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 6, 2, 3, 4, 7, 8], 3"
++expected_output = "True"
++is_hidden = true
+diff --git a/content/items/problems/jump-game-ii.toml b/content/items/problems/jump-game-ii.toml
+new file mode 100644
+index 0000000..ffef542
+--- /dev/null
++++ b/content/items/problems/jump-game-ii.toml
+@@ -0,0 +1,119 @@
++uid = "problem:jump-game-ii"
++slug = "jump-game-ii"
++subject = "dsa/greedy"
++topic = "practice/greedy"
++title = "Jump Game II"
++difficulty = "medium"
++function_name = "min_jumps"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Greedy"]
++constraints = ["1 <= len(nums) <= 10^4", "0 <= nums[i] <= 1000", "The last index can always be reached."]
++description = "<p>You start at index 0, and from index <code>i</code> you may jump forward by at most <code>nums[i]</code>. Return the fewest jumps needed to reach the last index.</p>"
++starter_code = '''
++def min_jumps(nums: list[int]) -> int:
++    # Each jump covers a window of indices; how far can the next one reach?
++    pass
++'''
++solution_code = '''
++def min_jumps(nums: list[int]) -> int:
++    jumps = end = furthest = 0
++    for i in range(len(nums) - 1):
++        furthest = max(furthest, i + nums[i])
++        if i == end:
++            jumps += 1
++            end = furthest
++    return jumps
++'''
++
++[[examples]]
++input = "nums = [2, 3, 1, 1, 4]"
++output = "2"
++note = "Jump 0 → 1 → 4."
++
++[[examples]]
++input = "nums = [2, 3, 0, 1, 4]"
++output = "2"
++note = "The same two jumps avoid the 0."
++
++[[hints]]
++text = "<p>Which indices can you reach with one jump? With two?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Treat them as consecutive windows.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>When you pass the end of the current window, count a jump and extend to the furthest reach.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compute the fewest jumps to every index from the ones before it.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++def min_jumps(nums: list[int]) -> int:
++    best = [0] + [len(nums)] * (len(nums) - 1)
++    for i, step in enumerate(nums):
++        for j in range(i + 1, min(len(nums), i + step + 1)):
++            best[j] = min(best[j], best[i] + 1)
++    return best[-1]
++'''
++pythonic = "<p><code>min(len(nums), i + step + 1)</code> keeps the inner range inside the list.</p>"
++
++[[approaches]]
++name = "Greedy windows"
++description = "<p>All indices reachable with the same number of jumps form a window; jump again when it ends.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>jumps = end = furthest = 0</code> starts all three together.</p>"
++
++[[trace_notes]]
++line = 4
++note = "Best reach found inside this window."
++every_visit = true
++
++[[trace_notes]]
++line = 6
++note = "The window is used up."
++every_visit = true
++
++[[trace_predictions]]
++line = 8
++question = "For [2, 3, 1, 1, 4], what is returned?"
++answer = "2"
++
++[[test_cases]]
++input = "[2, 3, 1, 1, 4]"
++expected_output = "2"
++
++[[test_cases]]
++input = "[2, 3, 0, 1, 4]"
++expected_output = "2"
++
++[[test_cases]]
++input = "[0]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[5, 0, 0, 0, 0]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 1, 1, 1]"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, 4, 3, 2, 5, 4, 3]"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/matrix-median.toml b/content/items/problems/matrix-median.toml
+new file mode 100644
+index 0000000..5a83377
+--- /dev/null
++++ b/content/items/problems/matrix-median.toml
+@@ -0,0 +1,116 @@
++uid = "problem:matrix-median"
++slug = "matrix-median"
++subject = "dsa/binary-search"
++topic = "practice/binary-search"
++title = "Median of a Row-Sorted Matrix"
++difficulty = "hard"
++function_name = "matrix_median"
++function_signature = "(matrix: list[list[int]]) -> int"
++trace_case = 1
++patterns = ["Binary Search", "Matrix"]
++constraints = ["rows and columns are odd, each at most 401", "1 <= matrix[r][c] <= 10^9", "Each row is sorted."]
++description = "<p>Each row of <code>matrix</code> is sorted, and the total number of cells is odd. Return the median of all the values.</p>"
++starter_code = '''
++def matrix_median(matrix: list[list[int]]) -> int:
++    # Count how many values are at most a guess.
++    pass
++'''
++solution_code = '''
++from bisect import bisect_right
++
++def matrix_median(matrix: list[list[int]]) -> int:
++    half = len(matrix) * len(matrix[0]) // 2
++    low = min(row[0] for row in matrix)
++    high = max(row[-1] for row in matrix)
++    while low < high:
++        guess = (low + high) // 2
++        if sum(bisect_right(row, guess) for row in matrix) > half:
++            high = guess
++        else:
++            low = guess + 1
++    return low
++'''
++
++[[examples]]
++input = "matrix = [[1, 3, 5], [2, 6, 9], [3, 6, 9]]"
++output = "5"
++note = "Sorted: 1 2 3 3 5 6 6 9 9."
++
++[[examples]]
++input = "matrix = [[7]]"
++output = "7"
++note = "One value."
++
++[[hints]]
++text = "<p>You can find the median without merging rows.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Binary search over possible values.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Count entries not above the guess with a binary search per row.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Flatten, sort and take the middle.</p>"
++time_complexity = "O(rc log(rc))"
++space_complexity = "O(rc)"
++code = '''
++def matrix_median(matrix: list[list[int]]) -> int:
++    values = sorted(v for row in matrix for v in row)
++    return values[len(values) // 2]
++'''
++pythonic = "<p>The generator flattens the rows straight into <code>sorted</code>.</p>"
++
++[[approaches]]
++name = "Binary search on the value"
++description = "<p>The median is the smallest value with more than half the cells at or below it.</p>"
++time_complexity = "O(r log c · log range)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>bisect_right</code> counts the values in a row that are at most the guess.</p>"
++
++[[trace_notes]]
++line = 9
++note = "Enough values at or below the guess?"
++every_visit = true
++
++[[trace_notes]]
++line = 12
++note = "The median is larger."
++every_visit = true
++
++[[trace_predictions]]
++line = 13
++question = "For [[1, 3, 5], [2, 6, 9], [3, 6, 9]], what is returned?"
++answer = "5"
++
++[[test_cases]]
++input = "[[1, 3, 5], [2, 6, 9], [3, 6, 9]]"
++expected_output = "5"
++
++[[test_cases]]
++input = "[[7]]"
++expected_output = "7"
++
++[[test_cases]]
++input = "[[1, 2, 3]]"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[[3], [1], [2]]"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[[5, 5, 5], [5, 5, 5], [5, 5, 5]]"
++expected_output = "5"
++is_hidden = true
++
++[[test_cases]]
++input = "[[1, 10, 20], [15, 25, 35], [5, 30, 40]]"
++expected_output = "20"
++is_hidden = true
+diff --git a/content/items/problems/maximum-profit-in-job-scheduling.toml b/content/items/problems/maximum-profit-in-job-scheduling.toml
+new file mode 100644
+index 0000000..dd93709
+--- /dev/null
++++ b/content/items/problems/maximum-profit-in-job-scheduling.toml
+@@ -0,0 +1,120 @@
++uid = "problem:maximum-profit-in-job-scheduling"
++slug = "maximum-profit-in-job-scheduling"
++subject = "dsa/binary-search"
++topic = "practice/binary-search"
++title = "Maximum Profit in Job Scheduling"
++difficulty = "hard"
++function_name = "job_scheduling"
++function_signature = "(start: list[int], end: list[int], profit: list[int]) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Binary Search", "Sorting"]
++constraints = ["1 <= number of jobs <= 5 * 10^4", "0 <= start[i] < end[i] <= 10^9", "1 <= profit[i] <= 10^4"]
++description = "<p>Job <code>i</code> runs from <code>start[i]</code> to <code>end[i]</code> and pays <code>profit[i]</code>. Jobs you take must not overlap, though one may start when another ends. Return the largest total pay.</p>"
++starter_code = '''
++def job_scheduling(start: list[int], end: list[int], profit: list[int]) -> int:
++    # Process jobs by end time and remember the best pay up to each end.
++    pass
++'''
++solution_code = '''
++from bisect import bisect_right
++
++def job_scheduling(start: list[int], end: list[int], profit: list[int]) -> int:
++    ends, best = [0], [0]
++    for finish, begin, pay in sorted(zip(end, start, profit)):
++        spot = bisect_right(ends, begin) - 1
++        total = max(best[-1], best[spot] + pay)
++        ends.append(finish)
++        best.append(total)
++    return best[-1]
++'''
++
++[[examples]]
++input = "start = [1, 2, 3, 3], end = [3, 4, 5, 6], profit = [50, 10, 40, 70]"
++output = "120"
++note = "Jobs one and four."
++
++[[examples]]
++input = "start = [1, 1, 1], end = [2, 3, 4], profit = [5, 6, 4]"
++output = "6"
++note = "All overlap: take the best."
++
++[[hints]]
++text = "<p>In what order should jobs be considered?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>By end time: take it or leave it.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Binary search the last end that is not after this start.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every set of jobs that do not overlap.</p>"
++time_complexity = "O(2ⁿ · n)"
++space_complexity = "O(n)"
++code = '''
++from itertools import combinations
++
++def job_scheduling(start: list[int], end: list[int], profit: list[int]) -> int:
++    jobs = sorted(zip(start, end, profit))
++    return max(
++        sum(job[2] for job in chosen)
++        for size in range(len(jobs) + 1)
++        for chosen in combinations(jobs, size)
++        if all(a[1] <= b[0] for a, b in zip(chosen, chosen[1:]))
++    )
++'''
++pythonic = "<p>Jobs are sorted by start, so only neighbours need checking.</p>"
++
++[[approaches]]
++name = "DP with binary search"
++description = "<p>For each job, either skip it or add it to the best total that ended before it began.</p>"
++time_complexity = "O(n log n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>zip(end, start, profit)</code> puts the end first so that sorting orders by it.</p>"
++
++[[trace_notes]]
++line = 6
++note = "The latest point that does not clash."
++every_visit = true
++
++[[trace_notes]]
++line = 7
++note = "Skip this job, or take it."
++every_visit = true
++
++[[trace_predictions]]
++line = 10
++question = "For the first example, what is returned?"
++answer = "120"
++
++[[test_cases]]
++input = "[1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]"
++expected_output = "120"
++
++[[test_cases]]
++input = "[1, 1, 1], [2, 3, 4], [5, 6, 4]"
++expected_output = "6"
++
++[[test_cases]]
++input = "[1], [2], [7]"
++expected_output = "7"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2], [2, 3], [5, 5]"
++expected_output = "10"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 4, 6], [3, 5, 10, 6, 9], [20, 20, 100, 70, 60]"
++expected_output = "150"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 0], [9, 1], [3, 4]"
++expected_output = "4"
++is_hidden = true
+diff --git a/content/items/problems/palindrome-linked-list.toml b/content/items/problems/palindrome-linked-list.toml
+new file mode 100644
+index 0000000..2784095
+--- /dev/null
++++ b/content/items/problems/palindrome-linked-list.toml
+@@ -0,0 +1,110 @@
++uid = "problem:palindrome-linked-list"
++slug = "palindrome-linked-list"
++subject = "dsa/linked-lists"
++topic = "practice/linked-list-play"
++title = "Palindrome Linked List"
++difficulty = "easy"
++function_name = "is_palindrome_list"
++function_signature = "(values: list[int]) -> bool"
++trace_case = 1
++patterns = ["Two Pointers"]
++constraints = ["1 <= len(values) <= 10^5", "0 <= values[i] <= 9"]
++description = "<p><code>values</code> holds a linked list. Return <code>True</code> if it reads the same from both ends.</p>"
++starter_code = '''
++def is_palindrome_list(values: list[int]) -> bool:
++    # Compare from both ends towards the middle.
++    pass
++'''
++solution_code = '''
++def is_palindrome_list(values: list[int]) -> bool:
++    left, right = 0, len(values) - 1
++    while left < right:
++        if values[left] != values[right]:
++            return False
++        left += 1
++        right -= 1
++    return True
++'''
++
++[[examples]]
++input = "values = [1, 2, 2, 1]"
++output = "True"
++note = "Reads the same both ways."
++
++[[examples]]
++input = "values = [1, 2]"
++output = "False"
++note = "The ends differ."
++
++[[hints]]
++text = "<p>Which pairs of positions must match?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Walk inwards from both ends.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Return False on the first difference.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compare the list with a reversed copy.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++code = '''
++def is_palindrome_list(values: list[int]) -> bool:
++    return values == values[::-1]
++'''
++pythonic = "<p><code>values[::-1]</code> is a reversed copy.</p>"
++
++[[approaches]]
++name = "Two pointers"
++description = "<p>Stop at the first mismatch and use no extra memory. A real linked list needs its second half reversed first.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>left, right = 0, len(values) - 1</code> sets both ends at once.</p>"
++
++[[trace_notes]]
++line = 4
++note = "A single mismatch decides it."
++every_visit = true
++
++[[trace_notes]]
++line = 6
++note = "Move both inwards."
++every_visit = true
++
++[[trace_predictions]]
++line = 8
++question = "For [1, 2, 2, 1], how many pairs are compared?"
++answer = "2"
++
++[[test_cases]]
++input = "[1, 2, 2, 1]"
++expected_output = "True"
++
++[[test_cases]]
++input = "[1, 2]"
++expected_output = "False"
++
++[[test_cases]]
++input = "[5]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 1]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 1]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 0, 0]"
++expected_output = "True"
++is_hidden = true
+diff --git a/content/items/problems/reverse-pairs.toml b/content/items/problems/reverse-pairs.toml
+new file mode 100644
+index 0000000..300e212
+--- /dev/null
++++ b/content/items/problems/reverse-pairs.toml
+@@ -0,0 +1,123 @@
++uid = "problem:reverse-pairs"
++slug = "reverse-pairs"
++subject = "dsa/sorting"
++topic = "practice/sorting"
++title = "Reverse Pairs"
++difficulty = "hard"
++function_name = "reverse_pairs"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Divide And Conquer", "Merge", "Sorting"]
++constraints = ["1 <= len(nums) <= 5 * 10^4", "-2^31 <= nums[i] <= 2^31 - 1"]
++description = "<p>Return the number of index pairs <code>i &lt; j</code> with <code>nums[i] &gt; 2 * nums[j]</code>.</p>"
++starter_code = '''
++def reverse_pairs(nums: list[int]) -> int:
++    # Count across the two halves while merge sorting.
++    pass
++'''
++solution_code = '''
++def reverse_pairs(nums: list[int]) -> int:
++    def sort(low, high):
++        if high - low < 2:
++            return 0
++        mid = (low + high) // 2
++        count = sort(low, mid) + sort(mid, high)
++        right = mid
++        for left in range(low, mid):
++            while right < high and nums[left] > 2 * nums[right]:
++                right += 1
++            count += right - mid
++        nums[low:high] = sorted(nums[low:high])
++        return count
++
++    nums = list(nums)
++    return sort(0, len(nums))
++'''
++
++[[examples]]
++input = "nums = [1, 3, 2, 3, 1]"
++output = "2"
++note = "Both pairs are (3, 1)."
++
++[[examples]]
++input = "nums = [2, 4, 3, 5, 1]"
++output = "3"
++note = "2, 3 and 4, 5 each against 1."
++
++[[hints]]
++text = "<p>Pairs are inside the left half, inside the right half, or across.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>If both halves are sorted, cross pairs are easy to count.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>For each left value, advance a right pointer while the condition holds.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Compare every pair.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++def reverse_pairs(nums: list[int]) -> int:
++    return sum(a > 2 * b for i, a in enumerate(nums) for b in nums[i + 1 :])
++'''
++pythonic = "<p>Each comparison is a bool, and <code>sum</code> counts the True ones.</p>"
++
++[[approaches]]
++name = "Count during merge sort"
++description = "<p>With both halves sorted, one pointer in the right half only moves forward.</p>"
++time_complexity = "O(n log² n) as written, since sorted() merges the halves"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>sorted</code> on two sorted halves is fast because Timsort detects the runs.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Pairs inside each half come first."
++every_visit = true
++
++[[trace_notes]]
++line = 11
++note = "All right values passed so far form pairs."
++every_visit = true
++
++[[trace_predictions]]
++line = 16
++question = "For [1, 3, 2, 3, 1], what is returned?"
++answer = "2"
++
++[[test_cases]]
++input = "[1, 3, 2, 3, 1]"
++expected_output = "2"
++
++[[test_cases]]
++input = "[2, 4, 3, 5, 1]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, 3, 3]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[-5, -5]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[10, 3, 8, 1, 2]"
++expected_output = "6"
++is_hidden = true
+diff --git a/content/items/problems/reverse-words-in-a-string.toml b/content/items/problems/reverse-words-in-a-string.toml
+new file mode 100644
+index 0000000..4677758
+--- /dev/null
++++ b/content/items/problems/reverse-words-in-a-string.toml
+@@ -0,0 +1,116 @@
++uid = "problem:reverse-words-in-a-string"
++slug = "reverse-words-in-a-string"
++subject = "python-basics/strings"
++topic = "practice/string-play"
++title = "Reverse Words in a String"
++difficulty = "medium"
++function_name = "reverse_words"
++function_signature = "(s: str) -> str"
++trace_case = 1
++patterns = ["Strings"]
++constraints = ["1 <= len(s) <= 10^4", "s contains letters, digits and spaces, with at least one word."]
++description = "<p>Return the words of <code>s</code> in reverse order, separated by single spaces, with no spaces at the start or end. A word is a run of non-space characters.</p>"
++starter_code = '''
++def reverse_words(s: str) -> str:
++    # Find the words, reverse their order, join them.
++    pass
++'''
++solution_code = '''
++def reverse_words(s: str) -> str:
++    words = s.split()
++    left, right = 0, len(words) - 1
++    while left < right:
++        words[left], words[right] = words[right], words[left]
++        left += 1
++        right -= 1
++    return " ".join(words)
++'''
++
++[[examples]]
++input = "s = '  the sky  is blue '"
++output = "'blue is sky the'"
++note = "Extra spaces are removed."
++
++[[examples]]
++input = "s = 'hello'"
++output = "'hello'"
++note = "One word."
++
++[[hints]]
++text = "<p>Extra spaces must disappear.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Which string method splits on runs of spaces?</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>split, reverse, join.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Read one character at a time, putting each finished word at the front.</p>"
++time_complexity = "O(n²) from repeated concatenation"
++space_complexity = "O(n)"
++code = '''
++def reverse_words(s: str) -> str:
++    result, current = "", ""
++    for char in s + " ":
++        if char != " ":
++            current += char
++        elif current:
++            result = current + (" " + result if result else "")
++            current = ""
++    return result
++'''
++pythonic = "<p>Adding <code>\" \"</code> to the end flushes the last word.</p>"
++
++[[approaches]]
++name = "Split, swap, join"
++description = "<p>split() handles any amount of spacing; swapping from both ends reverses the word list in place.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>split()</code> with no argument drops empty pieces, and <code>\" \".join</code> puts single spaces back.</p>"
++
++[[trace_notes]]
++line = 2
++note = "No empty words, however many spaces."
++
++[[trace_notes]]
++line = 5
++note = "Swap the outermost pair still out of place."
++every_visit = true
++
++[[trace_predictions]]
++line = 8
++question = "For \"  the sky  is blue \", what is returned?"
++answer = "\"blue is sky the\""
++
++[[test_cases]]
++input = "'  the sky  is blue '"
++expected_output = "'blue is sky the'"
++
++[[test_cases]]
++input = "'hello'"
++expected_output = "'hello'"
++
++[[test_cases]]
++input = "'a b'"
++expected_output = "'b a'"
++is_hidden = true
++
++[[test_cases]]
++input = "' x '"
++expected_output = "'x'"
++is_hidden = true
++
++[[test_cases]]
++input = "'Bob Loves Alice'"
++expected_output = "'Alice Loves Bob'"
++is_hidden = true
++
++[[test_cases]]
++input = "'1  2   3'"
++expected_output = "'3 2 1'"
++is_hidden = true
+diff --git a/content/items/problems/valid-parenthesis-string.toml b/content/items/problems/valid-parenthesis-string.toml
+new file mode 100644
+index 0000000..8fd4078
+--- /dev/null
++++ b/content/items/problems/valid-parenthesis-string.toml
+@@ -0,0 +1,125 @@
++uid = "problem:valid-parenthesis-string"
++slug = "valid-parenthesis-string"
++subject = "dsa/greedy"
++topic = "practice/greedy"
++title = "Valid Parenthesis String"
++difficulty = "medium"
++function_name = "check_valid_string"
++function_signature = "(s: str) -> bool"
++trace_case = 1
++patterns = ["Greedy", "Strings"]
++constraints = ["1 <= len(s) <= 100", "s contains only '(', ')' and '*'."]
++description = "<p>Each <code>*</code> in <code>s</code> may act as <code>(</code>, as <code>)</code> or as nothing. Return <code>True</code> if some choice makes the brackets balanced.</p>"
++starter_code = '''
++def check_valid_string(s: str) -> bool:
++    # Track the range of possible open-bracket counts.
++    pass
++'''
++solution_code = '''
++def check_valid_string(s: str) -> bool:
++    low = high = 0
++    for char in s:
++        low += 1 if char == "(" else -1
++        high += -1 if char == ")" else 1
++        if high < 0:
++            return False
++        low = max(low, 0)
++    return low == 0
++'''
++
++[[examples]]
++input = "s = '(*))'"
++output = "True"
++note = "The star acts as \"(\"."
++
++[[examples]]
++input = "s = ')('"
++output = "False"
++note = "The first character has nothing to close."
++
++[[hints]]
++text = "<p>After reading some characters, how many brackets might be open?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Those counts form an unbroken range.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Fail if the high end goes below 0; succeed if the low end can be 0.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Keep the set of every open count that is possible.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++def check_valid_string(s: str) -> bool:
++    counts = {0}
++    for char in s:
++        steps = {"(": (1,), ")": (-1,), "*": (-1, 0, 1)}[char]
++        counts = {c + d for c in counts for d in steps if c + d >= 0}
++    return 0 in counts
++'''
++pythonic = "<p>The dictionary maps each character to the changes it allows.</p>"
++
++[[approaches]]
++name = "Low and high bounds"
++description = "<p>The possible counts form a range, so two numbers are enough.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p><code>low = max(low, 0)</code> discards choices that would close more than was opened.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Too many closers even at best."
++every_visit = true
++
++[[trace_notes]]
++line = 8
++note = "A count cannot be negative."
++every_visit = true
++
++[[trace_predictions]]
++line = 9
++question = "For \"(*))\", what is returned?"
++answer = "True"
++
++[[test_cases]]
++input = "'(*))'"
++expected_output = "True"
++
++[[test_cases]]
++input = "')('"
++expected_output = "False"
++
++[[test_cases]]
++input = "'()'"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'(*)'"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'*'"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'((*'"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "'**(('"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "'(((*))'"
++expected_output = "True"
++is_hidden = true
+diff --git a/docs/sheets/MISSING.md b/docs/sheets/MISSING.md
+index 11b86ae..1a41ebb 100644
+--- a/docs/sheets/MISSING.md
++++ b/docs/sheets/MISSING.md
+@@ -5,11 +5,11 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ | Sheet | Canonical | Listed | Add uid | Author |
+ |---|---|---|---|---|
+ | blind-75 | 75 | 72 | 0 | 3 |
+-| neetcode-150 | 150 | 121 | 0 | 29 |
+-| grind-75 | 75 | 66 | 0 | 9 |
+-| striver-a2z | 455 | 183 | 0 | 272 |
+-| striver-sde-sheet | 191 | 89 | 0 | 102 |
+-| love-babbar-450 | 448 | 48 | 0 | 400 |
++| neetcode-150 | 150 | 124 | 0 | 26 |
++| grind-75 | 75 | 69 | 0 | 6 |
++| striver-a2z | 455 | 202 | 0 | 253 |
++| striver-sde-sheet | 191 | 96 | 0 | 95 |
++| love-babbar-450 | 448 | 50 | 0 | 398 |
+ 
+ ## blind-75
+ 
+@@ -29,7 +29,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## neetcode-150
+ 
+-### Needs authoring (29)
++### Needs authoring (26)
+ 
+ **Arrays & Hashing**
+ 
+@@ -82,12 +82,9 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Greedy**
+ 
+-- [ ] [Jump Game II](https://leetcode.com/problems/jump-game-ii/)
+ - [ ] [Gas Station](https://leetcode.com/problems/gas-station/)
+-- [ ] [Hand of Straights](https://leetcode.com/problems/hand-of-straights/)
+ - [ ] [Merge Triplets to Form Target Triplet](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/)
+ - [ ] [Partition Labels](https://leetcode.com/problems/partition-labels/)
+-- [ ] [Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/)
+ 
+ **Intervals**
+ 
+@@ -101,7 +98,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## grind-75
+ 
+-### Needs authoring (9)
++### Needs authoring (6)
+ 
+ **Stack**
+ 
+@@ -118,18 +115,15 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Binary Search**
+ 
+ - [ ] [First Bad Version](https://leetcode.com/problems/first-bad-version/)
+-- [ ] [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/)
+ 
+ **Graph**
+ 
+-- [ ] [01 Matrix](https://leetcode.com/problems/01-matrix/)
+ - [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/)
+-- [ ] [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
+ - [ ] [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/)
+ 
+ ## striver-a2z
+ 
+-### Needs authoring (272)
++### Needs authoring (253)
+ 
+ **Step 1 : Learn the basics**
+ 
+@@ -156,7 +150,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Print N to 1 using recursion
+ - [ ] Sum of first N numbers
+ - [ ] Factorial of N numbers
+-- [ ] Reverse an array
+ - [ ] Hashing Theory
+ - [ ] Counting frequencies of array elements
+ - [ ] [Find the highest/lowest frequency element](https://leetcode.com/problems/frequency-of-the-most-frequent-element/)
+@@ -164,14 +157,11 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]**
+ 
+ - [ ] [Check if the array is sorted](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/)
+-- [ ] [Maximum Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones/)
+ - [ ] Longest subarray with given sum K(positives)
+ - [ ] Longest subarray with sum K (Positives + Negatives)
+ - [ ] Print subarray with maximum subarray sum (extended version of above problem)
+ - [ ] Largest Subarray with 0 Sum
+ - [ ] Count number of subarrays with given xor K
+-- [ ] Count Inversions
+-- [ ] [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/)
+ 
+ **Step 4 : Binary Search [1D, 2D Arrays, Search Space]**
+ 
+@@ -181,48 +171,38 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Count occurrences of a number in a sorted array with duplicates
+ - [ ] [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/)
+ - [ ] Find out how many times has an array been rotated
+-- [ ] [Single element in a Sorted Array](https://leetcode.com/problems/single-element-in-a-sorted-array/)
+ - [ ] [Find peak element](https://leetcode.com/problems/find-peak-element/)
+ - [ ] Find square root of a number in log n
+ - [ ] Find the Nth root of a number using binary search
+ - [ ] [Minimum days to make M bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/)
+ - [ ] [Find the smallest Divisor](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/)
+-- [ ] Book Allocation Problem
+ - [ ] [Split array - Largest Sum](https://leetcode.com/problems/split-array-largest-sum/)
+-- [ ] Painter's partition
+ - [ ] [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/)
+ - [ ] Kth element of 2 sorted arrays
+ - [ ] Find the row with maximum number of 1's
+ - [ ] [Search in a row and column wise sorted matrix](https://leetcode.com/problems/search-a-2d-matrix-ii/)
+ - [ ] [Find Peak Element (2D Matrix)](https://leetcode.com/problems/find-a-peak-element-ii/)
+-- [ ] Matrix Median
+ 
+ **Step 5 : Strings [Basic and Medium]**
+ 
+-- [ ] [Reverse words in a given string / Palindrome Check](https://leetcode.com/problems/reverse-words-in-a-string/)
+ - [ ] [Largest odd number in a string](https://leetcode.com/problems/largest-odd-number-in-string/)
+ - [ ] [check whether one string is a rotation of another](https://leetcode.com/problems/rotate-string/)
+ - [ ] [Sort Characters by frequency](https://leetcode.com/problems/sort-characters-by-frequency/)
+ - [ ] [Maximum Nesting Depth of Paranthesis](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
+ - [ ] Count Number of Substrings
+ - [ ] [Sum of Beauty of all substring](https://leetcode.com/problems/sum-of-beauty-of-all-substrings/)
+-- [ ] [Reverse Every Word in A String](https://leetcode.com/problems/reverse-words-in-a-string/)
+ 
+ **Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]**
+ 
+ - [ ] Introduction to LinkedList, learn about struct, and how is node represented
+ - [ ] Inserting a node in LinkedList
+-- [ ] [Deleting a node in LinkedList](https://leetcode.com/problems/delete-node-in-a-linked-list/)
+ - [ ] Find the length of the linkedlist [learn traversal]
+ - [ ] Search an element in the LL
+ - [ ] Introduction to DLL, learn about struct, and how is node represented
+ - [ ] Insert a node in DLL
+ - [ ] Delete a node in DLL
+ - [ ] Reverse a DLL
+-- [ ] [Middle of a LinkedList [TortoiseHare Method]](https://leetcode.com/problems/middle-of-the-linked-list/)
+-- [ ] [Find the starting point in LL](https://leetcode.com/problems/linked-list-cycle-ii/)
+ - [ ] Length of Loop in LL
+-- [ ] [Check if LL is palindrome or not](https://leetcode.com/problems/palindrome-linked-list/)
+ - [ ] [Delete the middle node of LL](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/)
+ - [ ] [Sort LL](https://leetcode.com/problems/sort-list/)
+ - [ ] [Find the intersection point of Y LL](https://leetcode.com/problems/intersection-of-two-linked-lists/)
+@@ -278,7 +258,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Kth smallest element in an array [use priority queue]
+ - [ ] Sort K sorted array
+ - [ ] Replace each array element by its corresponding rank
+-- [ ] [Hands of Straights](https://leetcode.com/problems/hand-of-straights/)
+ - [ ] Connect `n` ropes with minimal cost
+ - [ ] Maximum Sum Combination
+ 
+@@ -287,9 +266,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Assign Cookies](https://leetcode.com/problems/assign-cookies/)
+ - [ ] Greedy algorithm to find minimum number of coins
+ - [ ] [Lemonade Change](https://leetcode.com/problems/lemonade-change/)
+-- [ ] [Valid Paranthesis Checker](https://leetcode.com/problems/valid-parenthesis-string/)
+ - [ ] N meetings in one room
+-- [ ] [Jump Game 2](https://leetcode.com/problems/jump-game-ii/)
+ - [ ] Minimum number of platforms required for a railway
+ - [ ] Job sequencing Problem
+ - [ ] [Candy](https://leetcode.com/problems/candy/)
+@@ -353,7 +330,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Connected Components Problem in Matrix
+ - [ ] Cycle Detection in unirected Graph (bfs)
+ - [ ] Cycle Detection in undirected Graph (dfs)
+-- [ ] [0/1 Matrix (Bfs Problem)](https://leetcode.com/problems/01-matrix/)
+ - [ ] [Number of Enclaves [flood fill implementation - multisource]](https://leetcode.com/problems/number-of-enclaves/)
+ - [ ] [Word ladder - 2](https://leetcode.com/problems/word-ladder-ii/)
+ - [ ] [Number of Distinct Islands [dfs multisource]](https://leetcode.com/problems/number-of-distinct-islands-ii/)
+@@ -380,7 +356,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Kruskal's Algorithm
+ - [ ] [Number of operations to make network connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/)
+ - [ ] [Most stones removed with same rows or columns](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/)
+-- [ ] [Accounts merge](https://leetcode.com/problems/accounts-merge/)
+ - [ ] [Number of island II](https://leetcode.com/problems/number-of-islands-ii/)
+ - [ ] [Making a Large Island](https://leetcode.com/problems/making-a-large-island/)
+ - [ ] [Bridges in Graph](https://leetcode.com/problems/critical-connections-in-a-network/)
+@@ -453,7 +428,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## striver-sde-sheet
+ 
+-### Needs authoring (102)
++### Needs authoring (95)
+ 
+ **Day 1: Arrays**
+ 
+@@ -465,10 +440,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Repeat and Missing Number
+ - [ ] Inversion of Array (Pre-req: Merge Sort)
+ 
+-**Day 3: Arrays Part-III**
+-
+-- [ ] [Reverse Pairs (Leetcode)](https://leetcode.com/problems/reverse-pairs/)
+-
+ **Day 4: Arrays Part-IV**
+ 
+ - [ ] Largest Subarray with K sum
+@@ -478,13 +449,11 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ - [ ] [Find the middle of LinkedList](https://leetcode.com/problems/middle-of-the-linked-list/)
+ - [ ] [Remove N-th node from back of LinkedList](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+-- [ ] [Delete a given Node when a node is given.(0(1) solution)](https://leetcode.com/problems/delete-node-in-a-linked-list/)
+ 
+ **Day 6: Linked List Part-II**
+ 
+ - [ ] [Find intersection point of Y LinkedList](https://leetcode.com/problems/intersection-of-two-linked-lists/)
+ - [ ] [Reverse a LinkedList in groups of size k.](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+-- [ ] [Check if a LinkedList is palindrome or not.](https://leetcode.com/problems/palindrome-linked-list/)
+ - [ ] [Find the starting point of the Loop of LinkedList](https://leetcode.com/problems/linked-list-cycle-ii/)
+ - [ ] Flattening of a LinkedList
+ 
+@@ -514,8 +483,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 11: Binary Search**
+ 
+ - [ ] The N-th root of an integer
+-- [ ] Matrix Median
+-- [ ] [Find the element that appears once in a sorted array, and the rest element appears twice (Binary search)](https://leetcode.com/problems/single-element-in-a-sorted-array/)
+ - [ ] K-th element of two sorted arrays
+ - [ ] Allocate Minimum Number of Pages
+ 
+@@ -539,7 +506,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Day 15: String**
+ 
+-- [ ] [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
+ - [ ] [Rabin Karp](https://leetcode.com/problems/repeated-string-match/)
+ 
+ **Day 16: String Part-II**
+@@ -624,7 +590,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Rod Cutting](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
+ - [ ] Egg Dropping
+ - [ ] Palindrome Partitioning (MCM Variation)
+-- [ ] Maximum profit in Job scheduling
+ 
+ **Day 27: Trie**
+ 
+@@ -637,7 +602,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## love-babbar-450
+ 
+-### Needs authoring (400)
++### Needs authoring (398)
+ 
+ **Array**
+ 
+@@ -651,7 +616,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] find duplicate in an array of N+1 Integers
+ - [ ] Merge 2 sorted arrays without using Extra space.
+ - [ ] Kadane's Algo [V.V.V.V.V IMP]
+-- [ ] Count Inversion
+ - [ ] find all pairs on integer array whose sum is equal to given number
+ - [ ] find common elements In 3 sorted arrays
+ - [ ] Rearrange the array in alternating positive and negative items with O(1) extra space
+@@ -743,7 +707,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Kth smallest number again
+ - [ ] Find pivot element in a sorted array
+ - [ ] K-th Element of Two Sorted Arrays
+-- [ ] Book Allocation Problem
+ - [ ] EKOSPOJ:
+ - [ ] Job Scheduling Algo
+ - [ ] Missing Number in AP
+diff --git a/docs/sheets/aliases.json b/docs/sheets/aliases.json
+index 973a797..5624a46 100644
+--- a/docs/sheets/aliases.json
++++ b/docs/sheets/aliases.json
+@@ -69,5 +69,12 @@
+  "Meeting Rooms II": "rooms-needed-for-meetings",
+  "Meeting Rooms": "can-attend-every-meeting",
+  "Time Based Key Value Store": "look-up-a-value-at-a-past-time",
+- "Time Based Key-Value Store": "look-up-a-value-at-a-past-time"
++ "Time Based Key-Value Store": "look-up-a-value-at-a-past-time",
++ "Reverse an array": "one-liner-reverse-list",
++ "Maximum Consecutive Ones": "longest-run-of-ones",
++ "Painter's partition": "book-allocation",
++ "Middle of a LinkedList [TortoiseHare Method]": "middle-of-the-list",
++ "Find the starting point in LL": "linked-list-cycle-start",
++ "Find the element that appears once in a sorted array, and the rest element appears twice (Binary search)": "the-value-without-a-twin",
++ "Single element in a Sorted Array": "the-value-without-a-twin"
+ }
+diff --git a/pyverse/catalog/sheets/grind-75.toml b/pyverse/catalog/sheets/grind-75.toml
+index 1069dfb..7163c9e 100644
+--- a/pyverse/catalog/sheets/grind-75.toml
++++ b/pyverse/catalog/sheets/grind-75.toml
+@@ -24,10 +24,13 @@ uids = [
+     "problem:binary-search",
+     "problem:linked-list-cycle",
+     "problem:look-up-a-value-at-a-past-time",
++    "problem:maximum-profit-in-job-scheduling",
+     "problem:flood-fill",
++    "problem:01-matrix",
+     "problem:course-schedule",
+     "problem:count-the-islands",
+     "problem:time-for-the-spoilage-to-spread",
++    "problem:accounts-merge",
+     "problem:word-ladder",
+     "problem:coin-change",
+     "problem:partition-equal-subset-sum",
+diff --git a/pyverse/catalog/sheets/love-babbar-450.toml b/pyverse/catalog/sheets/love-babbar-450.toml
+index aa0eb25..56e54f9 100644
+--- a/pyverse/catalog/sheets/love-babbar-450.toml
++++ b/pyverse/catalog/sheets/love-babbar-450.toml
+@@ -6,6 +6,7 @@ uids = [
+     "problem:left-rotate-array-by-one",
+     "problem:maximum-subarray-sum",
+     "problem:merge-intervals",
++    "problem:count-inversions",
+     "problem:maximum-product-subarray",
+     "problem:count-and-say",
+     "problem:find-first-and-last-position-of-element-in-sorted-array",
+@@ -39,6 +40,7 @@ uids = [
+     "problem:search-in-rotated-sorted-array",
+     "problem:koko-eating-bananas",
+     "problem:spread-the-stalls-apart",
++    "problem:book-allocation",
+     "problem:merge-sort",
+     "problem:quick-sort",
+     "problem:kth-smallest-element-in-a-bst",
+@@ -83,4 +85,5 @@ uids = [
+     "problem:binary-tree-zigzag-level-order-traversal",
+     "problem:boundary-of-binary-tree",
+     "problem:construct-binary-search-tree-from-preorder-traversal",
++    "problem:one-liner-reverse-list",
+ ]
+diff --git a/pyverse/catalog/sheets/neetcode-150.toml b/pyverse/catalog/sheets/neetcode-150.toml
+index 7ad012c..fe7d631 100644
+--- a/pyverse/catalog/sheets/neetcode-150.toml
++++ b/pyverse/catalog/sheets/neetcode-150.toml
+@@ -103,6 +103,9 @@ uids = [
+     "problem:burst-balloons",
+     "problem:maximum-subarray-sum",
+     "problem:jump-game",
++    "problem:jump-game-ii",
++    "problem:hand-of-straights",
++    "problem:valid-parenthesis-string",
+     "problem:drop-fewest-overlapping-intervals",
+     "problem:can-attend-every-meeting",
+     "problem:rooms-needed-for-meetings",
+diff --git a/pyverse/catalog/sheets/striver-a2z.toml b/pyverse/catalog/sheets/striver-a2z.toml
+index d161d8d..53e00a9 100644
+--- a/pyverse/catalog/sheets/striver-a2z.toml
++++ b/pyverse/catalog/sheets/striver-a2z.toml
+@@ -44,6 +44,8 @@ uids = [
+     "problem:merge-intervals",
+     "problem:merge-sorted-array",
+     "problem:find-the-repeating-and-missing-number",
++    "problem:count-inversions",
++    "problem:reverse-pairs",
+     "problem:maximum-product-subarray",
+     "problem:binary-search",
+     "problem:search-insert-position",
+@@ -51,13 +53,17 @@ uids = [
+     "problem:search-in-rotated-sorted-array",
+     "problem:find-minimum-in-rotated-sorted-array",
+     "problem:sqrt-x",
++    "problem:the-value-without-a-twin",
+     "problem:koko-eating-bananas",
+     "problem:capacity-to-ship-packages-within-d-days",
+     "problem:kth-missing-positive-number",
+     "problem:spread-the-stalls-apart",
++    "problem:book-allocation",
+     "problem:median-of-two-sorted-lists",
+     "problem:search-a-2d-matrix",
++    "problem:matrix-median",
+     "problem:remove-outermost-parentheses",
++    "problem:reverse-words-in-a-string",
+     "problem:longest-common-prefix",
+     "problem:isomorphic-strings",
+     "problem:valid-anagram",
+@@ -65,7 +71,9 @@ uids = [
+     "problem:count-palindromic-substrings",
+     "problem:string-to-integer-atoi",
+     "problem:longest-palindromic-substring",
++    "problem:delete-node-in-a-linked-list",
+     "problem:reverse-linked-list",
++    "problem:palindrome-linked-list",
+     "problem:pow-x-n",
+     "problem:count-good-numbers",
+     "problem:subsequence-with-sum-k",
+@@ -139,12 +147,15 @@ uids = [
+     "problem:kth-largest-element-in-an-array",
+     "problem:merge-k-sorted-chains",
+     "problem:task-scheduler",
++    "problem:hand-of-straights",
+     "problem:design-twitter",
+     "problem:kth-largest-element-in-a-stream",
+     "problem:find-median-from-data-stream",
+     "problem:top-k-frequent-elements",
+     "problem:fractional-knapsack",
++    "problem:valid-parenthesis-string",
+     "problem:jump-game",
++    "problem:jump-game-ii",
+     "problem:insert-interval",
+     "problem:drop-fewest-overlapping-intervals",
+     "problem:binary-tree-level-order-traversal",
+@@ -165,6 +176,7 @@ uids = [
+     "problem:number-of-connected-components-in-an-undirected-graph",
+     "problem:time-for-the-spoilage-to-spread",
+     "problem:flood-fill",
++    "problem:01-matrix",
+     "problem:surrounded-regions",
+     "problem:word-ladder",
+     "problem:course-schedule-ii",
+@@ -172,6 +184,7 @@ uids = [
+     "problem:alien-dictionary",
+     "problem:cheapest-flights-within-k-stops",
+     "problem:network-delay-time",
++    "problem:accounts-merge",
+     "problem:swim-in-rising-water",
+     "problem:climbing-stairs",
+     "problem:house-robber",
+@@ -190,6 +203,8 @@ uids = [
+     "problem:count-and-say",
+     "problem:weave-front-and-back",
+     "problem:minimum-number-of-coins",
++    "problem:count-subarrays-with-xor-k",
++    "problem:one-liner-reverse-list",
+ ]
+ 
+ [[links]]
+diff --git a/pyverse/catalog/sheets/striver-sde-sheet.toml b/pyverse/catalog/sheets/striver-sde-sheet.toml
+index 6324671..7584592 100644
+--- a/pyverse/catalog/sheets/striver-sde-sheet.toml
++++ b/pyverse/catalog/sheets/striver-sde-sheet.toml
+@@ -18,6 +18,7 @@ uids = [
+     "problem:majority-element",
+     "problem:majority-element-ii",
+     "problem:unique-paths",
++    "problem:reverse-pairs",
+     "problem:two-sum",
+     "problem:four-sum",
+     "problem:longest-consecutive-sequence",
+@@ -27,9 +28,11 @@ uids = [
+     "problem:merge-two-sorted-lists",
+     "problem:remove-nth-from-the-end",
+     "problem:add-two-numbers",
++    "problem:delete-node-in-a-linked-list",
+     "problem:linked-list-cycle",
+     "problem:reverse-in-groups-of-k",
+     "problem:linked-list-cycle-start",
++    "problem:palindrome-linked-list",
+     "problem:three-sum",
+     "problem:trapping-rain-water",
+     "problem:remove-duplicates-from-sorted-array",
+@@ -45,6 +48,8 @@ uids = [
+     "problem:finish-the-sudoku",
+     "problem:m-coloring-problem",
+     "problem:rat-in-a-maze",
++    "problem:matrix-median",
++    "problem:the-value-without-a-twin",
+     "problem:search-in-rotated-sorted-array",
+     "problem:median-of-two-sorted-lists",
+     "problem:spread-the-stalls-apart",
+@@ -62,6 +67,7 @@ uids = [
+     "problem:stock-span-problem",
+     "problem:celebrity-problem",
+     "problem:valid-parentheses",
++    "problem:reverse-words-in-a-string",
+     "problem:longest-palindromic-substring",
+     "problem:roman-to-integer",
+     "problem:string-to-integer-atoi",
+@@ -95,6 +101,8 @@ uids = [
+     "problem:coin-change",
+     "problem:partition-equal-subset-sum",
+     "problem:word-break",
++    "problem:maximum-profit-in-job-scheduling",
+     "problem:implement-trie-prefix-tree",
+     "problem:minimum-number-of-coins",
++    "problem:count-subarrays-with-xor-k",
+ ]
+diff --git a/pyverse/playground/bughunt.json b/pyverse/playground/bughunt.json
+index e551655..73d5062 100644
+--- a/pyverse/playground/bughunt.json
++++ b/pyverse/playground/bughunt.json
+@@ -1,4 +1,15 @@
+ {
++ "01-matrix": {
++  "line": 6,
++  "fixed": "        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "broken": "        for x, y in ((r, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
++   "expected": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
++   "got": "'KeyError'"
++  }
++ },
+  "3sum-closest": {
+   "line": 13,
+   "fixed": "                right -= 1",
+@@ -10,6 +21,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "accounts-merge": {
++  "line": 17,
++  "fixed": "            merged.append([names[email]] + sorted(group))",
++  "broken": "            merged.append([names[email]] - sorted(group))",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[['Ann', 'a@x.com', 'b@x.com'], ['Ann', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]",
++   "expected": "[['Ann', 'a@x.com', 'b@x.com', 'c@x.com'], ['Bo', 'd@x.com']]",
++   "got": "'TypeError'"
++  }
++ },
+  "add-binary": {
+   "line": 9,
+   "fixed": "            i -= 1",
+@@ -307,6 +329,17 @@
+    "got": "5"
+   }
+  },
++ "book-allocation": {
++  "line": 9,
++  "fixed": "            if current + size > limit:",
++  "broken": "            if current - size > limit:",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[12, 34, 67, 90], 2",
++   "expected": "113",
++   "got": "90"
++  }
++ },
+  "border-sum": {
+   "line": 5,
+   "fixed": "            if r in (0, len(grid) - 1) or c in (0, len(row) - 1):",
+@@ -813,6 +846,17 @@
+    "got": "1"
+   }
+  },
++ "count-inversions": {
++  "line": 11,
++  "fixed": "            count += right - mid",
++  "broken": "            count -= right - mid",
++  "why": "The value is updated in the wrong direction.",
++  "failure": {
++   "input": "[2, 4, 1, 3, 5]",
++   "expected": "3",
++   "got": "-3"
++  }
++ },
+  "count-local-peaks-in-grid": {
+   "line": 10,
+   "fixed": "                if 0 <= x < rows and 0 <= y < cols",
+@@ -912,6 +956,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "count-subarrays-with-xor-k": {
++  "line": 7,
++  "fixed": "        seen[prefix] = seen.get(prefix, 0) + 1",
++  "broken": "        seen[prefix] = seen.get(prefix, 0)",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[4, 2, 2, 6, 4], 6",
++   "expected": "4",
++   "got": "2"
++  }
++ },
+  "count-subsequences-with-sum-k": {
+   "line": 7,
+   "fixed": "        return take + skip",
+@@ -1110,6 +1165,17 @@
+    "got": "0"
+   }
+  },
++ "delete-node-in-a-linked-list": {
++  "line": 3,
++  "fixed": "        values[i] = values[i + 1]",
++  "broken": "        values[i] = values[i - 1]",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[4, 5, 1, 9], 1",
++   "expected": "[4, 1, 9]",
++   "got": "[4, 4, 4]"
++  }
++ },
+  "design-add-and-search-words-data-structure": {
+   "line": 13,
+   "fixed": "        if op == \"add_word\":",
+@@ -1825,6 +1891,17 @@
+    "got": "-2"
+   }
+  },
++ "hand-of-straights": {
++  "line": 10,
++  "fixed": "            for value in range(card, card + size):",
++  "broken": "            for value in range(card, card - size):",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[1, 2, 4], 3",
++   "expected": "False",
++   "got": "True"
++  }
++ },
+  "happy-number": {
+   "line": 3,
+   "fixed": "    while n != 1 and n not in seen:",
+@@ -2144,6 +2221,17 @@
+    "got": "False"
+   }
+  },
++ "jump-game-ii": {
++  "line": 3,
++  "fixed": "    for i in range(len(nums) - 1):",
++  "broken": "    for i in range(len(nums)):",
++  "why": "A needed - 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[2, 3, 1, 1, 4]",
++   "expected": "2",
++   "got": "3"
++  }
++ },
+  "jump-game": {
+   "line": 4,
+   "fixed": "        if i > furthest:",
+@@ -2892,6 +2980,17 @@
+    "got": "False"
+   }
+  },
++ "matrix-median": {
++  "line": 6,
++  "fixed": "    high = max(row[-1] for row in matrix)",
++  "broken": "    high = min(row[-1] for row in matrix)",
++  "why": "The wrong extreme is kept.",
++  "failure": {
++   "input": "[[3], [1], [2]]",
++   "expected": "2",
++   "got": "1"
++  }
++ },
+  "max-consecutive-ones-iii": {
+   "line": 6,
+   "fixed": "        if nums[right] == 0:",
+@@ -2958,6 +3057,17 @@
+    "got": "3"
+   }
+  },
++ "maximum-profit-in-job-scheduling": {
++  "line": 7,
++  "fixed": "        total = max(best[-1], best[spot] + pay)",
++  "broken": "        total = max(best[-1], best[spot] - pay)",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "[1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]",
++   "expected": "120",
++   "got": "0"
++  }
++ },
+  "maximum-subarray-sum": {
+   "line": 6,
+   "fixed": "        best = max(best, current)",
+@@ -3684,6 +3794,17 @@
+    "got": "[[1, 1], [2, 2]]"
+   }
+  },
++ "palindrome-linked-list": {
++  "line": 4,
++  "fixed": "        if values[left] != values[right]:",
++  "broken": "        if values[left] == values[right]:",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "[1, 2, 2, 1]",
++   "expected": "True",
++   "got": "False"
++  }
++ },
+  "palindrome-number": {
+   "line": 2,
+   "fixed": "    if x < 0 or (x % 10 == 0 and x != 0):",
+@@ -4146,6 +4267,17 @@
+    "got": "[1, 2, 3, -1]"
+   }
+  },
++ "reverse-pairs": {
++  "line": 3,
++  "fixed": "        if high - low < 2:",
++  "broken": "        if high - low <= 2:",
++  "why": "Off by one: equality must not pass this comparison.",
++  "failure": {
++   "input": "[1, 3, 2, 3, 1]",
++   "expected": "2",
++   "got": "1"
++  }
++ },
+  "reverse-vowels-of-a-string": {
+   "line": 6,
+   "fixed": "        while left < right and chars[left] not in vowels:",
+@@ -4157,6 +4289,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "reverse-words-in-a-string": {
++  "line": 6,
++  "fixed": "        left += 1",
++  "broken": "        left -= 1",
++  "why": "The value is updated in the wrong direction.",
++  "failure": {
++   "input": "'  the sky  is blue '",
++   "expected": "'blue is sky the'",
++   "got": "'IndexError'"
++  }
++ },
+  "robot-walk-with-walls": {
+   "line": 6,
+   "fixed": "        x, y = r + down, c + right",
+@@ -5290,6 +5433,17 @@
+    "got": "False"
+   }
+  },
++ "valid-parenthesis-string": {
++  "line": 4,
++  "fixed": "        low += 1 if char == \"(\" else -1",
++  "broken": "        low += 1 if char != \"(\" else -1",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "'(*))'",
++   "expected": "True",
++   "got": "False"
++  }
++ },
+  "valid-perfect-square": {
+   "line": 6,
+   "fixed": "        if square == num:",
+-- 
+2.43.0
+

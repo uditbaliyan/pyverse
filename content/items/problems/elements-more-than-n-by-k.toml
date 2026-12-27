@@ -1,0 +1,106 @@
+uid = "problem:elements-more-than-n-by-k"
+slug = "elements-more-than-n-by-k"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Elements Appearing More Than n/k Times"
+difficulty = "medium"
+function_name = "frequent_elements"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= nums.length <= 10^5", "1 <= k <= nums.length"]
+description = "<p>Let <code>n</code> be the length of <code>nums</code>. Return every distinct value that occurs <strong>strictly more than</strong> <code>n // k</code> times. Order does not matter.</p>"
+starter_code = '''
+def frequent_elements(nums: list[int], k: int) -> list[int]:
+    # Distinct values occurring more than n // k times.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def frequent_elements(nums: list[int], k: int) -> list[int]:
+    limit = len(nums) // k
+    counts = Counter(nums)
+    return [value for value, count in counts.items() if count > limit]
+'''
+
+[[examples]]
+input = "nums = [3, 1, 2, 2, 1, 2, 3, 3], k = 4"
+output = "[3, 2]"
+
+[[examples]]
+input = "nums = [1, 1, 1], k = 1"
+output = "[]"
+
+[[hints]]
+text = "<p>How often does each value occur?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Count everything once, then filter the counts against the threshold.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>Counter(nums)</code> gives the counts; keep keys whose count exceeds <code>len(nums) // k</code>.</p>"
+
+[[approaches]]
+name = "Count each value separately"
+description = "<p>Call list.count for every distinct value.</p>"
+time_complexity = "O(n·d) for d distinct values"
+space_complexity = "O(d)"
+code = '''
+def frequent_elements(nums: list[int], k: int) -> list[int]:
+    return [x for x in set(nums) if nums.count(x) > len(nums) // k]
+'''
+pythonic = "<p><code>set(nums)</code> ensures each value is tested once.</p>"
+
+[[approaches]]
+name = "One counting pass"
+description = "<p>Tally with a Counter and filter.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> is a dict of tallies, and <code>.items()</code> yields value and count together.</p>"
+
+[[trace_notes]]
+line = 4
+note = "The threshold is fixed before counting."
+
+[[trace_notes]]
+line = 5
+note = "One pass tallies every value."
+
+[[trace_predictions]]
+line = 4
+question = "With 8 elements and k = 4, what is limit?"
+answer = "2"
+
+[[test_cases]]
+input = "[3, 1, 2, 2, 1, 2, 3, 3], 4"
+expected_output = "[3, 2]"
+
+[[test_cases]]
+input = "[1, 1, 1], 1"
+expected_output = "[]"
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 1, 2], 2"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[7, 7, 8, 8, 8, 9], 3"
+expected_output = "[8]"
+is_hidden = true

@@ -8,18 +8,31 @@
 {% endblock head_meta %}
 {% block content %}
   <div class="page-container pt-7 pb-[90px]">
-    <h1 class="font-black text-4xl text-ink">Algorithm visualizers</h1>
-    {% regroup rows by group as sections %}
-    {% for section in sections %}
-      <h2 class="mb-3 mt-8 font-black text-2xl text-ink">{{ section.grouper }}</h2>
-      <ul class="grid list-none gap-4 p-0 md:grid-cols-3">
-        {% for a in section.list %}
-          <li class="border-[3px] border-ink bg-bg-2 p-4 shadow-card">
-            <a class="font-bold underline" href="{% url 'playground:visualizer' a.slug %}">{{ a.title }}</a>
-            <p class="mt-2 font-mono text-xs text-muted">{{ a.cost }}</p>
-          </li>
-        {% endfor %}
-      </ul>
-    {% endfor %}
+    <h1 class="mb-6 font-black text-4xl text-ink">Algorithm visualizers</h1>
+    <div data-lf data-lf-url data-lf-facets="category:Category,cost:Complexity">
+      {% regroup rows by group as sections %}
+      {% for section in sections %}
+        <section class="mb-8" data-lf-group>
+          <h2 class="mb-3 font-black text-2xl text-ink">{{ section.grouper }}</h2>
+          <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 md:grid-cols-3">
+            {% for a in section.list %}
+              <li data-lf-item
+                  data-title="{{ a.title }}"
+                  data-category="{{ a.group }}"
+                  data-cost="{{ a.complexity }}"
+                  data-search="{{ a.group }} {{ a.idea }}">
+                <a class="block h-full border-[3px] border-ink bg-bg-2 p-4 shadow-card" href="{% url 'playground:visualizer' a.slug %}">
+                  <span class="font-bold underline">{{ a.title }}</span>
+                  <span class="mt-2 block font-mono text-xs text-muted">{{ a.cost }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
   </div>
 {% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
+{% endblock extra_js %}

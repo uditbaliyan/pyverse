@@ -83,139 +83,116 @@ hidden when there is none.
         </ul>
       </section>
     {% endif %}
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-2)"
-             aria-labelledby="sql-h">
-      <div>
-        <h2 id="sql-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="{% url 'playground:sql-practice' %}" class="no-underline hover:text-red">SQL problems</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Read a problem, write a query and submit it to be graded, in your browser.</p>
-      </div>
-      <a href="{% url 'playground:sql-practice' %}" class="btn shrink-0">Solve SQL →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-1)"
-             aria-labelledby="aoc-h">
-      <div>
-        <h2 id="aoc-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="{% url 'playground:advent' %}" class="no-underline hover:text-red">Advent of Code</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Every year from 2015. Write and run your Python solution here.</p>
-      </div>
-      <a href="{% url 'playground:advent' %}" class="btn shrink-0">Pick a day →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-3)"
-             aria-labelledby="viz-h">
-      <div>
-        <h2 id="viz-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="{% url 'playground:visualizers' %}" class="no-underline hover:text-red">Algorithm visualizers</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Watch sorting, searching and graph traversal one step at a time.</p>
-      </div>
-      <a href="{% url 'playground:visualizers' %}" class="btn shrink-0">Watch →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-1)"
-             aria-labelledby="bug-hunt-h">
-      <div>
-        <h2 id="bug-hunt-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/bug-hunt/" class="no-underline hover:text-red">Bug Hunt</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">One line in a solution is wrong, and a test proves it. Find the line.</p>
-      </div>
-      <a href="/practice/bug-hunt/" class="btn shrink-0">Hunt →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-2)"
-             aria-labelledby="big-o-h">
-      <div>
-        <h2 id="big-o-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/big-o/" class="no-underline hover:text-red">Big-O quiz</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Read a solution and name its time complexity.</p>
-      </div>
-      <a href="/practice/big-o/" class="btn shrink-0">Start →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-3)"
-             aria-labelledby="swap-h">
-      <div>
-        <h2 id="swap-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/pythonic-swap/" class="no-underline hover:text-red">Pythonic swap</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">See the basic code, then the best Pythonic version and why it is better.</p>
-      </div>
-      <a href="/practice/pythonic-swap/" class="btn shrink-0">Swap →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-1)"
-             aria-labelledby="gotchas-h">
-      <div>
-        <h2 id="gotchas-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/gotchas/" class="no-underline hover:text-red">Python gotchas</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">63 surprising snippets on flip cards.</p>
-      </div>
-      <a href="/practice/gotchas/" class="btn shrink-0">Open →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-2)"
-             aria-labelledby="system-design-h">
-      <div>
-        <h2 id="system-design-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/system-design/" class="no-underline hover:text-red">System design cards</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Core concepts and their trade-offs.</p>
-      </div>
-      <a href="/practice/system-design/" class="btn shrink-0">Open →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-3)"
-             aria-labelledby="exercises-h">
-      <div>
-        <h2 id="exercises-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/exercises/" class="no-underline hover:text-red">Exercise track</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">140 small exercises checked by tests.</p>
-      </div>
-      <a href="/practice/exercises/" class="btn shrink-0">Open →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-1)"
-             aria-labelledby="algorithms-h">
-      <div>
-        <h2 id="algorithms-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/algorithms/" class="no-underline hover:text-red">Algorithm library</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">324 implementations you can run and change.</p>
-      </div>
-      <a href="/practice/algorithms/" class="btn shrink-0">Open →</a>
-    </section>
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-2)"
-             aria-labelledby="regex-h">
-      <div>
-        <h2 id="regex-h" class="font-black text-2xl tracking-tight text-ink">
-          <a href="/practice/regex/" class="no-underline hover:text-red">Regex gym</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Write patterns and get them graded.</p>
-      </div>
-      <a href="/practice/regex/" class="btn shrink-0">Open →</a>
-    </section>
-    {# A secondary strip, not a third door: Practice home keeps exactly two (problems, quiz). #}
-    <section class="pv-tile mt-6 flex flex-col gap-3 border-[3px] border-ink bg-bg-2 p-6 shadow-card md:flex-row md:items-center md:justify-between"
-             style="--tile: var(--pop-4)"
-             aria-labelledby="notebooks-h">
-      <div>
-        <h2 id="notebooks-h" class="font-black text-2xl tracking-tight text-ink">
+    <section class="mt-10" aria-labelledby="group-write">
+      <h2 id="group-write" class="font-black text-2xl tracking-tight text-ink">Write code</h2>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <a href="{% url 'playground:sql-practice' %}"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-1)">
+            <h3 class="font-black text-lg text-ink">SQL problems</h3>
+            <p class="mt-1 text-sm text-body-txt">Write a query and have it graded.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/exercises/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-2)">
+            <h3 class="font-black text-lg text-ink">Exercise track</h3>
+            <p class="mt-1 text-sm text-body-txt">140 small exercises checked by tests.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/algorithms/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-3)">
+            <h3 class="font-black text-lg text-ink">Algorithm library</h3>
+            <p class="mt-1 text-sm text-body-txt">324 implementations you can run and change.</p>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'playground:advent' %}"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-1)">
+            <h3 class="font-black text-lg text-ink">Advent of Code</h3>
+            <p class="mt-1 text-sm text-body-txt">Every year from 2015.</p>
+          </a>
+        </li>
+        <li>
           <a href="{% url 'notebooks:index' %}"
-             class="no-underline hover:text-red">Notebook challenges</a>
-        </h2>
-        <p class="mt-2 max-w-[60ch] text-body-txt">Classic interview problems laid out like a notebook: write your code in a cell, run the unit test, then check the reference solution.</p>
-      </div>
-      <a href="{% url 'notebooks:index' %}" class="btn shrink-0">Open the notebooks →</a>
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-2)">
+            <h3 class="font-black text-lg text-ink">Notebook challenges</h3>
+            <p class="mt-1 text-sm text-body-txt">Interview problems in notebook cells.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="mt-10" aria-labelledby="group-play">
+      <h2 id="group-play" class="font-black text-2xl tracking-tight text-ink">Spot and guess</h2>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <a href="/practice/bug-hunt/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-1)">
+            <h3 class="font-black text-lg text-ink">Bug Hunt</h3>
+            <p class="mt-1 text-sm text-body-txt">One line is wrong. Find it.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/big-o/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-2)">
+            <h3 class="font-black text-lg text-ink">Big-O quiz</h3>
+            <p class="mt-1 text-sm text-body-txt">Name a solution’s time complexity.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/pythonic-swap/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-3)">
+            <h3 class="font-black text-lg text-ink">Pythonic swap</h3>
+            <p class="mt-1 text-sm text-body-txt">Basic code, then the Pythonic version.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/gotchas/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-1)">
+            <h3 class="font-black text-lg text-ink">Python gotchas</h3>
+            <p class="mt-1 text-sm text-body-txt">63 surprising snippets on flip cards.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/regex/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-2)">
+            <h3 class="font-black text-lg text-ink">Regex gym</h3>
+            <p class="mt-1 text-sm text-body-txt">Write patterns and get them graded.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="mt-10" aria-labelledby="group-study">
+      <h2 id="group-study" class="font-black text-2xl tracking-tight text-ink">Study</h2>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <a href="{% url 'playground:visualizers' %}"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-1)">
+            <h3 class="font-black text-lg text-ink">Algorithm visualizers</h3>
+            <p class="mt-1 text-sm text-body-txt">Sorting, searching and graphs, step by step.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/practice/system-design/"
+             class="pv-tile pv-press block h-full border-[3px] border-ink bg-bg-2 p-4 no-underline"
+             style="--tile: var(--pop-2)">
+            <h3 class="font-black text-lg text-ink">System design cards</h3>
+            <p class="mt-1 text-sm text-body-txt">Core concepts and their trade-offs.</p>
+          </a>
+        </li>
+      </ul>
     </section>
   </div>
   <script src="{% static 'js/pyverse-progress.js' %}" defer></script>

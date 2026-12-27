@@ -1,0 +1,113 @@
+uid = "problem:alternate-signs-with-leftovers"
+slug = "alternate-signs-with-leftovers"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Alternate Signs With Leftovers"
+difficulty = "medium"
+function_name = "alternate_signs"
+function_signature = "(nums: list[int]) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Two Buckets"]
+constraints = ["1 <= nums.length <= 10^4", "-10^9 <= nums[i] <= 10^9", "Zero counts as non-negative."]
+description = "<p>Build a list that alternates non-negative and negative numbers, starting with a non-negative one. Keep each group in its original order.</p><p>The two groups may differ in size. Once one runs out, append the rest of the other. Return the new list.</p>"
+starter_code = '''
+def alternate_signs(nums: list[int]) -> list[int]:
+    # Alternate non-negative / negative, then append the leftovers.
+    pass
+'''
+solution_code = '''
+from itertools import zip_longest
+
+def alternate_signs(nums: list[int]) -> list[int]:
+    pos = [x for x in nums if x >= 0]
+    neg = [x for x in nums if x < 0]
+    result = []
+    for pair in zip_longest(pos, neg):
+        result.extend(x for x in pair if x is not None)
+    return result
+'''
+
+[[examples]]
+input = "nums = [9, 4, -2, -1, 5, 0, -5, -3, 2]"
+output = "[9, -2, 4, -1, 5, -5, 0, -3, 2]"
+
+[[examples]]
+input = "nums = [1, 2, 3]"
+output = "[1, 2, 3]"
+
+[[hints]]
+text = "<p>Solve the ordering inside each group first, then the mixing.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Split into two lists, then take one from each in turn.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p><code>zip_longest</code> pairs them and fills the shorter side with <code>None</code>, which you then drop.</p>"
+
+[[approaches]]
+name = "Pop from the fronts"
+description = "<p>Take turns removing the first item of each group.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def alternate_signs(nums: list[int]) -> list[int]:
+    pos = [x for x in nums if x >= 0]
+    neg = [x for x in nums if x < 0]
+    result = []
+    while pos and neg:
+        result += [pos.pop(0), neg.pop(0)]
+    return result + pos + neg
+'''
+pythonic = "<p>An empty list is falsy, so the loop ends when either group is used up. <code>pop(0)</code> shifts every remaining item.</p>"
+
+[[approaches]]
+name = "Zip the groups"
+description = "<p>Pair the two groups position by position and skip the padding.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>zip_longest</code> keeps going to the longer input. The test is <code>is not None</code> so that zero survives.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Zero belongs with the non-negative group."
+
+[[trace_notes]]
+line = 8
+note = "None marks a group that has run out."
+
+[[trace_predictions]]
+line = 4
+question = "What is in pos?"
+answer = "[9, 4, 5, 0, 2]"
+
+[[test_cases]]
+input = "[9, 4, -2, -1, 5, 0, -5, -3, 2]"
+expected_output = "[9, -2, 4, -1, 5, -5, 0, -3, 2]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[-1, -2]"
+expected_output = "[-1, -2]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0, -1]"
+expected_output = "[0, -1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-7, 3]"
+expected_output = "[3, -7]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -2, -3, 4]"
+expected_output = "[4, -1, -2, -3]"
+is_hidden = true

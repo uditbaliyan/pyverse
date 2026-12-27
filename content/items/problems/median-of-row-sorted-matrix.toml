@@ -1,0 +1,113 @@
+uid = "problem:median-of-row-sorted-matrix"
+slug = "median-of-row-sorted-matrix"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Median of a Row-Sorted Matrix"
+difficulty = "hard"
+function_name = "matrix_median"
+function_signature = "(matrix: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Matrix"]
+techniques = ["Ceiling Division"]
+constraints = ["1 <= rows, columns <= 400", "rows * columns is odd.", "Each row is sorted."]
+description = "<p>Every row of <code>matrix</code> is sorted and the total number of cells is odd. Return the median of all the values.</p>"
+starter_code = '''
+def matrix_median(matrix: list[list[int]]) -> int:
+    # Median of all values; each row is sorted.
+    pass
+'''
+solution_code = '''
+from bisect import bisect_right
+
+def matrix_median(matrix: list[list[int]]) -> int:
+    low = min(row[0] for row in matrix)
+    high = max(row[-1] for row in matrix)
+    need = len(matrix) * len(matrix[0]) // 2 + 1
+    while low < high:
+        mid = (low + high) // 2
+        if sum(bisect_right(row, mid) for row in matrix) < need:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+'''
+
+[[examples]]
+input = "matrix = [[1, 3, 6], [2, 6, 9], [3, 6, 9]]"
+output = "6"
+
+[[examples]]
+input = "matrix = [[5]]"
+output = "5"
+
+[[hints]]
+text = "<p>The median is a value, so you can search over values instead of positions.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>For a guess x, count how many cells are at most x; binary search each row.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Find the smallest value whose count exceeds half the number of cells.</p>"
+
+[[approaches]]
+name = "Flatten and sort"
+description = "<p>Collect every cell, sort, take the middle.</p>"
+time_complexity = "O(rc log(rc))"
+space_complexity = "O(rc)"
+code = '''
+def matrix_median(matrix: list[list[int]]) -> int:
+    values = sorted(x for row in matrix for x in row)
+    return values[len(values) // 2]
+'''
+pythonic = "<p>A nested generator flattens the rows.</p>"
+
+[[approaches]]
+name = "Binary search on the value"
+description = "<p>Count cells not above the guess with bisect.</p>"
+time_complexity = "O(r log c log V)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>bisect_right</code> returns how many items of a sorted row are at most <code>mid</code>.</p>"
+
+[[trace_notes]]
+line = 6
+note = "The median is the first value with this many cells at or below it."
+
+[[trace_notes]]
+line = 10
+note = "Too few cells are this small."
+
+[[trace_predictions]]
+line = 6
+question = "For a 3 by 3 matrix, what is need?"
+answer = "5"
+
+[[test_cases]]
+input = "[[1, 3, 6], [2, 6, 9], [3, 6, 9]]"
+expected_output = "6"
+
+[[test_cases]]
+input = "[[5]]"
+expected_output = "5"
+
+[[test_cases]]
+input = "[[1, 2, 3]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1], [2], [3]]"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "[[7, 7, 7], [7, 7, 7], [7, 7, 7]]"
+expected_output = "7"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, 0, 9], [-9, -1, 2], [1, 1, 1]]"
+expected_output = "1"
+is_hidden = true

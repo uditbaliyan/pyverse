@@ -1,0 +1,115 @@
+uid = "problem:transform-by-moving-to-front"
+slug = "transform-by-moving-to-front"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Transform by Moving Characters to the Front"
+difficulty = "medium"
+function_name = "min_moves"
+function_signature = "(a: str, b: str) -> int"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Reverse Iteration"]
+constraints = ["1 <= a.length, b.length <= 10^5"]
+description = "<p>One operation takes any character of <code>a</code> and moves it to the front. Return the fewest operations that turn <code>a</code> into <code>b</code>, or <code>-1</code> if it cannot be done.</p>"
+starter_code = '''
+def min_moves(a: str, b: str) -> int:
+    # Fewest move-to-front operations from a to b, or -1.
+    pass
+'''
+solution_code = '''
+def min_moves(a: str, b: str) -> int:
+    if sorted(a) != sorted(b):
+        return -1
+    j = len(b) - 1
+    moves = 0
+    for i in range(len(a) - 1, -1, -1):
+        if a[i] == b[j]:
+            j -= 1
+        else:
+            moves += 1
+    return moves
+'''
+
+[[examples]]
+input = "a = 'EACBD', b = 'EABCD'"
+output = "3"
+
+[[examples]]
+input = "a = 'ABD', b = 'BAD'"
+output = "1"
+
+[[hints]]
+text = "<p>Both strings must hold the same characters.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Characters that are never moved keep their order at the end.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Match from the right: every character of a that does not fit b must be moved.</p>"
+
+[[approaches]]
+name = "Longest usable suffix"
+description = "<p>Find the longest suffix of b that is a subsequence of a.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def min_moves(a: str, b: str) -> int:
+    if sorted(a) != sorted(b):
+        return -1
+    for keep in range(len(b), -1, -1):
+        rest = iter(a)
+        if all(ch in rest for ch in b[len(b) - keep:]):
+            return len(b) - keep
+'''
+pythonic = "<p><code>ch in rest</code> advances through <code>a</code>.</p>"
+
+[[approaches]]
+name = "Two pointers from the end"
+description = "<p>Count mismatches while matching.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>sorted</code> equality checks the two hold the same characters.</p>"
+
+[[trace_notes]]
+line = 8
+note = "This character can stay where it is."
+
+[[trace_notes]]
+line = 10
+note = "It must go to the front."
+
+[[trace_predictions]]
+line = 10
+question = "For 'EACBD' to 'EABCD', what is moves after the first mismatch?"
+answer = "1"
+
+[[test_cases]]
+input = "'EACBD', 'EABCD'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'ABD', 'BAD'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'A', 'B'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'abc'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc', 'cba'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab', 'ab'"
+expected_output = "-1"
+is_hidden = true

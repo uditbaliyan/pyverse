@@ -1,0 +1,105 @@
+uid = "problem:word-break"
+slug = "word-break"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Word Break"
+difficulty = "medium"
+function_name = "can_break"
+function_signature = "(s: str, words: list[str]) -> bool"
+trace_case = 1
+patterns = ["Dynamic Programming", "Strings"]
+techniques = ["Set"]
+constraints = ["1 <= s.length <= 300", "1 <= words.length <= 1000", "1 <= words[i].length <= 20"]
+description = "<p>Return <code>True</code> if <code>s</code> can be split entirely into words from <code>words</code>. A word may be used any number of times.</p>"
+starter_code = '''
+def can_break(s: str, words: list[str]) -> bool:
+    # True if s splits into dictionary words.
+    pass
+'''
+solution_code = '''
+def can_break(s: str, words: list[str]) -> bool:
+    known = set(words)
+    ok = [True] + [False] * len(s)
+    for end in range(1, len(s) + 1):
+        ok[end] = any(ok[start] and s[start:end] in known for start in range(end))
+    return ok[-1]
+'''
+
+[[examples]]
+input = "s = 'leetcode', words = ['leet', 'code']"
+output = "True"
+
+[[examples]]
+input = "s = 'catsandog', words = ['cats', 'dog', 'sand', 'and', 'cat']"
+output = "False"
+
+[[hints]]
+text = "<p>If a prefix can be split, only the rest matters.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Mark every position that can be reached by whole words.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>ok[end] is true when some ok[start] is true and s[start:end] is a word.</p>"
+
+[[approaches]]
+name = "Try every first word"
+description = "<p>Recurse on the remainder.</p>"
+time_complexity = "Exponential"
+space_complexity = "O(n)"
+code = '''
+def can_break(s: str, words: list[str]) -> bool:
+    return not s or any(s.startswith(w) and can_break(s[len(w):], words) for w in words)
+'''
+pythonic = "<p><code>any</code> stops at the first successful split.</p>"
+
+[[approaches]]
+name = "Reachable positions"
+description = "<p>One boolean per prefix length.</p>"
+time_complexity = "O(n²) substring checks"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A set gives fast membership tests.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The empty prefix is already split."
+
+[[trace_notes]]
+line = 5
+note = "Some earlier split point plus one word reaches end."
+
+[[trace_predictions]]
+line = 2
+question = "How many distinct words are known?"
+answer = "2"
+
+[[test_cases]]
+input = "'leetcode', ['leet', 'code']"
+expected_output = "True"
+
+[[test_cases]]
+input = "'catsandog', ['cats', 'dog', 'sand', 'and', 'cat']"
+expected_output = "False"
+
+[[test_cases]]
+input = "'a', ['a']"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaaab', ['a', 'aa']"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "'applepenapple', ['apple', 'pen']"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "'ab', ['b']"
+expected_output = "False"
+is_hidden = true

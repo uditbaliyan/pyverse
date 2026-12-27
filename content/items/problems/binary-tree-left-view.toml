@@ -1,0 +1,117 @@
+uid = "problem:binary-tree-left-view"
+slug = "binary-tree-left-view"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Left View of a Binary Tree"
+difficulty = "medium"
+function_name = "left_view"
+function_signature = "(root: list[int | None]) -> list[int]"
+trace_case = 1
+patterns = ["Iteration"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Looking at a binary tree from its left side, you see the first node of every level. Return those values from top to bottom.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p>"
+starter_code = '''
+def left_view(root: list[int | None]) -> list[int]:
+    # First node value of each level, top to bottom.
+    pass
+'''
+solution_code = '''
+def left_view(root: list[int | None]) -> list[int]:
+    result = []
+    start, width = 0, 1
+    while start < len(root):
+        level = root[start:start + width]
+        first = next((x for x in level if x is not None), None)
+        if first is not None:
+            result.append(first)
+        start += width
+        width *= 2
+    return result
+'''
+
+[[examples]]
+input = "root = [1, 2, 3, None, 5, None, 4]"
+output = "[1, 2, 5]"
+
+[[examples]]
+input = "root = [1, None, 3]"
+output = "[1, 3]"
+
+[[hints]]
+text = "<p>One value per depth: which one?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Visit nodes level by level, left to right, and keep the first of each level.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>In list form, level d occupies indices 2^d - 1 up to 2^(d+1) - 2.</p>"
+
+[[approaches]]
+name = "Depth-first with a depth map"
+description = "<p>Preorder visits left first, so the first value stored for a depth is the visible one.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def left_view(root: list[int | None]) -> list[int]:
+    seen = {}
+    def walk(i, depth):
+        if i < len(root) and root[i] is not None:
+            seen.setdefault(depth, root[i])
+            walk(2 * i + 1, depth + 1)
+            walk(2 * i + 2, depth + 1)
+    walk(0, 0)
+    return [seen[d] for d in sorted(seen)]
+'''
+pythonic = "<p><code>setdefault</code> writes only when the depth is new.</p>"
+
+[[approaches]]
+name = "Scan each level slice"
+description = "<p>Slice out each level and take its first real node.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>next</code> with a default of <code>None</code> returns the first match without scanning further.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Each level is one contiguous slice."
+
+[[trace_notes]]
+line = 10
+note = "The next level can hold twice as many nodes."
+
+[[trace_predictions]]
+line = 6
+question = "What is the first visible value?"
+answer = "1"
+
+[[test_cases]]
+input = "[1, 2, 3, None, 5, None, 4]"
+expected_output = "[1, 2, 5]"
+
+[[test_cases]]
+input = "[1, None, 3]"
+expected_output = "[1, 3]"
+
+[[test_cases]]
+input = "[]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[9]"
+expected_output = "[9]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, None, None, 4, 5]"
+expected_output = "[1, 2, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, None, None, 3]"
+expected_output = "[1, 2, 3]"
+is_hidden = true

@@ -1,0 +1,107 @@
+uid = "problem:pair-with-given-difference"
+slug = "pair-with-given-difference"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Pair With a Given Difference"
+function_name = "has_difference"
+function_signature = "(nums: list[int], diff: int) -> bool"
+trace_case = 1
+patterns = ["Hash Set"]
+techniques = ["Set"]
+constraints = ["1 <= nums.length <= 10^5", "0 <= diff <= 10^9"]
+description = "<p>Return <code>True</code> if two elements at different positions differ by exactly <code>diff</code>.</p>"
+starter_code = '''
+def has_difference(nums: list[int], diff: int) -> bool:
+    # Do two positions differ by exactly diff?
+    pass
+'''
+solution_code = '''
+def has_difference(nums: list[int], diff: int) -> bool:
+    seen = set()
+    for x in nums:
+        if x - diff in seen or x + diff in seen:
+            return True
+        seen.add(x)
+    return False
+'''
+
+[[examples]]
+input = "nums = [5, 20, 3, 2, 50, 80], diff = 78"
+output = "True"
+
+[[examples]]
+input = "nums = [90, 70, 20, 80, 50], diff = 45"
+output = "False"
+
+[[hints]]
+text = "<p>For each value, only two partners are possible.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Remember the values seen so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Check x - diff and x + diff before adding x.</p>"
+
+[[approaches]]
+name = "All pairs"
+description = "<p>Compare every two positions.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1)"
+code = '''
+from itertools import combinations
+
+def has_difference(nums: list[int], diff: int) -> bool:
+    return any(abs(x - y) == diff for x, y in combinations(nums, 2))
+'''
+pythonic = "<p><code>combinations</code> never pairs a position with itself.</p>"
+
+[[approaches]]
+name = "Seen set"
+description = "<p>One pass.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Adding after the check keeps <code>diff = 0</code> correct.</p>"
+
+[[trace_notes]]
+line = 4
+note = "A partner appeared earlier."
+
+[[trace_notes]]
+line = 6
+note = "Make x available to later values."
+
+[[trace_predictions]]
+line = 6
+question = "What is seen after the first value 5?"
+answer = "{5}"
+
+[[test_cases]]
+input = "[5, 20, 3, 2, 50, 80], 78"
+expected_output = "True"
+
+[[test_cases]]
+input = "[90, 70, 20, 80, 50], 45"
+expected_output = "False"
+
+[[test_cases]]
+input = "[1], 0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2], 0"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 3, 5], 0"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[-5, 5], 10"
+expected_output = "True"
+is_hidden = true

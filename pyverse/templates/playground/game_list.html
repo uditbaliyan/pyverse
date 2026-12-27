@@ -13,21 +13,41 @@
 {% block content %}
   <div class="page-container pgh pt-7 pb-[90px]">
     <header class="pgh-head">
-      <p class="pgh-eyebrow">{{ rows|length }} cards</p>
+      <p class="pgh-eyebrow">{{ total }} cards</p>
       <h1 class="pgh-title">{{ title }}</h1>
       <p class="pgh-lede">{{ lede }}</p>
     </header>
-    <ul class="pgh-grid sh-grid">
-      {% for p in rows %}
-        <li>
-          <a class="card group no-underline" href="/practice/{{ game }}/{{ p.slug }}/">
-            <p class="card-eyebrow mt-2">{{ p.difficulty|default:"practice" }}</p>
-            <h2 class="card-title">{{ p.title }}</h2>
-            <p class="card-desc">{{ p.patterns|join:", " }}</p>
-            <span class="card-cta">Open →</span>
-          </a>
-        </li>
+    <div data-lf data-lf-url data-lf-page="24"
+         data-lf-facets="area:Subject,topic:Topic,level:Difficulty,pattern:Pattern">
+      {% for section in sections %}
+        <details class="mb-4 border-[3px] border-ink bg-bg p-4" data-lf-group{% if forloop.first %} open{% endif %}>
+          <summary class="min-h-11 cursor-pointer font-black text-xl text-ink">
+            {{ section.name }}
+            <span class="font-mono text-xs text-muted">{{ section.area }} · <span data-lf-count>{{ section.rows|length }}</span></span>
+          </summary>
+          <ul class="pgh-grid sh-grid mt-4">
+            {% for p in section.rows %}
+              <li data-lf-item
+                  data-title="{{ p.title }}"
+                  data-area="{{ section.area }}"
+                  data-topic="{{ section.name }}"
+                  data-level="{{ p.difficulty|default:'unrated' }}"
+                  data-pattern="{{ p.patterns|join:'|' }}"
+                  data-search="{{ section.name }} {{ p.patterns|join:' ' }}">
+                <a class="card group no-underline" href="/practice/{{ game }}/{{ p.slug }}/">
+                  <p class="card-eyebrow mt-2">{{ p.difficulty|default:"practice" }}</p>
+                  <h2 class="card-title">{{ p.title }}</h2>
+                  <p class="card-desc">{{ p.patterns|join:", " }}</p>
+                  <span class="card-cta">Open →</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
       {% endfor %}
-    </ul>
+    </div>
   </div>
 {% endblock content %}
+{% block extra_js %}
+  <script src="{% static 'js/list-filter.js' %}" defer></script>
+{% endblock extra_js %}

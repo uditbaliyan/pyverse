@@ -1,0 +1,4128 @@
+From e904fa9e1ac70b6606e0ce55c21ce66a32f5ed13 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 13:16:16 +0000
+Subject: [PATCH 2/7] content: SET_1 batch 1 (SET_1 1-20, 5 new subjects)
+
+---
+ .../binary-tree-level-order-traversal.toml    | 181 +++++++++++
+ content/items/problems/coin-change.toml       | 119 +++++++
+ ...e-from-preorder-and-inorder-traversal.toml | 157 +++++++++
+ content/items/problems/course-schedule.toml   | 132 ++++++++
+ .../find-median-from-data-stream.toml         | 127 ++++++++
+ .../problems/implement-trie-prefix-tree.toml  | 131 ++++++++
+ .../kth-smallest-element-in-a-bst.toml        | 174 ++++++++++
+ .../problems/longest-common-subsequence.toml  | 122 +++++++
+ .../longest-increasing-subsequence.toml       | 124 +++++++
+ .../longest-palindromic-substring.toml        | 127 ++++++++
+ ...mmon-ancestor-of-a-binary-search-tree.toml | 180 +++++++++++
+ .../maximum-depth-of-binary-tree.toml         | 177 ++++++++++
+ .../problems/maximum-product-subarray.toml    | 117 +++++++
+ .../items/problems/reverse-linked-list.toml   | 120 +++++++
+ content/items/problems/unique-paths.toml      | 114 +++++++
+ .../problems/validate-binary-search-tree.toml | 190 +++++++++++
+ content/items/problems/word-break.toml        | 112 +++++++
+ content/site.json                             | 304 +++++++++++++++++-
+ docs/restructure/subject-mapping.toml         |  45 +++
+ docs/sheets/MISSING.md                        | 136 +-------
+ docs/sheets/SKIPPED.md                        |   4 +
+ docs/sheets/aliases.json                      |   4 +-
+ pyverse/catalog/sheets/blind-75.toml          |  18 ++
+ pyverse/catalog/sheets/grind-75.toml          |  15 +
+ pyverse/catalog/sheets/love-babbar-450.toml   |   6 +
+ pyverse/catalog/sheets/neetcode-150.toml      |  18 ++
+ pyverse/catalog/sheets/striver-a2z.toml       |  18 ++
+ pyverse/catalog/sheets/striver-sde-sheet.toml |  18 ++
+ pyverse/drills/seed_data.py                   |   5 +
+ pyverse/playground/bughunt.json               | 176 ++++++++++
+ pyverse/topics/browse.py                      |   1 +
+ 31 files changed, 3045 insertions(+), 127 deletions(-)
+ create mode 100644 content/items/problems/binary-tree-level-order-traversal.toml
+ create mode 100644 content/items/problems/coin-change.toml
+ create mode 100644 content/items/problems/construct-binary-tree-from-preorder-and-inorder-traversal.toml
+ create mode 100644 content/items/problems/course-schedule.toml
+ create mode 100644 content/items/problems/find-median-from-data-stream.toml
+ create mode 100644 content/items/problems/implement-trie-prefix-tree.toml
+ create mode 100644 content/items/problems/kth-smallest-element-in-a-bst.toml
+ create mode 100644 content/items/problems/longest-common-subsequence.toml
+ create mode 100644 content/items/problems/longest-increasing-subsequence.toml
+ create mode 100644 content/items/problems/longest-palindromic-substring.toml
+ create mode 100644 content/items/problems/lowest-common-ancestor-of-a-binary-search-tree.toml
+ create mode 100644 content/items/problems/maximum-depth-of-binary-tree.toml
+ create mode 100644 content/items/problems/maximum-product-subarray.toml
+ create mode 100644 content/items/problems/reverse-linked-list.toml
+ create mode 100644 content/items/problems/unique-paths.toml
+ create mode 100644 content/items/problems/validate-binary-search-tree.toml
+ create mode 100644 content/items/problems/word-break.toml
+ create mode 100644 docs/sheets/SKIPPED.md
+
+diff --git a/content/items/problems/binary-tree-level-order-traversal.toml b/content/items/problems/binary-tree-level-order-traversal.toml
+new file mode 100644
+index 0000000..c6bfe0c
+--- /dev/null
++++ b/content/items/problems/binary-tree-level-order-traversal.toml
+@@ -0,0 +1,181 @@
++uid = "problem:binary-tree-level-order-traversal"
++slug = "binary-tree-level-order-traversal"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Binary Tree Level Order Traversal"
++difficulty = "medium"
++function_name = "level_order"
++function_signature = "(root: list[int | None]) -> list[list[int]]"
++trace_case = 1
++patterns = ["Iteration"]
++constraints = ["0 <= number of nodes <= 500"]
++description = "<p>Return the values of a binary tree level by level, from the top down and left to right, with each level in its own list.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def level_order(root: list[int | None]) -> list[list[int]]:
++    # Handle one whole level before moving to the next.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def level_order(root: list[int | None]) -> list[list[int]]:
++    tree = build(root)
++    level = [tree] if tree else []
++    result = []
++    while level:
++        result.append([node.val for node in level])
++        level = [child for node in level for child in (node.left, node.right) if child]
++    return result
++'''
++
++[[examples]]
++input = "root = [3, 9, 20, None, None, 15, 7]"
++output = "[[3], [9, 20], [15, 7]]"
++note = "Three levels."
++
++[[examples]]
++input = "root = [1]"
++output = "[[1]]"
++note = "A single node is one level."
++
++[[hints]]
++text = "<p>Which nodes make up the next level?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Hold one level at a time and replace it with its children.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Append the values of <code>level</code>, then set <code>level</code> to all existing children, left before right.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Measure the height, then walk the tree once for every depth.</p>"
++time_complexity = "O(n·h)"
++space_complexity = "O(n)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def level_order(root: list[int | None]) -> list[list[int]]:
++    def height(node):
++        return 0 if node is None else 1 + max(height(node.left), height(node.right))
++
++    def collect(node, depth):
++        if node is None:
++            return []
++        if depth == 0:
++            return [node.val]
++        return collect(node.left, depth - 1) + collect(node.right, depth - 1)
++
++    tree = build(root)
++    return [collect(tree, depth) for depth in range(height(tree))]
++'''
++pythonic = "<p><code>range(height(tree))</code> asks for each depth in turn.</p>"
++
++[[approaches]]
++name = "Level by level"
++description = "<p>Keep the nodes of the current level in a list and build the next level from their children.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p>The nested comprehension reads left to right: for each <code>node</code>, for each <code>child</code>, keep it if it exists.</p>"
++
++[[trace_notes]]
++line = 26
++note = "Record the whole current level at once."
++every_visit = true
++
++[[trace_notes]]
++line = 27
++note = "The next level is every child of this one."
++every_visit = true
++
++[[trace_predictions]]
++line = 26
++question = "For root = [3, 9, 20, None, None, 15, 7], what is <code>result</code> after this line first runs?"
++answer = "[[3]]"
++
++[[test_cases]]
++input = "[3, 9, 20, None, None, 15, 7]"
++expected_output = "[[3], [9, 20], [15, 7]]"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "[[1]]"
++
++[[test_cases]]
++input = "[]"
++expected_output = "[]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 4, None, None, 5]"
++expected_output = "[[1], [2, 3], [4, 5]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, None, 3]"
++expected_output = "[[1], [2], [3]]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, None, 2, None, 3]"
++expected_output = "[[1], [2], [3]]"
++is_hidden = true
+diff --git a/content/items/problems/coin-change.toml b/content/items/problems/coin-change.toml
+new file mode 100644
+index 0000000..2fd0913
+--- /dev/null
++++ b/content/items/problems/coin-change.toml
+@@ -0,0 +1,119 @@
++uid = "problem:coin-change"
++slug = "coin-change"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Coin Change"
++difficulty = "medium"
++function_name = "coin_change"
++function_signature = "(coins: list[int], amount: int) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming"]
++constraints = ["1 <= len(coins) <= 12", "1 <= coins[i] <= 2^31 - 1", "0 <= amount <= 10^4"]
++description = "<p>You have an unlimited supply of each coin value in <code>coins</code>. Return the fewest coins that add up to exactly <code>amount</code>, or <code>-1</code> if no combination does.</p>"
++starter_code = '''
++def coin_change(coins: list[int], amount: int) -> int:
++    # The best answer for an amount builds on the best answers for smaller amounts.
++    pass
++'''
++solution_code = '''
++def coin_change(coins: list[int], amount: int) -> int:
++    fewest = [0] + [amount + 1] * amount
++    for total in range(1, amount + 1):
++        for coin in coins:
++            if coin <= total:
++                fewest[total] = min(fewest[total], fewest[total - coin] + 1)
++    return fewest[amount] if fewest[amount] <= amount else -1
++'''
++
++[[examples]]
++input = "coins = [1, 2, 5], amount = 11"
++output = "3"
++note = "5 + 5 + 1."
++
++[[examples]]
++input = "coins = [2], amount = 3"
++output = "-1"
++note = "An odd amount cannot be made from 2s."
++
++[[hints]]
++text = "<p>Does always taking the largest coin work for coins [1, 3, 4] and amount 6?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Solve every smaller amount first.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p><code>fewest[total]</code> is the minimum of <code>fewest[total - coin] + 1</code> over the coins that fit.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every coin as the next one and recurse on what is left.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(amount)"
++code = '''
++def coin_change(coins: list[int], amount: int) -> int:
++    def best(left):
++        if left == 0:
++            return 0
++        return min((best(left - c) + 1 for c in coins if c <= left), default=float("inf"))
++
++    result = best(amount)
++    return -1 if result == float("inf") else result
++'''
++pythonic = "<p><code>min(..., default=float(\"inf\"))</code> covers the case where no coin fits.</p>"
++
++[[approaches]]
++name = "Table by amount"
++description = "<p>Fill the fewest coins for every total from 1 up to amount.</p>"
++time_complexity = "O(amount · len(coins))"
++space_complexity = "O(amount)"
++is_optimal = true
++pythonic = "<p><code>amount + 1</code> is more coins than any real answer can use, so it serves as “impossible” while staying an integer.</p>"
++
++[[trace_notes]]
++line = 2
++note = "Zero needs no coins; everything else starts as impossible."
++
++[[trace_notes]]
++line = 6
++note = "Use this coin last, on top of the best way to make the rest."
++every_visit = true
++
++[[trace_predictions]]
++line = 7
++question = "For coins = [1, 2, 5], amount = 11, what is <code>fewest[11]</code>?"
++answer = "3, using 5 + 5 + 1."
++
++[[test_cases]]
++input = "[1, 2, 5], 11"
++expected_output = "3"
++
++[[test_cases]]
++input = "[2], 3"
++expected_output = "-1"
++
++[[test_cases]]
++input = "[1], 0"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 3, 4], 6"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[2147483647], 2"
++expected_output = "-1"
++is_hidden = true
++
++[[test_cases]]
++input = "[186, 419, 83, 408], 6249"
++expected_output = "20"
++is_hidden = true
++
++[[test_cases]]
++input = "[5, 7], 11"
++expected_output = "-1"
++is_hidden = true
+diff --git a/content/items/problems/construct-binary-tree-from-preorder-and-inorder-traversal.toml b/content/items/problems/construct-binary-tree-from-preorder-and-inorder-traversal.toml
+new file mode 100644
+index 0000000..651de49
+--- /dev/null
++++ b/content/items/problems/construct-binary-tree-from-preorder-and-inorder-traversal.toml
+@@ -0,0 +1,157 @@
++uid = "problem:construct-binary-tree-from-preorder-and-inorder-traversal"
++slug = "construct-binary-tree-from-preorder-and-inorder-traversal"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Build a Tree From Preorder and Inorder"
++difficulty = "medium"
++function_name = "build_tree"
++function_signature = "(preorder: list[int], inorder: list[int]) -> list[int | None]"
++trace_case = 1
++patterns = ["Divide And Conquer", "Hash Map"]
++techniques = ["Recursion"]
++constraints = ["1 <= len(preorder) == len(inorder) <= 500", "All values are different.", "Both lists describe the same tree."]
++description = "<p>You are given the preorder (node, left, right) and inorder (left, node, right) visits of one binary tree. Rebuild the tree and return it in level order, using <code>None</code> for a missing child, leaving out children of missing nodes and trailing <code>None</code>s.</p>"
++starter_code = '''
++def to_list(root):
++    result, queue = [], [root]
++    for node in queue:
++        if node is None:
++            result.append(None)
++        else:
++            result.append(node[0])
++            queue += [node[1], node[2]]
++    while result and result[-1] is None:
++        result.pop()
++    return result
++
++def build_tree(preorder: list[int], inorder: list[int]) -> list[int | None]:
++    # The first preorder value is the root; inorder tells you what is on each side.
++    # to_list takes nodes written as tuples: (value, left, right).
++    pass
++'''
++solution_code = '''
++def to_list(root):
++    result, queue = [], [root]
++    for node in queue:
++        if node is None:
++            result.append(None)
++        else:
++            result.append(node[0])
++            queue += [node[1], node[2]]
++    while result and result[-1] is None:
++        result.pop()
++    return result
++
++def build_tree(preorder: list[int], inorder: list[int]) -> list[int | None]:
++    position = {value: index for index, value in enumerate(inorder)}
++    roots = iter(preorder)
++
++    def grow(low, high):
++        if low > high:
++            return None
++        value = next(roots)
++        middle = position[value]
++        return (value, grow(low, middle - 1), grow(middle + 1, high))
++
++    return to_list(grow(0, len(inorder) - 1))
++'''
++
++[[examples]]
++input = "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]"
++output = "[3, 9, 20, None, None, 15, 7]"
++note = "9 is left of 3; 15, 20 and 7 are right of it."
++
++[[examples]]
++input = "preorder = [1, 2], inorder = [2, 1]"
++output = "[1, 2]"
++note = "2 is the left child of 1."
++
++[[hints]]
++text = "<p>Which value in preorder must be the root?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Find that value in inorder: everything before it is the left subtree.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Take roots from preorder one at a time and recurse on inorder index ranges, left side first.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Find the root in inorder by searching, then slice both lists for the two subtrees.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n²)"
++code = '''
++def to_list(root):
++    result, queue = [], [root]
++    for node in queue:
++        if node is None:
++            result.append(None)
++        else:
++            result.append(node[0])
++            queue += [node[1], node[2]]
++    while result and result[-1] is None:
++        result.pop()
++    return result
++
++def build_tree(preorder: list[int], inorder: list[int]) -> list[int | None]:
++    def grow(pre, ino):
++        if not pre:
++            return None
++        cut = ino.index(pre[0])
++        return (pre[0], grow(pre[1 : cut + 1], ino[:cut]), grow(pre[cut + 1 :], ino[cut + 1 :]))
++
++    return to_list(grow(preorder, inorder))
++'''
++pythonic = "<p><code>ino.index(pre[0])</code> finds the root, and the slices copy each side.</p>"
++
++[[approaches]]
++name = "Index map and one preorder pass"
++description = "<p>Look up each root in a dictionary and pass index bounds, so nothing is searched or copied.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>next(roots)</code> hands out preorder values in exactly the order the left-first recursion needs them.</p>"
++
++[[trace_notes]]
++line = 14
++note = "Each value’s place in inorder, found in one step later."
++
++[[trace_notes]]
++line = 20
++note = "The next preorder value roots this range."
++every_visit = true
++
++[[trace_predictions]]
++line = 20
++question = "For preorder = [3, 9, 20, 15, 7], what is <code>value</code> the first time?"
++answer = "3, the root of the whole tree."
++
++[[test_cases]]
++input = "[3, 9, 20, 15, 7], [9, 3, 15, 20, 7]"
++expected_output = "[3, 9, 20, None, None, 15, 7]"
++
++[[test_cases]]
++input = "[1, 2], [2, 1]"
++expected_output = "[1, 2]"
++
++[[test_cases]]
++input = "[-1], [-1]"
++expected_output = "[-1]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2], [1, 2]"
++expected_output = "[1, None, 2]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3], [3, 2, 1]"
++expected_output = "[1, 2, None, 3]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 4, 5, 3], [4, 2, 5, 1, 3]"
++expected_output = "[1, 2, 3, 4, 5]"
++is_hidden = true
+diff --git a/content/items/problems/course-schedule.toml b/content/items/problems/course-schedule.toml
+new file mode 100644
+index 0000000..3012abb
+--- /dev/null
++++ b/content/items/problems/course-schedule.toml
+@@ -0,0 +1,132 @@
++uid = "problem:course-schedule"
++slug = "course-schedule"
++subject = "dsa/graphs"
++topic = "practice/graphs"
++title = "Course Schedule"
++difficulty = "medium"
++function_name = "can_finish"
++function_signature = "(n: int, prerequisites: list[list[int]]) -> bool"
++trace_case = 1
++patterns = ["Simulation"]
++constraints = ["1 <= n <= 2000", "0 <= len(prerequisites) <= 5000", "0 <= course, needed < n", "All pairs are different."]
++description = "<p>There are <code>n</code> courses numbered from 0. Each pair <code>[course, needed]</code> means <code>needed</code> must be completed before <code>course</code>. Return <code>True</code> if all courses can be completed.</p>"
++starter_code = '''
++def can_finish(n: int, prerequisites: list[list[int]]) -> bool:
++    # Keep taking courses that have nothing left to wait for.
++    pass
++'''
++solution_code = '''
++def can_finish(n: int, prerequisites: list[list[int]]) -> bool:
++    unlocks = [[] for _ in range(n)]
++    waiting = [0] * n
++    for course, needed in prerequisites:
++        unlocks[needed].append(course)
++        waiting[course] += 1
++    ready = [course for course in range(n) if waiting[course] == 0]
++    for done in ready:
++        for course in unlocks[done]:
++            waiting[course] -= 1
++            if waiting[course] == 0:
++                ready.append(course)
++    return len(ready) == n
++'''
++
++[[examples]]
++input = "n = 2, prerequisites = [[1, 0]]"
++output = "True"
++note = "Take 0, then 1."
++
++[[examples]]
++input = "n = 2, prerequisites = [[1, 0], [0, 1]]"
++output = "False"
++note = "The two courses need each other."
++
++[[hints]]
++text = "<p>When would it be impossible to finish?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Treat the pairs as directed edges; you are looking for a cycle.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Repeatedly take any course whose waiting count is 0. All courses are possible only if you take <code>n</code>.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>From every course, search for a route back to itself.</p>"
++time_complexity = "O(n² · E)"
++space_complexity = "O(n)"
++code = '''
++def can_finish(n: int, prerequisites: list[list[int]]) -> bool:
++    def reaches_itself(start):
++        stack, seen = [start], set()
++        while stack:
++            node = stack.pop()
++            for course, needed in prerequisites:
++                if needed == node:
++                    if course == start:
++                        return True
++                    if course not in seen:
++                        seen.add(course)
++                        stack.append(course)
++        return False
++
++    return not any(reaches_itself(course) for course in range(n))
++'''
++pythonic = "<p><code>any</code> stops as soon as one course lies on a cycle.</p>"
++
++[[approaches]]
++name = "Topological order (Kahn)"
++description = "<p>Count unmet prerequisites; take courses with zero, lowering the counts of those they unlock. A cycle never reaches zero.</p>"
++time_complexity = "O(n + E)"
++space_complexity = "O(n + E)"
++is_optimal = true
++pythonic = "<p>Appending to <code>ready</code> while looping over it lets one list serve as both the queue and the record of finished courses.</p>"
++
++[[trace_notes]]
++line = 7
++note = "These courses can be taken straight away."
++
++[[trace_notes]]
++line = 10
++note = "One prerequisite of this course is now done."
++every_visit = true
++
++[[trace_predictions]]
++line = 13
++question = "For n = 2 with [[1, 0]], how long is <code>ready</code>?"
++answer = "2: both courses were taken, so the result is True."
++
++[[test_cases]]
++input = "2, [[1, 0]]"
++expected_output = "True"
++
++[[test_cases]]
++input = "2, [[1, 0], [0, 1]]"
++expected_output = "False"
++
++[[test_cases]]
++input = "1, []"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "1, [[0, 0]]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "4, [[1, 0], [2, 0], [3, 1], [3, 2]]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "5, [[1, 0], [2, 1], [3, 2], [1, 3]]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "3, []"
++expected_output = "True"
++is_hidden = true
+diff --git a/content/items/problems/find-median-from-data-stream.toml b/content/items/problems/find-median-from-data-stream.toml
+new file mode 100644
+index 0000000..3052b5b
+--- /dev/null
++++ b/content/items/problems/find-median-from-data-stream.toml
+@@ -0,0 +1,127 @@
++uid = "problem:find-median-from-data-stream"
++slug = "find-median-from-data-stream"
++subject = "dsa/heaps"
++topic = "practice/heaps"
++title = "Find Median From a Data Stream"
++difficulty = "hard"
++function_name = "run_median_finder"
++function_signature = "(ops: list[str], args: list[list[int]]) -> list[float | None]"
++trace_case = 1
++patterns = ["Sorting"]
++constraints = ["1 <= len(ops) == len(args) <= 5 * 10^4", "ops[i] is \"add\" (args[i] holds one number) or \"median\" (args[i] is empty).", "-10^5 <= number <= 10^5", "At least one number is added before the first \"median\"."]
++description = "<p>Numbers arrive one at a time. Run the operations in order: <code>add</code> receives a number and yields <code>None</code>; <code>median</code> yields the median of all numbers received so far (the middle one, or the mean of the two middle ones). Return the results.</p>"
++starter_code = '''
++def run_median_finder(ops: list[str], args: list[list[int]]) -> list[float | None]:
++    # Keep the lower half and the upper half in two heaps.
++    pass
++'''
++solution_code = '''
++from heapq import heappop, heappush, heappushpop
++
++def run_median_finder(ops: list[str], args: list[list[int]]) -> list[float | None]:
++    low, high = [], []
++    results = []
++    for op, arg in zip(ops, args):
++        if op == "add":
++            heappush(low, -heappushpop(high, arg[0]))
++            if len(low) > len(high):
++                heappush(high, -heappop(low))
++            results.append(None)
++        elif len(high) > len(low):
++            results.append(float(high[0]))
++        else:
++            results.append((high[0] - low[0]) / 2)
++    return results
++'''
++
++[[examples]]
++input = "ops = ['add', 'add', 'median', 'add', 'median'], args = [[1], [2], [], [3], []]"
++output = "[None, None, 1.5, None, 2.0]"
++note = "Median of [1, 2] is 1.5, then of [1, 2, 3] is 2."
++
++[[examples]]
++input = "ops = ['add', 'median'], args = [[-4], []]"
++output = "[None, -4.0]"
++note = "One number is its own median."
++
++[[hints]]
++text = "<p>You only ever need the middle one or two values.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Split the numbers into a lower half and an upper half, each in a heap.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Pass each new number through the upper heap into the lower one, then move the largest lower value back if the lower half is bigger.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Store everything and let the median function sort it on every query.</p>"
++time_complexity = "O(n log n) per query"
++space_complexity = "O(n)"
++code = '''
++from statistics import median
++
++def run_median_finder(ops: list[str], args: list[list[int]]) -> list[float | None]:
++    seen, results = [], []
++    for op, arg in zip(ops, args):
++        if op == "add":
++            seen.append(arg[0])
++            results.append(None)
++        else:
++            results.append(float(median(seen)))
++    return results
++'''
++pythonic = "<p><code>statistics.median</code> already handles both odd and even counts.</p>"
++
++[[approaches]]
++name = "Two heaps"
++description = "<p>A max-heap (stored negated) holds the lower half and a min-heap the upper half, which keeps the middle values on top.</p>"
++time_complexity = "O(log n) per add, O(1) per median"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>heappushpop</code> pushes and pops in one step. Storing negated numbers turns <code>heapq</code>’s min-heap into a max-heap.</p>"
++
++[[trace_notes]]
++line = 8
++note = "The new number goes through the upper half, and the smallest there drops to the lower half."
++every_visit = true
++
++[[trace_notes]]
++line = 9
++note = "Keep the upper half the same size or one bigger."
++every_visit = true
++
++[[trace_predictions]]
++line = 11
++question = "After adding only 1, which heap holds it?"
++answer = "high, so the upper half is never smaller."
++
++[[test_cases]]
++input = "['add', 'add', 'median', 'add', 'median'], [[1], [2], [], [3], []]"
++expected_output = "[None, None, 1.5, None, 2.0]"
++
++[[test_cases]]
++input = "['add', 'median'], [[-4], []]"
++expected_output = "[None, -4.0]"
++
++[[test_cases]]
++input = "['add', 'add', 'add', 'median'], [[5], [5], [5], []]"
++expected_output = "[None, None, None, 5.0]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add', 'add', 'add', 'add', 'median'], [[10], [-10], [7], [0], []]"
++expected_output = "[None, None, None, None, 3.5]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add', 'median', 'add', 'median'], [[100000], [], [-100000], []]"
++expected_output = "[None, 100000.0, None, 0.0]"
++is_hidden = true
++
++[[test_cases]]
++input = "['add', 'add', 'add', 'add', 'add', 'median'], [[9], [8], [7], [6], [5], []]"
++expected_output = "[None, None, None, None, None, 7.0]"
++is_hidden = true
+diff --git a/content/items/problems/implement-trie-prefix-tree.toml b/content/items/problems/implement-trie-prefix-tree.toml
+new file mode 100644
+index 0000000..7d68e35
+--- /dev/null
++++ b/content/items/problems/implement-trie-prefix-tree.toml
+@@ -0,0 +1,131 @@
++uid = "problem:implement-trie-prefix-tree"
++slug = "implement-trie-prefix-tree"
++subject = "dsa/tries"
++topic = "practice/tries"
++title = "Implement a Trie"
++difficulty = "medium"
++function_name = "run_trie"
++function_signature = "(ops: list[str], args: list[str]) -> list[bool | None]"
++trace_case = 1
++patterns = ["Strings", "Hash Map"]
++techniques = ["Dict Lookup"]
++constraints = ["1 <= len(ops) == len(args) <= 3 * 10^4", "ops[i] is \"insert\", \"search\" or \"starts_with\".", "1 <= len(args[i]) <= 500, lowercase letters"]
++description = "<p>Build a prefix tree (trie) and run a list of operations on it. Operation <code>ops[i]</code> uses the string <code>args[i]</code>:</p><ul><li><code>insert</code> stores the word and yields <code>None</code>;</li><li><code>search</code> yields whether that exact word was stored;</li><li><code>starts_with</code> yields whether any stored word begins with it.</li></ul><p>Return the results in order. The trie starts empty.</p>"
++starter_code = '''
++def run_trie(ops: list[str], args: list[str]) -> list[bool | None]:
++    # Store words letter by letter in nested dictionaries.
++    pass
++'''
++solution_code = '''
++def run_trie(ops: list[str], args: list[str]) -> list[bool | None]:
++    root = {}
++    results = []
++    for op, text in zip(ops, args):
++        node = root
++        for letter in text:
++            if op == "insert":
++                node = node.setdefault(letter, {})
++            else:
++                node = node.get(letter)
++                if node is None:
++                    break
++        if op == "insert":
++            node["end"] = True
++            results.append(None)
++        elif op == "search":
++            results.append(node is not None and "end" in node)
++        else:
++            results.append(node is not None)
++    return results
++'''
++
++[[examples]]
++input = "ops = ['insert', 'search', 'search', 'starts_with', 'insert', 'search'], args = ['apple', 'apple', 'app', 'app', 'app', 'app']"
++output = "[None, True, False, True, None, True]"
++note = "\"app\" is only a prefix until it is inserted."
++
++[[examples]]
++input = "ops = ['search', 'insert', 'starts_with', 'starts_with'], args = ['a', 'ab', 'a', 'b']"
++output = "[False, None, True, False]"
++note = "Nothing is stored at first."
++
++[[hints]]
++text = "<p>Words with the same beginning could share storage.</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Make each node a dictionary from letter to child node.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Mark the node where a word ends with an extra <code>\"end\"</code> key, which no single letter can clash with.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Keep a plain list of words and scan it for every query.</p>"
++time_complexity = "O(q · w · L)"
++space_complexity = "O(w · L)"
++code = '''
++def run_trie(ops: list[str], args: list[str]) -> list[bool | None]:
++    words, results = [], []
++    for op, text in zip(ops, args):
++        if op == "insert":
++            words.append(text)
++            results.append(None)
++        elif op == "search":
++            results.append(text in words)
++        else:
++            results.append(any(word.startswith(text) for word in words))
++    return results
++'''
++pythonic = "<p><code>any</code> with <code>startswith</code> stops at the first matching word.</p>"
++
++[[approaches]]
++name = "Nested dictionaries"
++description = "<p>Each node maps a letter to a child, with an end marker where a word stops.</p>"
++time_complexity = "O(L) per operation"
++space_complexity = "O(total letters)"
++is_optimal = true
++pythonic = "<p><code>setdefault</code> returns the existing child or creates it, while <code>get</code> returns <code>None</code> without changing the trie.</p>"
++
++[[trace_notes]]
++line = 8
++note = "Inserting creates any missing letters."
++every_visit = true
++
++[[trace_notes]]
++line = 14
++note = "Without this mark a prefix would look like a word."
++
++[[trace_predictions]]
++line = 14
++question = "After inserting \"apple\" only, is \"app\" marked as a word?"
++answer = "No. Its node exists but has no end key."
++
++[[test_cases]]
++input = "['insert', 'search', 'search', 'starts_with', 'insert', 'search'], ['apple', 'apple', 'app', 'app', 'app', 'app']"
++expected_output = "[None, True, False, True, None, True]"
++
++[[test_cases]]
++input = "['search', 'insert', 'starts_with', 'starts_with'], ['a', 'ab', 'a', 'b']"
++expected_output = "[False, None, True, False]"
++
++[[test_cases]]
++input = "['insert', 'search', 'starts_with'], ['a', 'a', 'a']"
++expected_output = "[None, True, True]"
++is_hidden = true
++
++[[test_cases]]
++input = "['insert', 'search', 'starts_with'], ['abc', 'abcd', 'abcd']"
++expected_output = "[None, False, False]"
++is_hidden = true
++
++[[test_cases]]
++input = "['insert', 'insert', 'search'], ['dog', 'dog', 'dog']"
++expected_output = "[None, None, True]"
++is_hidden = true
++
++[[test_cases]]
++input = "['insert', 'starts_with', 'search'], ['end', 'en', 'en']"
++expected_output = "[None, True, False]"
++is_hidden = true
+diff --git a/content/items/problems/kth-smallest-element-in-a-bst.toml b/content/items/problems/kth-smallest-element-in-a-bst.toml
+new file mode 100644
+index 0000000..99bdcea
+--- /dev/null
++++ b/content/items/problems/kth-smallest-element-in-a-bst.toml
+@@ -0,0 +1,174 @@
++uid = "problem:kth-smallest-element-in-a-bst"
++slug = "kth-smallest-element-in-a-bst"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Kth Smallest Element in a BST"
++difficulty = "medium"
++function_name = "kth_smallest"
++function_signature = "(root: list[int | None], k: int) -> int"
++trace_case = 1
++patterns = ["Recursion"]
++constraints = ["1 <= k <= number of nodes <= 500", "All values are different.", "The tree is a valid binary search tree."]
++description = "<p>Given a binary search tree and a number <code>k</code>, return the <code>k</code>-th smallest value in it, counting from 1.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def kth_smallest(root: list[int | None], k: int) -> int:
++    # An in-order walk of a BST meets the values in ascending order.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def kth_smallest(root: list[int | None], k: int) -> int:
++    stack = []
++    node = build(root)
++    while stack or node:
++        while node:
++            stack.append(node)
++            node = node.left
++        node = stack.pop()
++        k -= 1
++        if k == 0:
++            return node.val
++        node = node.right
++'''
++
++[[examples]]
++input = "root = [3, 1, 4, None, 2], k = 1"
++output = "1"
++note = "The values in order are 1, 2, 3, 4."
++
++[[examples]]
++input = "root = [5, 3, 6, 2, 4, None, None, 1], k = 3"
++output = "3"
++note = "The third smallest of 1..6."
++
++[[hints]]
++text = "<p>What order do you meet the values of a binary search tree if you always go left first?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Walk the tree in order and count the nodes as you visit them.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Push the whole left spine, pop one node, decrement <code>k</code>, then move to its right child.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Ignore the tree shape: take every value, sort, and pick position k - 1.</p>"
++time_complexity = "O(n log n)"
++space_complexity = "O(n)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def kth_smallest(root: list[int | None], k: int) -> int:
++    return sorted(value for value in root if value is not None)[k - 1]
++'''
++pythonic = "<p>A generator expression inside <code>sorted</code> drops the <code>None</code> placeholders.</p>"
++
++[[approaches]]
++name = "Iterative in-order walk"
++description = "<p>Visit left subtree, node, right subtree with an explicit stack and stop at the k-th node.</p>"
++time_complexity = "O(n) including building the tree; the walk itself is O(h + k)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>while stack or node</code> keeps going while there is something to descend into or return to, and <code>stack.pop()</code> takes the deepest unvisited node.</p>"
++
++[[trace_notes]]
++line = 25
++note = "Go as far left as possible: smaller values are there."
++every_visit = true
++
++[[trace_notes]]
++line = 29
++note = "Each pop is the next value in ascending order."
++every_visit = true
++
++[[trace_predictions]]
++line = 29
++question = "For root = [3, 1, 4, None, 2], k = 1, which value was just popped when this line first runs?"
++answer = "1, the leftmost node."
++
++[[test_cases]]
++input = "[3, 1, 4, None, 2], 1"
++expected_output = "1"
++
++[[test_cases]]
++input = "[5, 3, 6, 2, 4, None, None, 1], 3"
++expected_output = "3"
++
++[[test_cases]]
++input = "[1], 1"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 1, 3], 3"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, None, 2, None, 3], 2"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[5, 3, 6, 2, 4, None, None, 1], 6"
++expected_output = "6"
++is_hidden = true
+diff --git a/content/items/problems/longest-common-subsequence.toml b/content/items/problems/longest-common-subsequence.toml
+new file mode 100644
+index 0000000..968cf7b
+--- /dev/null
++++ b/content/items/problems/longest-common-subsequence.toml
+@@ -0,0 +1,122 @@
++uid = "problem:longest-common-subsequence"
++slug = "longest-common-subsequence"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Longest Common Subsequence"
++difficulty = "medium"
++function_name = "longest_common_subsequence"
++function_signature = "(a: str, b: str) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Strings"]
++constraints = ["1 <= len(a), len(b) <= 1000", "Lowercase English letters only."]
++description = "<p>Return the length of the longest sequence of characters that appears in both <code>a</code> and <code>b</code> in the same order, not necessarily next to each other.</p>"
++starter_code = '''
++def longest_common_subsequence(a: str, b: str) -> int:
++    # Compare prefixes of the two strings.
++    pass
++'''
++solution_code = '''
++def longest_common_subsequence(a: str, b: str) -> int:
++    above = [0] * (len(b) + 1)
++    for x in a:
++        row = [0]
++        for j, y in enumerate(b):
++            if x == y:
++                row.append(above[j] + 1)
++            else:
++                row.append(max(above[j + 1], row[j]))
++        above = row
++    return above[-1]
++'''
++
++[[examples]]
++input = "a = 'abcde', b = 'ace'"
++output = "3"
++note = "\"ace\" appears in both."
++
++[[examples]]
++input = "a = 'abc', b = 'def'"
++output = "0"
++note = "No shared characters."
++
++[[hints]]
++text = "<p>Look at the first characters of both strings: what are your options?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Fill a table indexed by prefix lengths.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>On a match take diagonal + 1, otherwise the larger of the cell above and the cell to the left.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Match the first characters or drop one of them, and recurse.</p>"
++time_complexity = "Exponential"
++space_complexity = "O((len(a) + len(b))²)"
++code = '''
++def longest_common_subsequence(a: str, b: str) -> int:
++    if not a or not b:
++        return 0
++    if a[0] == b[0]:
++        return 1 + longest_common_subsequence(a[1:], b[1:])
++    return max(longest_common_subsequence(a[1:], b), longest_common_subsequence(a, b[1:]))
++'''
++pythonic = "<p><code>not a or not b</code> uses the fact that an empty string is false.</p>"
++
++[[approaches]]
++name = "Two rows of a table"
++description = "<p>Each cell is the answer for a pair of prefixes and needs only the row above and the cell to its left.</p>"
++time_complexity = "O(len(a) · len(b))"
++space_complexity = "O(len(b))"
++is_optimal = true
++pythonic = "<p><code>enumerate(b)</code> gives the column and character together, and <code>above[-1]</code> is the answer for the full strings.</p>"
++
++[[trace_notes]]
++line = 6
++note = "A match extends the best answer for both shorter prefixes."
++every_visit = true
++
++[[trace_notes]]
++line = 9
++note = "No match: drop a character from one side or the other."
++every_visit = true
++
++[[trace_predictions]]
++line = 11
++question = "For a = \"abcde\", b = \"ace\", what is <code>above</code> here?"
++answer = "[0, 1, 2, 3]"
++
++[[test_cases]]
++input = "'abcde', 'ace'"
++expected_output = "3"
++
++[[test_cases]]
++input = "'abc', 'def'"
++expected_output = "0"
++
++[[test_cases]]
++input = "'abc', 'abc'"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "'a', 'a'"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "'bl', 'yby'"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "'abcba', 'bcab'"
++expected_output = "3"
++is_hidden = true
++
++[[test_cases]]
++input = "'aaaa', 'aa'"
++expected_output = "2"
++is_hidden = true
+diff --git a/content/items/problems/longest-increasing-subsequence.toml b/content/items/problems/longest-increasing-subsequence.toml
+new file mode 100644
+index 0000000..6d9c7d8
+--- /dev/null
++++ b/content/items/problems/longest-increasing-subsequence.toml
+@@ -0,0 +1,124 @@
++uid = "problem:longest-increasing-subsequence"
++slug = "longest-increasing-subsequence"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Longest Increasing Subsequence"
++difficulty = "medium"
++function_name = "length_of_lis"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Binary Search"]
++constraints = ["1 <= len(nums) <= 2500", "-10^4 <= nums[i] <= 10^4"]
++description = "<p>Return the length of the longest strictly increasing sequence you can get from <code>nums</code> by deleting elements and keeping the rest in order.</p>"
++starter_code = '''
++def length_of_lis(nums: list[int]) -> int:
++    # For each length, remember the smallest value that can end such a sequence.
++    pass
++'''
++solution_code = '''
++from bisect import bisect_left
++
++def length_of_lis(nums: list[int]) -> int:
++    tails = []
++    for value in nums:
++        spot = bisect_left(tails, value)
++        if spot == len(tails):
++            tails.append(value)
++        else:
++            tails[spot] = value
++    return len(tails)
++'''
++
++[[examples]]
++input = "nums = [10, 9, 2, 5, 3, 7, 101, 18]"
++output = "4"
++note = "For example 2, 3, 7, 101."
++
++[[examples]]
++input = "nums = [7, 7, 7]"
++output = "1"
++note = "Equal values are not increasing."
++
++[[hints]]
++text = "<p>Of two increasing sequences of the same length, which is easier to extend?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Keep the smallest possible last value for every length.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Binary search for the value: append it if it is larger than all tails, else overwrite the first tail not smaller than it.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try subsequences from longest to shortest until one is increasing.</p>"
++time_complexity = "O(2ⁿ · n)"
++space_complexity = "O(n)"
++code = '''
++from itertools import combinations
++
++def length_of_lis(nums: list[int]) -> int:
++    for size in range(len(nums), 0, -1):
++        for chosen in combinations(nums, size):
++            if all(a < b for a, b in zip(chosen, chosen[1:])):
++                return size
++    return 0
++'''
++pythonic = "<p><code>combinations</code> keeps the original order, so each result is a subsequence.</p>"
++
++[[approaches]]
++name = "Smallest tails with binary search"
++description = "<p>tails[i] is the smallest last value of an increasing sequence of length i + 1. Each value extends or improves it.</p>"
++time_complexity = "O(n log n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>bisect_left</code> finds the first tail that is at least <code>value</code>, so equal values replace rather than extend.</p>"
++
++[[trace_notes]]
++line = 6
++note = "Where does this value belong among the tails?"
++every_visit = true
++
++[[trace_notes]]
++line = 10
++note = "A smaller tail for the same length leaves more room later."
++every_visit = true
++
++[[trace_predictions]]
++line = 11
++question = "For [10, 9, 2, 5, 3, 7, 101, 18], what is <code>tails</code> here?"
++answer = "[2, 3, 7, 18]"
++
++[[test_cases]]
++input = "[10, 9, 2, 5, 3, 7, 101, 18]"
++expected_output = "4"
++
++[[test_cases]]
++input = "[7, 7, 7]"
++expected_output = "1"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 1, 0, 3, 2, 3]"
++expected_output = "4"
++is_hidden = true
++
++[[test_cases]]
++input = "[5, 4, 3, 2, 1]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[-3, -2, -1, 0]"
++expected_output = "4"
++is_hidden = true
++
++[[test_cases]]
++input = "[4, 10, 4, 3, 8, 9]"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/longest-palindromic-substring.toml b/content/items/problems/longest-palindromic-substring.toml
+new file mode 100644
+index 0000000..381325f
+--- /dev/null
++++ b/content/items/problems/longest-palindromic-substring.toml
+@@ -0,0 +1,127 @@
++uid = "problem:longest-palindromic-substring"
++slug = "longest-palindromic-substring"
++subject = "python-basics/strings"
++topic = "practice/string-play"
++title = "Longest Palindromic Substring"
++difficulty = "medium"
++function_name = "longest_palindrome_substring"
++function_signature = "(s: str) -> str"
++trace_case = 1
++patterns = ["Expand Around Center", "Two Pointers"]
++constraints = ["1 <= len(s) <= 1000", "s contains only letters and digits."]
++description = "<p>Given a string <code>s</code>, return the longest contiguous part of it that reads the same forwards and backwards.</p><p>If several such parts share the greatest length, return the one that starts <strong>first</strong> in <code>s</code>.</p>"
++starter_code = '''
++def longest_palindrome_substring(s: str) -> str:
++    # Every palindrome has a middle: a character, or the gap between two.
++    pass
++'''
++solution_code = '''
++def longest_palindrome_substring(s: str) -> str:
++    best = ""
++    for center in range(2 * len(s) - 1):
++        left = center // 2
++        right = left + center % 2
++        while left >= 0 and right < len(s) and s[left] == s[right]:
++            left -= 1
++            right += 1
++        if right - left - 1 > len(best):
++            best = s[left + 1 : right]
++    return best
++'''
++
++[[examples]]
++input = "s = \"babad\""
++output = "'bab'"
++note = "\"aba\" is just as long, but \"bab\" starts earlier."
++
++[[examples]]
++input = "s = \"cbbd\""
++output = "'bb'"
++note = "An even-length palindrome, centred between the two b's."
++
++[[hints]]
++text = "<p>Testing every substring repeats a lot of work. What do a palindrome and the shorter one just inside it have in common?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Pick a middle and grow outwards while both ends match. A string of length <code>n</code> has <code>2n - 1</code> middles.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>For each <code>center</code>, start at <code>left = center // 2</code> and <code>right = left + center % 2</code>. Replace the best only when the new palindrome is strictly longer.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Build every substring, keep the palindromes and take the longest. There are O(n²) substrings and each takes O(n) to check.</p>"
++time_complexity = "O(n³)"
++space_complexity = "O(n³) as written"
++code = '''
++def longest_palindrome_substring(s: str) -> str:
++    parts = [s[i:j] for i in range(len(s)) for j in range(i + 1, len(s) + 1)]
++    return max((p for p in parts if p == p[::-1]), key=len)
++'''
++pythonic = "<p>The slice <code>p[::-1]</code> reverses a string, and <code>max</code> with <code>key=len</code> returns the first of the longest items, which is the leftmost one here.</p>"
++
++[[approaches]]
++name = "Expand around center"
++description = "<p>Grow a palindrome outwards from each of the <code>2n - 1</code> middles and remember the longest. Each expansion costs O(n).</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>center // 2</code> and <code>center % 2</code> cover odd and even lengths with one loop, and the slice <code>s[left + 1 : right]</code> cuts out the palindrome after the pointers overshoot. Manacher's algorithm reaches O(n) but is rarely expected.</p>"
++
++[[trace_notes]]
++line = 3
++note = "Even values of center sit on a character, odd values sit between two."
++
++[[trace_notes]]
++line = 6
++note = "Keep growing while both ends are inside the string and match."
++every_visit = true
++
++[[trace_notes]]
++line = 9
++note = "The pointers stopped one step too far on each side, so the length is right - left - 1."
++
++[[trace_predictions]]
++line = 10
++question = "For s = \"babad\", what is <code>best</code> the first time this line runs?"
++answer = "\"b\": the first middle is the single character at index 0."
++
++[[test_cases]]
++input = "'babad'"
++expected_output = "'bab'"
++
++[[test_cases]]
++input = "'cbbd'"
++expected_output = "'bb'"
++
++[[test_cases]]
++input = "'a'"
++expected_output = "'a'"
++is_hidden = true
++
++[[test_cases]]
++input = "'ac'"
++expected_output = "'a'"
++is_hidden = true
++
++[[test_cases]]
++input = "'aaaa'"
++expected_output = "'aaaa'"
++is_hidden = true
++
++[[test_cases]]
++input = "'forgeeksskeegfor'"
++expected_output = "'geeksskeeg'"
++is_hidden = true
++
++[[test_cases]]
++input = "'abacdfgdcaba'"
++expected_output = "'aba'"
++is_hidden = true
++
++[[test_cases]]
++input = "'12321x'"
++expected_output = "'12321'"
++is_hidden = true
+diff --git a/content/items/problems/lowest-common-ancestor-of-a-binary-search-tree.toml b/content/items/problems/lowest-common-ancestor-of-a-binary-search-tree.toml
+new file mode 100644
+index 0000000..735468e
+--- /dev/null
++++ b/content/items/problems/lowest-common-ancestor-of-a-binary-search-tree.toml
+@@ -0,0 +1,180 @@
++uid = "problem:lowest-common-ancestor-of-a-binary-search-tree"
++slug = "lowest-common-ancestor-of-a-binary-search-tree"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Lowest Common Ancestor of a BST"
++difficulty = "medium"
++function_name = "lowest_common_ancestor"
++function_signature = "(root: list[int | None], p: int, q: int) -> int"
++trace_case = 2
++patterns = ["Searching"]
++constraints = ["2 <= number of nodes <= 500", "All values are different.", "p and q are different values that are both in the tree."]
++description = "<p>In a binary search tree, find the deepest node that has both of the values <code>p</code> and <code>q</code> in its subtree, and return its value. A node counts as part of its own subtree.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def lowest_common_ancestor(root: list[int | None], p: int, q: int) -> int:
++    # Walk down until p and q stop being on the same side.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def lowest_common_ancestor(root: list[int | None], p: int, q: int) -> int:
++    node = build(root)
++    low, high = min(p, q), max(p, q)
++    while True:
++        if high < node.val:
++            node = node.left
++        elif low > node.val:
++            node = node.right
++        else:
++            return node.val
++'''
++
++[[examples]]
++input = "root = [6, 2, 8, 0, 4, 7, 9], p = 2, q = 8"
++output = "6"
++note = "2 and 8 lie on different sides of 6."
++
++[[examples]]
++input = "root = [6, 2, 8, 0, 4, 7, 9], p = 2, q = 4"
++output = "2"
++note = "4 is below 2, so 2 is the answer."
++
++[[hints]]
++text = "<p>What does it mean if both values are smaller than the current node?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Start at the root and move towards both values until they would go different ways.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Go left while <code>high &lt; node.val</code>, right while <code>low &gt; node.val</code>, else return.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Find the path from the root to each value without using the ordering, then take the last node they share.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def lowest_common_ancestor(root: list[int | None], p: int, q: int) -> int:
++    def path(node, target):
++        if node is None:
++            return []
++        if node.val == target:
++            return [node.val]
++        below = path(node.left, target) or path(node.right, target)
++        return [node.val] + below if below else []
++
++    tree = build(root)
++    return [a for a, b in zip(path(tree, p), path(tree, q)) if a == b][-1]
++'''
++pythonic = "<p><code>zip</code> walks the two paths together, and <code>[-1]</code> takes the last shared value.</p>"
++
++[[approaches]]
++name = "Follow the ordering"
++description = "<p>If both values are smaller than the node go left, if both are larger go right, otherwise this node splits them.</p>"
++time_complexity = "O(h) walk after O(n) building"
++space_complexity = "O(n) for the tree"
++is_optimal = true
++pythonic = "<p><code>low, high = min(p, q), max(p, q)</code> orders the targets once, so each step needs a single comparison per direction.</p>"
++
++[[trace_notes]]
++line = 25
++note = "Both targets smaller: the answer is on the left."
++every_visit = true
++
++[[trace_notes]]
++line = 30
++note = "The targets split here, or one of them is this node."
++
++[[trace_predictions]]
++line = 30
++question = "For root = [6, 2, 8, 0, 4, 7, 9], p = 2, q = 4, which value is returned?"
++answer = "2, because a node counts as its own ancestor."
++
++[[test_cases]]
++input = "[6, 2, 8, 0, 4, 7, 9], 2, 8"
++expected_output = "6"
++
++[[test_cases]]
++input = "[6, 2, 8, 0, 4, 7, 9], 2, 4"
++expected_output = "2"
++
++[[test_cases]]
++input = "[2, 1], 2, 1"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[6, 2, 8, 0, 4, 7, 9], 7, 9"
++expected_output = "8"
++is_hidden = true
++
++[[test_cases]]
++input = "[6, 2, 8, 0, 4, 7, 9], 0, 4"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, None, 2, None, 3], 3, 2"
++expected_output = "2"
++is_hidden = true
+diff --git a/content/items/problems/maximum-depth-of-binary-tree.toml b/content/items/problems/maximum-depth-of-binary-tree.toml
+new file mode 100644
+index 0000000..4c2b8b3
+--- /dev/null
++++ b/content/items/problems/maximum-depth-of-binary-tree.toml
+@@ -0,0 +1,177 @@
++uid = "problem:maximum-depth-of-binary-tree"
++slug = "maximum-depth-of-binary-tree"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Maximum Depth of Binary Tree"
++difficulty = "easy"
++function_name = "max_depth"
++function_signature = "(root: list[int | None]) -> int"
++trace_case = 1
++patterns = ["Recursion"]
++techniques = ["Recursion"]
++constraints = ["0 <= number of nodes <= 500"]
++description = "<p>Return the number of nodes on the longest path from the root of a binary tree down to a leaf. An empty tree has depth 0.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def max_depth(root: list[int | None]) -> int:
++    # A tree is one level deeper than its deeper subtree.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def max_depth(root: list[int | None]) -> int:
++    def depth(node):
++        if node is None:
++            return 0
++        return 1 + max(depth(node.left), depth(node.right))
++
++    return depth(build(root))
++'''
++
++[[examples]]
++input = "root = [3, 9, 20, None, None, 15, 7]"
++output = "3"
++note = "The path 3, 20, 15 has three nodes."
++
++[[examples]]
++input = "root = [1, None, 2]"
++output = "2"
++note = "Two nodes, one below the other."
++
++[[hints]]
++text = "<p>If you knew the depth of both subtrees, how would you get the depth of the whole tree?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Solve it recursively, with an empty tree as the base case.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Return <code>1 + max(left depth, right depth)</code>, and 0 for <code>None</code>.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>List every downward path and take the longest. Copying paths costs O(h) per node.</p>"
++time_complexity = "O(n·h)"
++space_complexity = "O(n·h)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def max_depth(root: list[int | None]) -> int:
++    def paths(node, path):
++        if node is None:
++            yield path
++            return
++        yield from paths(node.left, path + [node.val])
++        yield from paths(node.right, path + [node.val])
++
++    return max(len(path) for path in paths(build(root), []))
++'''
++pythonic = "<p><code>yield from</code> passes on every path produced by the recursive call.</p>"
++
++[[approaches]]
++name = "Recursion on subtrees"
++description = "<p>Each node returns one more than the larger depth of its children.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p>The nested <code>depth</code> function works on nodes, so the public function only has to build the tree and call it.</p>"
++
++[[trace_notes]]
++line = 23
++note = "Base case: nothing here adds no depth."
++every_visit = true
++
++[[trace_notes]]
++line = 25
++note = "Count this node on top of the deeper side."
++every_visit = true
++
++[[trace_predictions]]
++line = 24
++question = "For root = [3, 9, 20, None, None, 15, 7], what does the call for a missing child return?"
++answer = "0"
++
++[[test_cases]]
++input = "[3, 9, 20, None, None, 15, 7]"
++expected_output = "3"
++
++[[test_cases]]
++input = "[1, None, 2]"
++expected_output = "2"
++
++[[test_cases]]
++input = "[]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[0]"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, None, 3, None, 4]"
++expected_output = "4"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 4, 5, 6, 7]"
++expected_output = "3"
++is_hidden = true
+diff --git a/content/items/problems/maximum-product-subarray.toml b/content/items/problems/maximum-product-subarray.toml
+new file mode 100644
+index 0000000..7be8e8d
+--- /dev/null
++++ b/content/items/problems/maximum-product-subarray.toml
+@@ -0,0 +1,117 @@
++uid = "problem:maximum-product-subarray"
++slug = "maximum-product-subarray"
++subject = "python-basics/lists"
++topic = "practice/array-play"
++title = "Maximum Product Subarray"
++difficulty = "medium"
++function_name = "max_product"
++function_signature = "(nums: list[int]) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming"]
++techniques = ["Running Maximum"]
++constraints = ["1 <= len(nums) <= 20000", "-10 <= nums[i] <= 10", "Every subarray product fits in a 32-bit integer."]
++description = "<p>Given an integer list <code>nums</code>, choose a non-empty run of neighbouring elements and multiply them together. Return the largest product you can get.</p>"
++starter_code = '''
++def max_product(nums: list[int]) -> int:
++    # A very negative product can become the largest after another negative.
++    pass
++'''
++solution_code = '''
++def max_product(nums: list[int]) -> int:
++    best = high = low = nums[0]
++    for value in nums[1:]:
++        options = (value, high * value, low * value)
++        high, low = max(options), min(options)
++        best = max(best, high)
++    return best
++'''
++
++[[examples]]
++input = "nums = [2, 3, -2, 4]"
++output = "6"
++note = "The run [2, 3] gives 6."
++
++[[examples]]
++input = "nums = [-2, 3, -4]"
++output = "24"
++note = "Two negatives multiply to a positive, so the whole list wins."
++
++[[hints]]
++text = "<p>With sums you only need the best run ending here. Why is that not enough for products?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Track both the largest and the smallest product of a run ending at the current element.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>The new extremes are the max and min of <code>value</code>, <code>high * value</code> and <code>low * value</code>.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Start a run at every position and extend it to the right, keeping a running product.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n)"
++code = '''
++from itertools import accumulate
++from operator import mul
++
++def max_product(nums: list[int]) -> int:
++    return max(max(accumulate(nums[start:], mul)) for start in range(len(nums)))
++'''
++pythonic = "<p><code>accumulate(nums[start:], mul)</code> yields the product of every run beginning at <code>start</code>.</p>"
++
++[[approaches]]
++name = "Track high and low"
++description = "<p>For each element, the best run ending there either starts afresh or extends the previous largest or smallest product. One pass with three variables.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1) extra state (the slice as written copies the list)"
++is_optimal = true
++pythonic = "<p><code>high, low = max(options), min(options)</code> updates both values from the same old state, so neither sees the other's new value.</p>"
++
++[[trace_notes]]
++line = 4
++note = "Three candidates: start again here, or extend either extreme."
++every_visit = true
++
++[[trace_notes]]
++line = 5
++note = "A negative value can turn the old low into the new high."
++
++[[trace_predictions]]
++line = 6
++question = "For nums = [2, 3, -2, 4], what is <code>best</code> after this line first runs?"
++answer = "6"
++
++[[test_cases]]
++input = "[2, 3, -2, 4]"
++expected_output = "6"
++
++[[test_cases]]
++input = "[-2, 3, -4]"
++expected_output = "24"
++
++[[test_cases]]
++input = "[-2, 0, -1]"
++expected_output = "0"
++is_hidden = true
++
++[[test_cases]]
++input = "[-3]"
++expected_output = "-3"
++is_hidden = true
++
++[[test_cases]]
++input = "[0, 2]"
++expected_output = "2"
++is_hidden = true
++
++[[test_cases]]
++input = "[-1, -2, -3, 0, 4]"
++expected_output = "6"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, -5, -2, -4, 3]"
++expected_output = "24"
++is_hidden = true
+diff --git a/content/items/problems/reverse-linked-list.toml b/content/items/problems/reverse-linked-list.toml
+new file mode 100644
+index 0000000..73b58cf
+--- /dev/null
++++ b/content/items/problems/reverse-linked-list.toml
+@@ -0,0 +1,120 @@
++uid = "problem:reverse-linked-list"
++slug = "reverse-linked-list"
++subject = "dsa/linked-lists"
++topic = "practice/linked-list-play"
++title = "Reverse a Linked List"
++function_name = "reverse_links"
++function_signature = "(nxt: list[int]) -> list[int]"
++trace_case = 1
++patterns = ["Two Pointers"]
++techniques = ["Reversal"]
++constraints = ["1 <= len(nxt) <= 5000", "The list starts at node 0, has no cycle and visits every node."]
++description = "<p>A linked list is described by a list <code>nxt</code> where <code>nxt[i]</code> is the index of the node after node <code>i</code>, or <code>-1</code> for the last node. The list starts at node 0.</p><p>Reverse the direction of every link and return the updated <code>nxt</code>. The old last node becomes the new start, and node 0 becomes the end.</p>"
++starter_code = '''
++def reverse_links(nxt: list[int]) -> list[int]:
++    # Point each node back at the one you just came from.
++    pass
++'''
++solution_code = '''
++def reverse_links(nxt: list[int]) -> list[int]:
++    previous = -1
++    node = 0
++    while node != -1:
++        following = nxt[node]
++        nxt[node] = previous
++        previous = node
++        node = following
++    return nxt
++'''
++
++[[examples]]
++input = "nxt = [1, 2, 3, -1]"
++output = "[-1, 0, 1, 2]"
++note = "0 → 1 → 2 → 3 becomes 3 → 2 → 1 → 0."
++
++[[examples]]
++input = "nxt = [2, -1, 1]"
++output = "[-1, 2, 0]"
++note = "0 → 2 → 1 becomes 1 → 2 → 0."
++
++[[hints]]
++text = "<p>Once you overwrite a node's link, how will you reach the node that used to come next?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Walk the list with two variables, the current node and the previous one, and save the next node before changing anything.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Each step: <code>following = nxt[node]</code>, <code>nxt[node] = previous</code>, then move both variables forward.</p>"
++
++[[approaches]]
++name = "Record the order"
++description = "<p>Follow the links once and note the order of the nodes, then point each node at the one before it in that order.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++code = '''
++def reverse_links(nxt: list[int]) -> list[int]:
++    order = [0]
++    while nxt[order[-1]] != -1:
++        order.append(nxt[order[-1]])
++    for before, node in zip([-1] + order, order):
++        nxt[node] = before
++    return nxt
++'''
++pythonic = "<p><code>zip([-1] + order, order)</code> pairs every node with its predecessor, using <code>-1</code> for the first. <code>order[-1]</code> is the node reached most recently.</p>"
++
++[[approaches]]
++name = "Reverse in one pass"
++description = "<p>Flip one link per step while keeping the previous and following nodes in variables. Only a constant amount of extra memory is used.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(1)"
++is_optimal = true
++pythonic = "<p>The index <code>-1</code> serves as the end marker, so <code>previous = -1</code> makes node 0 the new tail without a special case.</p>"
++
++[[trace_notes]]
++line = 5
++note = "Save the way forward before the link is overwritten."
++
++[[trace_notes]]
++line = 6
++note = "This is the reversal: the node now points backwards."
++every_visit = true
++
++[[trace_predictions]]
++line = 6
++question = "For nxt = [1, 2, 3, -1], what does <code>nxt[0]</code> become the first time this line runs?"
++answer = "-1, because node 0 will be the last node."
++
++[[test_cases]]
++input = "[1, 2, 3, -1]"
++expected_output = "[-1, 0, 1, 2]"
++
++[[test_cases]]
++input = "[2, -1, 1]"
++expected_output = "[-1, 2, 0]"
++
++[[test_cases]]
++input = "[-1]"
++expected_output = "[-1]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, -1]"
++expected_output = "[-1, 0]"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, -1, 1, 2]"
++expected_output = "[-1, 2, 3, 0]"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 3, 4, -1, 1]"
++expected_output = "[-1, 4, 0, 1, 2]"
++is_hidden = true
++
++[[test_cases]]
++input = "[1, 2, 3, 4, 5, -1]"
++expected_output = "[-1, 0, 1, 2, 3, 4]"
++is_hidden = true
+diff --git a/content/items/problems/unique-paths.toml b/content/items/problems/unique-paths.toml
+new file mode 100644
+index 0000000..cecb581
+--- /dev/null
++++ b/content/items/problems/unique-paths.toml
+@@ -0,0 +1,114 @@
++uid = "problem:unique-paths"
++slug = "unique-paths"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Unique Paths"
++difficulty = "medium"
++function_name = "unique_paths"
++function_signature = "(m: int, n: int) -> int"
++trace_case = 1
++patterns = ["Dynamic Programming", "Combinatorics"]
++constraints = ["1 <= m, n <= 100"]
++description = "<p>A robot starts in the top-left cell of an <code>m</code> by <code>n</code> grid and may only move right or down. Return the number of different routes to the bottom-right cell.</p>"
++starter_code = '''
++def unique_paths(m: int, n: int) -> int:
++    # A cell is reached from above or from the left.
++    pass
++'''
++solution_code = '''
++def unique_paths(m: int, n: int) -> int:
++    row = [1] * n
++    for _ in range(1, m):
++        for col in range(1, n):
++            row[col] += row[col - 1]
++    return row[-1]
++'''
++
++[[examples]]
++input = "m = 3, n = 7"
++output = "28"
++note = "28 routes."
++
++[[examples]]
++input = "m = 3, n = 2"
++output = "3"
++note = "RDD, DRD and DDR."
++
++[[hints]]
++text = "<p>What are the only two cells you can arrive from?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>The number of routes to a cell is the sum for those two cells.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>Start with a row of ones and, for each further row, add each left neighbour in place.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Add the routes for the two smaller grids, recomputing many of them.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(m + n)"
++code = '''
++def unique_paths(m: int, n: int) -> int:
++    if m == 1 or n == 1:
++        return 1
++    return unique_paths(m - 1, n) + unique_paths(m, n - 1)
++'''
++pythonic = "<p>The <code>or</code> condition handles both edges of the grid as one base case.</p>"
++
++[[approaches]]
++name = "One row of counts"
++description = "<p>Sweep the grid row by row, keeping only the current row.</p>"
++time_complexity = "O(m · n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p><code>row[col] += row[col - 1]</code> adds the left count to the value already there, which is the count from above.</p>"
++
++[[trace_notes]]
++line = 2
++note = "The top row has one route to every cell."
++
++[[trace_notes]]
++line = 5
++note = "From above plus from the left."
++every_visit = true
++
++[[trace_predictions]]
++line = 5
++question = "For m = 3, n = 7, what is <code>row</code> after the first inner loop finishes?"
++answer = "[1, 2, 3, 4, 5, 6, 7]"
++
++[[test_cases]]
++input = "3, 7"
++expected_output = "28"
++
++[[test_cases]]
++input = "3, 2"
++expected_output = "3"
++
++[[test_cases]]
++input = "1, 1"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "1, 10"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "10, 1"
++expected_output = "1"
++is_hidden = true
++
++[[test_cases]]
++input = "10, 10"
++expected_output = "48620"
++is_hidden = true
++
++[[test_cases]]
++input = "23, 12"
++expected_output = "193536720"
++is_hidden = true
+diff --git a/content/items/problems/validate-binary-search-tree.toml b/content/items/problems/validate-binary-search-tree.toml
+new file mode 100644
+index 0000000..1bf9aef
+--- /dev/null
++++ b/content/items/problems/validate-binary-search-tree.toml
+@@ -0,0 +1,190 @@
++uid = "problem:validate-binary-search-tree"
++slug = "validate-binary-search-tree"
++subject = "dsa/trees"
++topic = "practice/trees"
++title = "Validate Binary Search Tree"
++difficulty = "medium"
++function_name = "is_valid_bst"
++function_signature = "(root: list[int | None]) -> bool"
++trace_case = 2
++patterns = ["Recursion"]
++techniques = ["Recursion"]
++constraints = ["1 <= number of nodes <= 500", "-2^31 <= value <= 2^31 - 1"]
++description = "<p>Return <code>True</code> if the tree is a binary search tree: every value in a node’s left subtree is strictly smaller than the node, every value in its right subtree is strictly larger, and this holds at every node.</p><p>The tree is given in level order as a list, with <code>None</code> for a missing child; children of a missing node are not listed. The starter code turns the list into nodes for you.</p>"
++starter_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_valid_bst(root: list[int | None]) -> bool:
++    # Each node must fit inside a range set by all of its ancestors.
++    pass
++'''
++solution_code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_valid_bst(root: list[int | None]) -> bool:
++    def fits(node, low, high):
++        if node is None:
++            return True
++        if not low < node.val < high:
++            return False
++        return fits(node.left, low, node.val) and fits(node.right, node.val, high)
++
++    return fits(build(root), float("-inf"), float("inf"))
++'''
++
++[[examples]]
++input = "root = [2, 1, 3]"
++output = "True"
++note = "1 < 2 < 3."
++
++[[examples]]
++input = "root = [5, 1, 7, None, None, 4, 8]"
++output = "False"
++note = "4 sits to the right of 5."
++
++[[hints]]
++text = "<p>Is it enough to compare each node with its two children?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Carry down the smallest and largest value a node is allowed to have.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p>The left child gets <code>(low, node.val)</code> and the right child <code>(node.val, high)</code>.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>At every node, gather both subtrees and compare all their values with the node.</p>"
++time_complexity = "O(n²)"
++space_complexity = "O(n²)"
++code = '''
++class Node:
++    def __init__(self, val):
++        self.val = val
++        self.left = self.right = None
++
++def build(values):
++    if not values:
++        return None
++    root = Node(values[0])
++    queue = [root]
++    items = iter(values[1:])
++    for node in queue:
++        for side in ("left", "right"):
++            value = next(items, None)
++            if value is not None:
++                child = Node(value)
++                setattr(node, side, child)
++                queue.append(child)
++    return root
++
++def is_valid_bst(root: list[int | None]) -> bool:
++    def values(node):
++        return [] if node is None else values(node.left) + [node.val] + values(node.right)
++
++    def valid(node):
++        if node is None:
++            return True
++        return (
++            all(v < node.val for v in values(node.left))
++            and all(v > node.val for v in values(node.right))
++            and valid(node.left)
++            and valid(node.right)
++        )
++
++    return valid(build(root))
++'''
++pythonic = "<p><code>all</code> stops at the first value on the wrong side.</p>"
++
++[[approaches]]
++name = "Pass the allowed range down"
++description = "<p>Going left lowers the upper bound, going right raises the lower bound.</p>"
++time_complexity = "O(n)"
++space_complexity = "O(n)"
++is_optimal = true
++pythonic = "<p>The chained comparison <code>low &lt; node.val &lt; high</code> checks both bounds at once, and <code>float(\"-inf\")</code> means no bound yet.</p>"
++
++[[trace_notes]]
++line = 25
++note = "The node must be inside the range left by its ancestors."
++every_visit = true
++
++[[trace_notes]]
++line = 29
++note = "Each side narrows one end of the range."
++every_visit = true
++
++[[trace_predictions]]
++line = 26
++question = "For root = [5, 1, 7, None, None, 4, 8], which node breaks its range?"
++answer = "4: it is in the right subtree of 5 but smaller than 5."
++
++[[test_cases]]
++input = "[2, 1, 3]"
++expected_output = "True"
++
++[[test_cases]]
++input = "[5, 1, 7, None, None, 4, 8]"
++expected_output = "False"
++
++[[test_cases]]
++input = "[1]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[2, 2, 2]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[5, 4, 6, None, None, 3, 7]"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "[-2147483648, None, 2147483647]"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "[3, 1, 5, 0, 2, 4, 6]"
++expected_output = "True"
++is_hidden = true
+diff --git a/content/items/problems/word-break.toml b/content/items/problems/word-break.toml
+new file mode 100644
+index 0000000..d8eb79b
+--- /dev/null
++++ b/content/items/problems/word-break.toml
+@@ -0,0 +1,112 @@
++uid = "problem:word-break"
++slug = "word-break"
++subject = "dsa/dynamic-programming"
++topic = "practice/dynamic-programming"
++title = "Word Break"
++difficulty = "medium"
++function_name = "word_break"
++function_signature = "(s: str, words: list[str]) -> bool"
++trace_case = 1
++patterns = ["Dynamic Programming", "Strings"]
++constraints = ["1 <= len(s) <= 300", "1 <= len(words) <= 1000", "1 <= len(words[i]) <= 20", "Lowercase English letters only."]
++description = "<p>Given a string <code>s</code> and a list <code>words</code>, return <code>True</code> if <code>s</code> can be cut into pieces that are all in <code>words</code>. A word may be used any number of times.</p>"
++starter_code = '''
++def word_break(s: str, words: list[str]) -> bool:
++    # Which prefixes of s can be split into words?
++    pass
++'''
++solution_code = '''
++def word_break(s: str, words: list[str]) -> bool:
++    known = set(words)
++    ok = [True] + [False] * len(s)
++    for end in range(1, len(s) + 1):
++        ok[end] = any(ok[start] and s[start:end] in known for start in range(end))
++    return ok[len(s)]
++'''
++
++[[examples]]
++input = "s = 'leetcode', words = ['leet', 'code']"
++output = "True"
++note = "\"leet\" + \"code\"."
++
++[[examples]]
++input = "s = 'catsandog', words = ['cats', 'dog', 'sand', 'and', 'cat']"
++output = "False"
++note = "Every way of cutting leaves a piece that is not a word."
++
++[[hints]]
++text = "<p>If the last piece of a valid split is known, what has to be true about everything before it?</p>"
++
++[[hints]]
++tier = "approach"
++text = "<p>Record for each prefix length whether it can be split.</p>"
++
++[[hints]]
++tier = "solution"
++text = "<p><code>ok[end]</code> is true if any <code>start</code> has <code>ok[start]</code> and <code>s[start:end]</code> in the word set.</p>"
++
++[[approaches]]
++name = "Brute force"
++description = "<p>Try every word as the first piece and recurse on the rest. The same suffixes are solved again and again.</p>"
++time_complexity = "Exponential"
++space_complexity = "O(n²)"
++code = '''
++def word_break(s: str, words: list[str]) -> bool:
++    return not s or any(s.startswith(w) and word_break(s[len(w):], words) for w in words)
++'''
++pythonic = "<p><code>s.startswith(w)</code> tests the first piece, and <code>any</code> stops at the first split that works.</p>"
++
++[[approaches]]
++name = "Prefix table"
++description = "<p>ok[end] is true when some splittable prefix is followed by a known word ending at end.</p>"
++time_complexity = "O(n²) slices, each O(n)"
++space_complexity = "O(n + total word length)"
++is_optimal = true
++pythonic = "<p><code>set(words)</code> gives average O(1) lookups, and <code>[False] * len(s)</code> builds the table in one expression.</p>"
++
++[[trace_notes]]
++line = 3
++note = "The empty prefix needs no words, so it starts as True."
++
++[[trace_notes]]
++line = 5
++note = "Look for a last word that ends exactly here."
++every_visit = true
++
++[[trace_predictions]]
++line = 6
++question = "For s = \"leetcode\" and words [\"leet\", \"code\"], what is <code>ok[4]</code>?"
++answer = "True, because \"leet\" is a word."
++
++[[test_cases]]
++input = "'leetcode', ['leet', 'code']"
++expected_output = "True"
++
++[[test_cases]]
++input = "'catsandog', ['cats', 'dog', 'sand', 'and', 'cat']"
++expected_output = "False"
++
++[[test_cases]]
++input = "'a', ['a']"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'a', ['b']"
++expected_output = "False"
++is_hidden = true
++
++[[test_cases]]
++input = "'aaaaaaa', ['aaaa', 'aaa']"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'applepenapple', ['apple', 'pen']"
++expected_output = "True"
++is_hidden = true
++
++[[test_cases]]
++input = "'aaaaab', ['a', 'aa']"
++expected_output = "False"
++is_hidden = true
+diff --git a/content/site.json b/content/site.json
+index b55083d..65e87ea 100644
+--- a/content/site.json
++++ b/content/site.json
+@@ -236,7 +236,7 @@
+   "fields": {
+    "path": "0001000100010005",
+    "depth": 4,
+-   "numchild": 18,
++   "numchild": 23,
+    "translation_key": "db0a6cff-6ccc-4ed9-8667-859cf94a6914",
+    "locale": 1,
+    "latest_revision": null,
+@@ -4335,6 +4335,186 @@
+    "alias_of": null
+   }
+  },
++ {
++  "model": "wagtailcore.page",
++  "fields": {
++   "path": "0001000100010005000J",
++   "depth": 5,
++   "numchild": 0,
++   "translation_key": "5cfd2000-f0a9-4438-a1c4-2ae6341b9e86",
++   "locale": 1,
++   "latest_revision": null,
++   "live": true,
++   "has_unpublished_changes": false,
++   "first_published_at": null,
++   "last_published_at": null,
++   "live_revision": null,
++   "go_live_at": null,
++   "expire_at": null,
++   "expired": false,
++   "locked": false,
++   "locked_at": null,
++   "locked_by": null,
++   "title": "Trees",
++   "draft_title": "Trees",
++   "slug": "trees",
++   "content_type": [
++    "topics",
++    "practicetopicpage"
++   ],
++   "url_path": "/home/pyverse/practice/trees/",
++   "owner": null,
++   "seo_title": "",
++   "show_in_menus": false,
++   "search_description": "",
++   "latest_revision_created_at": null,
++   "alias_of": null
++  }
++ },
++ {
++  "model": "wagtailcore.page",
++  "fields": {
++   "path": "0001000100010005000K",
++   "depth": 5,
++   "numchild": 0,
++   "translation_key": "bcb06c46-10fb-445a-beb6-106db7a5111b",
++   "locale": 1,
++   "latest_revision": null,
++   "live": true,
++   "has_unpublished_changes": false,
++   "first_published_at": null,
++   "last_published_at": null,
++   "live_revision": null,
++   "go_live_at": null,
++   "expire_at": null,
++   "expired": false,
++   "locked": false,
++   "locked_at": null,
++   "locked_by": null,
++   "title": "Tries",
++   "draft_title": "Tries",
++   "slug": "tries",
++   "content_type": [
++    "topics",
++    "practicetopicpage"
++   ],
++   "url_path": "/home/pyverse/practice/tries/",
++   "owner": null,
++   "seo_title": "",
++   "show_in_menus": false,
++   "search_description": "",
++   "latest_revision_created_at": null,
++   "alias_of": null
++  }
++ },
++ {
++  "model": "wagtailcore.page",
++  "fields": {
++   "path": "0001000100010005000L",
++   "depth": 5,
++   "numchild": 0,
++   "translation_key": "1ecf041e-3bb7-4053-b7ef-f6513a13be8d",
++   "locale": 1,
++   "latest_revision": null,
++   "live": true,
++   "has_unpublished_changes": false,
++   "first_published_at": null,
++   "last_published_at": null,
++   "live_revision": null,
++   "go_live_at": null,
++   "expire_at": null,
++   "expired": false,
++   "locked": false,
++   "locked_at": null,
++   "locked_by": null,
++   "title": "Heaps",
++   "draft_title": "Heaps",
++   "slug": "heaps",
++   "content_type": [
++    "topics",
++    "practicetopicpage"
++   ],
++   "url_path": "/home/pyverse/practice/heaps/",
++   "owner": null,
++   "seo_title": "",
++   "show_in_menus": false,
++   "search_description": "",
++   "latest_revision_created_at": null,
++   "alias_of": null
++  }
++ },
++ {
++  "model": "wagtailcore.page",
++  "fields": {
++   "path": "0001000100010005000M",
++   "depth": 5,
++   "numchild": 0,
++   "translation_key": "b4195c74-72f0-4406-b046-9ba7464b1584",
++   "locale": 1,
++   "latest_revision": null,
++   "live": true,
++   "has_unpublished_changes": false,
++   "first_published_at": null,
++   "last_published_at": null,
++   "live_revision": null,
++   "go_live_at": null,
++   "expire_at": null,
++   "expired": false,
++   "locked": false,
++   "locked_at": null,
++   "locked_by": null,
++   "title": "Graphs",
++   "draft_title": "Graphs",
++   "slug": "graphs",
++   "content_type": [
++    "topics",
++    "practicetopicpage"
++   ],
++   "url_path": "/home/pyverse/practice/graphs/",
++   "owner": null,
++   "seo_title": "",
++   "show_in_menus": false,
++   "search_description": "",
++   "latest_revision_created_at": null,
++   "alias_of": null
++  }
++ },
++ {
++  "model": "wagtailcore.page",
++  "fields": {
++   "path": "0001000100010005000N",
++   "depth": 5,
++   "numchild": 0,
++   "translation_key": "4a58fbad-2655-4b02-b20a-00605417520b",
++   "locale": 1,
++   "latest_revision": null,
++   "live": true,
++   "has_unpublished_changes": false,
++   "first_published_at": null,
++   "last_published_at": null,
++   "live_revision": null,
++   "go_live_at": null,
++   "expire_at": null,
++   "expired": false,
++   "locked": false,
++   "locked_at": null,
++   "locked_by": null,
++   "title": "Dynamic Programming",
++   "draft_title": "Dynamic Programming",
++   "slug": "dynamic-programming",
++   "content_type": [
++    "topics",
++    "practicetopicpage"
++   ],
++   "url_path": "/home/pyverse/practice/dynamic-programming/",
++   "owner": null,
++   "seo_title": "",
++   "show_in_menus": false,
++   "search_description": "",
++   "latest_revision_created_at": null,
++   "alias_of": null
++  }
++ },
+  {
+   "model": "taggit.tag",
+   "fields": {
+@@ -5512,7 +5692,7 @@
+   "fields": {
+    "path": "0002",
+    "depth": 1,
+-   "numchild": 10,
++   "numchild": 15,
+    "title": "Data Structures & Algorithms",
+    "slug": "dsa",
+    "description": "Interview-style problems grouped by technique and structure.",
+@@ -5786,6 +5966,76 @@
+    "order": 100
+   }
+  },
++ {
++  "model": "catalog.subject",
++  "pk": 22,
++  "fields": {
++   "path": "0002000B",
++   "depth": 2,
++   "numchild": 0,
++   "title": "Trees",
++   "slug": "trees",
++   "description": "",
++   "icon": "",
++   "order": 110
++  }
++ },
++ {
++  "model": "catalog.subject",
++  "pk": 23,
++  "fields": {
++   "path": "0002000C",
++   "depth": 2,
++   "numchild": 0,
++   "title": "Tries",
++   "slug": "tries",
++   "description": "",
++   "icon": "",
++   "order": 120
++  }
++ },
++ {
++  "model": "catalog.subject",
++  "pk": 24,
++  "fields": {
++   "path": "0002000D",
++   "depth": 2,
++   "numchild": 0,
++   "title": "Heaps",
++   "slug": "heaps",
++   "description": "",
++   "icon": "",
++   "order": 130
++  }
++ },
++ {
++  "model": "catalog.subject",
++  "pk": 25,
++  "fields": {
++   "path": "0002000E",
++   "depth": 2,
++   "numchild": 0,
++   "title": "Graphs",
++   "slug": "graphs",
++   "description": "",
++   "icon": "",
++   "order": 140
++  }
++ },
++ {
++  "model": "catalog.subject",
++  "pk": 26,
++  "fields": {
++   "path": "0002000F",
++   "depth": 2,
++   "numchild": 0,
++   "title": "Dynamic Programming",
++   "slug": "dynamic-programming",
++   "description": "",
++   "icon": "",
++   "order": 150
++  }
++ },
+  {
+   "model": "catalog.contentitem",
+   "pk": 1,
+@@ -13246,6 +13496,56 @@
+    "subject": 18
+   }
+  },
++ {
++  "model": "topics.practicetopicpage",
++  "fields": {
++   "page_ptr": [
++    "/home/pyverse/practice/trees/"
++   ],
++   "theory_content": "<p>Binary trees and binary search trees: traversals and recursion.</p>",
++   "subject": 22
++  }
++ },
++ {
++  "model": "topics.practicetopicpage",
++  "fields": {
++   "page_ptr": [
++    "/home/pyverse/practice/tries/"
++   ],
++   "theory_content": "<p>Prefix trees for fast word and prefix lookups.</p>",
++   "subject": 23
++  }
++ },
++ {
++  "model": "topics.practicetopicpage",
++  "fields": {
++   "page_ptr": [
++    "/home/pyverse/practice/heaps/"
++   ],
++   "theory_content": "<p>Priority queues for repeatedly taking the smallest or largest item.</p>",
++   "subject": 24
++  }
++ },
++ {
++  "model": "topics.practicetopicpage",
++  "fields": {
++   "page_ptr": [
++    "/home/pyverse/practice/graphs/"
++   ],
++   "theory_content": "<p>Nodes and edges: searches, ordering and cycles.</p>",
++   "subject": 25
++  }
++ },
++ {
++  "model": "topics.practicetopicpage",
++  "fields": {
++   "page_ptr": [
++    "/home/pyverse/practice/dynamic-programming/"
++   ],
++   "theory_content": "<p>Build answers from answers to smaller subproblems.</p>",
++   "subject": 26
++  }
++ },
+  {
+   "model": "coding.problemcompany",
+   "pk": 1,
+diff --git a/docs/restructure/subject-mapping.toml b/docs/restructure/subject-mapping.toml
+index c926afc..1694b0e 100644
+--- a/docs/restructure/subject-mapping.toml
++++ b/docs/restructure/subject-mapping.toml
+@@ -124,6 +124,31 @@ path = "dsa/bit-manipulation"
+ title = "Bit Manipulation"
+ order = 100
+ 
++[[subject]]
++path = "dsa/trees"
++title = "Trees"
++order = 110
++
++[[subject]]
++path = "dsa/tries"
++title = "Tries"
++order = 120
++
++[[subject]]
++path = "dsa/heaps"
++title = "Heaps"
++order = 130
++
++[[subject]]
++path = "dsa/graphs"
++title = "Graphs"
++order = 140
++
++[[subject]]
++path = "dsa/dynamic-programming"
++title = "Dynamic Programming"
++order = 150
++
+ # >>> indiabix subjects: generated by import_indiabix, do not edit >>>
+ 
+ [[subject]]
+@@ -1819,6 +1844,11 @@ order = 90
+ "practice/linked-list-play" = "dsa/linked-lists"
+ "practice/arrays-and-hashing" = "dsa/arrays-and-hashing"
+ "practice/two-pointers" = "dsa/two-pointers"
++"practice/trees" = "dsa/trees"
++"practice/tries" = "dsa/tries"
++"practice/heaps" = "dsa/heaps"
++"practice/graphs" = "dsa/graphs"
++"practice/dynamic-programming" = "dsa/dynamic-programming"
+ "practice/sliding-window" = "dsa/sliding-window"
+ "practice/stack" = "dsa/stack"
+ "practice/binary-search" = "dsa/binary-search"
+@@ -1842,6 +1872,11 @@ order = 90
+ "practice/parsons/python-basics-pattern-printing" = "python-basics/pattern-printing"
+ "practice/parsons/dsa-arrays-and-hashing" = "dsa/arrays-and-hashing"
+ "practice/parsons/dsa-two-pointers" = "dsa/two-pointers"
++"practice/parsons/dsa-trees" = "dsa/trees"
++"practice/parsons/dsa-tries" = "dsa/tries"
++"practice/parsons/dsa-heaps" = "dsa/heaps"
++"practice/parsons/dsa-graphs" = "dsa/graphs"
++"practice/parsons/dsa-dynamic-programming" = "dsa/dynamic-programming"
+ "practice/parsons/dsa-sliding-window" = "dsa/sliding-window"
+ "practice/parsons/dsa-stack" = "dsa/stack"
+ "practice/parsons/dsa-binary-search" = "dsa/binary-search"
+@@ -1861,6 +1896,11 @@ order = 90
+ "practice/blackbox/python-basics-pattern-printing" = "python-basics/pattern-printing"
+ "practice/blackbox/dsa-arrays-and-hashing" = "dsa/arrays-and-hashing"
+ "practice/blackbox/dsa-two-pointers" = "dsa/two-pointers"
++"practice/blackbox/dsa-trees" = "dsa/trees"
++"practice/blackbox/dsa-tries" = "dsa/tries"
++"practice/blackbox/dsa-heaps" = "dsa/heaps"
++"practice/blackbox/dsa-graphs" = "dsa/graphs"
++"practice/blackbox/dsa-dynamic-programming" = "dsa/dynamic-programming"
+ "practice/blackbox/dsa-sliding-window" = "dsa/sliding-window"
+ "practice/blackbox/dsa-stack" = "dsa/stack"
+ "practice/blackbox/dsa-binary-search" = "dsa/binary-search"
+@@ -1877,6 +1917,11 @@ order = 90
+ "practice/predict/python-basics-pattern-printing" = "python-basics/pattern-printing"
+ "practice/predict/dsa-arrays-and-hashing" = "dsa/arrays-and-hashing"
+ "practice/predict/dsa-two-pointers" = "dsa/two-pointers"
++"practice/predict/dsa-trees" = "dsa/trees"
++"practice/predict/dsa-tries" = "dsa/tries"
++"practice/predict/dsa-heaps" = "dsa/heaps"
++"practice/predict/dsa-graphs" = "dsa/graphs"
++"practice/predict/dsa-dynamic-programming" = "dsa/dynamic-programming"
+ "practice/predict/dsa-sliding-window" = "dsa/sliding-window"
+ "practice/predict/dsa-stack" = "dsa/stack"
+ "practice/predict/dsa-binary-search" = "dsa/binary-search"
+diff --git a/docs/sheets/MISSING.md b/docs/sheets/MISSING.md
+index 3cdbf31..3ed5e17 100644
+--- a/docs/sheets/MISSING.md
++++ b/docs/sheets/MISSING.md
+@@ -4,16 +4,16 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ | Sheet | Canonical | Listed | Add uid | Author |
+ |---|---|---|---|---|
+-| blind-75 | 75 | 35 | 0 | 40 |
+-| neetcode-150 | 150 | 56 | 0 | 94 |
+-| grind-75 | 75 | 34 | 0 | 41 |
+-| striver-a2z | 455 | 120 | 0 | 335 |
+-| striver-sde-sheet | 191 | 42 | 0 | 149 |
+-| love-babbar-450 | 448 | 34 | 0 | 414 |
++| blind-75 | 75 | 53 | 0 | 22 |
++| neetcode-150 | 150 | 75 | 0 | 75 |
++| grind-75 | 75 | 49 | 0 | 26 |
++| striver-a2z | 455 | 138 | 0 | 317 |
++| striver-sde-sheet | 191 | 63 | 0 | 128 |
++| love-babbar-450 | 448 | 40 | 0 | 408 |
+ 
+ ## blind-75
+ 
+-### Needs authoring (40)
++### Needs authoring (22)
+ 
+ **Arrays & Hashing**
+ 
+@@ -21,40 +21,26 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Linked List**
+ 
+-- [ ] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
+-- [ ] [Reorder List](https://leetcode.com/problems/reorder-list/)
+ - [ ] [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
+ 
+ **Trees**
+ 
+ - [ ] [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
+-- [ ] [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+ - [ ] [Same Tree](https://leetcode.com/problems/same-tree/)
+ - [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
+-- [ ] [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+-- [ ] [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+-- [ ] [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+-- [ ] [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+-- [ ] [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+ - [ ] [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+ - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ 
+ **Tries**
+ 
+-- [ ] [Implement Trie Prefix Tree](https://leetcode.com/problems/implement-trie-prefix-tree/)
+ - [ ] [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+ - [ ] [Word Search II](https://leetcode.com/problems/word-search-ii/)
+ 
+-**Heap / Priority Queue**
+-
+-- [ ] [Find Median From Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+-
+ **Graphs**
+ 
+ - [ ] [Number of Islands](https://leetcode.com/problems/number-of-islands/)
+ - [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/)
+ - [ ] [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/)
+-- [ ] [Course Schedule](https://leetcode.com/problems/course-schedule/)
+ - [ ] [Number of Connected Components in an Undirected Graph](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/)
+ - [ ] [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/)
+ 
+@@ -66,17 +52,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ - [ ] [House Robber](https://leetcode.com/problems/house-robber/)
+ - [ ] [House Robber II](https://leetcode.com/problems/house-robber-ii/)
+-- [ ] [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+ - [ ] [Decode Ways](https://leetcode.com/problems/decode-ways/)
+-- [ ] [Coin Change](https://leetcode.com/problems/coin-change/)
+-- [ ] [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+-- [ ] [Word Break](https://leetcode.com/problems/word-break/)
+-- [ ] [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
+-
+-**2-D Dynamic Programming**
+-
+-- [ ] [Unique Paths](https://leetcode.com/problems/unique-paths/)
+-- [ ] [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+ 
+ **Greedy**
+ 
+@@ -90,7 +66,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## neetcode-150
+ 
+-### Needs authoring (94)
++### Needs authoring (75)
+ 
+ **Arrays & Hashing**
+ 
+@@ -114,35 +90,25 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Linked List**
+ 
+-- [ ] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
+-- [ ] [Reorder List](https://leetcode.com/problems/reorder-list/)
+ - [ ] [Copy List With Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
+ - [ ] [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
+-- [ ] [LRU Cache](https://leetcode.com/problems/lru-cache/)
+ - [ ] [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
+ - [ ] [Reverse Nodes in K Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+ 
+ **Trees**
+ 
+ - [ ] [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
+-- [ ] [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+ - [ ] [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+ - [ ] [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)
+ - [ ] [Same Tree](https://leetcode.com/problems/same-tree/)
+ - [ ] [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
+-- [ ] [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+-- [ ] [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+ - [ ] [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/)
+ - [ ] [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/)
+-- [ ] [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+-- [ ] [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+-- [ ] [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+ - [ ] [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+ - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ 
+ **Tries**
+ 
+-- [ ] [Implement Trie Prefix Tree](https://leetcode.com/problems/implement-trie-prefix-tree/)
+ - [ ] [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+ - [ ] [Word Search II](https://leetcode.com/problems/word-search-ii/)
+ 
+@@ -154,7 +120,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+ - [ ] [Task Scheduler](https://leetcode.com/problems/task-scheduler/)
+ - [ ] [Design Twitter](https://leetcode.com/problems/design-twitter/)
+-- [ ] [Find Median From Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+ 
+ **Graphs**
+ 
+@@ -165,7 +130,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/)
+ - [ ] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
+ - [ ] [Walls and Gates](https://leetcode.com/problems/walls-and-gates/)
+-- [ ] [Course Schedule](https://leetcode.com/problems/course-schedule/)
+ - [ ] [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
+ - [ ] [Redundant Connection](https://leetcode.com/problems/redundant-connection/)
+ - [ ] [Number of Connected Components in an Undirected Graph](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/)
+@@ -186,18 +150,11 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/)
+ - [ ] [House Robber](https://leetcode.com/problems/house-robber/)
+ - [ ] [House Robber II](https://leetcode.com/problems/house-robber-ii/)
+-- [ ] [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+ - [ ] [Decode Ways](https://leetcode.com/problems/decode-ways/)
+-- [ ] [Coin Change](https://leetcode.com/problems/coin-change/)
+-- [ ] [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+-- [ ] [Word Break](https://leetcode.com/problems/word-break/)
+-- [ ] [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
+ - [ ] [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
+ 
+ **2-D Dynamic Programming**
+ 
+-- [ ] [Unique Paths](https://leetcode.com/problems/unique-paths/)
+-- [ ] [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+ - [ ] [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+ - [ ] [Coin Change II](https://leetcode.com/problems/coin-change-ii/)
+ - [ ] [Target Sum](https://leetcode.com/problems/target-sum/)
+@@ -233,7 +190,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## grind-75
+ 
+-### Needs authoring (41)
++### Needs authoring (26)
+ 
+ **Stack**
+ 
+@@ -241,27 +198,18 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Min Stack](https://leetcode.com/problems/min-stack/)
+ - [ ] [Basic Calculator](https://leetcode.com/problems/basic-calculator/)
+ 
+-**Linked List**
+-
+-- [ ] [Reverse a Linked List](https://leetcode.com/problems/reverse-linked-list/)
+-- [ ] [LRU Cache](https://leetcode.com/problems/reorder-list/)
+-
+ **String**
+ 
+ - [ ] [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/)
+ - [ ] [String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/)
+-- [ ] [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+ 
+ **Binary Tree**
+ 
+ - [ ] [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
+ - [ ] [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)
+ - [ ] [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+-- [ ] [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+-- [ ] [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+ - [ ] [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/)
+ - [ ] [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/)
+-- [ ] [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+ - [ ] [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ 
+ **Binary Search**
+@@ -275,7 +223,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Flood Fill](https://leetcode.com/problems/flood-fill/)
+ - [ ] [01 Matrix](https://leetcode.com/problems/01-matrix/)
+ - [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/)
+-- [ ] [Course Schedule](https://leetcode.com/problems/course-schedule/)
+ - [ ] [Number of Islands](https://leetcode.com/problems/number-of-islands/)
+ - [ ] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
+ - [ ] [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
+@@ -284,31 +231,17 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Dynamic Programming**
+ 
+-- [ ] [Coin Change](https://leetcode.com/problems/coin-change/)
+ - [ ] [Partition Equal Subset Sum](https://leetcode.com/problems/maximum-subarray/)
+-- [ ] [Unique Paths](https://leetcode.com/problems/unique-paths/)
+-
+-**Binary Search Tree**
+-
+-- [ ] [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+-- [ ] [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+-- [ ] [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+ 
+ **Heap**
+ 
+ - [ ] [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)
+ - [ ] [Task Scheduler](https://leetcode.com/problems/task-scheduler/)
+-- [ ] [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+ - [ ] [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
+ 
+-**Trie**
+-
+-- [ ] [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/)
+-- [ ] [Word Break](https://leetcode.com/problems/word-break/)
+-
+ ## striver-a2z
+ 
+-### Needs authoring (335)
++### Needs authoring (317)
+ 
+ **Step 1 : Learn the basics**
+ 
+@@ -351,7 +284,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Count number of subarrays with given xor K
+ - [ ] Count Inversions
+ - [ ] [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/)
+-- [ ] [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+ 
+ **Step 4 : Binary Search [1D, 2D Arrays, Search Space]**
+ 
+@@ -389,7 +321,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Maximum Nesting Depth of Paranthesis](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
+ - [ ] [Implement Atoi](https://leetcode.com/problems/string-to-integer-atoi/)
+ - [ ] Count Number of Substrings
+-- [ ] [Longest Palindromic Substring[Do it without DP]](https://leetcode.com/problems/longest-palindromic-substring/)
+ - [ ] [Sum of Beauty of all substring](https://leetcode.com/problems/sum-of-beauty-of-all-substrings/)
+ - [ ] [Reverse Every Word in A String](https://leetcode.com/problems/reverse-words-in-a-string/)
+ 
+@@ -405,8 +336,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Delete a node in DLL
+ - [ ] Reverse a DLL
+ - [ ] [Middle of a LinkedList [TortoiseHare Method]](https://leetcode.com/problems/middle-of-the-linked-list/)
+-- [ ] [Reverse a LinkedList [Iterative]](https://leetcode.com/problems/reverse-linked-list/)
+-- [ ] [Reverse a LL [Recursive]](https://leetcode.com/problems/reverse-linked-list/)
+ - [ ] [Find the starting point in LL](https://leetcode.com/problems/linked-list-cycle-ii/)
+ - [ ] Length of Loop in LL
+ - [ ] [Check if LL is palindrome or not](https://leetcode.com/problems/palindrome-linked-list/)
+@@ -429,7 +358,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Print all subsequences/Power Set](https://leetcode.com/problems/subsets/)
+ - [ ] Learn All Patterns of Subsequences (Theory)
+ - [ ] Subset Sum-I
+-- [ ] [Word Break](https://leetcode.com/problems/word-break/)
+ - [ ] [Sudoko Solver](https://leetcode.com/problems/sudoku-solver/)
+ 
+ **Step 8 : Bit Manipulation [Concepts & Problems]**
+@@ -479,7 +407,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Connect `n` ropes with minimal cost
+ - [ ] [Kth largest element in a stream of running integers](https://leetcode.com/problems/kth-largest-element-in-a-stream/)
+ - [ ] Maximum Sum Combination
+-- [ ] [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+ 
+ **Step 12 : Greedy Algorithms [Easy, Medium/Hard]**
+ 
+@@ -507,13 +434,11 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Preorder Traversal of Binary Tree](https://leetcode.com/problems/binary-tree-preorder-traversal/)
+ - [ ] [Inorder Traversal of Binary Tree](https://leetcode.com/problems/binary-tree-inorder-traversal/)
+ - [ ] [Post-order Traversal of Binary Tree](https://leetcode.com/problems/binary-tree-postorder-traversal/)
+-- [ ] [Level order Traversal / Level order traversal in spiral form](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+ - [ ] [Iterative Preorder Traversal of Binary Tree](https://leetcode.com/problems/binary-tree-preorder-traversal/)
+ - [ ] [Iterative Inorder Traversal of Binary Tree](https://leetcode.com/problems/binary-tree-inorder-traversal/)
+ - [ ] [Post-order Traversal of Binary Tree using 2 stack](https://leetcode.com/problems/binary-tree-postorder-traversal/)
+ - [ ] [Post-order Traversal of Binary Tree using 1 stack](https://leetcode.com/problems/binary-tree-postorder-traversal/)
+ - [ ] Preorder, Inorder, and Postorder Traversal in one Traversal
+-- [ ] [Height of a Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+ - [ ] [Check if the Binary tree is height-balanced or not](https://leetcode.com/problems/balanced-binary-tree/)
+ - [ ] [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+ - [ ] [Maximum path sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+@@ -533,7 +458,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Minimum time taken to BURN the Binary Tree from a Node
+ - [ ] [Count total Nodes in a COMPLETE Binary Tree](https://leetcode.com/problems/count-complete-tree-nodes/)
+ - [ ] Requirements needed to construct a Unique Binary Tree | Theory
+-- [ ] [Construct Binary Tree from inorder and preorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+ - [ ] [Construct the Binary Tree from Postorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)
+ - [ ] [Serialize and deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+ - [ ] [Morris Preorder Traversal of a Binary Tree](https://leetcode.com/problems/binary-tree-inorder-traversal/)
+@@ -549,9 +473,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Floor in a Binary Search Tree
+ - [ ] [Insert a given Node in Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/)
+ - [ ] [Delete a Node in Binary Search Tree](https://leetcode.com/problems/delete-node-in-a-bst/)
+-- [ ] [Find K-th smallest/largest element in BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+-- [ ] [Check if a tree is a BST or BT](https://leetcode.com/problems/validate-binary-search-tree/)
+-- [ ] [LCA in Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+ - [ ] [Construct a BST from a preorder traversal](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/)
+ - [ ] [Inorder Successor/Predecessor in BST](https://leetcode.com/problems/inorder-successor-in-bst/)
+ - [ ] [Merge 2 BST's](https://leetcode.com/problems/binary-search-tree-iterator/)
+@@ -584,7 +505,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Topo Sort
+ - [ ] Kahn's Algorithm
+ - [ ] Cycle Detection in Directed Graph (BFS)
+-- [ ] [Course Schedule - I](https://leetcode.com/problems/course-schedule/)
+ - [ ] [Course Schedule - II](https://leetcode.com/problems/course-schedule-ii/)
+ - [ ] [Find eventual safe states](https://leetcode.com/problems/find-eventual-safe-states/)
+ - [ ] [Alien dictionary](https://leetcode.com/problems/alien-dictionary/)
+@@ -624,7 +544,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Maximum sum of non-adjacent elements (DP 5)](https://leetcode.com/problems/house-robber/)
+ - [ ] [House Robber (DP 6)](https://leetcode.com/problems/house-robber-ii/)
+ - [ ] Ninja's Training (DP 7)
+-- [ ] [Grid Unique Paths : DP on Grids (DP8)](https://leetcode.com/problems/unique-paths/)
+ - [ ] [Grid Unique Paths 2 (DP 9)](https://leetcode.com/problems/unique-paths-ii/)
+ - [ ] [Minimum path sum in Grid (DP 10)](https://leetcode.com/problems/minimum-path-sum/)
+ - [ ] [Minimum path sum in Triangular Grid (DP 11)](https://leetcode.com/problems/triangle/)
+@@ -636,12 +555,10 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Count Subsets with Sum K (DP - 17)
+ - [ ] Count Partitions with Given Difference (DP - 18)
+ - [ ] [Assign Cookies](https://leetcode.com/problems/assign-cookies/)
+-- [ ] [Minimum Coins (DP - 20)](https://leetcode.com/problems/coin-change/)
+ - [ ] [Target Sum (DP - 21)](https://leetcode.com/problems/target-sum/)
+ - [ ] [Coin Change 2 (DP - 22)](https://leetcode.com/problems/coin-change-2/)
+ - [ ] Unbounded Knapsack (DP - 23)
+ - [ ] Rod Cutting Problem | (DP - 24)
+-- [ ] [Longest Common Subsequence | (DP - 25)](https://leetcode.com/problems/longest-common-subsequence/)
+ - [ ] Print Longest Common Subsequence | (DP - 26)
+ - [ ] Longest Common Substring | (DP - 27)
+ - [ ] [Longest Palindromic Subsequence | (DP-28)](https://leetcode.com/problems/longest-palindromic-subsequence/)
+@@ -656,7 +573,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Buy and Stock Sell IV |(DP-38)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
+ - [ ] [Buy and Sell Stocks With Cooldown|(DP-39)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+ - [ ] [Buy and Sell Stocks With Transaction Fee|(DP-40)](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/)
+-- [ ] [Longest Increasing Subsequence |(DP-41)](https://leetcode.com/problems/longest-increasing-subsequence/)
+ - [ ] Printing Longest Increasing Subsequence|(DP-42)
+ - [ ] Longest Increasing Subsequence |(DP-43)
+ - [ ] [Largest Divisible Subset|(DP-44)](https://leetcode.com/problems/largest-divisible-subset/)
+@@ -674,7 +590,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Step 17 : Tries**
+ 
+-- [ ] [Implement TRIE | INSERT | SEARCH | STARTSWITH](https://leetcode.com/problems/implement-trie-prefix-tree/)
+ - [ ] Implement Trie - 2 (Prefix Tree)
+ - [ ] Longest String with All Prefixes
+ - [ ] Number of Distinct Substrings in a String
+@@ -695,7 +610,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## striver-sde-sheet
+ 
+-### Needs authoring (149)
++### Needs authoring (128)
+ 
+ **Day 1: Arrays**
+ 
+@@ -711,7 +626,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 3: Arrays Part-III**
+ 
+ - [ ] [Search in a 2 D matrix](https://leetcode.com/problems/search-a-2d-matrix/)
+-- [ ] [Grid Unique Paths](https://leetcode.com/problems/unique-paths/)
+ - [ ] [Reverse Pairs (Leetcode)](https://leetcode.com/problems/reverse-pairs/)
+ 
+ **Day 4: Arrays Part-IV**
+@@ -721,7 +635,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Day 5: Linked List**
+ 
+-- [ ] [Reverse a LinkedList](https://leetcode.com/problems/reverse-linked-list/)
+ - [ ] [Find the middle of LinkedList](https://leetcode.com/problems/middle-of-the-linked-list/)
+ - [ ] [Remove N-th node from back of LinkedList](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+ - [ ] [Delete a given Node when a node is given.(0(1) solution)](https://leetcode.com/problems/delete-node-in-a-linked-list/)
+@@ -774,7 +687,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Max heap, Min Heap Implementation (Only for interviews)
+ - [ ] [Kth Largest Element](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+ - [ ] Maximum Sum Combination
+-- [ ] [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+ - [ ] Merge K sorted arrays
+ 
+ **Day 13: Stack and Queue**
+@@ -796,7 +708,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 15: String**
+ 
+ - [ ] [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
+-- [ ] [Longest Palindrome in a string](https://leetcode.com/problems/longest-palindromic-substring/)
+ - [ ] [Implement ATOI/STRSTR](https://leetcode.com/problems/string-to-integer-atoi/)
+ - [ ] [Rabin Karp](https://leetcode.com/problems/repeated-string-match/)
+ 
+@@ -823,8 +734,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Day 18: Binary Tree part-II**
+ 
+-- [ ] [Level order Traversal / Level order traversal in spiral form](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+-- [ ] [Height of a Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+ - [ ] [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+ - [ ] [Check if the Binary tree is height-balanced or not](https://leetcode.com/problems/balanced-binary-tree/)
+ - [ ] [LCA in Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/)
+@@ -835,7 +744,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 19: Binary Tree part-III**
+ 
+ - [ ] [Maximum path sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+-- [ ] [Construct Binary Tree from inorder and preorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+ - [ ] [Construct Binary Tree from Inorder and Postorder](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)
+ - [ ] [Symmetric Binary Tree](https://leetcode.com/problems/symmetric-tree/)
+ - [ ] [Flatten Binary Tree to LinkedList](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/)
+@@ -848,15 +756,12 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Search given Key in BST](https://leetcode.com/problems/search-in-a-binary-search-tree/)
+ - [ ] [Construct BST from given keys](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
+ - [ ] [Construct a BST from a preorder traversal](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/)
+-- [ ] [Check is a BT is BST or not](https://leetcode.com/problems/validate-binary-search-tree/)
+-- [ ] [Find LCA of two nodes in BST](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+ - [ ] Find the inorder predecessor/successor of a given Key in BST.
+ 
+ **Day 21: Binary Search Tree Part-II**
+ 
+ - [ ] Floor in a BST
+ - [ ] Ceil in a BST
+-- [ ] [Find K-th smallest element in BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+ - [ ] Find K-th largest element in BST
+ - [ ] [Find a pair with a given sum in BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/)
+ - [ ] [BST iterator](https://leetcode.com/problems/binary-search-tree-iterator/)
+@@ -866,7 +771,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 22: Binary Trees[Miscellaneous]**
+ 
+ - [ ] [Binary Tree to Double Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/)
+-- [ ] [Find median in a stream of running integers.](https://leetcode.com/problems/find-median-from-data-stream/)
+ - [ ] [K-th largest element in a stream.](https://leetcode.com/problems/kth-largest-element-in-a-stream/)
+ - [ ] Distinct numbers in Window.
+ - [ ] [K-th largest element in an unsorted array.](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+@@ -877,10 +781,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] [Clone a graph (Not that easy as it looks)](https://leetcode.com/problems/clone-graph/)
+ - [ ] DFS
+ - [ ] BFS
+-- [ ] [Detect A cycle in Undirected Graph using BFS](https://leetcode.com/problems/course-schedule/)
+-- [ ] [Detect A cycle in Undirected Graph using DFS](https://leetcode.com/problems/course-schedule/)
+-- [ ] [Detect A cycle in a Directed Graph using DFS](https://leetcode.com/problems/course-schedule/)
+-- [ ] [Detect A cycle in a Directed Graph using BFS](https://leetcode.com/problems/course-schedule/)
+ - [ ] Topological Sort BFS
+ - [ ] Topological Sort DFS
+ - [ ] [Number of islands(Do in Grid and Graph Both)](https://leetcode.com/problems/number-of-islands/)
+@@ -898,9 +798,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ **Day 25: Dynamic Programming**
+ 
+-- [ ] [Max Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+-- [ ] [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
+-- [ ] [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+ - [ ] 0-1 Knapsack
+ - [ ] [Edit Distance](https://leetcode.com/problems/edit-distance/)
+ - [ ] Maximum sum increasing subsequence
+@@ -909,17 +806,14 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ **Day 26: Dynamic Programming Part-II**
+ 
+ - [ ] [Minimum sum path in the matrix, (count paths and similar type do, also backtrack to find the Minimum path)](https://leetcode.com/problems/minimum-path-sum/)
+-- [ ] [Coin change](https://leetcode.com/problems/coin-change/)
+ - [ ] [Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
+ - [ ] [Rod Cutting](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
+ - [ ] Egg Dropping
+-- [ ] [Word Break](https://leetcode.com/problems/word-break/)
+ - [ ] Palindrome Partitioning (MCM Variation)
+ - [ ] Maximum profit in Job scheduling
+ 
+ **Day 27: Trie**
+ 
+-- [ ] [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/)
+ - [ ] Implement Trie - 2 (Prefix Tree)
+ - [ ] Longest String with All Prefixes
+ - [ ] Number of Distinct Substrings in a String
+@@ -929,7 +823,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ 
+ ## love-babbar-450
+ 
+-### Needs authoring (414)
++### Needs authoring (408)
+ 
+ **Array**
+ 
+@@ -949,7 +843,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Rearrange the array in alternating positive and negative items with O(1) extra space
+ - [ ] Find if there is any subarray with sum equal to 0
+ - [ ] Find factorial of a large number
+-- [ ] find maximum product subarray
+ - [ ] Find longest coinsecutive subsequence
+ - [ ] Given an array of size n and a number k, fin all elements that appear more than " n/k " times.
+ - [ ] Maximum profit by buying and selling a share atmost twice
+@@ -1133,7 +1026,6 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Convert a normal BST into a Balanced BST
+ - [ ] Merge two BST [ V.V.V>IMP ]
+ - [ ] Find Kth largest element in a BST
+-- [ ] Find Kth smallest element in a BST
+ - [ ] Count pairs from 2 BST whose sum is equal to given value "X"
+ - [ ] Find the median of BST in O(n) time and O(1) space
+ - [ ] Count BST ndoes that lie in a given range
+@@ -1330,9 +1222,7 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] Assembly Line SchedulingProblem
+ - [ ] Painting the Fenceproblem
+ - [ ] Maximize The Cut Segments
+-- [ ] Longest Common Subsequence
+ - [ ] Longest Repeated Subsequence
+-- [ ] Longest Increasing Subsequence
+ - [ ] Space Optimized Solution of LCS
+ - [ ] LCS (Longest Common Subsequence) of three strings
+ - [ ] Maximum Sum Increasing Subsequence
+@@ -1354,12 +1244,10 @@ Generated by `utility/missing_questions.py`. Do not edit by hand.
+ - [ ] LargestSum Contiguous Subarray [V>V>V>V IMP ]
+ - [ ] Smallest sum contiguous subarray
+ - [ ] Unbounded Knapsack (Repetition of items allowed)
+-- [ ] Word Break Problem
+ - [ ] Largest Independent Set Problem
+ - [ ] Partition problem
+ - [ ] Longest Palindromic Subsequence
+ - [ ] Count All Palindromic Subsequence in a given String
+-- [ ] Longest Palindromic Substring
+ - [ ] Longest alternating subsequence
+ - [ ] Weighted Job Scheduling
+ - [ ] Coin game winner where every player has three choices
+diff --git a/docs/sheets/SKIPPED.md b/docs/sheets/SKIPPED.md
+new file mode 100644
+index 0000000..dff8077
+--- /dev/null
++++ b/docs/sheets/SKIPPED.md
+@@ -0,0 +1,4 @@
++# Skipped questions
++
++- 11. Serialize and Deserialize Binary Tree: the expected output of a round trip equals the input, so returning the input would pass.
++- 14. Clone Graph: the expected output equals the input, so returning the input would pass; a value cannot show that nodes were copied.
+diff --git a/docs/sheets/aliases.json b/docs/sheets/aliases.json
+index 7fb3057..0d56df3 100644
+--- a/docs/sheets/aliases.json
++++ b/docs/sheets/aliases.json
+@@ -44,5 +44,7 @@
+  "Spiral traversal on a Matrix": "spiral-matrix",
+  "Printing all solutions in N-Queen Problem": "n-queens",
+  "Largest rectangular Area in Histogram": "largest-rectangle-in-a-histogram",
+- "Implement Merge-sort in-place": "merge-sort"
++ "Implement Merge-sort in-place": "merge-sort",
++ "LRU Cache": "weave-front-and-back",
++ "Reorder List": "weave-front-and-back"
+ }
+diff --git a/pyverse/catalog/sheets/blind-75.toml b/pyverse/catalog/sheets/blind-75.toml
+index 2ba1671..1673e93 100644
+--- a/pyverse/catalog/sheets/blind-75.toml
++++ b/pyverse/catalog/sheets/blind-75.toml
+@@ -6,7 +6,24 @@ uids = [
+     "problem:best-time-to-buy-and-sell-stock",
+     "problem:contains-duplicate",
+     "problem:product-of-array-except-self",
++    "problem:reverse-linked-list",
++    "problem:maximum-depth-of-binary-tree",
++    "problem:lowest-common-ancestor-of-a-binary-search-tree",
++    "problem:binary-tree-level-order-traversal",
++    "problem:validate-binary-search-tree",
++    "problem:kth-smallest-element-in-a-bst",
++    "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
++    "problem:implement-trie-prefix-tree",
++    "problem:find-median-from-data-stream",
+     "problem:combination-sum",
++    "problem:course-schedule",
++    "problem:longest-palindromic-substring",
++    "problem:coin-change",
++    "problem:maximum-product-subarray",
++    "problem:word-break",
++    "problem:longest-increasing-subsequence",
++    "problem:unique-paths",
++    "problem:longest-common-subsequence",
+     "problem:maximum-subarray-sum",
+     "problem:find-minimum-in-rotated-sorted-array",
+     "problem:search-in-rotated-sorted-array",
+@@ -37,4 +54,5 @@ uids = [
+     "problem:valid-palindrome",
+     "problem:count-palindromic-substrings",
+     "problem:top-k-frequent-elements",
++    "problem:weave-front-and-back",
+ ]
+diff --git a/pyverse/catalog/sheets/grind-75.toml b/pyverse/catalog/sheets/grind-75.toml
+index 11286e6..da63acf 100644
+--- a/pyverse/catalog/sheets/grind-75.toml
++++ b/pyverse/catalog/sheets/grind-75.toml
+@@ -6,10 +6,21 @@ uids = [
+     "problem:valid-parentheses",
+     "problem:merge-two-sorted-lists",
+     "problem:best-time-to-buy-and-sell-stock",
++    "problem:reverse-linked-list",
+     "problem:valid-palindrome",
+     "problem:valid-anagram",
++    "problem:longest-palindromic-substring",
++    "problem:maximum-depth-of-binary-tree",
++    "problem:binary-tree-level-order-traversal",
++    "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
+     "problem:binary-search",
+     "problem:linked-list-cycle",
++    "problem:course-schedule",
++    "problem:coin-change",
++    "problem:unique-paths",
++    "problem:lowest-common-ancestor-of-a-binary-search-tree",
++    "problem:validate-binary-search-tree",
++    "problem:kth-smallest-element-in-a-bst",
+     "problem:ransom-note",
+     "problem:climbing-stairs",
+     "problem:majority-element",
+@@ -24,6 +35,9 @@ uids = [
+     "problem:product-of-array-except-self",
+     "problem:search-in-rotated-sorted-array",
+     "problem:combination-sum",
++    "problem:find-median-from-data-stream",
++    "problem:implement-trie-prefix-tree",
++    "problem:word-break",
+     "problem:permutations",
+     "problem:merge-intervals",
+     "problem:sort-an-array-of-0s-1s-and-2s",
+@@ -36,6 +50,7 @@ uids = [
+     "problem:minimum-window-substring",
+     "problem:trapping-rain-water",
+     "problem:largest-rectangle-in-a-histogram",
++    "problem:weave-front-and-back",
+ ]
+ 
+ [[links]]
+diff --git a/pyverse/catalog/sheets/love-babbar-450.toml b/pyverse/catalog/sheets/love-babbar-450.toml
+index 2750d41..8e5c6f7 100644
+--- a/pyverse/catalog/sheets/love-babbar-450.toml
++++ b/pyverse/catalog/sheets/love-babbar-450.toml
+@@ -6,6 +6,7 @@ uids = [
+     "problem:left-rotate-array-by-one",
+     "problem:maximum-subarray-sum",
+     "problem:merge-intervals",
++    "problem:maximum-product-subarray",
+     "problem:count-and-say",
+     "problem:find-first-and-last-position-of-element-in-sorted-array",
+     "problem:merge-sorted-array",
+@@ -39,6 +40,7 @@ uids = [
+     "problem:koko-eating-bananas",
+     "problem:merge-sort",
+     "problem:quick-sort",
++    "problem:kth-smallest-element-in-a-bst",
+     "problem:rat-in-a-maze",
+     "problem:n-queens",
+     "problem:m-coloring-problem",
+@@ -61,5 +63,9 @@ uids = [
+     "problem:largest-rectangle-in-a-histogram",
+     "problem:sliding-window-maximum",
+     "problem:next-smaller-element",
++    "problem:longest-common-subsequence",
++    "problem:longest-increasing-subsequence",
++    "problem:word-break",
++    "problem:longest-palindromic-substring",
+     "problem:all-subsets",
+ ]
+diff --git a/pyverse/catalog/sheets/neetcode-150.toml b/pyverse/catalog/sheets/neetcode-150.toml
+index d34270b..4f65399 100644
+--- a/pyverse/catalog/sheets/neetcode-150.toml
++++ b/pyverse/catalog/sheets/neetcode-150.toml
+@@ -29,11 +29,20 @@ uids = [
+     "problem:koko-eating-bananas",
+     "problem:find-minimum-in-rotated-sorted-array",
+     "problem:search-in-rotated-sorted-array",
++    "problem:reverse-linked-list",
+     "problem:merge-two-sorted-lists",
+     "problem:remove-nth-from-the-end",
+     "problem:add-two-numbers",
+     "problem:linked-list-cycle",
+     "problem:reverse-in-groups-of-k",
++    "problem:maximum-depth-of-binary-tree",
++    "problem:lowest-common-ancestor-of-a-binary-search-tree",
++    "problem:binary-tree-level-order-traversal",
++    "problem:validate-binary-search-tree",
++    "problem:kth-smallest-element-in-a-bst",
++    "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
++    "problem:implement-trie-prefix-tree",
++    "problem:find-median-from-data-stream",
+     "problem:all-subsets",
+     "problem:combination-sum",
+     "problem:permutations",
+@@ -43,6 +52,14 @@ uids = [
+     "problem:palindrome-partitioning",
+     "problem:letter-combinations-of-a-phone-number",
+     "problem:n-queens",
++    "problem:course-schedule",
++    "problem:longest-palindromic-substring",
++    "problem:coin-change",
++    "problem:maximum-product-subarray",
++    "problem:word-break",
++    "problem:longest-increasing-subsequence",
++    "problem:unique-paths",
++    "problem:longest-common-subsequence",
+     "problem:maximum-subarray-sum",
+     "problem:rotate-matrix-by-90-degrees",
+     "problem:spiral-matrix",
+@@ -60,4 +77,5 @@ uids = [
+     "problem:merge-intervals",
+     "problem:climbing-stairs",
+     "problem:count-palindromic-substrings",
++    "problem:weave-front-and-back",
+ ]
+diff --git a/pyverse/catalog/sheets/striver-a2z.toml b/pyverse/catalog/sheets/striver-a2z.toml
+index 6cf44c2..939eb54 100644
+--- a/pyverse/catalog/sheets/striver-a2z.toml
++++ b/pyverse/catalog/sheets/striver-a2z.toml
+@@ -44,6 +44,7 @@ uids = [
+     "problem:merge-intervals",
+     "problem:merge-sorted-array",
+     "problem:find-the-repeating-and-missing-number",
++    "problem:maximum-product-subarray",
+     "problem:binary-search",
+     "problem:search-insert-position",
+     "problem:find-first-and-last-position-of-element-in-sorted-array",
+@@ -59,6 +60,8 @@ uids = [
+     "problem:valid-anagram",
+     "problem:roman-to-integer",
+     "problem:count-palindromic-substrings",
++    "problem:longest-palindromic-substring",
++    "problem:reverse-linked-list",
+     "problem:pow-x-n",
+     "problem:count-good-numbers",
+     "problem:subsequence-with-sum-k",
+@@ -66,6 +69,7 @@ uids = [
+     "problem:combination-sum",
+     "problem:combination-sum-ii",
+     "problem:combination-sum-iii",
++    "problem:word-break",
+     "problem:expression-add-operators",
+     "problem:all-subsets",
+     "problem:subsets-ii",
+@@ -124,10 +128,24 @@ uids = [
+     "problem:add-two-numbers",
+     "problem:reverse-in-groups-of-k",
+     "problem:merge-two-sorted-lists",
++    "problem:find-median-from-data-stream",
+     "problem:top-k-frequent-elements",
+     "problem:insert-interval",
++    "problem:binary-tree-level-order-traversal",
++    "problem:maximum-depth-of-binary-tree",
++    "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
++    "problem:kth-smallest-element-in-a-bst",
++    "problem:validate-binary-search-tree",
++    "problem:lowest-common-ancestor-of-a-binary-search-tree",
++    "problem:course-schedule",
+     "problem:climbing-stairs",
++    "problem:unique-paths",
++    "problem:coin-change",
++    "problem:longest-common-subsequence",
++    "problem:longest-increasing-subsequence",
++    "problem:implement-trie-prefix-tree",
+     "problem:count-and-say",
++    "problem:weave-front-and-back",
+ ]
+ 
+ [[links]]
+diff --git a/pyverse/catalog/sheets/striver-sde-sheet.toml b/pyverse/catalog/sheets/striver-sde-sheet.toml
+index db1c00a..59f4c05 100644
+--- a/pyverse/catalog/sheets/striver-sde-sheet.toml
++++ b/pyverse/catalog/sheets/striver-sde-sheet.toml
+@@ -15,11 +15,13 @@ uids = [
+     "problem:pow-x-n",
+     "problem:majority-element",
+     "problem:majority-element-ii",
++    "problem:unique-paths",
+     "problem:two-sum",
+     "problem:four-sum",
+     "problem:longest-consecutive-sequence",
+     "problem:longest-substring-without-repeating-characters",
+     "problem:middle-of-the-list",
++    "problem:reverse-linked-list",
+     "problem:merge-two-sorted-lists",
+     "problem:remove-nth-from-the-end",
+     "problem:add-two-numbers",
+@@ -40,6 +42,7 @@ uids = [
+     "problem:m-coloring-problem",
+     "problem:rat-in-a-maze",
+     "problem:search-in-rotated-sorted-array",
++    "problem:find-median-from-data-stream",
+     "problem:top-k-frequent-elements",
+     "problem:next-greater-element",
+     "problem:next-smaller-element",
+@@ -48,9 +51,24 @@ uids = [
+     "problem:stock-span-problem",
+     "problem:celebrity-problem",
+     "problem:valid-parentheses",
++    "problem:longest-palindromic-substring",
+     "problem:roman-to-integer",
+     "problem:longest-common-prefix",
+     "problem:valid-anagram",
+     "problem:count-and-say",
+     "problem:compare-version-numbers",
++    "problem:weave-front-and-back",
++    "problem:binary-tree-level-order-traversal",
++    "problem:maximum-depth-of-binary-tree",
++    "problem:construct-binary-tree-from-preorder-and-inorder-traversal",
++    "problem:validate-binary-search-tree",
++    "problem:lowest-common-ancestor-of-a-binary-search-tree",
++    "problem:kth-smallest-element-in-a-bst",
++    "problem:course-schedule",
++    "problem:maximum-product-subarray",
++    "problem:longest-increasing-subsequence",
++    "problem:longest-common-subsequence",
++    "problem:coin-change",
++    "problem:word-break",
++    "problem:implement-trie-prefix-tree",
+ ]
+diff --git a/pyverse/drills/seed_data.py b/pyverse/drills/seed_data.py
+index bcac4f3..0d66057 100644
+--- a/pyverse/drills/seed_data.py
++++ b/pyverse/drills/seed_data.py
+@@ -259,6 +259,11 @@ PROBLEM_DRILL_SUBJECTS = {
+     "dsa/recursion": "Recursion",
+     "dsa/backtracking": "Backtracking",
+     "dsa/bit-manipulation": "Bit Manipulation",
++    "dsa/trees": "Trees",
++    "dsa/tries": "Tries",
++    "dsa/heaps": "Heaps",
++    "dsa/graphs": "Graphs",
++    "dsa/dynamic-programming": "Dynamic Programming",
+ }
+ 
+ PROBLEM_DRILL_TYPES = {
+diff --git a/pyverse/playground/bughunt.json b/pyverse/playground/bughunt.json
+index b6c1e8f..823b5dd 100644
+--- a/pyverse/playground/bughunt.json
++++ b/pyverse/playground/bughunt.json
+@@ -472,6 +472,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "coin-change": {
++  "line": 2,
++  "fixed": "    fewest = [0] + [amount + 1] * amount",
++  "broken": "    fewest = [0] + [amount] * amount",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[2], 3",
++   "expected": "-1",
++   "got": "3"
++  }
++ },
+  "collatz-step-count": {
+   "line": 4,
+   "fixed": "    following = n // 2 if n % 2 == 0 else 3 * n + 1",
+@@ -604,6 +615,17 @@
+    "got": "False"
+   }
+  },
++ "construct-binary-tree-from-preorder-and-inorder-traversal": {
++  "line": 22,
++  "fixed": "        return (value, grow(low, middle - 1), grow(middle + 1, high))",
++  "broken": "        return (value, grow(low, middle - 1), grow(middle, high))",
++  "why": "A needed + 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "[3, 9, 20, 15, 7], [9, 3, 15, 20, 7]",
++   "expected": "[3, 9, 20, None, None, 15, 7]",
++   "got": "'StopIteration'"
++  }
++ },
+  "container-with-most-water": {
+   "line": 11,
+   "fixed": "            right -= 1",
+@@ -923,6 +945,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "course-schedule": {
++  "line": 11,
++  "fixed": "            if waiting[course] == 0:",
++  "broken": "            if waiting[course] != 0:",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "2, [[1, 0]]",
++   "expected": "True",
++   "got": "False"
++  }
++ },
+  "creases-in-a-folded-strip": {
+   "line": 2,
+   "fixed": "    if folds == 0:",
+@@ -1363,6 +1396,17 @@
+    "got": "[-1, -1]"
+   }
+  },
++ "find-median-from-data-stream": {
++  "line": 9,
++  "fixed": "            if len(low) > len(high):",
++  "broken": "            if len(low) >= len(high):",
++  "why": "Off by one: equality must not pass this comparison.",
++  "failure": {
++   "input": "['add', 'add', 'median', 'add', 'median'], [[1], [2], [], [3], []]",
++   "expected": "[None, None, 1.5, None, 2.0]",
++   "got": "[None, None, 1.0, None, 2.0]"
++  }
++ },
+  "find-minimum-in-rotated-sorted-array": {
+   "line": 2,
+   "fixed": "    low, high = 0, len(nums) - 1",
+@@ -1660,6 +1704,17 @@
+    "got": "'TypeError'"
+   }
+  },
++ "implement-trie-prefix-tree": {
++  "line": 7,
++  "fixed": "            if op == \"insert\":",
++  "broken": "            if op != \"insert\":",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "['insert', 'search', 'search', 'starts_with', 'insert', 'search'], ['apple', 'apple', 'app', 'app', 'app', 'app']",
++   "expected": "[None, True, False, True, None, True]",
++   "got": "'TypeError'"
++  }
++ },
+  "index-equal-to-value": {
+   "line": 5,
+   "fixed": "        if nums[mid] < mid:",
+@@ -1924,6 +1979,17 @@
+    "got": "-1"
+   }
+  },
++ "kth-smallest-element-in-a-bst": {
++  "line": 24,
++  "fixed": "    while stack or node:",
++  "broken": "    while stack and node:",
++  "why": "Either condition is enough; requiring both is too strict.",
++  "failure": {
++   "input": "[3, 1, 4, None, 2], 1",
++   "expected": "1",
++   "got": "None"
++  }
++ },
+  "kth-smallest-in-times-table": {
+   "line": 5,
+   "fixed": "        count = sum(min(n, mid // row) for row in range(1, m + 1))",
+@@ -2254,6 +2320,17 @@
+    "got": "''"
+   }
+  },
++ "longest-common-subsequence": {
++  "line": 7,
++  "fixed": "                row.append(above[j] + 1)",
++  "broken": "                row.append(above[j] - 1)",
++  "why": "The wrong arithmetic operator is used.",
++  "failure": {
++   "input": "'abcde', 'ace'",
++   "expected": "3",
++   "got": "-1"
++  }
++ },
+  "longest-consecutive-sequence": {
+   "line": 9,
+   "fixed": "            best = max(best, length)",
+@@ -2265,6 +2342,17 @@
+    "got": "0"
+   }
+  },
++ "longest-increasing-subsequence": {
++  "line": 7,
++  "fixed": "        if spot == len(tails):",
++  "broken": "        if spot != len(tails):",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "[10, 9, 2, 5, 3, 7, 101, 18]",
++   "expected": "4",
++   "got": "'IndexError'"
++  }
++ },
+  "longest-pair-of-words-sharing-no-letter": {
+   "line": 13,
+   "fixed": "            best = max(best, x * y)",
+@@ -2276,6 +2364,17 @@
+    "got": "0"
+   }
+  },
++ "longest-palindromic-substring": {
++  "line": 6,
++  "fixed": "        while left >= 0 and right < len(s) and s[left] == s[right]:",
++  "broken": "        while left >= 0 and right <= len(s) and s[left] == s[right]:",
++  "why": "Off by one: equality must not pass this comparison.",
++  "failure": {
++   "input": "'babad'",
++   "expected": "'bab'",
++   "got": "'IndexError'"
++  }
++ },
+  "longest-repeating-character-replacement": {
+   "line": 10,
+   "fixed": "            counts[s[left]] -= 1",
+@@ -2408,6 +2507,17 @@
+    "got": "[[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0]]"
+   }
+  },
++ "lowest-common-ancestor-of-a-binary-search-tree": {
++  "line": 25,
++  "fixed": "        if high < node.val:",
++  "broken": "        if high <= node.val:",
++  "why": "Off by one: equality must not pass this comparison.",
++  "failure": {
++   "input": "[2, 1], 2, 1",
++   "expected": "2",
++   "got": "1"
++  }
++ },
+  "m-coloring-problem": {
+   "line": 6,
+   "fixed": "            if graph[node][other] == 1 and colors[other] == color:",
+@@ -2507,6 +2617,17 @@
+    "got": "0.5"
+   }
+  },
++ "maximum-depth-of-binary-tree": {
++  "line": 25,
++  "fixed": "        return 1 + max(depth(node.left), depth(node.right))",
++  "broken": "        return 1 + min(depth(node.left), depth(node.right))",
++  "why": "The wrong extreme is kept.",
++  "failure": {
++   "input": "[3, 9, 20, None, None, 15, 7]",
++   "expected": "3",
++   "got": "2"
++  }
++ },
+  "maximum-points-you-can-obtain-from-cards": {
+   "line": 6,
+   "fixed": "        window += card_points[n - i] - card_points[k - i]",
+@@ -2518,6 +2639,17 @@
+    "got": "8"
+   }
+  },
++ "maximum-product-subarray": {
++  "line": 5,
++  "fixed": "        high, low = max(options), min(options)",
++  "broken": "        high, low = max(options), max(options)",
++  "why": "The wrong extreme is kept.",
++  "failure": {
++   "input": "[-2, 3, -4]",
++   "expected": "24",
++   "got": "3"
++  }
++ },
+  "maximum-subarray-sum": {
+   "line": 6,
+   "fixed": "        best = max(best, current)",
+@@ -3629,6 +3761,17 @@
+    "got": "-321"
+   }
+  },
++ "reverse-linked-list": {
++  "line": 4,
++  "fixed": "    while node != -1:",
++  "broken": "    while node == -1:",
++  "why": "The condition is inverted.",
++  "failure": {
++   "input": "[1, 2, 3, -1]",
++   "expected": "[-1, 0, 1, 2]",
++   "got": "[1, 2, 3, -1]"
++  }
++ },
+  "reverse-vowels-of-a-string": {
+   "line": 6,
+   "fixed": "        while left < right and chars[left] not in vowels:",
+@@ -4630,6 +4773,17 @@
+    "got": "'IndexError'"
+   }
+  },
++ "unique-paths": {
++  "line": 5,
++  "fixed": "            row[col] += row[col - 1]",
++  "broken": "            row[col] += row[col]",
++  "why": "A needed - 1 is missing, so the result is off by one.",
++  "failure": {
++   "input": "3, 7",
++   "expected": "28",
++   "got": "4"
++  }
++ },
+  "valid-anagram": {
+   "line": 2,
+   "fixed": "    if len(s) != len(t):",
+@@ -4685,6 +4839,17 @@
+    "got": "True"
+   }
+  },
++ "validate-binary-search-tree": {
++  "line": 24,
++  "fixed": "            return True",
++  "broken": "            return False",
++  "why": "The wrong boolean is returned.",
++  "failure": {
++   "input": "[2, 1, 3]",
++   "expected": "True",
++   "got": "False"
++  }
++ },
+  "vertical-bar-chart": {
+   "line": 3,
+   "fixed": "    for level in range(max(values, default=0), 0, -1):",
+@@ -4762,6 +4927,17 @@
+    "got": "0"
+   }
+  },
++ "word-break": {
++  "line": 5,
++  "fixed": "        ok[end] = any(ok[start] and s[start:end] in known for start in range(end))",
++  "broken": "        ok[end] = any(ok[start] or s[start:end] in known for start in range(end))",
++  "why": "Both conditions must hold, not just one.",
++  "failure": {
++   "input": "'catsandog', ['cats', 'dog', 'sand', 'and', 'cat']",
++   "expected": "False",
++   "got": "True"
++  }
++ },
+  "word-pattern": {
+   "line": 8,
+   "fixed": "        if letter_to_word.get(letter, word) != word or word_to_letter.get(word, letter) != letter:",
+diff --git a/pyverse/topics/browse.py b/pyverse/topics/browse.py
+index ddf2b60..1a04353 100644
+--- a/pyverse/topics/browse.py
++++ b/pyverse/topics/browse.py
+@@ -24,6 +24,7 @@ SECTIONS: list[tuple[str, list[str]]] = [
+         "Arrays & Hashing", "Two Pointers", "Sliding Window", "Stack",
+         "Binary Search", "Sorting", "Linked Lists", "Recursion",
+         "Backtracking", "Bit Manipulation",
++        "Trees", "Tries", "Heaps", "Graphs", "Dynamic Programming",
+     ]),
+ ]
+ _ORDER = {t: (si, ti) for si, (_, ts) in enumerate(SECTIONS) for ti, t in enumerate(ts)}
+-- 
+2.43.0
+

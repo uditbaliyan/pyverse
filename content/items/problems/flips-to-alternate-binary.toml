@@ -1,0 +1,105 @@
+uid = "problem:flips-to-alternate-binary"
+slug = "flips-to-alternate-binary"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Fewest Flips to Alternate"
+function_name = "min_flips"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Counting", "Strings"]
+techniques = ["Running Counter"]
+constraints = ["1 <= s.length <= 10^5", "s contains only 0 and 1."]
+description = "<p>One flip changes a single bit. Return the fewest flips that make no two neighbouring bits of <code>s</code> equal.</p>"
+starter_code = '''
+def min_flips(s: str) -> int:
+    # Fewest flips to make bits alternate.
+    pass
+'''
+solution_code = '''
+def min_flips(s: str) -> int:
+    wrong = 0
+    for i, ch in enumerate(s):
+        if ch != "01"[i % 2]:
+            wrong += 1
+    return min(wrong, len(s) - wrong)
+'''
+
+[[examples]]
+input = "s = '001'"
+output = "1"
+
+[[examples]]
+input = "s = '0001010111'"
+output = "2"
+
+[[hints]]
+text = "<p>How many alternating strings of this length exist?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Only two: starting with 0 or with 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count mismatches against one; the other count is n minus that.</p>"
+
+[[approaches]]
+name = "Compare both targets"
+description = "<p>Build the two patterns.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+code = '''
+def min_flips(s: str) -> int:
+    targets = (("01" * len(s))[:len(s)], ("10" * len(s))[:len(s)])
+    return min(sum(a != b for a, b in zip(s, t)) for t in targets)
+'''
+pythonic = "<p>Repeat and slice to get a pattern of the right length.</p>"
+
+[[approaches]]
+name = "One counter"
+description = "<p>Mismatches with one pattern decide both.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>\"01\"[i % 2]</code> is the bit expected at position <code>i</code>.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Compare with the pattern starting at 0."
+
+[[trace_notes]]
+line = 6
+note = "Every match for one pattern is a mismatch for the other."
+
+[[trace_predictions]]
+line = 5
+question = "What is wrong after the first mismatch?"
+answer = "1"
+
+[[test_cases]]
+input = "'001'"
+expected_output = "1"
+
+[[test_cases]]
+input = "'0001010111'"
+expected_output = "2"
+
+[[test_cases]]
+input = "'0'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'1010'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'1111'"
+expected_output = "2"
+is_hidden = true
+
+[[test_cases]]
+input = "'0101'"
+expected_output = "0"
+is_hidden = true

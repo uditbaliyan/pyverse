@@ -1,0 +1,103 @@
+uid = "problem:duplicate-characters"
+slug = "duplicate-characters"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Duplicate Characters in a String"
+function_name = "duplicate_characters"
+function_signature = "(s: str) -> list[list]"
+trace_case = 1
+patterns = ["Hash Map", "Counting"]
+techniques = ["Dict Counting"]
+constraints = ["0 <= s.length <= 10^5"]
+description = "<p>Return a <code>[character, count]</code> pair for every character that occurs more than once in <code>s</code>. List them in the order the characters first appear.</p>"
+starter_code = '''
+def duplicate_characters(s: str) -> list[list]:
+    # [char, count] for characters seen more than once.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def duplicate_characters(s: str) -> list[list]:
+    counts = Counter(s)
+    return [[ch, total] for ch, total in counts.items() if total > 1]
+'''
+
+[[examples]]
+input = "s = 'success'"
+output = "[['s', 3], ['c', 2]]"
+
+[[examples]]
+input = "s = 'programming'"
+output = "[['r', 2], ['g', 2], ['m', 2]]"
+
+[[hints]]
+text = "<p>Count first, decide afterwards.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A dict remembers insertion order.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Filter the tallies to counts above 1.</p>"
+
+[[approaches]]
+name = "Count each distinct character"
+description = "<p>Call str.count per character.</p>"
+time_complexity = "O(n·d)"
+space_complexity = "O(d)"
+code = '''
+def duplicate_characters(s: str) -> list[list]:
+    return [[ch, s.count(ch)] for ch in dict.fromkeys(s) if s.count(ch) > 1]
+'''
+pythonic = "<p><code>dict.fromkeys</code> removes repeats and keeps order.</p>"
+
+[[approaches]]
+name = "Counter"
+description = "<p>One pass of counting.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(d)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> keeps keys in first-seen order.</p>"
+
+[[trace_notes]]
+line = 4
+note = "One pass tallies every character."
+
+[[trace_notes]]
+line = 5
+note = "Keep only the repeated ones."
+
+[[trace_predictions]]
+line = 4
+question = "How many times is 's' counted in 'success'?"
+answer = "3"
+
+[[test_cases]]
+input = "'success'"
+expected_output = "[['s', 3], ['c', 2]]"
+
+[[test_cases]]
+input = "'programming'"
+expected_output = "[['r', 2], ['g', 2], ['m', 2]]"
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "''"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "[['a', 4]]"
+is_hidden = true
+
+[[test_cases]]
+input = "'a a '"
+expected_output = "[['a', 2], [' ', 2]]"
+is_hidden = true

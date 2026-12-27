@@ -1,0 +1,116 @@
+uid = "problem:customers-who-found-no-computer"
+slug = "customers-who-found-no-computer"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Customers Who Found No Computer"
+function_name = "turned_away"
+function_signature = "(computers: int, log: str) -> int"
+trace_case = 1
+patterns = ["Simulation", "Hash Set"]
+techniques = ["Set"]
+constraints = ["1 <= computers <= 100", "Each letter in log appears exactly twice: arrival, then departure."]
+description = "<p>A cafe has <code>computers</code> machines. In <code>log</code>, a letter's first appearance is that customer arriving and the second is them leaving. An arriving customer takes a free machine or leaves at once without one, never to get one later.</p><p>Return how many customers got no computer.</p>"
+starter_code = '''
+def turned_away(computers: int, log: str) -> int:
+    # Count customers who arrived when all machines were busy.
+    pass
+'''
+solution_code = '''
+def turned_away(computers: int, log: str) -> int:
+    seated, refused = set(), set()
+    for ch in log:
+        if ch in seated:
+            seated.remove(ch)
+        elif ch in refused:
+            continue
+        elif len(seated) < computers:
+            seated.add(ch)
+        else:
+            refused.add(ch)
+    return len(refused)
+'''
+
+[[examples]]
+input = "computers = 1, log = 'ABCBCA'"
+output = "2"
+
+[[examples]]
+input = "computers = 2, log = 'ABBAJJKZKZ'"
+output = "0"
+
+[[hints]]
+text = "<p>Track who is using a machine.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A second appearance frees a machine only if that customer had one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count arrivals that find the set full.</p>"
+
+[[approaches]]
+name = "Recount the prefix"
+description = "<p>Rebuild who is seated at each step.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def turned_away(computers: int, log: str) -> int:
+    seated, refused = [], []
+    for ch in log:
+        if ch in seated:
+            seated.remove(ch)
+        elif ch not in refused:
+            (seated if len(seated) < computers else refused).append(ch)
+    return len(refused)
+'''
+pythonic = "<p>A conditional expression can choose which list to append to.</p>"
+
+[[approaches]]
+name = "Two sets"
+description = "<p>Constant-time membership.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>continue</code> ignores the departure of someone never seated.</p>"
+
+[[trace_notes]]
+line = 9
+note = "A machine is free."
+
+[[trace_notes]]
+line = 11
+note = "All machines are busy."
+
+[[trace_predictions]]
+line = 9
+question = "Who sits down first in 'ABBAJJKZKZ'?"
+answer = "'A'"
+
+[[test_cases]]
+input = "1, 'ABCBCA'"
+expected_output = "2"
+
+[[test_cases]]
+input = "2, 'ABBAJJKZKZ'"
+expected_output = "0"
+
+[[test_cases]]
+input = "3, 'GACCBDDBAGEE'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 'ABCBCADEED'"
+expected_output = "3"
+is_hidden = true
+
+[[test_cases]]
+input = "5, ''"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "1, 'AA'"
+expected_output = "0"
+is_hidden = true

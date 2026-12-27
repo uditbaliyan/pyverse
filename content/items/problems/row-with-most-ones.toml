@@ -1,0 +1,108 @@
+uid = "problem:row-with-most-ones"
+slug = "row-with-most-ones"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Row With the Most Ones"
+difficulty = "medium"
+function_name = "row_with_most_ones"
+function_signature = "(matrix: list[list[int]]) -> int"
+trace_case = 1
+patterns = ["Binary Search", "Matrix"]
+techniques = ["Index Arithmetic"]
+constraints = ["1 <= rows, columns <= 400", "Each row is sorted and holds only 0 and 1."]
+description = "<p>Each row of <code>matrix</code> contains 0s followed by 1s. Return the index of the row with the most 1s. On a tie return the smallest index; if there is no 1 at all, return <code>-1</code>.</p>"
+starter_code = '''
+def row_with_most_ones(matrix: list[list[int]]) -> int:
+    # Index of the first row with the most 1s, or -1.
+    pass
+'''
+solution_code = '''
+def row_with_most_ones(matrix: list[list[int]]) -> int:
+    edge = len(matrix[0])
+    best = -1
+    for index, row in enumerate(matrix):
+        while edge > 0 and row[edge - 1] == 1:
+            edge -= 1
+            best = index
+    return best
+'''
+
+[[examples]]
+input = "matrix = [[0, 1, 1, 1], [0, 0, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0]]"
+output = "2"
+
+[[examples]]
+input = "matrix = [[0, 0], [0, 0]]"
+output = "-1"
+
+[[hints]]
+text = "<p>Sorted rows mean the 1s are all at the end.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Start at the top-right corner and only ever move left or down.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>While the current row has a 1 just left of the boundary, move the boundary left and record this row.</p>"
+
+[[approaches]]
+name = "Sum every row"
+description = "<p>Count the ones in each row.</p>"
+time_complexity = "O(rc)"
+space_complexity = "O(r)"
+code = '''
+def row_with_most_ones(matrix: list[list[int]]) -> int:
+    counts = [sum(row) for row in matrix]
+    return counts.index(max(counts)) if any(counts) else -1
+'''
+pythonic = "<p><code>list.index</code> returns the first position, which settles ties.</p>"
+
+[[approaches]]
+name = "Staircase walk"
+description = "<p>The boundary column only moves left across all rows.</p>"
+time_complexity = "O(r + c)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>enumerate</code> supplies the row index to record.</p>"
+
+[[trace_notes]]
+line = 6
+note = "This row reaches further left than any before."
+
+[[trace_notes]]
+line = 7
+note = "Only a strict improvement changes the answer."
+
+[[trace_predictions]]
+line = 7
+question = "Which row is recorded first?"
+answer = "0"
+
+[[test_cases]]
+input = "[[0, 1, 1, 1], [0, 0, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0]]"
+expected_output = "2"
+
+[[test_cases]]
+input = "[[0, 0], [0, 0]]"
+expected_output = "-1"
+
+[[test_cases]]
+input = "[[1]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 1], [0, 1]]"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[[0, 0, 0], [0, 0, 1]]"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 1], [1, 1], [0, 1]]"
+expected_output = "0"
+is_hidden = true

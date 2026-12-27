@@ -1,0 +1,117 @@
+uid = "problem:longest-common-subsequence"
+slug = "longest-common-subsequence"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "Longest Common Subsequence"
+difficulty = "medium"
+function_name = "common_length"
+function_signature = "(a: str, b: str) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming", "Strings"]
+techniques = ["Index Arithmetic"]
+constraints = ["0 <= a.length, b.length <= 1000"]
+description = "<p>Return the length of the longest subsequence that <code>a</code> and <code>b</code> share. A subsequence keeps order but may skip characters.</p>"
+starter_code = '''
+def common_length(a: str, b: str) -> int:
+    # Length of the longest common subsequence.
+    pass
+'''
+solution_code = '''
+def common_length(a: str, b: str) -> int:
+    previous = [0] * (len(b) + 1)
+    for x in a:
+        current = [0]
+        for j, y in enumerate(b):
+            if x == y:
+                current.append(previous[j] + 1)
+            else:
+                current.append(max(previous[j + 1], current[j]))
+        previous = current
+    return previous[-1]
+'''
+
+[[examples]]
+input = "a = 'abcde', b = 'ace'"
+output = "3"
+
+[[examples]]
+input = "a = 'abc', b = 'abc'"
+output = "3"
+
+[[hints]]
+text = "<p>Compare the last characters.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Equal: extend the answer for both shorter prefixes. Unequal: drop one of them.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Keep only the previous row of the table.</p>"
+
+[[approaches]]
+name = "Try all subsequences"
+description = "<p>Check each subsequence of a inside b.</p>"
+time_complexity = "O(2ⁿ·m)"
+space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def common_length(a: str, b: str) -> int:
+    for size in range(len(a), 0, -1):
+        for picked in combinations(a, size):
+            rest = iter(b)
+            if all(ch in rest for ch in picked):
+                return size
+    return 0
+'''
+pythonic = "<p><code>ch in rest</code> consumes an iterator, which checks order.</p>"
+
+[[approaches]]
+name = "Rolling row"
+description = "<p>Prefix table, one row at a time.</p>"
+time_complexity = "O(mn)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>current</code> grows one cell per character of <code>b</code>.</p>"
+
+[[trace_notes]]
+line = 7
+note = "A shared character extends the diagonal."
+
+[[trace_notes]]
+line = 10
+note = "Move to the next row."
+
+[[trace_predictions]]
+line = 7
+question = "What value does the first match give?"
+answer = "1"
+
+[[test_cases]]
+input = "'abcde', 'ace'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'abc', 'abc'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'abc', 'def'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'', 'a'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "'aggtab', 'gxtxayb'"
+expected_output = "4"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa', 'aa'"
+expected_output = "2"
+is_hidden = true

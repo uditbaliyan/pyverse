@@ -1,0 +1,120 @@
+uid = "problem:rearrange-so-neighbours-differ"
+slug = "rearrange-so-neighbours-differ"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Rearrange So Neighbours Differ"
+difficulty = "medium"
+function_name = "rearrange"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Greedy", "Counting"]
+techniques = ["Greedy", "Dict Counting"]
+constraints = ["1 <= s.length <= 500", "s consists of lowercase letters."]
+description = "<p>Rearrange <code>s</code> so that no two neighbouring characters are equal. Return the <strong>lexicographically smallest</strong> such arrangement, or an empty string if none exists.</p>"
+starter_code = '''
+def rearrange(s: str) -> str:
+    # Smallest arrangement with no equal neighbours, or ''.
+    pass
+'''
+solution_code = '''
+from collections import Counter
+
+def rearrange(s: str) -> str:
+    counts = Counter(s)
+    if max(counts.values()) > (len(s) + 1) // 2:
+        return ""
+    result = []
+    last = ""
+    for left in range(len(s), 0, -1):
+        forced = [c for c in counts if counts[c] * 2 > left]
+        if forced:
+            pick = forced[0]
+        else:
+            pick = min(c for c in counts if counts[c] and c != last)
+        result.append(pick)
+        counts[pick] -= 1
+        last = pick
+    return "".join(result)
+'''
+
+[[examples]]
+input = "s = 'aabbc'"
+output = "'ababc'"
+
+[[examples]]
+input = "s = 'aaab'"
+output = "''"
+
+[[hints]]
+text = "<p>It is possible only if no letter fills more than half, rounded up.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Build left to right, taking the smallest letter that keeps the rest possible.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>A letter that fills more than half of what remains must be taken now.</p>"
+
+[[approaches]]
+name = "All permutations"
+description = "<p>Filter and take the minimum.</p>"
+time_complexity = "O(n·n!)"
+space_complexity = "O(n·n!)"
+code = '''
+from itertools import permutations
+
+def rearrange(s: str) -> str:
+    valid = ("".join(p) for p in permutations(s) if all(x != y for x, y in zip(p, p[1:])))
+    return min(valid, default="")
+'''
+pythonic = "<p><code>zip(p, p[1:])</code> pairs neighbours.</p>"
+
+[[approaches]]
+name = "Greedy with a feasibility rule"
+description = "<p>Force the dominant letter when needed.</p>"
+time_complexity = "O(26n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>Counter</code> holds what is still unplaced.</p>"
+
+[[trace_notes]]
+line = 5
+note = "Too many copies of one letter makes it impossible."
+
+[[trace_notes]]
+line = 10
+note = "More than half of the remainder: it cannot wait."
+
+[[trace_predictions]]
+line = 15
+question = "Which letter is placed first for 'aabbc'?"
+answer = "'a'"
+
+[[test_cases]]
+input = "'aabbc'"
+expected_output = "'ababc'"
+
+[[test_cases]]
+input = "'aaab'"
+expected_output = "''"
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'aab'"
+expected_output = "'aba'"
+is_hidden = true
+
+[[test_cases]]
+input = "'baaba'"
+expected_output = "'ababa'"
+is_hidden = true
+
+[[test_cases]]
+input = "'zzyx'"
+expected_output = "'xzyz'"
+is_hidden = true

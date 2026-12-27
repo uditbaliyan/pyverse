@@ -1,0 +1,128 @@
+uid = "problem:remove-adjacent-runs-repeatedly"
+slug = "remove-adjacent-runs-repeatedly"
+subject = "dsa/stack"
+topic = "practice/stack"
+title = "Remove Repeated Runs Until Stable"
+difficulty = "medium"
+function_name = "remove_runs"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Simulation", "Strings"]
+techniques = ["Iteration"]
+constraints = ["0 <= s.length <= 2000"]
+description = "<p>In one round, delete <strong>every</strong> run of two or more equal neighbouring characters, all at once. Repeat on the new string until no run remains, and return what is left.</p>"
+starter_code = '''
+def remove_runs(s: str) -> str:
+    # Delete all runs of length >= 2 per round until none remain.
+    pass
+'''
+solution_code = '''
+from itertools import groupby
+
+def remove_runs(s: str) -> str:
+    changed = True
+    while changed:
+        kept = []
+        for ch, run in groupby(s):
+            if len(list(run)) == 1:
+                kept.append(ch)
+        shorter = "".join(kept)
+        changed = shorter != s
+        s = shorter
+    return s
+'''
+
+[[examples]]
+input = "s = 'azxxzy'"
+output = "'ay'"
+
+[[examples]]
+input = "s = 'geeksforgeeg'"
+output = "'gksfor'"
+
+[[hints]]
+text = "<p>Do one round at a time.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A character survives a round if it differs from both neighbours.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop when a round changes nothing.</p>"
+
+[[approaches]]
+name = "Neighbour test"
+description = "<p>Keep characters unlike both neighbours.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def remove_runs(s: str) -> str:
+    while True:
+        kept = "".join(c for i, c in enumerate(s)
+                       if s[i - 1:i] != c and s[i + 1:i + 2] != c)
+        if kept == s:
+            return s
+        s = kept
+'''
+pythonic = "<p>Slices are safe at both ends, unlike indexing.</p>"
+
+[[approaches]]
+name = "Group the runs"
+description = "<p><code>groupby</code> yields each run once.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic_code = '''
+from itertools import groupby
+
+def remove_runs(s: str) -> str:
+    changed = True
+    while changed:
+        shorter = "".join(ch for ch, run in groupby(s) if len(list(run)) == 1)
+        changed = shorter != s
+        s = shorter
+    return s
+'''
+pythonic = "<p><code>groupby</code> groups equal neighbours only.</p>"
+
+[[trace_notes]]
+line = 8
+note = "Single characters survive this round."
+
+[[trace_notes]]
+line = 4
+note = "Another round is needed only if something was removed."
+
+[[trace_predictions]]
+line = 10
+question = "What remains after round one of 'azxxzy'?"
+answer = "'azzy'"
+
+[[test_cases]]
+input = "'azxxzy'"
+expected_output = "'ay'"
+
+[[test_cases]]
+input = "'geeksforgeeg'"
+expected_output = "'gksfor'"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'aaaa'"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'abc'"
+expected_output = "'abc'"
+is_hidden = true
+
+[[test_cases]]
+input = "'acaaabbbacdddd'"
+expected_output = "'acac'"
+is_hidden = true

@@ -1,0 +1,113 @@
+uid = "problem:zero-one-knapsack"
+slug = "zero-one-knapsack"
+subject = "dsa/dynamic-programming"
+topic = "practice/dynamic-programming"
+title = "0/1 Knapsack"
+difficulty = "medium"
+function_name = "knapsack"
+function_signature = "(weights: list[int], values: list[int], capacity: int) -> int"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["Reverse Iteration"]
+constraints = ["1 <= weights.length == values.length <= 100", "1 <= weights[i] <= 1000", "0 <= values[i] <= 1000", "0 <= capacity <= 1000"]
+description = "<p>Item <code>i</code> weighs <code>weights[i]</code> and is worth <code>values[i]</code>. Each item is either taken once or left.</p><p>Return the largest total value whose total weight does not exceed <code>capacity</code>.</p>"
+starter_code = '''
+def knapsack(weights: list[int], values: list[int], capacity: int) -> int:
+    # Best total value within capacity; each item at most once.
+    pass
+'''
+solution_code = '''
+def knapsack(weights: list[int], values: list[int], capacity: int) -> int:
+    best = [0] * (capacity + 1)
+    for weight, value in zip(weights, values):
+        for c in range(capacity, weight - 1, -1):
+            best[c] = max(best[c], best[c - weight] + value)
+    return best[capacity]
+'''
+
+[[examples]]
+input = "weights = [1, 2, 3], values = [10, 15, 40], capacity = 6"
+output = "65"
+
+[[examples]]
+input = "weights = [4, 5, 1], values = [1, 2, 3], capacity = 4"
+output = "3"
+
+[[hints]]
+text = "<p>For each item there are two choices: take it or not.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Let best[c] be the best value with capacity c using the items seen so far.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Update c from high to low so an item is not counted twice.</p>"
+
+[[approaches]]
+name = "Every subset"
+description = "<p>Try all selections of items.</p>"
+time_complexity = "O(2ⁿ·n)"
+space_complexity = "O(n)"
+code = '''
+from itertools import combinations
+
+def knapsack(weights: list[int], values: list[int], capacity: int) -> int:
+    items = list(zip(weights, values))
+    return max(
+        sum(v for _, v in pick)
+        for size in range(len(items) + 1)
+        for pick in combinations(items, size)
+        if sum(w for w, _ in pick) <= capacity
+    )
+'''
+pythonic = "<p><code>zip</code> keeps each weight with its value.</p>"
+
+[[approaches]]
+name = "One-row table"
+description = "<p>Reuse a single row, filled from the right.</p>"
+time_complexity = "O(n·capacity)"
+space_complexity = "O(capacity)"
+is_optimal = true
+pythonic = "<p>Iterating <code>range</code> downwards means <code>best[c - weight]</code> still refers to the previous item's row.</p>"
+
+[[trace_notes]]
+line = 2
+note = "With no items, every capacity is worth 0."
+
+[[trace_notes]]
+line = 5
+note = "Skip the item, or take it on top of the best for the remaining room."
+
+[[trace_predictions]]
+line = 5
+question = "What is best[capacity] after the first update with the item (1, 10)?"
+answer = "10"
+
+[[test_cases]]
+input = "[1, 2, 3], [10, 15, 40], 6"
+expected_output = "65"
+
+[[test_cases]]
+input = "[4, 5, 1], [1, 2, 3], 4"
+expected_output = "3"
+
+[[test_cases]]
+input = "[5], [10], 4"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[2, 2, 2], [5, 5, 5], 0"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 4, 5], [30, 50, 60], 8"
+expected_output = "90"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 1, 1], [1, 2, 3], 2"
+expected_output = "5"
+is_hidden = true

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import re
+
 from django.http import Http404
 from django.shortcuts import render
 
@@ -249,8 +251,15 @@ def paths() -> list[str]:
     return [base] + [f"{base}{a['slug']}/" for a in ALGORITHMS]
 
 
+def complexity(cost: str) -> str:
+    """``"O(n log n) average"`` -> ``"O(n log n)"``, for the filter."""
+    found = re.match(r"O\([^)]*\)", cost)
+    return found[0] if found else "Other"
+
+
 def index(request):
-    return render(request, "playground/visualizers.html", {"rows": ALGORITHMS})
+    rows = [{**a, "complexity": complexity(a["cost"])} for a in ALGORITHMS]
+    return render(request, "playground/visualizers.html", {"rows": rows})
 
 
 def detail(request, slug):

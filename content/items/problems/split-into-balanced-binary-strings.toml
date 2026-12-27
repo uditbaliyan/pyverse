@@ -1,0 +1,115 @@
+uid = "problem:split-into-balanced-binary-strings"
+slug = "split-into-balanced-binary-strings"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Split Into Balanced Binary Strings"
+function_name = "balanced_pieces"
+function_signature = "(s: str) -> int"
+trace_case = 1
+patterns = ["Greedy", "Counting"]
+techniques = ["Running Counter"]
+constraints = ["1 <= s.length <= 10^5", "s contains only 0 and 1."]
+description = "<p>Cut the binary string <code>s</code> into consecutive pieces that each contain equally many 0s and 1s. Return the largest number of pieces, or <code>-1</code> if it cannot be done.</p>"
+starter_code = '''
+def balanced_pieces(s: str) -> int:
+    # Most balanced pieces, or -1.
+    pass
+'''
+solution_code = '''
+def balanced_pieces(s: str) -> int:
+    balance = pieces = 0
+    for ch in s:
+        balance += 1 if ch == "1" else -1
+        if balance == 0:
+            pieces += 1
+    return pieces if balance == 0 else -1
+'''
+
+[[examples]]
+input = "s = '0100110101'"
+output = "4"
+
+[[examples]]
+input = "s = '0111100010'"
+output = "3"
+
+[[hints]]
+text = "<p>Track the difference between ones and zeros.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Cutting as soon as a piece balances is never worse.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Count the returns to zero; the final balance must be zero.</p>"
+
+[[approaches]]
+name = "Try every first cut"
+description = "<p>Recurse on each balanced prefix.</p>"
+time_complexity = "Exponential"
+space_complexity = "O(n)"
+code = '''
+def balanced_pieces(s: str) -> int:
+    def solve(start):
+        if start == len(s):
+            return 0
+        best = float("-inf")
+        for end in range(start + 2, len(s) + 1, 2):
+            part = s[start:end]
+            if part.count("0") == part.count("1"):
+                best = max(best, 1 + solve(end))
+        return best
+    total = solve(0)
+    return -1 if total == float("-inf") else total
+'''
+pythonic = "<p>Stepping by 2 skips odd lengths, which can never balance.</p>"
+
+[[approaches]]
+name = "Running balance"
+description = "<p>Count how often the balance returns to zero.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p>A conditional expression turns each character into +1 or -1.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Ones raise the balance, zeros lower it."
+
+[[trace_notes]]
+line = 6
+note = "A balanced piece just ended."
+
+[[trace_predictions]]
+line = 6
+question = "How many pieces after the first return to zero?"
+answer = "1"
+
+[[test_cases]]
+input = "'0100110101'"
+expected_output = "4"
+
+[[test_cases]]
+input = "'0111100010'"
+expected_output = "3"
+
+[[test_cases]]
+input = "'0000'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'01'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "'1'"
+expected_output = "-1"
+is_hidden = true
+
+[[test_cases]]
+input = "'111000'"
+expected_output = "1"
+is_hidden = true

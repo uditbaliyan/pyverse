@@ -1,0 +1,120 @@
+uid = "problem:bellman-ford"
+slug = "bellman-ford"
+subject = "dsa/graphs"
+topic = "practice/graphs"
+title = "Bellman-Ford With Negative Edges"
+difficulty = "medium"
+function_name = "bellman_ford"
+function_signature = "(n: int, edges: list[list[int]], source: int) -> list[int | None]"
+trace_case = 1
+patterns = ["Dynamic Programming"]
+techniques = ["Early Exit"]
+constraints = ["1 <= n <= 500", "0 <= edges.length <= 5000", "-1000 <= weight <= 1000"]
+description = "<p>A directed graph has vertices <code>0..n-1</code> and edges <code>[u, v, w]</code>; weights may be negative.</p><p>Return the shortest distance from <code>source</code> to each vertex, with <code>None</code> for unreachable ones. If a negative cycle can be reached from <code>source</code>, return <code>[]</code>.</p>"
+starter_code = '''
+def bellman_ford(n: int, edges: list[list[int]], source: int) -> list[int | None]:
+    # Distances (None if unreachable), or [] for a reachable negative cycle.
+    pass
+'''
+solution_code = '''
+def bellman_ford(n: int, edges: list[list[int]], source: int) -> list[int | None]:
+    dist = [None] * n
+    dist[source] = 0
+    for _ in range(n):
+        changed = False
+        for u, v, w in edges:
+            if dist[u] is not None and (dist[v] is None or dist[u] + w < dist[v]):
+                dist[v] = dist[u] + w
+                changed = True
+        if not changed:
+            return dist
+    return []
+'''
+
+[[examples]]
+input = "n = 4, edges = [[0, 1, 4], [0, 2, 5], [2, 1, -3], [1, 3, 2]], source = 0"
+output = "[0, 2, 5, 4]"
+
+[[examples]]
+input = "n = 3, edges = [[0, 1, 1], [1, 2, -1], [2, 0, -1]], source = 0"
+output = "[]"
+
+[[hints]]
+text = "<p>A shortest path without cycles uses at most n - 1 edges.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Relax every edge n - 1 times.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>If one more round still improves something, there is a negative cycle.</p>"
+
+[[approaches]]
+name = "Best walk by length"
+description = "<p>Compute the best distance using at most k edges for each k up to n.</p>"
+time_complexity = "O(n·e)"
+space_complexity = "O(n²)"
+code = '''
+def bellman_ford(n: int, edges: list[list[int]], source: int) -> list[int | None]:
+    inf = float("inf")
+    rows = [[0 if v == source else inf for v in range(n)]]
+    for _ in range(n):
+        row = list(rows[-1])
+        for u, v, w in edges:
+            row[v] = min(row[v], rows[-1][u] + w)
+        rows.append(row)
+    if rows[-1] != rows[-2]:
+        return []
+    return [None if d == inf else d for d in rows[-1]]
+'''
+pythonic = "<p>Keeping every row shows the dynamic programme directly.</p>"
+
+[[approaches]]
+name = "Relax with early stop"
+description = "<p>Stop when a full round changes nothing.</p>"
+time_complexity = "O(n·e)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>A boolean flag ends the loop early; reaching the end of all n rounds proves a negative cycle.</p>"
+
+[[trace_notes]]
+line = 8
+note = "A shorter route to v was found through u."
+
+[[trace_notes]]
+line = 11
+note = "Nothing improved, so the distances are final."
+
+[[trace_predictions]]
+line = 8
+question = "What distance does vertex 1 get first?"
+answer = "4"
+
+[[test_cases]]
+input = "4, [[0, 1, 4], [0, 2, 5], [2, 1, -3], [1, 3, 2]], 0"
+expected_output = "[0, 2, 5, 4]"
+
+[[test_cases]]
+input = "3, [[0, 1, 1], [1, 2, -1], [2, 0, -1]], 0"
+expected_output = "[]"
+
+[[test_cases]]
+input = "1, [], 0"
+expected_output = "[0]"
+is_hidden = true
+
+[[test_cases]]
+input = "3, [[1, 2, -5]], 0"
+expected_output = "[0, None, None]"
+is_hidden = true
+
+[[test_cases]]
+input = "4, [[1, 2, -1], [2, 1, -1], [0, 3, 2]], 0"
+expected_output = "[0, None, None, 2]"
+is_hidden = true
+
+[[test_cases]]
+input = "2, [[0, 0, -1]], 0"
+expected_output = "[]"
+is_hidden = true

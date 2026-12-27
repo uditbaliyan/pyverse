@@ -1,0 +1,109 @@
+uid = "problem:three-way-partition"
+slug = "three-way-partition"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Three-Way Partition Around a Value"
+difficulty = "medium"
+function_name = "partition_around"
+function_signature = "(nums: list[int], pivot: int) -> list[int]"
+trace_case = 1
+patterns = ["Two Pointers"]
+techniques = ["Stable Partition", "Partitioning"]
+constraints = ["1 <= nums.length <= 10^5", "-10^9 <= nums[i], pivot <= 10^9"]
+description = "<p>Return the values of <code>nums</code> rearranged into three blocks: those less than <code>pivot</code>, then those equal to it, then those greater.</p><p>Keep the original order inside every block.</p>"
+starter_code = '''
+def partition_around(nums: list[int], pivot: int) -> list[int]:
+    # Blocks: < pivot, == pivot, > pivot, each in original order.
+    pass
+'''
+solution_code = '''
+def partition_around(nums: list[int], pivot: int) -> list[int]:
+    less, same, more = [], [], []
+    for value in nums:
+        if value < pivot:
+            less.append(value)
+        elif value == pivot:
+            same.append(value)
+        else:
+            more.append(value)
+    return less + same + more
+'''
+
+[[examples]]
+input = "nums = [9, 12, 10, 3, 14, 10, 5], pivot = 10"
+output = "[9, 3, 5, 10, 10, 12, 14]"
+
+[[examples]]
+input = "nums = [1, 2, 3], pivot = 0"
+output = "[1, 2, 3]"
+
+[[hints]]
+text = "<p>Each value belongs to exactly one of three groups.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Append each value to the list for its group, then join the lists.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Use three lists and return <code>less + same + more</code>.</p>"
+
+[[approaches]]
+name = "Stable sort by group"
+description = "<p>Sort using only the group number as the key.</p>"
+time_complexity = "O(n log n)"
+space_complexity = "O(n)"
+code = '''
+def partition_around(nums: list[int], pivot: int) -> list[int]:
+    return sorted(nums, key=lambda x: (x > pivot) - (x < pivot))
+'''
+pythonic = "<p>Python's sort is stable, so equal keys stay in their original order. The key is -1, 0 or 1.</p>"
+
+[[approaches]]
+name = "Three buckets"
+description = "<p>One pass that routes each value to its block.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Three empty lists are created by unpacking a tuple of list literals.</p>"
+
+[[trace_notes]]
+line = 4
+note = "Every value gets exactly one destination."
+
+[[trace_notes]]
+line = 10
+note = "Concatenation fixes the block order."
+
+[[trace_predictions]]
+line = 5
+question = "What is the first value smaller than 10?"
+answer = "9"
+
+[[test_cases]]
+input = "[9, 12, 10, 3, 14, 10, 5], 10"
+expected_output = "[9, 3, 5, 10, 10, 12, 14]"
+
+[[test_cases]]
+input = "[1, 2, 3], 0"
+expected_output = "[1, 2, 3]"
+
+[[test_cases]]
+input = "[1, 2, 3], 5"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[4, 4], 4"
+expected_output = "[4, 4]"
+is_hidden = true
+
+[[test_cases]]
+input = "[3, 1, 2], 2"
+expected_output = "[1, 2, 3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -9, 0], -1"
+expected_output = "[-9, -1, 0]"
+is_hidden = true

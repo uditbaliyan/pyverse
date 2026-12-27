@@ -1,0 +1,121 @@
+uid = "problem:symmetric-binary-tree"
+slug = "symmetric-binary-tree"
+subject = "dsa/trees"
+topic = "practice/trees"
+title = "Is the Tree a Mirror of Itself?"
+function_name = "is_symmetric"
+function_signature = "(root: list[int | None]) -> bool"
+trace_case = 1
+patterns = ["Recursion"]
+techniques = ["Recursion"]
+constraints = ["0 <= root.length <= 10^4", "-10^9 <= node value <= 10^9"]
+description = "<p>Return <code>True</code> if the left half of the tree is a mirror image of the right half, in both shape and values. An empty tree is symmetric.</p><p>The tree is given as a level-order list: index <code>0</code> is the root, the children of index <code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and <code>None</code> (or an index past the end) means no node.</p>"
+starter_code = '''
+def is_symmetric(root: list[int | None]) -> bool:
+    # True if the tree mirrors itself around the root.
+    pass
+'''
+solution_code = '''
+def is_symmetric(root: list[int | None]) -> bool:
+    def value(i):
+        return root[i] if i < len(root) else None
+
+    def mirror(a, b):
+        x, y = value(a), value(b)
+        if x is None or y is None:
+            return x is y
+        return x == y and mirror(2 * a + 1, 2 * b + 2) and mirror(2 * a + 2, 2 * b + 1)
+
+    return mirror(1, 2)
+'''
+
+[[examples]]
+input = "root = [1, 2, 2, 3, 4, 4, 3]"
+output = "True"
+
+[[examples]]
+input = "root = [1, 2, 2, None, 3, None, 3]"
+output = "False"
+
+[[hints]]
+text = "<p>Compare two subtrees at once rather than one.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Two subtrees mirror each other when their roots match and their children match crosswise.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Recurse on (left.left, right.right) and (left.right, right.left).</p>"
+
+[[approaches]]
+name = "Compare each level"
+description = "<p>Every level, padded with None, must read the same backwards.</p>"
+time_complexity = "O(2^h)"
+space_complexity = "O(2^h)"
+code = '''
+def is_symmetric(root: list[int | None]) -> bool:
+    start, width = 0, 1
+    while start < len(root):
+        level = root[start:start + width]
+        level += [None] * (width - len(level))
+        if level != level[::-1]:
+            return False
+        start, width = start + width, width * 2
+    return True
+'''
+pythonic = "<p>Multiplying <code>[None]</code> by the shortfall pads the last level to full width.</p>"
+
+[[approaches]]
+name = "Mirrored recursion"
+description = "<p>Walk two positions that mirror each other.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(h)"
+is_optimal = true
+pythonic = "<p><code>x is y</code> is true here only when both are <code>None</code>, and <code>and</code> stops at the first mismatch.</p>"
+
+[[trace_notes]]
+line = 9
+note = "Outer child pairs with outer child, inner with inner."
+
+[[trace_notes]]
+line = 11
+note = "The root itself always matches."
+
+[[trace_predictions]]
+line = 6
+question = "What are x and y on the first call?"
+answer = "2 and 2"
+
+[[test_cases]]
+input = "[1, 2, 2, 3, 4, 4, 3]"
+expected_output = "True"
+
+[[test_cases]]
+input = "[1, 2, 2, None, 3, None, 3]"
+expected_output = "False"
+
+[[test_cases]]
+input = "[]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 2, None, 3, 3]"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2]"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 0, 0, 0]"
+expected_output = "False"
+is_hidden = true

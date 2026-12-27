@@ -49,6 +49,20 @@ def items(kind: str) -> dict:
     return {row["slug"]: row for row in rows}
 
 
+# What a row's "group" means, for the kinds that have one.
+GROUP_LABELS = {"gotchas": "Section", "exercises": "Level", "algorithms": "Category"}
+LEVELS = ("Easy", "Medium", "Hard")
+
+
+def sections(kind: str) -> list[dict]:
+    """``[{"name", "rows"}]``; one unnamed section when a kind has no groups."""
+    found = {}
+    for row in items(kind).values():
+        found.setdefault(row.get("group", ""), []).append(row)
+    names = sorted(found, key=LEVELS.index) if kind == "exercises" else found
+    return [{"name": name, "rows": found[name]} for name in names]
+
+
 def paths() -> list[str]:
     return [f"/practice/{kind}/" for kind in KINDS]
 
@@ -61,7 +75,9 @@ def index(request, kind):
         "lede": lede,
         "credit": credit,
         "site": SITE,
-        "rows": items(kind).values(),
+        "total": len(items(kind)),
+        "sections": sections(kind),
+        "group_label": GROUP_LABELS.get(kind),
     }
     return render(request, "playground/collection_list.html", ctx)
 

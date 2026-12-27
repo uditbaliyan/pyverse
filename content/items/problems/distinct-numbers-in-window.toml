@@ -1,0 +1,112 @@
+uid = "problem:distinct-numbers-in-window"
+slug = "distinct-numbers-in-window"
+subject = "dsa/sliding-window"
+topic = "practice/sliding-window"
+title = "Distinct Numbers in Each Window"
+difficulty = "medium"
+function_name = "distinct_in_windows"
+function_signature = "(nums: list[int], k: int) -> list[int]"
+trace_case = 1
+patterns = ["Sliding Window", "Hash Map"]
+techniques = ["Dict Counting"]
+constraints = ["1 <= k <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"]
+description = "<p>Slide a window of width <code>k</code> across <code>nums</code> one step at a time. Return a list holding, for each window position from left to right, how many <strong>different</strong> values that window contains.</p>"
+starter_code = '''
+def distinct_in_windows(nums: list[int], k: int) -> list[int]:
+    # Count the different values in every window of width k.
+    pass
+'''
+solution_code = '''
+def distinct_in_windows(nums: list[int], k: int) -> list[int]:
+    counts: dict[int, int] = {}
+    result = []
+    for right, value in enumerate(nums):
+        counts[value] = counts.get(value, 0) + 1
+        if right >= k:
+            left = nums[right - k]
+            counts[left] -= 1
+            if counts[left] == 0:
+                del counts[left]
+        if right >= k - 1:
+            result.append(len(counts))
+    return result
+'''
+
+[[examples]]
+input = "nums = [1, 2, 1, 3, 4, 2, 3], k = 3"
+output = "[2, 3, 3, 3, 3]"
+
+[[examples]]
+input = "nums = [4, 4, 4, 4], k = 2"
+output = "[1, 1, 1]"
+
+[[hints]]
+text = "<p>Neighbouring windows share all but two elements. What actually changes between them?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Keep a count of each value in the window. Add the entering value and subtract the leaving one.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>When a count drops to zero, delete the key; <code>len(counts)</code> is then the answer for this window.</p>"
+
+[[approaches]]
+name = "Recount every window"
+description = "<p>Build a set from each slice and take its size.</p>"
+time_complexity = "O(n·k)"
+space_complexity = "O(k)"
+code = '''
+def distinct_in_windows(nums: list[int], k: int) -> list[int]:
+    return [len(set(nums[i:i + k])) for i in range(len(nums) - k + 1)]
+'''
+pythonic = "<p>A list comprehension over start positions; <code>set()</code> removes repeats.</p>"
+
+[[approaches]]
+name = "Sliding counts"
+description = "<p>Maintain how often each value occurs inside the window and update it as the window moves.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(k)"
+is_optimal = true
+pythonic = "<p><code>dict.get(value, 0)</code> handles a first sighting, and <code>del</code> keeps <code>len(counts)</code> equal to the number of distinct values.</p>"
+
+[[trace_notes]]
+line = 5
+note = "The entering value is counted before anything leaves."
+
+[[trace_notes]]
+line = 12
+note = "Only full windows are recorded; len(counts) is the distinct total."
+
+[[trace_predictions]]
+line = 12
+question = "What is appended for the first full window [1, 2, 1]?"
+answer = "2"
+
+[[test_cases]]
+input = "[1, 2, 1, 3, 4, 2, 3], 3"
+expected_output = "[2, 3, 3, 3, 3]"
+
+[[test_cases]]
+input = "[4, 4, 4, 4], 2"
+expected_output = "[1, 1, 1]"
+
+[[test_cases]]
+input = "[5], 1"
+expected_output = "[1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3], 3"
+expected_output = "[3]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, 2, 3, 4], 1"
+expected_output = "[1, 1, 1, 1]"
+is_hidden = true
+
+[[test_cases]]
+input = "[-1, -1, 0, -1], 2"
+expected_output = "[1, 2, 2]"
+is_hidden = true

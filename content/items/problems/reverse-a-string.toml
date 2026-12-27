@@ -1,0 +1,108 @@
+uid = "problem:reverse-a-string"
+slug = "reverse-a-string"
+subject = "dsa/two-pointers"
+topic = "practice/two-pointers"
+title = "Reverse a String"
+function_name = "reverse_string"
+function_signature = "(s: str) -> str"
+trace_case = 1
+patterns = ["Two Pointers", "Strings"]
+techniques = ["Swap"]
+constraints = ["0 <= s.length <= 10^5"]
+description = "<p>Return the characters of <code>s</code> in reverse order.</p>"
+starter_code = '''
+def reverse_string(s: str) -> str:
+    # Return s reversed.
+    pass
+'''
+solution_code = '''
+def reverse_string(s: str) -> str:
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left, right = left + 1, right - 1
+    return "".join(chars)
+'''
+
+[[examples]]
+input = "s = 'hello'"
+output = "'olleh'"
+
+[[examples]]
+input = "s = 'ab'"
+output = "'ba'"
+
+[[hints]]
+text = "<p>Which character ends up first?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Swap the two ends and move inward.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Turn the string into a list, swap with two indices, then join.</p>"
+
+[[approaches]]
+name = "Prepend each character"
+description = "<p>Build the result from the front.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(n)"
+code = '''
+def reverse_string(s: str) -> str:
+    result = ""
+    for ch in s:
+        result = ch + result
+    return result
+'''
+pythonic = "<p>Strings are immutable, so each step builds a new one.</p>"
+
+[[approaches]]
+name = "Two-pointer swap"
+description = "<p>Swap ends of a list copy.</p>"
+time_complexity = "O(n)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p>Tuple assignment swaps without a temporary; <code>join</code> rebuilds the string.</p>"
+
+[[trace_notes]]
+line = 2
+note = "A list can be changed in place; a string cannot."
+
+[[trace_notes]]
+line = 5
+note = "The outer pair trades places."
+
+[[trace_predictions]]
+line = 5
+question = "What is chars after the first swap of 'hello'?"
+answer = "['o', 'e', 'l', 'l', 'h']"
+
+[[test_cases]]
+input = "'hello'"
+expected_output = "'olleh'"
+
+[[test_cases]]
+input = "'ab'"
+expected_output = "'ba'"
+
+[[test_cases]]
+input = "''"
+expected_output = "''"
+is_hidden = true
+
+[[test_cases]]
+input = "'a'"
+expected_output = "'a'"
+is_hidden = true
+
+[[test_cases]]
+input = "'racecar'"
+expected_output = "'racecar'"
+is_hidden = true
+
+[[test_cases]]
+input = "'a b!'"
+expected_output = "'!b a'"
+is_hidden = true

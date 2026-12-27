@@ -1,0 +1,124 @@
+uid = "problem:count-word-paths-in-grid"
+slug = "count-word-paths-in-grid"
+subject = "dsa/backtracking"
+topic = "practice/backtracking"
+title = "Count the Paths Spelling a Word"
+difficulty = "medium"
+function_name = "count_word_paths"
+function_signature = "(grid: list[str], word: str) -> int"
+trace_case = 1
+patterns = ["Backtracking", "Matrix"]
+techniques = ["Backtracking", "Set"]
+constraints = ["1 <= rows, columns <= 8", "1 <= word.length <= 10"]
+description = "<p>A path moves up, down, left or right through the letter <code>grid</code> and never reuses a cell. Count the different paths that spell <code>word</code>.</p>"
+starter_code = '''
+def count_word_paths(grid: list[str], word: str) -> int:
+    # Count non-reusing 4-direction paths spelling word.
+    pass
+'''
+solution_code = '''
+def count_word_paths(grid: list[str], word: str) -> int:
+    used = set()
+
+    def walk(r, c, k):
+        if not (0 <= r < len(grid) and 0 <= c < len(grid[0])):
+            return 0
+        if (r, c) in used or grid[r][c] != word[k]:
+            return 0
+        if k == len(word) - 1:
+            return 1
+        used.add((r, c))
+        total = (walk(r + 1, c, k + 1) + walk(r - 1, c, k + 1)
+                 + walk(r, c + 1, k + 1) + walk(r, c - 1, k + 1))
+        used.remove((r, c))
+        return total
+
+    return sum(walk(r, c, 0) for r in range(len(grid)) for c in range(len(grid[0])))
+'''
+
+[[examples]]
+input = "grid = ['ab', 'ba'], word = 'ab'"
+output = "4"
+
+[[examples]]
+input = "grid = ['aaa'], word = 'aa'"
+output = "4"
+
+[[hints]]
+text = "<p>Start a search from every cell.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>A search matches one letter, then tries four neighbours.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Mark the cell while it is on the path and unmark it afterwards.</p>"
+
+[[approaches]]
+name = "Extend whole paths"
+description = "<p>Keep every partial path in a list.</p>"
+time_complexity = "O(rc·4^L)"
+space_complexity = "O(rc·4^L)"
+code = '''
+def count_word_paths(grid: list[str], word: str) -> int:
+    rows, cols = len(grid), len(grid[0])
+    paths = [[(r, c)] for r in range(rows) for c in range(cols) if grid[r][c] == word[0]]
+    for letter in word[1:]:
+        paths = [path + [(x, y)]
+                 for path in paths
+                 for x, y in ((path[-1][0] + 1, path[-1][1]), (path[-1][0] - 1, path[-1][1]),
+                              (path[-1][0], path[-1][1] + 1), (path[-1][0], path[-1][1] - 1))
+                 if 0 <= x < rows and 0 <= y < cols and grid[x][y] == letter and (x, y) not in path]
+    return len(paths)
+'''
+pythonic = "<p>Each round rebuilds the list one letter longer.</p>"
+
+[[approaches]]
+name = "Depth-first backtracking"
+description = "<p>One shared visited set.</p>"
+time_complexity = "O(rc·4^L)"
+space_complexity = "O(L)"
+is_optimal = true
+pythonic = "<p>A set of tuples records the cells on the current path.</p>"
+
+[[trace_notes]]
+line = 11
+note = "This cell is now part of the path."
+
+[[trace_notes]]
+line = 14
+note = "Free it for other paths."
+
+[[trace_predictions]]
+line = 11
+question = "Which cell is marked first?"
+answer = "(0, 0)"
+
+[[test_cases]]
+input = "['ab', 'ba'], 'ab'"
+expected_output = "4"
+
+[[test_cases]]
+input = "['aaa'], 'aa'"
+expected_output = "4"
+
+[[test_cases]]
+input = "['x'], 'x'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "['abc'], 'd'"
+expected_output = "0"
+is_hidden = true
+
+[[test_cases]]
+input = "['ab', 'cd'], 'abdc'"
+expected_output = "1"
+is_hidden = true
+
+[[test_cases]]
+input = "['aa', 'aa'], 'aaaa'"
+expected_output = "8"
+is_hidden = true

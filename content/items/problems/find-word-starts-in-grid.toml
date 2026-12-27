@@ -1,0 +1,137 @@
+uid = "problem:find-word-starts-in-grid"
+slug = "find-word-starts-in-grid"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "Find a Word Along Straight Lines"
+difficulty = "medium"
+function_name = "word_starts"
+function_signature = "(grid: list[str], word: str) -> list[list[int]]"
+trace_case = 1
+patterns = ["Matrix", "Searching"]
+techniques = ["Nested Loops"]
+constraints = ["1 <= rows, columns <= 50", "1 <= word.length <= 50"]
+description = "<p>A word may be read from a cell in any one of the 8 directions, in a straight line without wrapping. Return every <code>[row, column]</code> where <code>word</code> can start, in row-major order, listing each cell once.</p>"
+starter_code = '''
+def word_starts(grid: list[str], word: str) -> list[list[int]]:
+    # Start cells of word along any of 8 straight directions.
+    pass
+'''
+solution_code = '''
+def word_starts(grid: list[str], word: str) -> list[list[int]]:
+    rows, cols = len(grid), len(grid[0])
+    steps = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+
+    def fits(r, c, a, b):
+        for letter in word:
+            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] != letter:
+                return False
+            r, c = r + a, c + b
+        return True
+
+    found = []
+    for r in range(rows):
+        for c in range(cols):
+            if any(fits(r, c, a, b) for a, b in steps):
+                found.append([r, c])
+    return found
+'''
+
+[[examples]]
+input = "grid = ['ab', 'ba'], word = 'ab'"
+output = "[[0, 0], [1, 1]]"
+
+[[examples]]
+input = "grid = ['GEEKS', 'EXXXX', 'EXXXX', 'KXXXX'], word = 'GEEK'"
+output = "[[0, 0]]"
+
+[[hints]]
+text = "<p>Fix a start cell, then a direction.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>The k-th letter sits at (r + k·dr, c + k·dc).</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Stop a direction at the first mismatch or edge.</p>"
+
+[[approaches]]
+name = "Build each line"
+description = "<p>Collect the text in each direction and compare.</p>"
+time_complexity = "O(8·rc·L)"
+space_complexity = "O(L)"
+code = '''
+def word_starts(grid: list[str], word: str) -> list[list[int]]:
+    rows, cols, size = len(grid), len(grid[0]), len(word)
+    steps = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+    def line(r, c, a, b):
+        return "".join(grid[r + k * a][c + k * b] for k in range(size)
+                       if 0 <= r + k * a < rows and 0 <= c + k * b < cols)
+    return [[r, c] for r in range(rows) for c in range(cols)
+            if any(line(r, c, a, b) == word for a, b in steps)]
+'''
+pythonic = "<p>A short line near the edge cannot equal the word.</p>"
+
+[[approaches]]
+name = "Early exit per direction"
+description = "<p>Check letters one at a time.</p>"
+time_complexity = "O(8·rc·L)"
+space_complexity = "O(1) plus output"
+is_optimal = true
+pythonic_code = '''
+def word_starts(grid: list[str], word: str) -> list[list[int]]:
+    rows, cols = len(grid), len(grid[0])
+    steps = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+
+    def fits(r, c, a, b):
+        for letter in word:
+            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] != letter:
+                return False
+            r, c = r + a, c + b
+        return True
+
+    return [[r, c] for r in range(rows) for c in range(cols)
+            if any(fits(r, c, a, b) for a, b in steps)]
+'''
+pythonic = "<p><code>any</code> stops after the first direction that works.</p>"
+
+[[trace_notes]]
+line = 3
+note = "The eight neighbours, excluding staying put."
+
+[[trace_notes]]
+line = 16
+note = "At least one direction spells the word."
+
+[[trace_predictions]]
+line = 16
+question = "What is the first start cell?"
+answer = "[0, 0]"
+
+[[test_cases]]
+input = "['ab', 'ba'], 'ab'"
+expected_output = "[[0, 0], [1, 1]]"
+
+[[test_cases]]
+input = "['GEEKS', 'EXXXX', 'EXXXX', 'KXXXX'], 'GEEK'"
+expected_output = "[[0, 0]]"
+
+[[test_cases]]
+input = "['a'], 'a'"
+expected_output = "[[0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "['abc'], 'cba'"
+expected_output = "[[0, 2]]"
+is_hidden = true
+
+[[test_cases]]
+input = "['abc'], 'abd'"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "['axx', 'xbx', 'xxc'], 'abc'"
+expected_output = "[[0, 0]]"
+is_hidden = true

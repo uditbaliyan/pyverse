@@ -1,0 +1,112 @@
+uid = "problem:search-sorted-matrix"
+slug = "search-sorted-matrix"
+subject = "dsa/binary-search"
+topic = "practice/binary-search"
+title = "Search a Sorted Matrix"
+difficulty = "medium"
+function_name = "search_matrix"
+function_signature = "(matrix: list[list[int]], target: int) -> bool"
+trace_case = 1
+patterns = ["Binary Search", "Matrix"]
+techniques = ["Integer Division", "Index Arithmetic"]
+constraints = ["1 <= rows, columns <= 100", "Each row is sorted.", "Each row starts above where the previous row ends."]
+description = "<p>Every row of <code>matrix</code> is sorted, and each row's first value is larger than the last value of the row before it.</p><p>Return <code>True</code> if <code>target</code> occurs in the matrix.</p>"
+starter_code = '''
+def search_matrix(matrix: list[list[int]], target: int) -> bool:
+    # True if target is in the row-major sorted matrix.
+    pass
+'''
+solution_code = '''
+def search_matrix(matrix: list[list[int]], target: int) -> bool:
+    cols = len(matrix[0])
+    low, high = 0, len(matrix) * cols - 1
+    while low <= high:
+        mid = (low + high) // 2
+        value = matrix[mid // cols][mid % cols]
+        if value == target:
+            return True
+        if value < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+'''
+
+[[examples]]
+input = "matrix = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target = 3"
+output = "True"
+
+[[examples]]
+input = "matrix = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target = 13"
+output = "False"
+
+[[hints]]
+text = "<p>Read row by row: what does the whole matrix look like?</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>It is one sorted list. Binary search positions 0 to rows·cols - 1.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>Position p is at row p // cols, column p % cols.</p>"
+
+[[approaches]]
+name = "Scan every cell"
+description = "<p>Look in each row.</p>"
+time_complexity = "O(r·c)"
+space_complexity = "O(1)"
+code = '''
+def search_matrix(matrix: list[list[int]], target: int) -> bool:
+    return any(target in row for row in matrix)
+'''
+pythonic = "<p><code>any</code> stops at the first row containing the target.</p>"
+
+[[approaches]]
+name = "Binary search on flat positions"
+description = "<p>Treat the grid as one sorted list.</p>"
+time_complexity = "O(log(r·c))"
+space_complexity = "O(1)"
+is_optimal = true
+pythonic = "<p><code>//</code> and <code>%</code> turn a flat position back into row and column.</p>"
+
+[[trace_notes]]
+line = 6
+note = "One flat position maps to one cell."
+
+[[trace_notes]]
+line = 10
+note = "Everything up to mid is too small."
+
+[[trace_predictions]]
+line = 6
+question = "Which value is checked first?"
+answer = "11"
+
+[[test_cases]]
+input = "[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3"
+expected_output = "True"
+
+[[test_cases]]
+input = "[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 13"
+expected_output = "False"
+
+[[test_cases]]
+input = "[[1]], 1"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1]], 2"
+expected_output = "False"
+is_hidden = true
+
+[[test_cases]]
+input = "[[1, 2], [3, 4]], 4"
+expected_output = "True"
+is_hidden = true
+
+[[test_cases]]
+input = "[[-5, -1, 0]], -6"
+expected_output = "False"
+is_hidden = true

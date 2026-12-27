@@ -83,17 +83,36 @@ def swaps() -> dict:
     return out
 
 
-def swap_index(request):
+AREAS = {"dsa": "DSA", "python-basics": "Python basics"}
+
+
+def listing(slugs) -> dict:
+    """List-page context: problems by topic, easiest first inside each."""
     rank = {"easy": 0, "medium": 1, "hard": 2}
     rows = sorted(
-        (problems()[s] for s in swaps()),
+        (problems()[s] for s in slugs),
         key=lambda p: (rank.get(p.get("difficulty"), 3), p["title"]),
     )
+    sections = {}
+    for p in rows:
+        area, _, topic = p["subject"].partition("/")
+        key = (AREAS.get(area, area), topic.replace("-", " ").capitalize())
+        sections.setdefault(key, []).append(p)
+    return {
+        "total": len(rows),
+        "sections": [
+            {"area": area, "name": name, "rows": found}
+            for (area, name), found in sorted(sections.items())
+        ],
+    }
+
+
+def swap_index(request):
     ctx = {
         "game": "pythonic-swap",
         "title": "Pythonic swap",
         "lede": "Read the basic code, then flip the card.",
-        "rows": rows,
+        **listing(swaps()),
     }
     return render(request, "playground/game_list.html", ctx)
 
@@ -119,10 +138,7 @@ def paths() -> list[str]:
 
 def index(request, game):
     title, lede, slugs = GAMES[game]
-    rows = [problems()[s] for s in slugs()]
-    rank = {"easy": 0, "medium": 1, "hard": 2}
-    rows.sort(key=lambda p: (rank.get(p.get("difficulty"), 3), p["title"]))
-    ctx = {"game": game, "title": title, "lede": lede, "rows": rows}
+    ctx = {"game": game, "title": title, "lede": lede, **listing(slugs())}
     return render(request, "playground/game_list.html", ctx)
 
 

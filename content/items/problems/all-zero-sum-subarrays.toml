@@ -1,0 +1,119 @@
+uid = "problem:all-zero-sum-subarrays"
+slug = "all-zero-sum-subarrays"
+subject = "dsa/arrays-and-hashing"
+topic = "practice/arrays-and-hashing"
+title = "List Every Zero-Sum Subarray"
+difficulty = "medium"
+function_name = "zero_sum_ranges"
+function_signature = "(nums: list[int]) -> list[list[int]]"
+comparator = "sorted_list"
+trace_case = 1
+patterns = ["Prefix Sum", "Hash Map"]
+techniques = ["Dict Lookup"]
+constraints = ["1 <= nums.length <= 1000"]
+description = "<p>Return <code>[start, end]</code> (both inclusive) for every non-empty subarray that sums to zero. Any order is accepted.</p>"
+starter_code = '''
+def zero_sum_ranges(nums: list[int]) -> list[list[int]]:
+    # All [start, end] ranges summing to 0.
+    pass
+'''
+solution_code = '''
+from collections import defaultdict
+
+def zero_sum_ranges(nums: list[int]) -> list[list[int]]:
+    where = defaultdict(list)
+    where[0].append(-1)
+    result = []
+    total = 0
+    for end, value in enumerate(nums):
+        total += value
+        result.extend([before + 1, end] for before in where[total])
+        where[total].append(end)
+    return result
+'''
+
+[[examples]]
+input = "nums = [6, 3, -1, -3, 4, -2, 2, 4, 6, -12, -7]"
+output = "[[2, 4], [2, 6], [5, 6], [6, 9], [0, 10]]"
+
+[[examples]]
+input = "nums = [0, 0]"
+output = "[[0, 0], [0, 1], [1, 1]]"
+
+[[hints]]
+text = "<p>Equal running totals bracket a zero sum.</p>"
+
+[[hints]]
+tier = "approach"
+text = "<p>Store every position at which each total occurred.</p>"
+
+[[hints]]
+tier = "solution"
+text = "<p>For the current total, pair with all its earlier positions.</p>"
+
+[[approaches]]
+name = "Every range"
+description = "<p>Running sum from each start.</p>"
+time_complexity = "O(n²)"
+space_complexity = "O(1) plus output"
+code = '''
+def zero_sum_ranges(nums: list[int]) -> list[list[int]]:
+    result = []
+    for start in range(len(nums)):
+        total = 0
+        for end in range(start, len(nums)):
+            total += nums[end]
+            if total == 0:
+                result.append([start, end])
+    return result
+'''
+pythonic = "<p>The running total avoids re-adding the slice.</p>"
+
+[[approaches]]
+name = "Positions of each prefix sum"
+description = "<p>Look up matching totals.</p>"
+time_complexity = "O(n + answers)"
+space_complexity = "O(n)"
+is_optimal = true
+pythonic = "<p><code>defaultdict(list)</code> creates a list on first use.</p>"
+
+[[trace_notes]]
+line = 5
+note = "The empty prefix sits before index 0."
+
+[[trace_notes]]
+line = 10
+note = "Each earlier equal total starts one range."
+
+[[trace_predictions]]
+line = 5
+question = "What is stored for total 0 at the start?"
+answer = "[-1]"
+
+[[test_cases]]
+input = "[6, 3, -1, -3, 4, -2, 2, 4, 6, -12, -7]"
+expected_output = "[[2, 4], [2, 6], [5, 6], [6, 9], [0, 10]]"
+
+[[test_cases]]
+input = "[0, 0]"
+expected_output = "[[0, 0], [0, 1], [1, 1]]"
+
+[[test_cases]]
+input = "[1, 2, 3]"
+expected_output = "[]"
+is_hidden = true
+
+[[test_cases]]
+input = "[5, -5]"
+expected_output = "[[0, 1]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[0]"
+expected_output = "[[0, 0]]"
+is_hidden = true
+
+[[test_cases]]
+input = "[1, -1, 1, -1]"
+expected_output = "[[0, 1], [1, 2], [0, 3], [2, 3]]"
+is_hidden = true
